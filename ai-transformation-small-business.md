@@ -204,18 +204,224 @@ What makes help from an individual advisor valuable vs. a big consultancy or jus
 
 ---
 
-## 7. Open Questions and Ideas to Develop
+## 7. Ideas — Developed
 
-- [ ] What industries should be prioritized first? (retail, professional services, trades, healthcare-adjacent?)
-- [ ] Should there be a self-assessment tool / scorecard businesses can fill out before a first call?
-- [ ] What does a good case study look like for credibility-building? (anonymized, outcome-focused)
-- [ ] Is there a productized first offer (e.g., fixed-price "AI Audit" for $X) that reduces friction to getting started?
-- [ ] How to handle clients who want AI help but have genuinely inadequate data infrastructure?
-- [ ] What's the boundary between advisory (what I do) and implementation (what I hand off)?
-- [ ] Should the offer include a "not yet" pathway — helping businesses who aren't ready to know what to do first?
-- [ ] Pricing strategy: value-based vs. hourly vs. productized tiers?
-- [ ] How to stay current as tools evolve without burning time on every new release?
-- [ ] Partner network: when to bring in specialists (data engineers, compliance lawyers, sector experts)?
+### 7.1 Which Industries to Prioritize First
+
+Not all small businesses are equally ready or equally valuable to serve. A useful lens: **urgency × data simplicity × willingness to pay**.
+
+**Strong starting candidates:**
+
+- **Professional services (accountants, lawyers, consultants, agencies):** High document volume, text-heavy workflows, already paying for software subscriptions, comfortable with tech. AI for proposal generation, contract review, client reporting, and knowledge management lands immediately.
+- **Retail (independent stores, e-commerce):** Inventory forecasting, product descriptions, review response, email marketing automation. Many are already using platforms (Shopify, Square) with AI hooks that just need configuration.
+- **Trades and home services (HVAC, plumbing, electrical, cleaning):** Scheduling, quote generation, follow-up sequences, review management. Low internal tech sophistication but high operational pain — and they typically charge well for their time, so saved hours have clear dollar value.
+- **Health and wellness (gyms, chiropractors, therapists, spas):** Client intake automation, appointment reminders, content marketing, front-desk chatbots. HIPAA adds complexity but many use cases don't touch PHI at all.
+
+**Industries to approach later or carefully:**
+- Restaurants: thin margins, high turnover, survival mode — hard to get investment in anything
+- Manufacturing: data systems are often proprietary, specialized, or legacy
+- Financial services: compliance burden is heavy; slow sales cycles
+
+**Action:** Pick one industry for a focused pilot — professional services is the lowest-friction starting point with the highest receptivity.
+
+---
+
+### 7.2 Self-Assessment Scorecard
+
+A short scorecard (10–12 questions) businesses complete before a first call serves two purposes: it pre-qualifies them and it gives the conversation a structured starting point.
+
+**Suggested dimensions to score (1–5 scale):**
+
+| Dimension | Sample question |
+|---|---|
+| Data organization | "How would you describe your customer data — scattered across tools, in one place, or well-structured?" |
+| Current tech adoption | "How many software tools does your team use daily?" |
+| AI familiarity | "Have you or your staff used AI tools in the past 6 months?" |
+| Pain clarity | "Can you name a specific task that takes too long or fails too often?" |
+| Change readiness | "How does your team typically respond to new tools?" |
+| Budget orientation | "Have you invested in software or training in the past year?" |
+
+**Output:** A stage placement (0–4 from the transformation journey) plus a top-three recommended starting points based on their answers.
+
+**Format options:**
+- Simple Google Form that emails them results
+- A one-page PDF they fill in before a call
+- Eventually: a web tool that generates a tailored report
+
+---
+
+### 7.3 What a Good Case Study Looks Like
+
+Case studies are the most persuasive marketing for advisory work. The structure that works:
+
+1. **The business in one line** — industry, size, how long they'd been operating (no name needed)
+2. **The specific problem** — concrete, not vague ("spent 6 hours a week manually entering invoices into QuickBooks")
+3. **What we did** — the solution in plain terms, including what tools were used
+4. **The result** — hard numbers where possible (hours saved, revenue impact, error rate), or behavioral change where not ("the owner now leaves the office by 5pm")
+5. **What made it work** — one honest observation about why this succeeded (e.g., "the owner participated in every session, which meant the team followed")
+
+**What to avoid:**
+- Vague claims ("dramatically improved efficiency")
+- Overlong technical detail
+- Anything that identifies the client without permission
+
+**Collection strategy:** Build the habit of writing a brief case study note immediately after every successful engagement, even if it never gets published. It forces reflection and creates a bank to draw from.
+
+---
+
+### 7.4 Productized First Offer
+
+A fixed-price, clearly scoped first offer removes the friction of "but what do I actually get?" and makes it easy for an owner to say yes without a procurement process.
+
+**Candidate: The AI Readiness Audit — $750–$1,500**
+
+What's included:
+- 90-minute structured discovery call
+- Review of current tools, workflows, and a sample of actual data/documents
+- Written report (2–4 pages) covering:
+  - Current-state snapshot
+  - Top 3 AI opportunities with feasibility and effort ratings
+  - One "start here" recommendation with a rough implementation path
+  - Red flags or prerequisites to address first
+- 30-minute debrief call to walk through the report
+
+Why it works:
+- Low enough to approve without a committee
+- High enough to signal it's serious work, not a free consultation
+- Natural lead-in to a larger engagement
+- Deliverable is tangible — they have something to show their business partner, CFO, or board
+
+**Variations to consider:**
+- Industry-specific versions ("Retail AI Audit," "Law Firm AI Audit") with pre-filled context to reduce prep time
+- A lighter "AI Health Check" call-only version at $250–$400 for the smallest businesses
+
+---
+
+### 7.5 Handling Clients Who Aren't Data-Ready
+
+This is common and shouldn't be a disqualifier — but it needs an honest conversation upfront.
+
+**The spectrum:**
+- **Mildly messy:** A few cleanups and some naming conventions will unlock real AI use. Tackle it as part of the engagement.
+- **Moderately disorganized:** Data cleanup is a prerequisite project (4–8 weeks). Scope and price it separately; some AI wins can still happen in parallel on cleaner subsets.
+- **Fundamentally broken:** They need a CRM, a proper accounting system, or a basic file structure before AI can help at all. Be honest — and offer a roadmap for getting there.
+
+**The "not yet" offering:** A short-term engagement (2–4 sessions) focused purely on data foundations and tool selection, with an explicit goal of making them AI-ready in 90 days. This is honest, builds trust, and creates a warm return client.
+
+**What not to do:** Take money for an AI project when the data infrastructure won't support it. The project will fail, the client will be frustrated, and the referral won't come.
+
+---
+
+### 7.6 Advisory vs. Implementation Boundary
+
+This is a real tension. Two failure modes:
+- Being so advisory that clients can't execute (they need someone to actually build things)
+- Being so deep in implementation that you're doing IT work for low fees and can't scale
+
+**A useful framework — three zones:**
+
+| Zone | What it covers | Who does it |
+|---|---|---|
+| Strategy & Design | What to build, why, and how to measure it | Me (advisory) |
+| Configuration & Prompt Work | Setting up AI tools, writing prompts, building automations in no-code tools | Me (included in project scope) |
+| Custom Development | Code, APIs, database work, complex integrations | Handed off to a trusted developer partner |
+
+**In practice:** Most small business AI needs fall in the first two zones. When a client needs zone 3, bring in a developer through a partner arrangement or refer out with a clear handoff brief. Don't try to become a dev shop.
+
+---
+
+### 7.7 The "Not Yet" Pathway
+
+Some businesses genuinely aren't ready — and that's valuable information to give them honestly rather than sell them something premature.
+
+**What a "not yet" engagement looks like:**
+- A clear diagnosis of what's blocking readiness (data, tools, leadership alignment, budget)
+- A sequenced 90-day plan to address the blockers
+- Specific milestones that signal they're ready to move to implementation
+- A check-in call at 60 and 90 days
+
+**Why to offer this rather than just walking away:**
+- It builds enormous trust ("they told me I wasn't ready — they could have just taken my money")
+- Those clients come back ready and committed, making the eventual project smoother
+- Word of mouth from an honest "not yet" is often stronger than from a completed project
+
+**Price point:** A flat "AI Readiness Roadmap" at $500–$750 — honest, scoped, and positions the next engagement clearly.
+
+---
+
+### 7.8 Pricing Strategy
+
+Three models, each with different trade-offs:
+
+**Hourly**
+- Simple to explain, easy to start
+- Caps earning potential; clients focus on clock rather than outcomes
+- Best for: early engagements where scope is genuinely unknown
+
+**Productized / Fixed-Price**
+- Predictable for client and advisor
+- Requires good scoping discipline to avoid overrun
+- Creates a "menu" that's easy to buy from
+- Best for: audits, workshops, defined build projects
+
+**Value-based**
+- Price anchored to client outcome (e.g., "we're saving you 20 hours/month — that's worth $X")
+- Highest ceiling but requires confidence and a track record
+- Requires good discovery to quantify the value before pricing
+- Best for: retainers and high-impact projects with measurable outcomes
+
+**Recommended starting approach:**
+- Lead with a productized audit at a fixed price
+- Use hourly for unknown-scope work early on
+- Migrate to value-based retainer pricing once you have case studies and confidence
+
+**Ballpark ranges to explore:**
+- Audit: $750–$1,500
+- Workshop (half-day): $1,500–$3,000
+- Project (4–8 weeks): $5,000–$15,000
+- Monthly retainer: $1,500–$4,000/month
+
+---
+
+### 7.9 Staying Current Without Burning Time
+
+The AI tool landscape moves fast. The risk is either falling behind or spending so much time on "AI news" that no client work gets done.
+
+**A sustainable system:**
+
+- **Weekly:** 30 minutes scanning 2–3 curated newsletters (e.g., The Rundown AI, Ben's Bites, TLDR AI). Flag anything relevant to current clients.
+- **Monthly:** One deeper dive — pick a tool category and test the top 2–3 options against a real use case. Document findings in a personal tool journal.
+- **Quarterly:** Revisit the tool stack recommendations in client engagements. Have any key tools changed pricing, features, or viability?
+- **On-demand:** When a client asks about a specific tool, do a focused evaluation rather than relying on general knowledge.
+
+**What not to do:** Chase every new model release or viral AI demo. Most announcements don't change what a small business should be doing this week.
+
+**The meta-skill:** Get fast at evaluating new tools — 20 minutes of hands-on testing is worth more than reading five reviews.
+
+---
+
+### 7.10 Partner Network
+
+Solo advisors hit a ceiling without partners. But a bad referral partner damages trust faster than having no partner at all.
+
+**When to bring in a partner:**
+- Technical implementation beyond no-code (custom APIs, data pipelines, integrations with legacy systems)
+- Industry-specific compliance review (healthcare, finance, legal)
+- Deep data infrastructure work (data warehouse, BI tooling)
+- Accounting or financial modeling that intersects with AI recommendations
+
+**What to look for in a partner:**
+- Does excellent work and communicates well with non-technical clients
+- Won't poach the relationship or go around you
+- Has a complementary skillset (not a competitor)
+- Willing to operate on clear referral terms
+
+**Structure options:**
+- Referral fee (10–20% of project value, one-time)
+- Subcontractor (they work under your engagement, you bill the client)
+- Co-delivery (you each bring specific scope, client knows both parties)
+
+**Building the network:** Start with one trusted developer and one compliance-aware lawyer or consultant. Grow from there based on actual client needs, not speculation.
 
 ---
 
