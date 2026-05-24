@@ -30,7 +30,7 @@ Each `.md` file contains the full definition of one skill: context, step-by-step
 
 | Category | Skill | Description |
 |---|---|---|
-| [ai-transformation](us/ai-transformation/) | [ai-transformation-small-business](us/ai-transformation/ai-transformation-small-business.md) | Needs, opportunities, and advisory playbook for guiding small businesses through AI adoption — from readiness assessment to ongoing advisory |
+| [foia](us/foia/) | [foia-request-guide](us/foia/foia-request-guide.md) | Filing and managing federal FOIA requests — agency identification, request drafting, fee waivers, exemptions, appeals, and litigation |
 
 ---
 
