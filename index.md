@@ -23,6 +23,7 @@ Each `.md` file contains the full definition of one skill: context, step-by-step
 | Category | Skill | Description |
 |---|---|---|
 | [ksef](poland/ksef/) | [ksef-integration-guide](poland/ksef/ksef-integration-guide.md) | Integration with Poland's national e-invoicing platform (Krajowy System e-Faktur) — authorization, FA(2) XML schema, API usage, and compliance checklist |
+| [ksef](poland/ksef/) | [fa2-xml-reference](poland/ksef/fa2-xml-reference.md) | Field-level reference for the KSeF FA(2) structured-invoice XML — element structure, code tables (VAT, payment, invoice type), amount-calculation rules, and a worked example |
 
 ---
 
@@ -59,4 +60,4 @@ Each `.md` file contains the full definition of one skill: context, step-by-step
 
 ---
 
-*Last updated: 2026-05-24*
+*Last updated: 2026-05-25*
