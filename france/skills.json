@@ -1,0 +1,25 @@
+{
+  "region": "france",
+  "skills": [
+    {
+      "uuid": "4eaac6af-d523-4c96-9090-7579a3af758a",
+      "name": "French E-Invoicing Reform Guide",
+      "description": "France's mandatory e-invoicing and e-reporting reform — the phased 2026–2027 rollout, Partner Dematerialisation Platforms (PDP), Factur-X format, e-reporting of transaction data, and how to prepare",
+      "tags": [
+        "e-invoicing",
+        "facturation electronique",
+        "france",
+        "pdp",
+        "factur-x",
+        "chorus pro",
+        "e-reporting",
+        "b2b",
+        "tva",
+        "vat",
+        "en16931",
+        "dgfip"
+      ],
+      "file": "einvoicing/einvoicing-b2b-guide.md"
+    }
+  ]
+}

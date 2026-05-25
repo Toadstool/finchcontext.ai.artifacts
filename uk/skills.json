@@ -1,0 +1,25 @@
+{
+  "region": "uk",
+  "skills": [
+    {
+      "uuid": "0af5ece9-8e36-4b2c-bfae-cc105debcbbe",
+      "name": "UK Making Tax Digital for VAT Guide",
+      "description": "Complying with HMRC Making Tax Digital (MTD) for VAT — digital record keeping, MTD-compatible software, digital links, VAT return submission via API, and penalties for non-compliance",
+      "tags": [
+        "making tax digital",
+        "mtd",
+        "vat",
+        "hmrc",
+        "united kingdom",
+        "uk",
+        "digital records",
+        "digital links",
+        "vat return",
+        "api",
+        "bridging software",
+        "compliance"
+      ],
+      "file": "mtd/making-tax-digital-vat-guide.md"
+    }
+  ]
+}

@@ -51,6 +51,54 @@ Each `.md` file contains the full definition of one skill: context, step-by-step
 
 ---
 
+### United Kingdom
+
+| Category | Skill | Description |
+|---|---|---|
+| [mtd](uk/mtd/) | [making-tax-digital-vat-guide](uk/mtd/making-tax-digital-vat-guide.md) | Complying with HMRC Making Tax Digital (MTD) for VAT — digital record keeping, MTD-compatible software, digital links, VAT return submission via API, and penalties |
+
+---
+
+### Germany
+
+| Category | Skill | Description |
+|---|---|---|
+| [einvoicing](germany/einvoicing/) | [einvoicing-b2b-guide](germany/einvoicing/einvoicing-b2b-guide.md) | Mandatory B2B e-invoicing in Germany — the phased rollout from 2025, EN 16931 formats (XRechnung and ZUGFeRD), receiving obligations, and system preparation |
+
+---
+
+### France
+
+| Category | Skill | Description |
+|---|---|---|
+| [einvoicing](france/einvoicing/) | [einvoicing-b2b-guide](france/einvoicing/einvoicing-b2b-guide.md) | France's mandatory e-invoicing and e-reporting reform — the 2026–2027 rollout, Partner Dematerialisation Platforms (PDP), Factur-X, and e-reporting |
+
+---
+
+### Japan
+
+| Category | Skill | Description |
+|---|---|---|
+| [qualified-invoice](japan/qualified-invoice/) | [qualified-invoice-system-guide](japan/qualified-invoice/qualified-invoice-system-guide.md) | Japan's Qualified Invoice System (インボイス制度) for consumption tax — issuer registration, mandatory invoice fields, input tax credit rules, and JP PINT / Peppol |
+
+---
+
+### United Arab Emirates
+
+| Category | Skill | Description |
+|---|---|---|
+| [einvoicing](uae/einvoicing/) | [einvoicing-guide](uae/einvoicing/einvoicing-guide.md) | The UAE's e-invoicing programme — the Peppol-based 5-corner (DCTCE) model, Accredited Service Providers, PINT AE format, and the phased rollout |
+
+---
+
+### Hungary
+
+| Category | Skill | Description |
+|---|---|---|
+| [online-szamla](hungary/online-szamla/) | [online-invoice-reporting-guide](hungary/online-szamla/online-invoice-reporting-guide.md) | Hungary's mandatory real-time invoice data reporting to NAV via Online Számla — registration, the XML schema, technical user setup, deadlines, and penalties |
+
+---
+
 ## Adding New Skills
 
 1. Create or reuse a region folder: `<region>/`
