@@ -1,115 +1,115 @@
-# KSeF Integration Guide
-## Skill: KSeF Integration for Small Businesses
+# Przewodnik integracji z KSeF
+## Umiejętność: Integracja z KSeF dla małych firm
 
 ---
 
-## Skill Overview
+## Przegląd umiejętności
 
-**Name:** KSeF Integration Guide  
-**Region:** Poland  
-**Category:** KSeF (Krajowy System e-Faktur)  
-**Applies to:** Small and medium businesses operating in Poland subject to VAT invoicing obligations
-
----
-
-## What This Skill Covers
-
-KSeF (Krajowy System e-Faktur) is Poland's national e-invoicing platform managed by the Ministry of Finance. This skill covers the knowledge and practical steps required to integrate business invoicing workflows with KSeF — including understanding the legal framework, technical setup, and day-to-day operation.
+**Nazwa:** Przewodnik integracji z KSeF  
+**Region:** Polska  
+**Kategoria:** KSeF (Krajowy System e-Faktur)  
+**Dotyczy:** małych i średnich firm działających w Polsce i podlegających obowiązkom w zakresie fakturowania VAT
 
 ---
 
-## Legal and Regulatory Context
+## Czego dotyczy ta umiejętność
 
-- KSeF was introduced under the Act of 29 October 2021 amending the VAT Act (Dz.U. 2021 poz. 2076).
-- Mandatory KSeF for B2B VAT payers was originally planned for 2024; the current mandatory timeline should be verified against the latest Ministry of Finance announcements.
-- Structured invoices issued via KSeF (e-faktury ustrukturyzowane) have the same legal standing as traditional invoices.
-- KSeF assigns each invoice a unique identifier (numer KSeF) that serves as proof of receipt.
+KSeF (Krajowy System e-Faktur) to ogólnopolska platforma e-fakturowania zarządzana przez Ministerstwo Finansów. Ta umiejętność obejmuje wiedzę i praktyczne kroki niezbędne do zintegrowania firmowych procesów fakturowania z KSeF — w tym zrozumienie ram prawnych, konfigurację techniczną oraz codzienną obsługę.
 
 ---
 
-## Core Concepts
+## Kontekst prawny i regulacyjny
 
-| Concept | Description |
+- KSeF został wprowadzony ustawą z dnia 29 października 2021 r. nowelizującą ustawę o VAT (Dz.U. 2021 poz. 2076).
+- Obowiązkowy KSeF dla podatników VAT w relacjach B2B był pierwotnie planowany na 2024 r.; aktualny harmonogram obowiązkowego wdrożenia należy zweryfikować z najnowszymi komunikatami Ministerstwa Finansów.
+- Faktury ustrukturyzowane wystawione za pośrednictwem KSeF (e-faktury ustrukturyzowane) mają taką samą moc prawną jak faktury tradycyjne.
+- KSeF nadaje każdej fakturze unikalny identyfikator (numer KSeF), który stanowi dowód otrzymania.
+
+---
+
+## Podstawowe pojęcia
+
+| Pojęcie | Opis |
 |---|---|
-| Faktura ustrukturyzowana | Structured invoice in the FA(2) XML schema required by KSeF |
-| Numer KSeF | Unique system-assigned invoice ID — required for payment matching |
-| Token autoryzacyjny | Authorization token used to authenticate API calls |
-| Tryb online | Real-time invoice submission during active session |
-| Tryb offline | Batch submission allowed in defined scenarios |
-| QR kod | QR code embedded in invoice PDF linking to KSeF record |
+| Faktura ustrukturyzowana | Faktura w schemacie XML FA(2) wymaganym przez KSeF |
+| Numer KSeF | Unikalny identyfikator faktury nadawany przez system — wymagany do dopasowania płatności |
+| Token autoryzacyjny | Token uwierzytelniający wywołania API |
+| Tryb online | Przesyłanie faktur w czasie rzeczywistym podczas aktywnej sesji |
+| Tryb offline | Przesyłanie wsadowe dopuszczalne w określonych przypadkach |
+| Kod QR | Kod QR umieszczony w PDF faktury, prowadzący do rekordu w KSeF |
 
 ---
 
-## Integration Approach Options
+## Warianty podejścia do integracji
 
-### Option 1: Accounting Software with Built-in KSeF Support
-- Use accounting platforms (e.g., Symfonia, Comarch ERP, inFakt, wFirma) that have native KSeF connectors.
-- Requires configuring authorization credentials within the software.
-- Lowest technical burden — recommended for most small businesses.
+### Wariant 1: Oprogramowanie księgowe z wbudowaną obsługą KSeF
+- Skorzystaj z platform księgowych (np. Symfonia, Comarch ERP, inFakt, wFirma) posiadających natywne łączniki KSeF.
+- Wymaga skonfigurowania danych autoryzacyjnych w oprogramowaniu.
+- Najniższy nakład techniczny — zalecane dla większości małych firm.
 
-### Option 2: API Integration (for custom or bespoke systems)
-- Use the KSeF REST API (published by the Ministry of Finance).
-- Authentication via qualified electronic signature, trusted profile (Profil Zaufany), or authorization token.
-- Invoice schema: FA(2) XML — must validate against the official XSD before submission.
-- Responses include the KSeF number and timestamp of acceptance.
+### Wariant 2: Integracja przez API (dla systemów niestandardowych lub dedykowanych)
+- Skorzystaj z REST API KSeF (publikowanego przez Ministerstwo Finansów).
+- Uwierzytelnianie za pomocą kwalifikowanego podpisu elektronicznego, Profilu Zaufanego lub tokena autoryzacyjnego.
+- Schemat faktury: XML FA(2) — przed wysyłką musi przejść walidację względem oficjalnego XSD.
+- Odpowiedzi zawierają numer KSeF oraz znacznik czasu przyjęcia.
 
-### Option 3: Third-Party Middleware
-- Providers offer KSeF gateways that accept simplified inputs (JSON, CSV, EDI) and handle XML transformation and submission.
-- Useful when the existing system cannot produce FA(2) XML natively.
-
----
-
-## Step-by-Step: Getting Started
-
-1. **Verify VAT status** — confirm the business is a registered VAT payer (czynny podatnik VAT).
-2. **Obtain authorization** — generate an authorization token in the KSeF taxpayer portal or delegate access to your accounting software.
-3. **Validate the invoice schema** — ensure outgoing invoices conform to the FA(2) XSD schema before live submission.
-4. **Test in the KSeF sandbox** — use the test environment (środowisko testowe) to verify the full send/receive cycle before going live.
-5. **Configure your software** — enter the authorization token and production API endpoint in your accounting tool.
-6. **Issue the first live invoice** — confirm the KSeF number is returned and stored against the invoice record.
-7. **Update payment processes** — ensure the KSeF number appears on payment instructions and is logged in your accounts receivable system.
+### Wariant 3: Pośredniczące oprogramowanie (middleware) zewnętrznego dostawcy
+- Dostawcy oferują bramki KSeF, które przyjmują uproszczone dane wejściowe (JSON, CSV, EDI) i obsługują transformację do XML oraz wysyłkę.
+- Przydatne, gdy istniejący system nie potrafi natywnie wygenerować XML FA(2).
 
 ---
 
-## Common Issues and Fixes
+## Krok po kroku: pierwsze uruchomienie
 
-| Issue | Likely Cause | Fix |
+1. **Zweryfikuj status VAT** — potwierdź, że firma jest zarejestrowanym podatnikiem VAT (czynny podatnik VAT).
+2. **Uzyskaj autoryzację** — wygeneruj token autoryzacyjny w portalu podatnika KSeF lub przekaż uprawnienia oprogramowaniu księgowemu.
+3. **Zwaliduj schemat faktury** — upewnij się, że faktury wychodzące są zgodne ze schematem XSD FA(2) przed wysyłką produkcyjną.
+4. **Przetestuj w środowisku testowym KSeF** — wykorzystaj środowisko testowe, aby zweryfikować pełny cykl wysyłki/odbioru przed uruchomieniem produkcyjnym.
+5. **Skonfiguruj oprogramowanie** — wprowadź token autoryzacyjny i produkcyjny adres API w narzędziu księgowym.
+6. **Wystaw pierwszą fakturę produkcyjną** — potwierdź, że numer KSeF został zwrócony i zapisany przy rekordzie faktury.
+7. **Zaktualizuj procesy płatności** — zadbaj, aby numer KSeF pojawiał się na poleceniach płatności i był rejestrowany w systemie należności.
+
+---
+
+## Typowe problemy i ich rozwiązania
+
+| Problem | Prawdopodobna przyczyna | Rozwiązanie |
 |---|---|---|
-| Schema validation error | Missing mandatory fields in FA(2) XML | Check required fields: P_1 (issue date), P_2 (invoice number), P_15 (total amount due) |
-| Authorization rejected | Expired or incorrectly scoped token | Regenerate token; ensure it is scoped to the correct NIP |
-| Invoice not found by recipient | Recipient not checking KSeF portal | Provide KSeF number on PDF invoice and payment notice |
-| Duplicate invoice rejection | Invoice number already submitted | Use unique invoice numbering; never reuse numbers |
+| Błąd walidacji schematu | Brak pól obowiązkowych w XML FA(2) | Sprawdź wymagane pola: P_1 (data wystawienia), P_2 (numer faktury), P_15 (kwota należności ogółem) |
+| Odrzucenie autoryzacji | Wygasły lub niewłaściwie nadany zakres tokena | Wygeneruj token ponownie; upewnij się, że jest przypisany do właściwego NIP |
+| Faktura niewidoczna dla odbiorcy | Odbiorca nie sprawdza portalu KSeF | Podaj numer KSeF na fakturze PDF i w nocie płatniczej |
+| Odrzucenie duplikatu faktury | Numer faktury został już przesłany | Stosuj unikalną numerację faktur; nigdy nie używaj ponownie tych samych numerów |
 
 ---
 
-## Data and Record-Keeping Requirements
+## Wymogi dotyczące danych i przechowywania dokumentacji
 
-- KSeF invoices are stored by the Ministry of Finance for 10 years — businesses do not need to archive the XML separately, but should retain the KSeF number.
-- Retain proof of submission (KSeF timestamp and reference number) in your accounting system.
-- Access to historical invoices is available via the KSeF portal or API using the KSeF number or date range queries.
-
----
-
-## Compliance Checklist
-
-- [ ] VAT registration confirmed and NIP verified
-- [ ] Authorization token generated and secured
-- [ ] Invoice template validated against FA(2) XSD
-- [ ] Sandbox testing completed with at least 3 invoice types (standard, corrective, advance)
-- [ ] Accounting software configured for production KSeF endpoint
-- [ ] KSeF number stored against each issued invoice in internal records
-- [ ] Accounts payable process updated to capture incoming KSeF numbers
-- [ ] Staff trained on new workflow and escalation path for failures
+- Faktury w KSeF są przechowywane przez Ministerstwo Finansów przez 10 lat — firmy nie muszą osobno archiwizować XML, powinny jednak zachować numer KSeF.
+- Zachowaj dowód przesłania (znacznik czasu KSeF i numer referencyjny) w systemie księgowym.
+- Dostęp do faktur historycznych jest możliwy przez portal KSeF lub API z użyciem numeru KSeF albo zapytań o zakres dat.
 
 ---
 
-## Resources
+## Lista kontrolna zgodności
 
-- KSeF taxpayer portal: podatki.gov.pl (search "KSeF")
-- FA(2) schema documentation: Ministry of Finance technical documentation portal
-- KSeF sandbox: test environment available via the official portal
-- API specification: published by the Ministry of Finance (openapi format)
+- [ ] Potwierdzona rejestracja VAT i zweryfikowany NIP
+- [ ] Wygenerowany i zabezpieczony token autoryzacyjny
+- [ ] Szablon faktury zwalidowany względem XSD FA(2)
+- [ ] Ukończone testy w środowisku testowym z co najmniej 3 typami faktur (zwykła, korygująca, zaliczkowa)
+- [ ] Oprogramowanie księgowe skonfigurowane na produkcyjny adres KSeF
+- [ ] Numer KSeF zapisywany przy każdej wystawionej fakturze w dokumentacji wewnętrznej
+- [ ] Proces zobowiązań zaktualizowany o przechwytywanie przychodzących numerów KSeF
+- [ ] Pracownicy przeszkoleni w zakresie nowego procesu i ścieżki eskalacji w razie awarii
 
 ---
 
-*Last updated: 2026-05-24 — verify mandatory dates and schema version against current Ministry of Finance publications*
+## Zasoby
+
+- Portal podatnika KSeF: podatki.gov.pl (wyszukaj „KSeF")
+- Dokumentacja schematu FA(2): portal dokumentacji technicznej Ministerstwa Finansów
+- Środowisko testowe KSeF: dostępne za pośrednictwem oficjalnego portalu
+- Specyfikacja API: publikowana przez Ministerstwo Finansów (format openapi)
+
+---
+
+*Ostatnia aktualizacja: 2026-05-24 — zweryfikuj daty obowiązkowego wdrożenia oraz wersję schematu z aktualnymi publikacjami Ministerstwa Finansów*
