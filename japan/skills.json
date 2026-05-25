@@ -1,0 +1,25 @@
+{
+  "region": "japan",
+  "skills": [
+    {
+      "uuid": "527fc511-da99-4084-8aa2-e7a3537393a9",
+      "name": "Japan Qualified Invoice System Guide",
+      "description": "Japan's Qualified Invoice System (インボイス制度) for consumption tax — registering as a qualified invoice issuer, mandatory invoice fields, input tax credit rules, and digital invoicing via the JP PINT / Peppol standard",
+      "tags": [
+        "qualified invoice",
+        "invoice system",
+        "インボイス制度",
+        "japan",
+        "consumption tax",
+        "shohizei",
+        "jct",
+        "input tax credit",
+        "jp pint",
+        "peppol",
+        "nta",
+        "registration number"
+      ],
+      "file": "qualified-invoice/qualified-invoice-system-guide.md"
+    }
+  ]
+}

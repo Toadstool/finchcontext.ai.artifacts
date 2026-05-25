@@ -1,0 +1,25 @@
+{
+  "region": "germany",
+  "skills": [
+    {
+      "uuid": "e2589a4f-ce85-4714-9943-ad419c48b52e",
+      "name": "German B2B E-Invoicing Guide",
+      "description": "Mandatory B2B e-invoicing in Germany — the phased rollout from 2025, EN 16931 compliant formats (XRechnung and ZUGFeRD/Factur-X), receiving obligations, and steps to prepare your accounting systems",
+      "tags": [
+        "e-invoicing",
+        "e-rechnung",
+        "germany",
+        "deutschland",
+        "xrechnung",
+        "zugferd",
+        "en16931",
+        "b2b",
+        "vat",
+        "umsatzsteuer",
+        "wachstumschancengesetz",
+        "structured invoice"
+      ],
+      "file": "einvoicing/einvoicing-b2b-guide.md"
+    }
+  ]
+}

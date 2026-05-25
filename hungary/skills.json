@@ -1,0 +1,25 @@
+{
+  "region": "hungary",
+  "skills": [
+    {
+      "uuid": "3a9f96a7-e727-4d24-b1a3-7cce46acebf3",
+      "name": "Hungary Online Invoice Reporting (Online Számla) Guide",
+      "description": "Hungary's mandatory real-time invoice data reporting to NAV via the Online Számla system — registration, the XML data schema, technical user setup, reporting deadlines, and penalties",
+      "tags": [
+        "online szamla",
+        "real-time invoice reporting",
+        "rtir",
+        "hungary",
+        "magyarorszag",
+        "nav",
+        "vat",
+        "afa",
+        "xml",
+        "invoice data",
+        "technical user",
+        "compliance"
+      ],
+      "file": "online-szamla/online-invoice-reporting-guide.md"
+    }
+  ]
+}

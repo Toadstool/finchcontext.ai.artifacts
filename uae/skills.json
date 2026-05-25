@@ -1,0 +1,25 @@
+{
+  "region": "uae",
+  "skills": [
+    {
+      "uuid": "25aedaee-2bb4-4cb6-b7b1-a49cb18df0b8",
+      "name": "UAE E-Invoicing Programme Guide",
+      "description": "The UAE's e-invoicing programme — the Peppol-based 5-corner (DCTCE) model, Accredited Service Providers, PINT AE format, the phased rollout, and how VAT-registered businesses should prepare",
+      "tags": [
+        "e-invoicing",
+        "uae",
+        "united arab emirates",
+        "peppol",
+        "pint ae",
+        "dctce",
+        "fta",
+        "vat",
+        "ministry of finance",
+        "accredited service provider",
+        "5-corner model",
+        "b2b"
+      ],
+      "file": "einvoicing/einvoicing-guide.md"
+    }
+  ]
+}
