@@ -1,3 +1,0 @@
-# KSeF skills dependencies
-anthropic>=0.40.0      # Claude AI SDK (PDF extraction + AI invoice creation)
-pdfplumber>=0.11.0     # PDF text extraction (pdf_to_ksef skill)
