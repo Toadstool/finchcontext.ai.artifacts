@@ -1,0 +1,25 @@
+{
+  "region": "slovakia",
+  "skills": [
+    {
+      "uuid": "1a950c8c-7be3-4419-8187-b7dd49cadf2f",
+      "name": "Slovak B2B E-Invoicing Guide",
+      "description": "B2B and B2G e-invoicing in Slovakia — IS EVO platform, PEPPOL network integration, and preparation for future mandatory B2B e-invoicing",
+      "tags": [
+        "e-invoicing",
+        "slovakia",
+        "peppol",
+        "b2b",
+        "b2g",
+        "is evo",
+        "en16931",
+        "vida",
+        "vat",
+        "dph",
+        "structured invoice",
+        "financna sprava"
+      ],
+      "file": "einvoicing/einvoicing-b2b-guide.md"
+    }
+  ]
+}
