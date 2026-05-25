@@ -1,155 +1,155 @@
-# KSeF FA(2) XML Reference
-## Skill: Building a KSeF FA(2) Structured Invoice
+# Dokumentacja XML KSeF FA(2)
+## Umiejętność: Budowanie faktury ustrukturyzowanej KSeF FA(2)
 
 ---
 
-## Skill Overview
+## Przegląd umiejętności
 
-**Name:** KSeF FA(2) XML Reference
-**Region:** Poland
-**Category:** KSeF (Krajowy System e-Faktur)
-**Applies to:** Anyone hand-building or validating the FA(2) structured-invoice XML that KSeF requires
+**Nazwa:** Dokumentacja XML KSeF FA(2)
+**Region:** Polska
+**Kategoria:** KSeF (Krajowy System e-Faktur)
+**Dotyczy:** osób ręcznie budujących lub walidujących XML faktury ustrukturyzowanej FA(2) wymaganej przez KSeF
 
-This is a field-level reference for the FA(2) invoice schema (version `1-0E`). Use it together with the [KSeF Integration Guide](ksef-integration-guide.md), which covers authorization, sandbox testing, and the wider workflow.
+To dokumentacja na poziomie pól dla schematu faktury FA(2) (wersja `1-0E`). Korzystaj z niej razem z [Przewodnikiem integracji z KSeF](ksef-integration-guide.md), który omawia autoryzację, testy w środowisku testowym oraz szerszy proces.
 
-> Always validate the final XML against the official FA(2) XSD before submission. Field codes and the mandatory date/version change between schema revisions — verify against the current Ministry of Finance publication.
+> Przed wysyłką zawsze waliduj końcowy XML względem oficjalnego XSD FA(2). Kody pól oraz obowiązkowa data/wersja zmieniają się między rewizjami schematu — zweryfikuj je z aktualną publikacją Ministerstwa Finansów.
 
 ---
 
-## Namespaces
+## Przestrzenie nazw
 
-| Prefix | URI |
+| Prefiks | URI |
 |---|---|
-| default | `http://crd.gov.pl/wzor/2023/06/29/12648/` |
+| domyślny | `http://crd.gov.pl/wzor/2023/06/29/12648/` |
 | `xsi` | `http://www.w3.org/2001/XMLSchema-instance` |
 
-The root `<Faktura>` element carries an `xsi:schemaLocation` pointing at the published XSD (`fa_2-1-0e.xsd`).
+Element główny `<Faktura>` zawiera atrybut `xsi:schemaLocation` wskazujący opublikowany XSD (`fa_2-1-0e.xsd`).
 
 ---
 
-## Document Structure
+## Struktura dokumentu
 
 ```
 Faktura
-├── Naglowek          (header)
-├── Podmiot1          (seller)
-├── Podmiot2          (buyer)
-└── Fa                (invoice body)
-    ├── FaWiersz ...  (one per line item)
-    ├── P_13_x / P_14_x   (VAT totals per rate)
-    ├── P_15          (total amount due, gross)
-    ├── Adnotacje     (mandatory flags)
-    └── Platnosc      (payment)
+├── Naglowek          (nagłówek)
+├── Podmiot1          (sprzedawca)
+├── Podmiot2          (nabywca)
+└── Fa                (treść faktury)
+    ├── FaWiersz ...  (jeden na pozycję)
+    ├── P_13_x / P_14_x   (sumy VAT wg stawki)
+    ├── P_15          (kwota należności ogółem, brutto)
+    ├── Adnotacje     (obowiązkowe znaczniki)
+    └── Platnosc      (płatność)
 ```
 
-### Naglowek (header)
+### Naglowek (nagłówek)
 
-| Element | Value | Notes |
+| Element | Wartość | Uwagi |
 |---|---|---|
-| `KodFormularza` | `FA` | attributes: `kodSystemowy="FA (2)"`, `wersjaSchemy="1-0E"` |
+| `KodFormularza` | `FA` | atrybuty: `kodSystemowy="FA (2)"`, `wersjaSchemy="1-0E"` |
 | `WariantFormularza` | `2` | |
-| `DataWytworzeniaFa` | ISO date-time | when the XML was produced, e.g. `2024-01-15T10:30:00` |
-| `SystemInfo` | free text | name of the issuing system |
+| `DataWytworzeniaFa` | data-czas ISO | moment wygenerowania XML, np. `2024-01-15T10:30:00` |
+| `SystemInfo` | tekst dowolny | nazwa systemu wystawiającego |
 
-### Podmiot1 / Podmiot2 (seller / buyer)
+### Podmiot1 / Podmiot2 (sprzedawca / nabywca)
 
-| Element | Notes |
+| Element | Uwagi |
 |---|---|
-| `DaneIdentyfikacyjne > NIP` | digits only — strip spaces and dashes |
-| `DaneIdentyfikacyjne > Nazwa` | legal name |
-| `Adres > KodKraju` | ISO country code, e.g. `PL` |
-| `Adres > AdresL1` | street + building/apartment number |
-| `Adres > AdresL2` | postal code + city |
-| `Rola` | `Sprzedawca` (seller) on Podmiot1, `Nabywca` (buyer) on Podmiot2 |
+| `DaneIdentyfikacyjne > NIP` | wyłącznie cyfry — usuń spacje i myślniki |
+| `DaneIdentyfikacyjne > Nazwa` | nazwa prawna |
+| `Adres > KodKraju` | kod kraju ISO, np. `PL` |
+| `Adres > AdresL1` | ulica + numer budynku/lokalu |
+| `Adres > AdresL2` | kod pocztowy + miejscowość |
+| `Rola` | `Sprzedawca` w Podmiot1, `Nabywca` w Podmiot2 |
 
-### Fa (invoice body) — top-level fields
+### Fa (treść faktury) — pola najwyższego poziomu
 
-| Element | Meaning |
+| Element | Znaczenie |
 |---|---|
-| `KodWaluty` | currency code, e.g. `PLN` |
-| `P_1` | issue date |
-| `P_1M` | sale date — include only when it differs from the issue date |
-| `P_2` | invoice number (must be unique; never reuse) |
-| `RodzajFaktury` | invoice type — see table below |
-| `P_15` | total amount due (gross) |
-| `Uwagi` | free-text notes (optional) |
+| `KodWaluty` | kod waluty, np. `PLN` |
+| `P_1` | data wystawienia |
+| `P_1M` | data sprzedaży — uwzględnij tylko wtedy, gdy różni się od daty wystawienia |
+| `P_2` | numer faktury (musi być unikalny; nigdy nie używaj ponownie) |
+| `RodzajFaktury` | rodzaj faktury — patrz tabela poniżej |
+| `P_15` | kwota należności ogółem (brutto) |
+| `Uwagi` | notatki w formie tekstu dowolnego (opcjonalnie) |
 
-### FaWiersz (line item)
+### FaWiersz (pozycja faktury)
 
-| Element | Meaning |
+| Element | Znaczenie |
 |---|---|
-| `NrWierszaFa` | row number (1-based, sequential) |
-| `UU_ID` | unique row identifier |
-| `P_6A` | PKWiU classification (optional) |
-| `P_7` | item name / description |
-| `P_7_Gtu` | GTU code `GTU_01`..`GTU_13` (optional) |
-| `P_8A` | unit of measure (`szt`, `godz`, `kg`, `usługa`, …) |
-| `P_8B` | quantity |
-| `P_9A` | unit net price |
-| `P_11` | line net value = quantity × unit net price |
-| `P_12` | VAT rate code — see table below |
+| `NrWierszaFa` | numer wiersza (od 1, kolejno) |
+| `UU_ID` | unikalny identyfikator wiersza |
+| `P_6A` | klasyfikacja PKWiU (opcjonalnie) |
+| `P_7` | nazwa / opis pozycji |
+| `P_7_Gtu` | kod GTU `GTU_01`..`GTU_13` (opcjonalnie) |
+| `P_8A` | jednostka miary (`szt`, `godz`, `kg`, `usługa`, …) |
+| `P_8B` | ilość |
+| `P_9A` | cena jednostkowa netto |
+| `P_11` | wartość netto wiersza = ilość × cena jednostkowa netto |
+| `P_12` | kod stawki VAT — patrz tabela poniżej |
 
-### Adnotacje (mandatory flags)
+### Adnotacje (obowiązkowe znaczniki)
 
-`Adnotacje` must be present. Each flag is `1` (applies) or `2` (does not apply). For a plain VAT invoice with no special schemes, set all to `2`:
+Element `Adnotacje` musi być obecny. Każdy znacznik przyjmuje wartość `1` (dotyczy) lub `2` (nie dotyczy). Dla zwykłej faktury VAT bez specjalnych procedur ustaw wszystkie na `2`:
 `P_16`, `P_17`, `P_18`, `P_18A`, `P_19`, `P_22`, `P_23`, `P_PMarzy`.
 
-### Platnosc (payment)
+### Platnosc (płatność)
 
-| Element | Meaning |
+| Element | Znaczenie |
 |---|---|
-| `FormaPlatnosci` | payment-method code — see table below |
-| `TerminPlatnosci` | payment due date |
+| `FormaPlatnosci` | kod formy płatności — patrz tabela poniżej |
+| `TerminPlatnosci` | termin płatności |
 
 ---
 
-## Code Tables
+## Tabele kodów
 
-### Invoice type (`RodzajFaktury`)
+### Rodzaj faktury (`RodzajFaktury`)
 
-| Code | Meaning |
+| Kod | Znaczenie |
 |---|---|
-| `VAT` | standard VAT invoice |
-| `KOR` | corrective invoice (korekta) |
-| `ZAL` | advance invoice (zaliczkowa) |
-| `ROZ` | settlement invoice (rozliczeniowa) |
+| `VAT` | standardowa faktura VAT |
+| `KOR` | faktura korygująca (korekta) |
+| `ZAL` | faktura zaliczkowa |
+| `ROZ` | faktura rozliczeniowa |
 
-### Payment method (`FormaPlatnosci`)
+### Forma płatności (`FormaPlatnosci`)
 
-| Code | Method |
+| Kod | Forma |
 |---|---|
-| `1` | cash (gotówka) |
-| `3` | card (karta) |
-| `5` | compensation (kompensata) |
-| `6` | bank transfer (przelew) |
+| `1` | gotówka |
+| `3` | karta |
+| `5` | kompensata |
+| `6` | przelew |
 
-### VAT rate (`P_12`) and VAT-summary suffix (`P_13_x` / `P_14_x`)
+### Stawka VAT (`P_12`) oraz sufiks podsumowania VAT (`P_13_x` / `P_14_x`)
 
-`P_13_x` holds the net total and `P_14_x` the VAT total for each rate. The `x` suffix groups amounts by rate. Confirm the suffix-to-rate mapping against the current XSD before relying on it.
+`P_13_x` przechowuje sumę netto, a `P_14_x` sumę VAT dla danej stawki. Sufiks `x` grupuje kwoty wg stawki. Przed poleganiem na nim potwierdź mapowanie sufiks–stawka z aktualnym XSD.
 
-| `P_12` value | Meaning | Summary suffix |
+| Wartość `P_12` | Znaczenie | Sufiks podsumowania |
 |---|---|---|
-| `23` | 23% standard | `_1` |
-| `8` | 8% reduced | `_2` |
-| `5` | 5% reduced | `_3` |
+| `23` | 23% standardowa | `_1` |
+| `8` | 8% obniżona | `_2` |
+| `5` | 5% obniżona | `_3` |
 | `0` | 0% | `_4` |
-| `oo` | reverse charge (odwrotne obciążenie) | `_5` |
-| `zw` | exempt (zwolniony) | `_6` |
-| `np` | not subject to VAT (nie podlega) | `_7` |
+| `oo` | odwrotne obciążenie | `_5` |
+| `zw` | zwolniony | `_6` |
+| `np` | nie podlega VAT | `_7` |
 
 ---
 
-## Amount Calculation Rules
+## Zasady obliczania kwot
 
-- **Line net value (`P_11`)** = quantity × unit net price, rounded to 2 decimals.
-- **Line VAT** = line net value × rate, rounded to 2 decimals. For `zw`, `np`, and `oo` the VAT amount is `0.00`.
-- **VAT summary** — sum net and VAT per rate into the matching `P_13_x` / `P_14_x`. Emit `P_14_x` only when the VAT total for that rate is greater than zero.
-- **Total due (`P_15`)** = total net + total VAT, rounded to 2 decimals.
-- Format all monetary values with exactly two decimal places.
+- **Wartość netto wiersza (`P_11`)** = ilość × cena jednostkowa netto, zaokrąglona do 2 miejsc po przecinku.
+- **VAT wiersza** = wartość netto wiersza × stawka, zaokrąglony do 2 miejsc po przecinku. Dla `zw`, `np` i `oo` kwota VAT wynosi `0.00`.
+- **Podsumowanie VAT** — zsumuj netto i VAT dla każdej stawki do odpowiednich `P_13_x` / `P_14_x`. Emituj `P_14_x` tylko wtedy, gdy suma VAT dla danej stawki jest większa od zera.
+- **Należność ogółem (`P_15`)** = suma netto + suma VAT, zaokrąglona do 2 miejsc po przecinku.
+- Wszystkie wartości pieniężne formatuj z dokładnie dwoma miejscami po przecinku.
 
 ---
 
-## Minimal Example
+## Minimalny przykład
 
 ```xml
 <?xml version='1.0' encoding='UTF-8'?>
@@ -194,7 +194,7 @@ Faktura
     <FaWiersz>
       <NrWierszaFa>1</NrWierszaFa>
       <UU_ID>1</UU_ID>
-      <P_7>Software development services</P_7>
+      <P_7>Usługi programistyczne</P_7>
       <P_8A>godz</P_8A>
       <P_8B>40.00</P_8B>
       <P_9A>250.00</P_9A>
@@ -218,17 +218,17 @@ Faktura
 
 ---
 
-## Checklist
+## Lista kontrolna
 
-- [ ] Root namespace and `xsi:schemaLocation` set to the FA(2) schema in use
-- [ ] Header `wersjaSchemy` and `DataWytworzeniaFa` match the current schema and issue moment
-- [ ] Both parties carry digits-only NIP, name, country code, and address lines
-- [ ] Every `FaWiersz` has sequential `NrWierszaFa`, unit, quantity, unit net price, computed `P_11`, and a valid `P_12`
-- [ ] `P_13_x` / `P_14_x` totals reconcile with the sum of the line items per rate
-- [ ] `P_15` equals total net + total VAT
-- [ ] `Adnotacje` present with all required flags
-- [ ] Validated against the official FA(2) XSD before submission
+- [ ] Przestrzeń nazw głównego elementu oraz `xsi:schemaLocation` ustawione na używany schemat FA(2)
+- [ ] Nagłówkowe `wersjaSchemy` i `DataWytworzeniaFa` zgodne z aktualnym schematem i momentem wystawienia
+- [ ] Obie strony mają NIP wyłącznie cyfrowy, nazwę, kod kraju i linie adresu
+- [ ] Każdy `FaWiersz` ma kolejny `NrWierszaFa`, jednostkę, ilość, cenę jednostkową netto, obliczone `P_11` oraz prawidłowe `P_12`
+- [ ] Sumy `P_13_x` / `P_14_x` są zgodne z sumą pozycji wg stawki
+- [ ] `P_15` równa się suma netto + suma VAT
+- [ ] `Adnotacje` obecne ze wszystkimi wymaganymi znacznikami
+- [ ] Zwalidowano względem oficjalnego XSD FA(2) przed wysyłką
 
 ---
 
-*Last updated: 2026-05-25 — verify all field codes, the schema version, and the VAT-summary suffix mapping against the current Ministry of Finance FA(2) XSD.*
+*Ostatnia aktualizacja: 2026-05-25 — zweryfikuj wszystkie kody pól, wersję schematu oraz mapowanie sufiksów podsumowania VAT z aktualnym XSD FA(2) Ministerstwa Finansów.*
