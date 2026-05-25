@@ -1,0 +1,25 @@
+{
+  "region": "czech",
+  "skills": [
+    {
+      "uuid": "94874fa6-e7b9-4156-8cce-d61cdc16bc14",
+      "name": "Czech B2B E-Invoicing Guide",
+      "description": "B2B and B2G e-invoicing obligations in the Czech Republic — ISDOC, PEPPOL, EN 16931, and preparation for the EU ViDA mandate",
+      "tags": [
+        "e-invoicing",
+        "czech republic",
+        "isdoc",
+        "peppol",
+        "b2b",
+        "b2g",
+        "en16931",
+        "vida",
+        "vat",
+        "dph",
+        "structured invoice",
+        "financni sprava"
+      ],
+      "file": "einvoicing/einvoicing-b2b-guide.md"
+    }
+  ]
+}
