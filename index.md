@@ -30,6 +30,8 @@ Each `.md` file is a self-contained conversion recipe: the input data required, 
 
 | Category | Skill | Description |
 |---|---|---|
+| [information-returns](us/information-returns/) | [build-1099-iris-csv](us/information-returns/build-1099-iris-csv.md) | Convert payee payment data into an IRIS-ready 1099 e-file — Taxpayer Portal CSV or A2A XML, field mapping, the 10-return threshold, deadlines, and a worked 1099-NEC example |
+| [payroll](us/payroll/) | [build-w2-efw2](us/payroll/build-w2-efw2.md) | Convert annual payroll data into the SSA EFW2 512-byte fixed-width file (Publication 42-007) for Business Services Online — record sequence, W-2 box mapping, and reconciliation rules |
 | [foia](us/foia/) | [foia-request-guide](us/foia/foia-request-guide.md) | Filing and managing federal FOIA requests — agency identification, request drafting, fee waivers, exemptions, appeals, and litigation |
 
 ---
