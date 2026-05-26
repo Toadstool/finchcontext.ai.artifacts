@@ -3,8 +3,8 @@
   "skills": [
     {
       "uuid": "e2589a4f-ce85-4714-9943-ad419c48b52e",
-      "name": "Generate XRechnung (EN 16931) Invoice XML",
-      "description": "Convert ordinary invoice data into an EN 16931-compliant XRechnung in UN/CEFACT CII (CrossIndustryInvoice) form — namespaces, BT-mapped field paths, VAT category codes, totals calculation rules, and a worked example ready for KoSIT validation and B2G/B2B submission",
+      "name": "XRechnung-Rechnungs-XML (EN 16931) erzeugen",
+      "description": "Konvertieren Sie gewöhnliche Rechnungsdaten in eine EN-16931-konforme XRechnung im UN/CEFACT-CII-Format (CrossIndustryInvoice) — Namensräume, BT-zugeordnete Feldpfade, Umsatzsteuer-Kategoriecodes, Regeln zur Summenberechnung und ein durchgearbeitetes Beispiel, bereit für die KoSIT-Validierung und die B2G-/B2B-Übermittlung",
       "tags": [
         "e-invoicing",
         "e-rechnung",

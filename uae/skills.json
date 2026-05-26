@@ -3,8 +3,8 @@
   "skills": [
     {
       "uuid": "25aedaee-2bb4-4cb6-b7b1-a49cb18df0b8",
-      "name": "Generate PINT AE Invoice XML (5-corner)",
-      "description": "Convert ordinary invoice data into a PINT AE (Peppol, UBL 2.1) invoice XML for the UAE 5-corner (DCTCE) model — customization identifier, TRN handling, VAT category codes, calculation rules, and a worked example ready for schematron validation and routing via an Accredited Service Provider to the FTA",
+      "name": "إنشاء ملف XML لفاتورة PINT AE (نموذج الزوايا الخمس)",
+      "description": "حوّل بيانات الفاتورة العادية إلى ملف XML لفاتورة PINT AE (Peppol، UBL 2.1) وفق نموذج الزوايا الخمس (DCTCE) في الإمارات — معرّف التخصيص، ومعالجة رقم التسجيل الضريبي (TRN)، ورموز فئات ضريبة القيمة المضافة، وقواعد الحساب، ومثال متكامل جاهز للتحقّق عبر Schematron والتوجيه إلى الهيئة الاتحادية للضرائب (FTA) عبر مزوّد خدمة معتمد",
       "tags": [
         "e-invoicing",
         "uae",
