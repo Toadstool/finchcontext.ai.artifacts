@@ -3,8 +3,8 @@
   "skills": [
     {
       "uuid": "1a950c8c-7be3-4419-8187-b7dd49cadf2f",
-      "name": "Generate EN 16931 UBL Invoice XML (Peppol / IS EFA)",
-      "description": "Convert ordinary invoice data into a valid EN 16931 UBL 2.1 invoice (Peppol BIS Billing 3.0) for Slovak B2G submission to IS EFA and B2B exchange over Peppol — customization/profile identifiers, party/line/tax mapping, VAT category codes, calculation rules, and a worked example ready for schematron validation",
+      "name": "Generovať faktúru EN 16931 UBL vo formáte XML (Peppol / IS EFA)",
+      "description": "Preveďte bežné fakturačné údaje na platnú faktúru EN 16931 UBL 2.1 (Peppol BIS Billing 3.0) pre slovenské B2G podanie do IS EFA a B2B výmenu cez Peppol — identifikátory customization/profile, mapovanie strán/riadkov/daní, kódy kategórií DPH, pravidlá výpočtu a vyriešený príklad pripravený na schematronovú validáciu",
       "tags": [
         "e-invoicing",
         "slovakia",

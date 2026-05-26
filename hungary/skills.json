@@ -3,8 +3,8 @@
   "skills": [
     {
       "uuid": "3a9f96a7-e727-4d24-b1a3-7cce46acebf3",
-      "name": "Build NAV Online Számla invoiceData XML (OSA 3.0)",
-      "description": "Convert ordinary invoice data into the NAV Online Invoice 3.0 invoiceData XML reported to NAV via the Online Számla system — namespaces, tax-number splitting (taxpayerId/vatCode/countyCode), line and summary mapping, decimal-fraction VAT rates, calculation rules, and a worked example ready to validate, base64-encode, and report",
+      "name": "NAV Online Számla invoiceData XML létrehozása (OSA 3.0)",
+      "description": "Alakítsa át a szokásos számlaadatokat a NAV Online Számla rendszerén keresztül a NAV-hoz beküldött NAV Online Invoice 3.0 invoiceData XML-lé — névterek, az adószám felbontása (taxpayerId/vatCode/countyCode), tétel- és összegzésleképezés, tizedes tört áfakulcsok, számítási szabályok és egy kidolgozott példa, amely készen áll a validálásra, base64-kódolásra és beküldésre",
       "tags": [
         "online szamla",
         "real-time invoice reporting",

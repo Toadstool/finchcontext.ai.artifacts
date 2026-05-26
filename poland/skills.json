@@ -3,8 +3,8 @@
   "skills": [
     {
       "uuid": "b30d20b9-3817-423e-9708-06ccbe3a774b",
-      "name": "Convert an Invoice into KSeF FA(2) XML",
-      "description": "Convert a source invoice (PDF, CSV, or JSON) into upload-ready KSeF FA(2) XML — a step-by-step procedure that extracts data from the source (incl. PDF text/OCR), normalizes it (NIP, dates, amounts), maps source fields to FA(2) elements, recomputes totals, emits the XML, and validates it; with code tables and an end-to-end PDF-in / XML-out example",
+      "name": "Konwersja faktury do formatu XML KSeF FA(2)",
+      "description": "Przekształć fakturę źródłową (PDF, CSV lub JSON) w gotowy do przesłania plik XML KSeF FA(2) — procedura krok po kroku, która wyodrębnia dane ze źródła (w tym tekst PDF/OCR), normalizuje je (NIP, daty, kwoty), mapuje pola źródłowe na elementy FA(2), przelicza sumy, generuje XML i waliduje go; z tabelami kodów oraz kompletnym przykładem od PDF na wejściu po XML na wyjściu",
       "tags": [
         "ksef",
         "e-fakturowanie",
