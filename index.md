@@ -22,7 +22,7 @@ Each `.md` file is a self-contained conversion recipe: the input data required, 
 
 | Category | Skill | Description |
 |---|---|---|
-| [ksef](poland/ksef/) | [generate-ksef-fa2-xml](poland/ksef/generate-ksef-fa2-xml.md) | Convert invoice data into a valid KSeF FA(2) structured-invoice XML — field mapping, code tables, amount rules, and a worked example ready to validate and send to KSeF |
+| [ksef](poland/ksef/) | [generate-ksef-fa2-xml](poland/ksef/generate-ksef-fa2-xml.md) | Convert a source invoice (PDF/CSV/JSON) into upload-ready KSeF FA(2) XML — extraction (incl. PDF), normalization, source→FA(2) mapping, total recomputation, and an end-to-end PDF-in/XML-out example |
 
 ---
 
