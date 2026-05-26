@@ -3,23 +3,23 @@
   "skills": [
     {
       "uuid": "94874fa6-e7b9-4156-8cce-d61cdc16bc14",
-      "name": "Czech B2B E-Invoicing Guide",
-      "description": "B2B and B2G e-invoicing obligations in the Czech Republic — ISDOC, PEPPOL, EN 16931, and preparation for the EU ViDA mandate",
+      "name": "Generate ISDOC Invoice XML",
+      "description": "Convert ordinary invoice data into a valid Czech ISDOC 6.0.1 invoice XML — namespace and document structure, party/line/tax field mapping, IČO and DIČ handling, amount calculation rules, and a worked example ready to validate against the ISDOC XSD and exchange domestically",
       "tags": [
         "e-invoicing",
         "czech republic",
         "isdoc",
-        "peppol",
-        "b2b",
-        "b2g",
-        "en16931",
-        "vida",
-        "vat",
         "dph",
+        "vat",
+        "generate",
+        "convert",
+        "xml",
         "structured invoice",
-        "financni sprava"
+        "financni sprava",
+        "ico",
+        "dic"
       ],
-      "file": "einvoicing/einvoicing-b2b-guide.md"
+      "file": "einvoicing/generate-isdoc-xml.md"
     }
   ]
 }

@@ -3,8 +3,8 @@
   "skills": [
     {
       "uuid": "3a9f96a7-e727-4d24-b1a3-7cce46acebf3",
-      "name": "Hungary Online Invoice Reporting (Online Számla) Guide",
-      "description": "Hungary's mandatory real-time invoice data reporting to NAV via the Online Számla system — registration, the XML data schema, technical user setup, reporting deadlines, and penalties",
+      "name": "Build NAV Online Számla invoiceData XML (OSA 3.0)",
+      "description": "Convert ordinary invoice data into the NAV Online Invoice 3.0 invoiceData XML reported to NAV via the Online Számla system — namespaces, tax-number splitting (taxpayerId/vatCode/countyCode), line and summary mapping, decimal-fraction VAT rates, calculation rules, and a worked example ready to validate, base64-encode, and report",
       "tags": [
         "online szamla",
         "real-time invoice reporting",
@@ -15,11 +15,11 @@
         "vat",
         "afa",
         "xml",
-        "invoice data",
-        "technical user",
-        "compliance"
+        "invoicedata",
+        "build",
+        "osa 3.0"
       ],
-      "file": "online-szamla/online-invoice-reporting-guide.md"
+      "file": "online-szamla/build-nav-online-invoice-xml.md"
     }
   ]
 }

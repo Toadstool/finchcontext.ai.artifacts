@@ -1,6 +1,6 @@
 # Skills Repository Index
 
-Regional knowledge base of business skills, organized by geography and topic category.
+Regional library of **actionable** regulatory/finance skills, organized by geography and topic category. Each skill *does something* — it converts ordinary invoice or return data into the exact structured format (XML/JSON) the local tax authority or e-invoicing system expects.
 
 ---
 
@@ -12,7 +12,7 @@ Regional knowledge base of business skills, organized by geography and topic cat
     <skill-name>.md
 ```
 
-Each `.md` file contains the full definition of one skill: context, step-by-step guidance, common issues, and a compliance or action checklist.
+Each `.md` file is a self-contained conversion recipe: the input data required, target namespaces/identifiers, field-level mapping, code tables, calculation rules, a complete worked example, and a validation checklist.
 
 ---
 
@@ -22,8 +22,7 @@ Each `.md` file contains the full definition of one skill: context, step-by-step
 
 | Category | Skill | Description |
 |---|---|---|
-| [ksef](poland/ksef/) | [ksef-integration-guide](poland/ksef/ksef-integration-guide.md) | Integracja z ogólnopolską platformą e-fakturowania (Krajowy System e-Faktur) — autoryzacja, schemat XML FA(2), korzystanie z API oraz lista kontrolna zgodności |
-| [ksef](poland/ksef/) | [fa2-xml-reference](poland/ksef/fa2-xml-reference.md) | Dokumentacja na poziomie pól dla XML faktury ustrukturyzowanej KSeF FA(2) — struktura elementów, tabele kodów (VAT, płatność, rodzaj faktury), zasady obliczania kwot oraz gotowy przykład |
+| [ksef](poland/ksef/) | [generate-ksef-fa2-xml](poland/ksef/generate-ksef-fa2-xml.md) | Convert invoice data into a valid KSeF FA(2) structured-invoice XML — field mapping, code tables, amount rules, and a worked example ready to validate and send to KSeF |
 
 ---
 
@@ -39,7 +38,7 @@ Each `.md` file contains the full definition of one skill: context, step-by-step
 
 | Category | Skill | Description |
 |---|---|---|
-| [einvoicing](czech/einvoicing/) | [einvoicing-b2b-guide](czech/einvoicing/einvoicing-b2b-guide.md) | B2B and B2G e-invoicing obligations in the Czech Republic — ISDOC, PEPPOL, EN 16931, and preparation for the EU ViDA mandate |
+| [einvoicing](czech/einvoicing/) | [generate-isdoc-xml](czech/einvoicing/generate-isdoc-xml.md) | Convert invoice data into a valid Czech ISDOC 6.0.1 invoice XML — party/line/tax mapping, IČO/DIČ handling, calculation rules, and a worked example |
 
 ---
 
@@ -47,7 +46,7 @@ Each `.md` file contains the full definition of one skill: context, step-by-step
 
 | Category | Skill | Description |
 |---|---|---|
-| [einvoicing](slovakia/einvoicing/) | [einvoicing-b2b-guide](slovakia/einvoicing/einvoicing-b2b-guide.md) | B2B and B2G e-invoicing in Slovakia — IS EVO platform, PEPPOL network integration, and preparation for future mandatory B2B e-invoicing |
+| [einvoicing](slovakia/einvoicing/) | [generate-en16931-ubl-xml](slovakia/einvoicing/generate-en16931-ubl-xml.md) | Convert invoice data into an EN 16931 UBL 2.1 invoice (Peppol BIS Billing 3.0) for IS EFA / Peppol — identifiers, party/line/tax mapping, calculation rules, and a worked example |
 
 ---
 
@@ -55,7 +54,7 @@ Each `.md` file contains the full definition of one skill: context, step-by-step
 
 | Category | Skill | Description |
 |---|---|---|
-| [mtd](uk/mtd/) | [making-tax-digital-vat-guide](uk/mtd/making-tax-digital-vat-guide.md) | Complying with HMRC Making Tax Digital (MTD) for VAT — digital record keeping, MTD-compatible software, digital links, VAT return submission via API, and penalties |
+| [mtd](uk/mtd/) | [build-mtd-vat-return-json](uk/mtd/build-mtd-vat-return-json.md) | Convert the nine VAT-return box figures into the JSON body for HMRC's MTD VAT API — field mapping, computed boxes, decimal rules, periodKey/finalised handling, and a worked example |
 
 ---
 
@@ -63,7 +62,7 @@ Each `.md` file contains the full definition of one skill: context, step-by-step
 
 | Category | Skill | Description |
 |---|---|---|
-| [einvoicing](germany/einvoicing/) | [einvoicing-b2b-guide](germany/einvoicing/einvoicing-b2b-guide.md) | Mandatory B2B e-invoicing in Germany — the phased rollout from 2025, EN 16931 formats (XRechnung and ZUGFeRD), receiving obligations, and system preparation |
+| [einvoicing](germany/einvoicing/) | [generate-xrechnung-xml](germany/einvoicing/generate-xrechnung-xml.md) | Convert invoice data into an EN 16931 XRechnung (UN/CEFACT CII) XML — BT-mapped fields, VAT category codes, totals rules, and a worked example ready for KoSIT validation |
 
 ---
 
@@ -71,7 +70,7 @@ Each `.md` file contains the full definition of one skill: context, step-by-step
 
 | Category | Skill | Description |
 |---|---|---|
-| [einvoicing](france/einvoicing/) | [einvoicing-b2b-guide](france/einvoicing/einvoicing-b2b-guide.md) | France's mandatory e-invoicing and e-reporting reform — the 2026–2027 rollout, Partner Dematerialisation Platforms (PDP), Factur-X, and e-reporting |
+| [einvoicing](france/einvoicing/) | [generate-facturx-xml](france/einvoicing/generate-facturx-xml.md) | Convert invoice data into the Factur-X (UN/CEFACT CII) XML payload — profile identifiers, SIREN/SIRET and VAT mapping, totals rules, and a worked example ready for EN 16931 validation and PDP routing |
 
 ---
 
@@ -79,7 +78,7 @@ Each `.md` file contains the full definition of one skill: context, step-by-step
 
 | Category | Skill | Description |
 |---|---|---|
-| [qualified-invoice](japan/qualified-invoice/) | [qualified-invoice-system-guide](japan/qualified-invoice/qualified-invoice-system-guide.md) | Japan's Qualified Invoice System (インボイス制度) for consumption tax — issuer registration, mandatory invoice fields, input tax credit rules, and JP PINT / Peppol |
+| [qualified-invoice](japan/qualified-invoice/) | [generate-jp-pint-invoice-xml](japan/qualified-invoice/generate-jp-pint-invoice-xml.md) | Convert invoice data into a JP PINT (Peppol/UBL) qualified-invoice XML — registration number (T+13), 10%/8% per-rate subtotals, zero-decimal JPY rules, and a worked example |
 
 ---
 
@@ -87,7 +86,7 @@ Each `.md` file contains the full definition of one skill: context, step-by-step
 
 | Category | Skill | Description |
 |---|---|---|
-| [einvoicing](uae/einvoicing/) | [einvoicing-guide](uae/einvoicing/einvoicing-guide.md) | The UAE's e-invoicing programme — the Peppol-based 5-corner (DCTCE) model, Accredited Service Providers, PINT AE format, and the phased rollout |
+| [einvoicing](uae/einvoicing/) | [generate-pint-ae-invoice-xml](uae/einvoicing/generate-pint-ae-invoice-xml.md) | Convert invoice data into a PINT AE (Peppol/UBL) invoice XML for the 5-corner (DCTCE) model — TRN handling, VAT category codes, calculation rules, and a worked example |
 
 ---
 
@@ -95,7 +94,7 @@ Each `.md` file contains the full definition of one skill: context, step-by-step
 
 | Category | Skill | Description |
 |---|---|---|
-| [online-szamla](hungary/online-szamla/) | [online-invoice-reporting-guide](hungary/online-szamla/online-invoice-reporting-guide.md) | Hungary's mandatory real-time invoice data reporting to NAV via Online Számla — registration, the XML schema, technical user setup, deadlines, and penalties |
+| [online-szamla](hungary/online-szamla/) | [build-nav-online-invoice-xml](hungary/online-szamla/build-nav-online-invoice-xml.md) | Convert invoice data into the NAV Online Invoice 3.0 invoiceData XML — tax-number splitting, line/summary mapping, decimal-fraction VAT rates, and a worked example ready to base64-encode and report |
 
 ---
 
@@ -108,4 +107,4 @@ Each `.md` file contains the full definition of one skill: context, step-by-step
 
 ---
 
-*Last updated: 2026-05-25*
+*Last updated: 2026-05-26*

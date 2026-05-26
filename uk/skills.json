@@ -3,8 +3,8 @@
   "skills": [
     {
       "uuid": "0af5ece9-8e36-4b2c-bfae-cc105debcbbe",
-      "name": "UK Making Tax Digital for VAT Guide",
-      "description": "Complying with HMRC Making Tax Digital (MTD) for VAT — digital record keeping, MTD-compatible software, digital links, VAT return submission via API, and penalties for non-compliance",
+      "name": "Build MTD VAT Return JSON (HMRC API)",
+      "description": "Convert the nine VAT-return box figures into the JSON body for HMRC's Making Tax Digital VAT API (POST /organisations/vat/{vrn}/returns) — field mapping, computed boxes (totalVatDue, netVatDue), decimal/whole-pound rules, periodKey and finalised handling, and a worked example",
       "tags": [
         "making tax digital",
         "mtd",
@@ -12,14 +12,14 @@
         "hmrc",
         "united kingdom",
         "uk",
-        "digital records",
-        "digital links",
         "vat return",
         "api",
-        "bridging software",
-        "compliance"
+        "json",
+        "build",
+        "convert",
+        "period key"
       ],
-      "file": "mtd/making-tax-digital-vat-guide.md"
+      "file": "mtd/build-mtd-vat-return-json.md"
     }
   ]
 }

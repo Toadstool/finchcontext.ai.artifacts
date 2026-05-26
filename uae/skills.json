@@ -3,8 +3,8 @@
   "skills": [
     {
       "uuid": "25aedaee-2bb4-4cb6-b7b1-a49cb18df0b8",
-      "name": "UAE E-Invoicing Programme Guide",
-      "description": "The UAE's e-invoicing programme — the Peppol-based 5-corner (DCTCE) model, Accredited Service Providers, PINT AE format, the phased rollout, and how VAT-registered businesses should prepare",
+      "name": "Generate PINT AE Invoice XML (5-corner)",
+      "description": "Convert ordinary invoice data into a PINT AE (Peppol, UBL 2.1) invoice XML for the UAE 5-corner (DCTCE) model — customization identifier, TRN handling, VAT category codes, calculation rules, and a worked example ready for schematron validation and routing via an Accredited Service Provider to the FTA",
       "tags": [
         "e-invoicing",
         "uae",
@@ -14,12 +14,12 @@
         "dctce",
         "fta",
         "vat",
-        "ministry of finance",
-        "accredited service provider",
-        "5-corner model",
-        "b2b"
+        "ubl",
+        "generate",
+        "convert",
+        "xml"
       ],
-      "file": "einvoicing/einvoicing-guide.md"
+      "file": "einvoicing/generate-pint-ae-invoice-xml.md"
     }
   ]
 }
