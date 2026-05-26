@@ -3,42 +3,22 @@
   "skills": [
     {
       "uuid": "b30d20b9-3817-423e-9708-06ccbe3a774b",
-      "name": "Przewodnik integracji z KSeF",
-      "description": "Integracja z ogólnopolską platformą e-fakturowania (Krajowy System e-Faktur) — autoryzacja, schemat XML FA(2), korzystanie z API oraz lista kontrolna zgodności dla firm zarejestrowanych jako podatnicy VAT",
+      "name": "Generate KSeF FA(2) Invoice XML",
+      "description": "Convert ordinary invoice data into a valid KSeF FA(2) structured-invoice XML — namespaces, field-level mapping, code tables (invoice type, payment, VAT), amount calculation rules, and a worked example ready to validate against the official XSD and send to KSeF",
       "tags": [
         "ksef",
         "e-fakturowanie",
         "polska",
         "vat",
-        "api",
-        "b2b",
-        "faktura ustrukturyzowana",
         "fa2",
-        "ministerstwo finansów",
-        "krajowy system e-faktur",
-        "xml",
-        "token autoryzacyjny"
-      ],
-      "file": "ksef/ksef-integration-guide.md"
-    },
-    {
-      "uuid": "89e70a9c-d041-4458-830c-f10e03f63c9c",
-      "name": "Dokumentacja XML KSeF FA(2)",
-      "description": "Dokumentacja na poziomie pól dla XML faktury ustrukturyzowanej KSeF FA(2) — struktura elementów, tabele kodów (VAT, płatność, rodzaj faktury), zasady obliczania kwot oraz gotowy przykład",
-      "tags": [
-        "ksef",
-        "fa2",
-        "xml",
-        "schemat",
-        "polska",
-        "vat",
-        "faktura",
-        "xsd",
         "faktura ustrukturyzowana",
-        "ministerstwo finansów",
-        "tabele kodów"
+        "xml",
+        "generate",
+        "convert",
+        "ministerstwo finansow",
+        "krajowy system e-faktur"
       ],
-      "file": "ksef/fa2-xml-reference.md"
+      "file": "ksef/generate-ksef-fa2-xml.md"
     }
   ]
 }

@@ -20,6 +20,46 @@
         "ogis"
       ],
       "file": "foia/foia-request-guide.md"
+    },
+    {
+      "uuid": "f1c0a2d4-5b6e-4a3c-9d8f-2e7b1c0a4d59",
+      "name": "Build IRS 1099 E-File (IRIS CSV / A2A XML)",
+      "description": "Convert payee payment data into an IRIS-ready information-return file for the 1099 series — the IRIS Taxpayer Portal CSV (≤250/file) or A2A XML, the 10-return e-file threshold, issuer/recipient/amount/state field mapping, deadlines, and a worked 1099-NEC example (FIRE/Publication 1220 retires after TY2026)",
+      "tags": [
+        "1099",
+        "1099-nec",
+        "iris",
+        "information returns",
+        "irs",
+        "usa",
+        "e-file",
+        "csv",
+        "a2a",
+        "tax",
+        "convert",
+        "publication 1220"
+      ],
+      "file": "information-returns/build-1099-iris-csv.md"
+    },
+    {
+      "uuid": "a3e9b7c1-2d4f-4e6a-8b1c-9f0d3a5e7c28",
+      "name": "Build SSA W-2 EFW2 File (Publication 42-007)",
+      "description": "Convert annual payroll data into the EFW2 512-byte fixed-width file for SSA Business Services Online — record sequence (RA/RE/RW/RO/RS/RT/RU/RF), key W-2 box mapping, cents-formatting and reconciliation rules, deadlines, and a worked example",
+      "tags": [
+        "w-2",
+        "efw2",
+        "ssa",
+        "publication 42-007",
+        "payroll",
+        "usa",
+        "e-file",
+        "fixed-width",
+        "business services online",
+        "tax",
+        "convert",
+        "wage statement"
+      ],
+      "file": "payroll/build-w2-efw2.md"
     }
   ]
 }

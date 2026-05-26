@@ -3,23 +3,23 @@
   "skills": [
     {
       "uuid": "1a950c8c-7be3-4419-8187-b7dd49cadf2f",
-      "name": "Slovak B2B E-Invoicing Guide",
-      "description": "B2B and B2G e-invoicing in Slovakia — IS EVO platform, PEPPOL network integration, and preparation for future mandatory B2B e-invoicing",
+      "name": "Generate EN 16931 UBL Invoice XML (Peppol / IS EFA)",
+      "description": "Convert ordinary invoice data into a valid EN 16931 UBL 2.1 invoice (Peppol BIS Billing 3.0) for Slovak B2G submission to IS EFA and B2B exchange over Peppol — customization/profile identifiers, party/line/tax mapping, VAT category codes, calculation rules, and a worked example ready for schematron validation",
       "tags": [
         "e-invoicing",
         "slovakia",
         "peppol",
-        "b2b",
-        "b2g",
-        "is evo",
+        "ubl",
         "en16931",
-        "vida",
+        "is efa",
         "vat",
         "dph",
-        "structured invoice",
+        "generate",
+        "convert",
+        "xml",
         "financna sprava"
       ],
-      "file": "einvoicing/einvoicing-b2b-guide.md"
+      "file": "einvoicing/generate-en16931-ubl-xml.md"
     }
   ]
 }

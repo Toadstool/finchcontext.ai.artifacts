@@ -3,23 +3,23 @@
   "skills": [
     {
       "uuid": "527fc511-da99-4084-8aa2-e7a3537393a9",
-      "name": "Japan Qualified Invoice System Guide",
-      "description": "Japan's Qualified Invoice System (インボイス制度) for consumption tax — registering as a qualified invoice issuer, mandatory invoice fields, input tax credit rules, and digital invoicing via the JP PINT / Peppol standard",
+      "name": "Generate JP PINT Invoice XML (Qualified Invoice)",
+      "description": "Convert ordinary invoice data into a JP PINT (Peppol, UBL 2.1) qualified-invoice XML for the consumption-tax input-credit system — customization identifier, issuer registration number (T+13 digits), 10%/8% per-rate tax subtotals, zero-decimal JPY rules, and a worked example ready for schematron validation",
       "tags": [
         "qualified invoice",
-        "invoice system",
         "インボイス制度",
         "japan",
         "consumption tax",
-        "shohizei",
         "jct",
-        "input tax credit",
         "jp pint",
         "peppol",
-        "nta",
+        "ubl",
+        "generate",
+        "convert",
+        "xml",
         "registration number"
       ],
-      "file": "qualified-invoice/qualified-invoice-system-guide.md"
+      "file": "qualified-invoice/generate-jp-pint-invoice-xml.md"
     }
   ]
 }

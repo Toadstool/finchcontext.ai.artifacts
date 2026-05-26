@@ -3,23 +3,23 @@
   "skills": [
     {
       "uuid": "4eaac6af-d523-4c96-9090-7579a3af758a",
-      "name": "French E-Invoicing Reform Guide",
-      "description": "France's mandatory e-invoicing and e-reporting reform — the phased 2026–2027 rollout, Partner Dematerialisation Platforms (PDP), Factur-X format, e-reporting of transaction data, and how to prepare",
+      "name": "Generate Factur-X (EN 16931) Invoice XML",
+      "description": "Convert ordinary invoice data into the UN/CEFACT CII XML payload embedded as factur-x.xml in a Factur-X PDF/A-3 — profile/specification identifiers, SIREN/SIRET and VAT mapping, VAT category codes, totals calculation rules, and a worked example ready for EN 16931 validation and PDP routing",
       "tags": [
         "e-invoicing",
         "facturation electronique",
         "france",
-        "pdp",
         "factur-x",
-        "chorus pro",
-        "e-reporting",
-        "b2b",
-        "tva",
-        "vat",
+        "cii",
         "en16931",
+        "pdp",
+        "tva",
+        "generate",
+        "convert",
+        "xml",
         "dgfip"
       ],
-      "file": "einvoicing/einvoicing-b2b-guide.md"
+      "file": "einvoicing/generate-facturx-xml.md"
     }
   ]
 }
