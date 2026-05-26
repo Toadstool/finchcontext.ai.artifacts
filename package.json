@@ -1,0 +1,13 @@
+{
+  "name": "finchcontext-skills",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Regional skills library + static HTML site generator for SEO indexing.",
+  "scripts": {
+    "build": "node build.mjs"
+  },
+  "dependencies": {
+    "marked": "^12.0.2"
+  }
+}
