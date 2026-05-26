@@ -3,8 +3,8 @@
   "skills": [
     {
       "uuid": "b30d20b9-3817-423e-9708-06ccbe3a774b",
-      "name": "Generate KSeF FA(2) Invoice XML",
-      "description": "Convert ordinary invoice data into a valid KSeF FA(2) structured-invoice XML — namespaces, field-level mapping, code tables (invoice type, payment, VAT), amount calculation rules, and a worked example ready to validate against the official XSD and send to KSeF",
+      "name": "Convert an Invoice into KSeF FA(2) XML",
+      "description": "Convert a source invoice (PDF, CSV, or JSON) into upload-ready KSeF FA(2) XML — a step-by-step procedure that extracts data from the source (incl. PDF text/OCR), normalizes it (NIP, dates, amounts), maps source fields to FA(2) elements, recomputes totals, emits the XML, and validates it; with code tables and an end-to-end PDF-in / XML-out example",
       "tags": [
         "ksef",
         "e-fakturowanie",
