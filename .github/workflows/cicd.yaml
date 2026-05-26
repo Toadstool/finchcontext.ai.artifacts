@@ -92,16 +92,16 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - name: Prepare skill folders for deployment
-        run: |
-          mkdir -p ./deploy
-          for dir in */; do
-            region="${dir%/}"
-            if [ -f "${region}/skills.json" ]; then
-              cp -r "${region}" "./deploy/${region}"
-              echo "Staged: ${region}"
-            fi
-          done
+      - name: Use Node.js 20
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Build static skill pages
+        run: npm run build
 
       - name: Deploy to home.pl (FTP)
         uses: SamKirkland/FTP-Deploy-Action@v4.3.4
@@ -109,5 +109,5 @@ jobs:
           server: ${{ secrets.FTP_SERVER }}
           username: ${{ secrets.FTP_USERNAME }}
           password: ${{ secrets.FTP_PASSWORD }}
-          local-dir: ./deploy/
+          local-dir: ./dist/
           server-dir: /public_html/skills/
