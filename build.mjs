@@ -81,18 +81,66 @@ function pageTemplate({ title, description, keywords, canonical, region, regionN
 ${JSON.stringify(
   {
     "@context": "https://schema.org",
-    "@type": "TechArticle",
-    headline: title,
-    description,
-    keywords,
-    inLanguage: "en",
-    url: canonical,
-    publisher: {
-      "@type": "Organization",
-      name: "FinchContext",
-      url: `${SITE}/`,
-      logo: `${SITE}/finch-logo.png`,
-    },
+    "@graph": [
+      {
+        "@type": "TechArticle",
+        "@id": `${canonical}#article`,
+        headline: title,
+        description,
+        keywords,
+        inLanguage: "en",
+        url: canonical,
+        datePublished: TODAY,
+        dateModified: TODAY,
+        image: `${SITE}/finch-logo.png`,
+        author: {
+          "@type": "Organization",
+          name: "FinchContext",
+          url: `${SITE}/`,
+          "@id": `${SITE}/#organization`,
+        },
+        publisher: {
+          "@type": "Organization",
+          name: "FinchContext",
+          url: `${SITE}/`,
+          logo: {
+            "@type": "ImageObject",
+            url: `${SITE}/finch-logo.png`,
+          },
+          "@id": `${SITE}/#organization`,
+        },
+      },
+      {
+        "@type": "SoftwareApplication",
+        "@id": `${canonical}#app`,
+        name: title,
+        description,
+        keywords,
+        url: canonical,
+        applicationCategory: "BusinessApplication",
+        operatingSystem: "Web",
+        offers: {
+          "@type": "Offer",
+          price: "0",
+          priceCurrency: "USD",
+        },
+        provider: {
+          "@type": "Organization",
+          name: "FinchContext",
+          "@id": `${SITE}/#organization`,
+        },
+      },
+      {
+        "@type": "BreadcrumbList",
+        "@id": `${canonical}#breadcrumb`,
+        itemListElement: [
+          { "@type": "ListItem", position: 1, name: "Home",   item: `${SITE}/`  },
+          { "@type": "ListItem", position: 2, name: "Skills", item: `${BASE}/`  },
+          { "@type": "ListItem", position: 3, name: regionName, item: `${BASE}/#${region}` },
+          { "@type": "ListItem", position: 4, name: title,    item: canonical   },
+        ],
+      },
+    ],
   },
   null,
   2
@@ -191,6 +239,59 @@ ${g.skills
     <meta property="og:title" content="AI Skills Library — FinchContext" />
     <meta property="og:url" content="${BASE}/" />
     <meta property="og:image" content="${SITE}/finch-logo.png" />
+    <meta name="twitter:card" content="summary" />
+    <script type="application/ld+json">
+${JSON.stringify(
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "CollectionPage",
+        "@id": `${BASE}/#collection`,
+        name: "AI Skills Library — FinchContext",
+        description: `Browse ${totalSkills} ready-to-use AI skills for regulatory, tax, and e-invoicing workflows across ${groups.length} regions.`,
+        url: `${BASE}/`,
+        image: `${SITE}/finch-logo.png`,
+        publisher: {
+          "@type": "Organization",
+          name: "FinchContext",
+          "@id": `${SITE}/#organization`,
+        },
+      },
+      {
+        "@type": "ItemList",
+        "@id": `${BASE}/#list`,
+        name: "AI Skills Library",
+        url: `${BASE}/`,
+        numberOfItems: totalSkills,
+        itemListElement: groups.flatMap((g) => g.skills).map((s, i) => ({
+            "@type": "ListItem",
+            position: i + 1,
+            item: {
+              "@type": "SoftwareApplication",
+              name: s.name,
+              description: s.description,
+              url: `${BASE}/${s.htmlPath}`,
+              applicationCategory: "BusinessApplication",
+              operatingSystem: "Web",
+              offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
+            },
+          })),
+      },
+      {
+        "@type": "BreadcrumbList",
+        "@id": `${BASE}/#breadcrumb`,
+        itemListElement: [
+          { "@type": "ListItem", position: 1, name: "Home",   item: `${SITE}/` },
+          { "@type": "ListItem", position: 2, name: "Skills", item: `${BASE}/` },
+        ],
+      },
+    ],
+  },
+  null,
+  2
+)}
+    </script>
   </head>
   <body>
     <header class="skill-topbar">
