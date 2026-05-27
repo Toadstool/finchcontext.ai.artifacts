@@ -23,6 +23,7 @@ Each `.md` file is a self-contained conversion recipe: the input data required, 
 | Category | Skill | Description |
 |---|---|---|
 | [ksef](poland/ksef/) | [generate-ksef-fa2-xml](poland/ksef/generate-ksef-fa2-xml.md) | Convert a source invoice (PDF/CSV/JSON) into upload-ready KSeF FA(2) XML — extraction (incl. PDF), normalization, source→FA(2) mapping, total recomputation, and an end-to-end PDF-in/XML-out example |
+| [jpk](poland/jpk/) | [build-jpk-v7m-xml](poland/jpk/build-jpk-v7m-xml.md) | Convert monthly VAT sales/purchase records and return figures into a valid JPK_V7M XML (JPK_VAT z deklaracją) — header/entity/declaration (P_* positions) and records (K_* rows, GTU and procedure markers) mapping, whole-złoty rounding, control sums, and a worked sale+purchase example ready for the KAS gateway |
 
 ---
 
@@ -109,4 +110,4 @@ Each `.md` file is a self-contained conversion recipe: the input data required, 
 
 ---
 
-*Last updated: 2026-05-26*
+*Last updated: 2026-05-27*
