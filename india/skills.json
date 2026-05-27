@@ -1,0 +1,29 @@
+{
+  "region": "india",
+  "skills": [
+    {
+      "uuid": "c7f4a9d2-6b1e-4f83-9a2c-3e8d5b0a7c14",
+      "name": "Build India GST E-Invoice JSON (IRP / IRN)",
+      "description": "Convert a source sales invoice (PDF/CSV/JSON) into an IRP-ready GST e-invoice JSON per the NIC e-invoice schema (INV-01, version 1.1) — transaction/document/seller/buyer/item/value mapping, intra- vs inter-state CGST/SGST/IGST rules, the ₹5 crore threshold and 30-day reporting limit, and a worked B2B example that yields an IRN and signed QR",
+      "tags": [
+        "gst",
+        "e-invoice",
+        "einvoice",
+        "irn",
+        "irp",
+        "nic",
+        "india",
+        "inv-01",
+        "cgst",
+        "sgst",
+        "igst",
+        "json",
+        "build",
+        "convert",
+        "gstn",
+        "tax invoice"
+      ],
+      "file": "gst-einvoice/build-gst-einvoice-json.md"
+    }
+  ]
+}
