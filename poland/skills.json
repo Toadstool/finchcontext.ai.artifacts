@@ -19,6 +19,26 @@
         "krajowy system e-faktur"
       ],
       "file": "ksef/generate-ksef-fa2-xml.md"
+    },
+    {
+      "uuid": "a1d9f6c3-2b84-4e7a-9c15-7f0e3d8b2a46",
+      "name": "Budowa pliku XML JPK_V7M (JPK_VAT z deklaracją)",
+      "description": "Przekształć miesięczne rejestry sprzedaży i zakupów VAT oraz pozycje deklaracji w prawidłowy plik XML JPK_V7M — mapowanie nagłówka, podmiotu, deklaracji (pola P_*) i ewidencji (wiersze K_*, kody GTU i oznaczenia procedur), reguły zaokrągleń do pełnych złotych, sumy kontrolne oraz kompletny przykład sprzedaży i zakupu gotowy do wysyłki na bramkę KAS",
+      "tags": [
+        "jpk",
+        "jpk_v7m",
+        "jpk_vat",
+        "saf-t",
+        "polska",
+        "vat",
+        "deklaracja vat",
+        "xml",
+        "build",
+        "convert",
+        "ministerstwo finansow",
+        "kas"
+      ],
+      "file": "jpk/build-jpk-v7m-xml.md"
     }
   ]
 }
