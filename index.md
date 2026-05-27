@@ -100,14 +100,6 @@ Each `.md` file is a self-contained conversion recipe: the input data required, 
 
 ---
 
-### India
-
-| Category | Skill | Description |
-|---|---|---|
-| [gst-einvoice](india/gst-einvoice/) | [build-gst-einvoice-json](india/gst-einvoice/build-gst-einvoice-json.md) | Convert a source invoice into an IRP-ready GST e-invoice JSON (NIC schema INV-01 v1.1) — transaction/document/party/item/value mapping, intra- vs inter-state CGST/SGST/IGST rules, the ₹5 crore threshold and 30-day reporting limit, and a worked B2B example that yields an IRN and signed QR |
-
----
-
 ## Adding New Skills
 
 1. Create or reuse a region folder: `<region>/`
@@ -117,4 +109,4 @@ Each `.md` file is a self-contained conversion recipe: the input data required, 
 
 ---
 
-*Last updated: 2026-05-27*
+*Last updated: 2026-05-26*
