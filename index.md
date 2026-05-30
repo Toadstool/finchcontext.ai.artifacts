@@ -25,7 +25,7 @@ Each `.md` file is a self-contained recipe: the input data required, target name
 |---|---|---|
 | [jpk](poland/jpk/) | [build-jpk-v7m-xml](poland/jpk/build-jpk-v7m-xml.md) | Takes a month's sales and purchase VAT records plus the computed VAT-return figures and emits a valid **JPK_V7M** XML — the combined VAT records + declaration file that VAT-registered taxpayers send monthly to the Ministerstwo Finansów (… |
 | [ksef](poland/ksef/) | [generate-ksef-fa2-xml](poland/ksef/generate-ksef-fa2-xml.md) | Reads a source invoice — a PDF, a CSV/JSON export, or pasted text — extracts the invoice data, and emits a valid FA(2) XML document ready to send to KSeF. |
-| [zus](poland/zus/) | [build-zus-rca-raport](poland/zus/build-zus-rca-raport.md) |  |
+| [zus](poland/zus/) | [build-zus-rca-raport](poland/zus/build-zus-rca-raport.md) | Dla każdego ubezpieczonego buduje imienny raport **ZUS RCA** — wykazuje podstawy wymiaru i należne składki na ubezpieczenia społeczne i zdrowotne za miesiąc, z kodem tytułu ubezpieczenia; raport stanowi podstawę zestawienia w deklaracji… |
 
 ---
 

@@ -43,7 +43,7 @@
     {
       "uuid": "78887002-a2cf-47f8-8da3-b091a0c87388",
       "name": "Budowa imiennego raportu miesięcznego ZUS RCA",
-      "description": null,
+      "description": "Dla każdego ubezpieczonego buduje imienny raport **ZUS RCA** — wykazuje podstawy wymiaru i należne składki na ubezpieczenia społeczne i zdrowotne za miesiąc, z kodem tytułu ubezpieczenia; raport stanowi podstawę zestawienia w deklaracji ZUS DRA i jest wysyłany przez Płatnik / ePłatnik (PUE/eZUS).",
       "tags": [
         "zus",
         "rca",
