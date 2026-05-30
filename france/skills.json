@@ -20,6 +20,38 @@
         "dgfip"
       ],
       "file": "einvoicing/generate-facturx-xml.md"
+    },
+    {
+      "uuid": "824798b5-264e-4280-b559-5e777dfe3a3f",
+      "name": "Construire la DSN mensuelle (Déclaration Sociale Nominative)",
+      "description": "Transforme les données de paie mensuelles en Déclaration Sociale Nominative (DSN) — la déclaration unique qui reporte les rémunérations et calcule les cotisations sociales à l'URSSAF, aux caisses de retraite et aux autres organismes, avec mappage des blocs, règles de calcul et exemple complet.",
+      "tags": [
+        "dsn",
+        "urssaf",
+        "sécurité sociale",
+        "paie",
+        "cotisations",
+        "net-entreprises",
+        "france",
+        "social"
+      ],
+      "file": "social/build-dsn-mensuelle.md"
+    },
+    {
+      "uuid": "63f6d0ea-9a15-4389-9822-88b25365168f",
+      "name": "Construire le signalement DSN « arrêt de travail » (attestation de salaire)",
+      "description": "Transforme les données d'absence et de paie en signalement DSN d'arrêt de travail qui remplace l'attestation de salaire papier, permettant à la CPAM de calculer et verser les indemnités journalières (IJ) maladie/maternité — mappage des champs, règles et exemple.",
+      "tags": [
+        "dsn",
+        "attestation de salaire",
+        "cpam",
+        "assurance maladie",
+        "indemnités journalières",
+        "sécurité sociale",
+        "france",
+        "social"
+      ],
+      "file": "social/build-attestation-salaire-dsn-arret.md"
     }
   ]
 }

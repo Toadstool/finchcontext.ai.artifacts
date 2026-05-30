@@ -60,6 +60,86 @@
         "wage statement"
       ],
       "file": "payroll/build-w2-efw2.md"
+    },
+    {
+      "uuid": "00b6f768-d3e9-4d86-9a05-49ca709837f6",
+      "name": "Build IRS Form 941 (Employer's Quarterly Federal Tax Return)",
+      "description": "Converts quarterly payroll data into a field-mapped IRS Form 941 — wages, federal income tax withheld, Social Security and Medicare (incl. Additional Medicare) wages and taxes, deposit schedule and Schedule B liability, with calculation rules and a worked example.",
+      "tags": [
+        "941",
+        "irs",
+        "payroll",
+        "employer tax",
+        "social security",
+        "medicare",
+        "withholding",
+        "usa"
+      ],
+      "file": "payroll/build-941-quarterly.md"
+    },
+    {
+      "uuid": "a86014a0-e1f3-4408-9bf4-9e14e0007543",
+      "name": "Build IRS Form 940 (Employer's Annual FUTA Tax Return)",
+      "description": "Converts annual payroll data into a field-mapped IRS Form 940 — FUTA taxable wages, the 0.6% effective rate, state contributions and credit-reduction states, with calculation rules and a worked example.",
+      "tags": [
+        "940",
+        "futa",
+        "irs",
+        "payroll",
+        "unemployment tax",
+        "credit reduction",
+        "employer tax",
+        "usa"
+      ],
+      "file": "payroll/build-940-futa.md"
+    },
+    {
+      "uuid": "c95e25d9-17ec-49bf-941b-73bc47d8dd56",
+      "name": "Build Form 1040-ES Estimated Tax Vouchers & EFTPS Payment",
+      "description": "Takes projected annual income and produces quarterly Form 1040-ES estimated-tax voucher data and the EFTPS payment payload — safe-harbor calculation, due dates, and a worked example.",
+      "tags": [
+        "1040-es",
+        "estimated tax",
+        "eftps",
+        "irs",
+        "self-employed",
+        "safe harbor",
+        "tax",
+        "usa"
+      ],
+      "file": "tax/build-1040es-estimated.md"
+    },
+    {
+      "uuid": "93fba743-b724-4b94-939e-d42c9cb9382a",
+      "name": "Collect Form W-9 & Validate Payee TIN (IRS TIN Matching)",
+      "description": "Takes payee onboarding data and produces a complete Form W-9 record plus an IRS TIN Matching request payload — name/TIN pairing, backup-withholding flags, and a worked example for 1099 readiness.",
+      "tags": [
+        "w-9",
+        "tin matching",
+        "irs",
+        "backup withholding",
+        "1099",
+        "payee onboarding",
+        "tax",
+        "usa"
+      ],
+      "file": "tax/collect-w9-tin.md"
+    },
+    {
+      "uuid": "2a6f16af-003e-46b4-b277-e15b60ba7195",
+      "name": "Build ACA 1095-C / 1094-C AIR E-File (XML)",
+      "description": "Takes employee health-coverage-offer data and produces the ACA Information Returns (AIR) XML for IRS e-file of Forms 1094-C/1095-C — offer-of-coverage and safe-harbor codes (Lines 14/16), the ALE threshold, and a worked example.",
+      "tags": [
+        "1095-c",
+        "1094-c",
+        "aca",
+        "air",
+        "irs",
+        "health insurance",
+        "ale",
+        "usa"
+      ],
+      "file": "health-insurance/build-1095c-air.md"
     }
   ]
 }

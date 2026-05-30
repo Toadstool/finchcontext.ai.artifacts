@@ -20,6 +20,70 @@
         "period key"
       ],
       "file": "mtd/build-mtd-vat-return-json.md"
+    },
+    {
+      "uuid": "dab5a93f-6fff-41c8-a943-4f14d01b2728",
+      "name": "Build the RTI Full Payment Submission (FPS)",
+      "description": "Takes per-employee payroll data for a pay run and produces the RTI Full Payment Submission (FPS) XML that reports pay, tax, and NIC to HMRC on or before payday — field mapping, NIC categories, YTD rules, and a worked example.",
+      "tags": [
+        "rti",
+        "fps",
+        "paye",
+        "hmrc",
+        "payroll",
+        "national insurance",
+        "real time information",
+        "uk"
+      ],
+      "file": "paye/build-rti-fps-submission.md"
+    },
+    {
+      "uuid": "2319fa5e-67da-4cef-90da-09cde7e5371b",
+      "name": "Build the RTI Employer Payment Summary (EPS)",
+      "description": "Takes monthly employer-level payroll adjustments and produces the RTI Employer Payment Summary (EPS) XML for HMRC — statutory pay recovery, CIS deductions suffered, apprenticeship levy, and nil-payment periods, with field mapping and a worked example.",
+      "tags": [
+        "rti",
+        "eps",
+        "paye",
+        "hmrc",
+        "payroll",
+        "apprenticeship levy",
+        "statutory pay",
+        "uk"
+      ],
+      "file": "paye/build-rti-eps-submission.md"
+    },
+    {
+      "uuid": "ccd78f9d-161a-432b-b67b-5f785ec52046",
+      "name": "Build the P11D / P11D(b) Benefits-in-Kind Submission",
+      "description": "Takes employee benefit-in-kind data and produces the P11D / P11D(b) submission payload for HMRC, reporting taxable benefits and the Class 1A NIC due — field mapping, calculation rules, deadlines, and a worked example.",
+      "tags": [
+        "p11d",
+        "p11db",
+        "benefits in kind",
+        "class 1a nic",
+        "paye",
+        "hmrc",
+        "payroll",
+        "uk"
+      ],
+      "file": "paye/build-p11d-benefits-submission.md"
+    },
+    {
+      "uuid": "4a4e5c00-383e-4299-b918-fdba1e32dfd1",
+      "name": "Build the PAYE Starter Checklist (New Employee)",
+      "description": "Takes a new employee's details and produces the PAYE Starter Checklist data (formerly P46) used to determine the correct tax code when no P45 is available — statement A/B/C logic, field mapping, and a worked example.",
+      "tags": [
+        "paye",
+        "starter checklist",
+        "p46",
+        "tax code",
+        "hmrc",
+        "onboarding",
+        "payroll",
+        "uk"
+      ],
+      "file": "paye/build-paye-starter-checklist.md"
     }
   ]
 }

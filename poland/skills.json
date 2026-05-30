@@ -39,6 +39,38 @@
         "kas"
       ],
       "file": "jpk/build-jpk-v7m-xml.md"
+    },
+    {
+      "uuid": "db0cbf18-d194-4f00-a353-2eb0f981d6bc",
+      "name": "Budowa deklaracji rozliczeniowej ZUS DRA",
+      "description": null,
+      "tags": [
+        "zus",
+        "dra",
+        "kedu",
+        "ubezpieczenia społeczne",
+        "składka zdrowotna",
+        "płatnik",
+        "polska",
+        "social"
+      ],
+      "file": "zus/build-zus-dra-deklaracja.md"
+    },
+    {
+      "uuid": "78887002-a2cf-47f8-8da3-b091a0c87388",
+      "name": "Budowa imiennego raportu miesięcznego ZUS RCA",
+      "description": null,
+      "tags": [
+        "zus",
+        "rca",
+        "kedu",
+        "raport imienny",
+        "ubezpieczenia społeczne",
+        "składka zdrowotna",
+        "polska",
+        "social"
+      ],
+      "file": "zus/build-zus-rca-raport.md"
     }
   ]
 }

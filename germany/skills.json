@@ -20,6 +20,70 @@
         "kosit"
       ],
       "file": "einvoicing/generate-xrechnung-xml.md"
+    },
+    {
+      "uuid": "cecfa9a8-cd0a-4629-9dc5-6ee5fe71e861",
+      "name": "Umsatzsteuer-Voranmeldung (UStVA) als ELSTER-XML erzeugen",
+      "description": "Wandelt monatliche oder vierteljährliche Umsatzsteuerwerte in die Umsatzsteuer-Voranmeldung (UStVA) als XML für die ELSTER/ERiC-Übermittlung an das Finanzamt um — Kennzahlen-Mapping, Rundungs- und Berechnungsregeln und ein durchgearbeitetes Beispiel.",
+      "tags": [
+        "umsatzsteuer",
+        "ustva",
+        "elster",
+        "eric",
+        "vat",
+        "finanzamt",
+        "steuer",
+        "deutschland"
+      ],
+      "file": "vat/build-ustva-elster-xml.md"
+    },
+    {
+      "uuid": "691eb4df-6b31-4577-a4a4-86e134c3cf8c",
+      "name": "Zusammenfassende Meldung (ZM) für das BZSt erzeugen",
+      "description": "Wandelt innergemeinschaftliche Lieferungen und Leistungen in die Zusammenfassende Meldung (ZM) als XML für die ELSTER/BZSt-Übermittlung um — Meldung je USt-IdNr., Plausibilitätsregeln und ein durchgearbeitetes Beispiel.",
+      "tags": [
+        "zusammenfassende meldung",
+        "zm",
+        "bzst",
+        "innergemeinschaftlich",
+        "umsatzsteuer",
+        "elster",
+        "vat",
+        "deutschland"
+      ],
+      "file": "vat/build-zusammenfassende-meldung.md"
+    },
+    {
+      "uuid": "e5715061-d3fb-4348-aa55-8e9fd9b455a2",
+      "name": "Lohnsteuer-Anmeldung als ELSTER/ERiC-XML erzeugen",
+      "description": "Wandelt monatliche oder vierteljährliche Lohnsteuer-Summen in die Lohnsteuer-Anmeldung als XML für die ELSTER/ERiC-Übermittlung an das Finanzamt um — Kennzahlen-Mapping (Lohnsteuer, SolZ, Kirchensteuer), Anmeldungszeitraum und ein durchgearbeitetes Beispiel.",
+      "tags": [
+        "lohnsteuer",
+        "lohnsteuer-anmeldung",
+        "elster",
+        "eric",
+        "payroll",
+        "finanzamt",
+        "steuer",
+        "deutschland"
+      ],
+      "file": "payroll/build-lohnsteuer-anmeldung.md"
+    },
+    {
+      "uuid": "f3df4aae-bea3-4f86-8a33-10d4272c5d80",
+      "name": "DEÜV-SV-Meldung für die Sozialversicherung erzeugen",
+      "description": "Wandelt Mitarbeiter-Stammdaten und Entgeltdaten in eine DEÜV-konforme Sozialversicherungsmeldung um, die über den Entgeltabrechnungs-/sv.net-Kanal an die Annahmestellen (Krankenkassen) übermittelt wird — Abgabegründe, Feld-Mapping und ein durchgearbeitetes Beispiel.",
+      "tags": [
+        "deüv",
+        "dskо",
+        "sozialversicherung",
+        "sv-meldung",
+        "krankenkasse",
+        "payroll",
+        "meldung",
+        "deutschland"
+      ],
+      "file": "socialsecurity/build-deuev-sv-meldung.md"
     }
   ]
 }

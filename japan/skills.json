@@ -20,6 +20,38 @@
         "registration number"
       ],
       "file": "qualified-invoice/generate-jp-pint-invoice-xml.md"
+    },
+    {
+      "uuid": "a8fa7468-5daa-4d86-ba6f-f3e51c14c185",
+      "name": "消費税申告書を作成（e-Tax）",
+      "description": "年間の売上・仕入データから消費税及び地方消費税の申告書データを作成し、e-Taxで提出できる形にします — 一般課税と簡易課税、税率別の区分、計算規則、検証チェックリスト、実例を含みます。",
+      "tags": [
+        "消費税",
+        "e-tax",
+        "申告",
+        "簡易課税",
+        "国税庁",
+        "tax",
+        "japan",
+        "consumption-tax"
+      ],
+      "file": "consumption-tax/build-shohizei-return-etax.md"
+    },
+    {
+      "uuid": "b4b33996-7e40-4658-b1a2-e63c33230a16",
+      "name": "法人税申告書を作成（e-Tax／eLTAX）",
+      "description": "決算・税務調整データから法人税申告書（別表）のデータを作成し、e-Tax（国税）およびeLTAX（地方税）で提出できる形にします — 別表の対応、計算規則、検証チェックリスト、実例を含みます。",
+      "tags": [
+        "法人税",
+        "e-tax",
+        "eltax",
+        "申告",
+        "別表",
+        "国税庁",
+        "tax",
+        "japan"
+      ],
+      "file": "corporate-tax/build-hojinzei-return-etax-eltax.md"
     }
   ]
 }
