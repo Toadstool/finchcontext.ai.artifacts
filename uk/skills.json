@@ -20,6 +20,27 @@
         "period key"
       ],
       "file": "mtd/build-mtd-vat-return-json.md"
+    },
+    {
+      "uuid": "ee08e425-6514-432b-95b3-4a33b80a8f62",
+      "name": "Build PAYE RTI Full Payment Submission (FPS) XML",
+      "description": "Convert a payroll run into the HMRC PAYE Real Time Information Full Payment Submission (FPS) GovTalk XML (HMRC-PAYE-RTI-FPS) — envelope with IRmark and EmpRefs, per-employee pay/tax/NIC reported this period and year-to-date, NI category and LEL/PT/UEL bands, tax code basis, student-loan and statutory payments, starter/leaver handling, and a worked example sent on or before payday",
+      "tags": [
+        "paye",
+        "rti",
+        "fps",
+        "full payment submission",
+        "hmrc",
+        "govtalk",
+        "national insurance",
+        "united kingdom",
+        "uk",
+        "payroll",
+        "xml",
+        "build",
+        "convert"
+      ],
+      "file": "paye-rti/build-rti-fps-xml.md"
     }
   ]
 }

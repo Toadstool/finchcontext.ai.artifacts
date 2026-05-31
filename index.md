@@ -24,6 +24,7 @@ Each `.md` file is a self-contained conversion recipe: the input data required, 
 |---|---|---|
 | [ksef](poland/ksef/) | [generate-ksef-fa2-xml](poland/ksef/generate-ksef-fa2-xml.md) | Convert a source invoice (PDF/CSV/JSON) into upload-ready KSeF FA(2) XML — extraction (incl. PDF), normalization, source→FA(2) mapping, total recomputation, and an end-to-end PDF-in/XML-out example |
 | [jpk](poland/jpk/) | [build-jpk-v7m-xml](poland/jpk/build-jpk-v7m-xml.md) | Convert monthly VAT sales/purchase records and return figures into a valid JPK_V7M XML (JPK_VAT z deklaracją) — header/entity/declaration (P_* positions) and records (K_* rows, GTU and procedure markers) mapping, whole-złoty rounding, control sums, and a worked sale+purchase example ready for the KAS gateway |
+| [zus](poland/zus/) | [build-zus-dra-rca-xml](poland/zus/build-zus-dra-rca-xml.md) | Convert monthly payroll into a ZUS DRA settlement + per-insured RCA reports as a KEDU XML — payer ID, insurance title codes, social & health contribution bases/rates, insured-vs-payer financing split, DRA↔RCA reconciliation, ready for Płatnik/ePłatnik |
 
 ---
 
@@ -72,6 +73,7 @@ Each `.md` file is a self-contained conversion recipe: the input data required, 
 | Category | Skill | Description |
 |---|---|---|
 | [einvoicing](czech/einvoicing/) | [generate-isdoc-xml](czech/einvoicing/generate-isdoc-xml.md) | Convert invoice data into a valid Czech ISDOC 6.0.1 invoice XML — party/line/tax mapping, IČO/DIČ handling, calculation rules, and a worked example |
+| [social-security](czech/social-security/) | [build-cssz-pvpoj-xml](czech/social-security/build-cssz-pvpoj-xml.md) | Convert monthly payroll into a ČSSZ PVPOJ social-insurance summary XML (e-Podání) — employer IČO/variable symbol, assessment base, employer & employee premium, max base cap, sickness offsets, and a worked example (PVPOJ25 schema) |
 
 ---
 
@@ -80,6 +82,7 @@ Each `.md` file is a self-contained conversion recipe: the input data required, 
 | Category | Skill | Description |
 |---|---|---|
 | [einvoicing](slovakia/einvoicing/) | [generate-en16931-ubl-xml](slovakia/einvoicing/generate-en16931-ubl-xml.md) | Convert invoice data into an EN 16931 UBL 2.1 invoice (Peppol BIS Billing 3.0) for IS EFA / Peppol — identifiers, party/line/tax mapping, calculation rules, and a worked example |
+| [vat](slovakia/vat/) | [build-kvdph-xml](slovakia/vat/build-kvdph-xml.md) | Convert detailed VAT transactions into a Slovak VAT control statement (KVDPH) XML for Finančná správa — sections A.1/A.2/B.1/B.2/B.3/C/D, base+VAT per rate, aggregated simplified invoices, return reconciliation, and a worked example (KVDPHv25) |
 
 ---
 
@@ -88,6 +91,7 @@ Each `.md` file is a self-contained conversion recipe: the input data required, 
 | Category | Skill | Description |
 |---|---|---|
 | [mtd](uk/mtd/) | [build-mtd-vat-return-json](uk/mtd/build-mtd-vat-return-json.md) | Convert the nine VAT-return box figures into the JSON body for HMRC's MTD VAT API — field mapping, computed boxes, decimal rules, periodKey/finalised handling, and a worked example |
+| [paye-rti](uk/paye-rti/) | [build-rti-fps-xml](uk/paye-rti/build-rti-fps-xml.md) | Convert a payroll run into the HMRC PAYE RTI Full Payment Submission (FPS) GovTalk XML — IRmark/EmpRefs envelope, per-employee pay/tax/NIC this-period and YTD, NI category and LEL/PT/UEL bands, starter/leaver handling, sent on or before payday |
 
 ---
 
@@ -96,6 +100,8 @@ Each `.md` file is a self-contained conversion recipe: the input data required, 
 | Category | Skill | Description |
 |---|---|---|
 | [einvoicing](germany/einvoicing/) | [generate-xrechnung-xml](germany/einvoicing/generate-xrechnung-xml.md) | Convert invoice data into an EN 16931 XRechnung (UN/CEFACT CII) XML — BT-mapped fields, VAT category codes, totals rules, and a worked example ready for KoSIT validation |
+| [vat](germany/vat/) | [generate-umsatzsteuervoranmeldung-xml](germany/vat/generate-umsatzsteuervoranmeldung-xml.md) | Convert periodic VAT figures into the Umsatzsteuer-Voranmeldung (UStVA) ELSTER XML via ERiC — Kennzahlen mapping (Kz 81/86/66/83), §13b reverse charge, intra-EU acquisitions, Dauerfristverlängerung, and a worked example |
+| [social-security](germany/social-security/) | [build-deuev-sv-meldung-datensatz](germany/social-security/build-deuev-sv-meldung-datensatz.md) | Convert employee master/wage data into a DEÜV SV-Meldung (DSME/DBME) dataset for the GKV data centre — Meldegrund, contribution/person/occupation keys, contribution-relevant pay to the ceiling, KENNZRK removed 1.1.2025, encrypted transmission |
 
 ---
 
@@ -104,6 +110,7 @@ Each `.md` file is a self-contained conversion recipe: the input data required, 
 | Category | Skill | Description |
 |---|---|---|
 | [einvoicing](france/einvoicing/) | [generate-facturx-xml](france/einvoicing/generate-facturx-xml.md) | Convert invoice data into the Factur-X (UN/CEFACT CII) XML payload — profile identifiers, SIREN/SIRET and VAT mapping, totals rules, and a worked example ready for EN 16931 validation and PDP routing |
+| [social-security](france/social-security/) | [build-dsn-mensuelle-neodes](france/social-security/build-dsn-mensuelle-neodes.md) | Convert monthly payroll into the Déclaration Sociale Nominative (DSN) NEODeS file for net-entreprises — S10/S20/S21 blocks, NIR/NTT identification, bases & cotisations, Prélèvement à la source, Montant Net Social, organisme payment block, and a worked example |
 
 ---
 
@@ -112,6 +119,7 @@ Each `.md` file is a self-contained conversion recipe: the input data required, 
 | Category | Skill | Description |
 |---|---|---|
 | [qualified-invoice](japan/qualified-invoice/) | [generate-jp-pint-invoice-xml](japan/qualified-invoice/generate-jp-pint-invoice-xml.md) | Convert invoice data into a JP PINT (Peppol/UBL) qualified-invoice XML — registration number (T+13), 10%/8% per-rate subtotals, zero-decimal JPY rules, and a worked example |
+| [disclosure](japan/disclosure/) | [build-edinet-xbrl](japan/disclosure/build-edinet-xbrl.md) | Convert financial statements into FSA EDINET Inline XBRL — EDINET taxonomy (JGAAP/IFRS) tagging, facts/contexts (period + EDINET code)/units (JPY)/dimensions (consolidated vs non-consolidated), scale/decimals, calculation footing, cover items, and a worked 有価証券報告書 example |
 
 ---
 
@@ -120,6 +128,7 @@ Each `.md` file is a self-contained conversion recipe: the input data required, 
 | Category | Skill | Description |
 |---|---|---|
 | [einvoicing](uae/einvoicing/) | [generate-pint-ae-invoice-xml](uae/einvoicing/generate-pint-ae-invoice-xml.md) | Convert invoice data into a PINT AE (Peppol/UBL) invoice XML for the 5-corner (DCTCE) model — TRN handling, VAT category codes, calculation rules, and a worked example |
+| [payroll](uae/payroll/) | [build-wps-sif](uae/payroll/build-wps-sif.md) | Convert monthly payroll into a UAE Wage Protection System Salary Information File (SIF) — EDR employee records + SCR control record, MOHRE establishment/employee IDs, bank routing/IBAN, fixed+variable components, SCR↔EDR reconciliation, agent submission, and a worked example |
 
 ---
 
@@ -128,6 +137,7 @@ Each `.md` file is a self-contained conversion recipe: the input data required, 
 | Category | Skill | Description |
 |---|---|---|
 | [online-szamla](hungary/online-szamla/) | [build-nav-online-invoice-xml](hungary/online-szamla/build-nav-online-invoice-xml.md) | Convert invoice data into the NAV Online Invoice 3.0 invoiceData XML — tax-number splitting, line/summary mapping, decimal-fraction VAT rates, and a worked example ready to base64-encode and report |
+| [vat](hungary/vat/) | [build-nav-2565a-xml](hungary/vat/build-nav-2565a-xml.md) | Convert VAT ledger figures into the Hungarian VAT return (NAV 2565A, ÁNYK → eÁFA) — output VAT per rate (27%/18%/5%), deductible input VAT, reverse-charge & intra-EU, payable/reclaimable settlement, M-sheet & Online Számla consistency, and a worked example |
 
 ---
 

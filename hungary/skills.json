@@ -20,6 +20,25 @@
         "osa 3.0"
       ],
       "file": "online-szamla/build-nav-online-invoice-xml.md"
+    },
+    {
+      "uuid": "e88067a1-bab2-4ae7-98c4-d226956350e8",
+      "name": "NAV áfabevallás (2565A) XML létrehozása",
+      "description": "Alakítsa át az időszak áfa-analitikáját a NAV 2565A áfabevallás XML-jévé (ÁNYK), illetve az eÁFA rendszerbe — adószám és időszak, fizetendő áfa kulcsonként (27% / 18% / 5%), levonható előzetes áfa, fordított adózás és Közösségen belüli ügyletek, elszámolás (befizetendő/visszaigényelhető), egyeztetés a 2565M melléklettel és az Online Számla adatokkal, kidolgozott példával",
+      "tags": [
+        "afa",
+        "2565a",
+        "nav",
+        "anyk",
+        "eafa",
+        "adobevallas",
+        "magyarorszag",
+        "xml",
+        "convert",
+        "vat",
+        "online szamla"
+      ],
+      "file": "vat/build-nav-2565a-xml.md"
     }
   ]
 }

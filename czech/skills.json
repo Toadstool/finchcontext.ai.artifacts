@@ -20,6 +20,24 @@
         "dic"
       ],
       "file": "einvoicing/generate-isdoc-xml.md"
+    },
+    {
+      "uuid": "da88d605-0124-4505-9362-6ee310fd8125",
+      "name": "Vytvoření XML PVPOJ pro ČSSZ (přehled o platbě pojistného)",
+      "description": "Převeďte měsíční mzdová data na souhrn sociálního pojištění PVPOJ ve formátu XML pro e-Podání ČSSZ — identifikace zaměstnavatele (IČO, variabilní symbol), vyměřovací základ, výpočet pojistného (zaměstnavatel i zaměstnanci), maximální vyměřovací základ, opravy a odečty nemocenských dávek, s příkladem připraveným k odeslání přes ePortál ČSSZ (schéma PVPOJ25)",
+      "tags": [
+        "cssz",
+        "pvpoj",
+        "socialni pojisteni",
+        "prehled o platbe pojistneho",
+        "e-podani",
+        "zamestnavatel",
+        "ceska republika",
+        "xml",
+        "convert",
+        "mzdy"
+      ],
+      "file": "social-security/build-cssz-pvpoj-xml.md"
     }
   ]
 }
