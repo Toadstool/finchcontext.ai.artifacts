@@ -20,6 +20,25 @@
         "dgfip"
       ],
       "file": "einvoicing/generate-facturx-xml.md"
+    },
+    {
+      "uuid": "2c687b5e-70e7-4f25-9f8d-b2175374f40a",
+      "name": "Générer la DSN mensuelle (fichier NEODeS)",
+      "description": "Transformez la paie mensuelle en Déclaration Sociale Nominative (DSN) au format NEODeS pour net-entreprises.fr — blocs S10/S20/S21 (entreprise, établissement, individu, contrat, rémunération), identification par NIR/NTT, bases assujetties et cotisations, Prélèvement à la source (PAS), Montant Net Social, bloc de versement aux organismes (URSSAF, retraite, prévoyance) et un exemple complet",
+      "tags": [
+        "dsn",
+        "neodes",
+        "declaration sociale nominative",
+        "urssaf",
+        "net-entreprises",
+        "pas",
+        "montant net social",
+        "france",
+        "paie",
+        "convert",
+        "cotisations"
+      ],
+      "file": "social-security/build-dsn-mensuelle-neodes.md"
     }
   ]
 }

@@ -20,6 +20,44 @@
         "kosit"
       ],
       "file": "einvoicing/generate-xrechnung-xml.md"
+    },
+    {
+      "uuid": "9b97349e-db70-4d6a-bc94-9297686b4438",
+      "name": "Umsatzsteuer-Voranmeldung (UStVA) als ELSTER-XML erzeugen",
+      "description": "Wandeln Sie periodische Umsatzsteuerzahlen in die Umsatzsteuer-Voranmeldung (UStVA) als ELSTER-XML (über ERiC) um — Zuordnung zu den Kennzahlen (Kz 81 zu 19%, Kz 86 zu 7%, Vorsteuer Kz 66, Zahllast Kz 83), Reverse-Charge nach §13b, innergemeinschaftliche Erwerbe, Einfuhrumsatzsteuer, Dauerfristverlängerung/Sondervorauszahlung und ein durchgerechnetes Beispiel",
+      "tags": [
+        "umsatzsteuer",
+        "ustva",
+        "umsatzsteuer-voranmeldung",
+        "elster",
+        "eric",
+        "kennzahlen",
+        "vorsteuer",
+        "deutschland",
+        "xml",
+        "convert",
+        "finanzamt"
+      ],
+      "file": "vat/generate-umsatzsteuervoranmeldung-xml.md"
+    },
+    {
+      "uuid": "d0706826-d491-4343-b9d5-57659c1fa67c",
+      "name": "DEÜV-SV-Meldung (Datensatz DSME/DBME) erstellen",
+      "description": "Erstellen Sie aus Stamm- und Entgeltdaten die DEÜV-Sozialversicherungsmeldung (SV-Meldung) als Datensatz DSME/DBME für die GKV-Datenstelle (SV-Meldeportal) — Meldegrund (An-/Abmeldung, Jahresmeldung), Beitragsgruppen-, Personengruppen- und Tätigkeitsschlüssel, beitragspflichtiges Entgelt bis zur Beitragsbemessungsgrenze, Wegfall des KENNZRK ab 1.1.2025, verschlüsselte Übermittlung und ein Beispiel",
+      "tags": [
+        "deuev",
+        "sv-meldung",
+        "sozialversicherung",
+        "dsme",
+        "dbme",
+        "beitragsgruppen",
+        "sv-meldeportal",
+        "deutschland",
+        "datensatz",
+        "convert",
+        "gkv"
+      ],
+      "file": "social-security/build-deuev-sv-meldung-datensatz.md"
     }
   ]
 }

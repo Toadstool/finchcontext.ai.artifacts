@@ -39,6 +39,25 @@
         "kas"
       ],
       "file": "jpk/build-jpk-v7m-xml.md"
+    },
+    {
+      "uuid": "c4feaa3c-a920-45b3-9d0e-e5dd930e3d8d",
+      "name": "Budowa pliku XML ZUS DRA/RCA (rozliczenie składek)",
+      "description": "Przekształć miesięczne dane płacowe w deklarację rozliczeniową ZUS DRA oraz imienne raporty ZUS RCA w dokumencie XML KEDU — identyfikacja płatnika, kod tytułu ubezpieczenia, podstawy i składki na ubezpieczenia społeczne (emerytalne, rentowe, chorobowe, wypadkowe) oraz zdrowotne, podział na finansowane przez ubezpieczonego i płatnika, uzgodnienie sum DRA z raportami RCA i przykład gotowy do wysyłki przez Płatnik/ePłatnik do ZUS",
+      "tags": [
+        "zus",
+        "dra",
+        "rca",
+        "kedu",
+        "ubezpieczenia spoleczne",
+        "skladki",
+        "platnik",
+        "polska",
+        "xml",
+        "convert",
+        "pue zus"
+      ],
+      "file": "zus/build-zus-dra-rca-xml.md"
     }
   ]
 }

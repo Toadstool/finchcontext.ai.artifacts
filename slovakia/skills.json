@@ -20,6 +20,24 @@
         "financna sprava"
       ],
       "file": "einvoicing/generate-en16931-ubl-xml.md"
+    },
+    {
+      "uuid": "6f1d9d37-ff78-4a29-aa41-2ac73a50fc78",
+      "name": "Vytvorenie XML kontrolného výkazu DPH (KVDPH)",
+      "description": "Preveďte podrobné transakcie DPH na kontrolný výkaz DPH (KVDPH) vo formáte XML pre Finančnú správu (eDane) — sekcie A.1/A.2/B.1/B.2/B.3/C/D, základ dane a DPH podľa sadzby, agregované zjednodušené faktúry, opravné a dodatočné výkazy a zosúladenie s daňovým priznaním k DPH, s vyriešeným príkladom (schéma KVDPHv25 platná od 1.1.2025)",
+      "tags": [
+        "dph",
+        "kvdph",
+        "kontrolny vykaz",
+        "kvdphv25",
+        "financna sprava",
+        "edane",
+        "slovensko",
+        "xml",
+        "convert",
+        "dan"
+      ],
+      "file": "vat/build-kvdph-xml.md"
     }
   ]
 }
