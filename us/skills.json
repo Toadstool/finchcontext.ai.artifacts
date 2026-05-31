@@ -264,6 +264,195 @@
         "convert"
       ],
       "file": "fincen/build-fbar-114-batch-xml.md"
+    },
+    {
+      "uuid": "eff1a3ed-5c6d-417d-90bc-4a9fef620411",
+      "name": "Build EDRM XML Load File (Interchange Package)",
+      "description": "Convert a processed ESI document set into an EDRM XML v1.2 interchange package — Document/Tag/File/Relationship structure, native/text/image references with hashes, family and duplicate relationships, DocID join-key integrity, and a worked example for ingestion into Relativity/Nuix/Everlaw/Reveal",
+      "tags": [
+        "edrm xml",
+        "ediscovery",
+        "load file",
+        "legal",
+        "esi",
+        "usa",
+        "relativity",
+        "nuix",
+        "interchange",
+        "metadata",
+        "convert"
+      ],
+      "file": "legal-ediscovery/build-edrm-xml-package.md"
+    },
+    {
+      "uuid": "97de9710-7f45-4641-8ce6-59ebc29ab7ec",
+      "name": "Build Concordance/Relativity Load File (DAT + OPT)",
+      "description": "Convert a processed document set into Concordance DAT (delimited metadata) + Opticon OPT (image cross-reference) load files — default delimiters (¶/þ/®), Bates and family fields, DocBreak page boundaries, native/text paths, date-format rules, and a worked example for review-platform import",
+      "tags": [
+        "concordance",
+        "dat",
+        "opt",
+        "opticon",
+        "load file",
+        "ediscovery",
+        "legal",
+        "relativity",
+        "usa",
+        "bates",
+        "convert"
+      ],
+      "file": "legal-ediscovery/build-concordance-dat-load-file.md"
+    },
+    {
+      "uuid": "b02b9765-54af-40f9-b087-9e3778f0751d",
+      "name": "Build Legal E-Billing File (LEDES 1998B)",
+      "description": "Convert law-firm time & expense records into a LEDES 1998B pipe-delimited e-billing file — the 24-field layout, UTBMS task/activity/expense codes, fee vs expense vs adjustment lines, line-total and invoice-total reconciliation, and a worked example for corporate e-billing intake (TyMetrix/Legal Tracker)",
+      "tags": [
+        "ledes",
+        "ledes 1998b",
+        "e-billing",
+        "utbms",
+        "legal billing",
+        "legal",
+        "usa",
+        "pipe-delimited",
+        "law firm",
+        "invoice",
+        "convert"
+      ],
+      "file": "legal-ediscovery/build-ledes-1998b-invoice.md"
+    },
+    {
+      "uuid": "69bfbbe5-7b30-4849-bd3d-1f21401a89a8",
+      "name": "Generate Litigation Hold Notice",
+      "description": "Convert matter trigger facts and a custodian roster into a court-defensible litigation hold notice — scope (data types, date range, topics), affirmative preservation duties, modern/BYOD sources, central IT/system holds, acknowledgment tracking and reminders, meeting the FRCP 37(e) spoliation-avoidance standard",
+      "tags": [
+        "legal hold",
+        "litigation hold",
+        "preservation",
+        "frcp 37(e)",
+        "zubulake",
+        "sedona",
+        "ediscovery",
+        "legal",
+        "usa",
+        "spoliation",
+        "custodian"
+      ],
+      "file": "legal-ediscovery/generate-legal-hold-notice.md"
+    },
+    {
+      "uuid": "5a5aeb28-4fa7-4fa6-9946-ae60ce65c2d8",
+      "name": "Build Custodian ESI Source Map",
+      "description": "Convert custodian-interview responses into a structured ESI source inventory (custodian × data-source × data-type × volume × retention × accessibility × priority) for the FRCP 26(f) meet-and-confer, collection scoping, and preservation certification — including not-reasonably-accessible flags and a worked example",
+      "tags": [
+        "esi source map",
+        "data mapping",
+        "frcp 26(f)",
+        "meet and confer",
+        "igrm",
+        "ediscovery",
+        "legal",
+        "usa",
+        "custodian",
+        "collection",
+        "preservation"
+      ],
+      "file": "legal-ediscovery/build-custodian-esi-source-map.md"
+    },
+    {
+      "uuid": "72145b80-19ec-453b-ae24-b5e1c581e7cc",
+      "name": "Detect PII / PHI in a Document Corpus",
+      "description": "Convert document text into a structured PII/PHI entity-detection report — SSNs, financial accounts, DOB, medical-record numbers, biometrics, and contact data per HIPAA Safe Harbor (18 identifiers), NIST SP 800-122, CCPA, and FRCP 5.2 — with hashed values, offsets, jurisdiction flags, and redaction priority for downstream redaction",
+      "tags": [
+        "pii",
+        "phi",
+        "detection",
+        "hipaa safe harbor",
+        "nist 800-122",
+        "ccpa",
+        "frcp 5.2",
+        "ediscovery",
+        "legal",
+        "usa",
+        "privacy",
+        "redaction"
+      ],
+      "file": "legal-ediscovery/detect-pii-phi-in-document.md"
+    },
+    {
+      "uuid": "c7f27868-34ea-40ce-b73c-d27a7e5eb9e1",
+      "name": "Build Redaction Instruction Set",
+      "description": "Convert PII/PHI detection results plus court redaction rules into a per-document redaction instruction set — text-pattern or coordinate targeting, FRCP 5.2 partial forms (last-4/year/initials), burn-in and text/metadata scrubbing, family/near-dup propagation, and a worked example importable into Relativity Redact/Nuix/Everlaw/DISCO",
+      "tags": [
+        "redaction",
+        "frcp 5.2",
+        "pii",
+        "phi",
+        "relativity redact",
+        "ediscovery",
+        "legal",
+        "usa",
+        "privacy",
+        "production",
+        "convert"
+      ],
+      "file": "legal-ediscovery/build-redaction-instruction-set.md"
+    },
+    {
+      "uuid": "1f6b2a90-3c29-4f78-8f7e-a2c5c0002a53",
+      "name": "Build Privilege Log",
+      "description": "Convert withheld/redacted document metadata into an FRCP 26(b)(5)-compliant privilege log — document-by-document vs metadata vs categorical formats, AC/WP/CI/JDA basis coding, fact vs opinion work product, attorney identification, redacted vs withheld handling, and FRE 502 waiver safeguards, with a worked example",
+      "tags": [
+        "privilege log",
+        "frcp 26(b)(5)",
+        "attorney-client",
+        "work product",
+        "fre 502",
+        "ediscovery",
+        "legal",
+        "usa",
+        "document review",
+        "production"
+      ],
+      "file": "legal-ediscovery/build-privilege-log.md"
+    },
+    {
+      "uuid": "75afe2fb-c8e9-438a-aaf5-3bcd66c5deea",
+      "name": "Generate Document Review Coding Protocol",
+      "description": "Convert case facts and requests for production into a structured review coding protocol — responsiveness decision tree, issue-code taxonomy, hot-document criteria, privilege-escalation rules, confidentiality/PII tags, and QC sampling methodology — importable into Relativity/Everlaw/Nuix, with a worked example",
+      "tags": [
+        "review protocol",
+        "coding",
+        "document review",
+        "responsiveness",
+        "tar",
+        "sedona",
+        "ediscovery",
+        "legal",
+        "usa",
+        "privilege",
+        "qc"
+      ],
+      "file": "legal-ediscovery/generate-review-coding-protocol.md"
+    },
+    {
+      "uuid": "bcd80beb-b0a7-463e-b438-bb3f6e804e24",
+      "name": "Generate Bates Number Plan",
+      "description": "Convert a document set, prefix requirements, and confidentiality designations into a Bates numbering plan and per-document assignment manifest — fixed-width padding, sequential no-gap/no-reuse numbering, family contiguity, confidentiality endorsement, native slip-sheets, and load-file reconciliation, with a worked example",
+      "tags": [
+        "bates",
+        "numbering",
+        "production",
+        "ediscovery",
+        "legal",
+        "usa",
+        "confidentiality",
+        "relativity",
+        "load file",
+        "manifest"
+      ],
+      "file": "legal-ediscovery/generate-bates-number-plan.md"
     }
   ]
 }
