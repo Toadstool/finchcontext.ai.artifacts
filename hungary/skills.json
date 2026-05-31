@@ -39,6 +39,25 @@
         "online szamla"
       ],
       "file": "vat/build-nav-2565a-xml.md"
+    },
+    {
+      "uuid": "3d7a9e21-6c84-4b0f-95a2-8d1c4f7e3b06",
+      "name": "NAV havi járulékbevallás (08) XML létrehozása",
+      "description": "Alakítsa át a havi bért a NAV 08-as (évszámmal kódolt, pl. 2508) bevallás XML-jévé (ÁNYK) — a levont SZJA-előleg, a munkavállalói társadalombiztosítási járulék (TB) és a munkáltatói szociális hozzájárulási adó (szocho) munkavállalónkénti (névre szóló) részletezése adóazonosító jel és TAJ szerint, kedvezmények, a részletek és a főlap egyezősége, kidolgozott példával",
+      "tags": [
+        "08",
+        "2508",
+        "jarulekbevallas",
+        "szja",
+        "tb jarulek",
+        "szocho",
+        "nav",
+        "anyk",
+        "magyarorszag",
+        "convert",
+        "ber"
+      ],
+      "file": "social-security/build-nav-08-xml.md"
     }
   ]
 }

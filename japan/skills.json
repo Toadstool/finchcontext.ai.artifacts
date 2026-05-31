@@ -39,6 +39,25 @@
         "disclosure"
       ],
       "file": "disclosure/build-edinet-xbrl.md"
+    },
+    {
+      "uuid": "4a9d2f61-7c38-4e05-8b1a-9f3e6d0c7245",
+      "name": "消費税及び地方消費税の申告（e-Tax XML）を生成",
+      "description": "売上・仕入の元帳を消費税及び地方消費税の申告書（e-Tax XML）に変換します — 税率別（標準10%＝国税7.8%、軽減8%＝国税6.24%）の課税標準、適格請求書（インボイス）制度に対応した仕入税額控除（一般／簡易課税／2割特例）、地方消費税（国税×22/78）、中間納付控除、円未満の端数処理、計算例を含みます",
+      "tags": [
+        "消費税",
+        "consumption tax",
+        "e-tax",
+        "国税庁",
+        "インボイス制度",
+        "仕入税額控除",
+        "簡易課税",
+        "japan",
+        "convert",
+        "tax",
+        "地方消費税"
+      ],
+      "file": "tax/build-shohizei-etax-xml.md"
     }
   ]
 }

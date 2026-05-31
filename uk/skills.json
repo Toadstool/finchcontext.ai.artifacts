@@ -41,6 +41,25 @@
         "convert"
       ],
       "file": "paye-rti/build-rti-fps-xml.md"
+    },
+    {
+      "uuid": "7e2c5a90-4b16-4f8d-93a7-6c0e1d8b5f23",
+      "name": "Build Company Tax Return (CT600 + iXBRL Accounts)",
+      "description": "Convert statutory accounts and tax computations into the HMRC Company Tax Return package — the CT600 form plus iXBRL accounts (FRC taxonomy) and iXBRL computations (CT computational taxonomy) — covering PCTCT from accounting profit, capital allowances and losses, the main/small-profits rate and marginal relief across financial-year boundaries, R&D and supplementary pages, CT600↔computations↔accounts reconciliation, and a worked example",
+      "tags": [
+        "corporation tax",
+        "ct600",
+        "ixbrl",
+        "hmrc",
+        "company tax return",
+        "frc taxonomy",
+        "united kingdom",
+        "uk",
+        "tax",
+        "build",
+        "convert"
+      ],
+      "file": "corporation-tax/generate-ct600-and-ixbrl-accounts.md"
     }
   ]
 }

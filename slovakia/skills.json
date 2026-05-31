@@ -38,6 +38,25 @@
         "dan"
       ],
       "file": "vat/build-kvdph-xml.md"
+    },
+    {
+      "uuid": "b8f0c3a6-5d12-4e9b-8a47-2c6f1e0d9b35",
+      "name": "Vytvorenie daňového priznania k DPH vo formáte XML",
+      "description": "Preveďte evidenciu DPH na slovenské daňové priznanie k DPH vo formáte XML pre Finančnú správu (eDane) — DPH na výstupe v základnej a zníženej sadzbe, nadobudnutie z EÚ a reverse charge, odpočítanie dane (plné/pomerné/koeficient), výpočet vlastnej daňovej povinnosti alebo nadmerného odpočtu, zosúladenie s kontrolným výkazom (KVDPH) a súhrnným výkazom (SVDPH), s vyriešeným príkladom",
+      "tags": [
+        "dph",
+        "danove priznanie",
+        "dphv",
+        "financna sprava",
+        "edane",
+        "slovensko",
+        "xml",
+        "convert",
+        "vat",
+        "odpocet",
+        "kvdph"
+      ],
+      "file": "vat/build-dphv-xml.md"
     }
   ]
 }

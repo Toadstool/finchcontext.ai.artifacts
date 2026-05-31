@@ -39,6 +39,25 @@
         "cotisations"
       ],
       "file": "social-security/build-dsn-mensuelle-neodes.md"
+    },
+    {
+      "uuid": "1f6b8d04-3e97-4a2c-8b59-0d7f3e6c1a48",
+      "name": "Générer la déclaration de TVA CA3 (EDI-TVA)",
+      "description": "Transformez les données de TVA en déclaration CA3 (régime réel normal) transmise à la DGFiP via le canal EDI-TVA (EDIFACT) par un partenaire EDI — TVA collectée par taux (20 %, 10 %, 5,5 %, 2,1 %), autoliquidation des acquisitions intracommunautaires, TVA déductible (immobilisations / autres biens et services), coefficient de déduction, résultat (TVA nette due ou crédit de TVA) et un exemple complet",
+      "tags": [
+        "tva",
+        "ca3",
+        "edi-tva",
+        "edifac",
+        "dgfip",
+        "tele-tva",
+        "france",
+        "autoliquidation",
+        "convert",
+        "vat",
+        "credit de tva"
+      ],
+      "file": "vat/generate-ca3-edi-tva.md"
     }
   ]
 }
