@@ -58,6 +58,44 @@
         "pue zus"
       ],
       "file": "zus/build-zus-dra-rca-xml.md"
+    },
+    {
+      "uuid": "f7e3d6a1-44b9-4f0e-8c2a-9b1d5e0c3a72",
+      "name": "Budowa ustrukturyzowanego sprawozdania finansowego (e-Sprawozdanie Finansowe / JPK_SF)",
+      "description": "Przekształć roczne dane księgowe w ustrukturyzowane e-Sprawozdanie Finansowe w formacie XML zgodne ze strukturami logicznymi Ministerstwa Finansów — dobór wariantu wg typu jednostki (inna/mała/mikro), Wprowadzenie, Bilans (Aktywa = Pasywa), Rachunek zysków i strat, Zestawienie zmian w kapitale, Rachunek przepływów, Dodatkowe informacje, dane porównawcze, podpis elektroniczny i wysyłka do KRS (RDF) lub Szefa KAS, z przykładem",
+      "tags": [
+        "e-sprawozdanie finansowe",
+        "jpk_sf",
+        "sprawozdanie finansowe",
+        "krs",
+        "rdf",
+        "bilans",
+        "rachunek zyskow i strat",
+        "polska",
+        "xml",
+        "build",
+        "ministerstwo finansow"
+      ],
+      "file": "financial-statements/build-jpk-sf-xml.md"
+    },
+    {
+      "uuid": "0e9c1b84-2f57-4a6d-b3e8-7c4a0d9f6512",
+      "name": "Budowa pliku XML VAT-UE (informacja podsumowująca)",
+      "description": "Przekształć transakcje wewnątrzwspólnotowe w informację podsumowującą VAT-UE w formacie XML dla KAS (e-Deklaracje) — część C (WDT), część D (WNT) i część E (usługi), jeden wiersz na kontrahenta z numerem VAT UE (walidacja VIES), kwoty netto w pełnych złotych, uzgodnienie z JPK_V7M, korekta VAT-UEK i przykład",
+      "tags": [
+        "vat-ue",
+        "informacja podsumowujaca",
+        "wdt",
+        "wnt",
+        "vies",
+        "vat",
+        "polska",
+        "xml",
+        "convert",
+        "kas",
+        "e-deklaracje"
+      ],
+      "file": "vat/build-vat-ue-xml.md"
     }
   ]
 }

@@ -58,6 +58,25 @@
         "gkv"
       ],
       "file": "social-security/build-deuev-sv-meldung-datensatz.md"
+    },
+    {
+      "uuid": "9c4e1f73-8a25-4d6b-b1f0-5e2a7c9d4083",
+      "name": "Zusammenfassende Meldung (ZM) als ELSTER-XML erzeugen",
+      "description": "Wandeln Sie innergemeinschaftliche B2B-Umsätze in die Zusammenfassende Meldung (ZM) als ELSTER-XML für das Bundeszentralamt für Steuern (BZSt) um — je Kunde eine Zeile pro Vorgangsart (innergemeinschaftliche Lieferung, sonstige Leistung nach §3a Abs.2, Dreiecksgeschäft), USt-IdNr.-Prüfung (VIES), Nettobeträge in ganzen Euro, Abstimmung mit der UStVA und ein Beispiel",
+      "tags": [
+        "zusammenfassende meldung",
+        "zm",
+        "ec sales list",
+        "innergemeinschaftliche lieferung",
+        "ust-idnr",
+        "vies",
+        "bzst",
+        "elster",
+        "deutschland",
+        "xml",
+        "convert"
+      ],
+      "file": "vat/generate-zusammenfassende-meldung-xml.md"
     }
   ]
 }

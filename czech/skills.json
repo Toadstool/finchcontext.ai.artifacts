@@ -38,6 +38,25 @@
         "mzdy"
       ],
       "file": "social-security/build-cssz-pvpoj-xml.md"
+    },
+    {
+      "uuid": "6a2d4e8c-1b39-4f7a-9d05-3e8c7b2a1f64",
+      "name": "Vytvoření přiznání k DPH (DPHDP3) ve formátu XML",
+      "description": "Převeďte evidenci DPH na české přiznání k DPH (DPHDP3) ve formátu XML pro EPO / MOJE daně — řádky pro tuzemská plnění v základní a snížené sazbě, pořízení z EU a reverse charge, nárok na odpočet (plný/poměrný/krácený koeficientem), výpočet daňové povinnosti (ř.64) nebo nadměrného odpočtu (ř.65), zosúladenie s kontrolním a souhrnným hlášením, s příkladem (schéma dphdp3_epo2.xsd)",
+      "tags": [
+        "dph",
+        "dphdp3",
+        "priznani k dph",
+        "epo",
+        "moje dane",
+        "financni sprava",
+        "ceska republika",
+        "xml",
+        "convert",
+        "vat",
+        "odpocet"
+      ],
+      "file": "vat/build-dphdp3-xml.md"
     }
   ]
 }
