@@ -453,6 +453,197 @@
         "manifest"
       ],
       "file": "legal-ediscovery/generate-bates-number-plan.md"
+    },
+    {
+      "uuid": "5c2168d5-478c-469d-8a0d-bf3467dbc644",
+      "name": "Build IRS Form 943/944/945 E-File (94x MeF XML)",
+      "description": "Convert annual payroll or nonpayroll-withholding figures into a Form 943 (agricultural), 944 (small-employer annual), or 945 (nonpayroll/backup withholding) 94x MeF XML — form selection, SS/Medicare for 943/944, income-tax + backup withholding for 945, deposit reconciliation, 943-A/945-A liability schedules, deadlines, and a worked 945 example",
+      "tags": [
+        "943",
+        "944",
+        "945",
+        "94x mef",
+        "employment tax",
+        "backup withholding",
+        "agricultural",
+        "irs",
+        "usa",
+        "e-file",
+        "xml",
+        "convert"
+      ],
+      "file": "employment-tax/build-943-944-945-mef-xml.md"
+    },
+    {
+      "uuid": "64d9e6e7-e87d-4b54-8927-14be3db11d45",
+      "name": "Build ACA 1094-C/1095-C E-File (IRS AIR XML)",
+      "description": "Convert an ALE's health-coverage-offer data into the IRS AIR XML pair (Manifest + Form Data) for Forms 1094-C and 1095-C — Authoritative Transmittal, monthly full-time counts, Line 14/15/16 offer/contribution/safe-harbor codes, self-insured Part III, manifest checksum/count matching, deadlines, and a worked example",
+      "tags": [
+        "aca",
+        "1095-c",
+        "1094-c",
+        "air",
+        "affordable care act",
+        "irs",
+        "usa",
+        "e-file",
+        "xml",
+        "health coverage",
+        "ale",
+        "convert"
+      ],
+      "file": "healthcare-edi/build-aca-1095c-air-xml.md"
+    },
+    {
+      "uuid": "e3fa51f7-1809-4145-b4ec-a8a8f87f8101",
+      "name": "Build E-Prescribing Transaction (NCPDP SCRIPT)",
+      "description": "Convert a prescription into an NCPDP SCRIPT XML transaction (NewRx, renewal, change, cancel, RxFill, ePA, EPCS) — patient/prescriber/pharmacy identifiers (NPI/DEA/SPI/NCPDP ID), NDC/RxNorm drug coding, coded quantity units, structured Sig, EPCS two-factor signing for controlled substances, Surescripts routing, and a worked NewRx example",
+      "tags": [
+        "ncpdp script",
+        "e-prescribing",
+        "eprescribe",
+        "epcs",
+        "surescripts",
+        "rxnorm",
+        "ndc",
+        "healthcare",
+        "usa",
+        "prescription",
+        "convert"
+      ],
+      "file": "healthcare-edi/build-script-eprescribe.md"
+    },
+    {
+      "uuid": "80c967e7-b1d5-4ab4-9991-dc2fae17708e",
+      "name": "Build SEC EDGAR Inline XBRL (iXBRL)",
+      "description": "Convert financial statements into SEC EDGAR Inline XBRL — facts (nonFraction/nonNumeric), contexts (period + entity CIK), units, dimensions (axis/member), scale/sign/decimals, custom-extension anchoring, calculation footing, and DEI cover data per the EDGAR Filer Manual and the current US-GAAP taxonomy, with a worked example",
+      "tags": [
+        "edgar",
+        "inline xbrl",
+        "ixbrl",
+        "sec",
+        "us-gaap",
+        "10-k",
+        "10-q",
+        "disclosure",
+        "usa",
+        "financial statements",
+        "convert"
+      ],
+      "file": "sec/build-edgar-ixbrl.md"
+    },
+    {
+      "uuid": "4196b400-66bc-4509-b110-d7c78c554255",
+      "name": "Screen Against OFAC SDN / Consolidated Sanctions List",
+      "description": "Screen a party list against the OFAC SDN and Consolidated Sanctions lists — ingest the official OFAC XML/CSV/SDN-Advanced files, normalize and fuzzy-match names against primary names and aliases (AKA/FKA), disambiguate with DOB/nationality/ID/vessel-IMO, apply the 50% Rule, and emit scored potential matches with block/reject/clear decisions and a worked example",
+      "tags": [
+        "ofac",
+        "sdn",
+        "sanctions",
+        "screening",
+        "aml",
+        "treasury",
+        "usa",
+        "consolidated list",
+        "50% rule",
+        "compliance",
+        "kyc"
+      ],
+      "file": "sanctions/screen-ofac-sdn.md"
+    },
+    {
+      "uuid": "1b36a60d-9ef2-443e-ab66-c5b55941558c",
+      "name": "Build Production Transmittal Letter",
+      "description": "Convert production-volume metadata into an FRCP 34(b)(2)(E)-compliant production transmittal letter + optional inventory — Bates range tied to responsive RFPs, form of production, custodians/date range, confidentiality designations, redaction/privilege exceptions, FRE 502(d) clawback reservation, delivery terms, and count reconciliation, with a worked example",
+      "tags": [
+        "production",
+        "transmittal letter",
+        "frcp 34",
+        "fre 502(d)",
+        "bates",
+        "ediscovery",
+        "legal",
+        "usa",
+        "confidentiality",
+        "rolling production"
+      ],
+      "file": "legal-ediscovery/build-production-transmittal-letter.md"
+    },
+    {
+      "uuid": "00ac59d5-c8bb-461c-88d8-10949447e831",
+      "name": "Build Production QC Report",
+      "description": "Convert a production volume + load files into a pre-delivery QC report — Bates continuity, three-way count reconciliation, load-file field/OPT-DAT validation, redaction completeness (image + scrubbed text), native-file hash integrity, privilege-log cross-reference, and confidentiality-designation completeness, with blocking pass/fail rules and a worked example",
+      "tags": [
+        "production",
+        "qc",
+        "quality control",
+        "bates",
+        "load file",
+        "redaction",
+        "privilege",
+        "ediscovery",
+        "legal",
+        "usa",
+        "validation"
+      ],
+      "file": "legal-ediscovery/build-production-qc-report.md"
+    },
+    {
+      "uuid": "f15b1d78-dbd6-440a-b64b-7cf61b394565",
+      "name": "Build FRCP 26(f) ESI Protocol",
+      "description": "Convert a case data-source inventory and agreed parameters into an FRCP Rule 26(f) ESI protocol — scope, preservation, sources/custodians (incl. not-reasonably-accessible), search methodology and validation (terms/TAR), de-duplication, form of production with metadata field list, FRE 502(d) clawback and privilege-log format, phasing, cost, and dispute resolution, with a worked example",
+      "tags": [
+        "esi protocol",
+        "frcp 26(f)",
+        "meet and confer",
+        "fre 502(d)",
+        "production format",
+        "sedona",
+        "ediscovery",
+        "legal",
+        "usa",
+        "search terms",
+        "tar"
+      ],
+      "file": "legal-ediscovery/build-frcp-26f-esi-protocol.md"
+    },
+    {
+      "uuid": "362d21f3-199e-44d7-99ca-33b4f0c150ed",
+      "name": "Build Legal Hold Compliance Report",
+      "description": "Convert legal-hold system data into a custodian compliance and escalation report — acknowledgment aging, overdue and escalation queues, system-hold-vs-acknowledgment tracking, departed-employee at-risk flags, and a timestamped audit trail supporting an FRCP 37(e) reasonable-steps showing, with a worked example",
+      "tags": [
+        "legal hold",
+        "compliance",
+        "custodian",
+        "acknowledgment",
+        "frcp 37(e)",
+        "spoliation",
+        "ediscovery",
+        "legal",
+        "usa",
+        "audit trail",
+        "escalation"
+      ],
+      "file": "legal-ediscovery/build-hold-compliance-report.md"
+    },
+    {
+      "uuid": "803d28ee-a903-48c7-8d6e-436e7ba3e2af",
+      "name": "Build TAR Validation Report",
+      "description": "Convert Technology-Assisted Review (predictive-coding) metrics into a defensibility validation report — methodology narrative, prevalence/richness, training and cutoff, recall with confidence interval, precision, elusion testing on the null set, and a defensibility statement scoped to the ESI protocol, per Da Silva Moore / Rio Tinto and Sedona guidance, with a worked example",
+      "tags": [
+        "tar",
+        "predictive coding",
+        "validation",
+        "recall",
+        "elusion",
+        "da silva moore",
+        "rio tinto",
+        "ediscovery",
+        "legal",
+        "usa",
+        "defensibility"
+      ],
+      "file": "legal-ediscovery/build-tar-validation-report.md"
     }
   ]
 }
