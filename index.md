@@ -34,6 +34,16 @@ Each `.md` file is a self-contained conversion recipe: the input data required, 
 | [information-returns](us/information-returns/) | [build-1099-iris-csv](us/information-returns/build-1099-iris-csv.md) | Convert payee payment data into an IRIS-ready 1099 e-file — Taxpayer Portal CSV or A2A XML, field mapping, the 10-return threshold, deadlines, and a worked 1099-NEC example |
 | [payroll](us/payroll/) | [build-w2-efw2](us/payroll/build-w2-efw2.md) | Convert annual payroll data into the SSA EFW2 512-byte fixed-width file (Publication 42-007) for Business Services Online — record sequence, W-2 box mapping, and reconciliation rules |
 | [foia](us/foia/) | [foia-request-guide](us/foia/foia-request-guide.md) | Filing and managing federal FOIA requests — agency identification, request drafting, fee waivers, exemptions, appeals, and litigation |
+| [employment-tax](us/employment-tax/) | [build-941-mef-xml](us/employment-tax/build-941-mef-xml.md) | Convert a quarter's payroll figures into a Form 941 (Employer's Quarterly Federal Tax Return) 94x MeF XML — line mapping, SS 12.4% / Medicare 2.9% / Add'l Medicare 0.9%, deposit reconciliation, Schedule B vs Line 16, and a worked example |
+| [employment-tax](us/employment-tax/) | [build-940-mef-xml](us/employment-tax/build-940-mef-xml.md) | Convert annual FUTA wage data into a Form 940 94x MeF XML — $7,000 wage base, 6.0% rate with 5.4% credit (net 0.6%), Schedule A multi-state and credit-reduction states, deposit threshold, and a worked example |
+| [payroll](us/payroll/) | [build-suta-sui-wage-icesa](us/payroll/build-suta-sui-wage-icesa.md) | Convert quarterly per-employee payroll into a state unemployment-insurance (SUI/SUTA) wage-detail file in the ICESA fixed-width layout — A/B/E/S/T/F records, taxable-wage-base capping, reconciliation, and a worked example |
+| [business-tax](us/business-tax/) | [build-1120-mef-xml](us/business-tax/build-1120-mef-xml.md) | Convert C-corporation financials into a Form 1120 Business MeF XML — income/deduction lines, Schedules C/J/K/L/M-1 or M-3, 21% tax computation, balance-sheet and book-to-tax reconciliation, and a worked example |
+| [business-tax](us/business-tax/) | [build-1065-mef-xml](us/business-tax/build-1065-mef-xml.md) | Convert partnership books into a Form 1065 Partnership MeF XML with Schedule K and per-partner Schedule K-1 — distributive-share allocation (ΣK-1 = K), separately-stated items, tax-basis capital, and a worked example |
+| [healthcare-edi](us/healthcare-edi/) | [build-837-claim-edi](us/healthcare-edi/build-837-claim-edi.md) | Convert a patient encounter into an ASC X12N 837 health care claim (837P/I/D, 005010) — ISA/GS/ST envelope, hierarchical loops, NPI/ICD-10-CM/CPT-HCPCS mapping, diagnosis pointers, charge reconciliation, and a worked 837P example |
+| [healthcare-edi](us/healthcare-edi/) | [parse-835-remittance-edi](us/healthcare-edi/parse-835-remittance-edi.md) | Parse an ASC X12N 835 remittance advice (005010X221A1) into postable A/R data — BPR/TRN reassociation, CLP/SVC payments, CAS adjustments by group code and CARC/RARC, PLB provider-level adjustments, and a worked posting example |
+| [healthcare-edi](us/healthcare-edi/) | [build-834-enrollment-edi](us/healthcare-edi/build-834-enrollment-edi.md) | Convert member eligibility changes into an ASC X12N 834 Benefit Enrollment and Maintenance transaction (005010X220A1) — sponsor/payer IDs, INS maintenance types and relationships, HD coverage/dates, full-vs-change files, and a worked example |
+| [healthcare-edi](us/healthcare-edi/) | [build-270-271-eligibility-edi](us/healthcare-edi/build-270-271-eligibility-edi.md) | Build an ASC X12N 270 eligibility inquiry and parse the 271 response (005010X279A1) — source/receiver/subscriber hierarchy, member matching, EQ service-type codes, TRN trace round-trip, EB/AAA parsing, and a worked example |
+| [fincen](us/fincen/) | [build-fbar-114-batch-xml](us/fincen/build-fbar-114-batch-xml.md) | Convert foreign financial account data into a FinCEN Report 114 (FBAR) batch XML for BSA E-Filing — the $10,000 aggregate threshold, financial-interest vs signature-authority accounts, max-value USD conversion, amended/late handling, and a worked example |
 
 ---
 
@@ -110,4 +120,4 @@ Each `.md` file is a self-contained conversion recipe: the input data required, 
 
 ---
 
-*Last updated: 2026-05-27*
+*Last updated: 2026-05-31*

@@ -60,6 +60,210 @@
         "wage statement"
       ],
       "file": "payroll/build-w2-efw2.md"
+    },
+    {
+      "uuid": "092cd98d-20fe-49ff-9385-6962990075d6",
+      "name": "Build IRS Form 941 E-File (94x MeF XML)",
+      "description": "Convert a quarter's payroll figures into a Form 941 (Employer's Quarterly Federal Tax Return) 94x MeF XML — line mapping, Social Security 12.4% / Medicare 2.9% / Additional Medicare 0.9%, deposit reconciliation, Schedule B vs Line 16, signature options, deadlines, and a worked example",
+      "tags": [
+        "941",
+        "94x mef",
+        "employment tax",
+        "payroll tax",
+        "irs",
+        "usa",
+        "e-file",
+        "xml",
+        "quarterly",
+        "fica",
+        "social security",
+        "medicare",
+        "convert"
+      ],
+      "file": "employment-tax/build-941-mef-xml.md"
+    },
+    {
+      "uuid": "f2e058b9-ba2a-41a0-8d4c-5530a048cc12",
+      "name": "Build IRS Form 940 E-File (94x MeF XML)",
+      "description": "Convert annual FUTA wage data into a Form 940 (Employer's Annual Federal Unemployment Tax Return) 94x MeF XML — $7,000 wage base, 6.0% rate with 5.4% credit (net 0.6%), Schedule A multi-state and credit-reduction states, deposit threshold, deadlines, and a worked example",
+      "tags": [
+        "940",
+        "futa",
+        "94x mef",
+        "employment tax",
+        "unemployment",
+        "irs",
+        "usa",
+        "e-file",
+        "xml",
+        "schedule a",
+        "credit reduction",
+        "convert"
+      ],
+      "file": "employment-tax/build-940-mef-xml.md"
+    },
+    {
+      "uuid": "b17ad3c3-a571-4148-ae54-632e342629c7",
+      "name": "Build State SUI/SUTA Wage File (ICESA Fixed-Width)",
+      "description": "Convert quarterly per-employee payroll into a state unemployment-insurance wage-detail file in the ICESA fixed-width layout — A/B/E/S/T/F record sequence, state account number, taxable-wage-base capping and excess wages, cents formatting, reconciliation, and a worked example (state-specific — confirm the target state's spec)",
+      "tags": [
+        "sui",
+        "suta",
+        "unemployment insurance",
+        "icesa",
+        "state",
+        "payroll",
+        "usa",
+        "e-file",
+        "fixed-width",
+        "wage detail",
+        "quarterly",
+        "convert"
+      ],
+      "file": "payroll/build-suta-sui-wage-icesa.md"
+    },
+    {
+      "uuid": "fb5b742f-d38b-42fd-80d5-5d8a7f3c4476",
+      "name": "Build IRS Form 1120 E-File (Business MeF XML)",
+      "description": "Convert C-corporation financials into a Form 1120 (U.S. Corporation Income Tax Return) Business MeF XML — income/deduction lines, Schedules C/J/K/L/M-1 or M-3, 21% tax computation, balance-sheet and book-to-tax reconciliation, e-file mandate thresholds, deadlines, and a worked example",
+      "tags": [
+        "1120",
+        "corporate tax",
+        "c corporation",
+        "business mef",
+        "irs",
+        "usa",
+        "e-file",
+        "xml",
+        "schedule m-3",
+        "income tax",
+        "pub 4163",
+        "convert"
+      ],
+      "file": "business-tax/build-1120-mef-xml.md"
+    },
+    {
+      "uuid": "f0268e47-bed8-4df9-99fc-ba558378c76e",
+      "name": "Build IRS Form 1065 E-File (Partnership MeF XML)",
+      "description": "Convert partnership books and per-partner allocations into a Form 1065 (U.S. Return of Partnership Income) Partnership MeF XML with Schedule K and per-partner Schedule K-1 — distributive-share allocation (ΣK-1 = K), separately-stated items, tax-basis capital accounts, M-1/M-3, BBA representative, deadlines, and a worked example",
+      "tags": [
+        "1065",
+        "partnership",
+        "schedule k-1",
+        "pass-through",
+        "partnership mef",
+        "irs",
+        "usa",
+        "e-file",
+        "xml",
+        "bba",
+        "tax-basis capital",
+        "convert"
+      ],
+      "file": "business-tax/build-1065-mef-xml.md"
+    },
+    {
+      "uuid": "3f07631f-a7ba-4a60-9790-df22f863d0a6",
+      "name": "Build Health Care Claim EDI (X12 837)",
+      "description": "Convert a patient encounter into an ASC X12N 837 health care claim (837P 005010X222A1 / 837I X223A2 / 837D X224A2) — ISA/GS/ST envelope, hierarchical billing/subscriber/claim/service loops, NPI/ICD-10-CM/CPT-HCPCS mapping, diagnosis pointers, charge reconciliation, COB, and a worked 837P example",
+      "tags": [
+        "837",
+        "837p",
+        "837i",
+        "hipaa",
+        "x12",
+        "edi",
+        "health care claim",
+        "005010",
+        "usa",
+        "medical billing",
+        "icd-10",
+        "cpt",
+        "convert"
+      ],
+      "file": "healthcare-edi/build-837-claim-edi.md"
+    },
+    {
+      "uuid": "77d14ce2-3c78-40a1-b488-e140a2715a65",
+      "name": "Parse Health Care Remittance EDI (X12 835)",
+      "description": "Parse an ASC X12N 835 remittance advice (005010X221A1) into postable A/R data — BPR/TRN payment reassociation, CLP claim and SVC service-line payments, CAS adjustments by group code (CO/PR/OA/PI/CR) and CARC/RARC, PLB provider-level adjustments, reconciliation rules, and a worked posting example",
+      "tags": [
+        "835",
+        "era",
+        "remittance advice",
+        "hipaa",
+        "x12",
+        "edi",
+        "005010",
+        "usa",
+        "carc",
+        "rarc",
+        "accounts receivable",
+        "denial",
+        "parse"
+      ],
+      "file": "healthcare-edi/parse-835-remittance-edi.md"
+    },
+    {
+      "uuid": "59df132a-a42b-4729-bb5d-7dd7686d6c58",
+      "name": "Build Benefit Enrollment EDI (X12 834)",
+      "description": "Convert member eligibility changes into an ASC X12N 834 Benefit Enrollment and Maintenance transaction (005010X220A1) — sponsor/payer identification, INS maintenance types (add/change/terminate/reinstate) and relationship codes, HD coverage and effective dates, full-file vs change-file handling, and a worked example",
+      "tags": [
+        "834",
+        "enrollment",
+        "benefit maintenance",
+        "hipaa",
+        "x12",
+        "edi",
+        "005010",
+        "usa",
+        "eligibility",
+        "health plan",
+        "cms marketplace",
+        "convert"
+      ],
+      "file": "healthcare-edi/build-834-enrollment-edi.md"
+    },
+    {
+      "uuid": "bc65cbdf-c0a7-4ed0-9466-64567e7135d8",
+      "name": "Build Eligibility Inquiry/Response EDI (X12 270/271)",
+      "description": "Build an ASC X12N 270 eligibility/benefit inquiry and parse the 271 response (005010X279A1) — source/receiver/subscriber/dependent hierarchy, NPI and member matching via DMG, EQ service-type codes, TRN trace round-trip, EB eligibility/benefit and AAA reject parsing, and a worked 270/271 example",
+      "tags": [
+        "270",
+        "271",
+        "eligibility",
+        "benefit inquiry",
+        "hipaa",
+        "x12",
+        "edi",
+        "005010",
+        "usa",
+        "real-time",
+        "core",
+        "coverage verification",
+        "convert"
+      ],
+      "file": "healthcare-edi/build-270-271-eligibility-edi.md"
+    },
+    {
+      "uuid": "c9d2c460-1ed1-4a79-961b-439bc4a8bc92",
+      "name": "Build FBAR Batch E-File (FinCEN 114 XML)",
+      "description": "Convert foreign financial account data into a FinCEN Report 114 (FBAR) batch XML for the BSA E-Filing System — the $10,000 aggregate threshold, filer identity, financial-interest vs signature-authority accounts, max-value USD conversion, amended/late handling, deadlines (Apr 15 / auto Oct 15), and a worked example",
+      "tags": [
+        "fbar",
+        "fincen 114",
+        "bsa e-filing",
+        "foreign accounts",
+        "fincen",
+        "treasury",
+        "usa",
+        "e-file",
+        "xml",
+        "batch",
+        "compliance",
+        "convert"
+      ],
+      "file": "fincen/build-fbar-114-batch-xml.md"
     }
   ]
 }
