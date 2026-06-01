@@ -57,6 +57,25 @@
         "odpocet"
       ],
       "file": "vat/build-dphdp3-xml.md"
+    },
+    {
+      "uuid": "789096f3-390b-47f1-81c3-799649442072",
+      "name": "Vytvoření výroční zprávy v ESEF (inline XBRL)",
+      "description": "Převeďte konsolidovanou výroční zprávu podle IFRS na ESEF inline XBRL (XHTML + vložený XBRL) — jednotný evropský formát pro emitenty na regulovaném trhu: značkování primárních výkazů po jednotlivých položkách a blokové značkování příloh, kontexty (období + LEI), měnové jednotky, ukotvení rozšiřujících prvků na taxonomii IFRS/ESEF, sazení výpočtové linkbase a validace, s příkladem pro zveřejnění (dohled ČNB)",
+      "tags": [
+        "esef",
+        "ixbrl",
+        "inline xbrl",
+        "ifrs",
+        "vyrocni zprava",
+        "cnb",
+        "regulovany trh",
+        "ceska republika",
+        "convert",
+        "disclosure",
+        "lei"
+      ],
+      "file": "financial-statements/build-cnb-esef-xhtml.md"
     }
   ]
 }

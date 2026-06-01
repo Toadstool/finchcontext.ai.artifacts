@@ -58,6 +58,25 @@
         "ber"
       ],
       "file": "social-security/build-nav-08-xml.md"
+    },
+    {
+      "uuid": "5b60adc1-069c-45c7-a02d-f51e4b636a7a",
+      "name": "Intrastat-jelentés létrehozása (KSH-ELEKTRA)",
+      "description": "Alakítsa át az EU-n belüli árumozgásokat magyar Intrastat-jelentéssé (beérkezés és kiszállítás) a KSH-ELEKTRA portálra, CSV vagy dataXML formátumban — fejléc az időszakkal és iránnyal, tételek CN8 árukóddal, partnertagállammal és származási országgal, ügylettípus-kóddal, nettó tömeggel és kiegészítő mértékegységgel, számla- és statisztikai értékkel (részletes adatkör), Incoterms és szállítási mód, javítások és nulljelentés, példával",
+      "tags": [
+        "intrastat",
+        "ksh",
+        "ksh-elektra",
+        "osap",
+        "statisztika",
+        "cn8",
+        "beerkezes",
+        "kiszallitas",
+        "magyarorszag",
+        "build",
+        "eu kereskedelem"
+      ],
+      "file": "intrastat/build-ksh-intrastat-xml.md"
     }
   ]
 }
