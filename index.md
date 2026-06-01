@@ -27,6 +27,8 @@ Each `.md` file is a self-contained conversion recipe: the input data required, 
 | [zus](poland/zus/) | [build-zus-dra-rca-xml](poland/zus/build-zus-dra-rca-xml.md) | Convert monthly payroll into a ZUS DRA settlement + per-insured RCA reports as a KEDU XML — payer ID, insurance title codes, social & health contribution bases/rates, insured-vs-payer financing split, DRA↔RCA reconciliation, ready for Płatnik/ePłatnik |
 | [financial-statements](poland/financial-statements/) | [build-jpk-sf-xml](poland/financial-statements/build-jpk-sf-xml.md) | Convert annual accounts into a structured e-Sprawozdanie Finansowe (JPK_SF) XML — entity-type schema, Wprowadzenie/Bilans/RZiS/cash-flow/notes, balance check, comparatives, electronic signature, filed to KRS RDF or Szef KAS |
 | [vat](poland/vat/) | [build-vat-ue-xml](poland/vat/build-vat-ue-xml.md) | Convert intra-Community transactions into a VAT-UE recapitulative statement (EC Sales List) XML — parts C/D/E (WDT/WNT/services), per-counterparty VAT IDs (VIES), whole-złoty net values, JPK_V7M reconciliation, and VAT-UEK corrections |
+| [intrastat](poland/intrastat/) | [build-intrastat-pl-xml](poland/intrastat/build-intrastat-pl-xml.md) | Convert intra-EU goods movements into a Polish Intrastat declaration XML (arrivals/dispatches) for KAS via PUESC — CN8 codes, partner & origin country, nature-of-transaction, net mass/supplementary units, invoice & statistical value, Incoterms/transport, corrections and nil declarations |
+| [ubo](poland/ubo/) | [file-crbr-ubo-xml](poland/ubo/file-crbr-ubo-xml.md) | Convert an ownership structure into a CRBR beneficial-owners notification — >25% ownership/control tests, indirect-chain tracing, BO identity (PESEL/DOB), nature & scope of interest, senior-official fallback, update deadline, and qualified-signature filing to the Min. Finansów CRBR |
 
 ---
 
@@ -77,6 +79,7 @@ Each `.md` file is a self-contained conversion recipe: the input data required, 
 | [einvoicing](czech/einvoicing/) | [generate-isdoc-xml](czech/einvoicing/generate-isdoc-xml.md) | Convert invoice data into a valid Czech ISDOC 6.0.1 invoice XML — party/line/tax mapping, IČO/DIČ handling, calculation rules, and a worked example |
 | [social-security](czech/social-security/) | [build-cssz-pvpoj-xml](czech/social-security/build-cssz-pvpoj-xml.md) | Convert monthly payroll into a ČSSZ PVPOJ social-insurance summary XML (e-Podání) — employer IČO/variable symbol, assessment base, employer & employee premium, max base cap, sickness offsets, and a worked example (PVPOJ25 schema) |
 | [vat](czech/vat/) | [build-dphdp3-xml](czech/vat/build-dphdp3-xml.md) | Convert a VAT ledger into a Czech VAT return (DPHDP3) XML for EPO / MOJE daně — domestic supplies by rate, intra-EU/reverse-charge self-assessment, deduction (full/partial/coefficient), liability (ř.64) or excess deduction (ř.65), control/recapitulative reconciliation |
+| [financial-statements](czech/financial-statements/) | [build-cnb-esef-xhtml](czech/financial-statements/build-cnb-esef-xhtml.md) | Convert a consolidated IFRS annual report into ESEF Inline XBRL (XHTML + embedded XBRL) — primary-statement line-item tagging, note block-tagging, contexts (period + LEI), mandatory extension anchoring to the IFRS/ESEF taxonomy, calculation footing, for regulated-market disclosure (ČNB) |
 
 ---
 
@@ -87,6 +90,7 @@ Each `.md` file is a self-contained conversion recipe: the input data required, 
 | [einvoicing](slovakia/einvoicing/) | [generate-en16931-ubl-xml](slovakia/einvoicing/generate-en16931-ubl-xml.md) | Convert invoice data into an EN 16931 UBL 2.1 invoice (Peppol BIS Billing 3.0) for IS EFA / Peppol — identifiers, party/line/tax mapping, calculation rules, and a worked example |
 | [vat](slovakia/vat/) | [build-kvdph-xml](slovakia/vat/build-kvdph-xml.md) | Convert detailed VAT transactions into a Slovak VAT control statement (KVDPH) XML for Finančná správa — sections A.1/A.2/B.1/B.2/B.3/C/D, base+VAT per rate, aggregated simplified invoices, return reconciliation, and a worked example (KVDPHv25) |
 | [vat](slovakia/vat/) | [build-dphv-xml](slovakia/vat/build-dphv-xml.md) | Convert a VAT ledger into a Slovak VAT return XML for eDane — output VAT by rate, intra-EU/reverse-charge self-assessment, deduction (full/proportional/coefficient), own tax liability or excess deduction, reconciled with KVDPH and SVDPH |
+| [ubo](slovakia/ubo/) | [file-rpvs-ubo](slovakia/ubo/file-rpvs-ubo.md) | Convert partner & beneficial-owner data into a Register of Public Sector Partners (RPVS) filing — KÚV identification via ownership (>25%)/control with full-chain documentation, BO identity, public-official flag, verification document, filed via an authorised person (Act 315/2016) |
 
 ---
 
@@ -97,6 +101,7 @@ Each `.md` file is a self-contained conversion recipe: the input data required, 
 | [mtd](uk/mtd/) | [build-mtd-vat-return-json](uk/mtd/build-mtd-vat-return-json.md) | Convert the nine VAT-return box figures into the JSON body for HMRC's MTD VAT API — field mapping, computed boxes, decimal rules, periodKey/finalised handling, and a worked example |
 | [paye-rti](uk/paye-rti/) | [build-rti-fps-xml](uk/paye-rti/build-rti-fps-xml.md) | Convert a payroll run into the HMRC PAYE RTI Full Payment Submission (FPS) GovTalk XML — IRmark/EmpRefs envelope, per-employee pay/tax/NIC this-period and YTD, NI category and LEL/PT/UEL bands, starter/leaver handling, sent on or before payday |
 | [corporation-tax](uk/corporation-tax/) | [generate-ct600-and-ixbrl-accounts](uk/corporation-tax/generate-ct600-and-ixbrl-accounts.md) | Convert accounts & computations into the HMRC Company Tax Return — CT600 + iXBRL accounts (FRC taxonomy) + iXBRL computations, PCTCT from accounting profit, capital allowances/losses, main/small-profits rate & marginal relief, R&D, and three-part reconciliation |
+| [cis](uk/cis/) | [build-cis300-return-xml](uk/cis/build-cis300-return-xml.md) | Convert subcontractor payments into the HMRC CIS300 monthly return GovTalk XML — per-subcontractor gross payment, materials and deduction at 20%/30%/0% (verified/unverified/gross), verification numbers, monthly declarations, mandatory nil returns from 6 Apr 2026, due by the 19th |
 
 ---
 
@@ -108,6 +113,7 @@ Each `.md` file is a self-contained conversion recipe: the input data required, 
 | [vat](germany/vat/) | [generate-umsatzsteuervoranmeldung-xml](germany/vat/generate-umsatzsteuervoranmeldung-xml.md) | Convert periodic VAT figures into the Umsatzsteuer-Voranmeldung (UStVA) ELSTER XML via ERiC — Kennzahlen mapping (Kz 81/86/66/83), §13b reverse charge, intra-EU acquisitions, Dauerfristverlängerung, and a worked example |
 | [social-security](germany/social-security/) | [build-deuev-sv-meldung-datensatz](germany/social-security/build-deuev-sv-meldung-datensatz.md) | Convert employee master/wage data into a DEÜV SV-Meldung (DSME/DBME) dataset for the GKV data centre — Meldegrund, contribution/person/occupation keys, contribution-relevant pay to the ceiling, KENNZRK removed 1.1.2025, encrypted transmission |
 | [vat](germany/vat/) | [generate-zusammenfassende-meldung-xml](germany/vat/generate-zusammenfassende-meldung-xml.md) | Convert intra-EU B2B sales into the Zusammenfassende Meldung (EC Sales List) ELSTER XML to the BZSt — one line per customer per type (goods / §3a Abs.2 services / triangular), USt-IdNr./VIES validation, whole-euro values, UStVA reconciliation |
+| [financial-statements](germany/financial-statements/) | [generate-e-bilanz-xbrl](germany/financial-statements/generate-e-bilanz-xbrl.md) | Convert the tax balance sheet & P&L into an E-Bilanz XBRL filing (§ 5b EStG) via ELSTER/ERiC — HGB Kerntaxonomie, GCD identification, Bilanz/GuV/Überleitungsrechnung, mandatory Mussfelder (NIL where empty), required granularity, balance check, and ERiC validation |
 
 ---
 
@@ -118,6 +124,7 @@ Each `.md` file is a self-contained conversion recipe: the input data required, 
 | [einvoicing](france/einvoicing/) | [generate-facturx-xml](france/einvoicing/generate-facturx-xml.md) | Convert invoice data into the Factur-X (UN/CEFACT CII) XML payload — profile identifiers, SIREN/SIRET and VAT mapping, totals rules, and a worked example ready for EN 16931 validation and PDP routing |
 | [social-security](france/social-security/) | [build-dsn-mensuelle-neodes](france/social-security/build-dsn-mensuelle-neodes.md) | Convert monthly payroll into the Déclaration Sociale Nominative (DSN) NEODeS file for net-entreprises — S10/S20/S21 blocks, NIR/NTT identification, bases & cotisations, Prélèvement à la source, Montant Net Social, organisme payment block, and a worked example |
 | [vat](france/vat/) | [generate-ca3-edi-tva](france/vat/generate-ca3-edi-tva.md) | Convert VAT figures into the CA3 VAT return via the DGFiP EDI-TVA (EDIFACT) channel — output VAT by rate (20/10/5,5/2,1%), intra-EU autoliquidation, deductible VAT (immobilisations vs biens & services), coefficient de déduction, TVA nette due or crédit de TVA |
+| [ubo](france/ubo/) | [build-rbe-declaration-inpi](france/ubo/build-rbe-declaration-inpi.md) | Convert an ownership structure into a registre des bénéficiaires effectifs (RBE) declaration filed to the INPI via the Guichet unique — >25% capital/voting or control tests, indirect-chain tracing, BO identity and modalités du contrôle, représentant-légal fallback, 30-day updates |
 
 ---
 
@@ -128,6 +135,7 @@ Each `.md` file is a self-contained conversion recipe: the input data required, 
 | [qualified-invoice](japan/qualified-invoice/) | [generate-jp-pint-invoice-xml](japan/qualified-invoice/generate-jp-pint-invoice-xml.md) | Convert invoice data into a JP PINT (Peppol/UBL) qualified-invoice XML — registration number (T+13), 10%/8% per-rate subtotals, zero-decimal JPY rules, and a worked example |
 | [disclosure](japan/disclosure/) | [build-edinet-xbrl](japan/disclosure/build-edinet-xbrl.md) | Convert financial statements into FSA EDINET Inline XBRL — EDINET taxonomy (JGAAP/IFRS) tagging, facts/contexts (period + EDINET code)/units (JPY)/dimensions (consolidated vs non-consolidated), scale/decimals, calculation footing, cover items, and a worked 有価証券報告書 example |
 | [tax](japan/tax/) | [build-shohizei-etax-xml](japan/tax/build-shohizei-etax-xml.md) | Convert sales/purchase ledgers into the Consumption Tax & Local Consumption Tax return (e-Tax XML) — taxable sales by rate (10%/8%), input-tax credit under the qualified-invoice system (general/簡易課税/2割特例), local tax = national × 22/78, and a worked example |
+| [social-security](japan/social-security/) | [build-shakai-hoken-egov](japan/social-security/build-shakai-hoken-egov.md) | Convert employee data into 社会保険 (health + pension) notifications via e-Gov (GビズID) — 資格取得/資格喪失/算定基礎/月額変更/賞与 forms, 基礎年金番号/マイナンバー identification, 標準報酬月額 grade derivation, 5-day acquisition deadline, dependents, and a worked example |
 
 ---
 
@@ -138,6 +146,7 @@ Each `.md` file is a self-contained conversion recipe: the input data required, 
 | [einvoicing](uae/einvoicing/) | [generate-pint-ae-invoice-xml](uae/einvoicing/generate-pint-ae-invoice-xml.md) | Convert invoice data into a PINT AE (Peppol/UBL) invoice XML for the 5-corner (DCTCE) model — TRN handling, VAT category codes, calculation rules, and a worked example |
 | [payroll](uae/payroll/) | [build-wps-sif](uae/payroll/build-wps-sif.md) | Convert monthly payroll into a UAE Wage Protection System Salary Information File (SIF) — EDR employee records + SCR control record, MOHRE establishment/employee IDs, bank routing/IBAN, fixed+variable components, SCR↔EDR reconciliation, agent submission, and a worked example |
 | [vat](uae/vat/) | [file-vat-return-emaratax](uae/vat/file-vat-return-emaratax.md) | Convert sales/purchase VAT data into the UAE VAT 201 return via FTA EmaraTax — standard-rated supplies by Emirate at 5%, zero-rated/exempt, reverse-charge & customs-linked imports, recoverable input VAT with apportionment, net VAT payable/refundable, and a worked example |
+| [aml](uae/aml/) | [build-goaml-str-xml](uae/aml/build-goaml-str-xml.md) | Convert a suspicious-activity case into a goAML STR/SAR XML for the UAE FIU (CBUAE) — STR transaction blocks vs SAR activity blocks, full party/account/entity identification, grounds-for-suspicion narrative, AED amounts, no-tipping-off, and schema validation before portal upload |
 
 ---
 

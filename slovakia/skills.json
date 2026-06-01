@@ -57,6 +57,24 @@
         "kvdph"
       ],
       "file": "vat/build-dphv-xml.md"
+    },
+    {
+      "uuid": "ff3f91ce-4029-4436-9c13-0858b8a87cdd",
+      "name": "Podanie do Registra partnerov verejného sektora (RPVS)",
+      "description": "Pripravte údaje partnera verejného sektora a jeho konečných užívateľov výhod (KÚV) pre zápis do RPVS — identifikácia KÚV podľa testu vlastníctva (>25%)/kontroly s vystopovaním celého vlastníckeho reťazca, identita osôb (meno, dátum narodenia, adresa, štátna príslušnosť), príznak verejného funkcionára, verifikačný dokument a podanie prostredníctvom oprávnenej osoby, s príkladom (zákon 315/2016)",
+      "tags": [
+        "rpvs",
+        "konecny uzivatel vyhod",
+        "kuv",
+        "ubo",
+        "partner verejneho sektora",
+        "opravnena osoba",
+        "aml",
+        "slovensko",
+        "register",
+        "verifikacny dokument"
+      ],
+      "file": "ubo/file-rpvs-ubo.md"
     }
   ]
 }

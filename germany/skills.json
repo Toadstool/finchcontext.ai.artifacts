@@ -77,6 +77,25 @@
         "convert"
       ],
       "file": "vat/generate-zusammenfassende-meldung-xml.md"
+    },
+    {
+      "uuid": "315eb26e-768f-4eff-8715-1c5c450f2af0",
+      "name": "E-Bilanz (XBRL) nach § 5b EStG erzeugen",
+      "description": "Wandeln Sie die steuerliche Bilanz und Gewinn- und Verlustrechnung in eine E-Bilanz im XBRL-Format nach der HGB-Kerntaxonomie um, übermittelt per ELSTER/ERiC — GCD-Stammdaten, Bilanz (Aktiva/Passiva), GuV, Überleitungsrechnung (bei Handelsbilanz), Befüllung aller Mussfelder (leere als NIL), geforderte Granularität und Davon-Positionen, Bilanzsumme-Abgleich und ERiC-Validierung, mit Beispiel",
+      "tags": [
+        "e-bilanz",
+        "xbrl",
+        "kerntaxonomie",
+        "hgb",
+        "§5b estg",
+        "elster",
+        "eric",
+        "mussfelder",
+        "deutschland",
+        "convert",
+        "finanzverwaltung"
+      ],
+      "file": "financial-statements/generate-e-bilanz-xbrl.md"
     }
   ]
 }

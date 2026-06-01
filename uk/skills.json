@@ -60,6 +60,26 @@
         "convert"
       ],
       "file": "corporation-tax/generate-ct600-and-ixbrl-accounts.md"
+    },
+    {
+      "uuid": "a251d823-b869-4fa2-ad71-aacffe4bab51",
+      "name": "Build CIS300 Monthly Return (Construction Industry Scheme) XML",
+      "description": "Convert subcontractor payment and deduction records into the HMRC Construction Industry Scheme CIS300 monthly return GovTalk XML — IRmark/EmpRefs envelope, per-subcontractor gross payment, materials and deduction at 20%/30%/0% (verified/unverified/gross), verification numbers, monthly declarations, mandatory nil returns from 6 April 2026, and a worked example due by the 19th",
+      "tags": [
+        "cis",
+        "cis300",
+        "construction industry scheme",
+        "subcontractor",
+        "hmrc",
+        "govtalk",
+        "united kingdom",
+        "uk",
+        "deduction",
+        "xml",
+        "build",
+        "convert"
+      ],
+      "file": "cis/build-cis300-return-xml.md"
     }
   ]
 }

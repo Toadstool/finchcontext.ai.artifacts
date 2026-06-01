@@ -58,6 +58,25 @@
         "credit de tva"
       ],
       "file": "vat/generate-ca3-edi-tva.md"
+    },
+    {
+      "uuid": "2d6072a0-c9d5-4dde-9eed-d32aee5d73cc",
+      "name": "Déclarer les bénéficiaires effectifs (RBE) auprès de l'INPI",
+      "description": "Transformez la structure de détention et de contrôle en déclaration au registre des bénéficiaires effectifs (RBE), déposée à l'INPI via le Guichet unique — identification de chaque bénéficiaire effectif selon le test de détention (>25 % du capital ou des droits de vote) ou de contrôle, traçage des chaînes indirectes, identité (nom, date et lieu de naissance, nationalité, adresse) et modalités du contrôle (% capital et droits de vote, direct/indirect), mécanisme subsidiaire du représentant légal, mise à jour sous 30 jours, avec exemple",
+      "tags": [
+        "rbe",
+        "beneficiaires effectifs",
+        "ubo",
+        "inpi",
+        "guichet unique",
+        "aml",
+        "france",
+        "registre",
+        "convert",
+        "controle",
+        "siren"
+      ],
+      "file": "ubo/build-rbe-declaration-inpi.md"
     }
   ]
 }

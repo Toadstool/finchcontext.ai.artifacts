@@ -96,6 +96,44 @@
         "e-deklaracje"
       ],
       "file": "vat/build-vat-ue-xml.md"
+    },
+    {
+      "uuid": "84835e0b-7b86-4551-82ab-4a22e8042200",
+      "name": "Budowa deklaracji Intrastat (XML) dla PUESC",
+      "description": "Przekształć przemieszczenia towarów wewnątrz UE w deklarację Intrastat w formacie XML (przywóz i wywóz) dla KAS przez PUESC — nagłówek z okresem i kierunkiem, pozycje z kodem CN8, krajem partnerskim i pochodzenia, kodem rodzaju transakcji, masą netto i jednostkami uzupełniającymi, wartością fakturową i statystyczną (próg szczegółowy), Incoterms i środkiem transportu, korekty i deklaracja zerowa, z przykładem",
+      "tags": [
+        "intrastat",
+        "puesc",
+        "kas",
+        "statystyka",
+        "cn8",
+        "przywoz",
+        "wywoz",
+        "polska",
+        "xml",
+        "build",
+        "handel wewnatrzunijny"
+      ],
+      "file": "intrastat/build-intrastat-pl-xml.md"
+    },
+    {
+      "uuid": "2c3b8350-478d-4655-83a1-a8c70117b078",
+      "name": "Zgłoszenie do CRBR (Centralny Rejestr Beneficjentów Rzeczywistych)",
+      "description": "Przekształć strukturę własności i kontroli w zgłoszenie do CRBR — identyfikacja beneficjentów rzeczywistych według testu własności (>25%) i kontroli, śledzenie pośrednich powiązań, dane osoby (PESEL lub data urodzenia, obywatelstwo) oraz charakter i zakres uprawnień, mechanizm zastępczy (osoba zarządzająca wyższego szczebla), termin aktualizacji i podpis kwalifikowany/profil zaufany, z przykładem dla systemu CRBR Ministerstwa Finansów",
+      "tags": [
+        "crbr",
+        "beneficjent rzeczywisty",
+        "ubo",
+        "aml",
+        "rejestr",
+        "ministerstwo finansow",
+        "polska",
+        "xml",
+        "build",
+        "wlasnosc",
+        "profil zaufany"
+      ],
+      "file": "ubo/file-crbr-ubo-xml.md"
     }
   ]
 }
