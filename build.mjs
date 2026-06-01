@@ -40,6 +40,42 @@ function jsString(str) {
     .replace(/\u2029/g, "\\u2029");
 }
 
+// Crude markdown \u2192 plain text, for short schema/snippet fields. Drops fenced
+// code, tables, links/emphasis markers and collapses whitespace.
+function mdToText(md = "") {
+  return String(md)
+    .replace(/```[\s\S]*?```/g, " ")
+    .replace(/^\s*\|.*$/gm, " ") // table rows
+    .replace(/`([^`]*)`/g, "$1")
+    .replace(/!?\[([^\]]*)\]\([^)]*\)/g, "$1") // links / images \u2192 text
+    .replace(/[*_#>]/g, " ")
+    .replace(/\s+/g, " ")
+    .trim();
+}
+
+// First H1 ("# ...") of a skill file \u2014 the English, action-oriented title used
+// for HowTo/llms.txt even when the manifest name is localized.
+function extractH1(md = "") {
+  const m = md.match(/^#\s+(.+?)\s*$/m);
+  return m ? m[1].trim() : null;
+}
+
+// Turn the level-2 (`## `) sections of a skill into ordered HowTo steps. The
+// leading "## Skill: ..." restatement is skipped; each remaining heading
+// becomes a step whose text is the first slice of prose beneath it.
+function extractSteps(md = "") {
+  const parts = md.split(/^##\s+/m).slice(1); // drop content before first ##
+  const steps = [];
+  for (const part of parts) {
+    const nl = part.indexOf("\n");
+    const name = (nl === -1 ? part : part.slice(0, nl)).trim();
+    if (!name || /^skill\s*:/i.test(name)) continue;
+    const body = mdToText(nl === -1 ? "" : part.slice(nl + 1));
+    steps.push({ name, text: (body || name).slice(0, 320) });
+  }
+  return steps;
+}
+
 function copyDirSync(src, dest) {
   mkdirSync(dest, { recursive: true });
   for (const entry of readdirSync(src, { withFileTypes: true })) {
@@ -54,7 +90,79 @@ function htmlPathFor(region, file) {
   return `${region}/${file.replace(/\.md$/, ".html")}`;
 }
 
-function pageTemplate({ title, description, keywords, canonical, region, regionName, bodyHtml, source }) {
+function pageTemplate({ title, description, keywords, canonical, region, regionName, bodyHtml, source, h1, steps }) {
+  const techArticle = {
+    "@type": "TechArticle",
+    "@id": `${canonical}#article`,
+    headline: title,
+    description,
+    keywords,
+    inLanguage: "en",
+    url: canonical,
+    publisher: {
+      "@type": "Organization",
+      name: "FinchContext",
+      url: `${SITE}/`,
+      logo: `${SITE}/finch-logo.png`,
+    },
+  };
+
+  // A skill IS a how-to (turn source data → the exact filing format), so expose
+  // it as schema.org HowTo. Steps mirror the page's own `##` sections.
+  const howTo =
+    steps && steps.length
+      ? {
+          "@type": "HowTo",
+          "@id": `${canonical}#howto`,
+          name: h1 || title,
+          description,
+          inLanguage: "en",
+          totalTime: "PT10M",
+          tool: [{ "@type": "HowToTool", name: "Claude or ChatGPT" }],
+          step: steps.map((s, i) => ({
+            "@type": "HowToStep",
+            position: i + 1,
+            name: s.name,
+            text: s.text,
+          })),
+        }
+      : null;
+
+  // Short, factual FAQ — exactly the questions a user asks an answer engine.
+  const faq = {
+    "@type": "FAQPage",
+    "@id": `${canonical}#faq`,
+    mainEntity: [
+      {
+        "@type": "Question",
+        name: `What does the ${h1 || title} skill do?`,
+        acceptedAnswer: { "@type": "Answer", text: description },
+      },
+      {
+        "@type": "Question",
+        name: `How do I run the ${h1 || title} skill?`,
+        acceptedAnswer: {
+          "@type": "Answer",
+          text:
+            "Copy the skill and paste it into your own Claude or ChatGPT, then provide your source data. FinchContext skills run inside your own AI assistant, so your financial data never leaves your control.",
+        },
+      },
+      {
+        "@type": "Question",
+        name: `Which region does the ${h1 || title} skill cover?`,
+        acceptedAnswer: {
+          "@type": "Answer",
+          text: `${regionName}. It targets the local tax authority / e-invoicing format described on this page.`,
+        },
+      },
+    ],
+  };
+
+  const jsonLd = {
+    "@context": "https://schema.org",
+    "@graph": [techArticle, ...(howTo ? [howTo] : []), faq],
+  };
+
   return `<!DOCTYPE html>
 <html lang="en">
   <head>
@@ -78,25 +186,7 @@ function pageTemplate({ title, description, keywords, canonical, region, regionN
     <meta property="og:image" content="${SITE}/finch-logo.png" />
     <meta name="twitter:card" content="summary" />
     <script type="application/ld+json">
-${JSON.stringify(
-  {
-    "@context": "https://schema.org",
-    "@type": "TechArticle",
-    headline: title,
-    description,
-    keywords,
-    inLanguage: "en",
-    url: canonical,
-    publisher: {
-      "@type": "Organization",
-      name: "FinchContext",
-      url: `${SITE}/`,
-      logo: `${SITE}/finch-logo.png`,
-    },
-  },
-  null,
-  2
-)}
+${JSON.stringify(jsonLd, null, 2)}
     </script>
   </head>
   <body>
@@ -215,6 +305,32 @@ ${sections}
 `;
 }
 
+// llms.txt — a plain-Markdown map of the skill library for LLMs / answer
+// engines (https://llmstxt.org). Auto-generated so it never drifts.
+function llmsTxt(groups) {
+  const total = groups.reduce((n, g) => n + g.skills.length, 0);
+  const sections = groups
+    .map(
+      (g) =>
+        `## ${g.regionName}\n\n` +
+        g.skills
+          .map((s) => `- [${s.h1 || s.name}](${BASE}/${s.htmlPath}): ${mdToText(s.description)}`)
+          .join("\n")
+    )
+    .join("\n\n");
+
+  return `# FinchContext Skills
+
+> ${total} ready-to-use regulatory, tax and e-invoicing skills across ${groups.length} regions. Each skill converts ordinary invoice, payroll or return data into the exact structured file (XML/JSON/EDI) a country's tax authority or e-invoicing system requires. Skills run inside the user's own Claude or ChatGPT, so source data never leaves their control.
+
+- [All skills (index)](${BASE}/)
+- [FinchContext home](${SITE}/)
+- [For business / custom skills](${SITE}/business)
+
+${sections}
+`;
+}
+
 function sitemapXml(urls) {
   const entries = urls
     .map(
@@ -269,6 +385,8 @@ for (const region of regionDirs) {
     const bodyHtml = marked.parse(md);
     const htmlPath = htmlPathFor(region, skill.file);
     const canonical = `${BASE}/${htmlPath}`;
+    const h1 = extractH1(md) || skill.name;
+    const steps = extractSteps(md);
 
     const html = pageTemplate({
       title: skill.name,
@@ -279,6 +397,8 @@ for (const region of regionDirs) {
       regionName,
       bodyHtml,
       source: jsString(md),
+      h1,
+      steps,
     });
 
     const outFile = join(OUT, htmlPath);
@@ -286,7 +406,7 @@ for (const region of regionDirs) {
     writeFileSync(outFile, html);
     pageCount += 1;
 
-    groupSkills.push({ ...skill, htmlPath });
+    groupSkills.push({ ...skill, htmlPath, h1 });
     sitemapUrls.push({ loc: canonical, priority: "0.6" });
   }
 
@@ -295,6 +415,7 @@ for (const region of regionDirs) {
 
 writeFileSync(join(OUT, "index.html"), indexTemplate(groups));
 writeFileSync(join(OUT, "sitemap.xml"), sitemapXml(sitemapUrls));
+writeFileSync(join(OUT, "llms.txt"), llmsTxt(groups));
 copyFileSync("skill.css", join(OUT, "skill.css"));
 
 console.log(`Generated ${pageCount} skill page(s) across ${groups.length} region(s) into ${OUT}/`);
