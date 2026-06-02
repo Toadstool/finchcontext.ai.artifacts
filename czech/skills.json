@@ -76,6 +76,26 @@
         "lei"
       ],
       "file": "financial-statements/build-cnb-esef-xhtml.md"
+    },
+    {
+      "uuid": "ac1db4e4-a1dc-4572-ae85-61f1f2b0c739",
+      "name": "Vytvoření oznámení o nástupu/skončení zaměstnání (ONZ XML) pro ČSSZ",
+      "description": "Převeďte nástupy a výstupy zaměstnanců na oznámení ONZ ve formátu XML pro e-Podání ČSSZ — identifikace zaměstnavatele (IČO, variabilní symbol), identifikace zaměstnance (rodné číslo nebo cizinecký identifikátor), druh činnosti, datum nástupu/skončení, účast na nemocenském pojištění, akce přihláška/odhláška/oprava, s příkladem připraveným k odeslání přes VREP/APEP nebo ePortál (lhůta 8 dní)",
+      "tags": [
+        "cssz",
+        "onz",
+        "oznameni o nastupu",
+        "e-podani",
+        "vrep",
+        "prihlaska",
+        "odhlaska",
+        "nemocenske pojisteni",
+        "zamestnavatel",
+        "ceska republika",
+        "xml",
+        "convert"
+      ],
+      "file": "social-security/build-cssz-onz-xml.md"
     }
   ]
 }

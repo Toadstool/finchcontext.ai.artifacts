@@ -96,6 +96,26 @@
         "finanzverwaltung"
       ],
       "file": "financial-statements/generate-e-bilanz-xbrl.md"
+    },
+    {
+      "uuid": "7604320d-9eae-4b5d-9cdf-08c595c7d621",
+      "name": "Beitragsnachweis-Datensatz (DSBD) an die Einzugsstelle erstellen",
+      "description": "Wandeln Sie die monatlichen Entgeltsummen in einen Beitragsnachweis (Datensatz DSBD) für die Krankenkasse als Einzugsstelle um — Beitragsgruppenschlüssel (KV/RV/AV/PV), Beiträge je Beitragsgruppe bis zur Beitragsbemessungsgrenze, PV-Zuschlag für Kinderlose, Umlagen U1/U2 und Insolvenzgeldumlage, Fälligkeit am drittletzten Bankarbeitstag sowie Ist-/Schätzbeitrag — mit Abgleich zu den DEÜV-Meldungen (Satzversion BW02 v13 ab 1.1.2026)",
+      "tags": [
+        "beitragsnachweis",
+        "dsbd",
+        "sozialversicherung",
+        "krankenkasse",
+        "einzugsstelle",
+        "beitragsgruppe",
+        "gkv",
+        "umlage u1 u2",
+        "sv-meldeportal",
+        "deutschland",
+        "datensatz",
+        "convert"
+      ],
+      "file": "social-security/build-beitragsnachweis-datensatz.md"
     }
   ]
 }

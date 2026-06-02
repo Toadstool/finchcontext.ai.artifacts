@@ -77,6 +77,27 @@
         "eu kereskedelem"
       ],
       "file": "intrastat/build-ksh-intrastat-xml.md"
+    },
+    {
+      "uuid": "608c5ab5-82bd-40d5-8f8e-97d4896fe15d",
+      "name": "NAV belföldi összesítő (M-lap / 2565M) XML létrehozása",
+      "description": "Alakítsa át a belföldi beszerzési számlákat — amelyeken előzetesen felszámított áfát von le — a 2565A áfabevalláshoz csatolt belföldi összesítő nyilatkozattá (M-lap / 2565M) az ÁNYK (→ eÁFA) beküldéshez — számlánként a partner adószáma, a számla sorszáma, az adóalap és az áthárított (levonható) adó, módosító számlák kezelése, egyeztetés a 2565A levonható áfa soraival és az Online Számla adataival, kidolgozott példával (értékhatár nélküli tételes adatszolgáltatás)",
+      "tags": [
+        "nav",
+        "2565m",
+        "m-lap",
+        "belfoldi osszesito nyilatkozat",
+        "afa",
+        "afabevallas",
+        "anyk",
+        "eafa",
+        "online szamla",
+        "levonhato ado",
+        "magyarorszag",
+        "xml",
+        "convert"
+      ],
+      "file": "vat/build-nav-2565m-xml.md"
     }
   ]
 }

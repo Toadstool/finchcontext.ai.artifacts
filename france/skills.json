@@ -77,6 +77,47 @@
         "siren"
       ],
       "file": "ubo/build-rbe-declaration-inpi.md"
+    },
+    {
+      "uuid": "cb422609-2617-43b5-beeb-ded3f27328a3",
+      "name": "Générer une feuille de soins électronique (FSE — norme B2 / SESAM-Vitale)",
+      "description": "Convertissez un acte de soins en feuille de soins électronique (FSE) au format norme B2 inter-régime pour la télétransmission SESAM-Vitale à l'Assurance Maladie — identification de l'assuré (NIR + rang, caisse de rattachement) via la Carte Vitale, identification du PS (RPPS/FINESS/numéro AM), codage des actes (CCAM/NGAP), taux de remboursement, part AMO/AMC, ticket modérateur, participation forfaitaire et franchises, tiers payant et pièces SCOR, avec un exemple prêt pour le retour NOEMIE",
+      "tags": [
+        "fse",
+        "feuille de soins electronique",
+        "norme b2",
+        "sesam-vitale",
+        "assurance maladie",
+        "cnam",
+        "carte vitale",
+        "ccam",
+        "ngap",
+        "noemie",
+        "scor",
+        "france",
+        "convert"
+      ],
+      "file": "healthcare/build-fse-b2-sesam-vitale.md"
+    },
+    {
+      "uuid": "bc291da4-fcb6-480c-bf31-d3b19a22c021",
+      "name": "Générer une déclaration PASRAU (prélèvement à la source — revenus autres)",
+      "description": "Convertissez le prélèvement à la source sur des revenus hors champ DSN (pensions, revenus de remplacement, rémunérations non salariales) en déclaration PASRAU mensuelle pour net-entreprises (DGFiP) — structure NEODeS S10/S20/S21, identification des bénéficiaires par NIR (ou NTT temporaire), taux appliqué (personnalisé via compte-rendu métier, grille par défaut ou forfaitaire), assiette et montant prélevé, bloc de versement à la DGFiP égal à la somme des prélèvements, avec récupération du CRM",
+      "tags": [
+        "pasrau",
+        "prelevement a la source",
+        "pas",
+        "revenus autres",
+        "neodes",
+        "net-entreprises",
+        "dgfip",
+        "crm",
+        "nir",
+        "france",
+        "convert",
+        "paie"
+      ],
+      "file": "social-security/build-pasrau-declaration.md"
     }
   ]
 }
