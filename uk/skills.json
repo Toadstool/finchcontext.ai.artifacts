@@ -80,6 +80,26 @@
         "convert"
       ],
       "file": "cis/build-cis300-return-xml.md"
+    },
+    {
+      "uuid": "f39dd8d9-ef58-4d3c-a796-7d7d428201de",
+      "name": "Build MTD for Income Tax Quarterly Update (JSON)",
+      "description": "Convert a business's cumulative income and expenses into the JSON body for HMRC's Making Tax Digital for Income Tax (MTD ITSA) quarterly update API — per business source (self-employment / UK & foreign property), standard or calendar quarter periods, category breakdown or consolidated expenses, GBP 2-decimal rules, cumulative year-to-date basis, fraud-prevention headers, mandatory from 6 April 2026 for qualifying income over £50,000, with a worked example",
+      "tags": [
+        "mtd",
+        "making tax digital",
+        "income tax",
+        "itsa",
+        "hmrc",
+        "quarterly update",
+        "self assessment",
+        "self-employment",
+        "property income",
+        "json",
+        "uk",
+        "convert"
+      ],
+      "file": "mtd/build-mtd-itsa-quarterly-update-json.md"
     }
   ]
 }

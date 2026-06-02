@@ -134,6 +134,27 @@
         "profil zaufany"
       ],
       "file": "ubo/file-crbr-ubo-xml.md"
+    },
+    {
+      "uuid": "79e56eb2-ffcf-44b8-be78-ce171fc577b6",
+      "name": "Budowa raportów ZUS ZUA/ZWUA i RSA (zgłoszenia i przerwy) w pliku KEDU XML",
+      "description": "Przekształć zdarzenia kadrowe i dane o przerwach w opłacaniu składek w dokumenty ZUS ZUA (zgłoszenie do ubezpieczeń), ZWUA (wyrejestrowanie) i RSA (imienny raport o wypłaconych świadczeniach i przerwach) w pliku KEDU XML — identyfikacja ubezpieczonego (PESEL), kod tytułu ubezpieczenia, kody przyczyn wyrejestrowania, kody świadczeń/przerw, uzgodnienie z raportem RCA i przykład gotowy do wysyłki przez Płatnik/ePłatnik (PUE/eZUS)",
+      "tags": [
+        "zus",
+        "zua",
+        "zwua",
+        "rsa",
+        "kedu",
+        "zgloszenie do ubezpieczen",
+        "przerwy w skladkach",
+        "platnik",
+        "pue",
+        "polska",
+        "xml",
+        "convert",
+        "ubezpieczenia spoleczne"
+      ],
+      "file": "zus/build-zus-rsa-zua-xml.md"
     }
   ]
 }
