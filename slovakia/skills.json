@@ -94,6 +94,186 @@
         "convert"
       ],
       "file": "social-security/build-socpoist-rlfo-xml.md"
+    },
+    {
+      "uuid": "4d015a18-0383-4297-b681-cd06b64bdbdb",
+      "name": "Vytvorenie hlásenia Intrastat-SK vo formáte XML",
+      "description": "Preveďte pohyby tovaru v rámci EÚ na hlásenie Intrastat-SK vo formáte XML pre Finančnú správu (štatistika pre Štatistický úrad SR) — prijatie a odoslanie, kódy tovaru podľa kombinovanej nomenklatúry (CN8), členský štát a krajina pôvodu, druh obchodu, druh dopravy, čistá hmotnosť a doplnková merná jednotka, fakturovaná a štatistická hodnota, prah oslobodenia, mesačné a negatívne hlásenie a zosúladenie s DPHv/SVDPH, s vyriešeným príkladom",
+      "tags": [
+        "intrastat",
+        "intrastat-sk",
+        "kombinovana nomenklatura",
+        "cn8",
+        "financna sprava",
+        "statisticky urad",
+        "edane",
+        "slovensko",
+        "xml",
+        "convert",
+        "build",
+        "statistika"
+      ],
+      "file": "intrastat/build-intrastat-sk-xml.md"
+    },
+    {
+      "uuid": "79f1ebd6-5e36-439b-85e5-cdfdbd6a844c",
+      "name": "Vytvorenie výkazu poistného a príspevkov (VPP XML) pre Sociálnu poisťovňu",
+      "description": "Preveďte nepravidelné a obdobné príjmy na výkaz poistného a príspevkov (VPP) vo formáte XML pre e-Služby Sociálnej poisťovne — identifikácia zamestnávateľa (IČO, odvodové číslo) a poistenca (rodné číslo/BIČ), priznané obdobie, vymeriavací základ, príspevky podľa jednotlivých fondov (starobné, invalidné, nemocenské, poistenie v nezamestnanosti, garančné, úrazové, rezervný fond) s rozdelením na zamestnanca a zamestnávateľa, maximálny vymeriavací základ a súčty splatné, s vyriešeným príkladom (schéma v2026)",
+      "tags": [
+        "socialna poistovna",
+        "vpp",
+        "vykaz poistneho a prispevkov",
+        "nepravidelny prijem",
+        "e-sluzby",
+        "poistenie",
+        "odvody",
+        "slovensko",
+        "xml",
+        "convert",
+        "build"
+      ],
+      "file": "social-security/build-socpoist-vpp-xml.md"
+    },
+    {
+      "uuid": "ad5db7f2-430d-4d4f-830f-845c0770356d",
+      "name": "Vytvorenie výkazu preddavkov na poistné (dávka 514 XML) pre zdravotnú poisťovňu",
+      "description": "Preveďte mesačnú mzdovú agendu na výkaz preddavkov na poistné (dávka 514) vo formáte XML pre zdravotné poisťovne VšZP, Dôvera a Union cez ePobočku — identifikácia zamestnávateľa a poistenca (rodné číslo), vymeriavací základ a sadzba, preddavok zamestnanca a zamestnávateľa, znížená sadzba pre osoby so zdravotným postihnutím, samostatný výkaz pre každú poisťovňu a súčty splatné, s vyriešeným príkladom",
+      "tags": [
+        "zdravotna poistovna",
+        "vykaz preddavkov",
+        "davka 514",
+        "vszp",
+        "dovera",
+        "union",
+        "epobocka",
+        "preddavky na poistne",
+        "slovensko",
+        "xml",
+        "convert",
+        "build"
+      ],
+      "file": "health-insurance/build-zp-vpp-vszp-xml.md"
+    },
+    {
+      "uuid": "68a96266-a367-4ee6-ab08-fdbda47bf51e",
+      "name": "Vytvorenie oznámenia zamestnávateľa o poistencoch (XML) pre zdravotnú poisťovňu",
+      "description": "Preveďte udalosti vzniku, zániku a zmeny zdravotného poistenia zamestnancov na oznámenie zamestnávateľa o poistencoch vo formáte XML pre zdravotné poisťovne VšZP, Dôvera a Union cez ePobočku — identifikácia zamestnávateľa a poistenca (rodné číslo), kód udalosti a dátum udalosti, kategória platiteľa poistného, samostatné oznámenie pre každú poisťovňu, lehota (spravidla 8 dní) a nadväznosť na výkaz preddavkov (dávka 514), s vyriešeným príkladom",
+      "tags": [
+        "zdravotna poistovna",
+        "oznamenie zamestnavatela",
+        "poistenec",
+        "vszp",
+        "dovera",
+        "union",
+        "epobocka",
+        "prihlaska",
+        "odhlaska",
+        "slovensko",
+        "xml",
+        "convert",
+        "build"
+      ],
+      "file": "health-insurance/build-zp-oznamenie-xml.md"
+    },
+    {
+      "uuid": "da0531d3-d904-4a3b-b82b-59d70e2a68ef",
+      "name": "Vyplnenie štatistického výkazu ŠÚ SR (elektronický zber)",
+      "description": "Preveďte podnikové údaje na predpísaný štatistický výkaz (spravodajskou jednotkou vyplňovaný elektronický dotazník) pre Štatistický úrad SR cez portál zber.statistics.sk — identifikácia spravodajskej jednotky (IČO, kód výkazu, sledované obdobie, periodicita), oddiely a ukazovatele v predpísaných jednotkách, klasifikácie SK NACE a územie, kontrolné súčty a krížové kontroly a povinné podanie podľa Programu štátnych štatistických zisťovaní, s vyriešeným príkladom",
+      "tags": [
+        "statisticky urad",
+        "statisticky vykaz",
+        "zber statistics",
+        "spravodajska jednotka",
+        "sk nace",
+        "elektronicky zber",
+        "slovensko",
+        "build",
+        "convert",
+        "xml",
+        "statistika"
+      ],
+      "file": "statistics/build-susr-statistical-report.md"
+    },
+    {
+      "uuid": "b61d9878-8827-460e-a1c6-8135c4ecc737",
+      "name": "Vytvorenie výkazu pre NBS (IS SCP)",
+      "description": "Preveďte údaje dohliadaného subjektu na predpísaný výkaz/hlásenie v štruktúrovanom formáte (XML) pre Národnú banku Slovenska cez Informačný systém zberu a spracovania dát (IS SCP/STATUS) — identifikácia subjektu (IČO, kód subjektu pridelený NBS), kód výkazu, dátum a periodicita, prudenčné a štatistické ukazovatele a dimenzie podľa opatrenia NBS, jednotky a zaokrúhľovanie (EUR/tisíce), kontroly, krížové väzby a riadny/opravný výkaz, s vyriešeným príkladom",
+      "tags": [
+        "nbs",
+        "narodna banka slovenska",
+        "is scp",
+        "status",
+        "vykaz",
+        "hlasenie",
+        "dohlad",
+        "regulacia",
+        "slovensko",
+        "xml",
+        "build",
+        "convert"
+      ],
+      "file": "regulatory/build-nbs-iscp-report.md"
+    },
+    {
+      "uuid": "24bd230d-0e21-422d-ac68-2d7d4a8674d0",
+      "name": "Vytvorenie výročnej finančnej správy v ESEF (Inline XBRL / XHTML)",
+      "description": "Preveďte konsolidovanú výročnú finančnú správu emitenta podľa IFRS na jednotný európsky elektronický formát ESEF — Inline XBRL v dokumente XHTML s taxonómiou ESEF/IFRS 2025 — pre zverejnenie a podanie Národnej banke Slovenska (dohľad nad emitentmi / OAM); identifikátor LEI, obdobie a kontexty, detailné označkovanie hlavných konsolidovaných výkazov a blokové označkovanie poznámok, ukotvenie rozšírení taxonómie, jednotky EUR a validácia, s vyriešeným príkladom (lehota podľa smernice o transparentnosti)",
+      "tags": [
+        "nbs",
+        "esef",
+        "inline xbrl",
+        "ixbrl",
+        "xhtml",
+        "ifrs",
+        "taxonomia",
+        "vyrocna sprava",
+        "emitent",
+        "lei",
+        "slovensko",
+        "build",
+        "convert",
+        "xml"
+      ],
+      "file": "financial-statements/build-nbs-esef-xhtml.md"
+    },
+    {
+      "uuid": "2755d0c5-7c80-46a0-abb2-b1af7306bf23",
+      "name": "Vytvorenie súhrnného výkazu k DPH (SVDPH XML)",
+      "description": "Preveďte záznamy o intrakomunitárnych dodaniach na súhrnný výkaz k DPH (SVDPH) vo formáte XML pre Finančnú správu (eDane) — IČ DPH dodávateľa a obdobie (mesiac/štvrťrok), riadky podľa IČ DPH odberateľa a kódu transakcie (0=tovar, 1=trojstranný obchod ako prvý odberateľ, 2=služby), agregácia hodnôt na odberateľa, voľba štvrťročného obdobia pri prahu 50 000 EUR, riadny/opravný/dodatočný výkaz a zosúladenie s DPHv a KVDPH, s vyriešeným príkladom (schéma SVDPHv20)",
+      "tags": [
+        "dph",
+        "suhrnny vykaz",
+        "svdph",
+        "svdphv20",
+        "intrakomunitarne dodanie",
+        "financna sprava",
+        "edane",
+        "slovensko",
+        "xml",
+        "convert",
+        "build",
+        "vat"
+      ],
+      "file": "vat/build-svdph-xml.md"
+    },
+    {
+      "uuid": "36d98405-8562-459d-9d42-1682071e0d37",
+      "name": "Vytvorenie daňového priznania k dani z príjmov právnickej osoby (DPPO XML)",
+      "description": "Preveďte ročnú daňovú kalkuláciu spoločnosti na daňové priznanie k dani z príjmov právnickej osoby (DPPO) vo formáte XML pre Finančnú správu (eDane) — DIČ, IČO, zdaňovacie obdobie a SK NACE, výsledok hospodárenia, pripočítateľné a odpočítateľné položky, odpočet daňovej straty, základ dane a daň podľa platnej sadzby za rok 2025, úľavy a zápočet dane, preddavky a vysporiadanie na úhradu/preplatok a zosúladenie s účtovnou závierkou v RÚZ, s vyriešeným príkladom",
+      "tags": [
+        "dppo",
+        "danove priznanie",
+        "dan z prijmov pravnickej osoby",
+        "financna sprava",
+        "edane",
+        "ruz",
+        "slovensko",
+        "xml",
+        "convert",
+        "build",
+        "dan"
+      ],
+      "file": "corporate-tax/build-dppo-xml.md"
     }
   ]
 }

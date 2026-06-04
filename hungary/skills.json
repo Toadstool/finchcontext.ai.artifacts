@@ -98,6 +98,175 @@
         "convert"
       ],
       "file": "vat/build-nav-2565m-xml.md"
+    },
+    {
+      "uuid": "cabcb800-5b49-45dc-8506-3375e0df190d",
+      "name": "NAV eÁFA gép-gép (M2M) áfabevallás XML létrehozása",
+      "description": "Alakítsa át az időszak áfa-analitikáját az eÁFA gép-gép (M2M) interfészen a NAV-hoz beküldött áfabevallás XML-jévé — adószám és időszak, fizetendő áfa kulcsonként (27% / 18% / 5%), levonható előzetes áfa, fordított adózás és Közösségen belüli ügyletek, elszámolási egyenleg, a NAV által előtöltött tervezettel (Online Számla adatokból) való egyeztetés és felülírások, kidolgozott példával",
+      "tags": [
+        "eafa",
+        "m2m",
+        "gep-gep",
+        "afabevallas",
+        "nav",
+        "afa",
+        "online szamla",
+        "onellenorzes",
+        "magyarorszag",
+        "xml",
+        "convert",
+        "vat"
+      ],
+      "file": "vat/build-nav-eafa-m2m-xml.md"
+    },
+    {
+      "uuid": "31fc63ae-1c5c-4245-847e-8e3e68f07105",
+      "name": "EKÁER közúti áruforgalom-bejelentés XML létrehozása",
+      "description": "Alakítsa át a kockázatos termékek tervezett közúti szállítását EKÁER (Elektronikus Közúti Áruforgalom Ellenőrző Rendszer) bejelentés XML-jévé a NAV EKÁER rendszerébe — az adószám és az irány (Közösségen belüli beszerzés / értékesítés vagy első belföldi adóköteles értékesítés), a feladó és címzett, a fel- és lerakodási hely, a tételek VTSZ-kóddal, bruttó tömeggel és értékkel, a gépjármű rendszáma, valamint a 15 jegyű EKÁER szám kezelése, kidolgozott példával",
+      "tags": [
+        "ekaer",
+        "nav",
+        "kozuti aruforgalom",
+        "kockazatos termek",
+        "vtsz",
+        "rendszam",
+        "afa",
+        "magyarorszag",
+        "xml",
+        "build"
+      ],
+      "file": "ekaer/build-ekaer-xml.md"
+    },
+    {
+      "uuid": "bc10fd72-2b83-4e7d-b22d-b9d7bf24296e",
+      "name": "NAV biztosítotti bejelentés (T1041) XML létrehozása",
+      "description": "Alakítsa át a munkavállalói biztosítási jogviszony-eseményeket a NAV T1041 biztosítotti bejelentés XML-jévé (ÁNYK / Ügyfélkapu) — biztosítottanként a jogviszony kezdete, módosítása vagy megszűnése, a jogviszony jogcímkódja és FEOR, az adóazonosító jel és TAJ, valamint a vonatkozó dátumok, a belépés napjáig történő bejelentés szabályaival, kidolgozott példával",
+      "tags": [
+        "t1041",
+        "biztosizotti bejelentes",
+        "biztositasi jogviszony",
+        "nav",
+        "anyk",
+        "ugyfelkapu",
+        "taj",
+        "adoazonosito jel",
+        "magyarorszag",
+        "xml",
+        "convert"
+      ],
+      "file": "social-security/build-nav-t1041-xml.md"
+    },
+    {
+      "uuid": "077744f3-f180-43c0-a38b-18105eff8989",
+      "name": "EESZT eRecept (eVény) felírási esemény létrehozása",
+      "description": "Alakítsa át az orvosi gyógyszerrendelést EESZT (Elektronikus Egészségügyi Szolgáltatási Tér) eRecept / eVény felírási eseménnyé — a felíró orvos (pecsétszám) és intézmény, a beteg TAJ szerinti azonosítása, a rendelt készítmény (pl. TTT-kód), adagolás és támogatási jogcím, valamint a kiváltáskor használt EESZT eseményazonosító, a módosítás/visszavonás kezelésével és az érzékeny egészségügyi adatok védelmi szabályaival, kidolgozott példával",
+      "tags": [
+        "eeszt",
+        "erecept",
+        "eveny",
+        "elektronikus recept",
+        "egeszsegugy",
+        "taj",
+        "pecsetszam",
+        "ttt",
+        "magyarorszag",
+        "build",
+        "egeszsegugyi esemeny"
+      ],
+      "file": "healthcare/build-eeszt-erecept-record.md"
+    },
+    {
+      "uuid": "b070506e-9435-4d8e-8acd-26efd5b4888a",
+      "name": "EESZT egészségügyi esemény (EHR) rekord létrehozása",
+      "description": "Alakítsa át a klinikai ellátási eseményt (vizsgálat, ellátás, felvétel, elbocsátás, dokumentum) EESZT-be jelentendő egészségügyi eseménnyé — a szolgáltató és szolgáltatási pont, a beteg TAJ szerinti azonosítása, az esemény típusa és időpontja, a BNO diagnózis- és beavatkozáskódok, a kezelőorvos (pecsétszám) és a csatolt egészségügyi dokumentumok (pl. zárójelentés), az önrendelkezési / hozzáférési és adatvédelmi szabályok betartásával, kidolgozott példával",
+      "tags": [
+        "eeszt",
+        "egeszsegugyi esemeny",
+        "ehr",
+        "egeszsegugy",
+        "bno",
+        "taj",
+        "pecsetszam",
+        "zarojelentes",
+        "magyarorszag",
+        "build"
+      ],
+      "file": "healthcare/build-eeszt-event-record.md"
+    },
+    {
+      "uuid": "4fa27fb5-75fc-46f5-9d13-ac59ded60662",
+      "name": "NEAK támogatási / finanszírozási elszámolás létrehozása",
+      "description": "Alakítsa át a gyógyszerkiadási vagy ellátási adatokat NEAK (Nemzeti Egészségbiztosítási Alapkezelő) támogatási / finanszírozási elszámolássá — a patika/szolgáltató NEAK-kódja és finanszírozási szerződése, tételenként a termék-/szolgáltatáskód (TTT / OENO), az EESZT kiadási hivatkozás, a támogatási jogcím, a térítési díj és az igényelt TB-támogatás (bruttó − térítési díj), időszaki összesítéssel és helyesbítéssel; a riportformátum portál- és verziófüggő (használat előtt egyeztetendő), kidolgozott példával",
+      "tags": [
+        "neak",
+        "tb-tamogatas",
+        "finanszirozasi elszamolas",
+        "tamogatasi elszamolas",
+        "egeszsegugy",
+        "eeszt",
+        "pupha",
+        "teritesi dij",
+        "magyarorszag",
+        "build"
+      ],
+      "file": "healthcare/build-neak-reimbursement-claim.md"
+    },
+    {
+      "uuid": "dd7cf973-2791-41a6-9d49-32e64e89baea",
+      "name": "KSH OSAP statisztikai kérdőív létrehozása (KSH-ELEKTRA / iFORM)",
+      "description": "Alakítsa át a vállalkozás adatait (árbevétel, létszám, termelés, árak stb.) kötelező OSAP statisztikai kérdőívvé a KSH-hoz, a KSH-ELEKTRA / iFORM portálon, CSV vagy dataXML formátumban — az adatszolgáltató (statisztikai számjel / adószám), az OSAP-szám és a vonatkozási időszak, a kérdőív mezőkódjaihoz rendelt adatcellák a megadott mértékegységekkel, a beépített összefüggés-ellenőrzések, a nemleges adatszolgáltatás és a helyesbítés kezelésével, kidolgozott példával",
+      "tags": [
+        "ksh",
+        "ksh-elektra",
+        "iform",
+        "osap",
+        "statisztika",
+        "statisztikai szamjel",
+        "kerdoiv",
+        "csv",
+        "dataxml",
+        "magyarorszag",
+        "build"
+      ],
+      "file": "statistics/build-ksh-elektra-osap.md"
+    },
+    {
+      "uuid": "c4332ff7-86d6-4be9-844d-525b64aeca7d",
+      "name": "MNB felügyeleti adatszolgáltatás (XML / XBRL) létrehozása",
+      "description": "Alakítsa át a felügyelt intézmény prudenciális/működési adatait MNB (Magyar Nemzeti Bank) felügyeleti adatszolgáltatássá strukturált XML vagy XBRL formátumban, az elektronikus adatszolgáltatási rendszeren keresztül — az intézményi azonosító (törzsszám), a vonatkozási időszak és a tábla (statement) kódja, a sor-/oszlopkódokhoz (XML) vagy taxonómiai fogalmakhoz (XBRL kontextusok/dimenziók) rendelt adatcellák, a táblán belüli és táblák közötti ellenőrzések és előjelszabályok betartásával, kidolgozott példával",
+      "tags": [
+        "mnb",
+        "felugyeleti adatszolgaltatas",
+        "xbrl",
+        "tabla",
+        "torzsszam",
+        "corep",
+        "finrep",
+        "magyarorszag",
+        "build",
+        "xml"
+      ],
+      "file": "regulatory/build-mnb-supervisory-report.md"
+    },
+    {
+      "uuid": "356dc979-cead-4091-816d-4682d94df53f",
+      "name": "ESEF éves pénzügyi beszámoló (Inline XBRL XHTML) létrehozása",
+      "description": "Alakítsa át a kibocsátó konszolidált IFRS éves pénzügyi beszámolóját ESEF (European Single Electronic Format) jelentéssé Inline XBRL (iXBRL) formátumban, XHTML-be ágyazva, az MNB-hez (tőkepiaci kibocsátói felügyelet) történő benyújtáshoz és a BÉT csatornákon való közzétételhez — a fő kimutatások részletes (detail) címkézése és a kiegészítő mellékletek blokk-címkézése a 2025-ös IFRS taxonómia szerint, a kiterjesztések (extension) bekötésével (anchoring) és az ESEF beadási szabályok szerinti validálással, LEI-azonosítóval, kidolgozott példával",
+      "tags": [
+        "esef",
+        "ixbrl",
+        "xbrl",
+        "ifrs",
+        "mnb",
+        "bet",
+        "ksei",
+        "lei",
+        "eves beszamolo",
+        "magyarorszag",
+        "build",
+        "xhtml"
+      ],
+      "file": "financial-statements/build-mnb-esef-xhtml.md"
     }
   ]
 }
