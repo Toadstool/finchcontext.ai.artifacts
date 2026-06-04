@@ -96,6 +96,176 @@
         "convert"
       ],
       "file": "social-security/build-cssz-onz-xml.md"
+    },
+    {
+      "uuid": "f62684c6-138f-4f11-90b7-19db07655a60",
+      "name": "Vytvoření kontrolního hlášení (DPHKH1) ve formátu XML",
+      "description": "Převeďte transakční evidenci DPH na české kontrolní hlášení (DPHKH1) ve formátu XML pro EPO / MOJE daně — oddíly A.1–A.5 a B.1–B.3 podle prahu 10 000 Kč, identifikace odběratele/dodavatele (DIČ), evidenční číslo daňového dokladu, DUZP, základ a daň podle sazby, kontrolní součty oddílu C a zosúladenie s přiznáním DPHDP3, s příkladem (schéma dphkh1_epo2.xsd)",
+      "tags": [
+        "dph",
+        "dphkh1",
+        "kontrolni hlaseni",
+        "epo",
+        "moje dane",
+        "financni sprava",
+        "ceska republika",
+        "xml",
+        "build",
+        "vat",
+        "dic"
+      ],
+      "file": "vat/build-dphkh1-xml.md"
+    },
+    {
+      "uuid": "b15ca843-d4a8-4989-9d1d-ea7491912a92",
+      "name": "Vytvoření přiznání k dani z příjmů právnických osob (DPPDP) ve formátu XML",
+      "description": "Převeďte daňový výpočet na české přiznání k dani z příjmů právnických osob (DPPDP) ve formátu XML pro EPO / MOJE daně a DIS+ — sestavení základu daně z výsledku hospodaření přes položky zvyšující a snižující, daňové odpisy, odpočet daňové ztráty, slevy na dani, daň aktuální sazbou (21 %), zápočet záloh, zaokrouhlení a vyřešený příklad pro elektronické podání datovou schránkou (schéma dppdp_epo2.xsd)",
+      "tags": [
+        "dppdp",
+        "dan z prijmu pravnickych osob",
+        "cit",
+        "epo",
+        "dis+",
+        "financni sprava",
+        "ceska republika",
+        "xml",
+        "build",
+        "datova schranka",
+        "ico"
+      ],
+      "file": "corporate-tax/build-dppdp-xml.md"
+    },
+    {
+      "uuid": "4dc89f4a-6026-4463-a035-3d2750b3f9cc",
+      "name": "Vytvoření vyúčtování daně (VYUCTSD) ve formátu XML",
+      "description": "Převeďte roční data o sražené a zálohové dani na vyúčtování daně z příjmů ze závislé činnosti / vybírané srážkou (VYUCTSD) ve formátu XML pro EPO / MOJE daně — měsíční přehled sražené a odvedené daně, daňový bonus, roční doplatek/přeplatek, přílohy s rozpisem na poplatníky a sazby u nerezidentů, s příkladem připraveným k podání datovou schránkou (schéma vyuctsd_epo2.xsd)",
+      "tags": [
+        "vyuctsd",
+        "vyuctovani dane",
+        "zalohova dan",
+        "srazkova dan",
+        "epo",
+        "financni sprava",
+        "ceska republika",
+        "xml",
+        "build",
+        "platce dane",
+        "mzdy"
+      ],
+      "file": "withholding-tax/build-vyuctsd-xml.md"
+    },
+    {
+      "uuid": "905621c3-f4d2-4f59-af88-227358cc957e",
+      "name": "Vytvoření evidenčního listu důchodového pojištění (ELDP XML) pro ČSSZ",
+      "description": "Převeďte roční údaje o důchodovém pojištění zaměstnance na evidenční list důchodového pojištění (ELDP) ve formátu XML pro e-Podání ČSSZ (VREP/APEP) nebo ePortál — identifikace zaměstnavatele (IČO, variabilní symbol) a zaměstnance (rodné číslo), doby pojištění, vyměřovací základ, vyloučené doby, zosúladenie s PVPOJ, s příkladem připraveným k podání do 30. dubna",
+      "tags": [
+        "cssz",
+        "eldp",
+        "evidencni list duchodoveho pojisteni",
+        "duchodove pojisteni",
+        "e-podani",
+        "vrep",
+        "zamestnavatel",
+        "ceska republika",
+        "xml",
+        "build",
+        "vylucene doby"
+      ],
+      "file": "social-security/build-cssz-eldp-xml.md"
+    },
+    {
+      "uuid": "d3961603-4046-479c-b8bc-dd94db9e07c0",
+      "name": "Vytvoření hromadného oznámení zaměstnavatele (HOZ XML) pro zdravotní pojišťovny",
+      "description": "Převeďte nástupy a výstupy zaměstnanců na hromadné oznámení zaměstnavatele (HOZ) ve formátu XML + XSD pro zdravotní pojišťovny (VZP, ČPZP, OZP…) — identifikace zaměstnavatele (IČO, číslo plátce) a zaměstnance (rodné číslo), kódy P/K (přihláška/odhláška) a změny, kategorie/důvody (státní pojištěnec, výjimky z minimálního vyměřovacího základu), jedno oznámení na pojišťovnu, elektronicky od roku 2026, s příkladem (lhůta 8 dní)",
+      "tags": [
+        "zdravotni pojisteni",
+        "hoz",
+        "hromadne oznameni zamestnavatele",
+        "zdravotni pojistovna",
+        "vzp",
+        "prihlaska",
+        "odhlaska",
+        "zamestnavatel",
+        "ceska republika",
+        "xml",
+        "build"
+      ],
+      "file": "social-security/build-zp-hoz-xml.md"
+    },
+    {
+      "uuid": "2587c8a7-6dc1-4e09-8b50-fbc33914da5f",
+      "name": "Vytvoření výkazu Intrastat (XML)",
+      "description": "Převeďte vnitrounijní pohyby zboží na český výkaz pro Intrastat ve formátu XML pro InstatOnline / InstatDesk Celní správy (statistiku zpracovává ČSÚ) — samostatné výkazy pro přijetí a odeslání, kódy KN (CN8), partnerský stát a země původu, kód transakce, čistá hmotnost a doplňková měrná jednotka, fakturovaná a statistická hodnota v Kč, prahy a zjednodušení, s příkladem (lhůta 12. pracovní den)",
+      "tags": [
+        "intrastat",
+        "celni sprava",
+        "csu",
+        "instatonline",
+        "vnitrounijni obchod",
+        "cn8",
+        "ceska republika",
+        "xml",
+        "build",
+        "statistika",
+        "zbozi"
+      ],
+      "file": "intrastat/build-intrastat-cz-xml.md"
+    },
+    {
+      "uuid": "c63e8bf6-bb75-4474-aa63-a16e52e6070f",
+      "name": "Založení účetní závěrky do sbírky listin",
+      "description": "Sestavte elektronické podání schválené účetní závěrky do sbírky listin veřejného rejstříku (rejstříkové soudy, Ministerstvo spravedlnosti) přes datovou schránku nebo ePodatelnu — rozsah dokumentů podle velikostní kategorie a auditu (rozvaha, výkaz zisku a ztráty, příloha, výroční zpráva, zpráva auditora, rozhodnutí o rozdělení zisku), volba kanálu včetně podání jednou cestou přes správce daně, s příkladem a lhůtami (do 12 měsíců od rozvahového dne)",
+      "tags": [
+        "sbirka listin",
+        "ucetni zaverka",
+        "verejny rejstrik",
+        "rejstrikovy soud",
+        "ministerstvo spravedlnosti",
+        "datova schranka",
+        "ceska republika",
+        "file",
+        "zverejneni",
+        "ico"
+      ],
+      "file": "financial-statements/file-sbirka-listin-statements.md"
+    },
+    {
+      "uuid": "3f4fa843-300d-458d-9c5a-bdd7d96cf7bf",
+      "name": "Vytvoření statistického výkazu pro ČSÚ (DANTE WEB)",
+      "description": "Převeďte podniková data na povinný statistický výkaz pro Český statistický úřad přes DANTE WEB / Portál respondenta (změna portálu v roce 2026) — identifikace zpravodajské jednotky (IČO) a čísla výkazu, vyplnění proměnných podle definic a jednotek průzkumu (tržby, zaměstnanost, mzdy, fyzické objemy), klasifikace CZ-NACE/CZ-CPA, kontroly konzistence a zosúladenie s účetnictvím, s příkladem a lhůtami",
+      "tags": [
+        "csu",
+        "dante web",
+        "portal respondenta",
+        "statisticky vykaz",
+        "zpravodajska jednotka",
+        "cz-nace",
+        "ceska republika",
+        "build",
+        "statistika",
+        "vykaz",
+        "ico"
+      ],
+      "file": "statistics/build-csu-danteweb-report.md"
+    },
+    {
+      "uuid": "a1bf4aeb-aa57-400f-9955-70599ac5c182",
+      "name": "Vytvoření dohledového výkazu pro ČNB (SDAT XML)",
+      "description": "Převeďte obezřetnostní a statistická data dohlížené osoby na výkaz ve formátu XML pro systém SDAT České národní banky podle technické dokumentace SDAT — obálka s identifikací subjektu, kódem výkazu, verzí datové sady a referenčním obdobím, indikátory a hodnoty členěné podle dimenzí a číselníků, kontroly výkazu, jednotky a zaokrouhlení (Kč v tisících), zosúladenie s účetnictvím a souvisejícími výkazy, s příkladem a lhůtami",
+      "tags": [
+        "cnb",
+        "sdat",
+        "dohledovy vykaz",
+        "obezretnostni vykaznictvi",
+        "datova sada",
+        "ciselniky",
+        "ceska republika",
+        "xml",
+        "build",
+        "regulace",
+        "dohlizena osoba"
+      ],
+      "file": "regulatory/build-cnb-sdat-report.md"
     }
   ]
 }
