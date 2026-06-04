@@ -118,6 +118,126 @@
         "paie"
       ],
       "file": "social-security/build-pasrau-declaration.md"
+    },
+    {
+      "uuid": "227ec165-6f84-4894-a8e5-99d54d4f4b4d",
+      "name": "Générer l'état récapitulatif TVA (ERTVA — DEBWEB2 / EMEBI-XML)",
+      "description": "Transformez les livraisons intracommunautaires B2B (biens et prestations de services taxables chez le preneur) en état récapitulatif TVA (ERTVA), déposé auprès de la Douane (DGDDI) via le portail DEBWEB2 au format EMEBI-XML — numéro de TVA intracommunautaire du client, code régime (21 biens, 30 services B2B, triangulaire), montant fiscal en euros, dépôt mensuel sans seuil, distinct de l'enquête statistique EMEBI, avec rapprochement aux lignes intracommunautaires exonérées de la CA3",
+      "tags": [
+        "ertva",
+        "etat recapitulatif tva",
+        "deb",
+        "debweb2",
+        "emebi",
+        "dgddi",
+        "douane",
+        "tva intracommunautaire",
+        "france",
+        "convert",
+        "xml",
+        "vat"
+      ],
+      "file": "vat/build-ertva-recapitulative.md"
+    },
+    {
+      "uuid": "af89e4df-c0ec-46a9-b05a-d1377d4735bb",
+      "name": "Analyser le retour NOEMIE (norme NOEMIE 580 — RSP)",
+      "description": "Analysez un message de retour NOEMIE (norme NOEMIE 580 — retour signalement et paiement) reçu de l'Assurance Maladie pour produire des données de rapprochement (paiements, rejets/RSP, signalements) rapprochées des feuilles de soins électroniques (FSE) télétransmises en norme B2 — appariement par lot et numéro de facture (NIR, date de soins), décodage des codes rejet/RSP, rapprochement montant payé vs montant demandé, référence de virement pour le lettrage bancaire, et réémission des rejets",
+      "tags": [
+        "noemie",
+        "noemie 580",
+        "rsp",
+        "retour",
+        "assurance maladie",
+        "cnam",
+        "fse",
+        "norme b2",
+        "sesam-vitale",
+        "rapprochement",
+        "france",
+        "parse"
+      ],
+      "file": "healthcare/parse-noemie-retour.md"
+    },
+    {
+      "uuid": "bee71cff-9a66-4d6c-a260-4887d1a9e0ce",
+      "name": "Générer le Volet de Synthèse Médicale (VSM — CDA R2 / CI-SIS) pour le DMP",
+      "description": "Transformez une synthèse patient en Volet de Synthèse Médicale (VSM) au format HL7 CDA R2 conforme au CI-SIS, identifié par l'INS qualifiée (matricule INS + OID), pour alimenter le Dossier Médical Partagé (DMP) dans Mon espace santé via l'ANS — en-tête recordTarget/author/custodian (RPPS, FINESS/SIRET, Pro Santé Connect/CPS), sections antécédents, allergies, problèmes (CIM-10/SNOMED), traitements (CIP/ATC), validation schematron CI-SIS et versionnement setId/versionNumber",
+      "tags": [
+        "vsm",
+        "volet de synthese medicale",
+        "dmp",
+        "mon espace sante",
+        "cda",
+        "ci-sis",
+        "ans",
+        "ins",
+        "rpps",
+        "france",
+        "build",
+        "xml"
+      ],
+      "file": "healthcare/build-dmp-vsm-cda.md"
+    },
+    {
+      "uuid": "3a992a5a-d22c-4686-b248-01c73b5750ce",
+      "name": "Générer le reporting prudentiel ACPR (RUBA — XBRL)",
+      "description": "Transformez les données prudentielles et comptables d'un établissement de crédit en reporting RUBA (Reporting Unifié des Banques et Assimilés), au format XBRL, transmis à l'ACPR / Banque de France via le portail OneGate — taxonomie RUBA 1.2.x et taxonomies EBA (COREP fonds propres/solvabilité, FINREP, AnaCredit), contexte par CIB/LEI et date d'arrêté, faits monétaires en euros et ratios (LCR/NSFR), contrôles de validation taxonomiques et cohérence inter-états",
+      "tags": [
+        "ruba",
+        "acpr",
+        "banque de france",
+        "onegate",
+        "corep",
+        "finrep",
+        "anacredit",
+        "xbrl",
+        "prudentiel",
+        "france",
+        "generer",
+        "lei"
+      ],
+      "file": "regulatory/generate-acpr-ruba-xbrl.md"
+    },
+    {
+      "uuid": "2a56ab1e-f6d5-45ab-912e-c47d588d0bea",
+      "name": "Générer les données d'e-reporting de transaction et de paiement (DGFiP via PDP)",
+      "description": "Transformez les transactions hors champ de la facturation électronique obligatoire (ventes B2C, opérations B2B internationales/intracommunautaires et exportations) ainsi que les encaissements en jeu de données d'e-reporting transmis à la DGFiP via une Plateforme de Dématérialisation Partenaire (PDP) certifiée, dans le modèle en Y — identification SIREN/SIRET et TVA intracommunautaire, bases par taux et TVA, données de paiement pour l'exigibilité sur les services, rapprochement et pré-remplissage de la CA3 (réforme 2026–2027)",
+      "tags": [
+        "e-reporting",
+        "facturation electronique",
+        "dgfip",
+        "pdp",
+        "modele en y",
+        "b2c",
+        "encaissements",
+        "tva",
+        "france",
+        "generer",
+        "xml",
+        "ctc"
+      ],
+      "file": "einvoicing/build-france-ereporting-transaction-data.md"
+    },
+    {
+      "uuid": "2dfdb870-5e46-41a7-bcce-d98045571be1",
+      "name": "Générer une facture électronique pour routage via PDP (UBL 2.1 / CII — EN 16931)",
+      "description": "Transformez des données de facture en facture électronique structurée dans un des formats socle (UBL 2.1, UN/CEFACT CII ou Factur-X hybride) conforme à la norme EN 16931 et aux extensions françaises (données CTC), pour routage via une Plateforme de Dématérialisation Partenaire (PDP) certifiée dans le modèle en Y de la réforme de la facturation électronique — identification SIREN/SIRET et routage par l'annuaire, taux et codes catégorie de TVA, totaux HT/TVA/TTC selon les règles EN 16931, statuts de cycle de vie ; complément du module Factur-X",
+      "tags": [
+        "facturation electronique",
+        "e-invoicing",
+        "ubl",
+        "cii",
+        "en16931",
+        "pdp",
+        "modele en y",
+        "annuaire",
+        "dgfip",
+        "france",
+        "generer",
+        "xml"
+      ],
+      "file": "einvoicing/build-france-einvoice-ubl-for-pdp.md"
     }
   ]
 }

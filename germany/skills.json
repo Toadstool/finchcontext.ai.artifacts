@@ -116,6 +116,182 @@
         "convert"
       ],
       "file": "social-security/build-beitragsnachweis-datensatz.md"
+    },
+    {
+      "uuid": "f5504cf6-5707-4543-a95b-49634ee22f49",
+      "name": "Umsatzsteuer-Jahreserklärung als ELSTER-XML erzeugen",
+      "description": "Wandeln Sie die Jahressummen der Umsatzsteuer in die Umsatzsteuer-Jahreserklärung (USt 2 A) als ELSTER-XML (über ERiC) für das Finanzamt um — Zuordnung zu den Kennzahlen (Kz 81 zu 19%, Kz 86 zu 7%, Vorsteuer Kz 66, §13b, innergemeinschaftliche Erwerbe, §15a-Berichtigung), Beträge in Euro, Abgleich mit den unterjährigen UStVA und Ermittlung der Abschlusszahlung/Erstattung, mit Beispiel",
+      "tags": [
+        "umsatzsteuer",
+        "umsatzsteuer-jahreserklaerung",
+        "ust 2 a",
+        "jahreserklaerung",
+        "elster",
+        "eric",
+        "kennzahlen",
+        "vorsteuer",
+        "deutschland",
+        "xml",
+        "generate",
+        "finanzamt"
+      ],
+      "file": "vat/generate-umsatzsteuer-jahreserklaerung-xml.md"
+    },
+    {
+      "uuid": "d149ccd2-eeef-422e-aa57-e81710af819b",
+      "name": "ELStAM An-/Abmeldung als ELSTER-XML erstellen",
+      "description": "Erstellen Sie aus Arbeitnehmer-Identifikationsmerkmalen die ELStAM An-/Abmeldung (elektronische Lohnsteuerabzugsmerkmale) als ELSTER-XML über ERiC für die ELStAM-Datenbank der Finanzverwaltung — Steuer-Identifikationsnummer und Geburtsdatum, Haupt-/Nebenarbeitgeber, Referenzdatum, Anmeldung bei Eintritt und Abmeldung bei Austritt, Abruf der monatlichen Änderungslisten, mit Beispiel",
+      "tags": [
+        "elstam",
+        "lohnsteuerabzugsmerkmale",
+        "anmeldung",
+        "abmeldung",
+        "lohnsteuer",
+        "elster",
+        "eric",
+        "steuer-id",
+        "deutschland",
+        "xml",
+        "build",
+        "finanzamt"
+      ],
+      "file": "payroll/build-elstam-anmeldung-xml.md"
+    },
+    {
+      "uuid": "81011797-16fd-4475-8381-6d2119639299",
+      "name": "eAU-Arbeitgeberabruf erstellen",
+      "description": "Erstellen Sie aus einem Fehlzeit-Ereignis den eAU-Arbeitgeberabruf — eine strukturierte Abrufanfrage, die der Arbeitgeber über das Entgeltabrechnungs-/DEÜV-Verfahren via KIM/TI an die Krankenkasse sendet, um den Datensatz der elektronischen Arbeitsunfähigkeitsbescheinigung (eAU) abzurufen — Versichertennummer, Betriebsnummer, Beginn/Ende der Arbeitsunfähigkeit, Erstbescheinigung/Folgebescheinigung, Abruf pro Fehlzeit, mit Beispiel",
+      "tags": [
+        "eau",
+        "arbeitsunfaehigkeitsbescheinigung",
+        "arbeitgeberabruf",
+        "krankenkasse",
+        "kim",
+        "ti",
+        "gkv",
+        "deutschland",
+        "datensatz",
+        "build"
+      ],
+      "file": "healthcare/build-eau-anfrage.md"
+    },
+    {
+      "uuid": "aa01ac82-4b03-4ed6-a0bc-6e59117aad0d",
+      "name": "eRezept-FHIR-Bundle (gematik-Profile) erzeugen",
+      "description": "Wandeln Sie eine Verordnung in ein HL7-FHIR-Bundle nach den gematik/KBV-eRezept-Profilen um, das über die Telematikinfrastruktur (TI) an den E-Rezept-Fachdienst übermittelt wird — Composition, MedicationRequest, Medication (PZN), Patient (KVNR), Practitioner (LANR), Organization (BSNR) und Coverage (IK), Aut-idem-Kennzeichen, qualifizierte elektronische Signatur (QES), Workflow 160 (GKV), mit Beispiel",
+      "tags": [
+        "erezept",
+        "e-rezept",
+        "fhir",
+        "gematik",
+        "kbv",
+        "telematikinfrastruktur",
+        "ti",
+        "pzn",
+        "kvnr",
+        "deutschland",
+        "convert",
+        "build"
+      ],
+      "file": "healthcare/build-erezept-fhir-bundle.md"
+    },
+    {
+      "uuid": "a5c5df46-33ef-452f-a8b1-14dc6cf9c8f7",
+      "name": "Intrastat-Meldung (Intrahandelsstatistik) über IDEV erstellen",
+      "description": "Wandeln Sie innergemeinschaftliche Warenbewegungen in die Intrastat-Meldung (Intrahandelsstatistik) im INSTAT-Format über IDEV für das Statistische Bundesamt (Destatis) um — getrennt nach Eingängen und Versendungen, 8-stellige Warennummer (CN8/KN), Partnermitgliedstaat und USt-IdNr. (Versendung), Art des Geschäfts, Verkehrszweig, Bundesland, Eigenmasse und Rechnungs-/statistischer Wert in Euro, Anmeldeschwelle und Leermeldung, mit Beispiel",
+      "tags": [
+        "intrastat",
+        "intrahandelsstatistik",
+        "idev",
+        "instat",
+        "warennummer",
+        "cn8",
+        "eingaenge",
+        "versendungen",
+        "destatis",
+        "deutschland",
+        "xml",
+        "build"
+      ],
+      "file": "intrastat/build-intrastat-idev-meldung.md"
+    },
+    {
+      "uuid": "32206a1c-4831-47bf-a7ed-06bf425657c4",
+      "name": "GoBD-Z3-Datenexport (index.xml) erstellen",
+      "description": "Erstellen Sie aus Buchhaltungsdaten ein GoBD-Exportpaket (index.xml plus Originaldateien als ZIP) im IDEA-kompatiblen Beschreibungsstandard für den Z3-Datenzugriff (Datenträgerüberlassung) im Rahmen einer Betriebsprüfung und für die Litigation-Hold-Bereitschaft — exakte Tabellen-/Spaltenbeschreibung, Datentypen, Dezimalzeichen und Datumsformat, unveränderte Beträge in Euro, Abstimmbarkeit mit Bilanz/GuV und Umsatzsteuer, mit Beispiel (BMF-Schreiben 28.11.2019)",
+      "tags": [
+        "gobd",
+        "gdpdu",
+        "z3",
+        "datenzugriff",
+        "betriebspruefung",
+        "idea",
+        "index.xml",
+        "ediscovery",
+        "deutschland",
+        "xml",
+        "build",
+        "bmf"
+      ],
+      "file": "legal-ediscovery/build-gobd-index-xml.md"
+    },
+    {
+      "uuid": "5c248d8e-b4ff-423f-8fec-b1b0337f02a8",
+      "name": "DSGVO-eDiscovery-Rechtmäßigkeitsbewertung erstellen",
+      "description": "Wandeln Sie ein US-/UK-Discovery-Ersuchen samt deutschem Datenbestand in eine strukturierte DSGVO-Rechtmäßigkeitsbewertung (JSON/PDF) um — Rechtsgrundlage nach Art. 6 mit Abwägung, Übermittlungsmechanismus nach Kapitel V einschließlich der Ausnahmen nach Art. 49 (insb. 49(1)(e) Rechtsansprüche), Datenminimierung, Custodian-Umfang, Betroffenenrechte und Löschkonzept (BDSG 2018). Mittlere Zuverlässigkeit; ersetzt keine Rechtsberatung",
+      "tags": [
+        "dsgvo",
+        "gdpr",
+        "ediscovery",
+        "art 6",
+        "art 49",
+        "bdsg",
+        "datenminimierung",
+        "rechtmaessigkeit",
+        "datenschutz",
+        "deutschland",
+        "json",
+        "build"
+      ],
+      "file": "legal-ediscovery/build-dsgvo-ediscovery-impact-assessment.md"
+    },
+    {
+      "uuid": "0135c4d4-40cc-4a09-8f33-a855e8051275",
+      "name": "DAC7-Plattformmeldung (PStTG) als DIP-XML erzeugen",
+      "description": "Wandeln Sie Verkäufer- und Transaktionsdaten einer digitalen Plattform in die DAC7-Plattformbetreibermeldung (Plattformen-Steuertransparenzgesetz, PStTG) als DIP-XML für das Bundeszentralamt für Steuern (BZSt) um — Plattformbetreiber und meldepflichtige Verkäufer mit TIN/USt-IdNr. und IBAN, relevante Tätigkeiten (Waren, Dienstleistungen, Vermietung, Verkehrsmittel), quartalsweise Vergütung, DocTypeIndic/DocRefId, Due Diligence, Frist 31. Januar, mit Beispiel (Signatur-Update ab 1.1.2026)",
+      "tags": [
+        "dac7",
+        "psttg",
+        "plattformen-steuertransparenzgesetz",
+        "dpi",
+        "dip-xml",
+        "bzst",
+        "plattformbetreiber",
+        "ust-idnr",
+        "deutschland",
+        "xml",
+        "build"
+      ],
+      "file": "dac7/build-dac7-dip-xml.md"
+    },
+    {
+      "uuid": "c80bbe16-e075-4291-a089-bc2cadb28ecb",
+      "name": "Verdachtsmeldung (STR) als goAML-XML einreichen",
+      "description": "Wandeln Sie einen Verdachtsfall in eine Verdachtsmeldung (Suspicious Transaction Report, STR) als goAML-XML für die deutsche FIU (Zentralstelle für Finanztransaktionsuntersuchungen) über das goAML-Portal um — meldende Stelle (rentity_id) und Geldwäschebeauftragter, Transaktionen mit Beträgen in Euro, beteiligte Personen (Geburtsdatum, Staatsangehörigkeit, Ausweis), Konten (IBAN/BIC), Verdachtsindikatoren und Sachverhalt, Ausführungsverbot und unverzügliche Meldung nach § 43 GwG, mit Beispiel",
+      "tags": [
+        "goaml",
+        "verdachtsmeldung",
+        "str",
+        "geldwaesche",
+        "gwg",
+        "fiu",
+        "aml",
+        "verpflichtete",
+        "deutschland",
+        "xml",
+        "build"
+      ],
+      "file": "aml/file-goaml-verdachtsmeldung-xml.md"
     }
   ]
 }
