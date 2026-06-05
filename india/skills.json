@@ -1,0 +1,139 @@
+{
+  "region": "india",
+  "skills": [
+    {
+      "uuid": "c3cda8a3-75ee-46c5-9ba2-685307257ce6",
+      "name": "Generate GST E-Invoice IRN JSON (NIC INV-01)",
+      "description": "Convert ordinary B2B/SEZ/export invoice data into the NIC e-invoice JSON (GST INV-01 schema) submitted to the Invoice Registration Portal (IRP) to obtain a 64-character IRN and signed QR code — GSTIN and state codes, document details, item list with HSN/SAC and UQC, CGST/SGST vs IGST by supply type, value details, intra/inter-state tax rules, and a worked request/response example with the returned IRN and signed QR",
+      "tags": [
+        "e-invoicing",
+        "india",
+        "gst",
+        "irn",
+        "irp",
+        "inv-01",
+        "hsn",
+        "gstin",
+        "json",
+        "generate",
+        "convert",
+        "nic"
+      ],
+      "file": "einvoicing/generate-gst-einvoice-irn-json.md"
+    },
+    {
+      "uuid": "a8cabff5-fa9c-42a1-86f1-7a16edaa1a80",
+      "name": "Build GSTR-1 JSON (Outward Supplies Return)",
+      "description": "Convert a period's sales data into the GSTR-1 offline-utility JSON for the GST portal (gst.gov.in) — sectioned into b2b, b2cl, b2cs, cdnr, exp, hsn, nil and doc_issue, with gstin and fp (MMYYYY), recipient-wise invoices, inter/intra-state tax split (iamt vs camt+samt), B2CL vs B2CS classification, HSN-wise summary, e-invoice auto-population reconciliation, and a worked example filed monthly or quarterly under QRMP",
+      "tags": [
+        "india",
+        "gst",
+        "gstr-1",
+        "outward supplies",
+        "hsn",
+        "qrmp",
+        "gstin",
+        "json",
+        "build",
+        "convert",
+        "gstn"
+      ],
+      "file": "gst/build-gstr1-json.md"
+    },
+    {
+      "uuid": "0e9bba77-e57f-41de-b7a5-ae9191f698e3",
+      "name": "Build GSTR-3B JSON (Summary Return)",
+      "description": "Convert summary GST figures into the GSTR-3B offline-utility JSON for the GST portal — Table 3.1 outward and inward reverse-charge supplies, Table 3.2 inter-state to unregistered/composition/UIN, Table 4 eligible ITC reconciled to GSTR-2B, Table 5 exempt/non-GST inward, and Table 6.1 tax payment with IGST-first set-off, net cash per head, interest and late fee, and a worked example filed monthly or quarterly under QRMP",
+      "tags": [
+        "india",
+        "gst",
+        "gstr-3b",
+        "itc",
+        "gstr-2b",
+        "summary return",
+        "gstin",
+        "json",
+        "build",
+        "convert",
+        "gstn"
+      ],
+      "file": "gst/build-gstr3b-json.md"
+    },
+    {
+      "uuid": "9dfa03bc-0fa1-444f-8fbe-6980917ee27f",
+      "name": "Build E-Way Bill (EWB) JSON",
+      "description": "Convert consignment and transport data into the NIC E-Way Bill JSON for the e-Way Bill portal (ewaybillgst.gov.in) — Part A supplier/recipient, document, HSN, taxable value and IGST vs CGST+SGST, Part B transporter ID, transport mode, distance and vehicle, the consignment-value > ₹50,000 threshold, validity at roughly one day per 200 km, and a worked request/response example returning the EWB number and validity",
+      "tags": [
+        "india",
+        "gst",
+        "e-way bill",
+        "ewb",
+        "logistics",
+        "transporter",
+        "hsn",
+        "json",
+        "build",
+        "convert",
+        "nic"
+      ],
+      "file": "eway/build-eway-bill-json.md"
+    },
+    {
+      "uuid": "b3c2775a-c17e-4163-818d-9c6fb092652d",
+      "name": "Build TDS Return (Form 24Q/26Q) FVU File",
+      "description": "Convert a quarter's TDS deduction data into the quarterly TDS return (Form 24Q salaries / 26Q non-salary) prepared in the RPU and validated through the FVU to produce the uploadable .fvu file filed at Protean/TIN — TAN and deductor details, challan (CD) records with BSR code and deposit date, deductee (DD) records with PAN, section codes and TDS, Section 206AA higher rate for missing PAN, challan-to-deductee reconciliation, and a worked example",
+      "tags": [
+        "india",
+        "tds",
+        "24q",
+        "26q",
+        "fvu",
+        "rpu",
+        "tan",
+        "pan",
+        "fixed-width",
+        "build",
+        "convert",
+        "protean"
+      ],
+      "file": "tds/build-tds-return-26q-24q-fvu.md"
+    },
+    {
+      "uuid": "c1a901d3-51a0-4b77-84ff-bce6afde0ad5",
+      "name": "Build EPFO ECR Text File (Electronic Challan cum Return)",
+      "description": "Convert a month's payroll into the EPFO ECR (Electronic Challan cum Return) #~# delimited text file uploaded to the EPFO Unified Portal — one line per member by UAN with EPF/EPS/EDLI wages, employee EPF at 12%, employer EPS at 8.33% on the ₹15,000 ceiling and the employer EPF difference, NCP days, the resulting challan heads (A/C 1/2/10/21/22), rupee rounding, and a worked example",
+      "tags": [
+        "india",
+        "payroll",
+        "epf",
+        "epfo",
+        "ecr",
+        "uan",
+        "provident fund",
+        "delimited",
+        "build",
+        "convert",
+        "epfo"
+      ],
+      "file": "payroll/build-epf-ecr-text.md"
+    },
+    {
+      "uuid": "73c7c233-03e8-4050-b75c-475a31ddb1a2",
+      "name": "Build ESIC Monthly Contribution File (CSV)",
+      "description": "Convert a month's payroll into the ESIC monthly contribution file uploaded to the ESIC portal (esic.gov.in) — one row per insured person by IP number with number of days and total monthly wages, employee 0.75% and employer 3.25% contribution rounded up to the next rupee, the ₹21,000 wage threshold and contribution-period coverage rules, reason codes for low/zero days, and a worked example",
+      "tags": [
+        "india",
+        "payroll",
+        "esic",
+        "esi",
+        "insured person",
+        "contribution",
+        "csv",
+        "build",
+        "convert",
+        "esic"
+      ],
+      "file": "payroll/build-esic-return-csv.md"
+    }
+  ]
+}

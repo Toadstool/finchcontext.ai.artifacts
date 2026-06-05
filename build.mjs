@@ -19,6 +19,10 @@ const REGION_NAMES = {
   czech: "Czech Republic",
   slovakia: "Slovakia",
   hungary: "Hungary",
+  india: "India",
+  brazil: "Brazil",
+  mexico: "Mexico",
+  italy: "Italy",
 };
 
 marked.setOptions({ gfm: true, breaks: false });
