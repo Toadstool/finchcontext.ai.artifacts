@@ -1,0 +1,40 @@
+{
+  "region": "australia",
+  "skills": [
+    {
+      "uuid": "247d75cf-f55c-446d-85b7-4723e96160a8",
+      "name": "Build Single Touch Payroll (STP) Phase 2 Pay Event",
+      "description": "Convert a pay run into a Single Touch Payroll Phase 2 pay event reported to the ATO via SBR2 — YTD gross with the STP2 disaggregation of gross, PAYG withholding and super, keyed by ABN/WPN, BMS ID and payee TFN",
+      "tags": ["payroll", "australia", "ato", "stp", "single-touch-payroll", "payg", "sbr", "convert", "build"],
+      "file": "payroll/build-stp-pay-event.md"
+    },
+    {
+      "uuid": "24a85680-7552-410b-baed-8a131636e846",
+      "name": "Build Business Activity Statement (BAS)",
+      "description": "Convert accounting data into the Business Activity Statement lodged with the ATO via SBR — GST (G1/1A/1B), PAYG withholding (W1/W2) and PAYG instalments (T7) labels and the net amount payable or refundable",
+      "tags": ["tax", "australia", "ato", "bas", "gst", "payg", "activity-statement", "convert", "build"],
+      "file": "tax/build-bas-gst.md"
+    },
+    {
+      "uuid": "0c9efe43-d9e9-4496-adf3-f68e32291291",
+      "name": "Build a Peppol A-NZ e-Invoice (BIS Billing 3.0, UBL)",
+      "description": "Convert invoice data into a UBL 2.1 Invoice in the Australia/New Zealand Peppol BIS Billing 3.0 profile — ABN endpoints (scheme 0151), GST 10% category breakdown and totals — routed over the Peppol network for which the ATO is the Australian Peppol Authority",
+      "tags": ["e-invoicing", "australia", "ato", "peppol", "a-nz", "bis-billing", "ubl", "gst", "generate", "convert"],
+      "file": "einvoicing/build-peppol-a-nz-einvoice.md"
+    },
+    {
+      "uuid": "a46c691b-c6b3-4d68-9509-a1f58376f9e6",
+      "name": "Build a SuperStream Contribution Message",
+      "description": "Convert employer superannuation-guarantee and other contributions into the SuperStream contribution data message (SBR/ISO 20022-based MIG) sent with the matching payment to APRA funds (USI) and SMSFs (ABN+ESA) via a clearing house, linked by the Payment Reference Number",
+      "tags": ["superannuation", "australia", "ato", "superstream", "super-guarantee", "iso20022", "payroll", "convert", "build"],
+      "file": "super/build-superstream-contribution.md"
+    },
+    {
+      "uuid": "b1bff7c0-48a2-46af-a122-ee718c607cbd",
+      "name": "Build a Taxable Payments Annual Report (TPAR)",
+      "description": "Convert contractor payment data into the Taxable Payments Annual Report lodged with the ATO — one payee record per contractor with ABN, gross amount paid (incl. GST), GST component and any no-ABN tax withheld — for TPRS-covered industries by 28 August",
+      "tags": ["tax", "australia", "ato", "tpar", "tprs", "contractors", "convert", "build"],
+      "file": "tax/build-taxable-payments-annual-report.md"
+    }
+  ]
+}
