@@ -100,6 +100,221 @@
         "convert"
       ],
       "file": "mtd/build-mtd-itsa-quarterly-update-json.md"
+    },
+    {
+      "uuid": "ca93f216-40d5-4e93-ac04-b286eaf1ca8a",
+      "name": "Build MTD ITSA Final Declaration (JSON)",
+      "description": "Assemble a taxpayer's finalised year-end figures, adjustments and other income into the End of Period Statement / Final Declaration crystallisation submission for HMRC's Making Tax Digital for Income Tax REST API — annual adjustments, finalDeclaration-intent calculation and calculationId, GBP rounding, NINO/UTR identifiers, due by 31 January, with a worked example.",
+      "tags": [
+        "united kingdom",
+        "uk",
+        "mtd",
+        "making tax digital",
+        "income tax",
+        "itsa",
+        "final declaration",
+        "crystallisation",
+        "hmrc",
+        "json",
+        "build"
+      ],
+      "file": "mtd/build-mtd-itsa-final-declaration-json.md"
+    },
+    {
+      "uuid": "f1a47382-2e5a-47d2-9de0-d91957f56df4",
+      "name": "Build EC Sales List VAT101 — Northern Ireland (XML/Online)",
+      "description": "Assemble a business's B2B supplies of goods moved from Northern Ireland to VAT-registered EU customers into the EC Sales List (form VAT101) for HMRC's online / CSV/XML submission — customer country code, XI/EU VAT number and value, NI-only scope under the Windsor Framework, with a worked example.",
+      "tags": [
+        "united kingdom",
+        "uk",
+        "vat",
+        "ec sales list",
+        "vat101",
+        "northern ireland",
+        "windsor framework",
+        "hmrc",
+        "xml",
+        "build"
+      ],
+      "file": "vat/build-ec-sales-list-vat101-ni.md"
+    },
+    {
+      "uuid": "02b1d8e2-4ef6-4884-9f79-5c8e8b6b479d",
+      "name": "Build Auto-Enrolment Pension PAPDIS File (CSV)",
+      "description": "Assemble a payroll run's pension contribution and assessment data into a PAPDIS (Pensions and Payroll Data Interface Standard) CSV file for an auto-enrolment workplace pension provider (NEST, The People's Pension, Smart Pension) — employer/employee details, contributions and enrolment status per pay period under TPR duties, with a worked example.",
+      "tags": [
+        "united kingdom",
+        "uk",
+        "pensions",
+        "auto-enrolment",
+        "papdis",
+        "workplace pension",
+        "tpr",
+        "payroll",
+        "csv",
+        "build"
+      ],
+      "file": "pensions/build-pension-ae-papdis-file.md"
+    },
+    {
+      "uuid": "aa953634-13b2-4dc9-87f6-52a592495d78",
+      "name": "Build NHS EPS Prescription Message (HL7/FHIR)",
+      "description": "Assemble a prescriber's medication order into an Electronic Prescription Service (EPS) message for submission to the NHS Spine — dm+d medicine coding, prescriber/patient/dispenser routing, HL7 V3 / FHIR R4 resources under SCCI0052, with a worked example.",
+      "tags": [
+        "united kingdom",
+        "uk",
+        "nhs",
+        "eps",
+        "electronic prescription service",
+        "spine",
+        "fhir",
+        "hl7",
+        "healthcare",
+        "build"
+      ],
+      "file": "healthcare/build-nhs-eps-prescription-message.md"
+    },
+    {
+      "uuid": "77f6114a-7d3e-45be-bfd5-5731765a678a",
+      "name": "Build Intrastat Declaration — Northern Ireland (INSTAT CSV/Online)",
+      "description": "Assemble a business's movements of goods between Northern Ireland and the EU into the Intrastat supplementary declaration for HMRC's uktradeinfo service / CSV upload — 8-digit CN commodity codes, partner Member State, net mass and GBP values, NI-only scope and 2025 thresholds (Arrivals £500k / Dispatches £250k), with a worked example due by the 21st.",
+      "tags": [
+        "united kingdom",
+        "uk",
+        "intrastat",
+        "instat",
+        "northern ireland",
+        "statistics",
+        "uktradeinfo",
+        "hmrc",
+        "csv",
+        "build"
+      ],
+      "file": "intrastat/build-intrastat-ni-declaration.md"
+    },
+    {
+      "uuid": "62663b10-256f-4bdd-a2cc-86b0a944a1fd",
+      "name": "Generate FCA RegData / BoE BEEDS Return (XBRL)",
+      "description": "Assemble a firm's prudential and financial data into a regulatory return as XBRL for the FCA RegData platform or Bank of England BEEDS portal — COREP/FINREP/PRA templates against the EBA Taxonomy 3.x DPM, LEI context, GBP facts, filing indicators and EBA validation rules, with a worked example.",
+      "tags": [
+        "united kingdom",
+        "uk",
+        "fca",
+        "regdata",
+        "beeds",
+        "bank of england",
+        "corep",
+        "finrep",
+        "regulatory",
+        "xbrl",
+        "generate"
+      ],
+      "file": "regulatory/generate-fca-regdata-xbrl.md"
+    },
+    {
+      "uuid": "b322042d-4c29-4c7d-96ae-d4955283eecb",
+      "name": "Build Electronic Documents Questionnaire (PD31B EDQ)",
+      "description": "Assemble a party's inventory of electronically stored information into a completed Electronic Documents Questionnaire in the form annexed to CPR Practice Direction 31B — data sources, custodians, preservation, proposed search scope and exchange format, with a statement of truth, served ahead of the CMC, with a worked example.",
+      "tags": [
+        "united kingdom",
+        "uk",
+        "ediscovery",
+        "edisclosure",
+        "pd31b",
+        "edq",
+        "cpr",
+        "litigation",
+        "form",
+        "build"
+      ],
+      "file": "legal-ediscovery/build-pd31b-edq-form.md"
+    },
+    {
+      "uuid": "5bc1043d-f6d1-4d1a-88e1-05be9b6e4646",
+      "name": "Build LEDES 1998B Billing File — UK Solicitor (Fixed-Layout)",
+      "description": "Assemble a UK law firm's recorded time and disbursement entries into a LEDES 1998B pipe-delimited electronic billing file for a client's e-billing system — UTBMS task/activity/expense codes, F/E line types, GBP 2-decimal amounts and INVOICE_TOTAL reconciliation, with a worked example.",
+      "tags": [
+        "united kingdom",
+        "uk",
+        "ediscovery",
+        "ledes",
+        "ledes 1998b",
+        "utbms",
+        "legal billing",
+        "e-billing",
+        "build"
+      ],
+      "file": "legal-ediscovery/build-ledes-1998b-uk-invoice.md"
+    },
+    {
+      "uuid": "78e5a765-d173-4bc1-b030-3db09893103a",
+      "name": "Generate UK Litigation Hold Notice (PD57AD-aligned)",
+      "description": "Assemble the matter facts and custodian list into a structured litigation hold (preservation) notice directing custodians and IT to preserve relevant documents and suspend auto-deletion, aligned with the document-preservation duties under CPR PD57AD (Business & Property Courts) and PD31A, with acknowledgment tracking and a worked example.",
+      "tags": [
+        "united kingdom",
+        "uk",
+        "ediscovery",
+        "litigation hold",
+        "legal hold",
+        "preservation",
+        "pd57ad",
+        "cpr",
+        "notice",
+        "generate"
+      ],
+      "file": "legal-ediscovery/generate-litigation-hold-uk.md"
+    },
+    {
+      "uuid": "f1301980-2c05-4a90-b3be-0cbe84a34808",
+      "name": "Build Extended Disclosure Order Draft (PD57AD Models A–E)",
+      "description": "Assemble the agreed Issues for Disclosure and proposed search parameters into a draft Extended Disclosure order under CPR PD57AD — assigning a Disclosure Model (A–E) per issue, recording custodians, sources, date ranges and search terms in the Disclosure Review Document, with proportionality and costs, and a worked example for the CMC.",
+      "tags": [
+        "united kingdom",
+        "uk",
+        "ediscovery",
+        "edisclosure",
+        "pd57ad",
+        "extended disclosure",
+        "disclosure review document",
+        "cpr",
+        "order",
+        "build"
+      ],
+      "file": "legal-ediscovery/build-extended-disclosure-models-draft.md"
+    },
+    {
+      "uuid": "eddb9483-f0ba-414c-b79b-fb29e1552efb",
+      "name": "File Companies House Accounts (iXBRL)",
+      "description": "Assemble a company's statutory accounts into iXBRL for online filing to Companies House — tagged against the FRC taxonomy (FRS 105/102/full), CRN entity context, GBP facts, full vs filleted small/micro accounts, comparatives, reconciliation to signed accounts (and the CT600 package), filed by the deadline, with a worked example.",
+      "tags": [
+        "united kingdom",
+        "uk",
+        "companies house",
+        "ixbrl",
+        "frc taxonomy",
+        "statutory accounts",
+        "frs 102",
+        "filing",
+        "file"
+      ],
+      "file": "companies-house/file-companies-house-ixbrl-accounts.md"
+    },
+    {
+      "uuid": "ecd9b5a4-6ac7-43d5-b417-ef457d84e5ff",
+      "name": "Register Trust on the Trust Registration Service (TRS)",
+      "description": "Assemble a trust's particulars — trustees, settlor, beneficiaries and assets — into a Trust Registration Service (TRS) registration / update submission for HMRC's online service under the 5MLD beneficial-ownership rules — lead trustee declaration, NINO/UTR/CRN identifiers, taxable/non-taxable deadlines (5 Oct / 31 Jan or 90 days), with a worked example.",
+      "tags": [
+        "united kingdom",
+        "uk",
+        "trusts",
+        "trs",
+        "trust registration service",
+        "5mld",
+        "beneficial ownership",
+        "hmrc",
+        "register"
+      ],
+      "file": "trusts/register-trust-trs.md"
     }
   ]
 }
