@@ -1,0 +1,40 @@
+{
+  "region": "argentina",
+  "skills": [
+    {
+      "uuid": "e0b99cb1-6788-4078-8283-991482263b22",
+      "name": "Build Factura Electrónica with CAE (ARCA WSFEv1)",
+      "description": "Convert a sale into the factura electrónica via the ARCA (ex-AFIP) web service WSFEv1, obtaining the CAE (Código de Autorización Electrónico) — CUIT, tipo de comprobante A/B/C, punto de venta, IVA 21%/10.5%, and the CAE plus vencimiento returned",
+      "tags": ["e-invoicing", "argentina", "arca", "afip", "factura-electronica", "cae", "wsfev1", "iva", "generate", "convert"],
+      "file": "einvoicing/build-factura-electronica-cae.md"
+    },
+    {
+      "uuid": "57b97b74-9928-4f13-82a8-e98750179539",
+      "name": "Build Libro IVA Digital Import Files",
+      "description": "Convert sales and purchase ledgers into the Libro IVA Digital import files for the ARCA portal — comprobantes emitidos and recibidos with alícuotas de IVA — the digital VAT books that replace the manual libros",
+      "tags": ["vat", "argentina", "arca", "afip", "libro-iva-digital", "iva", "convert", "build"],
+      "file": "vat/build-libro-iva-digital.md"
+    },
+    {
+      "uuid": "b51e6612-8192-477e-9066-59dcc012f002",
+      "name": "Build SIRE Retenciones/Percepciones File",
+      "description": "Convert withholding data into the SIRE (Sistema Integral de Retenciones Electrónicas) file for ARCA — retenciones and percepciones of IVA and Ganancias and the resulting certificados",
+      "tags": ["tax", "argentina", "arca", "afip", "sire", "retenciones", "percepciones", "convert", "build"],
+      "file": "tax/build-sire-retenciones.md"
+    },
+    {
+      "uuid": "fd2761b6-66b7-4429-80bb-3a24d21da4a1",
+      "name": "Build Libro de Sueldos Digital (LSD) Import File",
+      "description": "Convert payroll into the Libro de Sueldos Digital import file submitted to ARCA — conceptos remunerativos and no remunerativos producing the F.1357 — the digital payroll book",
+      "tags": ["payroll", "argentina", "arca", "afip", "libro-sueldos-digital", "lsd", "f1357", "convert", "build"],
+      "file": "payroll/build-libro-sueldos-digital.md"
+    },
+    {
+      "uuid": "335260ff-88d9-479b-ad1e-7d616449e03f",
+      "name": "Build F.931 / SICOSS Social Security Declaration",
+      "description": "Convert payroll into the F.931 / SICOSS declaración jurada de aportes y contribuciones de seguridad social via the SICOSS / Declaración en Línea — aportes (jubilación, obra social) and contribuciones patronales",
+      "tags": ["social-security", "argentina", "arca", "afip", "f931", "sicoss", "seguridad-social", "convert", "build"],
+      "file": "social-security/build-f931-sicoss.md"
+    }
+  ]
+}

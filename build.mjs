@@ -23,6 +23,16 @@ const REGION_NAMES = {
   brazil: "Brazil",
   mexico: "Mexico",
   italy: "Italy",
+  china: "China",
+  korea: "South Korea",
+  indonesia: "Indonesia",
+  "saudi-arabia": "Saudi Arabia",
+  turkey: "Türkiye",
+  australia: "Australia",
+  canada: "Canada",
+  argentina: "Argentina",
+  "south-africa": "South Africa",
+  "european-union": "European Union",
 };
 
 marked.setOptions({ gfm: true, breaks: false });

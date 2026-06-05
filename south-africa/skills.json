@@ -1,0 +1,40 @@
+{
+  "region": "south-africa",
+  "skills": [
+    {
+      "uuid": "64d097f9-c53d-465f-9551-63b6df941c07",
+      "name": "Build the VAT201 Return (SARS eFiling)",
+      "description": "Convert sales and purchase data into the VAT201 return submitted via SARS eFiling — output tax, input tax, the standard/zero-rated/exempt fields at VAT 15% and the diesel refund where applicable",
+      "tags": ["vat", "south-africa", "sars", "efiling", "vat201", "convert", "build"],
+      "file": "vat/build-vat201-efiling.md"
+    },
+    {
+      "uuid": "d263a9f0-d640-4ad7-9d34-0e94ee311278",
+      "name": "Build the Monthly EMP201 Declaration (PAYE / UIF / SDL)",
+      "description": "Convert payroll into the monthly EMP201 declaration via SARS eFiling — PAYE, UIF (1%+1%) and SDL (1%) with the payment reference number (PRN)",
+      "tags": ["payroll", "south-africa", "sars", "efiling", "emp201", "paye", "uif", "sdl", "convert", "build"],
+      "file": "payroll/build-emp201-paye.md"
+    },
+    {
+      "uuid": "215743ca-c298-4e6b-b9b4-7ab79e5f155e",
+      "name": "Build the EMP501 Reconciliation with IRP5 / IT3(a) Certificates",
+      "description": "Convert annual/interim payroll into the EMP501 reconciliation with IRP5 / IT3(a) tax certificates generated or imported via e@syFile Employer — the structured import plus certificate source codes (e.g. 3601, 4102)",
+      "tags": ["payroll", "south-africa", "sars", "emp501", "irp5", "it3a", "easyfile", "convert", "build"],
+      "file": "payroll/build-emp501-irp5-it3a.md"
+    },
+    {
+      "uuid": "94abdcdd-4815-463e-8b47-be6539b7caca",
+      "name": "Build an ITR14 Company Income Tax Return (SARS eFiling)",
+      "description": "Convert company financial statements into the ITR14 corporate income tax return on SARS eFiling — company particulars, the tax computation reconciling accounting profit to taxable income (capital allowances, the 80% assessed-loss limitation) and normal tax",
+      "tags": ["tax", "south-africa", "sars", "efiling", "itr14", "corporate-income-tax", "convert", "build"],
+      "file": "tax/build-itr14-corporate.md"
+    },
+    {
+      "uuid": "e2182dde-469f-4440-8235-763bb2f6407b",
+      "name": "Build a SARS Customs Declaration (SAD500 / CCD)",
+      "description": "Convert import/export shipment data into the SARS Customs Clearance Declaration (SAD500 and continuation sheets) submitted via SARS EDI — Customs Procedure Code, tariff (HS) classification, customs value, duties and import VAT (15% on the ATV)",
+      "tags": ["customs", "south-africa", "sars", "sad500", "ccd", "customs-declaration", "import-vat", "convert", "build"],
+      "file": "customs/build-sars-customs-declaration.md"
+    }
+  ]
+}
