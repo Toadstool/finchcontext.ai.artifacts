@@ -1,0 +1,54 @@
+{
+  "region": "italy",
+  "skills": [
+    {
+      "uuid": "dcdd61e3-e7be-4e58-873e-d51acee6c929",
+      "name": "Generate FatturaPA Electronic Invoice XML (SdI)",
+      "description": "Convert ordinary invoice data into the FatturaPA FatturaElettronica XML (tracciato 1.2.x) transmitted through the Sistema di Interscambio (SdI) for B2B/B2C (FPR12) and B2G (FPA12) — CedentePrestatore/CessionarioCommittente, CodiceDestinatario or PEC, DettaglioLinee, DatiRiepilogo with aliquota IVA and Natura codes, TipoDocumento TD01",
+      "tags": ["e-invoicing", "fatturapa", "fattura-elettronica", "italy", "italia", "sdi", "agenzia-entrate", "en16931", "xml", "generate", "convert"],
+      "file": "einvoicing/generate-fatturapa-xml.md"
+    },
+    {
+      "uuid": "48154920-bba4-4cb2-b718-d0500406ce8d",
+      "name": "Generate Cross-Border SdI XML (TD17 / TD18 / TD19)",
+      "description": "Convert estero (cross-border) purchases/sales with non-established counterparties into a FatturaPA XML using TipoDocumento TD17/TD18/TD19 (integrazione/autofattura) transmitted through the SdI — the reverse-charge reporting obligation that replaced the esterometro, with the correct Natura and esigibilità handling",
+      "tags": ["e-invoicing", "esterometro", "italy", "italia", "sdi", "td17", "td18", "td19", "reverse-charge", "xml", "generate", "convert"],
+      "file": "einvoicing/generate-cross-border-td-sdi-xml.md"
+    },
+    {
+      "uuid": "a10ea8b4-2220-4500-964c-819c49e05cac",
+      "name": "Build LIPE — Comunicazione Liquidazioni Periodiche IVA XML",
+      "description": "Convert a period's VAT settlement figures into the Comunicazione delle Liquidazioni Periodiche IVA (LIPE) XML per the Agenzia delle Entrate IVP tracciato, transmitted telematically to report each periodic liquidazione (IVA a debito / a credito) by quarter",
+      "tags": ["vat", "iva", "lipe", "italy", "italia", "agenzia-entrate", "liquidazioni-periodiche", "ivp", "xml", "convert", "build"],
+      "file": "vat/build-lipe-comunicazione-liquidazioni-iva-xml.md"
+    },
+    {
+      "uuid": "33f4e4f5-9064-47cd-aae7-94525d934c08",
+      "name": "Build INTRASTAT Elenchi Riepilogativi (INTRA-1 / INTRA-2)",
+      "description": "Convert intra-EU movements of goods and services into the elenchi riepilogativi INTRASTAT (modelli INTRA-1 for cessioni/services rendered, INTRA-2 for acquisti/services received) submitted telematically to the Agenzia delle Dogane e dei Monopoli for fiscal and statistical reporting",
+      "tags": ["intrastat", "italy", "italia", "intra-1", "intra-2", "agenzia-dogane", "intra-eu", "vat", "convert", "build"],
+      "file": "vat/build-intrastat-elenchi.md"
+    },
+    {
+      "uuid": "5faaf978-bc93-49e5-9d43-63fffe873229",
+      "name": "Build UniEmens XML (Denuncia Individuale/Aziendale — INPS)",
+      "description": "Convert a monthly payroll run into the UniEmens XML (DenunciaIndividuale per worker inside the DenunciaAziendale) transmitted to INPS — imponibili, contributi, and worker-level data feeding the social-security ledger and pension accrual",
+      "tags": ["payroll", "uniemens", "italy", "italia", "inps", "contributi", "previdenza", "social-security", "xml", "convert", "build"],
+      "file": "payroll/build-uniemens-xml.md"
+    },
+    {
+      "uuid": "a586ece1-c72e-4385-a889-48b463680596",
+      "name": "Build F24 Delega di Pagamento (Telematico)",
+      "description": "Convert tax and contribution amounts due into the F24 delega di pagamento (modello F24 telematico) with the correct codici tributo / causali contributo, transmitted via Entratel/Fisconline for unified payment of imposte and contributi and the compensazione of crediti",
+      "tags": ["tax", "f24", "italy", "italia", "agenzia-entrate", "entratel", "codici-tributo", "versamento-unificato", "convert", "build"],
+      "file": "tax/build-f24-delega-pagamento.md"
+    },
+    {
+      "uuid": "381ea8a8-53a6-4ee7-a8f9-2a7c0db8de96",
+      "name": "Build Bilancio d'Esercizio XBRL (Registro delle Imprese)",
+      "description": "Convert annual financial statements into the Bilancio d'esercizio XBRL instance (tassonomia XBRL Italia, itcc-ci — Stato Patrimoniale, Conto Economico, Nota Integrativa, Rendiconto Finanziario) for deposit at the Registro delle Imprese via InfoCamere (DIRE / Webtelemaco)",
+      "tags": ["financial-statements", "bilancio", "xbrl", "italy", "italia", "registro-imprese", "infocamere", "tassonomia-xbrl-italia", "convert", "build"],
+      "file": "financial-statements/build-bilancio-xbrl.md"
+    }
+  ]
+}
