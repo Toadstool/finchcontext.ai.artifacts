@@ -5,9 +5,16 @@
   "type": "module",
   "description": "Regional skills library + static HTML site generator for SEO indexing.",
   "scripts": {
-    "build": "node build.mjs"
+    "build": "node build.mjs",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "test:examples": "pytest tests/examples",
+    "test:evals": "promptfoo eval -c tests/evals/promptfooconfig.yaml"
   },
   "dependencies": {
     "marked": "^12.0.2"
+  },
+  "devDependencies": {
+    "vitest": "^4.1.8"
   }
 }
