@@ -31,14 +31,20 @@ Location: `tests/structural/*.test.mjs`, shared loader in `tests/lib/skills.mjs`
 - **`manifest.test.mjs`** — every skill has a well-formed UUID, name,
   description, ≥1 tag, and a `file` that exists; UUIDs are globally unique;
   `manifest.region` matches the folder; each file is referenced exactly once;
-  no orphan `.md` files beyond a documented backlog.
+  no orphan `.md` files beyond a documented backlog. Plus **hygiene**: no
+  unexpected manifest keys, kebab-case `category/name.md` paths, tags that are
+  lowercase / trimmed / de-duplicated, and region-unique skill names.
 - **`content.test.mjs`** — each skill starts with an H1, has a `## Skill:`
   restatement (the build extracts HowTo steps from headings), a fenced code
   block, a worked-example section, a validation checklist, and a `Last updated`
   footer. Known non-converter docs are exempted via `SECTION_EXCEPTIONS`.
-- **`build.test.mjs`** — runs the real `build.mjs` and asserts it emits
-  `index.html`, `sitemap.xml`, `llms.txt`, `skill.css`, an HTML page for every
-  skill, and a sitemap entry for every skill.
+- **`build.test.mjs`** — runs the real `build.mjs` once and asserts it emits
+  `index.html`, `sitemap.xml`, `llms.txt`, `skill.css`, an HTML page + sitemap
+  entry for every skill; that **every page** carries canonical/title/description
+  meta, the copy-to-clipboard source, and a valid schema.org JSON-LD graph
+  (`TechArticle` + `FAQPage`); that `llms.txt` has one section per region and
+  one bullet per skill; and an inline **snapshot** locks the JSON-LD graph shape
+  against template regressions.
 
 Run: `npm test` (or `npm run test:watch`).
 
