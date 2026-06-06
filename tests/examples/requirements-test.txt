@@ -1,0 +1,8 @@
+# Layer 2 (example validation) test dependencies.
+pytest>=8.0
+jsonschema>=4.21
+lxml>=5.0
+# Optional, enable when adding Schematron validation (XSLT 3.0 processor):
+# saxonche>=12.5
+# Optional, enable for iXBRL/ESEF taxonomy validation:
+# arelle-release>=2.0

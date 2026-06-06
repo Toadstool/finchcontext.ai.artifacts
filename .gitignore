@@ -1,2 +1,9 @@
 node_modules/
 dist/
+
+# test artifacts
+.vitest/
+coverage/
+.promptfoo/
+__pycache__/
+.pytest_cache/

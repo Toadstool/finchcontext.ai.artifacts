@@ -112,8 +112,7 @@
         "provident fund",
         "delimited",
         "build",
-        "convert",
-        "epfo"
+        "convert"
       ],
       "file": "payroll/build-epf-ecr-text.md"
     },
@@ -130,8 +129,7 @@
         "contribution",
         "csv",
         "build",
-        "convert",
-        "esic"
+        "convert"
       ],
       "file": "payroll/build-esic-return-csv.md"
     }

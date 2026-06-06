@@ -1,0 +1,155 @@
+# Testing the FinchContext skills library
+
+This repo is a **content library**: ~242 markdown skill-documents (across 24
+regions) that turn ordinary source data into the exact regulatory file format a
+tax authority / e-invoicing system requires (JSON, UBL/PINT XML, goAML XML,
+iXBRL/ESEF, X12 EDI, CSV, PDF/A …), plus a Node build (`build.mjs`) that renders
+them into a static SEO site.
+
+Because a "skill" is simultaneously **a document, a published web page, and an
+LLM prompt**, testing splits into three independent layers, each with the
+framework that fits it best.
+
+| Layer | What it proves | Framework | Cost | Runs |
+|---|---|---|---|---|
+| 1. Structural | The repo is internally consistent and builds | **Vitest** | ~1s, deterministic | every push (CI) |
+| 2. Examples | Each worked example is a *valid* filing | **pytest** + format validators | ~1s, deterministic | every push (CI) |
+| 3. Evals | A model *running* the skill produces a valid filing | **promptfoo** | API calls, non-deterministic | manual / scheduled |
+
+---
+
+## Layer 1 — Structural integrity (Vitest)
+
+**Why Vitest:** the project is already Node 20 + ESM + npm (`marked`), so Vitest
+drops in with no friction, adds snapshot testing for the generated
+HTML/`llms.txt`/`sitemap.xml`, watch mode, and clean CI output. (The built-in
+`node:test` runner would also work if you want zero new dependencies, at the
+cost of snapshots and DX.)
+
+Location: `tests/structural/*.test.mjs`, shared loader in `tests/lib/skills.mjs`.
+
+- **`manifest.test.mjs`** — every skill has a well-formed UUID, name,
+  description, ≥1 tag, and a `file` that exists; UUIDs are globally unique;
+  `manifest.region` matches the folder; each file is referenced exactly once;
+  no orphan `.md` files beyond a documented backlog. Plus **hygiene**: no
+  unexpected manifest keys, kebab-case `category/name.md` paths, tags that are
+  lowercase / trimmed / de-duplicated, and region-unique skill names.
+- **`content.test.mjs`** — each skill starts with an H1, has a `## Skill:`
+  restatement (the build extracts HowTo steps from headings), a fenced code
+  block, a worked-example section, a validation checklist, and a `Last updated`
+  footer. Known non-converter docs are exempted via `SECTION_EXCEPTIONS`.
+- **`build.test.mjs`** — runs the real `build.mjs` once and asserts it emits
+  `index.html`, `sitemap.xml`, `llms.txt`, `skill.css`, an HTML page + sitemap
+  entry for every skill; that **every page** carries canonical/title/description
+  meta, the copy-to-clipboard source, and a valid schema.org JSON-LD graph
+  (`TechArticle` + `FAQPage`); that `llms.txt` has one section per region and
+  one bullet per skill; and an inline **snapshot** locks the JSON-LD graph shape
+  against template regressions.
+
+Run: `npm test` (or `npm run test:watch`).
+
+### Triage backlog surfaced by Layer 1
+
+These are real findings the suite tracks so they can't grow silently:
+
+- **16 orphan `.md` files** exist on disk but are in no `skills.json`, so they
+  are never built or published. They're listed in `KNOWN_ORPHANS`
+  (`tests/lib/skills.mjs`). Each should either be added to its region manifest
+  or deleted. The test fails if a *new* orphan appears **or** a listed one is
+  resolved (forcing the list to stay accurate).
+- **`us/foia/foia-request-guide.md`** is a narrative guide, not a converter —
+  exempted from the worked-example / checklist / code-block checks.
+- **`poland/jpk/build-jpk-v7m-xml.md`** is missing the standard `Last updated`
+  footer (TODO).
+
+---
+
+## Layer 2 — Worked-example validation (pytest)
+
+**Why pytest:** the validation tooling for these filing formats is
+overwhelmingly Python — `xmlschema`/`lxml` (XSD), `saxonche` (Schematron via
+XSLT 3.0), Arelle (iXBRL/ESEF), `jsonschema` — and CI already runs Python.
+pytest's parametrization sweeps one assertion across all 242 examples at once.
+
+Location: `tests/examples/`. Helper `_extract.py` pulls fenced code blocks from
+each skill and distinguishes the **complete worked-example artifact** from
+illustrative *fragments* (a bare `<cac:…>` snippet) and annotated *JSONC*
+(`{ ... // comment }`), which are not meant to be standalone-valid.
+
+Two strictness tiers:
+
+1. **Universal (already on):** every complete JSON example parses as JSON;
+   every complete XML example is well-formed. *This already caught a real bug —
+   an Italian XBRL example using `xlink:` without declaring `xmlns:xlink`.*
+2. **Schema-backed (opt-in, grows per format):** validate the example against
+   the official schema. Wired today for **HMRC MTD VAT** (`SCHEMA_MAP` →
+   `schemas/uk/mtd-vat-return.schema.json`). Add coverage by dropping a schema
+   under `tests/examples/schemas/<region>/` and registering it in `SCHEMA_MAP`
+   (JSON) or `XSD_MAP` (XML).
+
+### Roadmap for Layer 2 schema coverage
+
+Highest-value formats to vendor schemas for next:
+
+- **Peppol / EN-16931 / PINT** invoices — UBL 2.1 XSD, then the EN-16931 and
+  Peppol-BIS Schematron (the standard 3-stage check: well-formed → XSD →
+  Schematron). Compile `.sch` to XSLT with `saxonche`. Or call the `phive`
+  engine / ecosio validator.
+- **iXBRL / ESEF / Italian Bilancio XBRL** — validate with **Arelle** against
+  the relevant taxonomy.
+- **HMRC MTD ITSA**, **goAML STR/SAR**, **NAV online invoice (Hungary)** —
+  XSD/JSON-Schema as published.
+- **X12 EDI (837/835/834/270-271)** — an X12 structural validator.
+
+Run: `pip install -r tests/examples/requirements-test.txt && npm run test:examples`.
+
+---
+
+## Layer 3 — LLM behavioural evals (promptfoo)
+
+**Why promptfoo:** it's the de-facto "pytest for LLMs" — declarative YAML,
+native Anthropic/Claude (and OpenAI) support, assertion types including
+`is-json` with JSON-Schema and arbitrary `javascript`/`python` checks, plus
+clean CI integration. Crucially it lets us **reuse the Layer 2 schemas** as
+output assertions, so "the example is valid" and "the model's output is valid"
+share one source of truth.
+
+Location: `tests/evals/`.
+
+- `build-prompt.mjs` frames a skill markdown file as the system instruction and
+  appends caller source data.
+- `promptfooconfig.yaml` ships one worked eval (UK MTD VAT) asserting the model
+  output is JSON matching the MTD VAT schema **and** satisfies the box-arithmetic
+  invariants (`Box3 = Box1+Box2`, `Box5 = |Box3−Box4|`) that a schema can't
+  express.
+
+These are **not** run on every push — they cost API calls and are
+non-deterministic. Run them manually or on a schedule:
+
+```
+export ANTHROPIC_API_KEY=...
+npm run test:evals
+```
+
+Grow coverage by adding a `tests:` row per skill (vary `skillPath` + `input`)
+and reusing the matching schema as the assertion.
+
+---
+
+## Quick start
+
+```bash
+# Layer 1 (fast, no secrets)
+npm install
+npm test
+
+# Layer 2 (fast, no secrets)
+pip install -r tests/examples/requirements-test.txt
+npm run test:examples
+
+# Layer 3 (needs ANTHROPIC_API_KEY)
+npm run test:evals
+```
+
+CI (`.github/workflows/cicd.yaml`) runs Layers 1 and 2 on every push/PR and
+gates deploy on both; Layer 3 is left to manual/scheduled runs.

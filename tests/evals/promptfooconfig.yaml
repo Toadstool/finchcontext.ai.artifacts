@@ -1,0 +1,43 @@
+# Layer 3 — LLM behavioural evals (promptfoo).
+# Runs a skill through a model with sample input and asserts the output is a
+# valid filing. Reuses the same JSON Schemas as the Layer 2 pytest suite.
+#
+#   npx promptfoo@latest eval -c tests/evals/promptfooconfig.yaml
+#
+# Requires ANTHROPIC_API_KEY (and OPENAI_API_KEY if you enable the chatgpt row).
+description: FinchContext skills — output-correctness evals
+
+prompts:
+  - file://build-prompt.mjs
+
+providers:
+  - id: anthropic:messages:claude-opus-4-8
+    config:
+      temperature: 0
+  # - id: openai:chat:gpt-4o   # uncomment to compare assistants
+
+defaultTest:
+  options:
+    # strip stray prose/fences if the model adds them before JSON assertions
+    transform: output.trim()
+
+tests:
+  - description: UK MTD VAT return — standard quarter
+    vars:
+      skillPath: uk/mtd/build-mtd-vat-return-json.md
+      input: |
+        Period key 18A1. Standard-rated sales £20,000 with £4,000 output VAT.
+        Purchases £5,000 with £1,000 input VAT. No EC acquisitions. Finalised.
+    assert:
+      - type: is-json
+        value:
+          file://../examples/schemas/uk/mtd-vat-return.schema.json
+      - type: javascript
+        # box-arithmetic invariants the JSON Schema can't express
+        value: |
+          const o = JSON.parse(output);
+          if (o.totalVatDue !== o.vatDueSales + o.vatDueAcquisitions)
+            throw new Error(`Box3 != Box1+Box2 (${o.totalVatDue})`);
+          if (o.netVatDue !== Math.abs(o.totalVatDue - o.vatReclaimedCurrPeriod))
+            throw new Error(`Box5 != |Box3-Box4| (${o.netVatDue})`);
+          return true;

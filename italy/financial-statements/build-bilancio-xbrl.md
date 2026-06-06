@@ -68,6 +68,7 @@ Monetary facts carry `contextRef`, `unitRef="EUR"` and `decimals` (e.g. `0` for 
 <?xml version="1.0" encoding="UTF-8"?>
 <xbrli:xbrl xmlns:xbrli="http://www.xbrl.org/2003/instance"
             xmlns:link="http://www.xbrl.org/2003/linkbase"
+            xmlns:xlink="http://www.w3.org/1999/xlink"
             xmlns:itcc-ci="http://www.infocamere.it/itcc/ci/...">
   <link:schemaRef xlink:type="simple"
     xlink:href="http://www.infocamere.it/.../itcc-ci-2018-11-04.xsd"/>

@@ -7,87 +7,38 @@ on:
     branches: ["*"]
 
 jobs:
-  validate:
+  # Layer 1 — structural integrity (Vitest): manifests, content shape, build.
+  test-structural:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - run: npm ci
+      - name: Structural tests (Vitest)
+        run: npm test
 
-      - name: Set up Python
-        uses: actions/setup-python@v5
+  # Layer 2 — worked-example validation (pytest): JSON Schema + XML/XSD.
+  test-examples:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
+      - name: Install example-test dependencies
+        run: pip install -r tests/examples/requirements-test.txt
+      - name: Example validation (pytest)
+        run: pytest tests/examples -q
 
-      - name: Install jsonschema
-        run: pip install jsonschema
-
-      - name: Validate skills.json files
-        run: |
-          python - <<'EOF'
-          import json
-          import glob
-          import sys
-          from jsonschema import validate, ValidationError
-
-          schema = {
-            "type": "object",
-            "required": ["region", "skills"],
-            "additionalProperties": False,
-            "properties": {
-              "region": {"type": "string", "minLength": 1},
-              "skills": {
-                "type": "array",
-                "items": {
-                  "type": "object",
-                  "required": ["uuid", "name", "description", "tags", "file"],
-                  "additionalProperties": False,
-                  "properties": {
-                    "uuid": {
-                      "type": "string",
-                      "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$"
-                    },
-                    "name": {"type": "string", "minLength": 1},
-                    "description": {"type": "string", "minLength": 1},
-                    "tags": {
-                      "type": "array",
-                      "items": {"type": "string"},
-                      "minItems": 1
-                    },
-                    "file": {"type": "string", "minLength": 1}
-                  }
-                }
-              }
-            }
-          }
-
-          files = glob.glob("*/skills.json")
-          if not files:
-            print("No skills.json files found", file=sys.stderr)
-            sys.exit(1)
-
-          errors = []
-          for path in sorted(files):
-            try:
-              with open(path) as f:
-                data = json.load(f)
-              validate(instance=data, schema=schema)
-              print(f"OK  {path}")
-            except json.JSONDecodeError as e:
-              errors.append(f"ERR {path}: invalid JSON -- {e}")
-            except ValidationError as e:
-              loc = "/".join(str(p) for p in e.absolute_path)
-              errors.append(f"ERR {path}: {e.message}" + (f" (at {loc})" if loc else ""))
-
-          if errors:
-            for err in errors:
-              print(err, file=sys.stderr)
-            sys.exit(1)
-
-          print(f"\nAll {len(files)} skills.json file(s) passed validation.")
-          EOF
+  # Layer 3 — LLM behavioural evals (promptfoo) are intentionally NOT run on
+  # every push (they cost API calls and are non-deterministic). Run them on a
+  # schedule or manually:  npm run test:evals   (needs ANTHROPIC_API_KEY).
 
   deploy:
     if: github.ref == 'refs/heads/main' && github.event_name == 'push'
-    needs: validate
+    needs: [test-structural, test-examples]
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
