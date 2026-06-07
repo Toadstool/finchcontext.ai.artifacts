@@ -42,11 +42,22 @@ Location: `tests/structural/*.test.mjs`, shared loader in `tests/lib/skills.mjs`
   (Vitest `globalSetup` runs `build.mjs` once, before any test), and this file
   asserts against that `dist/`: it emits
   `index.html`, `sitemap.xml`, `llms.txt`, `skill.css`, an HTML page + sitemap
-  entry for every skill; that **every page** carries canonical/title/description
-  meta, the copy-to-clipboard source, and a valid schema.org JSON-LD graph
-  (`TechArticle` + `FAQPage`); that `llms.txt` has one section per region and
-  one bullet per skill; and an inline **snapshot** locks the JSON-LD graph shape
-  against template regressions.
+  entry for every skill, and copies each region's raw `skills.json` + `.md`
+  (the web app fetches them at runtime). The **index** links every skill, has a
+  section per region, and shows a humanized region name (never the raw folder
+  slug — a missing `REGION_NAMES` entry fails). **Every page** carries
+  canonical/title/description meta with the canonical **and** `og:url` pointing
+  at the page's own correct URL, the `description`/`keywords`/`og:title` meta
+  matching the manifest description, tags and name, the copy-to-clipboard source
+  that **round-trips to the original markdown byte-for-byte and is escaped so a
+  `</script>` in a skill can't break out of the tag**, and a valid schema.org
+  JSON-LD graph (`TechArticle` + `HowTo` with ordered steps + `FAQPage` with its
+  three questions, all node `@id`s anchored to the page's canonical). `sitemap.xml`
+  is a well-formed `urlset` (XML declaration, balanced `<url>`s, the skills index
+  plus one `loc`/`lastmod`/`priority` per skill); `llms.txt` has the intro
+  blockquote, the three nav links, one section per region and one bullet per
+  skill; and an inline **snapshot** locks the JSON-LD graph shape against
+  template regressions.
 
 Run: `npm test` (or `npm run test:watch`).
 
