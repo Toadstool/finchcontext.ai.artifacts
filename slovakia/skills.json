@@ -274,6 +274,44 @@
         "dan"
       ],
       "file": "corporate-tax/build-dppo-xml.md"
+    },
+    {
+      "uuid": "1872de6d-1cf7-4c05-886a-43d0771c7221",
+      "name": "Podať účtovnú závierku (Register účtovných závierok)",
+      "description": "Preveďte ročnú účtovnú závierku spoločnosti na štruktúrované elektronické podanie do Registra účtovných závierok (RÚZ) — centrálneho registra, kam všetky účtovné jednotky ukladajú svoje závierky — súvaha, výkaz ziskov a strát a poznámky, identifikácia jednotky (IČO, DIČ) a účtovné obdobie, typ závierky, kontrola súčtov a vyriešený príklad",
+      "tags": [
+        "financial statements",
+        "uctovna zavierka",
+        "register uctovnych zavierok",
+        "ruz",
+        "slovakia",
+        "slovensko",
+        "financne riaditelstvo",
+        "ico",
+        "file",
+        "convert",
+        "suvaha"
+      ],
+      "file": "financial-statements/file-ruz-financial-statements.md"
+    },
+    {
+      "uuid": "de64be03-1c7c-4d90-8cdb-1a12e59f1961",
+      "name": "Vytvoriť mesačný výkaz poistného (Sociálna poisťovňa MVP XML)",
+      "description": "Preveďte mesačné mzdové údaje na XML mesačný výkaz poistného a príspevkov (MVP) na elektronické podanie do Sociálnej poisťovne cez portál e-Služby — identifikácia zamestnávateľa (IČO, variabilný symbol), riadky zamestnancov s rodným číslom, vymeriavacie základy a sadzby jednotlivých fondov, podiel zamestnanca a zamestnávateľa, kontrola súčtov a vyriešený príklad",
+      "tags": [
+        "social security",
+        "socialne poistenie",
+        "mvp",
+        "mesacny vykaz poistneho",
+        "slovakia",
+        "slovensko",
+        "socialna poistovna",
+        "payroll",
+        "build",
+        "convert",
+        "xml"
+      ],
+      "file": "social-security/build-socpoist-mvp-xml.md"
     }
   ]
 }

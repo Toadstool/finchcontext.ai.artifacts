@@ -1,6 +1,6 @@
 # Testing the FinchContext skills library
 
-This repo is a **content library**: ~242 markdown skill-documents (across 24
+This repo is a **content library**: ~258 markdown skill-documents (across 24
 regions) that turn ordinary source data into the exact regulatory file format a
 tax authority / e-invoicing system requires (JSON, UBL/PINT XML, goAML XML,
 iXBRL/ESEF, X12 EDI, CSV, PDF/A …), plus a Node build (`build.mjs`) that renders
@@ -52,11 +52,12 @@ Run: `npm test` (or `npm run test:watch`).
 
 These are real findings the suite tracks so they can't grow silently:
 
-- **16 orphan `.md` files** exist on disk but are in no `skills.json`, so they
-  are never built or published. They're listed in `KNOWN_ORPHANS`
-  (`tests/lib/skills.mjs`). Each should either be added to its region manifest
-  or deleted. The test fails if a *new* orphan appears **or** a listed one is
-  resolved (forcing the list to stay accurate).
+- **Orphan `.md` files** (on disk but in no `skills.json`, so never built or
+  published) are tracked against the `KNOWN_ORPHANS` backlog in
+  `tests/lib/skills.mjs`. The test fails if a *new* orphan appears **or** a
+  listed one is resolved, forcing the list to stay accurate. The 16 orphans
+  originally surfaced have all been registered in their region manifests and
+  published, so the backlog is now **empty**.
 - **`us/foia/foia-request-guide.md`** is a narrative guide, not a converter —
   exempted from the worked-example / checklist / code-block checks.
 - **`poland/jpk/build-jpk-v7m-xml.md`** is missing the standard `Last updated`
@@ -69,7 +70,7 @@ These are real findings the suite tracks so they can't grow silently:
 **Why pytest:** the validation tooling for these filing formats is
 overwhelmingly Python — `xmlschema`/`lxml` (XSD), `saxonche` (Schematron via
 XSLT 3.0), Arelle (iXBRL/ESEF), `jsonschema` — and CI already runs Python.
-pytest's parametrization sweeps one assertion across all 242 examples at once.
+pytest's parametrization sweeps one assertion across all 258 examples at once.
 
 Location: `tests/examples/`. Helper `_extract.py` pulls fenced code blocks from
 each skill and distinguishes the **complete worked-example artifact** from

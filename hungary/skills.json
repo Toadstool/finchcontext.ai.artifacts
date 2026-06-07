@@ -267,6 +267,46 @@
         "xhtml"
       ],
       "file": "financial-statements/build-mnb-esef-xhtml.md"
+    },
+    {
+      "uuid": "111d684e-82c6-4c21-acc5-85a0106cbd36",
+      "name": "Éves beszámoló benyújtása (OBR e-beszámoló)",
+      "description": "Alakítsa át a társaság éves beszámolóját elektronikus e-beszámoló adattá — mérleg, eredménykimutatás és kiegészítő melléklet —, amelyet az Igazságügyi Minisztérium Online Beszámoló- és Űrlapkitöltő Rendszerén (OBR) keresztül, Cégkapun át nyújtanak be — cégadatok és üzleti év, a mérlegfőösszeg és az eredmény egyezősége, a beszámoló típusa, és egy kidolgozott példa",
+      "tags": [
+        "financial statements",
+        "eves beszamolo",
+        "e-beszamolo",
+        "obr",
+        "hungary",
+        "magyarorszag",
+        "igazsagugyi miniszterium",
+        "cegkapu",
+        "merleg",
+        "file",
+        "convert",
+        "beszamolo"
+      ],
+      "file": "financial-statements/file-obr-ebeszamolo.md"
+    },
+    {
+      "uuid": "0bfcc20b-2b9e-4567-9822-ee333e61f2f1",
+      "name": "Összesítő nyilatkozat létrehozása (NAV A60 XML)",
+      "description": "Alakítsa át a Közösségen belüli termékértékesítés, -beszerzés és szolgáltatás adatait a magyar összesítő nyilatkozat (A60 nyomtatvány, EU áfa-összesítő) XML-lé (ÁNYK) a NAV-hoz történő benyújtáshoz — közösségi adószámok, ügyletkód, partnerenkénti összesítés, időszak, az áfabevallással való egyezőség, és egy kidolgozott példa",
+      "tags": [
+        "vat",
+        "afa",
+        "osszesito nyilatkozat",
+        "a60",
+        "recapitulative statement",
+        "hungary",
+        "magyarorszag",
+        "nav",
+        "anyk",
+        "build",
+        "convert",
+        "xml"
+      ],
+      "file": "vat/build-nav-a60-recap-xml.md"
     }
   ]
 }

@@ -238,6 +238,46 @@
         "xml"
       ],
       "file": "einvoicing/build-france-einvoice-ubl-for-pdp.md"
+    },
+    {
+      "uuid": "fff5297b-cfca-4dd4-ad23-def72c2eec7b",
+      "name": "Générer la liasse fiscale (EDI-TDFC)",
+      "description": "Convertissez les comptes annuels et les retraitements fiscaux d'une société en liasse fiscale — la déclaration annuelle de résultats (formulaires fiscaux et tableaux comptables) — transmise à la DGFiP via le canal EDI-TDFC (EDIFACT) par un partenaire EDI — régime réel (BIC/IS), tableaux 2050 et suivants, identifiants SIREN/SIRET, millésime, et un exemple complet prêt à télédéclarer",
+      "tags": [
+        "tax",
+        "impot sur les societes",
+        "liasse fiscale",
+        "edi-tdfc",
+        "edifact",
+        "tdfc",
+        "france",
+        "dgfip",
+        "siren",
+        "build",
+        "convert",
+        "edi"
+      ],
+      "file": "corporation-tax/build-liasse-fiscale-edi-tdfc.md"
+    },
+    {
+      "uuid": "c5dbf7c1-1285-4bc1-a960-e052514be8c6",
+      "name": "Générer l'enquête statistique EMEBI (DEBWEB2)",
+      "description": "Convertissez les mouvements de biens intra-UE en enquête mensuelle statistique sur les échanges de biens (EMEBI, ex-DEB) — l'Intrastat français — pour dépôt auprès de la Douane (DGDDI) via le portail DEBWEB2 — sens (expédition/introduction), nomenclature NC8, valeur, masse nette, régime, pays partenaire et code nature de transaction, et un exemple complet",
+      "tags": [
+        "intrastat",
+        "emebi",
+        "deb",
+        "debweb2",
+        "statistical survey",
+        "france",
+        "douane",
+        "dgddi",
+        "nc8",
+        "generate",
+        "convert",
+        "statistics"
+      ],
+      "file": "intrastat/generate-emebi-statistical-survey.md"
     }
   ]
 }

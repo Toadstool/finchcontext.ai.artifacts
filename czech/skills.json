@@ -266,6 +266,46 @@
         "dohlizena osoba"
       ],
       "file": "regulatory/build-cnb-sdat-report.md"
+    },
+    {
+      "uuid": "820a83b1-0d36-4983-ae6b-38d0c0af6737",
+      "name": "Vytvořit přehled o platbě pojistného zaměstnavatele (PPPZ XML)",
+      "description": "Převeďte měsíční mzdová data na XML přehled o platbě pojistného zaměstnavatele (PPPZ) podávaný jednotlivým zdravotním pojišťovnám (VZP, ČPZP, OZP a dalším) — identifikace zaměstnavatele (IČO, číslo pojišťovny), počet zaměstnanců, úhrn vyměřovacích základů, sazba 13,5 %, výše pojistného a doplatky či přeplatky, a vyřešený příklad připravený k elektronickému podání",
+      "tags": [
+        "health insurance",
+        "zdravotni pojisteni",
+        "pppz",
+        "prehled o platbe pojistneho",
+        "czech republic",
+        "ceska republika",
+        "vzp",
+        "payroll",
+        "build",
+        "convert",
+        "xml",
+        "ico"
+      ],
+      "file": "social-security/build-zp-pppz-xml.md"
+    },
+    {
+      "uuid": "d92f7241-a898-45e1-aba1-5120639d36bf",
+      "name": "Vytvořit souhrnné hlášení (Souhrnné hlášení XML)",
+      "description": "Převeďte záznamy o plněních v rámci EU na XML souhrnného hlášení (EC Sales List) pro elektronické podání přes EPO / MOJE daně Finanční správy — identifikace plátce a DIČ, řádky podle pořizovatele s kódem plnění, DIČ odběratele v jiném členském státě, počet plnění a úhrn hodnot, kontrola na přiznání k DPH, a vyřešený příklad",
+      "tags": [
+        "vat",
+        "dph",
+        "souhrnne hlaseni",
+        "ec sales list",
+        "recapitulative statement",
+        "czech republic",
+        "ceska republika",
+        "financni sprava",
+        "epo",
+        "build",
+        "convert",
+        "xml"
+      ],
+      "file": "vat/build-souhrnne-hlaseni-xml.md"
     }
   ]
 }
