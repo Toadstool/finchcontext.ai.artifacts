@@ -9,9 +9,32 @@ import { ROOT, allSkills, regionDirs } from "../lib/skills.mjs";
 
 const out = join(ROOT, "dist");
 
+// Must mirror build.mjs (SITE + "/skills"). Used to assert canonical URLs.
+const SITE = "https://finchcontext.com";
+const BASE = `${SITE}/skills`;
+
+// Same HTML-attribute escaping build.mjs applies (esc()), so tests can compare
+// meta content against the raw manifest values.
+function esc(str = "") {
+  return String(str)
+    .replaceAll("&", "&amp;")
+    .replaceAll("<", "&lt;")
+    .replaceAll(">", "&gt;")
+    .replaceAll('"', "&quot;")
+    .replaceAll("'", "&#39;");
+}
+
 // Pull the JSON-LD graph out of a built page.
 function jsonLd(html) {
   const m = html.match(/<script type="application\/ld\+json">\s*([\s\S]*?)\s*<\/script>/);
+  if (!m) return null;
+  return JSON.parse(m[1]);
+}
+
+// Recover the exact markdown embedded as `window.__SKILL_SOURCE__ = "<json>";`.
+// Returns the parsed string, or null if the assignment isn't present/parseable.
+function embeddedSource(html) {
+  const m = html.match(/__SKILL_SOURCE__\s*=\s*("(?:\\.|[^"\\])*")\s*;/);
   if (!m) return null;
   return JSON.parse(m[1]);
 }
@@ -46,6 +69,59 @@ describe("static site build", () => {
       .filter((p) => !sitemap.includes(p));
     expect(missing).toEqual([]);
   });
+
+  it("copies each region's raw skills.json + .md alongside the HTML (web app fetches them at runtime)", () => {
+    // build.mjs copies the region folder verbatim before rendering; if that ever
+    // regresses the live site can render a page but fail to load the source.
+    const missing = [];
+    for (const region of regionDirs()) {
+      if (!existsSync(join(out, region, "skills.json"))) missing.push(`${region}/skills.json`);
+    }
+    for (const s of allSkills()) {
+      if (!existsSync(join(out, s.region, s.file))) missing.push(s.relPath);
+    }
+    expect(missing).toEqual([]);
+  });
+});
+
+describe("index page", () => {
+  const html = () => readFileSync(join(out, "index.html"), "utf8");
+
+  it("has a section anchor for every region", () => {
+    const idx = html();
+    const missing = regionDirs().filter(
+      (region) => !idx.includes(`<section class="index-region" id="${region}">`)
+    );
+    expect(missing).toEqual([]);
+  });
+
+  it("links to every skill's page", () => {
+    const idx = html();
+    const missing = allSkills()
+      .filter((s) => !idx.includes(`href="${BASE}/${s.region}/${s.file.replace(/\.md$/, ".html")}"`))
+      .map((s) => s.relPath);
+    expect(missing).toEqual([]);
+  });
+
+  it("carries canonical, title and description meta", () => {
+    const idx = html();
+    expect(/<link rel="canonical" href="[^"]+"/.test(idx)).toBe(true);
+    expect(/<title>[^<]+<\/title>/.test(idx)).toBe(true);
+    expect(/<meta name="description" content="[^"]+"/.test(idx)).toBe(true);
+  });
+
+  it("shows a humanized name (not the raw folder slug) for every region", () => {
+    // A region heading equal to its lowercase folder slug means build.mjs fell
+    // back because REGION_NAMES is missing an entry — an SEO/UX regression.
+    const idx = html();
+    const offenders = [];
+    for (const region of regionDirs()) {
+      const m = idx.match(new RegExp(`id="${region}">\\s*<h2>([^<]+)</h2>`));
+      if (!m) offenders.push(`${region}: no heading`);
+      else if (m[1] === region) offenders.push(`${region}: raw slug heading`);
+    }
+    expect(offenders).toEqual([]);
+  });
 });
 
 describe("per-page SEO payload", () => {
@@ -61,6 +137,60 @@ describe("per-page SEO payload", () => {
         /<meta name="description" content="[^"]*"/.test(html) &&
         /window\.__SKILL_SOURCE__\s*=/.test(html);
       if (!ok) offenders.push(s.relPath);
+    }
+    expect(offenders).toEqual([]);
+  });
+
+  it("canonical/og:url point at the page's own correct URL", () => {
+    const offenders = [];
+    for (const s of allSkills()) {
+      const html = readFileSync(pageFor(s), "utf8");
+      const want = `${BASE}/${s.region}/${s.file.replace(/\.md$/, ".html")}`;
+      if (!html.includes(`<link rel="canonical" href="${want}" />`))
+        offenders.push(`${s.relPath}: canonical`);
+      if (!html.includes(`<meta property="og:url" content="${want}" />`))
+        offenders.push(`${s.relPath}: og:url`);
+    }
+    expect(offenders).toEqual([]);
+  });
+
+  it("description and keywords meta reflect the manifest description + tags", () => {
+    const offenders = [];
+    for (const s of allSkills()) {
+      const html = readFileSync(pageFor(s), "utf8");
+      if (!html.includes(`<meta name="description" content="${esc(s.description)}" />`))
+        offenders.push(`${s.relPath}: description`);
+      const keywords = esc((s.tags || []).join(", "));
+      if (!html.includes(`<meta name="keywords" content="${keywords}" />`))
+        offenders.push(`${s.relPath}: keywords`);
+    }
+    expect(offenders).toEqual([]);
+  });
+
+  it("og:title carries the skill name", () => {
+    const offenders = [];
+    for (const s of allSkills()) {
+      const html = readFileSync(pageFor(s), "utf8");
+      if (!html.includes(`<meta property="og:title" content="${esc(s.name)}" />`))
+        offenders.push(s.relPath);
+    }
+    expect(offenders).toEqual([]);
+  });
+
+  it("embeds the exact skill markdown as copy source, safely escaped", () => {
+    // The source is inlined into a <script>; build.mjs escapes "<" to "\\u003c"
+    // so a "</script>" inside a skill can't break out of the tag. We assert (a)
+    // the embedded value round-trips to the original markdown byte-for-byte, and
+    // (b) the page has exactly the two expected </script> closers (JSON-LD +
+    // the inline script) — a breakout would change that count.
+    const offenders = [];
+    for (const s of allSkills()) {
+      const html = readFileSync(pageFor(s), "utf8");
+      const md = readFileSync(s.absPath, "utf8");
+      const source = embeddedSource(html);
+      if (source !== md) offenders.push(`${s.relPath}: source does not round-trip`);
+      const closers = (html.match(/<\/script>/g) || []).length;
+      if (closers !== 2) offenders.push(`${s.relPath}: ${closers} </script> tags (expected 2)`);
     }
     expect(offenders).toEqual([]);
   });
@@ -84,6 +214,69 @@ describe("per-page SEO payload", () => {
     }
     expect(offenders).toEqual([]);
   });
+
+  it("every page's HowTo carries ordered steps and the FAQ has its 3 questions", () => {
+    const offenders = [];
+    for (const s of allSkills()) {
+      const ld = jsonLd(readFileSync(pageFor(s), "utf8"));
+      const graph = Array.isArray(ld?.["@graph"]) ? ld["@graph"] : [];
+      const howTo = graph.find((n) => n["@type"] === "HowTo");
+      const faq = graph.find((n) => n["@type"] === "FAQPage");
+      // Every converter skill has "##" sections beyond "## Skill:", so the build
+      // always emits a HowTo with at least one positioned step.
+      if (!howTo) {
+        offenders.push(`${s.relPath}: no HowTo`);
+      } else if (!Array.isArray(howTo.step) || howTo.step.length === 0) {
+        offenders.push(`${s.relPath}: HowTo has no steps`);
+      } else if (howTo.step.some((st, i) => st.position !== i + 1 || !st.name)) {
+        offenders.push(`${s.relPath}: HowTo steps mis-numbered or unnamed`);
+      }
+      if (!faq || !Array.isArray(faq.mainEntity) || faq.mainEntity.length !== 3)
+        offenders.push(`${s.relPath}: FAQ does not have 3 questions`);
+    }
+    expect(offenders).toEqual([]);
+  });
+
+  it("JSON-LD node @ids are anchored to the page's canonical URL", () => {
+    const offenders = [];
+    for (const s of allSkills()) {
+      const canonical = `${BASE}/${s.region}/${s.file.replace(/\.md$/, ".html")}`;
+      const ld = jsonLd(readFileSync(pageFor(s), "utf8"));
+      const graph = Array.isArray(ld?.["@graph"]) ? ld["@graph"] : [];
+      for (const node of graph) {
+        if (node["@id"] && !node["@id"].startsWith(`${canonical}#`))
+          offenders.push(`${s.relPath}: ${node["@type"]} @id=${node["@id"]}`);
+      }
+    }
+    expect(offenders).toEqual([]);
+  });
+});
+
+describe("sitemap.xml", () => {
+  const sitemap = () => readFileSync(join(out, "sitemap.xml"), "utf8");
+
+  it("is a well-formed urlset with an XML declaration", () => {
+    const xml = sitemap();
+    expect(xml.startsWith('<?xml version="1.0" encoding="UTF-8"?>')).toBe(true);
+    expect(xml).toContain('<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">');
+    expect(xml.trimEnd().endsWith("</urlset>")).toBe(true);
+    // Balanced <url> entries.
+    const open = (xml.match(/<url>/g) || []).length;
+    const close = (xml.match(/<\/url>/g) || []).length;
+    expect(open).toBe(close);
+  });
+
+  it("includes the skills index plus one entry per skill, each with lastmod & priority", () => {
+    const xml = sitemap();
+    expect(xml).toContain(`<loc>${BASE}/</loc>`);
+    expect((xml.match(/<loc>/g) || []).length).toBe(allSkills().length + 1);
+    expect((xml.match(/<lastmod>\d{4}-\d{2}-\d{2}<\/lastmod>/g) || []).length).toBe(
+      allSkills().length + 1
+    );
+    expect((xml.match(/<priority>[\d.]+<\/priority>/g) || []).length).toBe(
+      allSkills().length + 1
+    );
+  });
 });
 
 describe("llms.txt map", () => {
@@ -97,6 +290,14 @@ describe("llms.txt map", () => {
     const bullets = (txt.match(/^- \[.+\]\([^)]*\): .+$/gm) || []).length;
     expect(headings).toBe(regionDirs().length);
     expect(bullets).toBe(allSkills().length);
+  });
+
+  it("carries the intro blockquote and the three nav links", () => {
+    const txt = readFileSync(join(out, "llms.txt"), "utf8");
+    expect(/^> .+/m.test(txt)).toBe(true);
+    expect(txt).toContain(`- [All skills (index)](${BASE}/)`);
+    expect(txt).toContain(`- [FinchContext home](${SITE}/)`);
+    expect(txt).toContain(`- [For business / custom skills](${SITE}/business)`);
   });
 });
 
