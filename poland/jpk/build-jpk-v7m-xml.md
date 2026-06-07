@@ -208,3 +208,7 @@ JPK
 - [ ] `LiczbaWierszySprzedazy` / `LiczbaWierszyZakupow` equal the actual row counts.
 - [ ] Record amounts (`K_*`) have 2 decimals; GTU and procedure markers set to `1` only where they apply.
 - [ ] XML validates against the official JPK_V7M XSD before sending to the KAS gateway.
+
+---
+
+*Last updated: 2026-06-07 — verify the field names, the JPK_V7M(2) schema version, GTU/procedure markers, and declaration field ranges against the current Ministerstwo Finansów / KAS JPK_V7M XSD before use.*

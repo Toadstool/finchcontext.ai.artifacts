@@ -55,7 +55,7 @@ Follow these steps in order. Steps 1–2 get the data out of the source; steps 3
 
 ---
 
-## End-to-end example
+## Worked example (end-to-end)
 
 ### Input — text extracted from a PDF invoice
 
