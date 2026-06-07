@@ -315,6 +315,46 @@
         "register"
       ],
       "file": "trusts/register-trust-trs.md"
+    },
+    {
+      "uuid": "88b1171f-263d-4a5a-9983-9bc99b478d83",
+      "name": "File Companies House Confirmation Statement (CS01)",
+      "description": "Convert a company's registered details into the confirmation statement (CS01) — the annual check that the Companies House record is up to date (registered office, officers, shareholders, SIC codes, statement of capital, and People with Significant Control) — for online/structured submission, with a worked example",
+      "tags": [
+        "companies house",
+        "confirmation statement",
+        "cs01",
+        "company law",
+        "united kingdom",
+        "uk",
+        "psc",
+        "people with significant control",
+        "sic codes",
+        "file",
+        "convert",
+        "annual"
+      ],
+      "file": "companies-house/file-companies-house-confirmation-statement.md"
+    },
+    {
+      "uuid": "238497ee-740e-4535-b36f-6be14193f0ba",
+      "name": "Build PAYE RTI Employer Payment Summary (EPS XML)",
+      "description": "Convert an employer's period-level adjustments into the Employer Payment Summary (EPS) — the GovTalk XML that reports amounts reducing the PAYE liability (statutory-pay recovery, CIS deductions suffered, apprenticeship levy) and signals nil payments — sent to HMRC alongside the per-payday FPS, with a worked example",
+      "tags": [
+        "paye",
+        "rti",
+        "real time information",
+        "eps",
+        "employer payment summary",
+        "hmrc",
+        "united kingdom",
+        "uk",
+        "govtalk",
+        "payroll",
+        "build",
+        "xml"
+      ],
+      "file": "paye-rti/build-rti-eps-xml.md"
     }
   ]
 }

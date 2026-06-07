@@ -292,6 +292,46 @@
         "build"
       ],
       "file": "aml/file-goaml-verdachtsmeldung-xml.md"
+    },
+    {
+      "uuid": "53d3cf30-f5ef-4af1-ab88-71bbbaaab224",
+      "name": "Offenlegung im Bundesanzeiger erzeugen (XBRL)",
+      "description": "Konvertieren Sie den Jahresabschluss eines Unternehmens in die Offenlegung als XBRL/XML nach der Taxonomie des Digitalen Finanzberichts (DiFin) — Bilanz, Gewinn- und Verlustrechnung und Anhang, Stammdaten und Geschäftsjahr, größenabhängige Erleichterungen — eingereicht zur Veröffentlichung über die Unternehmensregister-/Bundesanzeiger-Meldung (company-data filing seit 2022), mit durchgearbeitetem Beispiel",
+      "tags": [
+        "financial statements",
+        "offenlegung",
+        "bundesanzeiger",
+        "xbrl",
+        "digitaler finanzbericht",
+        "difin",
+        "germany",
+        "deutschland",
+        "unternehmensregister",
+        "generate",
+        "convert",
+        "xml"
+      ],
+      "file": "financial-statements/generate-bundesanzeiger-offenlegung-xbrl.md"
+    },
+    {
+      "uuid": "059b6b7e-5990-485e-beb3-d17b43684544",
+      "name": "Lohnsteuer-Anmeldung erzeugen (ELSTER XML)",
+      "description": "Konvertieren Sie die im Zeitraum einbehaltene Lohnsteuer in die Lohnsteuer-Anmeldung — die Steueranmeldung des Arbeitgebers — als ELSTER-XML, das über ERiC an das Finanzamt übermittelt wird — Steuernummer, Anmeldungszeitraum (Monat/Quartal), Lohnsteuer, Solidaritätszuschlag, Kirchensteuer und pauschale Lohnsteuer, Summenbildung und ein durchgearbeitetes Beispiel",
+      "tags": [
+        "payroll",
+        "lohnsteuer",
+        "lohnsteuer-anmeldung",
+        "elster",
+        "eric",
+        "germany",
+        "deutschland",
+        "finanzamt",
+        "steueranmeldung",
+        "generate",
+        "convert",
+        "xml"
+      ],
+      "file": "payroll/generate-lohnsteuer-anmeldung-xml.md"
     }
   ]
 }

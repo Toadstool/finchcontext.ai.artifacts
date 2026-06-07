@@ -92,21 +92,7 @@ export const SECTION_EXCEPTIONS = {
 // to its region's skills.json or deleted. The orphan test asserts the on-disk
 // set equals exactly this list, so it fails when a NEW orphan appears or a
 // listed one is resolved — keeping the backlog honest. See TESTING.md.
-export const KNOWN_ORPHANS = new Set([
-  "czech/social-security/build-zp-pppz-xml.md",
-  "czech/vat/build-souhrnne-hlaseni-xml.md",
-  "france/corporation-tax/build-liasse-fiscale-edi-tdfc.md",
-  "france/intrastat/generate-emebi-statistical-survey.md",
-  "germany/financial-statements/generate-bundesanzeiger-offenlegung-xbrl.md",
-  "germany/payroll/generate-lohnsteuer-anmeldung-xml.md",
-  "hungary/financial-statements/file-obr-ebeszamolo.md",
-  "hungary/vat/build-nav-a60-recap-xml.md",
-  "japan/local-tax/build-eltax-local-tax.md",
-  "japan/tax/build-houjinzei-etax-xml.md",
-  "slovakia/financial-statements/file-ruz-financial-statements.md",
-  "slovakia/social-security/build-socpoist-mvp-xml.md",
-  "uae/corporate-tax/file-corporate-tax-emaratax.md",
-  "uae/healthcare/build-dha-eclaim-xml.md",
-  "uk/companies-house/file-companies-house-confirmation-statement.md",
-  "uk/paye-rti/build-rti-eps-xml.md",
-]);
+//
+// Currently empty: all previously-orphaned skills have been registered in
+// their region manifests and are now published.
+export const KNOWN_ORPHANS = new Set([]);
