@@ -38,7 +38,9 @@ Location: `tests/structural/*.test.mjs`, shared loader in `tests/lib/skills.mjs`
   restatement (the build extracts HowTo steps from headings), a fenced code
   block, a worked-example section, a validation checklist, and a `Last updated`
   footer. Known non-converter docs are exempted via `SECTION_EXCEPTIONS`.
-- **`build.test.mjs`** — runs the real `build.mjs` once and asserts it emits
+- **`build.test.mjs`** — the site is built up front by `tests/lib/global-setup.mjs`
+  (Vitest `globalSetup` runs `build.mjs` once, before any test), and this file
+  asserts against that `dist/`: it emits
   `index.html`, `sitemap.xml`, `llms.txt`, `skill.css`, an HTML page + sitemap
   entry for every skill; that **every page** carries canonical/title/description
   meta, the copy-to-clipboard source, and a valid schema.org JSON-LD graph

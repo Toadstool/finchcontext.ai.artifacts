@@ -1,14 +1,13 @@
-// Layer 1 — build output. Runs the real build.mjs once, then asserts the
-// emitted artifacts, the per-page SEO/JSON-LD payload, and the llms.txt map are
-// structurally sound. All build-dependent assertions live in this one file so
-// the site is built exactly once per run (no cross-worker races on dist/).
+// Layer 1 — build output. The site is built up front by global-setup.mjs
+// (Vitest globalSetup), so these tests assert against the already-generated
+// dist/: the emitted artifacts, the per-page SEO/JSON-LD payload, and the
+// llms.txt map.
 import { describe, it, expect, beforeAll } from "vitest";
-import { execFileSync } from "node:child_process";
 import { existsSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { ROOT, allSkills, regionDirs } from "../lib/skills.mjs";
 
-let out;
+const out = join(ROOT, "dist");
 
 // Pull the JSON-LD graph out of a built page.
 function jsonLd(html) {
@@ -18,11 +17,13 @@ function jsonLd(html) {
 }
 
 beforeAll(() => {
-  // build.mjs writes to a hard-coded "dist" relative to its CWD; run it from
-  // ROOT and read ROOT/dist (gitignored).
-  execFileSync("node", ["build.mjs"], { cwd: ROOT, stdio: "pipe" });
-  out = join(ROOT, "dist");
-}, 60_000);
+  // Guard against running without the global build step.
+  if (!existsSync(join(out, "index.html"))) {
+    throw new Error(
+      "dist/ not found — the build should run first via globalSetup (tests/lib/global-setup.mjs)."
+    );
+  }
+});
 
 describe("static site build", () => {
   it("emits the top-level artifacts", () => {
