@@ -7,5 +7,7 @@ export default defineConfig({
     include: ["tests/**/*.test.mjs"],
     exclude: ["node_modules/**", "dist/**", "tests/examples/**", "tests/evals/**"],
     environment: "node",
+    // Build the static site once, before any test runs (see global-setup.mjs).
+    globalSetup: ["tests/lib/global-setup.mjs"],
   },
 });
