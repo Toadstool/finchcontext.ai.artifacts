@@ -37,7 +37,9 @@ Location: `tests/structural/*.test.mjs`, shared loader in `tests/lib/skills.mjs`
 - **`content.test.mjs`** — each skill starts with an H1, has a `## Skill:`
   restatement (the build extracts HowTo steps from headings), a fenced code
   block, a worked-example section, a validation checklist, and a `Last updated`
-  footer. Known non-converter docs are exempted via `SECTION_EXCEPTIONS`.
+  footer. The template is enforced for **every** skill — `SECTION_EXCEPTIONS`
+  (in `tests/lib/skills.mjs`) is currently empty; add an entry only with a
+  reviewed justification, never to silence a fixable gap.
 - **`build.test.mjs`** — the site is built up front by `tests/lib/global-setup.mjs`
   (Vitest `globalSetup` runs `build.mjs` once, before any test), and this file
   asserts against that `dist/`: it emits
@@ -71,10 +73,16 @@ These are real findings the suite tracks so they can't grow silently:
   listed one is resolved, forcing the list to stay accurate. The 16 orphans
   originally surfaced have all been registered in their region manifests and
   published, so the backlog is now **empty**.
-- **`us/foia/foia-request-guide.md`** is a narrative guide, not a converter —
-  exempted from the worked-example / checklist / code-block checks.
-- **`poland/jpk/build-jpk-v7m-xml.md`** is missing the standard `Last updated`
-  footer (TODO).
+- **Content-template exceptions are cleared.** Previously three skills were
+  exempted from `content.test.mjs` checks; all have been brought into line so
+  `SECTION_EXCEPTIONS` is empty and no content test is skipped:
+  - `us/foia/foia-request-guide.md` — gained a "Worked Example" section with a
+    complete request-letter code block, and its checklist now reads "Compliance
+    and Validation Checklist".
+  - `poland/ksef/generate-ksef-fa2-xml.md` — its example heading was renamed to
+    "Worked example (end-to-end)".
+  - `poland/jpk/build-jpk-v7m-xml.md` — gained the standard `Last updated`
+    footer.
 
 ---
 

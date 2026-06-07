@@ -71,20 +71,16 @@ export function allMarkdownOnDisk() {
 // Skills that legitimately deviate from the "converter skill" template
 // (e.g. narrative guides rather than data->format converters). Keep this list
 // SMALL and justified; every entry is a known, reviewed exception.
+//
+// Currently empty: every skill now satisfies the full content template
+// (H1, "## Skill:", a fenced code block, a worked-example section, a validation
+// checklist, and a "Last updated" footer). Add an entry here only with a
+// reviewed justification, never to silence a fixable gap.
 export const SECTION_EXCEPTIONS = {
-  workedExample: new Set([
-    "us/foia/foia-request-guide.md", // narrative guide, no single output artifact
-    "poland/ksef/generate-ksef-fa2-xml.md", // example embedded under a differently-named heading
-  ]),
-  validationChecklist: new Set([
-    "us/foia/foia-request-guide.md", // narrative guide
-  ]),
-  codeBlock: new Set([
-    "us/foia/foia-request-guide.md", // narrative guide, no output artifact
-  ]),
-  lastUpdated: new Set([
-    "poland/jpk/build-jpk-v7m-xml.md", // TODO: add the standard footer
-  ]),
+  workedExample: new Set([]),
+  validationChecklist: new Set([]),
+  codeBlock: new Set([]),
+  lastUpdated: new Set([]),
 };
 
 // Markdown files present on disk but intentionally NOT (yet) in any manifest.

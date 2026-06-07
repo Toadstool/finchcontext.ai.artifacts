@@ -134,6 +134,57 @@ Submit a written certification of the basis for expedited processing with the re
 
 ---
 
+## Worked Example: Complete Request Letter
+
+A model FOIA request to a federal agency for a named program's records, by a
+news-media requester seeking a fee waiver and expedited processing. Fill in the
+bracketed fields, then submit it through the agency's portal, email, or mail.
+
+```text
+[Date]
+
+FOIA Officer
+[Agency name — e.g., Federal Bureau of Investigation]
+[FOIA office mailing address from FOIA.gov]
+
+Re: Freedom of Information Act Request
+
+Dear FOIA Officer:
+
+Under the Freedom of Information Act, 5 U.S.C. § 552, I request copies of the
+following records:
+
+  All records — including emails, memoranda, reports, contracts, and meeting
+  minutes — created between January 1, 2023 and December 31, 2024 concerning
+  [specific program / subject / case number]. I request these records in
+  electronic format (searchable PDF or native file) where available.
+
+Fee waiver: I request a waiver of all fees. Disclosure is in the public
+interest because it is likely to contribute significantly to public
+understanding of the operations or activities of the government and is not
+primarily in my commercial interest. I am a representative of the news media;
+the records will be used to prepare reporting for [publication].
+
+Expedited processing: I request expedited processing under 5 U.S.C.
+§ 552(a)(6)(E) because there is an urgency to inform the public about actual or
+alleged federal government activity, and I am primarily engaged in
+disseminating information. I certify that the foregoing is true and correct.
+
+If you deny any part of this request, please cite each exemption relied on and
+release all reasonably segregable non-exempt portions. If fees apply despite
+the waiver request, please notify me before incurring costs above $25.
+
+I can be reached at [email] or [phone]. I look forward to your response within
+the 20 business days set by the statute.
+
+Sincerely,
+[Name]
+[Mailing address]
+[Email / phone]
+```
+
+---
+
 ## Common Issues and Fixes
 
 | Issue | Likely Cause | Fix |
@@ -155,7 +206,7 @@ FOIA covers only federal agencies. For state and local records:
 
 ---
 
-## Compliance and Process Checklist
+## Compliance and Validation Checklist
 
 - [ ] Identified the correct federal agency and FOIA office
 - [ ] Searched reading rooms and FOIA.gov for existing releases
