@@ -249,6 +249,184 @@ Each `.md` file is a self-contained conversion recipe: the input data required, 
 
 ---
 
+### India
+
+| Category | Skill | Description |
+|---|---|---|
+| [einvoicing](india/einvoicing/) | [generate-gst-einvoice-irn-json](india/einvoicing/generate-gst-einvoice-irn-json.md) | Convert invoice data into the IRP e-invoice JSON to obtain an IRN + signed QR |
+| [gst](india/gst/) | [build-gstr1-json](india/gst/build-gstr1-json.md) | Convert sales data into the GSTR-1 offline-utility JSON |
+| [gst](india/gst/) | [build-gstr3b-json](india/gst/build-gstr3b-json.md) | Convert summary GST figures into the GSTR-3B JSON |
+| [eway](india/eway/) | [build-eway-bill-json](india/eway/build-eway-bill-json.md) | Convert consignment data into the E-Way Bill JSON |
+| [tds](india/tds/) | [build-tds-return-26q-24q-fvu](india/tds/build-tds-return-26q-24q-fvu.md) | Convert TDS deduction data into the quarterly TDS return FVU |
+| [payroll](india/payroll/) | [build-epf-ecr-text](india/payroll/build-epf-ecr-text.md) | Convert payroll into the EPFO ECR text file |
+| [payroll](india/payroll/) | [build-esic-return-csv](india/payroll/build-esic-return-csv.md) | Convert payroll into the ESIC monthly contribution file |
+
+---
+
+### Brazil
+
+| Category | Skill | Description |
+|---|---|---|
+| [einvoicing](brazil/einvoicing/) | [generate-nfe-xml](brazil/einvoicing/generate-nfe-xml.md) | Convert sale data into the SEFAZ NF-e modelo 55 XML and obtain authorization |
+| [einvoicing](brazil/einvoicing/) | [generate-nfse-padrao-nacional-xml](brazil/einvoicing/generate-nfse-padrao-nacional-xml.md) | Convert a service invoice into the national-standard NFS-e via the DPS sent to the ADN |
+| [sped](brazil/sped/) | [build-sped-efd-icms-ipi](brazil/sped/build-sped-efd-icms-ipi.md) | Convert fiscal bookkeeping into the EFD ICMS/IPI text file |
+| [sped](brazil/sped/) | [build-sped-efd-contribuicoes](brazil/sped/build-sped-efd-contribuicoes.md) | Convert revenue and credit data into the EFD-Contribuições text file |
+| [payroll](brazil/payroll/) | [build-esocial-event-xml](brazil/payroll/build-esocial-event-xml.md) | Convert payroll/labor data into an eSocial event XML |
+| [payroll](brazil/payroll/) | [build-efd-reinf-r2010-xml](brazil/payroll/build-efd-reinf-r2010-xml.md) | Convert withholding/service data into an EFD-Reinf event XML |
+| [tax](brazil/tax/) | [build-dctfweb](brazil/tax/build-dctfweb.md) | Convert consolidated debits into the DCTFWeb declaration and generate the DARF |
+
+---
+
+### Mexico
+
+| Category | Skill | Description |
+|---|---|---|
+| [einvoicing](mexico/einvoicing/) | [generate-cfdi-40-xml](mexico/einvoicing/generate-cfdi-40-xml.md) | Convert a sale into a CFDI 4.0 Comprobante XML stamped by a PAC |
+| [payroll](mexico/payroll/) | [generate-cfdi-nomina-xml](mexico/payroll/generate-cfdi-nomina-xml.md) | Convert a payroll run into a CFDI 4.0 with the Nómina 1.2 complemento, stamped by a PAC |
+| [logistics](mexico/logistics/) | [generate-cfdi-carta-porte-xml](mexico/logistics/generate-cfdi-carta-porte-xml.md) | Convert a goods-transport movement into a CFDI with the Carta Porte 3.1 complemento, stamped by a PAC |
+| [vat](mexico/vat/) | [build-diot-batch](mexico/vat/build-diot-batch.md) | Convert third-party operations into the DIOT batch file uploaded to the SAT portal |
+| [accounting](mexico/accounting/) | [build-contabilidad-electronica-xml](mexico/accounting/build-contabilidad-electronica-xml.md) | Convert the ledger into the SAT Contabilidad Electrónica XML deliverables |
+| [einvoicing](mexico/einvoicing/) | [generate-cfdi-retenciones-xml](mexico/einvoicing/generate-cfdi-retenciones-xml.md) | Convert withholdings into the CFDI de Retenciones e información de pagos XML, stamped by a PAC |
+
+---
+
+### Italy
+
+| Category | Skill | Description |
+|---|---|---|
+| [einvoicing](italy/einvoicing/) | [generate-fatturapa-xml](italy/einvoicing/generate-fatturapa-xml.md) | Convert invoice data into the FatturaPA `FatturaElettronica` XML |
+| [einvoicing](italy/einvoicing/) | [generate-cross-border-td-sdi-xml](italy/einvoicing/generate-cross-border-td-sdi-xml.md) | Convert estero (cross-border) transactions into the SdI integrazione/autofattura XML |
+| [vat](italy/vat/) | [build-lipe-comunicazione-liquidazioni-iva-xml](italy/vat/build-lipe-comunicazione-liquidazioni-iva-xml.md) | Convert periodic VAT settlement figures into the LIPE XML |
+| [vat](italy/vat/) | [build-intrastat-elenchi](italy/vat/build-intrastat-elenchi.md) | Convert intra-EU movements into the INTRASTAT elenchi riepilogativi |
+| [payroll](italy/payroll/) | [build-uniemens-xml](italy/payroll/build-uniemens-xml.md) | Convert payroll into the UniEmens XML transmitted to INPS |
+| [tax](italy/tax/) | [build-f24-delega-pagamento](italy/tax/build-f24-delega-pagamento.md) | Convert tax/contribution debits into the F24 telematic payment delega |
+| [financial-statements](italy/financial-statements/) | [build-bilancio-xbrl](italy/financial-statements/build-bilancio-xbrl.md) | Convert annual financial statements into the Bilancio XBRL instance |
+
+---
+
+### China
+
+| Category | Skill | Description |
+|---|---|---|
+| [einvoicing](china/einvoicing/) | [build-fully-digitalized-e-fapiao-data](china/einvoicing/build-fully-digitalized-e-fapiao-data.md) | Convert sale data into the fully digitalized e-fapiao payload submitted to the national e-invoice service platform |
+| [vat](china/vat/) | [build-vat-filing-data](china/vat/build-vat-filing-data.md) | Convert sales and purchase ledgers into the periodic VAT return dataset filed via the electronic tax bureau |
+| [tax](china/tax/) | [build-iit-withholding-filing](china/tax/build-iit-withholding-filing.md) | Convert payroll into the individual income tax withholding declaration filed via the withholding client |
+| [payroll](china/payroll/) | [build-social-insurance-housing-fund](china/payroll/build-social-insurance-housing-fund.md) | Convert payroll into the social insurance and housing fund contribution file submitted to local 社保 / 公积金 systems |
+| [customs](china/customs/) | [build-customs-declaration-single-window](china/customs/build-customs-declaration-single-window.md) | Convert shipment data into the China customs declaration dataset submitted through the International Trade Single Window |
+
+---
+
+### South Korea
+
+| Category | Skill | Description |
+|---|---|---|
+| [einvoicing](korea/einvoicing/) | [build-etax-invoice-xml](korea/einvoicing/build-etax-invoice-xml.md) | Convert a sale into the mandatory NTS electronic tax invoice XML |
+| [vat](korea/vat/) | [build-hometax-vat-return](korea/vat/build-hometax-vat-return.md) | Convert sales/purchase data into the HomeTax VAT return dataset |
+| [tax](korea/tax/) | [build-withholding-tax-filing](korea/tax/build-withholding-tax-filing.md) | Convert payroll/payments into the HomeTax withholding tax return dataset |
+| [payroll](korea/payroll/) | [build-four-major-insurances-report](korea/payroll/build-four-major-insurances-report.md) | Convert payroll into the 4대 사회보험 acquisition/loss/monthly report |
+| [tax](korea/tax/) | [build-yearend-tax-settlement](korea/tax/build-yearend-tax-settlement.md) | Convert annual payroll + deduction data into the HomeTax 연말정산 dataset |
+
+---
+
+### Indonesia
+
+| Category | Skill | Description |
+|---|---|---|
+| [einvoicing](indonesia/einvoicing/) | [build-e-faktur-pajak-xml](indonesia/einvoicing/build-e-faktur-pajak-xml.md) | Convert a taxable sale into the e-Faktur Pajak record submitted via DJP e-Faktur / Coretax |
+| [tax](indonesia/tax/) | [build-e-bupot-unifikasi-xml](indonesia/tax/build-e-bupot-unifikasi-xml.md) | Convert withholding data into e-Bupot Unifikasi evidence and the SPT Masa PPh Unifikasi |
+| [vat](indonesia/vat/) | [build-spt-masa-ppn](indonesia/vat/build-spt-masa-ppn.md) | Convert a period's VAT data into the SPT Masa PPN 1111 return filed via DJP / Coretax |
+| [tax](indonesia/tax/) | [build-spt-tahunan-badan](indonesia/tax/build-spt-tahunan-badan.md) | Convert annual financials into the SPT Tahunan PPh Badan 1771 corporate return |
+| [payroll](indonesia/payroll/) | [build-bpjs-contribution-file](indonesia/payroll/build-bpjs-contribution-file.md) | Convert payroll into the BPJS contribution file for Ketenagakerjaan and Kesehatan |
+
+---
+
+### Saudi Arabia
+
+| Category | Skill | Description |
+|---|---|---|
+| [einvoicing](saudi-arabia/einvoicing/) | [build-zatca-fatoorah-xml](saudi-arabia/einvoicing/build-zatca-fatoorah-xml.md) | Convert invoice data into a ZATCA FATOORAH Phase 2 UBL 2.1 e-invoice with QR |
+| [vat](saudi-arabia/vat/) | [build-zatca-vat-return](saudi-arabia/vat/build-zatca-vat-return.md) | Convert sales/purchase data into a ZATCA VAT return for the ZATCA portal |
+| [tax](saudi-arabia/tax/) | [build-zakat-declaration](saudi-arabia/tax/build-zakat-declaration.md) | Convert financial-statement figures into a ZATCA Zakat declaration |
+| [tax](saudi-arabia/tax/) | [build-withholding-tax-return-zatca](saudi-arabia/tax/build-withholding-tax-return-zatca.md) | Convert payments to non-residents into a ZATCA withholding tax return |
+| [payroll](saudi-arabia/payroll/) | [build-gosi-wps-mudad-file](saudi-arabia/payroll/build-gosi-wps-mudad-file.md) | Convert payroll into the GOSI contribution data and the WPS wage file via Mudad |
+
+---
+
+### Türkiye
+
+| Category | Skill | Description |
+|---|---|---|
+| [einvoicing](turkey/einvoicing/) | [build-e-fatura-ubl-tr-xml](turkey/einvoicing/build-e-fatura-ubl-tr-xml.md) | Convert a B2B invoice into the e-Fatura UBL-TR XML routed through GİB |
+| [einvoicing](turkey/einvoicing/) | [build-e-arsiv-fatura-xml](turkey/einvoicing/build-e-arsiv-fatura-xml.md) | Convert a B2C / unregistered-recipient invoice into the e-Arşiv Fatura XML reported to GİB |
+| [accounting](turkey/accounting/) | [build-e-defter-gib](turkey/accounting/build-e-defter-gib.md) | Convert the general ledger into e-Defter XBRL-GL files plus GİB-approved berat |
+| [vat](turkey/vat/) | [build-kdv-beyannamesi](turkey/vat/build-kdv-beyannamesi.md) | Convert sales/purchase data into the KDV1 beyannamesi prepared in BDP and filed via e-Beyanname |
+| [tax](turkey/tax/) | [build-muhtasar-prim-hizmet-beyannamesi](turkey/tax/build-muhtasar-prim-hizmet-beyannamesi.md) | Convert payroll withholding + SGK premium data into the combined Muhtasar ve Prim Hizmet Beyannamesi filed via e-Beyanname |
+
+---
+
+### Australia
+
+| Category | Skill | Description |
+|---|---|---|
+| [payroll](australia/payroll/) | [build-stp-pay-event](australia/payroll/build-stp-pay-event.md) | Convert a pay run into the STP Phase 2 pay event reported to the ATO |
+| [tax](australia/tax/) | [build-bas-gst](australia/tax/build-bas-gst.md) | Convert accounting data into the Business Activity Statement lodged with the ATO |
+| [einvoicing](australia/einvoicing/) | [build-peppol-a-nz-einvoice](australia/einvoicing/build-peppol-a-nz-einvoice.md) | Convert invoice data into the Australian Peppol (A-NZ) UBL e-invoice |
+| [super](australia/super/) | [build-superstream-contribution](australia/super/build-superstream-contribution.md) | Convert super contributions into the SuperStream contribution data message |
+| [tax](australia/tax/) | [build-taxable-payments-annual-report](australia/tax/build-taxable-payments-annual-report.md) | Convert contractor payment data into the ATO TPAR |
+
+---
+
+### Canada
+
+| Category | Skill | Description |
+|---|---|---|
+| [tax](canada/tax/) | [build-gst-hst-return](canada/tax/build-gst-hst-return.md) | Convert sales and purchase data into the GST/HST return line figures filed via GST/HST NETFILE |
+| [payroll](canada/payroll/) | [build-t4-t4a-xml](canada/payroll/build-t4-t4a-xml.md) | Convert payroll data into the T4/T4A information return XML filed via CRA Internet File Transfer |
+| [payroll](canada/payroll/) | [build-roe-web](canada/payroll/build-roe-web.md) | Convert an employment interruption into a Record of Employment (ROE) filed via ROE Web |
+| [tax](canada/tax/) | [build-t2-corporation-internet-filing](canada/tax/build-t2-corporation-internet-filing.md) | Convert corporate financials into the T2 return for CRA Corporation Internet Filing |
+| [tax](canada/tax/) | [build-t5-investment-income-xml](canada/tax/build-t5-investment-income-xml.md) | Convert investment-income data into the T5 information return XML for CRA |
+
+---
+
+### Argentina
+
+| Category | Skill | Description |
+|---|---|---|
+| [einvoicing](argentina/einvoicing/) | [build-factura-electronica-cae](argentina/einvoicing/build-factura-electronica-cae.md) | Convert a sale into an authorised factura electrónica and obtain its CAE |
+| [vat](argentina/vat/) | [build-libro-iva-digital](argentina/vat/build-libro-iva-digital.md) | Convert sales and purchase ledgers into the Libro IVA Digital files |
+| [tax](argentina/tax/) | [build-sire-retenciones](argentina/tax/build-sire-retenciones.md) | Convert withholding data into the SIRE import file and certificados |
+| [payroll](argentina/payroll/) | [build-libro-sueldos-digital](argentina/payroll/build-libro-sueldos-digital.md) | Convert payroll into the Libro de Sueldos Digital file submitted to ARCA |
+| [social-security](argentina/social-security/) | [build-f931-sicoss](argentina/social-security/build-f931-sicoss.md) | Convert payroll into the F.931 / SICOSS declaración jurada de seguridad social |
+
+---
+
+### South Africa
+
+| Category | Skill | Description |
+|---|---|---|
+| [vat](south-africa/vat/) | [build-vat201-efiling](south-africa/vat/build-vat201-efiling.md) | Convert sales and purchase data into the VAT201 return field values |
+| [payroll](south-africa/payroll/) | [build-emp201-paye](south-africa/payroll/build-emp201-paye.md) | Convert a payroll run into the EMP201 monthly employer declaration values |
+| [payroll](south-africa/payroll/) | [build-emp501-irp5-it3a](south-africa/payroll/build-emp501-irp5-it3a.md) | Convert annual/interim payroll into the EMP501 reconciliation and IRP5/IT3(a) import |
+| [tax](south-africa/tax/) | [build-itr14-corporate](south-africa/tax/build-itr14-corporate.md) | Convert company financials into the ITR14 corporate income tax return |
+| [customs](south-africa/customs/) | [build-sars-customs-declaration](south-africa/customs/build-sars-customs-declaration.md) | Convert shipment data into the SARS customs clearance declaration |
+
+---
+
+### European Union
+
+| Category | Skill | Description |
+|---|---|---|
+| [einvoicing](european-union/einvoicing/) | [build-en16931-peppol-bis-invoice-xml](european-union/einvoicing/build-en16931-peppol-bis-invoice-xml.md) | Convert invoice data into the EU core-standard EN 16931 invoice via Peppol BIS Billing 3.0 (UBL) |
+| [tax](european-union/tax/) | [build-dac7-dpi-platform-operator-xml](european-union/tax/build-dac7-dpi-platform-operator-xml.md) | Convert platform seller/transaction data into the DAC7 DPI XML report |
+| [tax](european-union/tax/) | [build-dac6-mdr-cross-border-arrangement-xml](european-union/tax/build-dac6-mdr-cross-border-arrangement-xml.md) | Convert a reportable cross-border arrangement into the DAC6 MDR XML |
+| [tax](european-union/tax/) | [build-cbcr-dac4-xml](european-union/tax/build-cbcr-dac4-xml.md) | Convert MNE group financial data into the CbC XML report (DAC4) |
+| [customs](european-union/customs/) | [build-cbam-quarterly-report-xml](european-union/customs/build-cbam-quarterly-report-xml.md) | Convert imported-goods embedded-emissions data into the CBAM quarterly report |
+| [financial-reporting](european-union/financial-reporting/) | [build-esef-annual-report-ixbrl](european-union/financial-reporting/build-esef-annual-report-ixbrl.md) | Convert IFRS consolidated financial statements into the ESEF iXBRL annual report |
+| [sustainability](european-union/sustainability/) | [build-csrd-esrs-digital-tagging-xbrl](european-union/sustainability/build-csrd-esrs-digital-tagging-xbrl.md) | Convert sustainability data into the ESRS-tagged sustainability statement (iXBRL) |
+| [vat](european-union/vat/) | [build-vat-oss-union-return-xml](european-union/vat/build-vat-oss-union-return-xml.md) | Convert cross-border B2C sales into the VAT OSS Union-scheme return |
+
+---
+
 ## Adding New Skills
 
 1. Create or reuse a region folder: `<region>/`
@@ -258,4 +436,4 @@ Each `.md` file is a self-contained conversion recipe: the input data required, 
 
 ---
 
-*Last updated: 2026-05-31*
+*Last updated: 2026-06-08*
