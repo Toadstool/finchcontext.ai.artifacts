@@ -87,20 +87,20 @@ describe("static site build", () => {
 describe("index page", () => {
   const html = () => readFileSync(join(out, "index.html"), "utf8");
 
-  it("has a section anchor for every region", () => {
+  it("links to every region's page", () => {
     const idx = html();
     const missing = regionDirs().filter(
-      (region) => !idx.includes(`<section class="index-region" id="${region}">`)
+      (region) => !idx.includes(`href="${BASE}/${region}/"`)
     );
     expect(missing).toEqual([]);
   });
 
-  it("links to every skill's page", () => {
+  it("does not link to individual skill pages (those live on the regional pages)", () => {
     const idx = html();
-    const missing = allSkills()
-      .filter((s) => !idx.includes(`href="${BASE}/${s.region}/${s.file.replace(/\.md$/, ".html")}"`))
+    const leaked = allSkills()
+      .filter((s) => idx.includes(`${BASE}/${s.region}/${s.file.replace(/\.md$/, ".html")}`))
       .map((s) => s.relPath);
-    expect(missing).toEqual([]);
+    expect(leaked).toEqual([]);
   });
 
   it("carries canonical, title and description meta", () => {
@@ -111,14 +111,50 @@ describe("index page", () => {
   });
 
   it("shows a humanized name (not the raw folder slug) for every region", () => {
-    // A region heading equal to its lowercase folder slug means build.mjs fell
+    // A region link labelled with its lowercase folder slug means build.mjs fell
     // back because REGION_NAMES is missing an entry — an SEO/UX regression.
     const idx = html();
     const offenders = [];
     for (const region of regionDirs()) {
-      const m = idx.match(new RegExp(`id="${region}">\\s*<h2>([^<]+)</h2>`));
-      if (!m) offenders.push(`${region}: no heading`);
-      else if (m[1] === region) offenders.push(`${region}: raw slug heading`);
+      const m = idx.match(
+        new RegExp(`href="${BASE}/${region}/">([^<]+)</a>`)
+      );
+      if (!m) offenders.push(`${region}: no link`);
+      else if (m[1] === region) offenders.push(`${region}: raw slug label`);
+    }
+    expect(offenders).toEqual([]);
+  });
+});
+
+describe("regional pages", () => {
+  const pageFor = (region) => join(out, region, "index.html");
+
+  it("emits an index page for every region", () => {
+    const missing = regionDirs().filter((region) => !existsSync(pageFor(region)));
+    expect(missing).toEqual([]);
+  });
+
+  it("each region page links to every one of its skills", () => {
+    const offenders = [];
+    for (const region of regionDirs()) {
+      const html = readFileSync(pageFor(region), "utf8");
+      for (const s of allSkills().filter((s) => s.region === region)) {
+        const href = `href="${BASE}/${s.region}/${s.file.replace(/\.md$/, ".html")}"`;
+        if (!html.includes(href)) offenders.push(s.relPath);
+      }
+    }
+    expect(offenders).toEqual([]);
+  });
+
+  it("carries canonical/title/description meta with canonical pointing at the region URL", () => {
+    const offenders = [];
+    for (const region of regionDirs()) {
+      const html = readFileSync(pageFor(region), "utf8");
+      if (!html.includes(`<link rel="canonical" href="${BASE}/${region}/" />`))
+        offenders.push(`${region}: canonical`);
+      if (!/<title>[^<]+<\/title>/.test(html)) offenders.push(`${region}: title`);
+      if (!/<meta name="description" content="[^"]+"/.test(html))
+        offenders.push(`${region}: description`);
     }
     expect(offenders).toEqual([]);
   });
@@ -266,16 +302,17 @@ describe("sitemap.xml", () => {
     expect(open).toBe(close);
   });
 
-  it("includes the skills index plus one entry per skill, each with lastmod & priority", () => {
+  it("includes the skills index, one entry per region, and one per skill, each with lastmod & priority", () => {
     const xml = sitemap();
+    // index (1) + one regional page per region + one page per skill.
+    const total = 1 + regionDirs().length + allSkills().length;
     expect(xml).toContain(`<loc>${BASE}/</loc>`);
-    expect((xml.match(/<loc>/g) || []).length).toBe(allSkills().length + 1);
-    expect((xml.match(/<lastmod>\d{4}-\d{2}-\d{2}<\/lastmod>/g) || []).length).toBe(
-      allSkills().length + 1
-    );
-    expect((xml.match(/<priority>[\d.]+<\/priority>/g) || []).length).toBe(
-      allSkills().length + 1
-    );
+    for (const region of regionDirs()) {
+      expect(xml).toContain(`<loc>${BASE}/${region}/</loc>`);
+    }
+    expect((xml.match(/<loc>/g) || []).length).toBe(total);
+    expect((xml.match(/<lastmod>\d{4}-\d{2}-\d{2}<\/lastmod>/g) || []).length).toBe(total);
+    expect((xml.match(/<priority>[\d.]+<\/priority>/g) || []).length).toBe(total);
   });
 });
 
