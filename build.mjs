@@ -211,7 +211,7 @@ ${JSON.stringify(jsonLd, null, 2)}
         <span aria-hidden="true">›</span>
         <a href="${BASE}/">Skills</a>
         <span aria-hidden="true">›</span>
-        <a href="${BASE}/#${esc(region)}">${esc(regionName)}</a>
+        <a href="${BASE}/${esc(region)}/">${esc(regionName)}</a>
         <span aria-hidden="true">›</span>
         <span class="skill-breadcrumb__current">${esc(title)}</span>
       </nav>
@@ -256,24 +256,19 @@ ${bodyHtml}
 `;
 }
 
+// Main landing page: a plain list of regions, each linking to its own regional
+// page. Individual skills live on the regional pages, not here.
 function indexTemplate(groups) {
   const totalSkills = groups.reduce((n, g) => n + g.skills.length, 0);
-  const sections = groups
-    .map(
-      (g) => `      <section class="index-region" id="${esc(g.region)}">
-        <h2>${esc(g.regionName)}</h2>
-        <ul class="index-list">
-${g.skills
-  .map(
-    (s) => `          <li class="index-item">
-            <a class="index-item__link" href="${BASE}/${esc(s.htmlPath)}">${esc(s.name)}</a>
-            <p class="index-item__desc">${esc(s.description)}</p>
-          </li>`
-  )
-  .join("\n")}
-        </ul>
-      </section>`
-    )
+  const items = groups
+    .map((g) => {
+      const count = g.skills.length;
+      const label = `${count} skill${count === 1 ? "" : "s"}`;
+      return `          <li class="index-item">
+            <a class="index-item__link" href="${BASE}/${esc(g.region)}/">${esc(g.regionName)}</a>
+            <p class="index-item__desc">${esc(label)}</p>
+          </li>`;
+    })
     .join("\n");
 
   return `<!DOCTYPE html>
@@ -282,7 +277,7 @@ ${g.skills
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>AI Skills Library — FinchContext</title>
-    <meta name="description" content="Browse ${totalSkills} ready-to-use AI skills for regulatory, tax, and e-invoicing workflows across ${groups.length} regions. Copy any skill or run it instantly in Claude or ChatGPT." />
+    <meta name="description" content="Browse ${totalSkills} ready-to-use AI skills for regulatory, tax, and e-invoicing workflows across ${groups.length} regions. Pick a region to see its skills, then copy any skill or run it instantly in Claude or ChatGPT." />
     <meta name="robots" content="index, follow" />
     <link rel="canonical" href="${BASE}/" />
     <link rel="icon" type="image/x-icon" href="${SITE}/favicon.ico" />
@@ -307,10 +302,75 @@ ${g.skills
     </header>
     <main class="skill-main">
       <h1 class="index-title">AI Skills Library</h1>
-      <p class="index-sub">${totalSkills} ready-to-use skills across ${groups.length} regions. Open a skill to read it, copy it, or run it in Claude or ChatGPT.</p>
-${sections}
+      <p class="index-sub">${totalSkills} ready-to-use skills across ${groups.length} regions. Choose a region to browse its skills.</p>
+      <ul class="index-list">
+${items}
+      </ul>
       <footer class="skill-footer">
         <a href="${SITE}/">← Back to FinchContext</a>
+        <span>© FinchContext</span>
+      </footer>
+    </main>
+  </body>
+</html>
+`;
+}
+
+// Regional page: lists every skill for a single region, each linking to its
+// own skill page. One of these is emitted at dist/<region>/index.html.
+function regionTemplate(group) {
+  const { region, regionName, skills } = group;
+  const canonical = `${BASE}/${region}/`;
+  const count = skills.length;
+  const description = `Browse ${count} ready-to-use AI skill${count === 1 ? "" : "s"} for ${regionName} regulatory, tax, and e-invoicing workflows. Copy any skill or run it instantly in Claude or ChatGPT.`;
+  const items = skills
+    .map(
+      (s) => `          <li class="index-item">
+            <a class="index-item__link" href="${BASE}/${esc(s.htmlPath)}">${esc(s.name)}</a>
+            <p class="index-item__desc">${esc(s.description)}</p>
+          </li>`
+    )
+    .join("\n");
+
+  return `<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>${esc(regionName)} AI Skills — FinchContext</title>
+    <meta name="description" content="${esc(description)}" />
+    <meta name="robots" content="index, follow" />
+    <link rel="canonical" href="${esc(canonical)}" />
+    <link rel="icon" type="image/x-icon" href="${SITE}/favicon.ico" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="${BASE}/skill.css" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="FinchContext" />
+    <meta property="og:title" content="${esc(regionName)} AI Skills — FinchContext" />
+    <meta property="og:url" content="${esc(canonical)}" />
+    <meta property="og:image" content="${SITE}/finch-logo.png" />
+  </head>
+  <body>
+    <header class="skill-topbar">
+      <a class="skill-topbar__brand" href="${SITE}/">FinchContext</a>
+      <nav class="skill-breadcrumb" aria-label="Breadcrumb">
+        <a href="${SITE}/">Home</a>
+        <span aria-hidden="true">›</span>
+        <a href="${BASE}/">Skills</a>
+        <span aria-hidden="true">›</span>
+        <span class="skill-breadcrumb__current">${esc(regionName)}</span>
+      </nav>
+    </header>
+    <main class="skill-main">
+      <h1 class="index-title">${esc(regionName)} skills</h1>
+      <p class="index-sub">${count} ready-to-use skill${count === 1 ? "" : "s"} for ${esc(regionName)}. Open a skill to read it, copy it, or run it in Claude or ChatGPT.</p>
+      <ul class="index-list">
+${items}
+      </ul>
+      <footer class="skill-footer">
+        <a href="${BASE}/">← All regions</a>
         <span>© FinchContext</span>
       </footer>
     </main>
@@ -424,7 +484,14 @@ for (const region of regionDirs) {
     sitemapUrls.push({ loc: canonical, priority: "0.6" });
   }
 
-  groups.push({ region: manifest.region, regionName, skills: groupSkills });
+  groups.push({ region, regionName, skills: groupSkills });
+}
+
+// One regional landing page per region (dist/<region>/index.html), plus the
+// main index that links out to them.
+for (const group of groups) {
+  writeFileSync(join(OUT, group.region, "index.html"), regionTemplate(group));
+  sitemapUrls.push({ loc: `${BASE}/${group.region}/`, priority: "0.65" });
 }
 
 writeFileSync(join(OUT, "index.html"), indexTemplate(groups));
