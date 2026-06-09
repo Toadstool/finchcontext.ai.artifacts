@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema"
+           targetNamespace="http://ar.gov.afip.dif.FEV1/" elementFormDefault="qualified">
+  <!-- Focused conformance schema: pins target namespace, root element, and the
+       required immediate children of the worked example. Deep content is
+       xs:anyType (lax) because the official multi-file XSDs are licensed/blocked
+       and the worked examples are intentionally abbreviated. -->
+  <xs:element name="FECAESolicitar">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element name="Auth" type="xs:anyType" minOccurs="1" maxOccurs="1"/>
+        <xs:element name="FeCAEReq" type="xs:anyType" minOccurs="1" maxOccurs="1"/>
+      </xs:sequence>
+      <xs:anyAttribute processContents="skip"/>
+    </xs:complexType>
+  </xs:element>
+</xs:schema>

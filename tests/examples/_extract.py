@@ -50,6 +50,26 @@ class Skill:
             if b.lstrip().startswith("<?xml") or "xmlns" in b
         ]
 
+    def xml_documents(self) -> list[tuple[str, str]]:
+        """All fenced blocks that parse as a well-formed XML document.
+
+        Returns ``(root_local_name, raw_block)`` pairs across *every* fence
+        (tagged or not), skipping blocks that don't parse — this catches the
+        worked example whether or not it carries an ```xml tag, and lets callers
+        pick the document by its root element. Lazily imports lxml so the JSON
+        suite needn't depend on it.
+        """
+        from lxml import etree
+
+        out = []
+        for body in self.blocks():
+            try:
+                root = etree.fromstring(body.encode("utf-8"))
+            except etree.XMLSyntaxError:
+                continue
+            out.append((etree.QName(root).localname, body))
+        return out
+
     def complete_json(self) -> list[str]:
         """JSON blocks with no JS-style annotation comments.
 

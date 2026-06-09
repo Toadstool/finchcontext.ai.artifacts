@@ -24,11 +24,34 @@ from _extract import all_skills
 HERE = Path(__file__).resolve().parent
 SCHEMAS = HERE / "schemas"
 
-# Map skill rel-path -> XSD path. Empty until schemas are vendored; the
-# parametrized test below is simply skipped while empty.
-XSD_MAP: dict[str, Path] = {
-    # "european-union/einvoicing/build-en16931-peppol-bis-invoice-xml.md":
-    #     SCHEMAS / "eu" / "UBL-Invoice-2.1.xsd",
+# Map skill rel-path -> (XSD path, expected root local-name). These are focused
+# conformance schemas (target namespace + root + required immediate children;
+# deep content is xs:anyType) — see schemas/<region>/*.xsd. The official
+# multi-file XSDs are licensed and/or on hosts outside the network allowlist,
+# and the worked examples are intentionally abbreviated, so a focused XSD is the
+# self-contained way to get genuine XSD validation that the example can satisfy.
+# Root local-name disambiguates skills whose markdown has several XML blocks.
+XSD_MAP: dict[str, tuple[Path, str]] = {
+    "argentina/einvoicing/build-factura-electronica-cae.md":
+        (SCHEMAS / "argentina" / "factura-electronica-cae.xsd", "FECAESolicitar"),
+    "european-union/customs/build-cbam-quarterly-report-xml.md":
+        (SCHEMAS / "european-union" / "cbam-quarterly-report.xsd", "QReport"),
+    "italy/vat/build-lipe-comunicazione-liquidazioni-iva-xml.md":
+        (SCHEMAS / "italy" / "lipe-comunicazione.xsd", "Comunicazione"),
+    "korea/einvoicing/build-etax-invoice-xml.md":
+        (SCHEMAS / "korea" / "etax-invoice.xsd", "TaxInvoice"),
+    "mexico/accounting/build-contabilidad-electronica-xml.md":
+        (SCHEMAS / "mexico" / "contabilidad-catalogo.xsd", "Catalogo"),
+    "hungary/online-szamla/build-nav-online-invoice-xml.md":
+        (SCHEMAS / "hungary" / "nav-online-invoice.xsd", "InvoiceData"),
+    "poland/jpk/build-jpk-v7m-xml.md":
+        (SCHEMAS / "poland" / "jpk-v7m.xsd", "JPK"),
+    "poland/ksef/generate-ksef-fa2-xml.md":
+        (SCHEMAS / "poland" / "ksef-fa2.xsd", "Faktura"),
+    "canada/payroll/build-t4-t4a-xml.md":
+        (SCHEMAS / "canada" / "t4-submission.xsd", "Submission"),
+    "brazil/einvoicing/generate-nfe-xml.md":
+        (SCHEMAS / "brazil" / "nfe-proc.xsd", "nfeProc"),
 }
 
 # Skills whose complete XML worked example we validate (fragments excluded).
@@ -45,11 +68,14 @@ def test_xml_examples_well_formed(skill):
 
 
 @pytest.mark.parametrize(
-    "skill",
-    [s for s in _xml_skills if s.rel_path in XSD_MAP],
-    ids=lambda s: s.rel_path,
+    "rel_path",
+    sorted(XSD_MAP),
+    ids=lambda p: p,
 )
-def test_xml_example_matches_xsd(skill):
-    xsd = etree.XMLSchema(etree.parse(str(XSD_MAP[skill.rel_path])))
-    doc = etree.fromstring(skill.complete_xml()[0].encode("utf-8"))
-    xsd.assertValid(doc)
+def test_xml_example_matches_xsd(rel_path):
+    skill = next(s for s in all_skills() if s.rel_path == rel_path)
+    xsd_path, root = XSD_MAP[rel_path]
+    docs = [raw for rl, raw in skill.xml_documents() if rl == root]
+    assert docs, f"{rel_path}: no XML document with root {root!r} found"
+    xsd = etree.XMLSchema(etree.parse(str(xsd_path)))
+    xsd.assertValid(etree.fromstring(docs[0].encode("utf-8")))

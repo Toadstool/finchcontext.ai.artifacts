@@ -138,6 +138,19 @@ Two strictness tiers:
      - *Structured text*: India ESIC return CSV; Brazil SPED EFD ICMS/IPI and
        EFD-Contribuições (pipe-framed `|REG|…|` registros opening with `0000`);
        Mexico DIOT batch (equal-width pipe rows keyed by a 2-digit TipoTercero).
+   - **Batch 3 — 10 XML filings via XSD** (`XSD_MAP`, `schemas/<region>/*.xsd`):
+     Argentina AFIP FECAESolicitar, Brazil NF-e (`nfeProc`), Canada T4/T4A
+     submission, EU CBAM quarterly report, Hungary NAV Online Invoice, Italy
+     LIPE liquidazioni-IVA, Korea NTS e-Tax invoice, Mexico Contabilidad
+     Electrónica catálogo, and Poland JPK_V7M and KSeF FA(2). The official
+     multi-file XSDs are licensed and/or on hosts outside the network allowlist,
+     and the worked examples are intentionally abbreviated — so each is a
+     **focused conformance XSD** that pins the target namespace, root element,
+     and required immediate children (deep content is `xs:anyType`), validated
+     with `lxml`. The XSD map is keyed by expected root local-name so it selects
+     the right block in skills that embed several XML samples. (Untagged XML
+     examples are also picked up here, adding validation the well-formed tier —
+     which only scans ```xml-tagged blocks — was missing.)
 
 ### Roadmap for Layer 2 schema coverage
 

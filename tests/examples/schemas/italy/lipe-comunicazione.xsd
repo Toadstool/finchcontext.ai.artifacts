@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema"
+           targetNamespace="urn:www.agenziaentrate.gov.it:specificheTecniche:sco:ivp" elementFormDefault="qualified">
+  <!-- Focused conformance schema: pins target namespace, root element, and the
+       required immediate children of the worked example. Deep content is
+       xs:anyType (lax) because the official multi-file XSDs are licensed/blocked
+       and the worked examples are intentionally abbreviated. -->
+  <xs:element name="Comunicazione">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element name="Frontespizio" type="xs:anyType" minOccurs="1" maxOccurs="1"/>
+        <xs:element name="DatiContabili" type="xs:anyType" minOccurs="1" maxOccurs="unbounded"/>
+      </xs:sequence>
+      <xs:anyAttribute processContents="skip"/>
+    </xs:complexType>
+  </xs:element>
+</xs:schema>
