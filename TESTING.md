@@ -104,10 +104,25 @@ Two strictness tiers:
    every complete XML example is well-formed. *This already caught a real bug —
    an Italian XBRL example using `xlink:` without declaring `xmlns:xlink`.*
 2. **Schema-backed (opt-in, grows per format):** validate the example against
-   the official schema. Wired today for **HMRC MTD VAT** (`SCHEMA_MAP` →
-   `schemas/uk/mtd-vat-return.schema.json`). Add coverage by dropping a schema
-   under `tests/examples/schemas/<region>/` and registering it in `SCHEMA_MAP`
-   (JSON) or `XSD_MAP` (XML).
+   the official schema. Add coverage by dropping a schema under
+   `tests/examples/schemas/<region>/` and registering it in `SCHEMA_MAP` (JSON)
+   or `XSD_MAP` (XML). Wired today:
+
+   - **HMRC MTD VAT** — `SCHEMA_MAP` → `schemas/uk/mtd-vat-return.schema.json`.
+   - **10 US skills** across four self-contained validators (no licensed XSDs):
+     - *JSON Schema* (`SCHEMA_MAP`, `schemas/us/`): OFAC SDN screening, the
+       e-discovery production-QC report, the PII/PHI detection record, and the
+       review-coding protocol.
+     - *JSONC* (`JSONC_SCHEMA_MAP`): the redaction instruction set — its worked
+       example is annotated with `//` field comments, so comments are stripped
+       (string-aware, via `strip_jsonc`) before schema validation.
+     - *Structured text* (`test_structured_examples.py`, `SPECS`): IRIS 1099 CSV
+       (header + equal-width rows + required key columns), SSA EFW2 and state
+       ICESA fixed-width files (record-type codes in canonical order), LEDES
+       1998B e-billing (format id + 24-field pipe rows terminated by `[]`), and
+       the ASC X12 837 claim (ISA/GS/ST↔SE/GE/IEA envelope balance — SE/GE/IEA
+       counts and control numbers reconcile). Each validator is negative-tested
+       to confirm it rejects malformed input.
 
 ### Roadmap for Layer 2 schema coverage
 

@@ -1,0 +1,51 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://finchcontext.com/schemas/us/review-coding-protocol.schema.json",
+  "title": "Document review coding protocol",
+  "description": "Structured review coding rules: responsiveness decision tree, issue codes, privilege handling, confidentiality designations, hot-doc criteria, and QC sampling.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "responsiveness",
+    "issue_codes",
+    "privilege",
+    "designations",
+    "hot_doc_criteria",
+    "qc"
+  ],
+  "properties": {
+    "responsiveness": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["definition", "decision_tree", "tags"],
+      "properties": {
+        "definition": { "type": "string", "minLength": 1 },
+        "decision_tree": { "type": "array", "items": { "type": "string" }, "minItems": 1 },
+        "tags": { "type": "array", "items": { "type": "string" }, "minItems": 1 }
+      }
+    },
+    "issue_codes": { "type": "array", "items": { "type": "string" } },
+    "privilege": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["tags", "escalation_rule", "bases"],
+      "properties": {
+        "tags": { "type": "array", "items": { "type": "string" }, "minItems": 1 },
+        "escalation_rule": { "type": "string", "minLength": 1 },
+        "bases": { "type": "array", "items": { "type": "string" }, "minItems": 1 }
+      }
+    },
+    "designations": { "type": "array", "items": { "type": "string" } },
+    "hot_doc_criteria": { "type": "string", "minLength": 1 },
+    "qc": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["method", "sample_rate", "target_overturn_rate"],
+      "properties": {
+        "method": { "type": "string", "minLength": 1 },
+        "sample_rate": { "type": "number", "minimum": 0, "maximum": 1 },
+        "target_overturn_rate": { "type": "string" }
+      }
+    }
+  }
+}

@@ -59,6 +59,38 @@ class Skill:
         """
         return [b for b in self.blocks("json") if not _has_js_comment(b)]
 
+    def select_block(
+        self,
+        *,
+        lang: str | None = None,
+        contains: str | None = None,
+        first_line: str | None = None,
+    ) -> str:
+        """Return the single worked-example block matching the given filters.
+
+        Structured worked examples (EDI/fixed-width/delimited) live in plain
+        ``` fences alongside a legend block that describes the layout. The
+        filters pin down the real payload: ``contains`` matches a marker
+        substring; ``first_line`` matches the block's first non-blank line
+        exactly (e.g. ``LEDES1998B[]``). Exactly one block must match.
+        """
+        hits = []
+        for body in self.blocks(lang):
+            if contains is not None and contains not in body:
+                continue
+            if first_line is not None:
+                lines = [ln for ln in body.splitlines() if ln.strip()]
+                if not lines or lines[0].strip() != first_line:
+                    continue
+            hits.append(body)
+        if len(hits) != 1:
+            raise AssertionError(
+                f"{self.rel_path}: expected exactly 1 block matching "
+                f"(lang={lang!r}, contains={contains!r}, first_line={first_line!r}), "
+                f"got {len(hits)}"
+            )
+        return hits[0]
+
 
 _LINE_COMMENT = re.compile(r"(^|\s)//.*$", re.MULTILINE)
 _BLOCK_COMMENT = re.compile(r"/\*.*?\*/", re.DOTALL)
@@ -66,6 +98,48 @@ _BLOCK_COMMENT = re.compile(r"/\*.*?\*/", re.DOTALL)
 
 def _has_js_comment(s: str) -> bool:
     return bool(_LINE_COMMENT.search(s) or _BLOCK_COMMENT.search(s))
+
+
+def strip_jsonc(s: str) -> str:
+    """Strip ``//`` line and ``/* */`` block comments from a JSONC sample.
+
+    String-aware: a ``//`` or ``/*`` inside a double-quoted string (respecting
+    backslash escapes) is preserved, so regex literals and URLs survive. The
+    result is plain JSON suitable for ``json.loads``.
+    """
+    out = []
+    i, n = 0, len(s)
+    in_str = False
+    while i < n:
+        c = s[i]
+        if in_str:
+            out.append(c)
+            if c == "\\" and i + 1 < n:
+                out.append(s[i + 1])
+                i += 2
+                continue
+            if c == '"':
+                in_str = False
+            i += 1
+            continue
+        if c == '"':
+            in_str = True
+            out.append(c)
+            i += 1
+            continue
+        if c == "/" and i + 1 < n and s[i + 1] == "/":
+            while i < n and s[i] != "\n":
+                i += 1
+            continue
+        if c == "/" and i + 1 < n and s[i + 1] == "*":
+            i += 2
+            while i + 1 < n and not (s[i] == "*" and s[i + 1] == "/"):
+                i += 1
+            i += 2
+            continue
+        out.append(c)
+        i += 1
+    return "".join(out)
 
 
 def all_skills() -> list[Skill]:

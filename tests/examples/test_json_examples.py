@@ -16,14 +16,30 @@ from pathlib import Path
 import pytest
 from jsonschema import Draft202012Validator
 
-from _extract import all_skills
+from _extract import all_skills, strip_jsonc
 
 HERE = Path(__file__).resolve().parent
 SCHEMAS = HERE / "schemas"
 
-# Map a skill rel-path -> JSON Schema file validating its worked example.
+# Map a skill rel-path -> JSON Schema file validating its (plain-JSON) worked
+# example. Grow this one filing format at a time.
 SCHEMA_MAP = {
     "uk/mtd/build-mtd-vat-return-json.md": SCHEMAS / "uk" / "mtd-vat-return.schema.json",
+    "us/sanctions/screen-ofac-sdn.md": SCHEMAS / "us" / "ofac-sdn-screening.schema.json",
+    "us/legal-ediscovery/build-production-qc-report.md":
+        SCHEMAS / "us" / "production-qc-report.schema.json",
+    "us/legal-ediscovery/detect-pii-phi-in-document.md":
+        SCHEMAS / "us" / "pii-phi-detection.schema.json",
+    "us/legal-ediscovery/generate-review-coding-protocol.md":
+        SCHEMAS / "us" / "review-coding-protocol.schema.json",
+}
+
+# Map a skill rel-path -> JSON Schema for a worked example written as *annotated*
+# JSONC (``//`` field comments). Comments are stripped before validation. These
+# are deliberately separate from SCHEMA_MAP, whose blocks must be literal JSON.
+JSONC_SCHEMA_MAP = {
+    "us/legal-ediscovery/build-redaction-instruction-set.md":
+        SCHEMAS / "us" / "redaction-instruction.schema.json",
 }
 
 # Skills whose complete (non-annotated) JSON worked example we validate.
@@ -39,18 +55,30 @@ def test_json_examples_parse(skill):
             pytest.fail(f"{skill.rel_path} json example #{i} is not valid JSON: {e}")
 
 
+def _assert_valid(schema_path: Path, instance) -> None:
+    schema = json.loads(schema_path.read_text(encoding="utf-8"))
+    validator = Draft202012Validator(schema)
+    errors = sorted(validator.iter_errors(instance), key=lambda e: list(e.path))
+    assert not errors, "\n".join(
+        f"  - {'/'.join(map(str, e.path)) or '<root>'}: {e.message}" for e in errors
+    )
+
+
 @pytest.mark.parametrize(
     "skill",
     [s for s in _json_skills if s.rel_path in SCHEMA_MAP],
     ids=lambda s: s.rel_path,
 )
 def test_json_example_matches_schema(skill):
-    schema_path = SCHEMA_MAP[skill.rel_path]
-    schema = json.loads(schema_path.read_text(encoding="utf-8"))
-    validator = Draft202012Validator(schema)
-    block = skill.complete_json()[0]
-    instance = json.loads(block)
-    errors = sorted(validator.iter_errors(instance), key=lambda e: list(e.path))
-    assert not errors, "\n".join(
-        f"  - {'/'.join(map(str, e.path)) or '<root>'}: {e.message}" for e in errors
-    )
+    instance = json.loads(skill.complete_json()[0])
+    _assert_valid(SCHEMA_MAP[skill.rel_path], instance)
+
+
+@pytest.mark.parametrize(
+    "skill",
+    [s for s in all_skills() if s.rel_path in JSONC_SCHEMA_MAP],
+    ids=lambda s: s.rel_path,
+)
+def test_jsonc_example_matches_schema(skill):
+    instance = json.loads(strip_jsonc(skill.blocks("json")[0]))
+    _assert_valid(JSONC_SCHEMA_MAP[skill.rel_path], instance)

@@ -1,0 +1,47 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://finchcontext.com/schemas/us/ofac-sdn-screening.schema.json",
+  "title": "OFAC SDN / Consolidated screening result",
+  "description": "Per-party screening output: scored potential matches against the SDN and Consolidated lists with a block/reject/clear decision.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["party_id", "party_name", "screened_against", "matches", "overall_status"],
+  "properties": {
+    "party_id": { "type": "string", "minLength": 1 },
+    "party_name": { "type": "string", "minLength": 1 },
+    "screened_against": { "type": "string", "minLength": 1 },
+    "overall_status": {
+      "type": "string",
+      "enum": ["clear", "needs_review", "blocked", "rejected"]
+    },
+    "matches": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["list", "ofac_uid", "matched_name", "match_type", "score", "decision"],
+        "properties": {
+          "list": { "type": "string", "enum": ["SDN", "Consolidated"] },
+          "ofac_uid": { "type": "string", "minLength": 1 },
+          "matched_name": { "type": "string", "minLength": 1 },
+          "match_type": { "type": "string", "minLength": 1 },
+          "score": { "type": "number", "minimum": 0, "maximum": 1 },
+          "program": { "type": "array", "items": { "type": "string" } },
+          "entity_type": {
+            "type": "string",
+            "enum": ["Individual", "Entity", "Vessel", "Aircraft"]
+          },
+          "secondary_match": {
+            "type": "object",
+            "additionalProperties": { "type": "string" }
+          },
+          "decision": {
+            "type": "string",
+            "enum": ["block", "reject", "clear", "potential_match_review"]
+          },
+          "analyst_rationale": { "type": ["string", "null"] }
+        }
+      }
+    }
+  }
+}
