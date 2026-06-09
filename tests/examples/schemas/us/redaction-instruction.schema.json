@@ -1,0 +1,50 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://finchcontext.com/schemas/us/redaction-instruction.schema.json",
+  "title": "Per-document redaction instruction",
+  "description": "A single redaction instruction: target (text pattern or coordinates), redaction form per FRCP 5.2, burn-in, and text/metadata scrubbing. Source block is JSONC (annotated); comments are stripped before validation.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "document_id",
+    "bates",
+    "page",
+    "target",
+    "redaction_type",
+    "redaction_basis",
+    "redaction_code",
+    "burn_in",
+    "scrub_text_layer",
+    "scrub_metadata_fields"
+  ],
+  "properties": {
+    "document_id": { "type": "string", "minLength": 1 },
+    "bates": { "type": "string", "minLength": 1 },
+    "page": { "type": "integer", "minimum": 1 },
+    "target": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["mode"],
+      "properties": {
+        "mode": { "type": "string", "enum": ["text_pattern", "region_coordinates"] },
+        "text_pattern": { "type": ["string", "null"] },
+        "keep_groups": { "type": "array", "items": { "type": "integer" } },
+        "region": {
+          "type": ["object", "null"],
+          "properties": {
+            "x": { "type": "number" },
+            "y": { "type": "number" },
+            "width": { "type": "number" },
+            "height": { "type": "number" }
+          }
+        }
+      }
+    },
+    "redaction_type": { "type": "string", "enum": ["full", "partial"] },
+    "redaction_basis": { "type": "string", "minLength": 1 },
+    "redaction_code": { "type": "string", "minLength": 1 },
+    "burn_in": { "type": "boolean" },
+    "scrub_text_layer": { "type": "boolean" },
+    "scrub_metadata_fields": { "type": "array", "items": { "type": "string" } }
+  }
+}

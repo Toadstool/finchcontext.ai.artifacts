@@ -1,0 +1,46 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://finchcontext.com/schemas/us/production-qc-report.schema.json",
+  "title": "E-discovery production QC report",
+  "description": "Pre-delivery QC of a production volume: each named check carries a pass/warn/fail status; overall is a human-readable disposition.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["volume", "bates_range", "checks", "overall"],
+  "$defs": {
+    "check": {
+      "type": "object",
+      "additionalProperties": true,
+      "required": ["status"],
+      "properties": {
+        "status": { "type": "string", "enum": ["pass", "warn", "fail"] }
+      }
+    }
+  },
+  "properties": {
+    "volume": { "type": "string", "minLength": 1 },
+    "bates_range": { "type": "string", "minLength": 1 },
+    "overall": { "type": "string", "minLength": 1 },
+    "checks": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "bates_continuity",
+        "count_reconciliation",
+        "loadfile_validation",
+        "redaction_completeness",
+        "native_integrity",
+        "privilege_crossref",
+        "confidentiality"
+      ],
+      "properties": {
+        "bates_continuity": { "$ref": "#/$defs/check" },
+        "count_reconciliation": { "$ref": "#/$defs/check" },
+        "loadfile_validation": { "$ref": "#/$defs/check" },
+        "redaction_completeness": { "$ref": "#/$defs/check" },
+        "native_integrity": { "$ref": "#/$defs/check" },
+        "privilege_crossref": { "$ref": "#/$defs/check" },
+        "confidentiality": { "$ref": "#/$defs/check" }
+      }
+    }
+  }
+}
