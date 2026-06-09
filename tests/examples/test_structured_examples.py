@@ -25,20 +25,57 @@ _SKILLS = {s.rel_path: s for s in all_skills()}
 
 # --- per-format validators ---------------------------------------------------
 
-def _validate_iris_csv(skill, spec):
-    """IRIS CSV: a header row plus equal-width data rows, with the IRIS issuer/
-    recipient key columns present."""
+def _validate_csv(skill, spec):
+    """Delimited CSV: a header row plus equal-width data rows, with the required
+    key columns present (e.g. IRIS issuer/recipient, ESIC IP fields)."""
     block = skill.select_block(lang="csv")
     rows = list(csv.reader(io.StringIO(block.strip("\n"))))
     assert len(rows) >= 2, "expected a header and at least one data row"
     header = rows[0]
-    for col in spec["required_columns"]:
-        assert col in header, f"IRIS header missing required column {col!r}"
+    for col in spec.get("required_columns", []):
+        assert col in header, f"CSV header missing required column {col!r}"
     width = len(header)
     for i, row in enumerate(rows[1:], start=1):
         assert len(row) == width, (
             f"data row {i} has {len(row)} fields, header has {width}"
         )
+
+
+def _validate_sped(skill, spec):
+    """Brazil SPED (EFD ICMS/IPI, EFD-Contribuições): a pipe-framed registro
+    file. Every record line is ``|REG|...|`` with a 4-char block/register code;
+    the file opens with the ``0000`` opening record."""
+    block = skill.select_block(contains=spec["marker"])
+    lines = [ln.rstrip() for ln in block.splitlines() if ln.strip()]
+    codes = []
+    for i, ln in enumerate(lines, start=1):
+        assert ln.startswith("|") and ln.endswith("|"), (
+            f"SPED line {i} is not pipe-framed: {ln[:40]!r}"
+        )
+        reg = ln.split("|")[1]
+        assert re.fullmatch(r"[0-9A-Z]{4}", reg), (
+            f"SPED line {i} has a bad register code {reg!r}"
+        )
+        codes.append(reg)
+    assert codes[0] == "0000", f"SPED file must open with 0000, got {codes[0]!r}"
+
+
+def _validate_diot(skill, spec):
+    """Mexico DIOT batch: pipe-delimited third-party rows of equal width, each
+    opening with a 2-digit TipoTercero code."""
+    block = skill.select_block(contains=spec["marker"])
+    lines = [ln.rstrip() for ln in block.splitlines() if ln.strip()]
+    widths = set()
+    for i, ln in enumerate(lines, start=1):
+        fields = ln.split("|")
+        assert re.fullmatch(r"\d{2}", fields[0]), (
+            f"DIOT line {i} TipoTercero {fields[0]!r} is not a 2-digit code"
+        )
+        assert len(fields) >= spec.get("min_fields", 17), (
+            f"DIOT line {i} has {len(fields)} fields, expected >= {spec.get('min_fields', 17)}"
+        )
+        widths.add(len(fields))
+    assert len(widths) == 1, f"DIOT rows are ragged: field counts {sorted(widths)}"
 
 
 def _validate_record_sequence(skill, spec):
@@ -110,18 +147,21 @@ def _validate_x12(skill, spec):
 
 
 _VALIDATORS = {
-    "iris_csv": _validate_iris_csv,
+    "csv": _validate_csv,
     "record_sequence": _validate_record_sequence,
     "ledes_1998b": _validate_ledes_1998b,
     "x12": _validate_x12,
+    "sped": _validate_sped,
+    "diot": _validate_diot,
 }
 
 
 # --- registry: skill rel-path -> (format, spec) ------------------------------
 
 SPECS = {
+    # Batch 1 (US)
     "us/information-returns/build-1099-iris-csv.md": (
-        "iris_csv",
+        "csv",
         {"required_columns": ["IssuerTIN", "RecipientTIN", "RecipientName"]},
     ),
     "us/payroll/build-w2-efw2.md": (
@@ -134,6 +174,14 @@ SPECS = {
     ),
     "us/legal-ediscovery/build-ledes-1998b-invoice.md": ("ledes_1998b", {}),
     "us/healthcare-edi/build-837-claim-edi.md": ("x12", {}),
+    # Batch 2 (non-US structured)
+    "india/payroll/build-esic-return-csv.md": (
+        "csv",
+        {"required_columns": ["IPNumber", "IPName", "TotalMonthlyWages"]},
+    ),
+    "brazil/sped/build-sped-efd-icms-ipi.md": ("sped", {"marker": "12345678000195"}),
+    "brazil/sped/build-sped-efd-contribuicoes.md": ("sped", {"marker": "12345678000195"}),
+    "mexico/vat/build-diot-batch.md": ("diot", {"marker": "PROVEEDOR NACIONAL"}),
 }
 
 

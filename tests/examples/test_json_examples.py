@@ -32,6 +32,15 @@ SCHEMA_MAP = {
         SCHEMAS / "us" / "pii-phi-detection.schema.json",
     "us/legal-ediscovery/generate-review-coding-protocol.md":
         SCHEMAS / "us" / "review-coding-protocol.schema.json",
+    "australia/payroll/build-stp-pay-event.md":
+        SCHEMAS / "au" / "stp-pay-event.schema.json",
+    "india/einvoicing/generate-gst-einvoice-irn-json.md":
+        SCHEMAS / "in" / "gst-einvoice-irn.schema.json",
+    "india/gst/build-gstr1-json.md": SCHEMAS / "in" / "gstr1.schema.json",
+    "india/gst/build-gstr3b-json.md": SCHEMAS / "in" / "gstr3b.schema.json",
+    "india/eway/build-eway-bill-json.md": SCHEMAS / "in" / "eway-bill.schema.json",
+    "uk/mtd/build-mtd-itsa-quarterly-update-json.md":
+        SCHEMAS / "uk" / "mtd-itsa-quarterly-update.schema.json",
 }
 
 # Map a skill rel-path -> JSON Schema for a worked example written as *annotated*

@@ -108,8 +108,15 @@ Two strictness tiers:
    `tests/examples/schemas/<region>/` and registering it in `SCHEMA_MAP` (JSON)
    or `XSD_MAP` (XML). Wired today:
 
+   Coverage is grown in **batches of 10 skills**. Every validator is
+   negative-tested to confirm it rejects malformed input, and only formats with
+   a machine-checkable worked example are wired — prose outputs (reports,
+   notices, protocols) stay at the universal tier, and XML stays at well-formed
+   until an XSD is vendored.
+
    - **HMRC MTD VAT** — `SCHEMA_MAP` → `schemas/uk/mtd-vat-return.schema.json`.
-   - **10 US skills** across four self-contained validators (no licensed XSDs):
+   - **Batch 1 — 10 US skills** across four self-contained validators (no
+     licensed XSDs):
      - *JSON Schema* (`SCHEMA_MAP`, `schemas/us/`): OFAC SDN screening, the
        e-discovery production-QC report, the PII/PHI detection record, and the
        review-coding protocol.
@@ -121,8 +128,16 @@ Two strictness tiers:
        ICESA fixed-width files (record-type codes in canonical order), LEDES
        1998B e-billing (format id + 24-field pipe rows terminated by `[]`), and
        the ASC X12 837 claim (ISA/GS/ST↔SE/GE/IEA envelope balance — SE/GE/IEA
-       counts and control numbers reconcile). Each validator is negative-tested
-       to confirm it rejects malformed input.
+       counts and control numbers reconcile).
+   - **Batch 2 — 10 non-US structured skills** (essentially the remaining
+     machine-validatable structured payloads in the library):
+     - *JSON Schema* (`schemas/au`, `schemas/in`, `schemas/uk`): Australia STP
+       Phase 2 pay event; India GST e-invoice IRN, GSTR-1, GSTR-3B and e-way
+       bill (each enforcing the 15-char GSTIN pattern); HMRC MTD ITSA quarterly
+       update.
+     - *Structured text*: India ESIC return CSV; Brazil SPED EFD ICMS/IPI and
+       EFD-Contribuições (pipe-framed `|REG|…|` registros opening with `0000`);
+       Mexico DIOT batch (equal-width pipe rows keyed by a 2-digit TipoTercero).
 
 ### Roadmap for Layer 2 schema coverage
 
