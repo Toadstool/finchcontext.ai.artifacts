@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Focused conformance schema for EFD-Reinf R-2010 evtServTom event (Brazil). -->
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema"
+           targetNamespace="http://www.reinf.esocial.gov.br/schemas/evt2010PrestadorServicos/v2_01_02"
+           elementFormDefault="qualified">
+  <xs:element name="Reinf">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element name="evtServTom" type="xs:anyType" minOccurs="1" maxOccurs="1"/>
+      </xs:sequence>
+      <xs:anyAttribute processContents="skip"/>
+    </xs:complexType>
+  </xs:element>
+</xs:schema>

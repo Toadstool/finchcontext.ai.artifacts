@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Focused conformance schema for an XBRL 2.1 instance (xbrli:xbrl), shared by
+     Italy's bilancio (itcc-ci taxonomy) and Turkey's e-Defter (XBRL-GL). Pins
+     the XBRL instance namespace + xbrl root and recognises xbrli:context /
+     xbrli:unit; schemaRefs and facts (any other namespace) are lax wildcards,
+     since the official XBRL schema set and the taxonomies are large, licensed
+     and outside the network allowlist. -->
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema"
+           xmlns:xbrli="http://www.xbrl.org/2003/instance"
+           targetNamespace="http://www.xbrl.org/2003/instance"
+           elementFormDefault="qualified">
+  <xs:element name="context" type="xs:anyType"/>
+  <xs:element name="unit" type="xs:anyType"/>
+  <xs:element name="xbrl">
+    <xs:complexType>
+      <xs:choice minOccurs="0" maxOccurs="unbounded">
+        <xs:element ref="xbrli:context"/>
+        <xs:element ref="xbrli:unit"/>
+        <xs:any namespace="##other" processContents="skip"/>
+      </xs:choice>
+      <xs:anyAttribute processContents="skip"/>
+    </xs:complexType>
+  </xs:element>
+</xs:schema>

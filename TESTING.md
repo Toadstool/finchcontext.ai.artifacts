@@ -170,6 +170,16 @@ Two strictness tiers:
      (`schemas/mexico/cfdi-retenciones.xsd`); Italy cross-border TD/SDI (reuses
      `schemas/italy/fatturapa.xsd`); and the OECD/EU exchange formats DAC7/DPI,
      DAC6/MDR and CbC/DAC4 (`schemas/european-union/{dac7-dpi,dac6,cbcr-dac4}.xsd`).
+   - **Batch 6 — 5 remaining XML filings via XSD** (completes XML coverage):
+     three Brazil single-namespace event filings — NFS-e Padrão Nacional DPS,
+     eSocial evtRemun (S-1200), EFD-Reinf R-2010 evtServTom
+     (`schemas/brazil/*.xsd`) — and two XBRL 2.1 instances, Italy bilancio and
+     Turkey e-Defter (XBRL-GL), sharing `schemas/_xbrl/xbrl-instance.xsd`, which
+     pins the `xbrli:xbrl` root namespace and recognises `xbrli:context`/`unit`
+     while treating schemaRefs and facts as lax wildcards. **EU ESEF is
+     deliberately excluded**: it is iXBRL (inline XBRL in XHTML) and its worked
+     example is an abbreviated fragment that isn't well-formed XML, so there is
+     nothing to validate against an XSD.
 
 ### Roadmap for Layer 2 schema coverage
 
