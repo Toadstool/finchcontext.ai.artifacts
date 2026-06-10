@@ -162,6 +162,14 @@ Two strictness tiers:
      invoice schemas: Czech ISDOC (`schemas/czech/isdoc.xsd`) and Italy
      FatturaPA v1.2 (`schemas/italy/fatturapa.xsd`, whose root is qualified but
      children are unqualified, matching the official `elementFormDefault`).
+   - **Batch 5 — 10 e-invoicing / tax-exchange XML filings via XSD**: the
+     UN/CEFACT **CII** family (France Factur-X and Germany XRechnung-CII share
+     `schemas/_cii/cii-invoice.xsd` — same `CrossIndustryInvoice` root); the
+     **CFDI 4.0 Comprobante** family (Mexico e-invoice, nómina and carta porte
+     share `schemas/_cfdi/cfdi-comprobante.xsd`) plus CFDI Retenciones 2.0
+     (`schemas/mexico/cfdi-retenciones.xsd`); Italy cross-border TD/SDI (reuses
+     `schemas/italy/fatturapa.xsd`); and the OECD/EU exchange formats DAC7/DPI,
+     DAC6/MDR and CbC/DAC4 (`schemas/european-union/{dac7-dpi,dac6,cbcr-dac4}.xsd`).
 
 ### Roadmap for Layer 2 schema coverage
 

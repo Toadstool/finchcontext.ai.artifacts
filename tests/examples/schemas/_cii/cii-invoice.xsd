@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Focused conformance schema for UN/CEFACT CII D16B CrossIndustryInvoice, shared by Factur-X (FR) and XRechnung-CII (DE). Pins the rsm root namespace and the three mandatory sections; deep ram:/udt: content is xs:anyType. -->
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema"
+           targetNamespace="urn:un:unece:uncefact:data:standard:CrossIndustryInvoice:100"
+           elementFormDefault="qualified">
+  <xs:element name="CrossIndustryInvoice">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element name="ExchangedDocumentContext" type="xs:anyType" minOccurs="1" maxOccurs="1"/>
+        <xs:element name="ExchangedDocument" type="xs:anyType" minOccurs="1" maxOccurs="1"/>
+        <xs:element name="SupplyChainTradeTransaction" type="xs:anyType" minOccurs="1" maxOccurs="1"/>
+      </xs:sequence>
+      <xs:anyAttribute processContents="skip"/>
+    </xs:complexType>
+  </xs:element>
+</xs:schema>
