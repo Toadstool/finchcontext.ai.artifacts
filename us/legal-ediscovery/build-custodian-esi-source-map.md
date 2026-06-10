@@ -62,11 +62,11 @@ One row per **custodian × data-source** combination. A single custodian typical
 
 ```csv
 custodian_name,role,department,hold_status,data_source,data_type,location,estimated_volume,volume_unit,retention_policy,auto_delete_window,accessibility,collection_method,collection_priority
-Doe, Jane,VP Procurement,Procurement,Acknowledged,Exchange Online mailbox,Email,M365,8.5,GB,Default MRM,24 months,Accessible,Purview eDiscovery export,High
-Doe, Jane,VP Procurement,Procurement,Acknowledged,OneDrive,Documents,M365,42,GB,Default,None,Accessible,Purview export,High
-Doe, Jane,VP Procurement,Procurement,Acknowledged,Teams chat,Chat/IM,M365,1.2,GB,Teams retention,90 days,Accessible,Purview export,High
-Doe, Jane,VP Procurement,Procurement,Acknowledged,iPhone (BYOD),Text/SMS,Personal device,,items,N/A,N/A,Limited,Targeted mobile collection,Medium
-Doe, Jane,VP Procurement,Procurement,Acknowledged,Legacy SAP archive,DB records,On-prem legacy,,GB,7-year,N/A,Not reasonably accessible,Vendor extract (cost-shift),Low
+"Doe, Jane",VP Procurement,Procurement,Acknowledged,Exchange Online mailbox,Email,M365,8.5,GB,Default MRM,24 months,Accessible,Purview eDiscovery export,High
+"Doe, Jane",VP Procurement,Procurement,Acknowledged,OneDrive,Documents,M365,42,GB,Default,None,Accessible,Purview export,High
+"Doe, Jane",VP Procurement,Procurement,Acknowledged,Teams chat,Chat/IM,M365,1.2,GB,Teams retention,90 days,Accessible,Purview export,High
+"Doe, Jane",VP Procurement,Procurement,Acknowledged,iPhone (BYOD),Text/SMS,Personal device,,items,N/A,N/A,Limited,Targeted mobile collection,Medium
+"Doe, Jane",VP Procurement,Procurement,Acknowledged,Legacy SAP archive,DB records,On-prem legacy,,GB,7-year,N/A,Not reasonably accessible,Vendor extract (cost-shift),Low
 ```
 
 The map shows the high-priority M365 sources for immediate collection, the BYOD texts needing a targeted method, and the legacy SAP archive flagged for a cost-shifting discussion.

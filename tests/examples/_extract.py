@@ -16,6 +16,9 @@ ROOT = Path(__file__).resolve().parents[2]
 
 _FENCE = re.compile(r"^```([A-Za-z0-9_+-]*)\s*\n(.*?)^```", re.DOTALL | re.MULTILINE)
 
+# Namespace prefix in an element tag, e.g. ``<cac:Party>`` -> ``cac``.
+_NS_PREFIX = re.compile(r"</?([A-Za-z_][\w.-]*):")
+
 
 @dataclass(frozen=True)
 class Skill:
@@ -41,14 +44,18 @@ class Skill:
         """XML blocks that are complete documents, not illustrative fragments.
 
         Skills show bare element snippets (e.g. ``<cac:PartyTaxScheme>``) for
-        teaching; those have undeclared prefixes and are not standalone
-        well-formed. The real worked example either starts with an XML
-        declaration or declares its namespaces (``xmlns``).
+        teaching; those use namespace prefixes they never declare and are not
+        standalone well-formed. A block is complete if it starts with an XML
+        declaration, declares its namespaces (``xmlns``), or uses no namespace
+        prefixes at all (a plain-element worked example like the CRA T5 slip).
         """
-        return [
-            b for b in self.blocks("xml")
-            if b.lstrip().startswith("<?xml") or "xmlns" in b
-        ]
+        out = []
+        for b in self.blocks("xml"):
+            if b.lstrip().startswith("<?xml") or "xmlns" in b:
+                out.append(b)
+            elif not set(_NS_PREFIX.findall(b)) - {"xml"}:
+                out.append(b)
+        return out
 
     def complete_json(self) -> list[str]:
         """JSON blocks with no JS-style annotation comments.

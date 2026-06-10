@@ -91,7 +91,7 @@ NM1*IL*1*DOE*JOHN****34*223456789~
 DMG*D8*19840320*M~
 HD*021**HLT*PLANGOLD~
 DTP*348*D8*20250601~
-SE*18*0001~
+SE*19*0001~                                      19 segments, ST and SE inclusive
 ```
 
 (Subscriber `INS01=Y` relationship 18=self; dependent `INS01=N` relationship 01=spouse linked by `REF*0F*SUB100`; both maintenance type 021 = add, coverage begins 2025-06-01.)
