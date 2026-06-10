@@ -76,6 +76,29 @@ XSD_MAP: dict[str, tuple[Path, str]] = {
         (SCHEMAS / "czech" / "isdoc.xsd", "Invoice"),
     "italy/einvoicing/generate-fatturapa-xml.md":
         (SCHEMAS / "italy" / "fatturapa.xsd", "FatturaElettronica"),
+    "italy/einvoicing/generate-cross-border-td-sdi-xml.md":
+        (SCHEMAS / "italy" / "fatturapa.xsd", "FatturaElettronica"),
+    # UN/CEFACT CII family — Factur-X (FR) and XRechnung-CII (DE) share a root.
+    "france/einvoicing/generate-facturx-xml.md":
+        (SCHEMAS / "_cii" / "cii-invoice.xsd", "CrossIndustryInvoice"),
+    "germany/einvoicing/generate-xrechnung-xml.md":
+        (SCHEMAS / "_cii" / "cii-invoice.xsd", "CrossIndustryInvoice"),
+    # CFDI 4.0 Comprobante family (Mexico SAT) — e-invoice, nomina, carta porte.
+    "mexico/einvoicing/generate-cfdi-40-xml.md":
+        (SCHEMAS / "_cfdi" / "cfdi-comprobante.xsd", "Comprobante"),
+    "mexico/payroll/generate-cfdi-nomina-xml.md":
+        (SCHEMAS / "_cfdi" / "cfdi-comprobante.xsd", "Comprobante"),
+    "mexico/logistics/generate-cfdi-carta-porte-xml.md":
+        (SCHEMAS / "_cfdi" / "cfdi-comprobante.xsd", "Comprobante"),
+    "mexico/einvoicing/generate-cfdi-retenciones-xml.md":
+        (SCHEMAS / "mexico" / "cfdi-retenciones.xsd", "Retenciones"),
+    # OECD/EU tax exchange schemas.
+    "european-union/tax/build-dac7-dpi-platform-operator-xml.md":
+        (SCHEMAS / "european-union" / "dac7-dpi.xsd", "DPI_OECD"),
+    "european-union/tax/build-dac6-mdr-cross-border-arrangement-xml.md":
+        (SCHEMAS / "european-union" / "dac6.xsd", "DAC6_Arrangement"),
+    "european-union/tax/build-cbcr-dac4-xml.md":
+        (SCHEMAS / "european-union" / "cbcr-dac4.xsd", "CBC_OECD"),
 }
 
 # Skills whose complete XML worked example we validate (fragments excluded).

@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Focused conformance schema for EU DAC6 (MDR) cross-border arrangement disclosure. -->
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema"
+           targetNamespace="urn:eu:taxud:dac6:v1"
+           elementFormDefault="qualified">
+  <xs:element name="DAC6_Arrangement">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element name="Header" type="xs:anyType" minOccurs="1" maxOccurs="1"/>
+        <xs:element name="DAC6Disclosures" type="xs:anyType" minOccurs="1" maxOccurs="unbounded"/>
+      </xs:sequence>
+      <xs:anyAttribute processContents="skip"/>
+    </xs:complexType>
+  </xs:element>
+</xs:schema>

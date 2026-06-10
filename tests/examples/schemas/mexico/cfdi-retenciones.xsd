@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Focused conformance schema for CFDI Retenciones e Informacion de Pagos 2.0 (Mexico SAT). -->
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema"
+           targetNamespace="http://www.sat.gob.mx/esquemas/retencionpago/2"
+           elementFormDefault="qualified">
+  <xs:element name="Retenciones">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element name="Emisor" type="xs:anyType" minOccurs="1" maxOccurs="1"/>
+        <xs:element name="Receptor" type="xs:anyType" minOccurs="1" maxOccurs="1"/>
+        <xs:element name="Periodo" type="xs:anyType" minOccurs="1" maxOccurs="1"/>
+        <xs:element name="Totales" type="xs:anyType" minOccurs="1" maxOccurs="1"/>
+        <xs:element name="Complemento" type="xs:anyType" minOccurs="0" maxOccurs="1"/>
+      </xs:sequence>
+      <xs:anyAttribute processContents="skip"/>
+    </xs:complexType>
+  </xs:element>
+</xs:schema>

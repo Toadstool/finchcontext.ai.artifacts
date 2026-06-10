@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Focused conformance schema for CFDI 4.0 Comprobante (Mexico SAT), shared by the e-invoice, nomina and carta porte variants. Pins the cfdi namespace + mandatory Emisor/Receptor/Conceptos; Impuestos/Complemento optional; complemento payloads are xs:anyType. -->
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema"
+           targetNamespace="http://www.sat.gob.mx/cfd/4"
+           elementFormDefault="qualified">
+  <xs:element name="Comprobante">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element name="Emisor" type="xs:anyType" minOccurs="1" maxOccurs="1"/>
+        <xs:element name="Receptor" type="xs:anyType" minOccurs="1" maxOccurs="1"/>
+        <xs:element name="Conceptos" type="xs:anyType" minOccurs="1" maxOccurs="1"/>
+        <xs:element name="Impuestos" type="xs:anyType" minOccurs="0" maxOccurs="1"/>
+        <xs:element name="Complemento" type="xs:anyType" minOccurs="0" maxOccurs="1"/>
+      </xs:sequence>
+      <xs:anyAttribute processContents="skip"/>
+    </xs:complexType>
+  </xs:element>
+</xs:schema>

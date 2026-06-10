@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Focused conformance schema for OECD CbC / EU DAC4 country-by-country report. -->
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema"
+           targetNamespace="urn:oecd:ties:cbc:v2"
+           elementFormDefault="qualified">
+  <xs:element name="CBC_OECD">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element name="MessageSpec" type="xs:anyType" minOccurs="1" maxOccurs="1"/>
+        <xs:element name="CbcBody" type="xs:anyType" minOccurs="1" maxOccurs="unbounded"/>
+      </xs:sequence>
+      <xs:anyAttribute processContents="skip"/>
+    </xs:complexType>
+  </xs:element>
+</xs:schema>
