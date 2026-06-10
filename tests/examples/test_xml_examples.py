@@ -99,6 +99,20 @@ XSD_MAP: dict[str, tuple[Path, str]] = {
         (SCHEMAS / "european-union" / "dac6.xsd", "DAC6_Arrangement"),
     "european-union/tax/build-cbcr-dac4-xml.md":
         (SCHEMAS / "european-union" / "cbcr-dac4.xsd", "CBC_OECD"),
+    # Brazil SPED/government event filings (single namespace each).
+    "brazil/einvoicing/generate-nfse-padrao-nacional-xml.md":
+        (SCHEMAS / "brazil" / "nfse-dps.xsd", "DPS"),
+    "brazil/payroll/build-esocial-event-xml.md":
+        (SCHEMAS / "brazil" / "esocial-evtremun.xsd", "eSocial"),
+    "brazil/payroll/build-efd-reinf-r2010-xml.md":
+        (SCHEMAS / "brazil" / "reinf-evtservtom.xsd", "Reinf"),
+    # XBRL 2.1 instances — Italy bilancio and Turkey e-Defter (XBRL-GL) share
+    # one focused instance schema. (EU ESEF is iXBRL — an abbreviated XHTML
+    # fragment that isn't well-formed XML — so it has no XSD entry.)
+    "italy/financial-statements/build-bilancio-xbrl.md":
+        (SCHEMAS / "_xbrl" / "xbrl-instance.xsd", "xbrl"),
+    "turkey/accounting/build-e-defter-gib.md":
+        (SCHEMAS / "_xbrl" / "xbrl-instance.xsd", "xbrl"),
 }
 
 # Skills whose complete XML worked example we validate (fragments excluded).
