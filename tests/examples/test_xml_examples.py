@@ -52,6 +52,30 @@ XSD_MAP: dict[str, tuple[Path, str]] = {
         (SCHEMAS / "canada" / "t4-submission.xsd", "Submission"),
     "brazil/einvoicing/generate-nfe-xml.md":
         (SCHEMAS / "brazil" / "nfe-proc.xsd", "nfeProc"),
+    # UBL Invoice-2 family — one shared focused schema (schemas/_ubl/) covers
+    # Peppol BIS, EN16931, PINT, ZATCA and UBL-TR, which all share the cbc:/cac:
+    # namespaces and UBL's canonical element order.
+    "australia/einvoicing/build-peppol-a-nz-einvoice.md":
+        (SCHEMAS / "_ubl" / "ubl-invoice.xsd", "Invoice"),
+    "european-union/einvoicing/build-en16931-peppol-bis-invoice-xml.md":
+        (SCHEMAS / "_ubl" / "ubl-invoice.xsd", "Invoice"),
+    "japan/qualified-invoice/generate-jp-pint-invoice-xml.md":
+        (SCHEMAS / "_ubl" / "ubl-invoice.xsd", "Invoice"),
+    "saudi-arabia/einvoicing/build-zatca-fatoorah-xml.md":
+        (SCHEMAS / "_ubl" / "ubl-invoice.xsd", "Invoice"),
+    "slovakia/einvoicing/generate-en16931-ubl-xml.md":
+        (SCHEMAS / "_ubl" / "ubl-invoice.xsd", "Invoice"),
+    "turkey/einvoicing/build-e-fatura-ubl-tr-xml.md":
+        (SCHEMAS / "_ubl" / "ubl-invoice.xsd", "Invoice"),
+    "turkey/einvoicing/build-e-arsiv-fatura-xml.md":
+        (SCHEMAS / "_ubl" / "ubl-invoice.xsd", "Invoice"),
+    "uae/einvoicing/generate-pint-ae-invoice-xml.md":
+        (SCHEMAS / "_ubl" / "ubl-invoice.xsd", "Invoice"),
+    # National (non-UBL) e-invoice schemas.
+    "czech/einvoicing/generate-isdoc-xml.md":
+        (SCHEMAS / "czech" / "isdoc.xsd", "Invoice"),
+    "italy/einvoicing/generate-fatturapa-xml.md":
+        (SCHEMAS / "italy" / "fatturapa.xsd", "FatturaElettronica"),
 }
 
 # Skills whose complete XML worked example we validate (fragments excluded).

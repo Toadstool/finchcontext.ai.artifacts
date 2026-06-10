@@ -151,6 +151,17 @@ Two strictness tiers:
      the right block in skills that embed several XML samples. (Untagged XML
      examples are also picked up here, adding validation the well-formed tier —
      which only scans ```xml-tagged blocks — was missing.)
+   - **Batch 4 — 10 e-invoicing XML filings via XSD**: the UBL `Invoice-2`
+     family — Australia A-NZ Peppol, EU EN16931 Peppol BIS, Japan JP PINT,
+     Saudi ZATCA Fatoorah, Slovakia EN16931 UBL, Turkey e-Fatura (UBL-TR) and
+     e-Arşiv, and UAE PINT-AE — all share one schema set under
+     `schemas/_ubl/`: `ubl-cbc.xsd` and `ubl-cac.xsd` declare the referenced
+     `cbc:`/`cac:` elements as `xs:anyType`, and `ubl-invoice.xsd` pins the
+     `Invoice-2` root, requires the mandatory EN16931 elements, and lists the
+     rest in UBL's canonical order as optional. Plus two national (non-UBL)
+     invoice schemas: Czech ISDOC (`schemas/czech/isdoc.xsd`) and Italy
+     FatturaPA v1.2 (`schemas/italy/fatturapa.xsd`, whose root is qualified but
+     children are unqualified, matching the official `elementFormDefault`).
 
 ### Roadmap for Layer 2 schema coverage
 

@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Focused conformance schema for ISDOC 6.0.1 (Czech e-invoice). Pins the ISDOC
+     namespace + Invoice root and requires the mandatory header/party/total
+     elements; child content is xs:anyType. The official ISDOC XSD is large and
+     not on the network allowlist, and the worked example is abbreviated. -->
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema"
+           targetNamespace="http://isdoc.cz/namespace/2013"
+           elementFormDefault="qualified">
+  <xs:element name="Invoice">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element name="DocumentType" type="xs:anyType" minOccurs="0"/>
+        <xs:element name="ID" type="xs:anyType"/>
+        <xs:element name="UUID" type="xs:anyType" minOccurs="0"/>
+        <xs:element name="IssueDate" type="xs:anyType"/>
+        <xs:element name="TaxPointDate" type="xs:anyType" minOccurs="0"/>
+        <xs:element name="VATApplicable" type="xs:anyType" minOccurs="0"/>
+        <xs:element name="LocalCurrencyCode" type="xs:anyType" minOccurs="0"/>
+        <xs:element name="AccountingSupplierParty" type="xs:anyType"/>
+        <xs:element name="AccountingCustomerParty" type="xs:anyType"/>
+        <xs:element name="InvoiceLines" type="xs:anyType"/>
+        <xs:element name="TaxTotal" type="xs:anyType" minOccurs="0"/>
+        <xs:element name="LegalMonetaryTotal" type="xs:anyType"/>
+        <xs:element name="PaymentMeans" type="xs:anyType" minOccurs="0"/>
+      </xs:sequence>
+      <xs:anyAttribute processContents="skip"/>
+    </xs:complexType>
+  </xs:element>
+</xs:schema>

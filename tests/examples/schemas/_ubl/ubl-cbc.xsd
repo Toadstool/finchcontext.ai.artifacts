@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Stub for UBL CommonBasicComponents-2: declares only the cbc:* elements the
+     worked examples use, each as xs:anyType (lax content). The real CBC schema
+     is large and licensed; this is enough to give the shared Invoice model real
+     namespace + element-name checking without vendoring the full OASIS bundle. -->
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema"
+           targetNamespace="urn:oasis:names:specification:ubl:schema:xsd:CommonBasicComponents-2"
+           elementFormDefault="qualified">
+  <xs:element name="UBLVersionID" type="xs:anyType"/>
+  <xs:element name="CustomizationID" type="xs:anyType"/>
+  <xs:element name="ProfileID" type="xs:anyType"/>
+  <xs:element name="ID" type="xs:anyType"/>
+  <xs:element name="UUID" type="xs:anyType"/>
+  <xs:element name="IssueDate" type="xs:anyType"/>
+  <xs:element name="IssueTime" type="xs:anyType"/>
+  <xs:element name="DueDate" type="xs:anyType"/>
+  <xs:element name="InvoiceTypeCode" type="xs:anyType"/>
+  <xs:element name="DocumentCurrencyCode" type="xs:anyType"/>
+  <xs:element name="TaxCurrencyCode" type="xs:anyType"/>
+  <xs:element name="LineCountNumeric" type="xs:anyType"/>
+</xs:schema>
