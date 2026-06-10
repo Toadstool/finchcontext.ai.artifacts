@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Focused conformance schema shared by every UBL Invoice-2 worked example
+     (Peppol BIS / EN16931 / PINT / ZATCA / UBL-TR). It pins the Invoice-2 root
+     namespace and the cbc:/cac: namespaces of the top-level children, requires
+     the mandatory EN16931 elements, and lists the rest in UBL's canonical order
+     as optional. Child content is xs:anyType because the official multi-file
+     UBL 2.1 XSDs are licensed and on hosts outside the network allowlist, and
+     the worked examples are intentionally abbreviated. -->
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema"
+           xmlns:cbc="urn:oasis:names:specification:ubl:schema:xsd:CommonBasicComponents-2"
+           xmlns:cac="urn:oasis:names:specification:ubl:schema:xsd:CommonAggregateComponents-2"
+           targetNamespace="urn:oasis:names:specification:ubl:schema:xsd:Invoice-2"
+           elementFormDefault="qualified">
+  <xs:import namespace="urn:oasis:names:specification:ubl:schema:xsd:CommonBasicComponents-2"
+             schemaLocation="ubl-cbc.xsd"/>
+  <xs:import namespace="urn:oasis:names:specification:ubl:schema:xsd:CommonAggregateComponents-2"
+             schemaLocation="ubl-cac.xsd"/>
+  <xs:element name="Invoice">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element ref="cbc:UBLVersionID" minOccurs="0"/>
+        <xs:element ref="cbc:CustomizationID" minOccurs="0"/>
+        <xs:element ref="cbc:ProfileID" minOccurs="0"/>
+        <xs:element ref="cbc:ID"/>
+        <xs:element ref="cbc:UUID" minOccurs="0"/>
+        <xs:element ref="cbc:IssueDate"/>
+        <xs:element ref="cbc:IssueTime" minOccurs="0"/>
+        <xs:element ref="cbc:DueDate" minOccurs="0"/>
+        <xs:element ref="cbc:InvoiceTypeCode"/>
+        <xs:element ref="cbc:DocumentCurrencyCode"/>
+        <xs:element ref="cbc:TaxCurrencyCode" minOccurs="0"/>
+        <xs:element ref="cbc:LineCountNumeric" minOccurs="0"/>
+        <xs:element ref="cac:AdditionalDocumentReference" minOccurs="0" maxOccurs="unbounded"/>
+        <xs:element ref="cac:AccountingSupplierParty"/>
+        <xs:element ref="cac:AccountingCustomerParty"/>
+        <xs:element ref="cac:PaymentMeans" minOccurs="0" maxOccurs="unbounded"/>
+        <xs:element ref="cac:TaxTotal" maxOccurs="unbounded"/>
+        <xs:element ref="cac:LegalMonetaryTotal"/>
+        <xs:element ref="cac:InvoiceLine" maxOccurs="unbounded"/>
+      </xs:sequence>
+      <xs:anyAttribute processContents="skip"/>
+    </xs:complexType>
+  </xs:element>
+</xs:schema>

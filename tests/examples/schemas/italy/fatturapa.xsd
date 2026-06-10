@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Focused conformance schema for FatturaPA v1.2 (Italy SDI). The root is
+     namespace-qualified but its children are unqualified (the official schema
+     uses elementFormDefault="unqualified"), so local elements here sit in no
+     namespace. Child content is xs:anyType. -->
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema"
+           targetNamespace="http://ivaservizi.agenziaentrate.gov.it/docs/xsd/fatture/v1.2"
+           elementFormDefault="unqualified">
+  <xs:element name="FatturaElettronica">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element name="FatturaElettronicaHeader" type="xs:anyType"/>
+        <xs:element name="FatturaElettronicaBody" type="xs:anyType" maxOccurs="unbounded"/>
+      </xs:sequence>
+      <xs:anyAttribute processContents="skip"/>
+    </xs:complexType>
+  </xs:element>
+</xs:schema>

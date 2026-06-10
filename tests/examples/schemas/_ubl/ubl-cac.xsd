@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Stub for UBL CommonAggregateComponents-2: only the cac:* elements the worked
+     examples use, each as xs:anyType (lax content). See ubl-cbc.xsd. -->
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema"
+           targetNamespace="urn:oasis:names:specification:ubl:schema:xsd:CommonAggregateComponents-2"
+           elementFormDefault="qualified">
+  <xs:element name="AdditionalDocumentReference" type="xs:anyType"/>
+  <xs:element name="AccountingSupplierParty" type="xs:anyType"/>
+  <xs:element name="AccountingCustomerParty" type="xs:anyType"/>
+  <xs:element name="PaymentMeans" type="xs:anyType"/>
+  <xs:element name="TaxTotal" type="xs:anyType"/>
+  <xs:element name="LegalMonetaryTotal" type="xs:anyType"/>
+  <xs:element name="InvoiceLine" type="xs:anyType"/>
+</xs:schema>
