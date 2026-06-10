@@ -95,14 +95,20 @@ pytest's parametrization sweeps one assertion across all 258 examples at once.
 
 Location: `tests/examples/`. Helper `_extract.py` pulls fenced code blocks from
 each skill and distinguishes the **complete worked-example artifact** from
-illustrative *fragments* (a bare `<cac:…>` snippet) and annotated *JSONC*
-(`{ ... // comment }`), which are not meant to be standalone-valid.
+illustrative *fragments* (a bare `<cac:…>` snippet — i.e. an XML block using
+namespace prefixes it never declares) and annotated *JSONC*
+(`{ ... // comment }`), which are not meant to be standalone-valid. An XML
+block with no prefixes at all (the CRA T5 slip, UniEmens, EU OSS, EDRM) counts
+as complete even without an `<?xml` declaration or `xmlns`.
 
 Two strictness tiers:
 
 1. **Universal (already on):** every complete JSON example parses as JSON;
-   every complete XML example is well-formed. *This already caught a real bug —
-   an Italian XBRL example using `xlink:` without declaring `xmlns:xlink`.*
+   every complete XML example is well-formed; every ```` ```csv ```` example
+   parses with a header and consistently-wide data rows. *These already caught
+   real bugs — an Italian XBRL example using `xlink:` without declaring
+   `xmlns:xlink`, and an e-discovery custodian-map CSV whose unquoted
+   `Doe, Jane` split every data row one field wide of the header.*
 2. **Schema-backed (opt-in, grows per format):** validate the example against
    the official schema. Add coverage by dropping a schema under
    `tests/examples/schemas/<region>/` and registering it in `SCHEMA_MAP` (JSON)
@@ -119,10 +125,25 @@ Two strictness tiers:
      - *Structured text* (`test_structured_examples.py`, `SPECS`): IRIS 1099 CSV
        (header + equal-width rows + required key columns), SSA EFW2 and state
        ICESA fixed-width files (record-type codes in canonical order), LEDES
-       1998B e-billing (format id + 24-field pipe rows terminated by `[]`), and
+       1998B e-billing (format id + 24-field pipe rows terminated by `[]`),
        the ASC X12 837 claim (ISA/GS/ST↔SE/GE/IEA envelope balance — SE/GE/IEA
-       counts and control numbers reconcile). Each validator is negative-tested
-       to confirm it rejects malformed input.
+       counts and control numbers reconcile), and the X12 834 enrollment and
+       270 eligibility transaction sets (ST↔SE inclusive segment count and
+       control-number echo — *this caught the 834 example's `SE` count being
+       off by one*). Each validator is negative-tested to confirm it rejects
+       malformed input.
+
+### Coverage ledger
+
+`test_coverage.py` asserts that **every one of the 258 skills** is either
+touched by a Layer 2 validator (60 today) or explicitly registered in
+`tests/examples/prose_only_examples.txt` (198 today) — skills whose worked
+example is a prose outline or teaching fragment with nothing machine-checkable
+(e.g. the Czech DPHDP3 skill shows a line-by-line summary, not literal XML).
+Like Layer 1's `KNOWN_ORPHANS`, the ledger must match reality exactly: a new
+skill with no validatable example fails the suite until it is either given a
+concrete fenced example or registered with a reviewed justification, and a
+ledger entry that gains coverage must be removed to lock the coverage in.
 
 ### Roadmap for Layer 2 schema coverage
 
