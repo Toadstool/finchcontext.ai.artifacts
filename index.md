@@ -304,6 +304,19 @@ Each `.md` file is a self-contained conversion recipe: the input data required, 
 
 ---
 
+### Spain
+
+| Category | Skill | Description |
+|---|---|---|
+| [einvoicing](spain/einvoicing/) | [generate-facturae-xml](spain/einvoicing/generate-facturae-xml.md) | Convert invoice data into the Facturae 3.2.2 e-invoice XML (FACe / B2B) |
+| [einvoicing](spain/einvoicing/) | [build-verifactu-registro-alta-xml](spain/einvoicing/build-verifactu-registro-alta-xml.md) | Convert an issued invoice into the VERI*FACTU RegistroAlta XML (RD 1007/2023) |
+| [einvoicing](spain/einvoicing/) | [build-ticketbai-xml](spain/einvoicing/build-ticketbai-xml.md) | Convert an issued invoice into the TicketBAI XML (País Vasco) |
+| [vat](spain/vat/) | [build-sii-facturas-emitidas-xml](spain/vat/build-sii-facturas-emitidas-xml.md) | Convert issued-invoice records into the AEAT SII Facturas Emitidas XML |
+| [vat](spain/vat/) | [build-sii-facturas-recibidas-xml](spain/vat/build-sii-facturas-recibidas-xml.md) | Convert received-invoice records into the AEAT SII Facturas Recibidas XML |
+| [financial-statements](spain/financial-statements/) | [build-cuentas-anuales-xbrl](spain/financial-statements/build-cuentas-anuales-xbrl.md) | Convert annual accounts into the Cuentas Anuales XBRL instance (Registro Mercantil) |
+
+---
+
 ### China
 
 | Category | Skill | Description |

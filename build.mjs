@@ -23,6 +23,7 @@ const REGION_NAMES = {
   brazil: "Brazil",
   mexico: "Mexico",
   italy: "Italy",
+  spain: "Spain",
   china: "China",
   korea: "South Korea",
   indonesia: "Indonesia",
