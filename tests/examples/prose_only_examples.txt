@@ -194,6 +194,7 @@ us/employment-tax/build-943-944-945-mef-xml.md
 us/fincen/build-boi-foreign-fincen.md
 us/fincen/build-fbar-114-batch-xml.md
 us/foia/foia-request-guide.md
+us/information-returns/build-bulk-tin-matching-request.md
 us/healthcare-edi/build-aca-1095c-air-xml.md
 us/healthcare-edi/build-script-eprescribe.md
 us/healthcare-edi/parse-835-remittance-edi.md

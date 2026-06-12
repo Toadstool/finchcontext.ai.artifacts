@@ -42,6 +42,79 @@
       "file": "information-returns/build-1099-iris-csv.md"
     },
     {
+      "uuid": "87114723-e5bf-49d0-b11f-8d03488496d5",
+      "name": "Build IRS 1099 Correction (IRIS CSV)",
+      "description": "Convert a previously filed 1099 and its error into an IRIS corrected-return CSV — classify one-step (Type 1, wrong amount/code) vs two-step (Type 2, wrong TIN/name/payer) corrections, set the corrected indicator, carry forward unchanged identifiers, and emit the void-then-replace pair where the recipient could not be matched (corrections route through IRIS, not FIRE)",
+      "tags": [
+        "1099",
+        "correction",
+        "iris",
+        "information returns",
+        "irs",
+        "usa",
+        "csv",
+        "e-file",
+        "corrected return",
+        "convert"
+      ],
+      "file": "information-returns/correct-1099-iris-csv.md"
+    },
+    {
+      "uuid": "549875c5-2c1d-4093-a61d-9bae0feb63a3",
+      "name": "Build IRS Form 1042-S E-File (IRIS)",
+      "description": "Convert US-source payments to foreign persons into a Form 1042-S IRIS CSV — income code, chapter 3 vs chapter 4 indicators, exemption/status codes, treaty and withholding rates, gross-income and withholding amounts, and Form 1042 reconciliation (1042-S e-filing moves to IRIS as FIRE retires after TY2026)",
+      "tags": [
+        "1042-s",
+        "iris",
+        "information returns",
+        "withholding",
+        "fatca",
+        "chapter 3",
+        "chapter 4",
+        "irs",
+        "usa",
+        "e-file",
+        "convert"
+      ],
+      "file": "information-returns/build-1042-s-iris.md"
+    },
+    {
+      "uuid": "07c1ee29-fa1c-4628-8c69-97ad08322b9d",
+      "name": "Build IRS Bulk TIN Matching Request File",
+      "description": "Convert a payee list into an IRS e-Services Bulk TIN Matching request — semicolon-delimited TIN Type/TIN/Name/Account lines (≤100,000 records), TIN normalization, name-to-TIN-kind rules, and interpretation of the response match-indicator codes to catch mismatches before filing 1099s and avoid CP2100/B-notices",
+      "tags": [
+        "tin matching",
+        "bulk tin matching",
+        "e-services",
+        "information returns",
+        "1099",
+        "b-notice",
+        "irs",
+        "usa",
+        "publication 2108a",
+        "build"
+      ],
+      "file": "information-returns/build-bulk-tin-matching-request.md"
+    },
+    {
+      "uuid": "5c1ac2c4-415f-4a19-9566-6880e70beda0",
+      "name": "Build Combined Federal/State Filing (CF/SF) 1099 CSV",
+      "description": "Map 1099 state income and withholding onto the IRIS CSV state block for the Combined Federal/State Filing program — state code, payer state ID, state income and tax withheld, multi-state splits, and flagging non-participating or direct-filing states so the IRS forwards data to participating states",
+      "tags": [
+        "cf/sf",
+        "combined federal state filing",
+        "1099",
+        "iris",
+        "state withholding",
+        "information returns",
+        "irs",
+        "usa",
+        "csv",
+        "convert"
+      ],
+      "file": "information-returns/build-cfsf-state-1099-csv.md"
+    },
+    {
       "uuid": "b83de7ff-f060-4c8f-bdfb-64f0a1b83e60",
       "name": "Migrate Publication 1220 (FIRE) File to IRIS CSV",
       "description": "Convert an existing IRS Publication 1220 fixed-width FIRE file into IRIS Taxpayer Portal CSV files — un-imputing implied-decimal money fields, splitting by A-record Type of Return into one CSV per form, mapping amount codes to numbered boxes, and dropping the T/C/K/F records IRIS no longer uses (FIRE retires after TY2026)",
