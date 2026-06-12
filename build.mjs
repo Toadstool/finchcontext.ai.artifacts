@@ -34,6 +34,7 @@ const REGION_NAMES = {
   argentina: "Argentina",
   "south-africa": "South Africa",
   "european-union": "European Union",
+  global: "Global",
 };
 
 marked.setOptions({ gfm: true, breaks: false });

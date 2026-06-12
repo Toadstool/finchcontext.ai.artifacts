@@ -440,6 +440,22 @@ Each `.md` file is a self-contained conversion recipe: the input data required, 
 
 ---
 
+### Global
+
+Cross-cutting, cross-border standards that are not tied to a single jurisdiction — bank payment and statement formats, and OECD information returns.
+
+| Category | Skill | Description |
+|---|---|---|
+| [payments](global/payments/) | [build-iso20022-pain001](global/payments/build-iso20022-pain001.md) | Convert a payment batch into a pain.001.001.09 customer credit transfer initiation XML — group/payment/transaction blocks, IBAN/BIC, SEPA vs cross-border, charge bearer, control sums |
+| [payments](global/payments/) | [build-sepa-direct-debit-pain008](global/payments/build-sepa-direct-debit-pain008.md) | Convert collection instructions into a pain.008 SEPA direct debit XML — creditor identifier, mandate data, FRST/RCUR/OOFF/FNAL sequence types, pre-notification rules |
+| [banking](global/banking/) | [parse-camt053-statement](global/banking/parse-camt053-statement.md) | Parse an ISO 20022 camt.053 end-of-day statement into postable cash-application data — entry/transaction-details hierarchy, bank-transaction codes, OPBD/CLBD balances |
+| [banking](global/banking/) | [parse-mt940-statement](global/banking/parse-mt940-statement.md) | Parse a SWIFT MT940 customer statement into structured reconciliation data — :20:/:25:/:28C:/:60F:/:61:/:86: tags, transaction-type codes, balance continuity checks |
+| [tax](global/tax/) | [build-pillar2-globe-information-return](global/tax/build-pillar2-globe-information-return.md) | Convert MNE constituent-entity data into the OECD GIR XML — jurisdictional ETR and top-up tax, safe-harbour elections, corporate-structure section (first filings due 30 June 2026) |
+| [tax](global/tax/) | [build-crs-oecd-xml](global/tax/build-crs-oecd-xml.md) | Convert reportable-account data into the OECD CRS XML schema v3 — reporting FI/account-holder/controlling-person blocks, TIN rules, nil reporting, corrections (DocRefId) |
+| [customs](global/customs/) | [build-wco-sad-declaration](global/customs/build-wco-sad-declaration.md) | Convert shipment data into a Single Administrative Document dataset — HS classification, customs-value build-up (incoterm), origin/preference, procedure codes |
+
+---
+
 ## Adding New Skills
 
 1. Create or reuse a region folder: `<region>/`
