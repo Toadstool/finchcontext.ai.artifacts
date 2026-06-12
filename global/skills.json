@@ -1,0 +1,136 @@
+{
+  "region": "global",
+  "skills": [
+    {
+      "uuid": "cb932688-2bdc-4407-82b3-ba3eb69b3cd9",
+      "name": "Build an ISO 20022 pain.001 Credit Transfer XML",
+      "description": "Convert a payment batch into a pain.001.001.09 customer credit transfer initiation XML — group header/payment info/transaction blocks, IBAN/BIC, SEPA vs cross-border usage, charge bearer, control-sum rules, and a worked SEPA example",
+      "tags": [
+        "pain.001",
+        "iso 20022",
+        "sepa",
+        "credit transfer",
+        "payments",
+        "global",
+        "xml",
+        "iban",
+        "bic",
+        "build",
+        "convert",
+        "bank file"
+      ],
+      "file": "payments/build-iso20022-pain001.md"
+    },
+    {
+      "uuid": "c8961fb7-948a-4b0c-8ab1-514ca3b2cdaf",
+      "name": "Build a SEPA Direct Debit pain.008 XML",
+      "description": "Convert collection instructions into a pain.008 SEPA direct debit XML — creditor identifier, mandate data, FRST/RCUR/OOFF/FNAL sequence types, pre-notification rules, and a worked example",
+      "tags": [
+        "pain.008",
+        "iso 20022",
+        "sepa",
+        "direct debit",
+        "mandate",
+        "payments",
+        "global",
+        "xml",
+        "build",
+        "convert",
+        "creditor identifier"
+      ],
+      "file": "payments/build-sepa-direct-debit-pain008.md"
+    },
+    {
+      "uuid": "564cfd4b-9d74-494f-9d2a-53a8cdff961e",
+      "name": "Parse a camt.053 Bank Statement into Reconciliation Data",
+      "description": "Parse an ISO 20022 camt.053 end-of-day statement into postable cash-application data — statement/entry/transaction-details hierarchy, bank-transaction-code domain/family/subfamily, references, balance types (OPBD/CLBD), and a worked example",
+      "tags": [
+        "camt.053",
+        "iso 20022",
+        "bank statement",
+        "reconciliation",
+        "cash application",
+        "banking",
+        "global",
+        "xml",
+        "parse",
+        "convert"
+      ],
+      "file": "banking/parse-camt053-statement.md"
+    },
+    {
+      "uuid": "8f5fd069-d1c3-4df8-8eba-5776deffb1f7",
+      "name": "Parse an MT940 Statement into Reconciliation Data",
+      "description": "Parse a SWIFT MT940 customer statement into structured reconciliation data — :20:/:25:/:28C:/:60F:/:61:/:86: tags, transaction-type codes, balance continuity checks, and a worked example",
+      "tags": [
+        "mt940",
+        "swift",
+        "bank statement",
+        "reconciliation",
+        "cash application",
+        "banking",
+        "global",
+        "parse",
+        "convert",
+        "treasury"
+      ],
+      "file": "banking/parse-mt940-statement.md"
+    },
+    {
+      "uuid": "d1237584-e846-4d71-941c-420b266f8ff7",
+      "name": "Build the Pillar Two GloBE Information Return (GIR)",
+      "description": "Convert MNE constituent-entity data into the OECD GIR XML — jurisdictional ETR and top-up tax computation, safe-harbour elections, corporate-structure section, first filings due 30 June 2026, and a worked example",
+      "tags": [
+        "pillar two",
+        "globe information return",
+        "gir",
+        "oecd",
+        "minimum tax",
+        "tax",
+        "global",
+        "xml",
+        "build",
+        "convert",
+        "top-up tax"
+      ],
+      "file": "tax/build-pillar2-globe-information-return.md"
+    },
+    {
+      "uuid": "453ec50d-1b32-41c3-bad3-c18fc77640bc",
+      "name": "Build a CRS Report XML (OECD Schema)",
+      "description": "Convert reportable-account data into the OECD CRS XML schema v3 — reporting FI/account-holder/controlling-person blocks, TIN rules per jurisdiction, nil reporting, and corrections (DocRefId/CorrDocRefId)",
+      "tags": [
+        "crs",
+        "oecd",
+        "aeoi",
+        "automatic exchange",
+        "financial accounts",
+        "tax",
+        "global",
+        "xml",
+        "build",
+        "convert",
+        "docrefid"
+      ],
+      "file": "tax/build-crs-oecd-xml.md"
+    },
+    {
+      "uuid": "8119e7be-a8b9-4234-9775-66389747257f",
+      "name": "Build a Customs SAD / Single-Window Declaration Dataset",
+      "description": "Convert shipment data into a Single Administrative Document dataset — HS classification, customs-value build-up (incoterm adjustments), origin/preference, procedure codes, and a worked import example",
+      "tags": [
+        "sad",
+        "wco data model",
+        "customs declaration",
+        "single window",
+        "import",
+        "customs",
+        "global",
+        "build",
+        "convert",
+        "hs code"
+      ],
+      "file": "customs/build-wco-sad-declaration.md"
+    }
+  ]
+}
