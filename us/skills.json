@@ -42,6 +42,43 @@
       "file": "information-returns/build-1099-iris-csv.md"
     },
     {
+      "uuid": "b83de7ff-f060-4c8f-bdfb-64f0a1b83e60",
+      "name": "Migrate Publication 1220 (FIRE) File to IRIS CSV",
+      "description": "Convert an existing IRS Publication 1220 fixed-width FIRE file into IRIS Taxpayer Portal CSV files — un-imputing implied-decimal money fields, splitting by A-record Type of Return into one CSV per form, mapping amount codes to numbered boxes, and dropping the T/C/K/F records IRIS no longer uses (FIRE retires after TY2026)",
+      "tags": [
+        "publication 1220",
+        "fire",
+        "iris",
+        "information returns",
+        "1099",
+        "migration",
+        "irs",
+        "usa",
+        "csv",
+        "e-file",
+        "convert"
+      ],
+      "file": "information-returns/migrate-publication-1220-to-iris-csv.md"
+    },
+    {
+      "uuid": "6b0feb17-6385-444a-961f-259068df2d8a",
+      "name": "Build IRIS Transmitter Control Code (TCC) Application Worksheet",
+      "description": "Convert a firm's organizational, official, and filing details into a complete IRIS IR-Application-for-TCC worksheet — firm block, roles, transmission method, Responsible Officials and Contacts with their minimums, forms, and the ID.me/e-signature out-of-band steps (a new IRIS TCC is required and a FIRE TCC does not carry over)",
+      "tags": [
+        "iris",
+        "tcc",
+        "transmitter control code",
+        "ir application for tcc",
+        "information returns",
+        "enrollment",
+        "irs",
+        "usa",
+        "e-file",
+        "build"
+      ],
+      "file": "information-returns/build-iris-tcc-application-worksheet.md"
+    },
+    {
       "uuid": "a3e9b7c1-2d4f-4e6a-8b1c-9f0d3a5e7c28",
       "name": "Build SSA W-2 EFW2 File (Publication 42-007)",
       "description": "Convert annual payroll data into the EFW2 512-byte fixed-width file for SSA Business Services Online — record sequence (RA/RE/RW/RO/RS/RT/RU/RF), key W-2 box mapping, cents-formatting and reconciliation rules, deadlines, and a worked example",
