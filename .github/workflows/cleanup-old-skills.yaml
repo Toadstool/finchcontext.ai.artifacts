@@ -1,0 +1,80 @@
+name: Clean up old skills deployment
+
+# The skills site moves from /public_html/skills/ to
+# /public_html/finchcontext/skills/ when finchcontext.com's document root moves
+# into the per-site subfolder (see Toadstool/infrastructure
+# docs/migrations/2026-06-finchcontext-to-subfolder.md). Once the new location
+# is live and verified, this workflow removes the stale old folder.
+#
+# Safety design:
+#   * Manual only (workflow_dispatch) — never runs on push/deploy.
+#   * "Dry run" is a checkbox, ticked by default: it only lists the target and
+#     deletes nothing. Untick it AND type the confirmation phrase to delete.
+#   * It targets exactly ONE fixed path, /public_html/skills. The new location
+#     /public_html/finchcontext/skills is a different path and is never touched.
+
+on:
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: "Dry run — only list what would be deleted (untick to actually delete)"
+        type: boolean
+        default: true
+      confirm:
+        description: "To delete, type exactly: remove-old-skills"
+        type: string
+        default: ""
+
+jobs:
+  cleanup:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Install lftp
+        run: sudo apt-get update && sudo apt-get install -y lftp
+
+      - name: Plan and (optionally) remove the old skills folder
+        shell: bash
+        env:
+          FTP_SERVER: ${{ secrets.FTP_SERVER }}
+          FTP_USERNAME: ${{ secrets.FTP_USERNAME }}
+          FTP_PASSWORD: ${{ secrets.FTP_PASSWORD }}
+          DRY_RUN: ${{ inputs.dry_run }}
+          CONFIRM: ${{ inputs.confirm }}
+        run: |
+          set -euo pipefail
+
+          OLD="/public_html/skills"
+          NEW="/public_html/finchcontext/skills"   # the live location — never touched
+
+          echo "Target to remove (recursively): $OLD"
+          echo "Protected new location (never touched): $NEW"
+          echo
+
+          # Belt-and-braces: refuse to ever operate on the new location.
+          if [ "$OLD" = "$NEW" ]; then
+            echo "::error::Refusing to run: target equals the live location."
+            exit 1
+          fi
+
+          if [ "$DRY_RUN" != "false" ]; then
+            echo "Dry run: would remove $OLD. Nothing deleted."
+            echo "Untick 'Dry run' and set confirm=remove-old-skills to apply."
+            exit 0
+          fi
+
+          if [ "$CONFIRM" != "remove-old-skills" ]; then
+            echo "::error::Deleting requires confirm=remove-old-skills (got '${CONFIRM}'). Aborting — nothing deleted."
+            exit 1
+          fi
+
+          echo "Removing $OLD via FTP..."
+          # Piped into lftp's stdin, so credentials are never echoed to the log.
+          {
+            echo 'set ssl:verify-certificate no'
+            echo 'set ftp:ssl-allow true'
+            echo "open -u \"${FTP_USERNAME}\",\"${FTP_PASSWORD}\" \"${FTP_SERVER}\""
+            echo "rm -r \"${OLD}\""
+            echo 'bye'
+          } | lftp -f /dev/stdin
+
+          echo "Removed ${OLD}. Verify https://finchcontext.com/skills still serves from the new location."
