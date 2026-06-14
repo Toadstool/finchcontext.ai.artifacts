@@ -1,0 +1,40 @@
+{
+  "region": "singapore",
+  "skills": [
+    {
+      "uuid": "b9b77411-e17b-4689-bdad-6be5b78be7fa",
+      "name": "Build an InvoiceNow (Peppol SG) E-Invoice",
+      "description": "Convert invoice data into a Peppol PINT SG UBL Invoice for Singapore's InvoiceNow network — UEN-based Peppol participant ID, GST category codes, 9% GST breakdown, and IRAS GST InvoiceNow transmission",
+      "tags": [
+        "e-invoicing",
+        "invoicenow",
+        "peppol",
+        "singapore",
+        "pint-sg",
+        "iras",
+        "gst",
+        "ubl",
+        "xml",
+        "build",
+        "convert"
+      ],
+      "file": "einvoicing/build-invoicenow-peppol-invoice.md"
+    },
+    {
+      "uuid": "728cf1b7-65f2-448f-abba-5b35b2200e84",
+      "name": "Build the GST F5 Return",
+      "description": "Convert sales and purchase data into the IRAS GST F5 return boxes (JSON) — standard/zero-rated/exempt supplies, taxable purchases, output and input tax, net GST, imports under schemes, and reverse charge",
+      "tags": [
+        "tax",
+        "gst",
+        "gst-f5",
+        "singapore",
+        "iras",
+        "json",
+        "build",
+        "convert"
+      ],
+      "file": "tax/build-gst-f5-return.md"
+    }
+  ]
+}

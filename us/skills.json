@@ -763,6 +763,77 @@
         "file"
       ],
       "file": "fincen/build-boi-foreign-fincen.md"
+    },
+    {
+      "uuid": "12157d32-a518-4f8f-89aa-3899eeeeaa98",
+      "name": "Build Form 1042-S E-File XML",
+      "description": "Convert US-source FDAP payments to foreign persons into the IRS Form 1042-S electronic file XML — income and exemption codes, chapter 3 vs chapter 4 withholding, treaty rates, recipient TIN rules, and 1042 reconciliation",
+      "tags": [
+        "information-returns",
+        "form-1042-s",
+        "us",
+        "irs",
+        "fatca",
+        "withholding",
+        "fdap",
+        "xml",
+        "build",
+        "convert"
+      ],
+      "file": "information-returns/build-1042-s-xml.md"
+    },
+    {
+      "uuid": "98972a22-d6f2-4681-9f71-599bf0e4ae04",
+      "name": "Build a NACHA ACH Payment File",
+      "description": "Convert a payment batch into a NACHA-formatted ACH file — 94-character fixed records (1/5/6/7/8/9), PPD/CCD/WEB SEC codes, routing-number check digit, batch/file control totals, and balanced vs unbalanced files",
+      "tags": [
+        "payments",
+        "nacha",
+        "ach",
+        "us",
+        "bank-file",
+        "ppd",
+        "ccd",
+        "fixed-width",
+        "build",
+        "convert"
+      ],
+      "file": "payments/build-nacha-ach-file.md"
+    },
+    {
+      "uuid": "16b6872f-90df-4e7a-a711-52d9cb90fa67",
+      "name": "Build the FATCA Form 8966 XML",
+      "description": "Convert account-holder data into the FATCA Report (Form 8966) XML for IDES — MessageSpec, ReportingFI GIIN, AccountReport with US TIN and balance, pooled and nil reports, and DocSpec DocRefId/CorrDocRefId corrections",
+      "tags": [
+        "fatca",
+        "form-8966",
+        "us",
+        "irs",
+        "ides",
+        "giin",
+        "aeoi",
+        "xml",
+        "build",
+        "convert"
+      ],
+      "file": "fatca/build-fatca-8966-xml.md"
+    },
+    {
+      "uuid": "4c59e703-1220-4d8f-b654-ebb278b78f8e",
+      "name": "Build a State Sales & Use Tax Return Dataset",
+      "description": "Convert sales data into a state sales/use tax return dataset (JSON) — economic-nexus determination, taxability, district/local rate stacking, marketplace-facilitator deductions, multi-jurisdiction tax, and self-assessed use tax",
+      "tags": [
+        "sales-tax",
+        "use-tax",
+        "us",
+        "state-tax",
+        "wayfair",
+        "nexus",
+        "json",
+        "build",
+        "convert"
+      ],
+      "file": "sales-tax/build-state-sales-tax-return.md"
     }
   ]
 }

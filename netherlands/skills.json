@@ -1,0 +1,40 @@
+{
+  "region": "netherlands",
+  "skills": [
+    {
+      "uuid": "09c29ec5-99b2-4d37-9936-0f17e39ed1b2",
+      "name": "Build the Dutch VAT Return (BTW-aangifte)",
+      "description": "Convert a VAT ledger into the Dutch BTW-aangifte SBR/XBRL dataset for Digipoort — rubriek 1a-5g mapping, reverse-charge and intra-EU rubrieken, KOR small-business scheme, and ICP consistency",
+      "tags": [
+        "vat",
+        "btw-aangifte",
+        "netherlands",
+        "digipoort",
+        "sbr",
+        "xbrl",
+        "belastingdienst",
+        "xml",
+        "build",
+        "convert"
+      ],
+      "file": "vat/build-btw-aangifte.md"
+    },
+    {
+      "uuid": "bc763210-fae8-412a-93df-6421dc8079e7",
+      "name": "Build the Loonaangifte Payroll Declaration",
+      "description": "Convert payroll into the Dutch loonaangifte XML for the Belastingdienst — collectieve totals plus nominatieve per-employee records keyed by BSN, loonheffingen, sector/premium codes, and correction records",
+      "tags": [
+        "payroll",
+        "loonaangifte",
+        "netherlands",
+        "belastingdienst",
+        "loonheffingen",
+        "bsn",
+        "xml",
+        "build",
+        "convert"
+      ],
+      "file": "payroll/build-loonaangifte.md"
+    }
+  ]
+}

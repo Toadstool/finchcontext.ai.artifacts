@@ -355,6 +355,40 @@
         "xml"
       ],
       "file": "paye-rti/build-rti-eps-xml.md"
+    },
+    {
+      "uuid": "e8d64bdd-0891-4b7a-b501-001f630f352b",
+      "name": "Build P11D and P11D(b) Benefits Returns",
+      "description": "Convert employee benefits data into HMRC P11D and P11D(b) submission XML — benefit cash equivalents (cars, fuel, loans, medical), Class 1A NIC, payrolling interaction, and the 6 July deadline",
+      "tags": [
+        "paye",
+        "p11d",
+        "uk",
+        "hmrc",
+        "benefits-in-kind",
+        "class-1a",
+        "xml",
+        "build",
+        "convert"
+      ],
+      "file": "paye-rti/build-p11d-expenses-benefits.md"
+    },
+    {
+      "uuid": "ea6cb420-c8f3-49e6-a928-020e4f435b3a",
+      "name": "Build a Bacs Standard 18 Payment File",
+      "description": "Convert a payment run into a Bacs Standard 18 file — user header/contra/data records, Service User Number, transaction codes (99/17/01/0C/Z), amounts in pence, and the 3-day processing cycle",
+      "tags": [
+        "payments",
+        "bacs",
+        "standard-18",
+        "uk",
+        "bacstel-ip",
+        "direct-credit",
+        "fixed-width",
+        "build",
+        "convert"
+      ],
+      "file": "payments/build-bacs-standard18-file.md"
     }
   ]
 }

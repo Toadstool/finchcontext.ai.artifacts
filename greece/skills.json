@@ -1,0 +1,22 @@
+{
+  "region": "greece",
+  "skills": [
+    {
+      "uuid": "c09c9867-34d9-4c91-9602-8d7957951fe6",
+      "name": "Build a myDATA Invoice Document",
+      "description": "Convert invoice data into an AADE myDATA InvoicesDoc XML — invoice type codes, issuer/counterpart VAT (afm), invoice lines with vatCategory, income classification (E3) categories, summary totals, and MARK/UID handling",
+      "tags": [
+        "e-invoicing",
+        "mydata",
+        "greece",
+        "aade",
+        "vat",
+        "invoice",
+        "xml",
+        "build",
+        "convert"
+      ],
+      "file": "mydata/build-mydata-invoice.md"
+    }
+  ]
+}

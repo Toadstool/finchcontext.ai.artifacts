@@ -34,6 +34,13 @@ const REGION_NAMES = {
   argentina: "Argentina",
   "south-africa": "South Africa",
   "european-union": "European Union",
+  romania: "Romania",
+  belgium: "Belgium",
+  portugal: "Portugal",
+  greece: "Greece",
+  netherlands: "Netherlands",
+  malaysia: "Malaysia",
+  singapore: "Singapore",
   global: "Global",
 };
 
