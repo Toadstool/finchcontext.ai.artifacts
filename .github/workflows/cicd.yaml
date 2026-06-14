@@ -74,4 +74,10 @@ jobs:
           username: ${{ secrets.FTP_USERNAME }}
           password: ${{ secrets.FTP_PASSWORD }}
           local-dir: ./dist/
-          server-dir: /public_html/skills/
+          # The skills site is served at https://finchcontext.com/skills (BASE in
+          # build.mjs). Since finchcontext.com's document root moved to the
+          # /public_html/finchcontext/ subfolder, /skills now resolves there too
+          # (was /public_html/skills/ when the site sat at the account root). The
+          # public URL is unchanged — only the on-disk path moves with the domain.
+          # See Toadstool/infrastructure docs/migrations/2026-06-finchcontext-to-subfolder.md
+          server-dir: /public_html/finchcontext/skills/
