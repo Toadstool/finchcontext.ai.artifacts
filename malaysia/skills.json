@@ -1,0 +1,22 @@
+{
+  "region": "malaysia",
+  "skills": [
+    {
+      "uuid": "97c50254-a89c-439d-834a-4839ec1ae267",
+      "name": "Build a MyInvois E-Invoice (UBL JSON)",
+      "description": "Convert invoice data into an LHDN MyInvois e-invoice in UBL 2.1 JSON — TIN/BRN identification, classification and tax-type codes, consolidated B2C e-invoice, the 72-hour validation/cancellation window, and the QR validation link",
+      "tags": [
+        "e-invoicing",
+        "myinvois",
+        "malaysia",
+        "lhdn",
+        "ubl",
+        "json",
+        "tin",
+        "build",
+        "convert"
+      ],
+      "file": "einvoicing/build-myinvois-einvoice.md"
+    }
+  ]
+}

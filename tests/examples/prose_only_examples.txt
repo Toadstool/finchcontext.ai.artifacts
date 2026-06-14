@@ -18,6 +18,7 @@ australia/tax/build-taxable-payments-annual-report.md
 brazil/sped/build-sped-efd-contribuicoes.md
 brazil/sped/build-sped-efd-icms-ipi.md
 brazil/tax/build-dctfweb.md
+canada/payments/build-cpa005-eft-file.md
 canada/payroll/build-roe-web.md
 canada/tax/build-gst-hst-return.md
 canada/tax/build-t2-corporation-internet-filing.md
@@ -151,6 +152,7 @@ south-africa/payroll/build-emp201-paye.md
 south-africa/payroll/build-emp501-irp5-it3a.md
 south-africa/tax/build-itr14-corporate.md
 south-africa/vat/build-vat201-efiling.md
+spain/payroll/build-sistema-red-files.md
 turkey/tax/build-muhtasar-prim-hizmet-beyannamesi.md
 turkey/vat/build-kdv-beyannamesi.md
 uae/aml/build-goaml-str-xml.md
@@ -179,6 +181,7 @@ uk/legal-ediscovery/generate-litigation-hold-uk.md
 uk/mtd/build-mtd-itsa-final-declaration-json.md
 uk/paye-rti/build-rti-eps-xml.md
 uk/paye-rti/build-rti-fps-xml.md
+uk/payments/build-bacs-standard18-file.md
 uk/pensions/build-pension-ae-papdis-file.md
 uk/regulatory/generate-fca-regdata-xbrl.md
 uk/trusts/register-trust-trs.md
@@ -204,5 +207,6 @@ us/legal-ediscovery/build-production-transmittal-letter.md
 us/legal-ediscovery/build-tar-validation-report.md
 us/legal-ediscovery/generate-bates-number-plan.md
 us/legal-ediscovery/generate-legal-hold-notice.md
+us/payments/build-nacha-ach-file.md
 us/payroll/file-new-hire-report.md
 us/sec/build-edgar-ixbrl.md

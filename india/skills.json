@@ -132,6 +132,56 @@
         "convert"
       ],
       "file": "payroll/build-esic-return-csv.md"
+    },
+    {
+      "uuid": "dd234855-057c-4794-882f-0f58b7d3f800",
+      "name": "Build the GSTR-9 Annual Return JSON",
+      "description": "Convert the year's GST data into the GSTR-9 offline-utility JSON — table-wise mapping from GSTR-1/3B, ITC tables 6-8, prior-year amendments tables 10-13, late-fee, and the gstin/fp/gt fields",
+      "tags": [
+        "gst",
+        "gstr-9",
+        "india",
+        "annual-return",
+        "itc",
+        "json",
+        "build",
+        "convert"
+      ],
+      "file": "gst/build-gstr9-json.md"
+    },
+    {
+      "uuid": "d51a23bf-5183-449e-8169-8749cf2a2af6",
+      "name": "Reconcile GSTR-2B Against the Purchase Register",
+      "description": "Convert a GSTR-2B JSON and purchase register into an ITC reconciliation report (JSON) — invoice-level matching, mismatch categories, ineligible ITC under section 17(5), vendor follow-up list, and GSTR-3B Table 4 figures",
+      "tags": [
+        "gst",
+        "gstr-2b",
+        "india",
+        "itc",
+        "reconciliation",
+        "input-tax-credit",
+        "json",
+        "reconcile",
+        "convert"
+      ],
+      "file": "gst/reconcile-gstr2b-itc.md"
+    },
+    {
+      "uuid": "3bb936a7-f44a-49b6-bf95-5dbe618c9c9f",
+      "name": "Build Form 16 Part B From Payroll Data",
+      "description": "Convert annual payroll and investment-proof data into Form 16 Part B figures (JSON) — gross salary 17(1)/(2)/(3), section 10 exemptions, Chapter VI-A deductions, old vs new regime tax, and TDS reconciliation with Form 24Q",
+      "tags": [
+        "income-tax",
+        "form-16",
+        "india",
+        "tds",
+        "payroll",
+        "24q",
+        "json",
+        "build",
+        "convert"
+      ],
+      "file": "tax/build-form16.md"
     }
   ]
 }

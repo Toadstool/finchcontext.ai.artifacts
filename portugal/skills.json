@@ -1,0 +1,40 @@
+{
+  "region": "portugal",
+  "skills": [
+    {
+      "uuid": "bd4effc2-1fe6-4895-918e-8dfed38bf15c",
+      "name": "Build the SAF-T (PT) File",
+      "description": "Convert invoicing and accounting data into the Portuguese SAF-T (PT) XML for the AT — Header, MasterFiles, GeneralLedgerEntries and SourceDocuments, ATCUD series codes, document hash chain, and taxonomy codes",
+      "tags": [
+        "saf-t",
+        "saft-pt",
+        "portugal",
+        "at",
+        "autoridade-tributaria",
+        "atcud",
+        "e-invoicing",
+        "xml",
+        "build",
+        "convert"
+      ],
+      "file": "saf-t/build-saft-pt.md"
+    },
+    {
+      "uuid": "8b9c4211-36d4-43ba-b185-5fe13be94231",
+      "name": "Build the DMR Monthly Remuneration Declaration",
+      "description": "Convert monthly payroll into the Declaração Mensal de Remunerações (DMR) XML for the AT — entity NIF, per-employee rendimento codes, IRS withholding and sobretaxa, location codes, and reconciliation",
+      "tags": [
+        "payroll",
+        "dmr",
+        "portugal",
+        "at",
+        "irs",
+        "remuneracoes",
+        "xml",
+        "build",
+        "convert"
+      ],
+      "file": "payroll/build-dmr-declaration.md"
+    }
+  ]
+}

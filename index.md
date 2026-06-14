@@ -84,6 +84,10 @@ Each `.md` file is a self-contained conversion recipe: the input data required, 
 | [legal-ediscovery](us/legal-ediscovery/) | [build-privacy-review-log](us/legal-ediscovery/build-privacy-review-log.md) | Convert document-review results into a cross-border privacy review log flagging documents needing minimization or a transfer-mechanism justification before production to a foreign party under GDPR/CCPA/HIPAA |
 | [legal-ediscovery](us/legal-ediscovery/) | [build-legal-hold-notice-schema](us/legal-ediscovery/build-legal-hold-notice-schema.md) | Convert a custodian list and matter data into a structured litigation-hold record (Purview JSON / EDRM XML) with delivery-confirmation and acknowledgment audit trail for hold-management platforms |
 | [fincen](us/fincen/) | [build-boi-foreign-fincen](us/fincen/build-boi-foreign-fincen.md) | Convert beneficial-ownership data into a FinCEN BOI report; under the March 2025 rule only foreign reporting companies are obligated and the rule remains subject to litigation (verify current status) |
+| [information-returns](us/information-returns/) | [build-1042-s-xml](us/information-returns/build-1042-s-xml.md) | Convert US-source payments to foreign persons into the IRS Form 1042-S e-file XML |
+| [payments](us/payments/) | [build-nacha-ach-file](us/payments/build-nacha-ach-file.md) | Convert a payment batch into a NACHA-formatted ACH file (94-character fixed records) |
+| [fatca](us/fatca/) | [build-fatca-8966-xml](us/fatca/build-fatca-8966-xml.md) | Convert account-holder data into the FATCA Form 8966 XML for IDES |
+| [sales-tax](us/sales-tax/) | [build-state-sales-tax-return](us/sales-tax/build-state-sales-tax-return.md) | Convert sales data into a multi-jurisdiction state sales & use tax return dataset |
 
 ---
 
@@ -150,6 +154,8 @@ Each `.md` file is a self-contained conversion recipe: the input data required, 
 | [legal-ediscovery](uk/legal-ediscovery/) | [build-extended-disclosure-models-draft](uk/legal-ediscovery/build-extended-disclosure-models-draft.md) | Convert the Issues for Disclosure and agreed search parameters into a draft Extended Disclosure order specifying Models A–E per CPR PD57AD |
 | [companies-house](uk/companies-house/) | [file-companies-house-ixbrl-accounts](uk/companies-house/file-companies-house-ixbrl-accounts.md) | Convert company accounts into iXBRL (FRC taxonomy) filed to Companies House, reusing the CT600 iXBRL accounts |
 | [trusts](uk/trusts/) | [register-trust-trs](uk/trusts/register-trust-trs.md) | Convert trust details (trustees, settlor, beneficiaries, assets) into an HMRC Trust Registration Service (TRS) registration or update |
+| [paye-rti](uk/paye-rti/) | [build-p11d-expenses-benefits](uk/paye-rti/build-p11d-expenses-benefits.md) | Convert employee benefits data into HMRC P11D / P11D(b) submission XML |
+| [payments](uk/payments/) | [build-bacs-standard18-file](uk/payments/build-bacs-standard18-file.md) | Convert a payment run into a Bacs Standard 18 file (Bacstel-IP) |
 
 ---
 
@@ -260,6 +266,9 @@ Each `.md` file is a self-contained conversion recipe: the input data required, 
 | [tds](india/tds/) | [build-tds-return-26q-24q-fvu](india/tds/build-tds-return-26q-24q-fvu.md) | Convert TDS deduction data into the quarterly TDS return FVU |
 | [payroll](india/payroll/) | [build-epf-ecr-text](india/payroll/build-epf-ecr-text.md) | Convert payroll into the EPFO ECR text file |
 | [payroll](india/payroll/) | [build-esic-return-csv](india/payroll/build-esic-return-csv.md) | Convert payroll into the ESIC monthly contribution file |
+| [gst](india/gst/) | [build-gstr9-json](india/gst/build-gstr9-json.md) | Convert the year's GST data into the GSTR-9 annual return JSON |
+| [gst](india/gst/) | [reconcile-gstr2b-itc](india/gst/reconcile-gstr2b-itc.md) | Reconcile a GSTR-2B JSON against the purchase register into an ITC reconciliation report |
+| [tax](india/tax/) | [build-form16](india/tax/build-form16.md) | Convert annual payroll and investment proofs into Form 16 Part B figures (JSON) |
 
 ---
 
@@ -314,6 +323,10 @@ Each `.md` file is a self-contained conversion recipe: the input data required, 
 | [vat](spain/vat/) | [build-sii-facturas-emitidas-xml](spain/vat/build-sii-facturas-emitidas-xml.md) | Convert issued-invoice records into the AEAT SII Facturas Emitidas XML |
 | [vat](spain/vat/) | [build-sii-facturas-recibidas-xml](spain/vat/build-sii-facturas-recibidas-xml.md) | Convert received-invoice records into the AEAT SII Facturas Recibidas XML |
 | [financial-statements](spain/financial-statements/) | [build-cuentas-anuales-xbrl](spain/financial-statements/build-cuentas-anuales-xbrl.md) | Convert annual accounts into the Cuentas Anuales XBRL instance (Registro Mercantil) |
+| [vat](spain/vat/) | [build-modelo-303](spain/vat/build-modelo-303.md) | Convert a VAT ledger into the AEAT Modelo 303 periodic VAT self-assessment (casillas dataset) |
+| [vat](spain/vat/) | [build-modelo-349](spain/vat/build-modelo-349.md) | Convert intra-EU transactions into the AEAT Modelo 349 recapitulative statement XML |
+| [corporate-tax](spain/corporate-tax/) | [build-modelo-200](spain/corporate-tax/build-modelo-200.md) | Convert annual accounts and adjustments into the AEAT Modelo 200 corporate tax return dataset |
+| [payroll](spain/payroll/) | [build-sistema-red-files](spain/payroll/build-sistema-red-files.md) | Convert monthly payroll into the Seguridad Social SILTRA liquidation files (Sistema de Liquidación Directa) |
 
 ---
 
@@ -386,6 +399,7 @@ Each `.md` file is a self-contained conversion recipe: the input data required, 
 | [einvoicing](australia/einvoicing/) | [build-peppol-a-nz-einvoice](australia/einvoicing/build-peppol-a-nz-einvoice.md) | Convert invoice data into the Australian Peppol (A-NZ) UBL e-invoice |
 | [super](australia/super/) | [build-superstream-contribution](australia/super/build-superstream-contribution.md) | Convert super contributions into the SuperStream contribution data message |
 | [tax](australia/tax/) | [build-taxable-payments-annual-report](australia/tax/build-taxable-payments-annual-report.md) | Convert contractor payment data into the ATO TPAR |
+| [payroll](australia/payroll/) | [build-tfn-declaration](australia/payroll/build-tfn-declaration.md) | Convert new-employee TFN declaration data into the ATO electronic TFN declaration report XML |
 
 ---
 
@@ -398,6 +412,7 @@ Each `.md` file is a self-contained conversion recipe: the input data required, 
 | [payroll](canada/payroll/) | [build-roe-web](canada/payroll/build-roe-web.md) | Convert an employment interruption into a Record of Employment (ROE) filed via ROE Web |
 | [tax](canada/tax/) | [build-t2-corporation-internet-filing](canada/tax/build-t2-corporation-internet-filing.md) | Convert corporate financials into the T2 return for CRA Corporation Internet Filing |
 | [tax](canada/tax/) | [build-t5-investment-income-xml](canada/tax/build-t5-investment-income-xml.md) | Convert investment-income data into the T5 information return XML for CRA |
+| [payments](canada/payments/) | [build-cpa005-eft-file](canada/payments/build-cpa005-eft-file.md) | Convert a payment batch into the Canadian CPA Standard 005 EFT file |
 
 ---
 
@@ -437,6 +452,70 @@ Each `.md` file is a self-contained conversion recipe: the input data required, 
 | [financial-reporting](european-union/financial-reporting/) | [build-esef-annual-report-ixbrl](european-union/financial-reporting/build-esef-annual-report-ixbrl.md) | Convert IFRS consolidated financial statements into the ESEF iXBRL annual report |
 | [sustainability](european-union/sustainability/) | [build-csrd-esrs-digital-tagging-xbrl](european-union/sustainability/build-csrd-esrs-digital-tagging-xbrl.md) | Convert sustainability data into the ESRS-tagged sustainability statement (iXBRL) |
 | [vat](european-union/vat/) | [build-vat-oss-union-return-xml](european-union/vat/build-vat-oss-union-return-xml.md) | Convert cross-border B2C sales into the VAT OSS Union-scheme return |
+
+---
+
+### Romania
+
+| Category | Skill | Description |
+|---|---|---|
+| [einvoicing](romania/einvoicing/) | [build-ro-efactura-ubl-xml](romania/einvoicing/build-ro-efactura-ubl-xml.md) | Convert invoice data into a CIUS-RO UBL 2.1 e-invoice for ANAF SPV (RO e-Factura) |
+| [saf-t](romania/saf-t/) | [build-saft-d406](romania/saf-t/build-saft-d406.md) | Convert accounting and invoice data into the Romanian SAF-T (D406) XML for ANAF |
+| [logistics](romania/logistics/) | [build-ro-etransport](romania/logistics/build-ro-etransport.md) | Convert a high-fiscal-risk goods shipment into the RO e-Transport declaration (UIT code) |
+| [vat](romania/vat/) | [build-d300-vat-return](romania/vat/build-d300-vat-return.md) | Convert a VAT ledger into the Romanian D300 VAT return XML for ANAF |
+
+---
+
+### Belgium
+
+| Category | Skill | Description |
+|---|---|---|
+| [einvoicing](belgium/einvoicing/) | [build-peppol-be-invoice](belgium/einvoicing/build-peppol-be-invoice.md) | Convert invoice data into a Belgian Peppol BIS 3.0 B2B e-invoice (mandatory 2026) |
+| [vat](belgium/vat/) | [file-intervat-vat-return](belgium/vat/file-intervat-vat-return.md) | Convert a VAT ledger into the Belgian periodic VAT return XML for Intervat |
+| [vat](belgium/vat/) | [build-client-listing-xml](belgium/vat/build-client-listing-xml.md) | Convert customer revenue data into the annual VAT client listing XML (Intervat) |
+
+---
+
+### Portugal
+
+| Category | Skill | Description |
+|---|---|---|
+| [saf-t](portugal/saf-t/) | [build-saft-pt](portugal/saf-t/build-saft-pt.md) | Convert invoicing/accounting data into the Portuguese SAF-T (PT) XML (ATCUD, hash chain) |
+| [payroll](portugal/payroll/) | [build-dmr-declaration](portugal/payroll/build-dmr-declaration.md) | Convert monthly payroll into the Declaração Mensal de Remunerações (DMR) XML for the AT |
+
+---
+
+### Greece
+
+| Category | Skill | Description |
+|---|---|---|
+| [mydata](greece/mydata/) | [build-mydata-invoice](greece/mydata/build-mydata-invoice.md) | Convert invoice data into an AADE myDATA InvoicesDoc XML |
+
+---
+
+### Netherlands
+
+| Category | Skill | Description |
+|---|---|---|
+| [vat](netherlands/vat/) | [build-btw-aangifte](netherlands/vat/build-btw-aangifte.md) | Convert a VAT ledger into the Dutch BTW-aangifte SBR/XBRL dataset (Digipoort) |
+| [payroll](netherlands/payroll/) | [build-loonaangifte](netherlands/payroll/build-loonaangifte.md) | Convert payroll into the Dutch loonaangifte XML for the Belastingdienst |
+
+---
+
+### Malaysia
+
+| Category | Skill | Description |
+|---|---|---|
+| [einvoicing](malaysia/einvoicing/) | [build-myinvois-einvoice](malaysia/einvoicing/build-myinvois-einvoice.md) | Convert invoice data into an LHDN MyInvois e-invoice (UBL 2.1 JSON) |
+
+---
+
+### Singapore
+
+| Category | Skill | Description |
+|---|---|---|
+| [tax](singapore/tax/) | [build-gst-f5-return](singapore/tax/build-gst-f5-return.md) | Convert sales/purchase data into the IRAS GST F5 return boxes (JSON) |
+| [einvoicing](singapore/einvoicing/) | [build-invoicenow-peppol-invoice](singapore/einvoicing/build-invoicenow-peppol-invoice.md) | Convert invoice data into a Peppol PINT SG e-invoice for InvoiceNow |
 
 ---
 

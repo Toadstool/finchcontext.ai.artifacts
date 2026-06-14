@@ -1,0 +1,26 @@
+{
+  "region": "belgium",
+  "skills": [
+    {
+      "uuid": "d493d2b4-4c5e-46a2-8c11-a645631309f3",
+      "name": "Build a Belgian Peppol BIS B2B E-Invoice",
+      "description": "Convert invoice data into a Peppol BIS Billing 3.0 (EN 16931) UBL Invoice for Belgium's mandatory 2026 B2B regime — CBE/KBO 0208 endpoint, BE VAT category codes, +++/+++ structured communication, Hermes fallback",
+      "tags": ["e-invoicing", "peppol", "belgium", "belgie", "belgique", "ubl", "en16931", "bis-billing-3.0", "cbe-kbo", "hermes", "b2b-mandate", "xml", "build", "convert"],
+      "file": "einvoicing/build-peppol-be-invoice.md"
+    },
+    {
+      "uuid": "02fa7c68-1526-4ebf-b94f-cdf75745da55",
+      "name": "File the Periodic VAT Return via Intervat",
+      "description": "Convert a VAT ledger into the Belgian periodic VAT-return XML for Intervat (FOD Financien / SPF Finances) — declarant, monthly/quarterly period, and each total mapped to its official grid (00-03, 44-49, 54-59, 81-91) with the payable grid 71 / refundable grid 72 balance",
+      "tags": ["vat", "intervat", "belgium", "belgie", "belgique", "fod-financien", "spf-finances", "periodic-return", "vat-grids", "vatconsignment", "xml", "file", "convert"],
+      "file": "vat/file-intervat-vat-return.md"
+    },
+    {
+      "uuid": "2283b2c8-f10e-4a1d-97b7-50edd87a7e79",
+      "name": "Build the Annual Client Listing XML",
+      "description": "Convert customer revenue data into the Belgian annual VAT client-listing XML for Intervat (ClientListingConsignment) — declarant header, one Client per VAT-registered customer over EUR 250 turnover with turnover and VAT, plus nil and replacement listings, due 31 March",
+      "tags": ["vat", "client-listing", "belgium", "belgie", "belgique", "intervat", "fod-financien", "spf-finances", "clientlistingconsignment", "annual-listing", "xml", "build", "convert"],
+      "file": "vat/build-client-listing-xml.md"
+    }
+  ]
+}
