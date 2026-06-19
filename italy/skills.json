@@ -49,6 +49,25 @@
       "description": "Convert annual financial statements into the Bilancio d'esercizio XBRL instance (tassonomia XBRL Italia, itcc-ci — Stato Patrimoniale, Conto Economico, Nota Integrativa, Rendiconto Finanziario) for deposit at the Registro delle Imprese via InfoCamere (DIRE / Webtelemaco)",
       "tags": ["financial-statements", "bilancio", "xbrl", "italy", "italia", "registro-imprese", "infocamere", "tassonomia-xbrl-italia", "convert", "build"],
       "file": "financial-statements/build-bilancio-xbrl.md"
+    },
+    {
+      "uuid": "d84c2df2-bd2e-4235-9852-696caf53a1b4",
+      "name": "Build an Italy Personal Tax-Optimization Plan (JSON)",
+      "description": "Convert an Italian taxpayer’s income and asset profile into a prioritized tax-optimization plan (JSON) — legal levers (regime forfettario, cedolare secca, previdenza, impatriati) with TUIR basis, estimated saving and deadline.",
+      "tags": [
+        "italy",
+        "it",
+        "tax optimization",
+        "irpef",
+        "regime forfettario",
+        "cedolare secca",
+        "impatriati",
+        "planning",
+        "json",
+        "build",
+        "tuir"
+      ],
+      "file": "tax-optimization/build-italy-tax-optimization-plan.md"
     }
   ]
 }

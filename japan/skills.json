@@ -218,6 +218,24 @@
         "xml"
       ],
       "file": "tax/build-houjinzei-etax-xml.md"
+    },
+    {
+      "uuid": "5bea5be6-04a9-4e32-867e-0d2c5ccd60ca",
+      "name": "節税プラン（JSON）を作成",
+      "description": "納税者の所得・資産プロファイルを優先順位付けした節税プラン（JSON）に変換 — NISA・iDeCo・ふるさと納税・住宅ローン控除などの合法的手段を、根拠条文・概算節税額・期限とともに提示。",
+      "tags": [
+        "japan",
+        "jp",
+        "tax optimization",
+        "節税",
+        "nisa",
+        "ideco",
+        "furusato nozei",
+        "planning",
+        "json",
+        "build"
+      ],
+      "file": "tax-optimization/build-japan-tax-optimization-plan.md"
     }
   ]
 }

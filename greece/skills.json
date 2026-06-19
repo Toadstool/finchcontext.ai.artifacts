@@ -17,6 +17,24 @@
         "convert"
       ],
       "file": "mydata/build-mydata-invoice.md"
+    },
+    {
+      "uuid": "41acdcc5-cb60-44e1-b30f-af4509deff98",
+      "name": "Build a Greece Personal Tax-Optimization Plan (JSON)",
+      "description": "Convert a Greek taxpayer’s income and asset profile into a prioritized tax-optimization plan (JSON) — legal levers (non-dom 5A/5B, inbound 5C, e-payment coverage, donations) with Law 4172/2013 basis, estimated saving and deadline.",
+      "tags": [
+        "greece",
+        "gr",
+        "tax optimization",
+        "income tax",
+        "non-dom",
+        "5c",
+        "planning",
+        "json",
+        "build",
+        "law 4172 2013"
+      ],
+      "file": "tax-optimization/build-greece-tax-optimization-plan.md"
     }
   ]
 }
