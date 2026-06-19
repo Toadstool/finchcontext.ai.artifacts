@@ -21,6 +21,25 @@
       "description": "Convert customer revenue data into the Belgian annual VAT client-listing XML for Intervat (ClientListingConsignment) — declarant header, one Client per VAT-registered customer over EUR 250 turnover with turnover and VAT, plus nil and replacement listings, due 31 March",
       "tags": ["vat", "client-listing", "belgium", "belgie", "belgique", "intervat", "fod-financien", "spf-finances", "clientlistingconsignment", "annual-listing", "xml", "build", "convert"],
       "file": "vat/build-client-listing-xml.md"
+    },
+    {
+      "uuid": "6c6d47a7-abab-4f03-b0f2-e02817dd4877",
+      "name": "Build a Belgium Personal Tax-Optimization Plan (JSON)",
+      "description": "Convert a Belgian taxpayer’s income and asset profile into a prioritized tax-optimization plan (JSON) — legal levers (pension saving, VVPRbis, liquidation reserve, service vouchers) with CIR 92 basis, estimated saving and deadline.",
+      "tags": [
+        "belgium",
+        "be",
+        "tax optimization",
+        "personenbelasting",
+        "pension saving",
+        "vvprbis",
+        "liquidation reserve",
+        "planning",
+        "json",
+        "build",
+        "cir 92"
+      ],
+      "file": "tax-optimization/build-belgium-tax-optimization-plan.md"
     }
   ]
 }

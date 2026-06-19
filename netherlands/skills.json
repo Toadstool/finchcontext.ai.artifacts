@@ -35,6 +35,25 @@
         "convert"
       ],
       "file": "payroll/build-loonaangifte.md"
+    },
+    {
+      "uuid": "1949a90c-7087-4e7e-99ed-b3221685b081",
+      "name": "Build a Netherlands Personal Tax-Optimization Plan (JSON)",
+      "description": "Convert a Dutch taxpayer’s income and asset profile into a prioritized tax-optimization plan (JSON) — legal levers (30%/27% ruling, lijfrente, box-3 allocation, mortgage interest) with Wet IB 2001 basis, estimated saving and deadline.",
+      "tags": [
+        "netherlands",
+        "nl",
+        "tax optimization",
+        "inkomstenbelasting",
+        "30 ruling",
+        "lijfrente",
+        "box 3",
+        "planning",
+        "json",
+        "build",
+        "wet ib 2001"
+      ],
+      "file": "tax-optimization/build-netherlands-tax-optimization-plan.md"
     }
   ]
 }

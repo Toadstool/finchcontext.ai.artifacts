@@ -35,6 +35,25 @@
         "convert"
       ],
       "file": "payroll/build-dmr-declaration.md"
+    },
+    {
+      "uuid": "ebabbde7-fe74-4ae7-9a76-1445d89b0776",
+      "name": "Build a Portugal Personal Tax-Optimization Plan (JSON)",
+      "description": "Convert a Portuguese taxpayer’s income and asset profile into a prioritized tax-optimization plan (JSON) — legal levers (regime simplificado, PPR, IFICI, deduções à coleta) with CIRS basis, estimated saving and deadline.",
+      "tags": [
+        "portugal",
+        "pt",
+        "tax optimization",
+        "irs",
+        "regime simplificado",
+        "ppr",
+        "ifici",
+        "planning",
+        "json",
+        "build",
+        "cirs"
+      ],
+      "file": "tax-optimization/build-portugal-tax-optimization-plan.md"
     }
   ]
 }

@@ -192,6 +192,24 @@
         "convert"
       ],
       "file": "payroll/build-sistema-red-files.md"
+    },
+    {
+      "uuid": "ef113ca3-ef60-4441-bd86-0ae8ff0bae0b",
+      "name": "Build a Spain Personal Tax-Optimization Plan (JSON)",
+      "description": "Convert a Spanish taxpayer’s income and asset profile into a prioritized tax-optimization plan (JSON) — legal levers (pension plans, Beckham regime, donations, reinvestment) with Ley 35/2006 basis, estimated saving and deadline.",
+      "tags": [
+        "spain",
+        "es",
+        "tax optimization",
+        "irpf",
+        "plan de pensiones",
+        "beckham",
+        "planning",
+        "json",
+        "build",
+        "ley 35 2006"
+      ],
+      "file": "tax-optimization/build-spain-tax-optimization-plan.md"
     }
   ]
 }

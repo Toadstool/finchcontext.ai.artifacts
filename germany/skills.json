@@ -332,6 +332,25 @@
         "xml"
       ],
       "file": "payroll/generate-lohnsteuer-anmeldung-xml.md"
+    },
+    {
+      "uuid": "5f5bc7be-af63-4e63-a506-9d9157638be3",
+      "name": "Steueroptimierungsplan erstellen (JSON)",
+      "description": "Wandelt das Einkommens- und Vermögensprofil eines Steuerpflichtigen in einen priorisierten Steueroptimierungsplan (JSON) um — legale Hebel (Rürup, bAV, Spekulationsfrist, §35a) mit EStG-Fundstelle, geschätzter Ersparnis und Frist.",
+      "tags": [
+        "germany",
+        "de",
+        "steueroptimierung",
+        "einkommensteuer",
+        "ruerup",
+        "spekulationsfrist",
+        "tax optimization",
+        "planning",
+        "json",
+        "build",
+        "estg"
+      ],
+      "file": "tax-optimization/build-germany-tax-optimization-plan.md"
     }
   ]
 }
