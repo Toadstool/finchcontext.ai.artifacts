@@ -179,6 +179,21 @@
         "build"
       ],
       "file": "data-protection/build-data-map-inventory.md"
+    },
+    {
+      "uuid": "8eb12841-e5ca-4225-a30e-2bef5c97a9b6",
+      "name": "Build a DSAR Response & Disclosure Log (EU GDPR)",
+      "description": "Convert a subject access request into a GDPR Article 15 response workflow and disclosure log — identity verification, search scope, disclose/redact/withhold decisions, Art. 15(4)/Art. 23 restrictions and the one-month deadline, and a worked example",
+      "tags": [
+        "data-protection",
+        "dsar",
+        "subject-access-request",
+        "gdpr",
+        "article-15",
+        "european-union",
+        "build"
+      ],
+      "file": "data-protection/build-dsar-response-log.md"
     }
   ]
 }

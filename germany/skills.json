@@ -367,6 +367,85 @@
         "convert"
       ],
       "file": "insurance/build-versicherungsteuer-anmeldung.md"
+    },
+    {
+      "uuid": "d75726dd-fe77-4a0a-b9bf-0ea0990245a3",
+      "name": "Build a Records of Processing Activities (ROPA) Register (GDPR / BDSG)",
+      "description": "Convert processing data into the GDPR Article 30 Verzeichnis von Verarbeitungstätigkeiten — role, purposes, Rechtsgrundlage, categories, recipients, third-country transfers, Löschfristen and TOM, and a worked example",
+      "tags": [
+        "data-protection",
+        "ropa",
+        "verzeichnis",
+        "gdpr",
+        "bdsg",
+        "article-30",
+        "germany",
+        "build"
+      ],
+      "file": "data-protection/build-ropa-register.md"
+    },
+    {
+      "uuid": "1579f6cd-f9f6-49d7-bc16-168bc5c222f6",
+      "name": "Build a Personal Data Breach Notification (GDPR / BDSG)",
+      "description": "Convert breach facts into the GDPR Art. 33/34 Datenpanne notification — to the competent German Aufsichtsbehörde (Landesdatenschutzbehörde/BfDI), categories and approximate numbers, measures and the 72-hour clock, and a worked example",
+      "tags": [
+        "data-protection",
+        "gdpr",
+        "bdsg",
+        "breach-notification",
+        "datenpanne",
+        "aufsichtsbehoerde",
+        "germany",
+        "build"
+      ],
+      "file": "data-protection/build-gdpr-breach-notification.md"
+    },
+    {
+      "uuid": "7e8586d3-cd41-446b-8ae6-b0ba9dd72569",
+      "name": "Build a Data Protection Impact Assessment (DPIA / DSFA) (GDPR / BDSG)",
+      "description": "Convert a processing description into a GDPR Datenschutz-Folgenabschätzung — Erforderlichkeit und Verhältnismäßigkeit, risks (likelihood x severity), mitigations, residual risk and the Art. 36 trigger, and a worked example",
+      "tags": [
+        "data-protection",
+        "dpia",
+        "dsfa",
+        "gdpr",
+        "bdsg",
+        "article-35",
+        "germany",
+        "build"
+      ],
+      "file": "data-protection/build-dpia.md"
+    },
+    {
+      "uuid": "d2033a31-16fb-407e-a8bb-a46516576bfc",
+      "name": "Build a Personal Data Inventory / Data Map (GDPR / BDSG)",
+      "description": "Convert system inputs into a personal data inventory / Datenflussanalyse — per system: categories, Rechtsgrundlage, flows, third-country transfers and Löschfristen, underpinning the Verzeichnis, and a worked example",
+      "tags": [
+        "data-protection",
+        "data-mapping",
+        "data-inventory",
+        "gdpr",
+        "bdsg",
+        "germany",
+        "build"
+      ],
+      "file": "data-protection/build-data-map-inventory.md"
+    },
+    {
+      "uuid": "ba953117-fb4b-4daa-8796-0f77b42e9fc0",
+      "name": "Build a DSAR Response & Disclosure Log (GDPR / BDSG)",
+      "description": "Convert an Auskunftsersuchen into a GDPR Article 15 response workflow and disclosure log — identity verification, search scope, disclose/redact/withhold decisions, Art. 15(4)/§§29-34 BDSG limitations and the one-month deadline, and a worked example",
+      "tags": [
+        "data-protection",
+        "dsar",
+        "auskunftsrecht",
+        "gdpr",
+        "bdsg",
+        "article-15",
+        "germany",
+        "build"
+      ],
+      "file": "data-protection/build-dsar-response-log.md"
     }
   ]
 }

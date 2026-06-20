@@ -436,6 +436,249 @@
         "build"
       ],
       "file": "data-protection/build-dsar-response-log.md"
+    },
+    {
+      "uuid": "eb3487f4-46df-4039-9f1a-bba8f2a73df1",
+      "name": "Build a Records of Processing Activities (ROPA) Register (UK GDPR)",
+      "description": "Convert processing data into a UK GDPR Article 30 ROPA register — controller/processor role, purposes, lawful basis, categories, recipients, UK international transfers (IDTA/UK Addendum), retention and TOMs, and a worked example",
+      "tags": [
+        "data-protection",
+        "ropa",
+        "uk-gdpr",
+        "article-30",
+        "ico",
+        "privacy",
+        "uk",
+        "build"
+      ],
+      "file": "data-protection/build-ropa-register.md"
+    },
+    {
+      "uuid": "62f04a52-a0ae-4872-8687-597135ab1d9c",
+      "name": "Build a UK GDPR Personal Data Breach Notification",
+      "description": "Convert breach facts into the UK GDPR Art. 33/34 notification datasets — ICO notification, categories and approximate numbers, consequences, measures, DPO contact and the 72-hour clock, and a worked example",
+      "tags": [
+        "data-protection",
+        "uk-gdpr",
+        "breach-notification",
+        "article-33",
+        "ico",
+        "privacy",
+        "uk",
+        "build"
+      ],
+      "file": "data-protection/build-gdpr-breach-notification.md"
+    },
+    {
+      "uuid": "7c5487bf-25e8-475f-a3ca-89e9417c7d7e",
+      "name": "Build a Data Protection Impact Assessment (DPIA) (UK GDPR)",
+      "description": "Convert a processing description into a UK GDPR DPIA — necessity and proportionality, risks (likelihood x severity), mitigations, residual risk and the Art. 36 ICO prior-consultation trigger, and a worked example",
+      "tags": [
+        "data-protection",
+        "dpia",
+        "uk-gdpr",
+        "article-35",
+        "ico",
+        "privacy",
+        "uk",
+        "build"
+      ],
+      "file": "data-protection/build-dpia.md"
+    },
+    {
+      "uuid": "2a876a71-c82c-4772-acab-bcfa47f159e5",
+      "name": "Build a Personal Data Inventory / Data Map (UK GDPR)",
+      "description": "Convert system inputs into a UK GDPR personal data inventory / data map — per system: categories, lawful basis, flows, UK international transfers and retention, and a worked example",
+      "tags": [
+        "data-protection",
+        "data-mapping",
+        "data-inventory",
+        "uk-gdpr",
+        "ico",
+        "uk",
+        "build"
+      ],
+      "file": "data-protection/build-data-map-inventory.md"
+    },
+    {
+      "uuid": "de7b3545-467d-4ab1-a1f9-f71667d06267",
+      "name": "Build a Contract Abstract (Metadata Summary)",
+      "description": "Convert a contract into a structured metadata abstract — parties, term/renewal/notice, value, and key clauses (assignment, change of control, indemnity, limitation of liability, governing law) with clause references, and a worked example",
+      "tags": [
+        "legal-corporate",
+        "contract-abstraction",
+        "clm",
+        "contract-management",
+        "metadata",
+        "uk",
+        "build"
+      ],
+      "file": "legal-corporate/build-contract-abstract.md"
+    },
+    {
+      "uuid": "6345573d-acf2-4e13-94d1-a522712614a3",
+      "name": "Build a Playbook-Based Contract Review Issues List",
+      "description": "Convert a contract and a review playbook into a clause-by-clause issues list — deviation from standard, risk rating, preferred/fallback position and a redline-ready note per issue, and a worked example",
+      "tags": [
+        "legal-corporate",
+        "contract-review",
+        "playbook",
+        "clm",
+        "risk",
+        "uk",
+        "build"
+      ],
+      "file": "legal-corporate/build-contract-review-issues-list.md"
+    },
+    {
+      "uuid": "518e09bc-ed26-4a53-bbb0-63229355f32d",
+      "name": "Build a Contract Obligation & Milestone Register",
+      "description": "Convert executed contracts into an obligations register — obligation, obligated party, clause reference, trigger/due date, deliverable, penalty/SLA and status, and a worked example",
+      "tags": [
+        "legal-corporate",
+        "obligation-management",
+        "clm",
+        "contract-management",
+        "milestones",
+        "uk",
+        "build"
+      ],
+      "file": "legal-corporate/build-obligation-register.md"
+    },
+    {
+      "uuid": "1a5589b8-635a-49bf-885e-098837b3e63c",
+      "name": "Build an M&A Due Diligence Index & Red-Flag List",
+      "description": "Convert a data room into a due-diligence index and red-flag issues list — documents by workstream (corporate, commercial, IP, employment, data/privacy, litigation), severity, impact and follow-ups, and a worked example",
+      "tags": [
+        "legal-corporate",
+        "m-and-a",
+        "due-diligence",
+        "data-room",
+        "red-flags",
+        "uk",
+        "build"
+      ],
+      "file": "legal-corporate/build-ma-due-diligence-index.md"
+    },
+    {
+      "uuid": "e85dc61d-8f68-42f4-8cfd-a9a1b70cdd32",
+      "name": "Build an Outside-Counsel-Guidelines Billing Exception Report",
+      "description": "Convert a LEDES invoice and OCG ruleset into a billing exception report — block-billing, rate-cap and fee-earner violations, no-charge tasks and UTBMS misuse, with a proposed adjustment per line, and a worked example",
+      "tags": [
+        "legal-billing",
+        "outside-counsel-guidelines",
+        "e-billing",
+        "ledes",
+        "invoice-review",
+        "uk",
+        "build"
+      ],
+      "file": "legal-billing/build-ocg-billing-exception-report.md"
+    },
+    {
+      "uuid": "7530a7ed-2ee9-46ec-9f0d-3ac147d63880",
+      "name": "Build a Phased Matter Budget (UTBMS)",
+      "description": "Convert a matter plan into a phased budget on the UTBMS code set — budgeted fees/hours by phase, fees-to-date, estimate-at-completion and variance flags, and a worked example",
+      "tags": [
+        "legal-billing",
+        "matter-budget",
+        "utbms",
+        "legal-spend",
+        "matter-management",
+        "uk",
+        "build"
+      ],
+      "file": "legal-billing/build-matter-budget.md"
+    },
+    {
+      "uuid": "c3e83ea2-cd2e-4d25-8dbc-c18cf6a6047e",
+      "name": "Build a Legal Spend Analytics Summary",
+      "description": "Convert e-billing data into a legal spend analytics summary — spend by matter/firm/practice/grade, blended rates, AFA-vs-hourly mix and budget variance, and a worked example",
+      "tags": [
+        "legal-billing",
+        "legal-spend",
+        "analytics",
+        "e-billing",
+        "legal-operations",
+        "uk",
+        "build"
+      ],
+      "file": "legal-billing/build-legal-spend-analytics.md"
+    },
+    {
+      "uuid": "0529443f-99da-4419-aad9-1d5e52fa9425",
+      "name": "Build a Matter Intake & Conflicts-Triage Record",
+      "description": "Convert an intake request into a structured matter record — metadata, scope, risk/value flags, conflicts-check party list (SRA conflicts) and routing/approval, and a worked example",
+      "tags": [
+        "legal-ops",
+        "matter-intake",
+        "conflicts",
+        "matter-management",
+        "legal-operations",
+        "uk",
+        "build"
+      ],
+      "file": "legal-ops/build-matter-intake-record.md"
+    },
+    {
+      "uuid": "fd6a82c0-9d1f-481a-a61b-934be3662213",
+      "name": "Build a Matter Status / Reporting Dataset",
+      "description": "Convert matter records into a status reporting dataset — status, phase, budget vs actual, next key dates and risk per matter, feeding a legal-ops dashboard, and a worked example",
+      "tags": [
+        "legal-ops",
+        "matter-status",
+        "reporting",
+        "matter-management",
+        "legal-operations",
+        "uk",
+        "build"
+      ],
+      "file": "legal-ops/build-matter-status-report.md"
+    },
+    {
+      "uuid": "932c703f-9598-4257-a1a4-d26d1a1efcbb",
+      "name": "Build an Early Data Assessment (EDA) Report",
+      "description": "Convert collection statistics into an Early Data Assessment report — cull funnel, projected review population and cost model, aligned to CPR PD57AD and the Disclosure Review Document, and a worked example",
+      "tags": [
+        "legal-disputes",
+        "early-data-assessment",
+        "ediscovery",
+        "disclosure",
+        "pd57ad",
+        "uk",
+        "build"
+      ],
+      "file": "legal-disputes/build-early-data-assessment-report.md"
+    },
+    {
+      "uuid": "a3497ba7-8a4b-4f8b-a934-d1ae95e08988",
+      "name": "Build an Investigation Chronology / Timeline",
+      "description": "Convert reviewed facts and documents into a sourced investigation chronology — date, event, actors, disclosure/source citation, issue tag, hot-doc and conflict flags, and a worked example",
+      "tags": [
+        "legal-disputes",
+        "chronology",
+        "timeline",
+        "investigations",
+        "disclosure",
+        "uk",
+        "build"
+      ],
+      "file": "legal-disputes/build-investigation-chronology.md"
+    },
+    {
+      "uuid": "aeee044c-343b-40a8-a8a6-b4134c68b0fa",
+      "name": "Build a Regulatory RFI / Request Response Tracker",
+      "description": "Convert a UK regulator's information requests (FCA/CMA/ICO/SFO) into a response tracker — item, owner, due date, status, responsive documents, objections/privilege and reference, and a worked example",
+      "tags": [
+        "legal-disputes",
+        "rfi",
+        "regulatory",
+        "response-tracker",
+        "fca",
+        "uk",
+        "build"
+      ],
+      "file": "legal-disputes/build-rfi-response-tracker.md"
     }
   ]
 }
