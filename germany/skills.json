@@ -351,6 +351,22 @@
         "estg"
       ],
       "file": "tax-optimization/build-germany-tax-optimization-plan.md"
+    },
+    {
+      "uuid": "1f05c761-42d4-4747-8e5f-da89d606ba2e",
+      "name": "Build the German Insurance Tax Return (Versicherungsteuer-Anmeldung — ELSTER XML)",
+      "description": "Convert insurer premium data into the German Versicherungsteuer-Anmeldung as ELSTER XML (via ERiC to the BZSt) — 19% standard and reduced rates, exempt premiums, Feuerschutzsteuer interaction, self-assessed tax, and a worked example",
+      "tags": [
+        "insurance",
+        "versicherungsteuer",
+        "insurance-tax",
+        "elster",
+        "bzst",
+        "tax",
+        "germany",
+        "convert"
+      ],
+      "file": "insurance/build-versicherungsteuer-anmeldung.md"
     }
   ]
 }

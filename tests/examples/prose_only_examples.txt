@@ -210,3 +210,4 @@ us/legal-ediscovery/generate-legal-hold-notice.md
 us/payments/build-nacha-ach-file.md
 us/payroll/file-new-hire-report.md
 us/sec/build-edgar-ixbrl.md
+european-union/insurance/build-ifrs17-esef-tagging.md
