@@ -834,6 +834,36 @@
         "convert"
       ],
       "file": "sales-tax/build-state-sales-tax-return.md"
+    },
+    {
+      "uuid": "245d8758-e88b-4d8a-978f-820b5e930946",
+      "name": "Build a NAIC Statutory Annual Statement Dataset",
+      "description": "Convert a US insurer's statutory-basis financials into the NAIC Annual/Quarterly Statement dataset — Assets/Liabilities-Surplus/Statement of Income pages, Schedule T premium allocation, P&C vs Life vs Health blank, balance-sheet and surplus reconciliation, and a worked example",
+      "tags": [
+        "insurance",
+        "naic",
+        "statutory-accounting",
+        "annual-statement",
+        "financial-statements",
+        "us",
+        "convert"
+      ],
+      "file": "insurance/build-naic-annual-statement.md"
+    },
+    {
+      "uuid": "fa1f3e69-f420-44af-9247-b769ab46a6e2",
+      "name": "Build an ACORD P&C Data Message (XML)",
+      "description": "Convert policy or claim (FNOL) data into an ACORD P&C/Surety XML message — SignonRq envelope, ClaimsNotificationAddRq / PolicyAddRq patterns, parties and coverages, ACORD code lists, and a worked example",
+      "tags": [
+        "insurance",
+        "acord",
+        "p-and-c",
+        "xml",
+        "data-exchange",
+        "us",
+        "convert"
+      ],
+      "file": "insurance/build-acord-xml.md"
     }
   ]
 }

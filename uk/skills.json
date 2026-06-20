@@ -389,6 +389,38 @@
         "convert"
       ],
       "file": "payments/build-bacs-standard18-file.md"
+    },
+    {
+      "uuid": "0a1b8368-306d-47e0-aa1f-5925039fa09f",
+      "name": "Build a Solvency UK Return (PRA XBRL Instance)",
+      "description": "Convert a UK insurer's balance sheet, own funds and capital figures into a Solvency UK / National Specific Template XBRL return (Bank of England taxonomy) for BEEDS/RegData — retained QRTs plus NS.xx templates, SCR/MCR reconciliation, and a worked example",
+      "tags": [
+        "insurance",
+        "solvency-uk",
+        "pra",
+        "bank-of-england",
+        "beeds",
+        "xbrl",
+        "prudential-reporting",
+        "uk",
+        "convert"
+      ],
+      "file": "insurance/build-solvency-uk-qrt-xbrl.md"
+    },
+    {
+      "uuid": "f733bdd5-4f26-41ad-8b83-7c9133962206",
+      "name": "Build the Insurance Premium Tax Return (IPT100)",
+      "description": "Convert premium ledgers into the HMRC Insurance Premium Tax return (IPT100) — standard (12%) and higher (20%) rate splits, exempt premiums, cash vs special accounting scheme, adjustments, net IPT payable, and a worked example",
+      "tags": [
+        "insurance",
+        "insurance-premium-tax",
+        "ipt",
+        "hmrc",
+        "tax",
+        "uk",
+        "convert"
+      ],
+      "file": "insurance/build-ipt-return.md"
     }
   ]
 }

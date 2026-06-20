@@ -88,6 +88,8 @@ Each `.md` file is a self-contained conversion recipe: the input data required, 
 | [payments](us/payments/) | [build-nacha-ach-file](us/payments/build-nacha-ach-file.md) | Convert a payment batch into a NACHA-formatted ACH file (94-character fixed records) |
 | [fatca](us/fatca/) | [build-fatca-8966-xml](us/fatca/build-fatca-8966-xml.md) | Convert account-holder data into the FATCA Form 8966 XML for IDES |
 | [sales-tax](us/sales-tax/) | [build-state-sales-tax-return](us/sales-tax/build-state-sales-tax-return.md) | Convert sales data into a multi-jurisdiction state sales & use tax return dataset |
+| [insurance](us/insurance/) | [build-naic-annual-statement](us/insurance/build-naic-annual-statement.md) | Convert a US insurer's statutory financials into the NAIC Annual/Quarterly Statement dataset — pages 2-4, Schedule T, blank selection, reconciliations |
+| [insurance](us/insurance/) | [build-acord-xml](us/insurance/build-acord-xml.md) | Convert policy or claim (FNOL) data into an ACORD P&C/Surety XML message — SignonRq envelope, ClaimsNotificationAddRq/PolicyAddRq, parties, coverages, code lists |
 
 ---
 
@@ -156,6 +158,8 @@ Each `.md` file is a self-contained conversion recipe: the input data required, 
 | [trusts](uk/trusts/) | [register-trust-trs](uk/trusts/register-trust-trs.md) | Convert trust details (trustees, settlor, beneficiaries, assets) into an HMRC Trust Registration Service (TRS) registration or update |
 | [paye-rti](uk/paye-rti/) | [build-p11d-expenses-benefits](uk/paye-rti/build-p11d-expenses-benefits.md) | Convert employee benefits data into HMRC P11D / P11D(b) submission XML |
 | [payments](uk/payments/) | [build-bacs-standard18-file](uk/payments/build-bacs-standard18-file.md) | Convert a payment run into a Bacs Standard 18 file (Bacstel-IP) |
+| [insurance](uk/insurance/) | [build-solvency-uk-qrt-xbrl](uk/insurance/build-solvency-uk-qrt-xbrl.md) | Convert a UK insurer's prudential figures into a Solvency UK / National Specific Template XBRL return (Bank of England taxonomy) for BEEDS/RegData |
+| [insurance](uk/insurance/) | [build-ipt-return](uk/insurance/build-ipt-return.md) | Convert premium ledgers into the HMRC Insurance Premium Tax return (IPT100) — standard 12% / higher 20% splits, exemptions, accounting basis, net IPT payable |
 
 ---
 
@@ -178,6 +182,7 @@ Each `.md` file is a self-contained conversion recipe: the input data required, 
 | [legal-ediscovery](germany/legal-ediscovery/) | [build-dsgvo-ediscovery-impact-assessment](germany/legal-ediscovery/build-dsgvo-ediscovery-impact-assessment.md) | Build a structured DSGVO lawfulness assessment (Art. 6 basis, Art. 49 transfer derogations, minimisation) for a foreign discovery request |
 | [dac7](germany/dac7/) | [build-dac7-dip-xml](germany/dac7/build-dac7-dip-xml.md) | Build the DAC7 platform-operator report (PStTG) as DIP-XML from digital-platform seller and transaction data, filed to the BZSt |
 | [aml](germany/aml/) | [file-goaml-verdachtsmeldung-xml](germany/aml/file-goaml-verdachtsmeldung-xml.md) | Build a suspicious-activity report (Verdachtsmeldung/STR) as goAML XML for filing to the German FIU |
+| [insurance](germany/insurance/) | [build-versicherungsteuer-anmeldung](germany/insurance/build-versicherungsteuer-anmeldung.md) | Convert insurer premium data into the Versicherungsteuer-Anmeldung as ELSTER XML (via ERiC to the BZSt) — 19% / reduced rates, exemptions, Feuerschutzsteuer, self-assessed tax |
 
 ---
 
@@ -452,6 +457,8 @@ Each `.md` file is a self-contained conversion recipe: the input data required, 
 | [financial-reporting](european-union/financial-reporting/) | [build-esef-annual-report-ixbrl](european-union/financial-reporting/build-esef-annual-report-ixbrl.md) | Convert IFRS consolidated financial statements into the ESEF iXBRL annual report |
 | [sustainability](european-union/sustainability/) | [build-csrd-esrs-digital-tagging-xbrl](european-union/sustainability/build-csrd-esrs-digital-tagging-xbrl.md) | Convert sustainability data into the ESRS-tagged sustainability statement (iXBRL) |
 | [vat](european-union/vat/) | [build-vat-oss-union-return-xml](european-union/vat/build-vat-oss-union-return-xml.md) | Convert cross-border B2C sales into the VAT OSS Union-scheme return |
+| [insurance](european-union/insurance/) | [build-solvency-ii-qrt-xbrl](european-union/insurance/build-solvency-ii-qrt-xbrl.md) | Convert an insurer's balance sheet, own funds and capital figures into a Solvency II QRT XBRL instance (EIOPA taxonomy) — S.02.01, S.23.01, S.25/S.28, dimensional contexts |
+| [insurance](european-union/insurance/) | [build-ifrs17-esef-tagging](european-union/insurance/build-ifrs17-esef-tagging.md) | Convert a listed insurer's IFRS 17 financial statements into ESEF Inline-XBRL tagging — insurance contract liabilities, CSM and risk-adjustment movements, anchored extensions |
 
 ---
 
