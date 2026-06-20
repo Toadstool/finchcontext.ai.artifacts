@@ -49,6 +49,21 @@
       "description": "Convert débitos consolidated from eSocial (S-1299) and EFD-Reinf (R-2099 / R-4099) — reconciled with créditos, compensações and suspensões — into the DCTFWeb declaration for the período and generate the DARF for payment, processed via e-CAC / Portal DCTFWeb (SERPRO)",
       "tags": ["dctfweb", "tax", "brazil", "brasil", "darf", "esocial", "efd-reinf", "e-cac", "serpro", "convert", "build"],
       "file": "tax/build-dctfweb.md"
+    },
+    {
+      "uuid": "8f0cd9ff-4ba1-420b-9037-4669271695b2",
+      "name": "Build a CNAB 240 Payment / Collection File",
+      "description": "Convert a payment or boleto-collection batch into a FEBRABAN CNAB 240 file — 240-position header/batch/segment/trailer records, segments A/B/J/O/P/Q, amounts in centavos, trailer reconciliation, and a worked example",
+      "tags": [
+        "payments",
+        "cnab-240",
+        "febraban",
+        "bank-file",
+        "boleto",
+        "brazil",
+        "convert"
+      ],
+      "file": "payments/build-cnab240-file.md"
     }
   ]
 }

@@ -68,6 +68,21 @@
         "tuir"
       ],
       "file": "tax-optimization/build-italy-tax-optimization-plan.md"
+    },
+    {
+      "uuid": "9a11a8ca-daa6-47b1-8255-6637ad3bcbfd",
+      "name": "Build the Italian FTT (Tobin Tax) Declaration",
+      "description": "Convert in-scope transactions into the Italian FTT return (Modello FTT) — share-transfer component (0.1%/0.2%) on net daily balances, derivative fixed tariffs, HFT component, exemptions, and a worked example",
+      "tags": [
+        "financial-tax",
+        "ftt",
+        "tobin-tax",
+        "financial-transaction-tax",
+        "agenzia-entrate",
+        "italy",
+        "convert"
+      ],
+      "file": "financial-tax/build-ftt-tobin-declaration.md"
     }
   ]
 }

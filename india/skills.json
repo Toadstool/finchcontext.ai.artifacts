@@ -182,6 +182,67 @@
         "convert"
       ],
       "file": "tax/build-form16.md"
+    },
+    {
+      "uuid": "8acd97b8-9e67-4bde-b119-fc3a4698f4b1",
+      "name": "Build the MCA AOC-4 XBRL Financial Statements",
+      "description": "Convert annual accounts into the MCA AOC-4 XBRL instance (C&I or Ind-AS taxonomy) for the Indian Registrar of Companies — balance sheet/P&L/notes tagging, CIN context, balance-sheet reconciliation, MCA21 validation, and a worked example",
+      "tags": [
+        "financial-statements",
+        "mca",
+        "aoc-4",
+        "xbrl",
+        "roc",
+        "india",
+        "convert"
+      ],
+      "file": "financial-statements/build-mca-aoc4-xbrl.md"
+    },
+    {
+      "uuid": "8460a7cd-ebd5-4232-b707-d4061d0df70e",
+      "name": "Build an NPCI NACH Debit File",
+      "description": "Convert a recurring-collection batch into an NPCI NACH (ACH Debit) fixed-width input file — header/detail/trailer records, UMRN mandates, destination IFSC, amounts in paise, control totals, and a worked example",
+      "tags": [
+        "payments",
+        "nach",
+        "npci",
+        "ach-debit",
+        "bank-file",
+        "india",
+        "convert"
+      ],
+      "file": "payments/build-nach-mandate-file.md"
+    },
+    {
+      "uuid": "70745bbb-d924-44bd-aa4a-6476307853da",
+      "name": "Build a FIU-IND STR / CTR (FINnet XML)",
+      "description": "Convert a flagged case into a FIU-IND report (STR/CTR/NTR) in the FINnet XML schema — reporting entity, accounts, transactions, individual/entity parties, grounds of suspicion, and a worked example",
+      "tags": [
+        "aml",
+        "fiu-ind",
+        "str",
+        "ctr",
+        "finnet",
+        "pmla",
+        "india",
+        "convert"
+      ],
+      "file": "aml/build-fiu-ind-str-xml.md"
+    },
+    {
+      "uuid": "86d5239f-b803-4ded-934f-0ca9d39da375",
+      "name": "Build a LEDES 1998B Billing File — India",
+      "description": "Convert Indian advocate/firm time and disbursement entries into a LEDES 1998B pipe-delimited e-billing file — INR amounts, GST (forward vs reverse charge), UTBMS task/activity/expense codes, invoice-total reconciliation, and a worked example",
+      "tags": [
+        "legal-ediscovery",
+        "ledes-1998b",
+        "legal-billing",
+        "utbms",
+        "gst",
+        "india",
+        "convert"
+      ],
+      "file": "legal-ediscovery/build-ledes-1998b-billing.md"
     }
   ]
 }

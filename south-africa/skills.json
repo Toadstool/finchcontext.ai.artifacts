@@ -35,6 +35,22 @@
       "description": "Convert import/export shipment data into the SARS Customs Clearance Declaration (SAD500 and continuation sheets) submitted via SARS EDI — Customs Procedure Code, tariff (HS) classification, customs value, duties and import VAT (15% on the ATV)",
       "tags": ["customs", "south-africa", "sars", "sad500", "ccd", "customs-declaration", "import-vat", "convert", "build"],
       "file": "customs/build-sars-customs-declaration.md"
+    },
+    {
+      "uuid": "d26af674-587f-4589-bf91-e763c86d5dab",
+      "name": "Build a FIC Suspicious Transaction Report (goAML XML)",
+      "description": "Convert a suspicious-activity case into a South African FIC goAML STR/SAR XML — reporting entity (rentity_id), reporting person, transactions with t_from/t_to parties and accounts, ZAR amounts, indicators, narrative, and a worked example",
+      "tags": [
+        "aml",
+        "fic",
+        "goaml",
+        "str",
+        "sar",
+        "fic-act",
+        "south-africa",
+        "convert"
+      ],
+      "file": "aml/build-fic-goaml-str.md"
     }
   ]
 }

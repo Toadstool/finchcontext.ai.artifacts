@@ -90,6 +90,7 @@ Each `.md` file is a self-contained conversion recipe: the input data required, 
 | [sales-tax](us/sales-tax/) | [build-state-sales-tax-return](us/sales-tax/build-state-sales-tax-return.md) | Convert sales data into a multi-jurisdiction state sales & use tax return dataset |
 | [insurance](us/insurance/) | [build-naic-annual-statement](us/insurance/build-naic-annual-statement.md) | Convert a US insurer's statutory financials into the NAIC Annual/Quarterly Statement dataset — pages 2-4, Schedule T, blank selection, reconciliations |
 | [insurance](us/insurance/) | [build-acord-xml](us/insurance/build-acord-xml.md) | Convert policy or claim (FNOL) data into an ACORD P&C/Surety XML message — SignonRq envelope, ClaimsNotificationAddRq/PolicyAddRq, parties, coverages, code lists |
+| [regulatory](us/regulatory/) | [build-ffiec-call-report](us/regulatory/build-ffiec-call-report.md) | Convert a US bank's figures into the FFIEC 031/041/051 Call Report XBRL for the CDR — MDRM data points, Schedules RC/RI/RC-R, edits, reconciliation |
 
 ---
 
@@ -202,6 +203,7 @@ Each `.md` file is a self-contained conversion recipe: the input data required, 
 | [regulatory](france/regulatory/) | [generate-acpr-ruba-xbrl](france/regulatory/generate-acpr-ruba-xbrl.md) | Convert prudential banking data into RUBA XBRL (with COREP/FINREP/AnaCredit) filed to the ACPR via OneGate |
 | [einvoicing](france/einvoicing/) | [build-france-ereporting-transaction-data](france/einvoicing/build-france-ereporting-transaction-data.md) | Assemble B2C/B2B-international transaction and payment data into e-reporting transmitted to the DGFiP through a certified PDP |
 | [einvoicing](france/einvoicing/) | [build-france-einvoice-ubl-for-pdp](france/einvoicing/build-france-einvoice-ubl-for-pdp.md) | Build an EN 16931 e-invoice (UBL 2.1 / CII / Factur-X) routed through a certified PDP in the Y-model reform |
+| [financial-tax](france/financial-tax/) | [build-ttf-declaration](france/financial-tax/build-ttf-declaration.md) | Convert securities-transaction data into the French TTF return — in-scope French equities (>€1bn), 0.3% base after intraday netting, exemptions |
 
 ---
 
@@ -274,6 +276,10 @@ Each `.md` file is a self-contained conversion recipe: the input data required, 
 | [gst](india/gst/) | [build-gstr9-json](india/gst/build-gstr9-json.md) | Convert the year's GST data into the GSTR-9 annual return JSON |
 | [gst](india/gst/) | [reconcile-gstr2b-itc](india/gst/reconcile-gstr2b-itc.md) | Reconcile a GSTR-2B JSON against the purchase register into an ITC reconciliation report |
 | [tax](india/tax/) | [build-form16](india/tax/build-form16.md) | Convert annual payroll and investment proofs into Form 16 Part B figures (JSON) |
+| [financial-statements](india/financial-statements/) | [build-mca-aoc4-xbrl](india/financial-statements/build-mca-aoc4-xbrl.md) | Convert annual accounts into the MCA AOC-4 XBRL instance (C&I/Ind-AS taxonomy) for the RoC — balance sheet/P&L/notes tagging, MCA21 validation |
+| [payments](india/payments/) | [build-nach-mandate-file](india/payments/build-nach-mandate-file.md) | Convert a recurring-collection batch into an NPCI NACH ACH Debit fixed-width file — header/detail/trailer, UMRN mandates, IFSC, amounts in paise |
+| [aml](india/aml/) | [build-fiu-ind-str-xml](india/aml/build-fiu-ind-str-xml.md) | Convert a flagged case into a FIU-IND report (STR/CTR) in FINnet XML — reporting entity, accounts, transactions, parties, grounds of suspicion |
+| [legal-ediscovery](india/legal-ediscovery/) | [build-ledes-1998b-billing](india/legal-ediscovery/build-ledes-1998b-billing.md) | Convert Indian firm time entries into a LEDES 1998B e-billing file — INR amounts, GST (forward/reverse charge), UTBMS codes, invoice reconciliation |
 
 ---
 
@@ -288,6 +294,7 @@ Each `.md` file is a self-contained conversion recipe: the input data required, 
 | [payroll](brazil/payroll/) | [build-esocial-event-xml](brazil/payroll/build-esocial-event-xml.md) | Convert payroll/labor data into an eSocial event XML |
 | [payroll](brazil/payroll/) | [build-efd-reinf-r2010-xml](brazil/payroll/build-efd-reinf-r2010-xml.md) | Convert withholding/service data into an EFD-Reinf event XML |
 | [tax](brazil/tax/) | [build-dctfweb](brazil/tax/build-dctfweb.md) | Convert consolidated debits into the DCTFWeb declaration and generate the DARF |
+| [payments](brazil/payments/) | [build-cnab240-file](brazil/payments/build-cnab240-file.md) | Convert a payment/boleto-collection batch into a FEBRABAN CNAB 240 file — 240-position header/batch/segment/trailer records, segments A/B/J/O/P/Q |
 
 ---
 
@@ -315,6 +322,7 @@ Each `.md` file is a self-contained conversion recipe: the input data required, 
 | [payroll](italy/payroll/) | [build-uniemens-xml](italy/payroll/build-uniemens-xml.md) | Convert payroll into the UniEmens XML transmitted to INPS |
 | [tax](italy/tax/) | [build-f24-delega-pagamento](italy/tax/build-f24-delega-pagamento.md) | Convert tax/contribution debits into the F24 telematic payment delega |
 | [financial-statements](italy/financial-statements/) | [build-bilancio-xbrl](italy/financial-statements/build-bilancio-xbrl.md) | Convert annual financial statements into the Bilancio XBRL instance |
+| [financial-tax](italy/financial-tax/) | [build-ftt-tobin-declaration](italy/financial-tax/build-ftt-tobin-declaration.md) | Convert in-scope transactions into the Italian FTT (Tobin Tax) return — share component (0.1%/0.2%) on net balances, derivative tariffs, HFT, exemptions |
 
 ---
 
@@ -405,6 +413,9 @@ Each `.md` file is a self-contained conversion recipe: the input data required, 
 | [super](australia/super/) | [build-superstream-contribution](australia/super/build-superstream-contribution.md) | Convert super contributions into the SuperStream contribution data message |
 | [tax](australia/tax/) | [build-taxable-payments-annual-report](australia/tax/build-taxable-payments-annual-report.md) | Convert contractor payment data into the ATO TPAR |
 | [payroll](australia/payroll/) | [build-tfn-declaration](australia/payroll/build-tfn-declaration.md) | Convert new-employee TFN declaration data into the ATO electronic TFN declaration report XML |
+| [payments](australia/payments/) | [build-becs-aba-file](australia/payments/build-becs-aba-file.md) | Convert a payment/direct-debit run into an Australian ABA (BECS) file — 120-char Type 0/1/7 records, BSB addressing, amounts in cents, file totals |
+| [aml](australia/aml/) | [build-austrac-ifti-smr](australia/aml/build-austrac-ifti-smr.md) | Convert reportable transactions or a suspicion case into AUSTRAC IFTI/SMR/TTR XML — parties, AUD amounts, grounds for suspicion |
+| [legal-ediscovery](australia/legal-ediscovery/) | [build-default-document-protocol-load-file](australia/legal-ediscovery/build-default-document-protocol-load-file.md) | Convert a reviewed set into a Federal Court discovery load file (Default Document Management Protocol) — metadata fields, Document IDs, families |
 
 ---
 
@@ -418,6 +429,9 @@ Each `.md` file is a self-contained conversion recipe: the input data required, 
 | [tax](canada/tax/) | [build-t2-corporation-internet-filing](canada/tax/build-t2-corporation-internet-filing.md) | Convert corporate financials into the T2 return for CRA Corporation Internet Filing |
 | [tax](canada/tax/) | [build-t5-investment-income-xml](canada/tax/build-t5-investment-income-xml.md) | Convert investment-income data into the T5 information return XML for CRA |
 | [payments](canada/payments/) | [build-cpa005-eft-file](canada/payments/build-cpa005-eft-file.md) | Convert a payment batch into the Canadian CPA Standard 005 EFT file |
+| [legal-ediscovery](canada/legal-ediscovery/) | [build-ledes-1998b-billing](canada/legal-ediscovery/build-ledes-1998b-billing.md) | Convert Canadian firm time entries into a LEDES 1998B e-billing file — CAD amounts, GST/HST/PST, UTBMS codes, invoice reconciliation |
+| [legal-ediscovery](canada/legal-ediscovery/) | [build-sedona-affidavit-of-documents](canada/legal-ediscovery/build-sedona-affidavit-of-documents.md) | Convert a reviewed set into an Affidavit of Documents schedule (Schedules A/B/C) aligned to the Sedona Canada Principles — privilege grounds, dispositions |
+| [aml](canada/aml/) | [build-fintrac-str-batch](canada/aml/build-fintrac-str-batch.md) | Convert a suspicion case or large-cash transactions into a FINTRAC STR/LCTR batch report — starting/completing actions, conductors, CAD amounts |
 
 ---
 
@@ -442,6 +456,7 @@ Each `.md` file is a self-contained conversion recipe: the input data required, 
 | [payroll](south-africa/payroll/) | [build-emp501-irp5-it3a](south-africa/payroll/build-emp501-irp5-it3a.md) | Convert annual/interim payroll into the EMP501 reconciliation and IRP5/IT3(a) import |
 | [tax](south-africa/tax/) | [build-itr14-corporate](south-africa/tax/build-itr14-corporate.md) | Convert company financials into the ITR14 corporate income tax return |
 | [customs](south-africa/customs/) | [build-sars-customs-declaration](south-africa/customs/build-sars-customs-declaration.md) | Convert shipment data into the SARS customs clearance declaration |
+| [aml](south-africa/aml/) | [build-fic-goaml-str](south-africa/aml/build-fic-goaml-str.md) | Convert a suspicious-activity case into a South African FIC goAML STR/SAR XML — rentity_id, t_from/t_to parties and accounts, ZAR amounts, narrative |
 
 ---
 
@@ -459,6 +474,9 @@ Each `.md` file is a self-contained conversion recipe: the input data required, 
 | [vat](european-union/vat/) | [build-vat-oss-union-return-xml](european-union/vat/build-vat-oss-union-return-xml.md) | Convert cross-border B2C sales into the VAT OSS Union-scheme return |
 | [insurance](european-union/insurance/) | [build-solvency-ii-qrt-xbrl](european-union/insurance/build-solvency-ii-qrt-xbrl.md) | Convert an insurer's balance sheet, own funds and capital figures into a Solvency II QRT XBRL instance (EIOPA taxonomy) — S.02.01, S.23.01, S.25/S.28, dimensional contexts |
 | [insurance](european-union/insurance/) | [build-ifrs17-esef-tagging](european-union/insurance/build-ifrs17-esef-tagging.md) | Convert a listed insurer's IFRS 17 financial statements into ESEF Inline-XBRL tagging — insurance contract liabilities, CSM and risk-adjustment movements, anchored extensions |
+| [regulatory](european-union/regulatory/) | [build-corep-finrep-xbrl](european-union/regulatory/build-corep-finrep-xbrl.md) | Convert a bank's own-funds and financial figures into an EBA COREP/FINREP XBRL instance (DPM) — C 01.00/C 03.00, FINREP F 01.01/F 02.00, filing indicators |
+| [regulatory](european-union/regulatory/) | [build-mifir-transaction-report](european-union/regulatory/build-mifir-transaction-report.md) | Convert executed-trade data into an ESMA MiFIR transaction report (auth.016 ISO 20022) — LEI/CONCAT parties, instrument, venue MIC, flags, T+1 |
+| [regulatory](european-union/regulatory/) | [build-emir-refit-report](european-union/regulatory/build-emir-refit-report.md) | Convert derivative-contract data into an EMIR REFIT ISO 20022 report (auth.030) — UTI/UPI, counterparty tables, action types, valuation, margins, T+1 |
 
 ---
 
@@ -523,6 +541,7 @@ Each `.md` file is a self-contained conversion recipe: the input data required, 
 |---|---|---|
 | [tax](singapore/tax/) | [build-gst-f5-return](singapore/tax/build-gst-f5-return.md) | Convert sales/purchase data into the IRAS GST F5 return boxes (JSON) |
 | [einvoicing](singapore/einvoicing/) | [build-invoicenow-peppol-invoice](singapore/einvoicing/build-invoicenow-peppol-invoice.md) | Convert invoice data into a Peppol PINT SG e-invoice for InvoiceNow |
+| [financial-statements](singapore/financial-statements/) | [build-acra-xbrl](singapore/financial-statements/build-acra-xbrl.md) | Convert financial statements into the ACRA Simplified/Full XBRL format (BizFinx/Seamless Filing) — required elements, UEN context, validation |
 
 ---
 
