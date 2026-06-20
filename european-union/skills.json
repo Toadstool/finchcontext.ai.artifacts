@@ -70,6 +70,55 @@
       "description": "Convert a listed insurer's IFRS 17 financial statements into ESEF Inline-XBRL tagging — insurance contract liabilities, CSM and risk-adjustment movements, IFRS taxonomy elements, anchored extensions, note block tagging, and a worked example",
       "tags": ["insurance", "ifrs-17", "esef", "ixbrl", "xbrl", "financial-statements", "european-union", "convert"],
       "file": "insurance/build-ifrs17-esef-tagging.md"
+    },
+    {
+      "uuid": "f5280915-9105-4a7b-9839-0b767b81eddf",
+      "name": "Build an EBA COREP / FINREP Return (DPM XBRL)",
+      "description": "Convert a bank's own-funds, capital-ratio and financial-statement figures into an EBA COREP/FINREP XBRL instance (DPM taxonomy) — C 01.00/C 03.00 own funds & ratios, FINREP F 01.01/F 02.00, filing indicators, dimensional contexts, and a worked example",
+      "tags": [
+        "regulatory",
+        "corep",
+        "finrep",
+        "eba",
+        "xbrl",
+        "banking",
+        "prudential-reporting",
+        "european-union",
+        "convert"
+      ],
+      "file": "regulatory/build-corep-finrep-xbrl.md"
+    },
+    {
+      "uuid": "9394e650-2b3e-4df8-b5f6-a1d8ad14508a",
+      "name": "Build a MiFIR Transaction Report (ESMA ISO 20022)",
+      "description": "Convert executed-trade data into an ESMA MiFIR transaction report (auth.016 ISO 20022 XML) — executing/buyer/seller identification (LEI or national ID/CONCAT), instrument, price, venue MIC, short-sale and waiver flags, T+1, and a worked example",
+      "tags": [
+        "regulatory",
+        "mifir",
+        "transaction-reporting",
+        "esma",
+        "iso-20022",
+        "securities",
+        "european-union",
+        "convert"
+      ],
+      "file": "regulatory/build-mifir-transaction-report.md"
+    },
+    {
+      "uuid": "ed267d94-44a5-43fa-a32f-03c5570a55e3",
+      "name": "Build an EMIR REFIT Derivative Report (ISO 20022)",
+      "description": "Convert derivative-contract data into an EMIR REFIT ISO 20022 report (auth.030 XML) for a trade repository — UTI/UPI, counterparty tables, action/event types, notional and valuation, margins, T+1, and a worked example",
+      "tags": [
+        "regulatory",
+        "emir",
+        "derivatives",
+        "esma",
+        "iso-20022",
+        "trade-reporting",
+        "european-union",
+        "convert"
+      ],
+      "file": "regulatory/build-emir-refit-report.md"
     }
   ]
 }

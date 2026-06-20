@@ -102,6 +102,51 @@
         "convert"
       ],
       "file": "payments/build-cpa005-eft-file.md"
+    },
+    {
+      "uuid": "70cb1b5d-82f1-4d2e-aaed-e1817951bb7b",
+      "name": "Build a LEDES 1998B Billing File — Canada",
+      "description": "Convert Canadian law-firm time and disbursement entries into a LEDES 1998B pipe-delimited e-billing file — CAD amounts, GST/HST/PST handling, UTBMS task/activity/expense codes, invoice-total reconciliation, and a worked example",
+      "tags": [
+        "legal-ediscovery",
+        "ledes-1998b",
+        "legal-billing",
+        "utbms",
+        "gst-hst",
+        "canada",
+        "convert"
+      ],
+      "file": "legal-ediscovery/build-ledes-1998b-billing.md"
+    },
+    {
+      "uuid": "f4f0a111-8629-44a0-8376-01852cd1bb7e",
+      "name": "Build a Sedona Canada Affidavit of Documents Schedule",
+      "description": "Convert a reviewed document set into an Affidavit of Documents schedule (Schedules A/B/C) aligned to the Sedona Canada Principles — producible vs privileged vs former-possession, privilege grounds, dispositions, and a worked example",
+      "tags": [
+        "legal-ediscovery",
+        "affidavit-of-documents",
+        "sedona-canada",
+        "discovery",
+        "privilege",
+        "canada",
+        "convert"
+      ],
+      "file": "legal-ediscovery/build-sedona-affidavit-of-documents.md"
+    },
+    {
+      "uuid": "ccd479f7-c49c-48dc-a266-19f8e5ac276f",
+      "name": "Build a FINTRAC STR / LCTR Batch Report",
+      "description": "Convert a suspicion case or large-cash transactions into a FINTRAC STR/LCTR batch report — reporting entity, transactions with starting/completing actions, conductors, CAD amounts, reasons for suspicion, and a worked example",
+      "tags": [
+        "aml",
+        "fintrac",
+        "str",
+        "lctr",
+        "pcmltfa",
+        "canada",
+        "convert"
+      ],
+      "file": "aml/build-fintrac-str-batch.md"
     }
   ]
 }

@@ -864,6 +864,22 @@
         "convert"
       ],
       "file": "insurance/build-acord-xml.md"
+    },
+    {
+      "uuid": "65faa982-c3c2-4734-9783-e3bfa3bf6c62",
+      "name": "Build an FFIEC Call Report (XBRL)",
+      "description": "Convert a US bank's balance-sheet and income figures into the FFIEC 031/041/051 Call Report XBRL for the CDR — MDRM data points (RCFD/RCON/RIAD), Schedules RC/RI/RC-R, balance-sheet and ratio reconciliation, edits, and a worked example",
+      "tags": [
+        "regulatory",
+        "ffiec",
+        "call-report",
+        "mdrm",
+        "xbrl",
+        "banking",
+        "us",
+        "convert"
+      ],
+      "file": "regulatory/build-ffiec-call-report.md"
     }
   ]
 }

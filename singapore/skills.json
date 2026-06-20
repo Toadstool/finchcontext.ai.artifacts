@@ -35,6 +35,21 @@
         "convert"
       ],
       "file": "tax/build-gst-f5-return.md"
+    },
+    {
+      "uuid": "839a6b37-62ed-41d2-a467-fc13009a9b5f",
+      "name": "Build ACRA Simplified XBRL Financial Statements",
+      "description": "Convert financial statements into the ACRA Simplified/Full XBRL format (BizFinx/Seamless Filing) for ACRA — minimum required elements, UEN context, balance-sheet reconciliation, validation, and a worked example",
+      "tags": [
+        "financial-statements",
+        "acra",
+        "xbrl",
+        "bizfinx",
+        "simplified-xbrl",
+        "singapore",
+        "convert"
+      ],
+      "file": "financial-statements/build-acra-xbrl.md"
     }
   ]
 }

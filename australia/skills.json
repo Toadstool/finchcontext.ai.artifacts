@@ -101,6 +101,52 @@
         "convert"
       ],
       "file": "payroll/build-tfn-declaration.md"
+    },
+    {
+      "uuid": "c5f90648-2707-4497-9664-97c70afe3854",
+      "name": "Build a BECS (ABA) Direct Entry File",
+      "description": "Convert a payment or direct-debit run into an Australian ABA (BECS/Direct Entry) file — 120-character Type 0/1/7 records, BSB and account addressing, transaction codes, amounts in cents, file totals, and a worked example",
+      "tags": [
+        "payments",
+        "becs",
+        "aba",
+        "direct-entry",
+        "bank-file",
+        "australia",
+        "convert"
+      ],
+      "file": "payments/build-becs-aba-file.md"
+    },
+    {
+      "uuid": "fe87d329-f565-47e2-a47d-c4d372060e01",
+      "name": "Build an AUSTRAC IFTI / SMR Report (XML)",
+      "description": "Convert reportable transactions or a suspicion case into AUSTRAC IFTI/SMR/TTR XML — reporting entity, transfer details, ordering customer and beneficiary parties, AUD amounts, grounds for suspicion, and a worked example",
+      "tags": [
+        "aml",
+        "austrac",
+        "ifti",
+        "smr",
+        "ttr",
+        "aml-ctf",
+        "australia",
+        "convert"
+      ],
+      "file": "aml/build-austrac-ifti-smr.md"
+    },
+    {
+      "uuid": "2ef13298-613a-4062-abfb-f0cf3a26d9c0",
+      "name": "Build a Federal Court Discovery Load File (Default Document Protocol)",
+      "description": "Convert a reviewed document set into a Federal Court of Australia discovery load file (Default Document Management Protocol) — agreed metadata fields, Document IDs and family ranges, text/native/image references, and a worked example",
+      "tags": [
+        "legal-ediscovery",
+        "discovery",
+        "federal-court",
+        "load-file",
+        "ddmp",
+        "australia",
+        "convert"
+      ],
+      "file": "legal-ediscovery/build-default-document-protocol-load-file.md"
     }
   ]
 }

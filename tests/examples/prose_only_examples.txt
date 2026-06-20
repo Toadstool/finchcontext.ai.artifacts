@@ -211,3 +211,8 @@ us/payments/build-nacha-ach-file.md
 us/payroll/file-new-hire-report.md
 us/sec/build-edgar-ixbrl.md
 european-union/insurance/build-ifrs17-esef-tagging.md
+india/payments/build-nach-mandate-file.md
+australia/payments/build-becs-aba-file.md
+brazil/payments/build-cnab240-file.md
+canada/legal-ediscovery/build-ledes-1998b-billing.md
+india/legal-ediscovery/build-ledes-1998b-billing.md
