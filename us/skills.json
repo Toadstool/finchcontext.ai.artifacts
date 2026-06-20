@@ -880,6 +880,276 @@
         "convert"
       ],
       "file": "regulatory/build-ffiec-call-report.md"
+    },
+    {
+      "uuid": "6ede66de-0135-4669-bb4b-b787eba948f7",
+      "name": "Build an Early Data Assessment (EDA) Report",
+      "description": "Convert collection statistics into an Early Data Assessment report — volume by custodian/source/date-range/file-type, de-dup/NIST/keyword cull funnel, projected review population and cost model, and a worked example",
+      "tags": [
+        "legal-disputes",
+        "early-data-assessment",
+        "ediscovery",
+        "investigations",
+        "edrm",
+        "us",
+        "build"
+      ],
+      "file": "legal-disputes/build-early-data-assessment-report.md"
+    },
+    {
+      "uuid": "84a4b189-82bc-47b2-be15-cb346b793476",
+      "name": "Build an Internal Investigation Plan & Scoping Memo",
+      "description": "Convert allegation facts into a privileged internal investigation plan and scoping memo — issues, scope, custodians/data sources, interview list, Upjohn/privilege protocol, workstreams and timeline, and a worked example",
+      "tags": [
+        "legal-disputes",
+        "investigations",
+        "investigation-plan",
+        "upjohn",
+        "privilege",
+        "us",
+        "build"
+      ],
+      "file": "legal-disputes/build-investigation-plan.md"
+    },
+    {
+      "uuid": "1a0c3753-1c99-4cd3-93cc-27a90835ca82",
+      "name": "Build an Investigation Chronology / Timeline",
+      "description": "Convert reviewed facts and documents into a sourced investigation chronology — date, event, actors, Bates/source citation, issue tag, hot-doc and conflict flags, and a worked example",
+      "tags": [
+        "legal-disputes",
+        "chronology",
+        "timeline",
+        "investigations",
+        "ediscovery",
+        "us",
+        "build"
+      ],
+      "file": "legal-disputes/build-investigation-chronology.md"
+    },
+    {
+      "uuid": "3e1274b7-9977-4d8a-ac47-6c12246425ab",
+      "name": "Build a Witness Interview Memo (Upjohn)",
+      "description": "Convert interview notes into a privileged witness interview memo — Upjohn warning record, topics, factual summary, credibility notes, follow-ups and privilege designation, and a worked example",
+      "tags": [
+        "legal-disputes",
+        "interview-memo",
+        "upjohn",
+        "investigations",
+        "work-product",
+        "us",
+        "build"
+      ],
+      "file": "legal-disputes/build-interview-memo.md"
+    },
+    {
+      "uuid": "e4511fc7-d2a4-4304-8e3f-200cc2f2feee",
+      "name": "Build an HSR Second Request Compliance Tracker",
+      "description": "Convert an HSR Second Request into a compliance plan/tracker — specifications mapped to custodians/data sources/search terms, privilege workflow, rolling productions, substantial-compliance certification checklist, and a worked example",
+      "tags": [
+        "legal-disputes",
+        "hsr",
+        "second-request",
+        "antitrust",
+        "investigations",
+        "us",
+        "build"
+      ],
+      "file": "legal-disputes/build-second-request-compliance-tracker.md"
+    },
+    {
+      "uuid": "edd9687f-e8b3-4aea-ab20-77ecebb04dd6",
+      "name": "Build a Regulatory RFI / Request Response Tracker",
+      "description": "Convert a regulator's information requests into a response tracker — request item, owner, due date, status, responsive documents, objections and production reference, and a worked example",
+      "tags": [
+        "legal-disputes",
+        "rfi",
+        "regulatory",
+        "response-tracker",
+        "investigations",
+        "us",
+        "build"
+      ],
+      "file": "legal-disputes/build-rfi-response-tracker.md"
+    },
+    {
+      "uuid": "1b3edcb7-1e24-4a8a-9de3-086c1f1ec1df",
+      "name": "Build a Subpoena / Third-Party Request Response Index",
+      "description": "Convert a subpoena's document categories into a response index — category, scope/objection, search performed, responsive set, privilege withholds and production reference, and a worked example",
+      "tags": [
+        "legal-disputes",
+        "subpoena",
+        "rule-45",
+        "response-index",
+        "ediscovery",
+        "us",
+        "build"
+      ],
+      "file": "legal-disputes/build-subpoena-response-index.md"
+    },
+    {
+      "uuid": "8ca37221-1b40-43cb-8c4a-89db82ff606c",
+      "name": "Build a US State-Privacy Consumer-Rights Request Log",
+      "description": "Convert consumer privacy requests into a multi-state rights-request log — request type (access/delete/correct/opt-out/appeal), governing statute and deadline, verification, exemptions and response, and a worked example",
+      "tags": [
+        "data-protection",
+        "ccpa",
+        "cpra",
+        "consumer-rights",
+        "privacy",
+        "us",
+        "build"
+      ],
+      "file": "data-protection/build-consumer-rights-request-log.md"
+    },
+    {
+      "uuid": "0009b44d-131a-492d-b67b-f1a1151536b3",
+      "name": "Build a Contract Abstract (Metadata Summary)",
+      "description": "Convert a contract into a structured metadata abstract — parties, term/renewal/notice, value, and key clauses (assignment, change of control, indemnity, limitation of liability, IP, governing law) with clause references, and a worked example",
+      "tags": [
+        "legal-corporate",
+        "contract-abstraction",
+        "clm",
+        "contract-management",
+        "metadata",
+        "us",
+        "build"
+      ],
+      "file": "legal-corporate/build-contract-abstract.md"
+    },
+    {
+      "uuid": "7cf1c389-598e-4ab1-8360-7dea7ea286be",
+      "name": "Build a Playbook-Based Contract Review Issues List",
+      "description": "Convert a contract and a review playbook into a clause-by-clause issues list — deviation from standard, risk rating, preferred/fallback position and a redline-ready note per issue, and a worked example",
+      "tags": [
+        "legal-corporate",
+        "contract-review",
+        "playbook",
+        "clm",
+        "risk",
+        "us",
+        "build"
+      ],
+      "file": "legal-corporate/build-contract-review-issues-list.md"
+    },
+    {
+      "uuid": "5629158c-8910-443b-abb6-61e2f73db046",
+      "name": "Build a Contract Obligation & Milestone Register",
+      "description": "Convert executed contracts into an obligations register — obligation, obligated party, clause reference, trigger/due date, deliverable, penalty/SLA and status, and a worked example",
+      "tags": [
+        "legal-corporate",
+        "obligation-management",
+        "clm",
+        "contract-management",
+        "milestones",
+        "us",
+        "build"
+      ],
+      "file": "legal-corporate/build-obligation-register.md"
+    },
+    {
+      "uuid": "73bcb149-6882-4c4a-9cc1-bb56b5f48e56",
+      "name": "Build an M&A Due Diligence Index & Red-Flag List",
+      "description": "Convert a data room into a due-diligence index and red-flag issues list — documents by workstream (corporate, commercial, IP, employment, data/privacy, litigation), severity, impact and follow-ups, and a worked example",
+      "tags": [
+        "legal-corporate",
+        "m-and-a",
+        "due-diligence",
+        "data-room",
+        "red-flags",
+        "us",
+        "build"
+      ],
+      "file": "legal-corporate/build-ma-due-diligence-index.md"
+    },
+    {
+      "uuid": "8d1ac891-462e-48c7-ada0-da7aa5ad9afc",
+      "name": "Build M&A Disclosure Schedules",
+      "description": "Convert diligence findings into disclosure schedules keyed to the reps & warranties — schedule per rep, exceptions with supporting-document references, explicit None entries and cross-references, and a worked example",
+      "tags": [
+        "legal-corporate",
+        "m-and-a",
+        "disclosure-schedules",
+        "spa",
+        "reps-warranties",
+        "us",
+        "build"
+      ],
+      "file": "legal-corporate/build-disclosure-schedules.md"
+    },
+    {
+      "uuid": "658ed181-dad7-4eaf-b3a7-d51f21e8447f",
+      "name": "Build an Outside-Counsel-Guidelines Billing Exception Report",
+      "description": "Convert a LEDES invoice and OCG ruleset into a billing exception report — block-billing, rate-cap and timekeeper violations, no-charge tasks and UTBMS misuse, with a proposed adjustment per line, and a worked example",
+      "tags": [
+        "legal-billing",
+        "outside-counsel-guidelines",
+        "e-billing",
+        "ledes",
+        "invoice-review",
+        "us",
+        "build"
+      ],
+      "file": "legal-billing/build-ocg-billing-exception-report.md"
+    },
+    {
+      "uuid": "95efe3e4-b708-4287-845c-5d1b275df06a",
+      "name": "Build a Phased Matter Budget (UTBMS)",
+      "description": "Convert a matter plan into a phased budget on the ABA/UTBMS code set — budgeted fees/hours by phase, actuals-to-date, estimate-at-completion and variance flags, and a worked example",
+      "tags": [
+        "legal-billing",
+        "matter-budget",
+        "utbms",
+        "legal-spend",
+        "matter-management",
+        "us",
+        "build"
+      ],
+      "file": "legal-billing/build-matter-budget.md"
+    },
+    {
+      "uuid": "c8419860-65cc-49ae-8f1e-9662bfbebd3b",
+      "name": "Build a Legal Spend Analytics Summary",
+      "description": "Convert e-billing data into a legal spend analytics summary — spend by matter/firm/practice/timekeeper, blended rates, AFA-vs-hourly mix and budget variance, and a worked example",
+      "tags": [
+        "legal-billing",
+        "legal-spend",
+        "analytics",
+        "e-billing",
+        "legal-operations",
+        "us",
+        "build"
+      ],
+      "file": "legal-billing/build-legal-spend-analytics.md"
+    },
+    {
+      "uuid": "c2f24e68-193b-4f8f-b6e9-99ad6b843a49",
+      "name": "Build a Matter Intake & Conflicts-Triage Record",
+      "description": "Convert an intake request into a structured matter record — matter metadata, requested scope, risk/value flags, conflicts-check party list and routing/approval, and a worked example",
+      "tags": [
+        "legal-ops",
+        "matter-intake",
+        "conflicts",
+        "matter-management",
+        "legal-operations",
+        "us",
+        "build"
+      ],
+      "file": "legal-ops/build-matter-intake-record.md"
+    },
+    {
+      "uuid": "daf1b959-c319-4107-bd07-efcd1845c3c5",
+      "name": "Build a Matter Status / Reporting Dataset",
+      "description": "Convert matter records into a status reporting dataset — status, phase, budget vs actual, next key dates and risk per matter, feeding a legal-ops dashboard, and a worked example",
+      "tags": [
+        "legal-ops",
+        "matter-status",
+        "reporting",
+        "matter-management",
+        "legal-operations",
+        "us",
+        "build"
+      ],
+      "file": "legal-ops/build-matter-status-report.md"
     }
   ]
 }

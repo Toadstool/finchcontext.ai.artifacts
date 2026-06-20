@@ -91,6 +91,24 @@ Each `.md` file is a self-contained conversion recipe: the input data required, 
 | [insurance](us/insurance/) | [build-naic-annual-statement](us/insurance/build-naic-annual-statement.md) | Convert a US insurer's statutory financials into the NAIC Annual/Quarterly Statement dataset — pages 2-4, Schedule T, blank selection, reconciliations |
 | [insurance](us/insurance/) | [build-acord-xml](us/insurance/build-acord-xml.md) | Convert policy or claim (FNOL) data into an ACORD P&C/Surety XML message — SignonRq envelope, ClaimsNotificationAddRq/PolicyAddRq, parties, coverages, code lists |
 | [regulatory](us/regulatory/) | [build-ffiec-call-report](us/regulatory/build-ffiec-call-report.md) | Convert a US bank's figures into the FFIEC 031/041/051 Call Report XBRL for the CDR — MDRM data points, Schedules RC/RI/RC-R, edits, reconciliation |
+| [legal-disputes](us/legal-disputes/) | [build-early-data-assessment-report](us/legal-disputes/build-early-data-assessment-report.md) | Convert collection statistics into an Early Data Assessment (EDA) report — cull funnel, projected review population, cost model (JSON) |
+| [legal-disputes](us/legal-disputes/) | [build-investigation-plan](us/legal-disputes/build-investigation-plan.md) | Convert allegation facts into a privileged internal investigation plan & scoping memo — scope, custodians, Upjohn protocol, timeline (Markdown) |
+| [legal-disputes](us/legal-disputes/) | [build-investigation-chronology](us/legal-disputes/build-investigation-chronology.md) | Convert reviewed facts into a sourced investigation chronology — date, event, actors, Bates citation, issue tag, conflict flags (JSON) |
+| [legal-disputes](us/legal-disputes/) | [build-interview-memo](us/legal-disputes/build-interview-memo.md) | Convert interview notes into a privileged witness interview memo — Upjohn warning, topics, summary, follow-ups (Markdown) |
+| [legal-disputes](us/legal-disputes/) | [build-second-request-compliance-tracker](us/legal-disputes/build-second-request-compliance-tracker.md) | Convert an HSR Second Request into a compliance tracker — specs to custodians/search, productions, substantial-compliance checklist (JSON) |
+| [legal-disputes](us/legal-disputes/) | [build-rfi-response-tracker](us/legal-disputes/build-rfi-response-tracker.md) | Convert a regulator's information requests into a response tracker — item, owner, due date, status, objections, production ref (CSV) |
+| [legal-disputes](us/legal-disputes/) | [build-subpoena-response-index](us/legal-disputes/build-subpoena-response-index.md) | Convert a subpoena's document categories into a response index — scope/objection, search, responsive set, privilege withholds (CSV) |
+| [data-protection](us/data-protection/) | [build-consumer-rights-request-log](us/data-protection/build-consumer-rights-request-log.md) | Convert consumer privacy requests into a multi-state rights-request log (CCPA/CPRA and peers) — type, statute, deadline, exemptions (CSV) |
+| [legal-corporate](us/legal-corporate/) | [build-contract-abstract](us/legal-corporate/build-contract-abstract.md) | Convert a contract into a structured metadata abstract — parties, term/renewal, value, key clauses with clause references (JSON) |
+| [legal-corporate](us/legal-corporate/) | [build-contract-review-issues-list](us/legal-corporate/build-contract-review-issues-list.md) | Convert a contract + playbook into a clause-by-clause issues list — deviation, risk rating, fallback position, redline note (JSON) |
+| [legal-corporate](us/legal-corporate/) | [build-obligation-register](us/legal-corporate/build-obligation-register.md) | Convert executed contracts into an obligations & milestones register — obligation, owner, clause, due date, remedy/SLA (CSV) |
+| [legal-corporate](us/legal-corporate/) | [build-ma-due-diligence-index](us/legal-corporate/build-ma-due-diligence-index.md) | Convert a data room into an M&A due-diligence index & red-flag list — documents by workstream, severity, impact, follow-ups (CSV) |
+| [legal-corporate](us/legal-corporate/) | [build-disclosure-schedules](us/legal-corporate/build-disclosure-schedules.md) | Convert diligence findings into M&A disclosure schedules keyed to the reps & warranties — exceptions, supporting docs, explicit None (Markdown) |
+| [legal-billing](us/legal-billing/) | [build-ocg-billing-exception-report](us/legal-billing/build-ocg-billing-exception-report.md) | Convert a LEDES invoice + OCG ruleset into a billing exception report — rate-cap/no-charge/block-billing flags, proposed adjustments (JSON) |
+| [legal-billing](us/legal-billing/) | [build-matter-budget](us/legal-billing/build-matter-budget.md) | Convert a matter plan into a phased UTBMS budget — budgeted fees/hours by phase, actuals, estimate-at-completion, variance flags (JSON) |
+| [legal-billing](us/legal-billing/) | [build-legal-spend-analytics](us/legal-billing/build-legal-spend-analytics.md) | Convert e-billing data into a legal spend analytics summary — spend by matter/firm/practice, blended rates, AFA mix, budget variance (JSON) |
+| [legal-ops](us/legal-ops/) | [build-matter-intake-record](us/legal-ops/build-matter-intake-record.md) | Convert an intake request into a matter record — metadata, scope, risk/value flags, conflicts-check party list, routing/approval (JSON) |
+| [legal-ops](us/legal-ops/) | [build-matter-status-report](us/legal-ops/build-matter-status-report.md) | Convert matter records into a status reporting dataset — status, phase, budget vs actual, next dates, risk per matter (CSV) |
 
 ---
 
@@ -161,6 +179,7 @@ Each `.md` file is a self-contained conversion recipe: the input data required, 
 | [payments](uk/payments/) | [build-bacs-standard18-file](uk/payments/build-bacs-standard18-file.md) | Convert a payment run into a Bacs Standard 18 file (Bacstel-IP) |
 | [insurance](uk/insurance/) | [build-solvency-uk-qrt-xbrl](uk/insurance/build-solvency-uk-qrt-xbrl.md) | Convert a UK insurer's prudential figures into a Solvency UK / National Specific Template XBRL return (Bank of England taxonomy) for BEEDS/RegData |
 | [insurance](uk/insurance/) | [build-ipt-return](uk/insurance/build-ipt-return.md) | Convert premium ledgers into the HMRC Insurance Premium Tax return (IPT100) — standard 12% / higher 20% splits, exemptions, accounting basis, net IPT payable |
+| [data-protection](uk/data-protection/) | [build-dsar-response-log](uk/data-protection/build-dsar-response-log.md) | Convert a subject access request into a DSAR response & disclosure log — identity verification, search scope, disclose/redact/withhold, exemptions, one-month deadline (JSON) |
 
 ---
 
@@ -477,6 +496,10 @@ Each `.md` file is a self-contained conversion recipe: the input data required, 
 | [regulatory](european-union/regulatory/) | [build-corep-finrep-xbrl](european-union/regulatory/build-corep-finrep-xbrl.md) | Convert a bank's own-funds and financial figures into an EBA COREP/FINREP XBRL instance (DPM) — C 01.00/C 03.00, FINREP F 01.01/F 02.00, filing indicators |
 | [regulatory](european-union/regulatory/) | [build-mifir-transaction-report](european-union/regulatory/build-mifir-transaction-report.md) | Convert executed-trade data into an ESMA MiFIR transaction report (auth.016 ISO 20022) — LEI/CONCAT parties, instrument, venue MIC, flags, T+1 |
 | [regulatory](european-union/regulatory/) | [build-emir-refit-report](european-union/regulatory/build-emir-refit-report.md) | Convert derivative-contract data into an EMIR REFIT ISO 20022 report (auth.030) — UTI/UPI, counterparty tables, action types, valuation, margins, T+1 |
+| [data-protection](european-union/data-protection/) | [build-ropa-register](european-union/data-protection/build-ropa-register.md) | Convert processing data into a GDPR Article 30 ROPA register — role, purposes, lawful basis, categories, recipients, transfers, retention, TOMs (CSV) |
+| [data-protection](european-union/data-protection/) | [build-gdpr-breach-notification](european-union/data-protection/build-gdpr-breach-notification.md) | Convert breach facts into the GDPR Art. 33/34 notification datasets — nature, categories/numbers, consequences, measures, 72-hour clock (JSON) |
+| [data-protection](european-union/data-protection/) | [build-dpia](european-union/data-protection/build-dpia.md) | Convert a processing description into a GDPR DPIA — necessity & proportionality, risks (likelihood x severity), mitigations, Art. 36 trigger (JSON) |
+| [data-protection](european-union/data-protection/) | [build-data-map-inventory](european-union/data-protection/build-data-map-inventory.md) | Convert system inputs into a personal data inventory / data map — per system: categories, lawful basis, flows, transfers, retention (CSV) |
 
 ---
 
