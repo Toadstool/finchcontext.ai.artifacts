@@ -421,6 +421,21 @@
         "convert"
       ],
       "file": "insurance/build-ipt-return.md"
+    },
+    {
+      "uuid": "4b09592d-3983-44a6-990e-bfa031a1f406",
+      "name": "Build a DSAR Response & Disclosure Log",
+      "description": "Convert a subject access request into a response workflow and disclosure log — identity verification, search scope, per-document disclose/redact/withhold decisions, exemptions applied and the one-month deadline, and a worked example",
+      "tags": [
+        "data-protection",
+        "dsar",
+        "subject-access-request",
+        "uk-gdpr",
+        "exemptions",
+        "uk",
+        "build"
+      ],
+      "file": "data-protection/build-dsar-response-log.md"
     }
   ]
 }

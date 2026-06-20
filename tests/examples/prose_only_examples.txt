@@ -216,3 +216,6 @@ australia/payments/build-becs-aba-file.md
 brazil/payments/build-cnab240-file.md
 canada/legal-ediscovery/build-ledes-1998b-billing.md
 india/legal-ediscovery/build-ledes-1998b-billing.md
+us/legal-disputes/build-investigation-plan.md
+us/legal-disputes/build-interview-memo.md
+us/legal-corporate/build-disclosure-schedules.md
