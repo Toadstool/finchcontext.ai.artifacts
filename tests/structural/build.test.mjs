@@ -213,6 +213,19 @@ describe("per-page SEO payload", () => {
     expect(offenders).toEqual([]);
   });
 
+  it("every page carries a 'Request premium version' CTA wired to a mailto", () => {
+    const offenders = [];
+    for (const s of allSkills()) {
+      const html = readFileSync(pageFor(s), "utf8");
+      const hasButton =
+        /class="skill-btn skill-btn--premium"[^>]*href="mailto:[^"]+"[^>]*>Request premium version<\/a>/.test(
+          html
+        );
+      if (!hasButton) offenders.push(s.relPath);
+    }
+    expect(offenders).toEqual([]);
+  });
+
   it("embeds the exact skill markdown as copy source, safely escaped", () => {
     // The source is inlined into a <script>; build.mjs escapes "<" to "\\u003c"
     // so a "</script>" inside a skill can't break out of the tag. We assert (a)
