@@ -102,7 +102,7 @@ required"** gate (matching `buildAgentMarkdown` in the web app).
 
 ## 4. What was generated
 
-**59 agents across 31 regions**, every one with **≥3 skill steps**:
+**66 agents across 31 regions**, every one with **≥3 skill steps**:
 
 | Process | Agents |
 |---|---|
@@ -110,16 +110,40 @@ required"** gate (matching `buildAgentMarkdown` in the web app).
 | Corporate Tax & Statutory Reporting | 14 |
 | Payroll & Workforce Compliance | 8 |
 | End-to-End Compliance *(fallback)* | 8 |
-| Risk, Compliance & Legal | 6 |
+| Risk, Compliance & Legal | 5 |
 | Healthcare Data Exchange | 4 |
 | Payments & Treasury | 1 |
-| **Total** | **59** |
+| US legal & risk overrides *(see §4a)* | 8 |
+| **Total** | **66** |
 
 - **Fallback (End-to-End) regions:** argentina, indonesia, korea, netherlands, portugal,
   saudi-arabia, singapore, south-africa.
 - **No agent yet (\<3 skills total):** greece (2), malaysia (1) — see §6.
 
 The full per-region list is in [AGENTS.md](AGENTS.md).
+
+### 4a. Region overrides — US legal practice
+
+The default `Risk, Compliance & Legal` bundle works for most markets, but the **US**
+legal library is 36 skills deep — one agent over 40+ steps is too coarse to be useful.
+So for the US the combined bundle is replaced (via `REGION_OVERRIDES` in
+`build-agents.mjs`) by **8 hand-curated, focused agents** that mirror how legal teams
+actually work:
+
+| Agent | Skills | Covers |
+|---|---|---|
+| Risk & Compliance | 5 | OFAC screening, FBAR, BOIR, FATCA 8966, FFIEC call report |
+| Legal E-Discovery — Preservation & Collection | 6 | litigation hold, hold schema & compliance report, custodian ESI map, FRCP 26(f), EDA |
+| Legal Document Review & Privilege | 5 | review coding protocol, PII/PHI detection, privacy review log, redaction set, privilege log |
+| Legal E-Discovery — Production & Delivery | 6 | Bates plan, TAR validation, production QC, transmittal letter, EDRM + Concordance/Relativity load files |
+| Internal Investigations & Regulatory Response | 5 | investigation plan, chronology, Upjohn interview memo, HSR second-request & subpoena tracking |
+| Contracts & M&A | 5 | contract abstract, playbook review, obligation register, M&A diligence index, disclosure schedules |
+| Legal Operations, Billing & Spend | 6 | matter intake/conflicts, status reporting, LEDES e-billing, OCG exceptions, UTBMS budget, spend analytics |
+| Information Requests & Disclosure | 4 | FOIA, state-privacy consumer-rights log, regulatory RFI & subpoena response tracking |
+
+Every US legal skill lands in at least one agent (some — EDA, subpoena index — sensibly
+appear in two; agents are workflows, not a partition). Other markets keep the single
+combined bundle until their legal library is deep enough to warrant the same treatment.
 
 ---
 
@@ -215,7 +239,7 @@ npx vitest run               # 3350 structural/content tests (agents/ excluded f
 ## 9. Deliverables on this branch
 
 - `build-agents.mjs` — reproducible generator (≥3-skill-step guard).
-- `<region>/agents/<process>.agent.{json,md}` — **59 agents** across 31 regions.
+- `<region>/agents/<process>.agent.{json,md}` — **66 agents** across 31 regions.
 - `<region>/agents.json` — 31 region manifests.
 - `AGENTS.md` — repo-wide index (incl. the 2 regions with no agent yet).
 - `AGENTS-PLAN.md` — this plan + skill-gap backlog (§6).

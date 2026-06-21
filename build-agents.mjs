@@ -254,6 +254,137 @@ const ENDTOEND = {
     "requires, run as one coordinated, cross-checked process",
 };
 
+// Region-specific, hand-curated agents that override the default domain bundles.
+// For markets with a deep, multi-disciplinary practice (e.g. the US legal
+// library), one "Risk, Compliance & Legal" agent over 40+ skills is too coarse,
+// so the bundle in `replaces` is swapped for the finer-grained agents below.
+// Each agent lists its skills by file path (relative to the region folder), in
+// the order they should run. Skills may appear in more than one agent — these
+// are workflows, not a partition.
+const REGION_OVERRIDES = {
+  us: {
+    replaces: ["risk-compliance-legal"],
+    agents: [
+      {
+        key: "risk-compliance",
+        title: "Risk & Compliance",
+        blurb:
+          "the financial-crime & regulatory watch — sanctions screening, BSA/FinCEN " +
+          "filings, FATCA information reporting and prudential call reports",
+        files: [
+          "sanctions/screen-ofac-sdn.md",
+          "fincen/build-fbar-114-batch-xml.md",
+          "fincen/build-boi-foreign-fincen.md",
+          "fatca/build-fatca-8966-xml.md",
+          "regulatory/build-ffiec-call-report.md",
+        ],
+      },
+      {
+        key: "legal-ediscovery-preservation",
+        title: "Legal E-Discovery — Preservation & Collection",
+        blurb:
+          "the duty-to-preserve phase — issue and track the litigation hold, map " +
+          "custodian ESI sources, set the FRCP 26(f) protocol and run early data " +
+          "assessment before collection",
+        files: [
+          "legal-ediscovery/generate-legal-hold-notice.md",
+          "legal-ediscovery/build-legal-hold-notice-schema.md",
+          "legal-ediscovery/build-hold-compliance-report.md",
+          "legal-ediscovery/build-custodian-esi-source-map.md",
+          "legal-ediscovery/build-frcp-26f-esi-protocol.md",
+          "legal-disputes/build-early-data-assessment-report.md",
+        ],
+      },
+      {
+        key: "legal-review-privilege",
+        title: "Legal Document Review & Privilege",
+        blurb:
+          "the review phase — coding protocol, PII/PHI and cross-border privacy " +
+          "screening, redaction instructions and the privilege log",
+        files: [
+          "legal-ediscovery/generate-review-coding-protocol.md",
+          "legal-ediscovery/detect-pii-phi-in-document.md",
+          "legal-ediscovery/build-privacy-review-log.md",
+          "legal-ediscovery/build-redaction-instruction-set.md",
+          "legal-ediscovery/build-privilege-log.md",
+        ],
+      },
+      {
+        key: "legal-ediscovery-production",
+        title: "Legal E-Discovery — Production & Delivery",
+        blurb:
+          "the production phase — Bates numbering, TAR validation, production QC, the " +
+          "transmittal letter and the EDRM / Concordance-Relativity load files",
+        files: [
+          "legal-ediscovery/generate-bates-number-plan.md",
+          "legal-ediscovery/build-tar-validation-report.md",
+          "legal-ediscovery/build-production-qc-report.md",
+          "legal-ediscovery/build-production-transmittal-letter.md",
+          "legal-ediscovery/build-edrm-xml-package.md",
+          "legal-ediscovery/build-concordance-dat-load-file.md",
+        ],
+      },
+      {
+        key: "legal-investigations",
+        title: "Internal Investigations & Regulatory Response",
+        blurb:
+          "the investigation workflow — scoping memo, chronology, Upjohn interview " +
+          "memos, and second-request / subpoena response tracking",
+        files: [
+          "legal-disputes/build-investigation-plan.md",
+          "legal-disputes/build-investigation-chronology.md",
+          "legal-disputes/build-interview-memo.md",
+          "legal-disputes/build-second-request-compliance-tracker.md",
+          "legal-disputes/build-subpoena-response-index.md",
+        ],
+      },
+      {
+        key: "legal-contracts-ma",
+        title: "Contracts & M&A",
+        blurb:
+          "the transactional workflow — contract abstraction and playbook review, " +
+          "obligation tracking, and M&A due-diligence index and disclosure schedules",
+        files: [
+          "legal-corporate/build-contract-abstract.md",
+          "legal-corporate/build-contract-review-issues-list.md",
+          "legal-corporate/build-obligation-register.md",
+          "legal-corporate/build-ma-due-diligence-index.md",
+          "legal-corporate/build-disclosure-schedules.md",
+        ],
+      },
+      {
+        key: "legal-operations",
+        title: "Legal Operations, Billing & Spend",
+        blurb:
+          "the legal-ops workflow — matter intake and conflicts triage, status " +
+          "reporting, LEDES e-billing, OCG exception review, UTBMS budgeting and " +
+          "spend analytics",
+        files: [
+          "legal-ops/build-matter-intake-record.md",
+          "legal-ops/build-matter-status-report.md",
+          "legal-ediscovery/build-ledes-1998b-invoice.md",
+          "legal-billing/build-ocg-billing-exception-report.md",
+          "legal-billing/build-matter-budget.md",
+          "legal-billing/build-legal-spend-analytics.md",
+        ],
+      },
+      {
+        key: "legal-info-requests",
+        title: "Information Requests & Disclosure",
+        blurb:
+          "the records & privacy-request workflow — FOIA requests, state-privacy " +
+          "consumer-rights logging, and regulatory RFI / subpoena response tracking",
+        files: [
+          "foia/foia-request-guide.md",
+          "data-protection/build-consumer-rights-request-log.md",
+          "legal-disputes/build-rfi-response-tracker.md",
+          "legal-disputes/build-subpoena-response-index.md",
+        ],
+      },
+    ],
+  },
+};
+
 // ── Drive over all regions ──────────────────────────────────────────────────
 const regions = readdirSync(ROOT)
   .filter((d) => !d.startsWith(".") && statSync(join(ROOT, d)).isDirectory() && existsSync(join(ROOT, d, "skills.json")))
@@ -288,6 +419,25 @@ for (const region of regions) {
   if (built.length === 0) {
     const all = manifest.skills.slice().sort((a, b) => a.file.localeCompare(b.file));
     if (all.length >= MIN_SKILL_STEPS) built.push({ proc: ENDTOEND, skills: all });
+  }
+
+  // Apply region-specific overrides: drop the replaced default bundles and add
+  // the hand-curated agents in their place.
+  const override = REGION_OVERRIDES[region];
+  if (override) {
+    const byFile = new Map(manifest.skills.map((s) => [s.file, s]));
+    const replaced = new Set(override.replaces);
+    for (let i = built.length - 1; i >= 0; i--) {
+      if (replaced.has(built[i].proc.key)) built.splice(i, 1);
+    }
+    for (const def of override.agents) {
+      const skills = def.files.map((f) => {
+        const s = byFile.get(f);
+        if (!s) throw new Error(`override ${region}/${def.key}: no skill at ${f}`);
+        return s;
+      });
+      built.push({ proc: { key: def.key, title: def.title, blurb: def.blurb, domains: null }, skills });
+    }
   }
 
   if (built.length === 0) {

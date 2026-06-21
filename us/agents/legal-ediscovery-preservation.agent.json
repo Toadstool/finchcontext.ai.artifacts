@@ -1,0 +1,78 @@
+{
+  "schemaVersion": 1,
+  "generatedBy": "FinchContext Regional Agent Builder",
+  "uuid": "9b31badf-4354-5195-9e6f-8d9649c1e3b1",
+  "region": "us",
+  "process": "legal-ediscovery-preservation",
+  "name": "United States Legal E-Discovery — Preservation & Collection Agent",
+  "description": "Complex, multi-step Legal E-Discovery — Preservation & Collection process for United States: the duty-to-preserve phase — issue and track the litigation hold, map custodian ESI sources, set the FRCP 26(f) protocol and run early data assessment before collection. Orchestrates 6 skills end to end with intake, cross-filing reconciliation and submission gates.",
+  "skillStepCount": 6,
+  "steps": [
+    {
+      "order": 1,
+      "type": "custom",
+      "title": "Intake & scope",
+      "instruction": "Collect the source data for the United States Legal E-Discovery — Preservation & Collection cycle (PDFs, CSVs, ledger/payroll exports, JSON). Confirm the legal entity, identifiers (tax / registration numbers) and the period in scope, then confirm which of these outputs are required this cycle: Generate Litigation Hold Notice; Build Legal Hold Notice Schema; Build Legal Hold Compliance Report; Build Custodian ESI Source Map; Build FRCP 26(f) ESI Protocol; Build an Early Data Assessment (EDA) Report."
+    },
+    {
+      "order": 2,
+      "type": "skill",
+      "name": "Generate Litigation Hold Notice",
+      "skillId": "69bfbbe5-7b30-4849-bd3d-1f21401a89a8",
+      "region": "us",
+      "description": "Convert matter trigger facts and a custodian roster into a court-defensible litigation hold notice — scope (data types, date range, topics), affirmative preservation duties, modern/BYOD sources, central IT/system holds, acknowledgment tracking and reminders, meeting the FRCP 37(e) spoliation-avoidance standard"
+    },
+    {
+      "order": 3,
+      "type": "skill",
+      "name": "Build Legal Hold Notice Schema",
+      "skillId": "3e52d1d1-639f-4af7-8515-4083020d4203",
+      "region": "us",
+      "description": "Convert a custodian list and matter data into a structured litigation-hold record (Microsoft Purview eDiscovery hold JSON or EDRM custodian XML) with delivery-confirmation and acknowledgment audit trail for ingestion by hold-management platforms; the platform-interchange variant of the court-defensible prose notice (see generate-legal-hold-notice). Medium confidence."
+    },
+    {
+      "order": 4,
+      "type": "skill",
+      "name": "Build Legal Hold Compliance Report",
+      "skillId": "362d21f3-199e-44d7-99ca-33b4f0c150ed",
+      "region": "us",
+      "description": "Convert legal-hold system data into a custodian compliance and escalation report — acknowledgment aging, overdue and escalation queues, system-hold-vs-acknowledgment tracking, departed-employee at-risk flags, and a timestamped audit trail supporting an FRCP 37(e) reasonable-steps showing, with a worked example"
+    },
+    {
+      "order": 5,
+      "type": "skill",
+      "name": "Build Custodian ESI Source Map",
+      "skillId": "5a5aeb28-4fa7-4fa6-9946-ae60ce65c2d8",
+      "region": "us",
+      "description": "Convert custodian-interview responses into a structured ESI source inventory (custodian × data-source × data-type × volume × retention × accessibility × priority) for the FRCP 26(f) meet-and-confer, collection scoping, and preservation certification — including not-reasonably-accessible flags and a worked example"
+    },
+    {
+      "order": 6,
+      "type": "skill",
+      "name": "Build FRCP 26(f) ESI Protocol",
+      "skillId": "f15b1d78-dbd6-440a-b64b-7cf61b394565",
+      "region": "us",
+      "description": "Convert a case data-source inventory and agreed parameters into an FRCP Rule 26(f) ESI protocol — scope, preservation, sources/custodians (incl. not-reasonably-accessible), search methodology and validation (terms/TAR), de-duplication, form of production with metadata field list, FRE 502(d) clawback and privilege-log format, phasing, cost, and dispute resolution, with a worked example"
+    },
+    {
+      "order": 7,
+      "type": "skill",
+      "name": "Build an Early Data Assessment (EDA) Report",
+      "skillId": "6ede66de-0135-4669-bb4b-b787eba948f7",
+      "region": "us",
+      "description": "Convert collection statistics into an Early Data Assessment report — volume by custodian/source/date-range/file-type, de-dup/NIST/keyword cull funnel, projected review population and cost model, and a worked example"
+    },
+    {
+      "order": 8,
+      "type": "custom",
+      "title": "Cross-filing reconciliation",
+      "instruction": "Reconcile shared figures and identifiers across every output produced above so the Legal E-Discovery — Preservation & Collection filings agree with one another (e.g. invoice totals vs. the VAT return, gross pay vs. social-security bases, ledger vs. statutory accounts). Recompute every derived total — never trust a printed figure. Surface any discrepancy to the user before continuing."
+    },
+    {
+      "order": 9,
+      "type": "custom",
+      "title": "Validate & submit",
+      "instruction": "Run each output through its skill's own validation checklist. For each filing, state the submission channel and statutory deadline, list the pre-submission checks the user must perform in the official portal, and confirm with the user before they file."
+    }
+  ]
+}

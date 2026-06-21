@@ -1,0 +1,62 @@
+{
+  "schemaVersion": 1,
+  "generatedBy": "FinchContext Regional Agent Builder",
+  "uuid": "0443e086-d0d5-5eb0-9578-66214041f3b4",
+  "region": "us",
+  "process": "legal-info-requests",
+  "name": "United States Information Requests & Disclosure Agent",
+  "description": "Complex, multi-step Information Requests & Disclosure process for United States: the records & privacy-request workflow — FOIA requests, state-privacy consumer-rights logging, and regulatory RFI / subpoena response tracking. Orchestrates 4 skills end to end with intake, cross-filing reconciliation and submission gates.",
+  "skillStepCount": 4,
+  "steps": [
+    {
+      "order": 1,
+      "type": "custom",
+      "title": "Intake & scope",
+      "instruction": "Collect the source data for the United States Information Requests & Disclosure cycle (PDFs, CSVs, ledger/payroll exports, JSON). Confirm the legal entity, identifiers (tax / registration numbers) and the period in scope, then confirm which of these outputs are required this cycle: FOIA Request Guide; Build a US State-Privacy Consumer-Rights Request Log; Build a Regulatory RFI / Request Response Tracker; Build a Subpoena / Third-Party Request Response Index."
+    },
+    {
+      "order": 2,
+      "type": "skill",
+      "name": "FOIA Request Guide",
+      "skillId": "de157ca7-1e77-42c1-a887-fa68d4b60b4d",
+      "region": "us",
+      "description": "Filing and managing federal FOIA requests — agency identification, request drafting, fee waivers, exemptions, appeals, and litigation under 5 U.S.C. § 552"
+    },
+    {
+      "order": 3,
+      "type": "skill",
+      "name": "Build a US State-Privacy Consumer-Rights Request Log",
+      "skillId": "8ca37221-1b40-43cb-8c4a-89db82ff606c",
+      "region": "us",
+      "description": "Convert consumer privacy requests into a multi-state rights-request log — request type (access/delete/correct/opt-out/appeal), governing statute and deadline, verification, exemptions and response, and a worked example"
+    },
+    {
+      "order": 4,
+      "type": "skill",
+      "name": "Build a Regulatory RFI / Request Response Tracker",
+      "skillId": "edd9687f-e8b3-4aea-ab20-77ecebb04dd6",
+      "region": "us",
+      "description": "Convert a regulator's information requests into a response tracker — request item, owner, due date, status, responsive documents, objections and production reference, and a worked example"
+    },
+    {
+      "order": 5,
+      "type": "skill",
+      "name": "Build a Subpoena / Third-Party Request Response Index",
+      "skillId": "1b3edcb7-1e24-4a8a-9de3-086c1f1ec1df",
+      "region": "us",
+      "description": "Convert a subpoena's document categories into a response index — category, scope/objection, search performed, responsive set, privilege withholds and production reference, and a worked example"
+    },
+    {
+      "order": 6,
+      "type": "custom",
+      "title": "Cross-filing reconciliation",
+      "instruction": "Reconcile shared figures and identifiers across every output produced above so the Information Requests & Disclosure filings agree with one another (e.g. invoice totals vs. the VAT return, gross pay vs. social-security bases, ledger vs. statutory accounts). Recompute every derived total — never trust a printed figure. Surface any discrepancy to the user before continuing."
+    },
+    {
+      "order": 7,
+      "type": "custom",
+      "title": "Validate & submit",
+      "instruction": "Run each output through its skill's own validation checklist. For each filing, state the submission channel and statutory deadline, list the pre-submission checks the user must perform in the official portal, and confirm with the user before they file."
+    }
+  ]
+}
