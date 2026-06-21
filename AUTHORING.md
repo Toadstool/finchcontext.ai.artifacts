@@ -10,6 +10,11 @@ A skill is a **self-contained markdown document** that tells an AI assistant (Cl
 
 Skills do **one concrete thing**: they convert. They never require the user to install software, set up credentials, or write code. All processing happens inside the user's own AI assistant, so source data never leaves their control.
 
+> **Skills vs. agents.** A *skill* is one conversion. An *agent* is a complex, multi-step
+> process that chains **three or more skills** into an end-to-end compliance workflow
+> (e.g. an indirect-tax cycle: e-invoices → VAT return → customs filings). You author
+> skills by hand; agents are **generated** from them — see [Agents](#agents).
+
 Examples of what a skill produces:
 
 - An upload-ready KSeF FA(2) XML from a scanned Polish VAT invoice
@@ -26,11 +31,16 @@ Examples of what a skill produces:
   skills.json              ← manifest listing every skill in this region
   <category>/
     <skill-name>.md        ← the skill itself
+  agents.json              ← manifest of this region's agents (generated)
+  agents/
+    <process>.agent.json   ← an agent: a multi-step process over ≥3 skills (generated)
+    <process>.agent.md     ← human-readable rendering of the agent (generated)
 ```
 
 - **Region** folder names match the keys in `REGION_NAMES` in `build.mjs` (e.g. `us`, `poland`, `uk`).
 - **Category** folders group related skills (e.g. `ksef`, `employment-tax`, `healthcare-edi`).
 - **Skill file names** use lowercase kebab-case and describe the action: `generate-ksef-fa2-xml.md`, `build-941-mef-xml.md`.
+- **Agents** are not hand-authored — the `agents/` tree and `agents.json` are generated from the skills by `build-agents.mjs` (see [Agents](#agents)). The repo-root `AGENTS.md` indexes them all and `AGENTS-PLAN.md` records the design.
 
 ---
 
@@ -211,6 +221,103 @@ Each region folder contains exactly one `skills.json`:
 
 ---
 
+## Agents
+
+An **agent** is a portable workflow that orchestrates several skills into one complex,
+multi-step process the user runs in their own AI assistant — the same delivery model as a
+skill, one level up. The web **Agent Designer** (`finchcontext.web → /agent-design`) lets
+users build agents interactively; this repo also ships a **pre-built agent per process per
+region**, generated from the skill library so every market has ready-made workflows.
+
+### What makes something an agent (not a skill)
+
+- It models a **real business process**, not a single conversion.
+- It has **at least 3 skill steps** — fewer than that is just a skill, run directly.
+- It **reconciles across** its outputs (e.g. invoice totals vs. the VAT return; gross pay
+  vs. social-security bases) — the value an agent adds over running skills one by one.
+
+### Process grouping
+
+Skills are grouped by the ten top-level **domains** the web app defines in
+`finchcontext.web/src/categories.js` (tax, vat, einvoicing, payroll, customs, reporting,
+compliance, healthcare, legal, payments). Those domains are partitioned into six
+**processes** — each skill belongs to exactly one:
+
+| Process (`key`) | Domains bundled | The cycle it runs |
+|---|---|---|
+| Indirect Tax & E-Invoicing (`indirect-tax`) | einvoicing + vat + customs | e-invoices → VAT/sales-tax return & control statements → customs / trade-statistics filings |
+| Payroll & Workforce Compliance (`payroll-workforce`) | payroll | payroll-tax returns → social-security / pension contributions → year-end wage statements |
+| Corporate Tax & Statutory Reporting (`direct-tax-reporting`) | tax + reporting | corporate/income-tax & withholding → statutory accounts, disclosures, statistics |
+| Risk, Compliance & Legal (`risk-compliance-legal`) | compliance + legal | AML/sanctions & regulatory → UBO / information-exchange → legal & e-discovery |
+| Healthcare Data Exchange (`healthcare`) | healthcare | claims, eligibility, prescriptions, enrolment |
+| Payments & Treasury (`payments-treasury`) | payments | bank-ready payment / collection files |
+
+**Emission rules:**
+
+- A process agent is generated **only when its bundle has ≥3 skills** in that region.
+- If a region has **no** bundle reaching 3 but **≥3 skills overall**, it gets one
+  region-wide **End-to-End Compliance** agent (`end-to-end`) over all its skills.
+- A region with **<3 skills total** gets **no agent** (a skill gap — adding skills is how
+  you unlock its first agent; the backlog lives in `AGENTS-PLAN.md`).
+
+### Workflow spine
+
+Every agent wraps its ≥3 skill steps in a standard, auditable spine:
+
+1. **Intake & scope** *(custom step)* — gather source data; confirm entity, identifiers
+   and period; confirm which outputs are in scope this cycle.
+2. **Run each skill** *(≥3 skill steps, ordered by domain then file)* — the conversions.
+3. **Cross-filing reconciliation** *(custom step)* — reconcile shared figures/identifiers
+   across the outputs; recompute every derived total.
+4. **Validate & submit** *(custom step)* — per-output validation checklist, submission
+   channel and statutory deadline, confirm before filing.
+
+### The agent file (`<process>.agent.json`)
+
+Agents reuse the Agent Designer's schema (`schemaVersion: 1`, ordered `skill`/`custom`
+steps), plus catalogue fields (`uuid`, `region`, `process`, `skillStepCount`):
+
+```jsonc
+{
+  "schemaVersion": 1,
+  "generatedBy": "FinchContext Regional Agent Builder",
+  "uuid": "<UUID v5 derived from region/process>",
+  "region": "germany",
+  "process": "indirect-tax",
+  "name": "Germany Indirect Tax & E-Invoicing Agent",
+  "description": "Complex, multi-step Indirect Tax & E-Invoicing process for Germany …",
+  "skillStepCount": 5,
+  "steps": [
+    { "order": 1, "type": "custom", "title": "Intake & scope", "instruction": "…" },
+    { "order": 2, "type": "skill",  "name": "…", "skillId": "<skill uuid>", "region": "germany", "description": "…" },
+    /* … ≥3 skill steps … */
+    { "order": 7, "type": "custom", "title": "Cross-filing reconciliation", "instruction": "…" },
+    { "order": 8, "type": "custom", "title": "Validate & submit", "instruction": "…" }
+  ]
+}
+```
+
+Each `skill` step's `skillId` + `description` are copied live from the region manifest, so
+agents stay in sync with their skills. The `<process>.agent.md` sibling renders the same
+agent for humans, with a **"Confirmation required"** gate between every step.
+
+### Generation (don't hand-edit)
+
+The `agents/` tree and `agents.json` are **build artifacts** — never edit them by hand:
+
+```bash
+node build-agents.mjs        # regenerate every region's agents, agents.json, and AGENTS.md
+```
+
+`build-agents.mjs` is deterministic and idempotent: agent `uuid`s are UUIDv5 from
+`region/process`, and a guard throws if any emitted agent has fewer than 3 skill steps. To
+change which skills an agent contains, **edit the skills** (or the `SLUG_DOMAIN` /
+`PROCESSES` maps in `build-agents.mjs`) and re-run it. The structural test suite excludes
+the `agents/` tree from skill orphan detection because agents are catalogued in
+`agents.json`, not `skills.json`.
+
+---
+
 ## Input
 
 A skill accepts any of the following source formats. The procedure section must state which apply and how each is handled:
@@ -264,6 +371,8 @@ The web app (`finchcontext.web`) fetches `skills.json` at runtime and renders sk
 - **Get the Pro skill** — links to the Pro Skill Upgrade flow (see `finchcontext.skill.pro`).
 
 The skill's raw markdown is what gets copied or URL-encoded. The user's source data is added by the user after the skill opens in the AI assistant.
+
+Each region's `agents.json` is served the same way (`/skills/<region>/agents.json`), so the Agent Designer can offer the pre-built regional agents as ready-made starting points (a planned enhancement — see `AGENTS-PLAN.md`).
 
 ---
 
