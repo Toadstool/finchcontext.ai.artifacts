@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "generatedBy": "FinchContext Regional Agent Builder",
+  "uuid": "949b0b91-29be-55d3-a899-c47f0b3fa8b1",
+  "region": "uae",
+  "category": "aml",
+  "name": "United Arab Emirates AML Agent",
+  "description": "End-to-end AML workflow for United Arab Emirates. Intakes source data, runs the AML skill in order, then validates, reconciles and packages the output for submission. Wraps: إنشاء بلاغ المعاملات المشبوهة (STR/SAR) بصيغة goAML.",
+  "steps": [
+    {
+      "order": 1,
+      "type": "custom",
+      "title": "Intake & scope",
+      "instruction": "Collect the source data needed for United Arab Emirates AML (PDFs, CSVs, ledger exports, JSON). Confirm the legal entity, identifiers (tax/registration numbers) and the filing period in scope, and confirm which of the following outputs are required this cycle: إنشاء بلاغ المعاملات المشبوهة (STR/SAR) بصيغة goAML."
+    },
+    {
+      "order": 2,
+      "type": "skill",
+      "name": "إنشاء بلاغ المعاملات المشبوهة (STR/SAR) بصيغة goAML",
+      "skillId": "08e9fa43-3e4a-4153-8091-ec3327262aa4",
+      "region": "uae",
+      "description": "حوّل بيانات حالة الاشتباه إلى بلاغ goAML بصيغة XML — بلاغ معاملة مشبوهة (STR) أو نشاط مشبوه (SAR) — يُقدَّم لوحدة المعلومات المالية (FIU) في مصرف الإمارات المركزي عبر منصة goAML — تحديد نوع البلاغ، وكتلة المعاملات بأطرافها ومبالغها بالدرهم أو كتلة النشاط، وتحديد الأشخاص والحسابات والكيانات بالكامل (الهوية الإماراتية/الجواز)، وصياغة أسباب الاشتباه، وعدم التنبيه، والتحقق من المخطط، مع مثال"
+    },
+    {
+      "order": 3,
+      "type": "custom",
+      "title": "Validate & reconcile",
+      "instruction": "Run each generated output through its skill's own validation checklist. Reconcile shared figures and identifiers across the outputs (e.g. totals, tax IDs, period) so the AML submissions are mutually consistent. Recompute — do not trust printed totals. Flag anything ambiguous to the user before continuing."
+    },
+    {
+      "order": 4,
+      "type": "custom",
+      "title": "Package & submit",
+      "instruction": "Assemble the validated AML output(s) for United Arab Emirates. State the submission channel and statutory deadline for each, list any pre-submission checks the user must perform in the official portal, and confirm with the user before they file."
+    }
+  ]
+}

@@ -1,0 +1,45 @@
+{
+  "schemaVersion": 1,
+  "generatedBy": "FinchContext Regional Agent Builder",
+  "uuid": "0e4a0264-5f13-5ef2-8aa0-9984089c30db",
+  "region": "poland",
+  "category": "statistics",
+  "name": "Poland Statistics Agent",
+  "description": "End-to-end Statistics workflow for Poland. Intakes source data, runs each of the 2 Statistics skills in order, then validates, reconciles and packages the outputs for submission. Wraps: Budowa miesięcznego sprawozdania GUS DG-1; Budowa rocznego sprawozdania GUS Z-06 (zatrudnienie i wynagrodzenia).",
+  "steps": [
+    {
+      "order": 1,
+      "type": "custom",
+      "title": "Intake & scope",
+      "instruction": "Collect the source data needed for Poland Statistics (PDFs, CSVs, ledger exports, JSON). Confirm the legal entity, identifiers (tax/registration numbers) and the filing period in scope, and confirm which of the following outputs are required this cycle: Budowa miesięcznego sprawozdania GUS DG-1; Budowa rocznego sprawozdania GUS Z-06 (zatrudnienie i wynagrodzenia)."
+    },
+    {
+      "order": 2,
+      "type": "skill",
+      "name": "Budowa miesięcznego sprawozdania GUS DG-1",
+      "skillId": "ff29eade-ed57-4ecf-a4ba-140718c9f9e7",
+      "region": "poland",
+      "description": "Przekształć miesięczne dane operacyjne — przychody/obrót, produkcję sprzedaną, zatrudnienie i wynagrodzenia, nowe zamówienia, inwestycje i wybrane ceny — w sprawozdanie DG-1 (meldunek o działalności gospodarczej) składane elektronicznie przez Portal Sprawozdawczy GUS; działalność klasyfikowana wg PKD 2025, kwoty w tysiącach złotych, routing działów zależny od PKD, jawne zera dla pozycji zerowych oraz spójność międzymiesięczna i z rocznymi sprawozdaniami (SP, F-01)"
+    },
+    {
+      "order": 3,
+      "type": "skill",
+      "name": "Budowa rocznego sprawozdania GUS Z-06 (zatrudnienie i wynagrodzenia)",
+      "skillId": "b0725b8d-c8aa-4b76-87fb-2e75341387fc",
+      "region": "poland",
+      "description": "Przekształć roczne dane o pracy — pracujących i przeciętne zatrudnienie, czas pracy, wynagrodzenia brutto wg składników oraz osoby wg kategorii — w sprawozdanie Z-06 (o pracujących, wynagrodzeniach i czasie pracy) składane elektronicznie przez Portal Sprawozdawczy GUS; rozróżnienie pracujących i przeciętnego zatrudnienia (przeliczenie na etaty), przeciętne zatrudnienie liczone metodą GUS, składniki wynagrodzeń, godziny przepracowane i nieprzepracowane, kwoty w tysiącach złotych oraz uzgodnienie z DG-1 i listą płac"
+    },
+    {
+      "order": 4,
+      "type": "custom",
+      "title": "Validate & reconcile",
+      "instruction": "Run each generated output through its skill's own validation checklist. Reconcile shared figures and identifiers across the outputs (e.g. totals, tax IDs, period) so the Statistics submissions are mutually consistent. Recompute — do not trust printed totals. Flag anything ambiguous to the user before continuing."
+    },
+    {
+      "order": 5,
+      "type": "custom",
+      "title": "Package & submit",
+      "instruction": "Assemble the validated Statistics output(s) for Poland. State the submission channel and statutory deadline for each, list any pre-submission checks the user must perform in the official portal, and confirm with the user before they file."
+    }
+  ]
+}

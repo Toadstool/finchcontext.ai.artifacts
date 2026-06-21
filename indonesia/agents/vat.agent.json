@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "generatedBy": "FinchContext Regional Agent Builder",
+  "uuid": "bc6933d0-ff04-502b-ab5d-d03ca8e14198",
+  "region": "indonesia",
+  "category": "vat",
+  "name": "Indonesia VAT Agent",
+  "description": "End-to-end VAT workflow for Indonesia. Intakes source data, runs the VAT skill in order, then validates, reconciles and packages the output for submission. Wraps: Build SPT Masa PPN (Formulir 1111).",
+  "steps": [
+    {
+      "order": 1,
+      "type": "custom",
+      "title": "Intake & scope",
+      "instruction": "Collect the source data needed for Indonesia VAT (PDFs, CSVs, ledger exports, JSON). Confirm the legal entity, identifiers (tax/registration numbers) and the filing period in scope, and confirm which of the following outputs are required this cycle: Build SPT Masa PPN (Formulir 1111)."
+    },
+    {
+      "order": 2,
+      "type": "skill",
+      "name": "Build SPT Masa PPN (Formulir 1111)",
+      "skillId": "b3689f11-136b-43e5-a841-8b7647436894",
+      "region": "indonesia",
+      "description": "Convert a PKP's monthly output and input VAT into the SPT Masa PPN formulir 1111 return filed via DJP / Coretax — faktur keluaran (PPN keluaran) in A1/A2, creditable and non-creditable faktur masukan (PPN masukan) in B1/B2/B3, the induk 1111 kurang/lebih bayar settlement, and kompensasi or restitusi handling."
+    },
+    {
+      "order": 3,
+      "type": "custom",
+      "title": "Validate & reconcile",
+      "instruction": "Run each generated output through its skill's own validation checklist. Reconcile shared figures and identifiers across the outputs (e.g. totals, tax IDs, period) so the VAT submissions are mutually consistent. Recompute — do not trust printed totals. Flag anything ambiguous to the user before continuing."
+    },
+    {
+      "order": 4,
+      "type": "custom",
+      "title": "Package & submit",
+      "instruction": "Assemble the validated VAT output(s) for Indonesia. State the submission channel and statutory deadline for each, list any pre-submission checks the user must perform in the official portal, and confirm with the user before they file."
+    }
+  ]
+}

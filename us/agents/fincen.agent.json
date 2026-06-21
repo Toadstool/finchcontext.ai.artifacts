@@ -1,0 +1,45 @@
+{
+  "schemaVersion": 1,
+  "generatedBy": "FinchContext Regional Agent Builder",
+  "uuid": "1daa035e-1050-50ea-b2fe-0955cc749948",
+  "region": "us",
+  "category": "fincen",
+  "name": "United States FinCEN Agent",
+  "description": "End-to-end FinCEN workflow for United States. Intakes source data, runs each of the 2 FinCEN skills in order, then validates, reconciles and packages the outputs for submission. Wraps: File Beneficial Ownership Information Report (BOIR); Build FBAR Batch E-File (FinCEN 114 XML).",
+  "steps": [
+    {
+      "order": 1,
+      "type": "custom",
+      "title": "Intake & scope",
+      "instruction": "Collect the source data needed for United States FinCEN (PDFs, CSVs, ledger exports, JSON). Confirm the legal entity, identifiers (tax/registration numbers) and the filing period in scope, and confirm which of the following outputs are required this cycle: File Beneficial Ownership Information Report (BOIR); Build FBAR Batch E-File (FinCEN 114 XML)."
+    },
+    {
+      "order": 2,
+      "type": "skill",
+      "name": "File Beneficial Ownership Information Report (BOIR)",
+      "skillId": "81402784-e1a8-409b-a897-edefa5aa00b9",
+      "region": "us",
+      "description": "Convert beneficial-ownership data into a FinCEN Beneficial Ownership Information Report filed through the BOI E-Filing System. LOW confidence: the March 2025 interim final rule exempts US-formed entities, leaving only foreign reporting companies obligated, and the rule remains subject to litigation — verify current status before any filing."
+    },
+    {
+      "order": 3,
+      "type": "skill",
+      "name": "Build FBAR Batch E-File (FinCEN 114 XML)",
+      "skillId": "c9d2c460-1ed1-4a79-961b-439bc4a8bc92",
+      "region": "us",
+      "description": "Convert foreign financial account data into a FinCEN Report 114 (FBAR) batch XML for the BSA E-Filing System — the $10,000 aggregate threshold, filer identity, financial-interest vs signature-authority accounts, max-value USD conversion, amended/late handling, deadlines (Apr 15 / auto Oct 15), and a worked example"
+    },
+    {
+      "order": 4,
+      "type": "custom",
+      "title": "Validate & reconcile",
+      "instruction": "Run each generated output through its skill's own validation checklist. Reconcile shared figures and identifiers across the outputs (e.g. totals, tax IDs, period) so the FinCEN submissions are mutually consistent. Recompute — do not trust printed totals. Flag anything ambiguous to the user before continuing."
+    },
+    {
+      "order": 5,
+      "type": "custom",
+      "title": "Package & submit",
+      "instruction": "Assemble the validated FinCEN output(s) for United States. State the submission channel and statutory deadline for each, list any pre-submission checks the user must perform in the official portal, and confirm with the user before they file."
+    }
+  ]
+}

@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "generatedBy": "FinchContext Regional Agent Builder",
+  "uuid": "7dee967a-6e8f-51ea-9dc4-a0a7329a45da",
+  "region": "poland",
+  "category": "financial-statements",
+  "name": "Poland Financial Statements Agent",
+  "description": "End-to-end Financial Statements workflow for Poland. Intakes source data, runs the Financial Statements skill in order, then validates, reconciles and packages the output for submission. Wraps: Budowa ustrukturyzowanego sprawozdania finansowego (e-Sprawozdanie Finansowe / JPK_SF).",
+  "steps": [
+    {
+      "order": 1,
+      "type": "custom",
+      "title": "Intake & scope",
+      "instruction": "Collect the source data needed for Poland Financial Statements (PDFs, CSVs, ledger exports, JSON). Confirm the legal entity, identifiers (tax/registration numbers) and the filing period in scope, and confirm which of the following outputs are required this cycle: Budowa ustrukturyzowanego sprawozdania finansowego (e-Sprawozdanie Finansowe / JPK_SF)."
+    },
+    {
+      "order": 2,
+      "type": "skill",
+      "name": "Budowa ustrukturyzowanego sprawozdania finansowego (e-Sprawozdanie Finansowe / JPK_SF)",
+      "skillId": "f7e3d6a1-44b9-4f0e-8c2a-9b1d5e0c3a72",
+      "region": "poland",
+      "description": "Przekształć roczne dane księgowe w ustrukturyzowane e-Sprawozdanie Finansowe w formacie XML zgodne ze strukturami logicznymi Ministerstwa Finansów — dobór wariantu wg typu jednostki (inna/mała/mikro), Wprowadzenie, Bilans (Aktywa = Pasywa), Rachunek zysków i strat, Zestawienie zmian w kapitale, Rachunek przepływów, Dodatkowe informacje, dane porównawcze, podpis elektroniczny i wysyłka do KRS (RDF) lub Szefa KAS, z przykładem"
+    },
+    {
+      "order": 3,
+      "type": "custom",
+      "title": "Validate & reconcile",
+      "instruction": "Run each generated output through its skill's own validation checklist. Reconcile shared figures and identifiers across the outputs (e.g. totals, tax IDs, period) so the Financial Statements submissions are mutually consistent. Recompute — do not trust printed totals. Flag anything ambiguous to the user before continuing."
+    },
+    {
+      "order": 4,
+      "type": "custom",
+      "title": "Package & submit",
+      "instruction": "Assemble the validated Financial Statements output(s) for Poland. State the submission channel and statutory deadline for each, list any pre-submission checks the user must perform in the official portal, and confirm with the user before they file."
+    }
+  ]
+}

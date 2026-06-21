@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "generatedBy": "FinchContext Regional Agent Builder",
+  "uuid": "7978e72b-9809-59b0-a6ab-dcbd2aea49bf",
+  "region": "uk",
+  "category": "cis",
+  "name": "United Kingdom CIS Agent",
+  "description": "End-to-end CIS workflow for United Kingdom. Intakes source data, runs the CIS skill in order, then validates, reconciles and packages the output for submission. Wraps: Build CIS300 Monthly Return (Construction Industry Scheme) XML.",
+  "steps": [
+    {
+      "order": 1,
+      "type": "custom",
+      "title": "Intake & scope",
+      "instruction": "Collect the source data needed for United Kingdom CIS (PDFs, CSVs, ledger exports, JSON). Confirm the legal entity, identifiers (tax/registration numbers) and the filing period in scope, and confirm which of the following outputs are required this cycle: Build CIS300 Monthly Return (Construction Industry Scheme) XML."
+    },
+    {
+      "order": 2,
+      "type": "skill",
+      "name": "Build CIS300 Monthly Return (Construction Industry Scheme) XML",
+      "skillId": "a251d823-b869-4fa2-ad71-aacffe4bab51",
+      "region": "uk",
+      "description": "Convert subcontractor payment and deduction records into the HMRC Construction Industry Scheme CIS300 monthly return GovTalk XML — IRmark/EmpRefs envelope, per-subcontractor gross payment, materials and deduction at 20%/30%/0% (verified/unverified/gross), verification numbers, monthly declarations, mandatory nil returns from 6 April 2026, and a worked example due by the 19th"
+    },
+    {
+      "order": 3,
+      "type": "custom",
+      "title": "Validate & reconcile",
+      "instruction": "Run each generated output through its skill's own validation checklist. Reconcile shared figures and identifiers across the outputs (e.g. totals, tax IDs, period) so the CIS submissions are mutually consistent. Recompute — do not trust printed totals. Flag anything ambiguous to the user before continuing."
+    },
+    {
+      "order": 4,
+      "type": "custom",
+      "title": "Package & submit",
+      "instruction": "Assemble the validated CIS output(s) for United Kingdom. State the submission channel and statutory deadline for each, list any pre-submission checks the user must perform in the official portal, and confirm with the user before they file."
+    }
+  ]
+}

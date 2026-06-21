@@ -1,0 +1,105 @@
+{
+  "region": "slovakia",
+  "agents": [
+    {
+      "uuid": "3a5acaa3-4ecd-5d7a-abf8-ba5d8ae903c6",
+      "category": "corporate-tax",
+      "name": "Slovakia Corporate Tax Agent",
+      "description": "End-to-end Corporate Tax workflow for Slovakia. Intakes source data, runs the Corporate Tax skill in order, then validates, reconciles and packages the output for submission. Wraps: Vytvorenie daňového priznania k dani z príjmov právnickej osoby (DPPO XML).",
+      "skillCount": 1,
+      "stepCount": 4,
+      "file": "agents/corporate-tax.agent.json",
+      "doc": "agents/corporate-tax.agent.md"
+    },
+    {
+      "uuid": "cb15f796-ddee-5bfd-97e0-78168ce8990f",
+      "category": "einvoicing",
+      "name": "Slovakia E-Invoicing Agent",
+      "description": "End-to-end E-Invoicing workflow for Slovakia. Intakes source data, runs the E-Invoicing skill in order, then validates, reconciles and packages the output for submission. Wraps: Generovať faktúru EN 16931 UBL vo formáte XML (Peppol / IS EFA).",
+      "skillCount": 1,
+      "stepCount": 4,
+      "file": "agents/einvoicing.agent.json",
+      "doc": "agents/einvoicing.agent.md"
+    },
+    {
+      "uuid": "29dce77c-024d-5f19-9af6-139d40c7a31e",
+      "category": "financial-statements",
+      "name": "Slovakia Financial Statements Agent",
+      "description": "End-to-end Financial Statements workflow for Slovakia. Intakes source data, runs each of the 2 Financial Statements skills in order, then validates, reconciles and packages the outputs for submission. Wraps: Vytvorenie výročnej finančnej správy v ESEF (Inline XBRL / XHTML); Podať účtovnú závierku (Register účtovných závierok).",
+      "skillCount": 2,
+      "stepCount": 5,
+      "file": "agents/financial-statements.agent.json",
+      "doc": "agents/financial-statements.agent.md"
+    },
+    {
+      "uuid": "b28bb1c3-002b-5b2f-8f07-475b6610f0f9",
+      "category": "health-insurance",
+      "name": "Slovakia Health Insurance Agent",
+      "description": "End-to-end Health Insurance workflow for Slovakia. Intakes source data, runs each of the 2 Health Insurance skills in order, then validates, reconciles and packages the outputs for submission. Wraps: Vytvorenie oznámenia zamestnávateľa o poistencoch (XML) pre zdravotnú poisťovňu; Vytvorenie výkazu preddavkov na poistné (dávka 514 XML) pre zdravotnú poisťovňu.",
+      "skillCount": 2,
+      "stepCount": 5,
+      "file": "agents/health-insurance.agent.json",
+      "doc": "agents/health-insurance.agent.md"
+    },
+    {
+      "uuid": "d6c80ffd-1002-5c8d-ac27-1cafebb5d77b",
+      "category": "intrastat",
+      "name": "Slovakia Intrastat Agent",
+      "description": "End-to-end Intrastat workflow for Slovakia. Intakes source data, runs the Intrastat skill in order, then validates, reconciles and packages the output for submission. Wraps: Vytvorenie hlásenia Intrastat-SK vo formáte XML.",
+      "skillCount": 1,
+      "stepCount": 4,
+      "file": "agents/intrastat.agent.json",
+      "doc": "agents/intrastat.agent.md"
+    },
+    {
+      "uuid": "54eab764-098a-5835-97f4-0e98959d8df2",
+      "category": "regulatory",
+      "name": "Slovakia Regulatory Reporting Agent",
+      "description": "End-to-end Regulatory Reporting workflow for Slovakia. Intakes source data, runs the Regulatory Reporting skill in order, then validates, reconciles and packages the output for submission. Wraps: Vytvorenie výkazu pre NBS (IS SCP).",
+      "skillCount": 1,
+      "stepCount": 4,
+      "file": "agents/regulatory.agent.json",
+      "doc": "agents/regulatory.agent.md"
+    },
+    {
+      "uuid": "7824d120-8861-5a34-aec8-f8b30837b191",
+      "category": "social-security",
+      "name": "Slovakia Social Security Agent",
+      "description": "End-to-end Social Security workflow for Slovakia. Intakes source data, runs each of the 3 Social Security skills in order, then validates, reconciles and packages the outputs for submission. Wraps: Vytvoriť mesačný výkaz poistného (Sociálna poisťovňa MVP XML); Vytvorenie registračného listu fyzickej osoby (RLFO XML) pre Sociálnu poisťovňu; Vytvorenie výkazu poistného a príspevkov (VPP XML) pre Sociálnu poisťovňu.",
+      "skillCount": 3,
+      "stepCount": 6,
+      "file": "agents/social-security.agent.json",
+      "doc": "agents/social-security.agent.md"
+    },
+    {
+      "uuid": "5ab5ad33-7a79-56f3-a49b-38d53187b571",
+      "category": "statistics",
+      "name": "Slovakia Statistics Agent",
+      "description": "End-to-end Statistics workflow for Slovakia. Intakes source data, runs the Statistics skill in order, then validates, reconciles and packages the output for submission. Wraps: Vyplnenie štatistického výkazu ŠÚ SR (elektronický zber).",
+      "skillCount": 1,
+      "stepCount": 4,
+      "file": "agents/statistics.agent.json",
+      "doc": "agents/statistics.agent.md"
+    },
+    {
+      "uuid": "6e900837-0616-59d0-8937-5c0d80a4f16a",
+      "category": "ubo",
+      "name": "Slovakia UBO Agent",
+      "description": "End-to-end UBO workflow for Slovakia. Intakes source data, runs the UBO skill in order, then validates, reconciles and packages the output for submission. Wraps: Podanie do Registra partnerov verejného sektora (RPVS).",
+      "skillCount": 1,
+      "stepCount": 4,
+      "file": "agents/ubo.agent.json",
+      "doc": "agents/ubo.agent.md"
+    },
+    {
+      "uuid": "8ee99181-c2ea-5051-b013-c14d5c12b1fc",
+      "category": "vat",
+      "name": "Slovakia VAT Agent",
+      "description": "End-to-end VAT workflow for Slovakia. Intakes source data, runs each of the 3 VAT skills in order, then validates, reconciles and packages the outputs for submission. Wraps: Vytvorenie daňového priznania k DPH vo formáte XML; Vytvorenie XML kontrolného výkazu DPH (KVDPH); Vytvorenie súhrnného výkazu k DPH (SVDPH XML).",
+      "skillCount": 3,
+      "stepCount": 6,
+      "file": "agents/vat.agent.json",
+      "doc": "agents/vat.agent.md"
+    }
+  ]
+}

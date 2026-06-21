@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "generatedBy": "FinchContext Regional Agent Builder",
+  "uuid": "a55fac16-2392-5bde-b1b4-83668325c47e",
+  "region": "india",
+  "category": "financial-statements",
+  "name": "India Financial Statements Agent",
+  "description": "End-to-end Financial Statements workflow for India. Intakes source data, runs the Financial Statements skill in order, then validates, reconciles and packages the output for submission. Wraps: Build the MCA AOC-4 XBRL Financial Statements.",
+  "steps": [
+    {
+      "order": 1,
+      "type": "custom",
+      "title": "Intake & scope",
+      "instruction": "Collect the source data needed for India Financial Statements (PDFs, CSVs, ledger exports, JSON). Confirm the legal entity, identifiers (tax/registration numbers) and the filing period in scope, and confirm which of the following outputs are required this cycle: Build the MCA AOC-4 XBRL Financial Statements."
+    },
+    {
+      "order": 2,
+      "type": "skill",
+      "name": "Build the MCA AOC-4 XBRL Financial Statements",
+      "skillId": "8acd97b8-9e67-4bde-b119-fc3a4698f4b1",
+      "region": "india",
+      "description": "Convert annual accounts into the MCA AOC-4 XBRL instance (C&I or Ind-AS taxonomy) for the Indian Registrar of Companies — balance sheet/P&L/notes tagging, CIN context, balance-sheet reconciliation, MCA21 validation, and a worked example"
+    },
+    {
+      "order": 3,
+      "type": "custom",
+      "title": "Validate & reconcile",
+      "instruction": "Run each generated output through its skill's own validation checklist. Reconcile shared figures and identifiers across the outputs (e.g. totals, tax IDs, period) so the Financial Statements submissions are mutually consistent. Recompute — do not trust printed totals. Flag anything ambiguous to the user before continuing."
+    },
+    {
+      "order": 4,
+      "type": "custom",
+      "title": "Package & submit",
+      "instruction": "Assemble the validated Financial Statements output(s) for India. State the submission channel and statutory deadline for each, list any pre-submission checks the user must perform in the official portal, and confirm with the user before they file."
+    }
+  ]
+}

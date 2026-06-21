@@ -1,0 +1,53 @@
+{
+  "schemaVersion": 1,
+  "generatedBy": "FinchContext Regional Agent Builder",
+  "uuid": "965af037-b380-5a61-ac00-99b1b7f450fc",
+  "region": "spain",
+  "category": "einvoicing",
+  "name": "Spain E-Invoicing Agent",
+  "description": "End-to-end E-Invoicing workflow for Spain. Intakes source data, runs each of the 3 E-Invoicing skills in order, then validates, reconciles and packages the outputs for submission. Wraps: Build TicketBAI Invoice XML (País Vasco); Build VERI*FACTU Invoicing Record XML (RD 1007/2023); Generate Facturae 3.2.2 e-Invoice XML (FACe).",
+  "steps": [
+    {
+      "order": 1,
+      "type": "custom",
+      "title": "Intake & scope",
+      "instruction": "Collect the source data needed for Spain E-Invoicing (PDFs, CSVs, ledger exports, JSON). Confirm the legal entity, identifiers (tax/registration numbers) and the filing period in scope, and confirm which of the following outputs are required this cycle: Build TicketBAI Invoice XML (País Vasco); Build VERI*FACTU Invoicing Record XML (RD 1007/2023); Generate Facturae 3.2.2 e-Invoice XML (FACe)."
+    },
+    {
+      "order": 2,
+      "type": "skill",
+      "name": "Build TicketBAI Invoice XML (País Vasco)",
+      "skillId": "ece5ca77-ce27-48cc-aeb7-5f47252d12d9",
+      "region": "spain",
+      "description": "Convert an issued invoice into a TicketBAI XML for the Basque Country anti-fraud invoicing obligation (Haciendas Forales de Bizkaia, Gipuzkoa y Araba) — Cabecera/Sujetos, Factura with DesgloseIVA, HuellaTBai encadenamiento and Software block, ready for XAdES signature and the TBAI/QR identifier"
+    },
+    {
+      "order": 3,
+      "type": "skill",
+      "name": "Build VERI*FACTU Invoicing Record XML (RD 1007/2023)",
+      "skillId": "46b46b3e-c66b-4b5f-89e1-e795a6b9770c",
+      "region": "spain",
+      "description": "Convert an issued invoice into a VERI*FACTU RegistroAlta XML for the AEAT anti-fraud invoicing system (SIF, RD 1007/2023 / Orden HAC/1177/2024) — IDFactura, Desglose with CalificacionOperacion and CuotaRepercutida, Encadenamiento hash chain, SistemaInformatico, and the SHA-256 Huella"
+    },
+    {
+      "order": 4,
+      "type": "skill",
+      "name": "Generate Facturae 3.2.2 e-Invoice XML (FACe)",
+      "skillId": "7002e985-bc93-40bb-85ea-9670a2778d21",
+      "region": "spain",
+      "description": "Convert invoice data into the Spanish Facturae 3.2.2 electronic-invoice XML used for B2G submission through the FACe general entry point (and B2B) — FileHeader/Batch totals, SellerParty/BuyerParty TaxIdentification, DIR3 AdministrativeCentres, TaxesOutputs IVA and InvoiceTotals, ready for XAdES signature"
+    },
+    {
+      "order": 5,
+      "type": "custom",
+      "title": "Validate & reconcile",
+      "instruction": "Run each generated output through its skill's own validation checklist. Reconcile shared figures and identifiers across the outputs (e.g. totals, tax IDs, period) so the E-Invoicing submissions are mutually consistent. Recompute — do not trust printed totals. Flag anything ambiguous to the user before continuing."
+    },
+    {
+      "order": 6,
+      "type": "custom",
+      "title": "Package & submit",
+      "instruction": "Assemble the validated E-Invoicing output(s) for Spain. State the submission channel and statutory deadline for each, list any pre-submission checks the user must perform in the official portal, and confirm with the user before they file."
+    }
+  ]
+}

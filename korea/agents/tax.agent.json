@@ -1,0 +1,45 @@
+{
+  "schemaVersion": 1,
+  "generatedBy": "FinchContext Regional Agent Builder",
+  "uuid": "5985894c-db62-57f7-800c-33e47a05ef3f",
+  "region": "korea",
+  "category": "tax",
+  "name": "South Korea Tax Agent",
+  "description": "End-to-end Tax workflow for South Korea. Intakes source data, runs each of the 2 Tax skills in order, then validates, reconciles and packages the outputs for submission. Wraps: Build Korean Withholding Tax Return (원천징수이행상황신고서); Build Korean Year-End Tax Settlement (연말정산) Dataset.",
+  "steps": [
+    {
+      "order": 1,
+      "type": "custom",
+      "title": "Intake & scope",
+      "instruction": "Collect the source data needed for South Korea Tax (PDFs, CSVs, ledger exports, JSON). Confirm the legal entity, identifiers (tax/registration numbers) and the filing period in scope, and confirm which of the following outputs are required this cycle: Build Korean Withholding Tax Return (원천징수이행상황신고서); Build Korean Year-End Tax Settlement (연말정산) Dataset."
+    },
+    {
+      "order": 2,
+      "type": "skill",
+      "name": "Build Korean Withholding Tax Return (원천징수이행상황신고서)",
+      "skillId": "e81b49b8-fbc7-4a17-a129-35f7da24fa96",
+      "region": "korea",
+      "description": "Convert payroll and payment data into the withholding tax return (원천징수이행상황신고서) filed via HomeTax (홈택스) — withheld income tax on wage/salary income (근로소득), business/freelance income (사업소득) and other income, NTS income codes, the accompanying local income tax (지방소득세), and a worked example."
+    },
+    {
+      "order": 3,
+      "type": "skill",
+      "name": "Build Korean Year-End Tax Settlement (연말정산) Dataset",
+      "skillId": "0528ba09-09dd-46d9-810c-50012e35ef10",
+      "region": "korea",
+      "description": "Convert annual wage/salary income (근로소득) and deduction data into the year-end tax settlement (연말정산) dataset filed via HomeTax (홈택스) — reconciling withheld income tax against the final liability using income deductions (소득공제) and tax credits (세액공제) seeded from the simplified data service (간소화자료), with a worked example."
+    },
+    {
+      "order": 4,
+      "type": "custom",
+      "title": "Validate & reconcile",
+      "instruction": "Run each generated output through its skill's own validation checklist. Reconcile shared figures and identifiers across the outputs (e.g. totals, tax IDs, period) so the Tax submissions are mutually consistent. Recompute — do not trust printed totals. Flag anything ambiguous to the user before continuing."
+    },
+    {
+      "order": 5,
+      "type": "custom",
+      "title": "Package & submit",
+      "instruction": "Assemble the validated Tax output(s) for South Korea. State the submission channel and statutory deadline for each, list any pre-submission checks the user must perform in the official portal, and confirm with the user before they file."
+    }
+  ]
+}

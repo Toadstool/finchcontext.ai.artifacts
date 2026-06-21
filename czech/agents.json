@@ -1,0 +1,95 @@
+{
+  "region": "czech",
+  "agents": [
+    {
+      "uuid": "82eac256-1644-51f7-984c-35819a11e551",
+      "category": "corporate-tax",
+      "name": "Czech Republic Corporate Tax Agent",
+      "description": "End-to-end Corporate Tax workflow for Czech Republic. Intakes source data, runs the Corporate Tax skill in order, then validates, reconciles and packages the output for submission. Wraps: Vytvoření přiznání k dani z příjmů právnických osob (DPPDP) ve formátu XML.",
+      "skillCount": 1,
+      "stepCount": 4,
+      "file": "agents/corporate-tax.agent.json",
+      "doc": "agents/corporate-tax.agent.md"
+    },
+    {
+      "uuid": "3d94693d-7320-5799-8497-3c96ac5b789f",
+      "category": "einvoicing",
+      "name": "Czech Republic E-Invoicing Agent",
+      "description": "End-to-end E-Invoicing workflow for Czech Republic. Intakes source data, runs the E-Invoicing skill in order, then validates, reconciles and packages the output for submission. Wraps: Vygenerovat fakturu ISDOC ve formátu XML.",
+      "skillCount": 1,
+      "stepCount": 4,
+      "file": "agents/einvoicing.agent.json",
+      "doc": "agents/einvoicing.agent.md"
+    },
+    {
+      "uuid": "71f20257-4131-5539-816a-7ec4dc998869",
+      "category": "financial-statements",
+      "name": "Czech Republic Financial Statements Agent",
+      "description": "End-to-end Financial Statements workflow for Czech Republic. Intakes source data, runs each of the 2 Financial Statements skills in order, then validates, reconciles and packages the outputs for submission. Wraps: Vytvoření výroční zprávy v ESEF (inline XBRL); Založení účetní závěrky do sbírky listin.",
+      "skillCount": 2,
+      "stepCount": 5,
+      "file": "agents/financial-statements.agent.json",
+      "doc": "agents/financial-statements.agent.md"
+    },
+    {
+      "uuid": "62b48d6f-7a65-5ed6-922c-584008ab17ad",
+      "category": "intrastat",
+      "name": "Czech Republic Intrastat Agent",
+      "description": "End-to-end Intrastat workflow for Czech Republic. Intakes source data, runs the Intrastat skill in order, then validates, reconciles and packages the output for submission. Wraps: Vytvoření výkazu Intrastat (XML).",
+      "skillCount": 1,
+      "stepCount": 4,
+      "file": "agents/intrastat.agent.json",
+      "doc": "agents/intrastat.agent.md"
+    },
+    {
+      "uuid": "1b0db207-50f1-55c7-841d-14a4b10a1735",
+      "category": "regulatory",
+      "name": "Czech Republic Regulatory Reporting Agent",
+      "description": "End-to-end Regulatory Reporting workflow for Czech Republic. Intakes source data, runs the Regulatory Reporting skill in order, then validates, reconciles and packages the output for submission. Wraps: Vytvoření dohledového výkazu pro ČNB (SDAT XML).",
+      "skillCount": 1,
+      "stepCount": 4,
+      "file": "agents/regulatory.agent.json",
+      "doc": "agents/regulatory.agent.md"
+    },
+    {
+      "uuid": "23060205-32b7-5dee-9e41-3f0163e86800",
+      "category": "social-security",
+      "name": "Czech Republic Social Security Agent",
+      "description": "End-to-end Social Security workflow for Czech Republic. Intakes source data, runs each of the 5 Social Security skills in order, then validates, reconciles and packages the outputs for submission. Wraps: Vytvoření evidenčního listu důchodového pojištění (ELDP XML) pro ČSSZ; Vytvoření oznámení o nástupu/skončení zaměstnání (ONZ XML) pro ČSSZ; Vytvoření XML PVPOJ pro ČSSZ (přehled o platbě pojistného); Vytvoření hromadného oznámení zaměstnavatele (HOZ XML) pro zdravotní pojišťovny; Vytvořit přehled o platbě pojistného zaměstnavatele (PPPZ XML).",
+      "skillCount": 5,
+      "stepCount": 8,
+      "file": "agents/social-security.agent.json",
+      "doc": "agents/social-security.agent.md"
+    },
+    {
+      "uuid": "ab3fd7b0-0b1b-5504-b67f-f6ec615136d7",
+      "category": "statistics",
+      "name": "Czech Republic Statistics Agent",
+      "description": "End-to-end Statistics workflow for Czech Republic. Intakes source data, runs the Statistics skill in order, then validates, reconciles and packages the output for submission. Wraps: Vytvoření statistického výkazu pro ČSÚ (DANTE WEB).",
+      "skillCount": 1,
+      "stepCount": 4,
+      "file": "agents/statistics.agent.json",
+      "doc": "agents/statistics.agent.md"
+    },
+    {
+      "uuid": "7dbb6503-2fcc-54e2-9a39-e816cf264e25",
+      "category": "vat",
+      "name": "Czech Republic VAT Agent",
+      "description": "End-to-end VAT workflow for Czech Republic. Intakes source data, runs each of the 3 VAT skills in order, then validates, reconciles and packages the outputs for submission. Wraps: Vytvoření přiznání k DPH (DPHDP3) ve formátu XML; Vytvoření kontrolního hlášení (DPHKH1) ve formátu XML; Vytvořit souhrnné hlášení (Souhrnné hlášení XML).",
+      "skillCount": 3,
+      "stepCount": 6,
+      "file": "agents/vat.agent.json",
+      "doc": "agents/vat.agent.md"
+    },
+    {
+      "uuid": "7e18b521-4d35-5fad-a010-06a7deb43b58",
+      "category": "withholding-tax",
+      "name": "Czech Republic Withholding Tax Agent",
+      "description": "End-to-end Withholding Tax workflow for Czech Republic. Intakes source data, runs the Withholding Tax skill in order, then validates, reconciles and packages the output for submission. Wraps: Vytvoření vyúčtování daně (VYUCTSD) ve formátu XML.",
+      "skillCount": 1,
+      "stepCount": 4,
+      "file": "agents/withholding-tax.agent.json",
+      "doc": "agents/withholding-tax.agent.md"
+    }
+  ]
+}

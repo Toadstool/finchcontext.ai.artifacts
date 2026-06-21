@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "generatedBy": "FinchContext Regional Agent Builder",
+  "uuid": "a18f2665-5928-5bd7-8039-7fff4b02dfdf",
+  "region": "greece",
+  "category": "mydata",
+  "name": "Greece myDATA Agent",
+  "description": "End-to-end myDATA workflow for Greece. Intakes source data, runs the myDATA skill in order, then validates, reconciles and packages the output for submission. Wraps: Build a myDATA Invoice Document.",
+  "steps": [
+    {
+      "order": 1,
+      "type": "custom",
+      "title": "Intake & scope",
+      "instruction": "Collect the source data needed for Greece myDATA (PDFs, CSVs, ledger exports, JSON). Confirm the legal entity, identifiers (tax/registration numbers) and the filing period in scope, and confirm which of the following outputs are required this cycle: Build a myDATA Invoice Document."
+    },
+    {
+      "order": 2,
+      "type": "skill",
+      "name": "Build a myDATA Invoice Document",
+      "skillId": "c09c9867-34d9-4c91-9602-8d7957951fe6",
+      "region": "greece",
+      "description": "Convert invoice data into an AADE myDATA InvoicesDoc XML — invoice type codes, issuer/counterpart VAT (afm), invoice lines with vatCategory, income classification (E3) categories, summary totals, and MARK/UID handling"
+    },
+    {
+      "order": 3,
+      "type": "custom",
+      "title": "Validate & reconcile",
+      "instruction": "Run each generated output through its skill's own validation checklist. Reconcile shared figures and identifiers across the outputs (e.g. totals, tax IDs, period) so the myDATA submissions are mutually consistent. Recompute — do not trust printed totals. Flag anything ambiguous to the user before continuing."
+    },
+    {
+      "order": 4,
+      "type": "custom",
+      "title": "Package & submit",
+      "instruction": "Assemble the validated myDATA output(s) for Greece. State the submission channel and statutory deadline for each, list any pre-submission checks the user must perform in the official portal, and confirm with the user before they file."
+    }
+  ]
+}

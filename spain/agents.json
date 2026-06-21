@@ -1,0 +1,65 @@
+{
+  "region": "spain",
+  "agents": [
+    {
+      "uuid": "1d8fc5fa-db2b-50c2-8fee-3ac32e733f27",
+      "category": "corporate-tax",
+      "name": "Spain Corporate Tax Agent",
+      "description": "End-to-end Corporate Tax workflow for Spain. Intakes source data, runs the Corporate Tax skill in order, then validates, reconciles and packages the output for submission. Wraps: Build the Modelo 200 Corporate Tax Return.",
+      "skillCount": 1,
+      "stepCount": 4,
+      "file": "agents/corporate-tax.agent.json",
+      "doc": "agents/corporate-tax.agent.md"
+    },
+    {
+      "uuid": "965af037-b380-5a61-ac00-99b1b7f450fc",
+      "category": "einvoicing",
+      "name": "Spain E-Invoicing Agent",
+      "description": "End-to-end E-Invoicing workflow for Spain. Intakes source data, runs each of the 3 E-Invoicing skills in order, then validates, reconciles and packages the outputs for submission. Wraps: Build TicketBAI Invoice XML (País Vasco); Build VERI*FACTU Invoicing Record XML (RD 1007/2023); Generate Facturae 3.2.2 e-Invoice XML (FACe).",
+      "skillCount": 3,
+      "stepCount": 6,
+      "file": "agents/einvoicing.agent.json",
+      "doc": "agents/einvoicing.agent.md"
+    },
+    {
+      "uuid": "196c224e-e8a4-5c4a-97f5-d0f4c72ce176",
+      "category": "financial-statements",
+      "name": "Spain Financial Statements Agent",
+      "description": "End-to-end Financial Statements workflow for Spain. Intakes source data, runs the Financial Statements skill in order, then validates, reconciles and packages the output for submission. Wraps: Build Cuentas Anuales XBRL (Registro Mercantil).",
+      "skillCount": 1,
+      "stepCount": 4,
+      "file": "agents/financial-statements.agent.json",
+      "doc": "agents/financial-statements.agent.md"
+    },
+    {
+      "uuid": "044dd7ae-e682-5f9a-b384-4a1e5d2be44b",
+      "category": "payroll",
+      "name": "Spain Payroll Agent",
+      "description": "End-to-end Payroll workflow for Spain. Intakes source data, runs the Payroll skill in order, then validates, reconciles and packages the output for submission. Wraps: Build Sistema RED / SILTRA Contribution Files.",
+      "skillCount": 1,
+      "stepCount": 4,
+      "file": "agents/payroll.agent.json",
+      "doc": "agents/payroll.agent.md"
+    },
+    {
+      "uuid": "3ce8195c-301c-52ec-8b7c-88a6581b0ea1",
+      "category": "tax-optimization",
+      "name": "Spain Tax Optimization Agent",
+      "description": "End-to-end Tax Optimization workflow for Spain. Intakes source data, runs the Tax Optimization skill in order, then validates, reconciles and packages the output for submission. Wraps: Build a Spain Personal Tax-Optimization Plan (JSON).",
+      "skillCount": 1,
+      "stepCount": 4,
+      "file": "agents/tax-optimization.agent.json",
+      "doc": "agents/tax-optimization.agent.md"
+    },
+    {
+      "uuid": "b1f386bf-0d53-5256-93a0-e706dc03e90f",
+      "category": "vat",
+      "name": "Spain VAT Agent",
+      "description": "End-to-end VAT workflow for Spain. Intakes source data, runs each of the 4 VAT skills in order, then validates, reconciles and packages the outputs for submission. Wraps: Build the Modelo 303 VAT Return; Build the Modelo 349 EC Sales List; Build SII Libro Registro de Facturas Emitidas XML; Build SII Libro Registro de Facturas Recibidas XML.",
+      "skillCount": 4,
+      "stepCount": 7,
+      "file": "agents/vat.agent.json",
+      "doc": "agents/vat.agent.md"
+    }
+  ]
+}

@@ -1,0 +1,45 @@
+{
+  "schemaVersion": 1,
+  "generatedBy": "FinchContext Regional Agent Builder",
+  "uuid": "21c9e615-ac41-53d5-b8a0-8e99cb9e119b",
+  "region": "poland",
+  "category": "healthcare",
+  "name": "Poland Healthcare Agent",
+  "description": "End-to-end Healthcare workflow for Poland. Intakes source data, runs each of the 2 Healthcare skills in order, then validates, reconciles and packages the outputs for submission. Wraps: Budowa dokumentu zdarzenia medycznego (HL7 CDA dla platformy P1); Budowa elektronicznego zwolnienia lekarskiego (eZLA).",
+  "steps": [
+    {
+      "order": 1,
+      "type": "custom",
+      "title": "Intake & scope",
+      "instruction": "Collect the source data needed for Poland Healthcare (PDFs, CSVs, ledger exports, JSON). Confirm the legal entity, identifiers (tax/registration numbers) and the filing period in scope, and confirm which of the following outputs are required this cycle: Budowa dokumentu zdarzenia medycznego (HL7 CDA dla platformy P1); Budowa elektronicznego zwolnienia lekarskiego (eZLA)."
+    },
+    {
+      "order": 2,
+      "type": "skill",
+      "name": "Budowa dokumentu zdarzenia medycznego (HL7 CDA dla platformy P1)",
+      "skillId": "2e4808dc-7a66-4aac-95d5-ae2711bbdd85",
+      "region": "poland",
+      "description": "Przekształć zdarzenie kliniczne (porada, hospitalizacja, procedura) w ustrukturyzowany rekord zdarzenia medycznego i powiązaną elektroniczną dokumentację medyczną (EDM) w formacie HL7 CDA raportowaną przez świadczeniodawcę do platformy P1 prowadzonej przez CeZ i udostępnianą NFZ — identyfikacja pacjenta (PESEL), lekarza (PWZ) i podmiotu (RPWDL/REGON), kody ICD-10 i ICD-9 PL, powiązanie zdarzenia z dokumentem EDM oraz walidacja wg krajowej implementacji PIK HL7 CDA"
+    },
+    {
+      "order": 3,
+      "type": "skill",
+      "name": "Budowa elektronicznego zwolnienia lekarskiego (eZLA)",
+      "skillId": "2bbd28a0-702b-40ea-8751-f4c252ce7cee",
+      "region": "poland",
+      "description": "Przekształć ocenę lekarza o czasowej niezdolności do pracy w ustrukturyzowany rekord eZLA wystawiany na PUE ZUS i automatycznie kierowany do ZUS, płatnika (pracodawcy) i NFZ — identyfikacja ubezpieczonego (PESEL) i lekarza (PWZ), okres niezdolności od–do, kod statystyczny ICD-10 i kody literowe A–E, opieka nad członkiem rodziny, wskazanie reżimu (chory może chodzić / powinien leżeć) i miejsce pobytu; jedno eZLA na płatnika/tytuł, uzgodnienie z RSA/RCA"
+    },
+    {
+      "order": 4,
+      "type": "custom",
+      "title": "Validate & reconcile",
+      "instruction": "Run each generated output through its skill's own validation checklist. Reconcile shared figures and identifiers across the outputs (e.g. totals, tax IDs, period) so the Healthcare submissions are mutually consistent. Recompute — do not trust printed totals. Flag anything ambiguous to the user before continuing."
+    },
+    {
+      "order": 5,
+      "type": "custom",
+      "title": "Package & submit",
+      "instruction": "Assemble the validated Healthcare output(s) for Poland. State the submission channel and statutory deadline for each, list any pre-submission checks the user must perform in the official portal, and confirm with the user before they file."
+    }
+  ]
+}

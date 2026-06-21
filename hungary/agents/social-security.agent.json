@@ -1,0 +1,45 @@
+{
+  "schemaVersion": 1,
+  "generatedBy": "FinchContext Regional Agent Builder",
+  "uuid": "fd8c665f-588a-51fe-8dcc-c5ef0ee9dd4d",
+  "region": "hungary",
+  "category": "social-security",
+  "name": "Hungary Social Security Agent",
+  "description": "End-to-end Social Security workflow for Hungary. Intakes source data, runs each of the 2 Social Security skills in order, then validates, reconciles and packages the outputs for submission. Wraps: NAV havi járulékbevallás (08) XML létrehozása; NAV biztosítotti bejelentés (T1041) XML létrehozása.",
+  "steps": [
+    {
+      "order": 1,
+      "type": "custom",
+      "title": "Intake & scope",
+      "instruction": "Collect the source data needed for Hungary Social Security (PDFs, CSVs, ledger exports, JSON). Confirm the legal entity, identifiers (tax/registration numbers) and the filing period in scope, and confirm which of the following outputs are required this cycle: NAV havi járulékbevallás (08) XML létrehozása; NAV biztosítotti bejelentés (T1041) XML létrehozása."
+    },
+    {
+      "order": 2,
+      "type": "skill",
+      "name": "NAV havi járulékbevallás (08) XML létrehozása",
+      "skillId": "3d7a9e21-6c84-4b0f-95a2-8d1c4f7e3b06",
+      "region": "hungary",
+      "description": "Alakítsa át a havi bért a NAV 08-as (évszámmal kódolt, pl. 2508) bevallás XML-jévé (ÁNYK) — a levont SZJA-előleg, a munkavállalói társadalombiztosítási járulék (TB) és a munkáltatói szociális hozzájárulási adó (szocho) munkavállalónkénti (névre szóló) részletezése adóazonosító jel és TAJ szerint, kedvezmények, a részletek és a főlap egyezősége, kidolgozott példával"
+    },
+    {
+      "order": 3,
+      "type": "skill",
+      "name": "NAV biztosítotti bejelentés (T1041) XML létrehozása",
+      "skillId": "bc10fd72-2b83-4e7d-b22d-b9d7bf24296e",
+      "region": "hungary",
+      "description": "Alakítsa át a munkavállalói biztosítási jogviszony-eseményeket a NAV T1041 biztosítotti bejelentés XML-jévé (ÁNYK / Ügyfélkapu) — biztosítottanként a jogviszony kezdete, módosítása vagy megszűnése, a jogviszony jogcímkódja és FEOR, az adóazonosító jel és TAJ, valamint a vonatkozó dátumok, a belépés napjáig történő bejelentés szabályaival, kidolgozott példával"
+    },
+    {
+      "order": 4,
+      "type": "custom",
+      "title": "Validate & reconcile",
+      "instruction": "Run each generated output through its skill's own validation checklist. Reconcile shared figures and identifiers across the outputs (e.g. totals, tax IDs, period) so the Social Security submissions are mutually consistent. Recompute — do not trust printed totals. Flag anything ambiguous to the user before continuing."
+    },
+    {
+      "order": 5,
+      "type": "custom",
+      "title": "Package & submit",
+      "instruction": "Assemble the validated Social Security output(s) for Hungary. State the submission channel and statutory deadline for each, list any pre-submission checks the user must perform in the official portal, and confirm with the user before they file."
+    }
+  ]
+}

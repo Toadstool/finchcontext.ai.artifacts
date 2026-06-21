@@ -1,0 +1,61 @@
+{
+  "schemaVersion": 1,
+  "generatedBy": "FinchContext Regional Agent Builder",
+  "uuid": "3874d388-6399-5b8f-9f74-37c02e287e2a",
+  "region": "european-union",
+  "category": "data-protection",
+  "name": "European Union Data Protection Agent",
+  "description": "End-to-end Data Protection workflow for European Union. Intakes source data, runs each of the 4 Data Protection skills in order, then validates, reconciles and packages the outputs for submission. Wraps: Build a Personal Data Inventory / Data Map; Build a Data Protection Impact Assessment (DPIA); Build a GDPR Personal Data Breach Notification; Build a Records of Processing Activities (ROPA) Register.",
+  "steps": [
+    {
+      "order": 1,
+      "type": "custom",
+      "title": "Intake & scope",
+      "instruction": "Collect the source data needed for European Union Data Protection (PDFs, CSVs, ledger exports, JSON). Confirm the legal entity, identifiers (tax/registration numbers) and the filing period in scope, and confirm which of the following outputs are required this cycle: Build a Personal Data Inventory / Data Map; Build a Data Protection Impact Assessment (DPIA); Build a GDPR Personal Data Breach Notification; Build a Records of Processing Activities (ROPA) Register."
+    },
+    {
+      "order": 2,
+      "type": "skill",
+      "name": "Build a Personal Data Inventory / Data Map",
+      "skillId": "57e021bb-74e0-4075-8144-c56c43d1fd36",
+      "region": "european-union",
+      "description": "Convert system and process inputs into a personal data inventory — per system: data categories, lawful basis, flows (sources and recipients), third-country transfers and retention, and a worked example"
+    },
+    {
+      "order": 3,
+      "type": "skill",
+      "name": "Build a Data Protection Impact Assessment (DPIA)",
+      "skillId": "40f493e1-310e-4b5d-b3fa-8b098f8a91b6",
+      "region": "european-union",
+      "description": "Convert a processing description into a GDPR DPIA — necessity and proportionality, risks to data subjects (likelihood x severity), mitigations, residual risk and the Article 36 prior-consultation trigger, and a worked example"
+    },
+    {
+      "order": 4,
+      "type": "skill",
+      "name": "Build a GDPR Personal Data Breach Notification",
+      "skillId": "941cb8d9-70fc-4356-92dc-d19ed3380d24",
+      "region": "european-union",
+      "description": "Convert breach facts into the GDPR Article 33 supervisory-authority notification and Article 34 data-subject notice — nature, categories and approximate numbers, consequences, measures, DPO contact and the 72-hour clock, and a worked example"
+    },
+    {
+      "order": 5,
+      "type": "skill",
+      "name": "Build a Records of Processing Activities (ROPA) Register",
+      "skillId": "b71ef75f-2f39-4a3f-9365-53eb455a0e6a",
+      "region": "european-union",
+      "description": "Convert processing data into a GDPR Article 30 ROPA register — controller/processor role, purposes, lawful basis, data-subject and data categories, recipients, third-country transfers and safeguards, retention and TOMs, and a worked example"
+    },
+    {
+      "order": 6,
+      "type": "custom",
+      "title": "Validate & reconcile",
+      "instruction": "Run each generated output through its skill's own validation checklist. Reconcile shared figures and identifiers across the outputs (e.g. totals, tax IDs, period) so the Data Protection submissions are mutually consistent. Recompute — do not trust printed totals. Flag anything ambiguous to the user before continuing."
+    },
+    {
+      "order": 7,
+      "type": "custom",
+      "title": "Package & submit",
+      "instruction": "Assemble the validated Data Protection output(s) for European Union. State the submission channel and statutory deadline for each, list any pre-submission checks the user must perform in the official portal, and confirm with the user before they file."
+    }
+  ]
+}

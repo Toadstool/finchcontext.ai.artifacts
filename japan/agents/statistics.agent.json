@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "generatedBy": "FinchContext Regional Agent Builder",
+  "uuid": "d2acbc58-c894-53f5-a550-b2fc5911693d",
+  "region": "japan",
+  "category": "statistics",
+  "name": "Japan Statistics Agent",
+  "description": "End-to-end Statistics workflow for Japan. Intakes source data, runs the Statistics skill in order, then validates, reconciles and packages the output for submission. Wraps: 政府統計調査の回答（e-Stat オンライン調査）を生成.",
+  "steps": [
+    {
+      "order": 1,
+      "type": "custom",
+      "title": "Intake & scope",
+      "instruction": "Collect the source data needed for Japan Statistics (PDFs, CSVs, ledger exports, JSON). Confirm the legal entity, identifiers (tax/registration numbers) and the filing period in scope, and confirm which of the following outputs are required this cycle: 政府統計調査の回答（e-Stat オンライン調査）を生成."
+    },
+    {
+      "order": 2,
+      "type": "skill",
+      "name": "政府統計調査の回答（e-Stat オンライン調査）を生成",
+      "skillId": "fd13cac8-44b2-4441-abad-c23aea3d1c0a",
+      "region": "japan",
+      "description": "事業所の業務データ（従業者数・売上高・製造品出荷額・在庫・設備投資等）を、政府統計オンライン調査システム（e-Stat）の統計調査回答に変換します — 基幹統計調査の報告義務、調査対象者ID・法人番号、日本標準産業分類（JSIC）、千円／円の単位と端数処理、報告対象期間、内訳合計やクロス項目の整合、調査ごとのCSV／固定長レイアウトに対応した作成例を含みます"
+    },
+    {
+      "order": 3,
+      "type": "custom",
+      "title": "Validate & reconcile",
+      "instruction": "Run each generated output through its skill's own validation checklist. Reconcile shared figures and identifiers across the outputs (e.g. totals, tax IDs, period) so the Statistics submissions are mutually consistent. Recompute — do not trust printed totals. Flag anything ambiguous to the user before continuing."
+    },
+    {
+      "order": 4,
+      "type": "custom",
+      "title": "Package & submit",
+      "instruction": "Assemble the validated Statistics output(s) for Japan. State the submission channel and statutory deadline for each, list any pre-submission checks the user must perform in the official portal, and confirm with the user before they file."
+    }
+  ]
+}

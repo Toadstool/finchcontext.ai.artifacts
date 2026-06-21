@@ -1,0 +1,105 @@
+{
+  "region": "india",
+  "agents": [
+    {
+      "uuid": "144e9071-f346-5f94-80ec-4bd075d05435",
+      "category": "aml",
+      "name": "India AML Agent",
+      "description": "End-to-end AML workflow for India. Intakes source data, runs the AML skill in order, then validates, reconciles and packages the output for submission. Wraps: Build a FIU-IND STR / CTR (FINnet XML).",
+      "skillCount": 1,
+      "stepCount": 4,
+      "file": "agents/aml.agent.json",
+      "doc": "agents/aml.agent.md"
+    },
+    {
+      "uuid": "e349de8d-d9d3-5603-b45b-49ac2a01a2b4",
+      "category": "einvoicing",
+      "name": "India E-Invoicing Agent",
+      "description": "End-to-end E-Invoicing workflow for India. Intakes source data, runs the E-Invoicing skill in order, then validates, reconciles and packages the output for submission. Wraps: Generate GST E-Invoice IRN JSON (NIC INV-01).",
+      "skillCount": 1,
+      "stepCount": 4,
+      "file": "agents/einvoicing.agent.json",
+      "doc": "agents/einvoicing.agent.md"
+    },
+    {
+      "uuid": "650f8de8-6f27-5112-9f4d-da3baebe3be1",
+      "category": "eway",
+      "name": "India E-Way Bill Agent",
+      "description": "End-to-end E-Way Bill workflow for India. Intakes source data, runs the E-Way Bill skill in order, then validates, reconciles and packages the output for submission. Wraps: Build E-Way Bill (EWB) JSON.",
+      "skillCount": 1,
+      "stepCount": 4,
+      "file": "agents/eway.agent.json",
+      "doc": "agents/eway.agent.md"
+    },
+    {
+      "uuid": "a55fac16-2392-5bde-b1b4-83668325c47e",
+      "category": "financial-statements",
+      "name": "India Financial Statements Agent",
+      "description": "End-to-end Financial Statements workflow for India. Intakes source data, runs the Financial Statements skill in order, then validates, reconciles and packages the output for submission. Wraps: Build the MCA AOC-4 XBRL Financial Statements.",
+      "skillCount": 1,
+      "stepCount": 4,
+      "file": "agents/financial-statements.agent.json",
+      "doc": "agents/financial-statements.agent.md"
+    },
+    {
+      "uuid": "3f007ed1-6acf-5a35-8870-78f13b1c45fa",
+      "category": "gst",
+      "name": "India GST Agent",
+      "description": "End-to-end GST workflow for India. Intakes source data, runs each of the 4 GST skills in order, then validates, reconciles and packages the outputs for submission. Wraps: Build GSTR-1 JSON (Outward Supplies Return); Build GSTR-3B JSON (Summary Return); Build the GSTR-9 Annual Return JSON; Reconcile GSTR-2B Against the Purchase Register.",
+      "skillCount": 4,
+      "stepCount": 7,
+      "file": "agents/gst.agent.json",
+      "doc": "agents/gst.agent.md"
+    },
+    {
+      "uuid": "3a823739-d29e-5290-a7e4-b878d440777e",
+      "category": "legal-ediscovery",
+      "name": "India Legal e-Discovery Agent",
+      "description": "End-to-end Legal e-Discovery workflow for India. Intakes source data, runs the Legal e-Discovery skill in order, then validates, reconciles and packages the output for submission. Wraps: Build a LEDES 1998B Billing File — India.",
+      "skillCount": 1,
+      "stepCount": 4,
+      "file": "agents/legal-ediscovery.agent.json",
+      "doc": "agents/legal-ediscovery.agent.md"
+    },
+    {
+      "uuid": "a24471d1-6c46-595e-be6b-b05b79f184c5",
+      "category": "payments",
+      "name": "India Payments Agent",
+      "description": "End-to-end Payments workflow for India. Intakes source data, runs the Payments skill in order, then validates, reconciles and packages the output for submission. Wraps: Build an NPCI NACH Debit File.",
+      "skillCount": 1,
+      "stepCount": 4,
+      "file": "agents/payments.agent.json",
+      "doc": "agents/payments.agent.md"
+    },
+    {
+      "uuid": "5165225c-d565-5a7c-bee0-3855c9cc4149",
+      "category": "payroll",
+      "name": "India Payroll Agent",
+      "description": "End-to-end Payroll workflow for India. Intakes source data, runs each of the 2 Payroll skills in order, then validates, reconciles and packages the outputs for submission. Wraps: Build EPFO ECR Text File (Electronic Challan cum Return); Build ESIC Monthly Contribution File (CSV).",
+      "skillCount": 2,
+      "stepCount": 5,
+      "file": "agents/payroll.agent.json",
+      "doc": "agents/payroll.agent.md"
+    },
+    {
+      "uuid": "a6fa96fb-65c2-5612-bd51-5bda0dd36887",
+      "category": "tax",
+      "name": "India Tax Agent",
+      "description": "End-to-end Tax workflow for India. Intakes source data, runs the Tax skill in order, then validates, reconciles and packages the output for submission. Wraps: Build Form 16 Part B From Payroll Data.",
+      "skillCount": 1,
+      "stepCount": 4,
+      "file": "agents/tax.agent.json",
+      "doc": "agents/tax.agent.md"
+    },
+    {
+      "uuid": "2db7b30c-5030-556d-8f4e-af9e31234236",
+      "category": "tds",
+      "name": "India TDS Agent",
+      "description": "End-to-end TDS workflow for India. Intakes source data, runs the TDS skill in order, then validates, reconciles and packages the output for submission. Wraps: Build TDS Return (Form 24Q/26Q) FVU File.",
+      "skillCount": 1,
+      "stepCount": 4,
+      "file": "agents/tds.agent.json",
+      "doc": "agents/tds.agent.md"
+    }
+  ]
+}

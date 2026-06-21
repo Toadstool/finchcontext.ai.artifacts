@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "generatedBy": "FinchContext Regional Agent Builder",
+  "uuid": "6a646c33-5682-5045-82e8-28fcfccafc99",
+  "region": "hungary",
+  "category": "statistics",
+  "name": "Hungary Statistics Agent",
+  "description": "End-to-end Statistics workflow for Hungary. Intakes source data, runs the Statistics skill in order, then validates, reconciles and packages the output for submission. Wraps: KSH OSAP statisztikai kérdőív létrehozása (KSH-ELEKTRA / iFORM).",
+  "steps": [
+    {
+      "order": 1,
+      "type": "custom",
+      "title": "Intake & scope",
+      "instruction": "Collect the source data needed for Hungary Statistics (PDFs, CSVs, ledger exports, JSON). Confirm the legal entity, identifiers (tax/registration numbers) and the filing period in scope, and confirm which of the following outputs are required this cycle: KSH OSAP statisztikai kérdőív létrehozása (KSH-ELEKTRA / iFORM)."
+    },
+    {
+      "order": 2,
+      "type": "skill",
+      "name": "KSH OSAP statisztikai kérdőív létrehozása (KSH-ELEKTRA / iFORM)",
+      "skillId": "dd7cf973-2791-41a6-9d49-32e64e89baea",
+      "region": "hungary",
+      "description": "Alakítsa át a vállalkozás adatait (árbevétel, létszám, termelés, árak stb.) kötelező OSAP statisztikai kérdőívvé a KSH-hoz, a KSH-ELEKTRA / iFORM portálon, CSV vagy dataXML formátumban — az adatszolgáltató (statisztikai számjel / adószám), az OSAP-szám és a vonatkozási időszak, a kérdőív mezőkódjaihoz rendelt adatcellák a megadott mértékegységekkel, a beépített összefüggés-ellenőrzések, a nemleges adatszolgáltatás és a helyesbítés kezelésével, kidolgozott példával"
+    },
+    {
+      "order": 3,
+      "type": "custom",
+      "title": "Validate & reconcile",
+      "instruction": "Run each generated output through its skill's own validation checklist. Reconcile shared figures and identifiers across the outputs (e.g. totals, tax IDs, period) so the Statistics submissions are mutually consistent. Recompute — do not trust printed totals. Flag anything ambiguous to the user before continuing."
+    },
+    {
+      "order": 4,
+      "type": "custom",
+      "title": "Package & submit",
+      "instruction": "Assemble the validated Statistics output(s) for Hungary. State the submission channel and statutory deadline for each, list any pre-submission checks the user must perform in the official portal, and confirm with the user before they file."
+    }
+  ]
+}

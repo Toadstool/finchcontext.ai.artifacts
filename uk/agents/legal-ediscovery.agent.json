@@ -1,0 +1,61 @@
+{
+  "schemaVersion": 1,
+  "generatedBy": "FinchContext Regional Agent Builder",
+  "uuid": "2e5080ec-3ee9-5e22-996f-b4f92e5381e0",
+  "region": "uk",
+  "category": "legal-ediscovery",
+  "name": "United Kingdom Legal e-Discovery Agent",
+  "description": "End-to-end Legal e-Discovery workflow for United Kingdom. Intakes source data, runs each of the 4 Legal e-Discovery skills in order, then validates, reconciles and packages the outputs for submission. Wraps: Build Extended Disclosure Order Draft (PD57AD Models A–E); Build LEDES 1998B Billing File — UK Solicitor (Fixed-Layout); Build Electronic Documents Questionnaire (PD31B EDQ); Generate UK Litigation Hold Notice (PD57AD-aligned).",
+  "steps": [
+    {
+      "order": 1,
+      "type": "custom",
+      "title": "Intake & scope",
+      "instruction": "Collect the source data needed for United Kingdom Legal e-Discovery (PDFs, CSVs, ledger exports, JSON). Confirm the legal entity, identifiers (tax/registration numbers) and the filing period in scope, and confirm which of the following outputs are required this cycle: Build Extended Disclosure Order Draft (PD57AD Models A–E); Build LEDES 1998B Billing File — UK Solicitor (Fixed-Layout); Build Electronic Documents Questionnaire (PD31B EDQ); Generate UK Litigation Hold Notice (PD57AD-aligned)."
+    },
+    {
+      "order": 2,
+      "type": "skill",
+      "name": "Build Extended Disclosure Order Draft (PD57AD Models A–E)",
+      "skillId": "f1301980-2c05-4a90-b3be-0cbe84a34808",
+      "region": "uk",
+      "description": "Assemble the agreed Issues for Disclosure and proposed search parameters into a draft Extended Disclosure order under CPR PD57AD — assigning a Disclosure Model (A–E) per issue, recording custodians, sources, date ranges and search terms in the Disclosure Review Document, with proportionality and costs, and a worked example for the CMC."
+    },
+    {
+      "order": 3,
+      "type": "skill",
+      "name": "Build LEDES 1998B Billing File — UK Solicitor (Fixed-Layout)",
+      "skillId": "5bc1043d-f6d1-4d1a-88e1-05be9b6e4646",
+      "region": "uk",
+      "description": "Assemble a UK law firm's recorded time and disbursement entries into a LEDES 1998B pipe-delimited electronic billing file for a client's e-billing system — UTBMS task/activity/expense codes, F/E line types, GBP 2-decimal amounts and INVOICE_TOTAL reconciliation, with a worked example."
+    },
+    {
+      "order": 4,
+      "type": "skill",
+      "name": "Build Electronic Documents Questionnaire (PD31B EDQ)",
+      "skillId": "b322042d-4c29-4c7d-96ae-d4955283eecb",
+      "region": "uk",
+      "description": "Assemble a party's inventory of electronically stored information into a completed Electronic Documents Questionnaire in the form annexed to CPR Practice Direction 31B — data sources, custodians, preservation, proposed search scope and exchange format, with a statement of truth, served ahead of the CMC, with a worked example."
+    },
+    {
+      "order": 5,
+      "type": "skill",
+      "name": "Generate UK Litigation Hold Notice (PD57AD-aligned)",
+      "skillId": "78e5a765-d173-4bc1-b030-3db09893103a",
+      "region": "uk",
+      "description": "Assemble the matter facts and custodian list into a structured litigation hold (preservation) notice directing custodians and IT to preserve relevant documents and suspend auto-deletion, aligned with the document-preservation duties under CPR PD57AD (Business & Property Courts) and PD31A, with acknowledgment tracking and a worked example."
+    },
+    {
+      "order": 6,
+      "type": "custom",
+      "title": "Validate & reconcile",
+      "instruction": "Run each generated output through its skill's own validation checklist. Reconcile shared figures and identifiers across the outputs (e.g. totals, tax IDs, period) so the Legal e-Discovery submissions are mutually consistent. Recompute — do not trust printed totals. Flag anything ambiguous to the user before continuing."
+    },
+    {
+      "order": 7,
+      "type": "custom",
+      "title": "Package & submit",
+      "instruction": "Assemble the validated Legal e-Discovery output(s) for United Kingdom. State the submission channel and statutory deadline for each, list any pre-submission checks the user must perform in the official portal, and confirm with the user before they file."
+    }
+  ]
+}

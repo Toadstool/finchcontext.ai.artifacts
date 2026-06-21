@@ -1,0 +1,53 @@
+{
+  "schemaVersion": 1,
+  "generatedBy": "FinchContext Regional Agent Builder",
+  "uuid": "2a852950-dc2c-5f15-b099-a6295c5634e0",
+  "region": "france",
+  "category": "einvoicing",
+  "name": "France E-Invoicing Agent",
+  "description": "End-to-end E-Invoicing workflow for France. Intakes source data, runs each of the 3 E-Invoicing skills in order, then validates, reconciles and packages the outputs for submission. Wraps: Générer une facture électronique pour routage via PDP (UBL 2.1 / CII — EN 16931); Générer les données d'e-reporting de transaction et de paiement (DGFiP via PDP); Générer le XML de facture Factur-X (EN 16931).",
+  "steps": [
+    {
+      "order": 1,
+      "type": "custom",
+      "title": "Intake & scope",
+      "instruction": "Collect the source data needed for France E-Invoicing (PDFs, CSVs, ledger exports, JSON). Confirm the legal entity, identifiers (tax/registration numbers) and the filing period in scope, and confirm which of the following outputs are required this cycle: Générer une facture électronique pour routage via PDP (UBL 2.1 / CII — EN 16931); Générer les données d'e-reporting de transaction et de paiement (DGFiP via PDP); Générer le XML de facture Factur-X (EN 16931)."
+    },
+    {
+      "order": 2,
+      "type": "skill",
+      "name": "Générer une facture électronique pour routage via PDP (UBL 2.1 / CII — EN 16931)",
+      "skillId": "2dfdb870-5e46-41a7-bcce-d98045571be1",
+      "region": "france",
+      "description": "Transformez des données de facture en facture électronique structurée dans un des formats socle (UBL 2.1, UN/CEFACT CII ou Factur-X hybride) conforme à la norme EN 16931 et aux extensions françaises (données CTC), pour routage via une Plateforme de Dématérialisation Partenaire (PDP) certifiée dans le modèle en Y de la réforme de la facturation électronique — identification SIREN/SIRET et routage par l'annuaire, taux et codes catégorie de TVA, totaux HT/TVA/TTC selon les règles EN 16931, statuts de cycle de vie ; complément du module Factur-X"
+    },
+    {
+      "order": 3,
+      "type": "skill",
+      "name": "Générer les données d'e-reporting de transaction et de paiement (DGFiP via PDP)",
+      "skillId": "2a56ab1e-f6d5-45ab-912e-c47d588d0bea",
+      "region": "france",
+      "description": "Transformez les transactions hors champ de la facturation électronique obligatoire (ventes B2C, opérations B2B internationales/intracommunautaires et exportations) ainsi que les encaissements en jeu de données d'e-reporting transmis à la DGFiP via une Plateforme de Dématérialisation Partenaire (PDP) certifiée, dans le modèle en Y — identification SIREN/SIRET et TVA intracommunautaire, bases par taux et TVA, données de paiement pour l'exigibilité sur les services, rapprochement et pré-remplissage de la CA3 (réforme 2026–2027)"
+    },
+    {
+      "order": 4,
+      "type": "skill",
+      "name": "Générer le XML de facture Factur-X (EN 16931)",
+      "skillId": "4eaac6af-d523-4c96-9090-7579a3af758a",
+      "region": "france",
+      "description": "Convertissez des données de facture ordinaires en charge utile XML UN/CEFACT CII intégrée sous le nom factur-x.xml dans un PDF/A-3 Factur-X — identifiants de profil/spécification, correspondance SIREN/SIRET et TVA, codes de catégorie de TVA, règles de calcul des totaux et un exemple complet prêt pour la validation EN 16931 et le routage via une PDP"
+    },
+    {
+      "order": 5,
+      "type": "custom",
+      "title": "Validate & reconcile",
+      "instruction": "Run each generated output through its skill's own validation checklist. Reconcile shared figures and identifiers across the outputs (e.g. totals, tax IDs, period) so the E-Invoicing submissions are mutually consistent. Recompute — do not trust printed totals. Flag anything ambiguous to the user before continuing."
+    },
+    {
+      "order": 6,
+      "type": "custom",
+      "title": "Package & submit",
+      "instruction": "Assemble the validated E-Invoicing output(s) for France. State the submission channel and statutory deadline for each, list any pre-submission checks the user must perform in the official portal, and confirm with the user before they file."
+    }
+  ]
+}

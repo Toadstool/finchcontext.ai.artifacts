@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "generatedBy": "FinchContext Regional Agent Builder",
+  "uuid": "16dd4551-e274-5079-92d1-41430d8da6c4",
+  "region": "romania",
+  "category": "vat",
+  "name": "Romania VAT Agent",
+  "description": "End-to-end VAT workflow for Romania. Intakes source data, runs the VAT skill in order, then validates, reconciles and packages the output for submission. Wraps: Build the D300 VAT Return XML (Decont de TVA).",
+  "steps": [
+    {
+      "order": 1,
+      "type": "custom",
+      "title": "Intake & scope",
+      "instruction": "Collect the source data needed for Romania VAT (PDFs, CSVs, ledger exports, JSON). Confirm the legal entity, identifiers (tax/registration numbers) and the filing period in scope, and confirm which of the following outputs are required this cycle: Build the D300 VAT Return XML (Decont de TVA)."
+    },
+    {
+      "order": 2,
+      "type": "skill",
+      "name": "Build the D300 VAT Return XML (Decont de TVA)",
+      "skillId": "61a76704-d262-44ef-a1bc-7bd45c5a19a2",
+      "region": "romania",
+      "description": "Convert a VAT ledger into the Romanian D300 (Decont de TVA) XML for ANAF — output and input TVA by rate, intra-EU acquisitions and reverse-charge rows, official rand numbering, sold TVA de plata / de recuperat, and consistency with e-Factura and SAF-T"
+    },
+    {
+      "order": 3,
+      "type": "custom",
+      "title": "Validate & reconcile",
+      "instruction": "Run each generated output through its skill's own validation checklist. Reconcile shared figures and identifiers across the outputs (e.g. totals, tax IDs, period) so the VAT submissions are mutually consistent. Recompute — do not trust printed totals. Flag anything ambiguous to the user before continuing."
+    },
+    {
+      "order": 4,
+      "type": "custom",
+      "title": "Package & submit",
+      "instruction": "Assemble the validated VAT output(s) for Romania. State the submission channel and statutory deadline for each, list any pre-submission checks the user must perform in the official portal, and confirm with the user before they file."
+    }
+  ]
+}

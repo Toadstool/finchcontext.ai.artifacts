@@ -1,0 +1,45 @@
+{
+  "schemaVersion": 1,
+  "generatedBy": "FinchContext Regional Agent Builder",
+  "uuid": "1e053647-f032-578b-8098-3033499a1471",
+  "region": "germany",
+  "category": "payroll",
+  "name": "Germany Payroll Agent",
+  "description": "End-to-end Payroll workflow for Germany. Intakes source data, runs each of the 2 Payroll skills in order, then validates, reconciles and packages the outputs for submission. Wraps: ELStAM An-/Abmeldung als ELSTER-XML erstellen; Lohnsteuer-Anmeldung erzeugen (ELSTER XML).",
+  "steps": [
+    {
+      "order": 1,
+      "type": "custom",
+      "title": "Intake & scope",
+      "instruction": "Collect the source data needed for Germany Payroll (PDFs, CSVs, ledger exports, JSON). Confirm the legal entity, identifiers (tax/registration numbers) and the filing period in scope, and confirm which of the following outputs are required this cycle: ELStAM An-/Abmeldung als ELSTER-XML erstellen; Lohnsteuer-Anmeldung erzeugen (ELSTER XML)."
+    },
+    {
+      "order": 2,
+      "type": "skill",
+      "name": "ELStAM An-/Abmeldung als ELSTER-XML erstellen",
+      "skillId": "d149ccd2-eeef-422e-aa57-e81710af819b",
+      "region": "germany",
+      "description": "Erstellen Sie aus Arbeitnehmer-Identifikationsmerkmalen die ELStAM An-/Abmeldung (elektronische Lohnsteuerabzugsmerkmale) als ELSTER-XML über ERiC für die ELStAM-Datenbank der Finanzverwaltung — Steuer-Identifikationsnummer und Geburtsdatum, Haupt-/Nebenarbeitgeber, Referenzdatum, Anmeldung bei Eintritt und Abmeldung bei Austritt, Abruf der monatlichen Änderungslisten, mit Beispiel"
+    },
+    {
+      "order": 3,
+      "type": "skill",
+      "name": "Lohnsteuer-Anmeldung erzeugen (ELSTER XML)",
+      "skillId": "059b6b7e-5990-485e-beb3-d17b43684544",
+      "region": "germany",
+      "description": "Konvertieren Sie die im Zeitraum einbehaltene Lohnsteuer in die Lohnsteuer-Anmeldung — die Steueranmeldung des Arbeitgebers — als ELSTER-XML, das über ERiC an das Finanzamt übermittelt wird — Steuernummer, Anmeldungszeitraum (Monat/Quartal), Lohnsteuer, Solidaritätszuschlag, Kirchensteuer und pauschale Lohnsteuer, Summenbildung und ein durchgearbeitetes Beispiel"
+    },
+    {
+      "order": 4,
+      "type": "custom",
+      "title": "Validate & reconcile",
+      "instruction": "Run each generated output through its skill's own validation checklist. Reconcile shared figures and identifiers across the outputs (e.g. totals, tax IDs, period) so the Payroll submissions are mutually consistent. Recompute — do not trust printed totals. Flag anything ambiguous to the user before continuing."
+    },
+    {
+      "order": 5,
+      "type": "custom",
+      "title": "Package & submit",
+      "instruction": "Assemble the validated Payroll output(s) for Germany. State the submission channel and statutory deadline for each, list any pre-submission checks the user must perform in the official portal, and confirm with the user before they file."
+    }
+  ]
+}

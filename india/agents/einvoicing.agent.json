@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "generatedBy": "FinchContext Regional Agent Builder",
+  "uuid": "e349de8d-d9d3-5603-b45b-49ac2a01a2b4",
+  "region": "india",
+  "category": "einvoicing",
+  "name": "India E-Invoicing Agent",
+  "description": "End-to-end E-Invoicing workflow for India. Intakes source data, runs the E-Invoicing skill in order, then validates, reconciles and packages the output for submission. Wraps: Generate GST E-Invoice IRN JSON (NIC INV-01).",
+  "steps": [
+    {
+      "order": 1,
+      "type": "custom",
+      "title": "Intake & scope",
+      "instruction": "Collect the source data needed for India E-Invoicing (PDFs, CSVs, ledger exports, JSON). Confirm the legal entity, identifiers (tax/registration numbers) and the filing period in scope, and confirm which of the following outputs are required this cycle: Generate GST E-Invoice IRN JSON (NIC INV-01)."
+    },
+    {
+      "order": 2,
+      "type": "skill",
+      "name": "Generate GST E-Invoice IRN JSON (NIC INV-01)",
+      "skillId": "c3cda8a3-75ee-46c5-9ba2-685307257ce6",
+      "region": "india",
+      "description": "Convert ordinary B2B/SEZ/export invoice data into the NIC e-invoice JSON (GST INV-01 schema) submitted to the Invoice Registration Portal (IRP) to obtain a 64-character IRN and signed QR code — GSTIN and state codes, document details, item list with HSN/SAC and UQC, CGST/SGST vs IGST by supply type, value details, intra/inter-state tax rules, and a worked request/response example with the returned IRN and signed QR"
+    },
+    {
+      "order": 3,
+      "type": "custom",
+      "title": "Validate & reconcile",
+      "instruction": "Run each generated output through its skill's own validation checklist. Reconcile shared figures and identifiers across the outputs (e.g. totals, tax IDs, period) so the E-Invoicing submissions are mutually consistent. Recompute — do not trust printed totals. Flag anything ambiguous to the user before continuing."
+    },
+    {
+      "order": 4,
+      "type": "custom",
+      "title": "Package & submit",
+      "instruction": "Assemble the validated E-Invoicing output(s) for India. State the submission channel and statutory deadline for each, list any pre-submission checks the user must perform in the official portal, and confirm with the user before they file."
+    }
+  ]
+}

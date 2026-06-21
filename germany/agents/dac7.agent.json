@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "generatedBy": "FinchContext Regional Agent Builder",
+  "uuid": "1c15c8d1-cfea-5827-bb59-5252748f5083",
+  "region": "germany",
+  "category": "dac7",
+  "name": "Germany DAC7 Agent",
+  "description": "End-to-end DAC7 workflow for Germany. Intakes source data, runs the DAC7 skill in order, then validates, reconciles and packages the output for submission. Wraps: DAC7-Plattformmeldung (PStTG) als DIP-XML erzeugen.",
+  "steps": [
+    {
+      "order": 1,
+      "type": "custom",
+      "title": "Intake & scope",
+      "instruction": "Collect the source data needed for Germany DAC7 (PDFs, CSVs, ledger exports, JSON). Confirm the legal entity, identifiers (tax/registration numbers) and the filing period in scope, and confirm which of the following outputs are required this cycle: DAC7-Plattformmeldung (PStTG) als DIP-XML erzeugen."
+    },
+    {
+      "order": 2,
+      "type": "skill",
+      "name": "DAC7-Plattformmeldung (PStTG) als DIP-XML erzeugen",
+      "skillId": "0135c4d4-40cc-4a09-8f33-a855e8051275",
+      "region": "germany",
+      "description": "Wandeln Sie Verkäufer- und Transaktionsdaten einer digitalen Plattform in die DAC7-Plattformbetreibermeldung (Plattformen-Steuertransparenzgesetz, PStTG) als DIP-XML für das Bundeszentralamt für Steuern (BZSt) um — Plattformbetreiber und meldepflichtige Verkäufer mit TIN/USt-IdNr. und IBAN, relevante Tätigkeiten (Waren, Dienstleistungen, Vermietung, Verkehrsmittel), quartalsweise Vergütung, DocTypeIndic/DocRefId, Due Diligence, Frist 31. Januar, mit Beispiel (Signatur-Update ab 1.1.2026)"
+    },
+    {
+      "order": 3,
+      "type": "custom",
+      "title": "Validate & reconcile",
+      "instruction": "Run each generated output through its skill's own validation checklist. Reconcile shared figures and identifiers across the outputs (e.g. totals, tax IDs, period) so the DAC7 submissions are mutually consistent. Recompute — do not trust printed totals. Flag anything ambiguous to the user before continuing."
+    },
+    {
+      "order": 4,
+      "type": "custom",
+      "title": "Package & submit",
+      "instruction": "Assemble the validated DAC7 output(s) for Germany. State the submission channel and statutory deadline for each, list any pre-submission checks the user must perform in the official portal, and confirm with the user before they file."
+    }
+  ]
+}

@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "generatedBy": "FinchContext Regional Agent Builder",
+  "uuid": "c1795c7d-e485-5b54-8934-f545e9a2a858",
+  "region": "saudi-arabia",
+  "category": "vat",
+  "name": "Saudi Arabia VAT Agent",
+  "description": "End-to-end VAT workflow for Saudi Arabia. Intakes source data, runs the VAT skill in order, then validates, reconciles and packages the output for submission. Wraps: Build the ZATCA VAT return.",
+  "steps": [
+    {
+      "order": 1,
+      "type": "custom",
+      "title": "Intake & scope",
+      "instruction": "Collect the source data needed for Saudi Arabia VAT (PDFs, CSVs, ledger exports, JSON). Confirm the legal entity, identifiers (tax/registration numbers) and the filing period in scope, and confirm which of the following outputs are required this cycle: Build the ZATCA VAT return."
+    },
+    {
+      "order": 2,
+      "type": "skill",
+      "name": "Build the ZATCA VAT return",
+      "skillId": "355c6499-8879-4578-b24a-4b5ed909d654",
+      "region": "saudi-arabia",
+      "description": "Convert a period's sales and purchase VAT figures into the ZATCA VAT return filed on the ZATCA portal (formerly GAZT) — standard-rated (15%), zero-rated domestic, exports, exempt and total boxes, imports and reverse charge on imported services, deductible input VAT with apportionment, adjustments and bad-debt relief, and the net VAT payable or refundable reconciled against pre-populated FATOORAH e-invoice and customs data, with a worked example"
+    },
+    {
+      "order": 3,
+      "type": "custom",
+      "title": "Validate & reconcile",
+      "instruction": "Run each generated output through its skill's own validation checklist. Reconcile shared figures and identifiers across the outputs (e.g. totals, tax IDs, period) so the VAT submissions are mutually consistent. Recompute — do not trust printed totals. Flag anything ambiguous to the user before continuing."
+    },
+    {
+      "order": 4,
+      "type": "custom",
+      "title": "Package & submit",
+      "instruction": "Assemble the validated VAT output(s) for Saudi Arabia. State the submission channel and statutory deadline for each, list any pre-submission checks the user must perform in the official portal, and confirm with the user before they file."
+    }
+  ]
+}

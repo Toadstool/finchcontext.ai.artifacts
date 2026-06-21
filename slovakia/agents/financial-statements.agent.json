@@ -1,0 +1,45 @@
+{
+  "schemaVersion": 1,
+  "generatedBy": "FinchContext Regional Agent Builder",
+  "uuid": "29dce77c-024d-5f19-9af6-139d40c7a31e",
+  "region": "slovakia",
+  "category": "financial-statements",
+  "name": "Slovakia Financial Statements Agent",
+  "description": "End-to-end Financial Statements workflow for Slovakia. Intakes source data, runs each of the 2 Financial Statements skills in order, then validates, reconciles and packages the outputs for submission. Wraps: Vytvorenie výročnej finančnej správy v ESEF (Inline XBRL / XHTML); Podať účtovnú závierku (Register účtovných závierok).",
+  "steps": [
+    {
+      "order": 1,
+      "type": "custom",
+      "title": "Intake & scope",
+      "instruction": "Collect the source data needed for Slovakia Financial Statements (PDFs, CSVs, ledger exports, JSON). Confirm the legal entity, identifiers (tax/registration numbers) and the filing period in scope, and confirm which of the following outputs are required this cycle: Vytvorenie výročnej finančnej správy v ESEF (Inline XBRL / XHTML); Podať účtovnú závierku (Register účtovných závierok)."
+    },
+    {
+      "order": 2,
+      "type": "skill",
+      "name": "Vytvorenie výročnej finančnej správy v ESEF (Inline XBRL / XHTML)",
+      "skillId": "24bd230d-0e21-422d-ac68-2d7d4a8674d0",
+      "region": "slovakia",
+      "description": "Preveďte konsolidovanú výročnú finančnú správu emitenta podľa IFRS na jednotný európsky elektronický formát ESEF — Inline XBRL v dokumente XHTML s taxonómiou ESEF/IFRS 2025 — pre zverejnenie a podanie Národnej banke Slovenska (dohľad nad emitentmi / OAM); identifikátor LEI, obdobie a kontexty, detailné označkovanie hlavných konsolidovaných výkazov a blokové označkovanie poznámok, ukotvenie rozšírení taxonómie, jednotky EUR a validácia, s vyriešeným príkladom (lehota podľa smernice o transparentnosti)"
+    },
+    {
+      "order": 3,
+      "type": "skill",
+      "name": "Podať účtovnú závierku (Register účtovných závierok)",
+      "skillId": "1872de6d-1cf7-4c05-886a-43d0771c7221",
+      "region": "slovakia",
+      "description": "Preveďte ročnú účtovnú závierku spoločnosti na štruktúrované elektronické podanie do Registra účtovných závierok (RÚZ) — centrálneho registra, kam všetky účtovné jednotky ukladajú svoje závierky — súvaha, výkaz ziskov a strát a poznámky, identifikácia jednotky (IČO, DIČ) a účtovné obdobie, typ závierky, kontrola súčtov a vyriešený príklad"
+    },
+    {
+      "order": 4,
+      "type": "custom",
+      "title": "Validate & reconcile",
+      "instruction": "Run each generated output through its skill's own validation checklist. Reconcile shared figures and identifiers across the outputs (e.g. totals, tax IDs, period) so the Financial Statements submissions are mutually consistent. Recompute — do not trust printed totals. Flag anything ambiguous to the user before continuing."
+    },
+    {
+      "order": 5,
+      "type": "custom",
+      "title": "Package & submit",
+      "instruction": "Assemble the validated Financial Statements output(s) for Slovakia. State the submission channel and statutory deadline for each, list any pre-submission checks the user must perform in the official portal, and confirm with the user before they file."
+    }
+  ]
+}

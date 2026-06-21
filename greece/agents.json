@@ -1,0 +1,25 @@
+{
+  "region": "greece",
+  "agents": [
+    {
+      "uuid": "a18f2665-5928-5bd7-8039-7fff4b02dfdf",
+      "category": "mydata",
+      "name": "Greece myDATA Agent",
+      "description": "End-to-end myDATA workflow for Greece. Intakes source data, runs the myDATA skill in order, then validates, reconciles and packages the output for submission. Wraps: Build a myDATA Invoice Document.",
+      "skillCount": 1,
+      "stepCount": 4,
+      "file": "agents/mydata.agent.json",
+      "doc": "agents/mydata.agent.md"
+    },
+    {
+      "uuid": "d772b5a6-dc10-5900-97a0-776a34dd86c5",
+      "category": "tax-optimization",
+      "name": "Greece Tax Optimization Agent",
+      "description": "End-to-end Tax Optimization workflow for Greece. Intakes source data, runs the Tax Optimization skill in order, then validates, reconciles and packages the output for submission. Wraps: Build a Greece Personal Tax-Optimization Plan (JSON).",
+      "skillCount": 1,
+      "stepCount": 4,
+      "file": "agents/tax-optimization.agent.json",
+      "doc": "agents/tax-optimization.agent.md"
+    }
+  ]
+}

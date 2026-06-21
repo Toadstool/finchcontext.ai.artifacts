@@ -1,0 +1,155 @@
+{
+  "region": "uk",
+  "agents": [
+    {
+      "uuid": "7978e72b-9809-59b0-a6ab-dcbd2aea49bf",
+      "category": "cis",
+      "name": "United Kingdom CIS Agent",
+      "description": "End-to-end CIS workflow for United Kingdom. Intakes source data, runs the CIS skill in order, then validates, reconciles and packages the output for submission. Wraps: Build CIS300 Monthly Return (Construction Industry Scheme) XML.",
+      "skillCount": 1,
+      "stepCount": 4,
+      "file": "agents/cis.agent.json",
+      "doc": "agents/cis.agent.md"
+    },
+    {
+      "uuid": "9689fef7-c0a5-58bb-a52c-bca467eb5c48",
+      "category": "companies-house",
+      "name": "United Kingdom Companies House Agent",
+      "description": "End-to-end Companies House workflow for United Kingdom. Intakes source data, runs each of the 2 Companies House skills in order, then validates, reconciles and packages the outputs for submission. Wraps: File Companies House Confirmation Statement (CS01); File Companies House Accounts (iXBRL).",
+      "skillCount": 2,
+      "stepCount": 5,
+      "file": "agents/companies-house.agent.json",
+      "doc": "agents/companies-house.agent.md"
+    },
+    {
+      "uuid": "a5e82ae1-1e3f-5408-a4e9-0b8ad10c09db",
+      "category": "corporation-tax",
+      "name": "United Kingdom Corporation Tax Agent",
+      "description": "End-to-end Corporation Tax workflow for United Kingdom. Intakes source data, runs the Corporation Tax skill in order, then validates, reconciles and packages the output for submission. Wraps: Build Company Tax Return (CT600 + iXBRL Accounts).",
+      "skillCount": 1,
+      "stepCount": 4,
+      "file": "agents/corporation-tax.agent.json",
+      "doc": "agents/corporation-tax.agent.md"
+    },
+    {
+      "uuid": "aae06b91-7a6b-5dae-9dc5-c0c1fae8e469",
+      "category": "data-protection",
+      "name": "United Kingdom Data Protection Agent",
+      "description": "End-to-end Data Protection workflow for United Kingdom. Intakes source data, runs the Data Protection skill in order, then validates, reconciles and packages the output for submission. Wraps: Build a DSAR Response & Disclosure Log.",
+      "skillCount": 1,
+      "stepCount": 4,
+      "file": "agents/data-protection.agent.json",
+      "doc": "agents/data-protection.agent.md"
+    },
+    {
+      "uuid": "cfa7794f-ca44-5a01-973d-6a8b7816d60d",
+      "category": "healthcare",
+      "name": "United Kingdom Healthcare Agent",
+      "description": "End-to-end Healthcare workflow for United Kingdom. Intakes source data, runs the Healthcare skill in order, then validates, reconciles and packages the output for submission. Wraps: Build NHS EPS Prescription Message (HL7/FHIR).",
+      "skillCount": 1,
+      "stepCount": 4,
+      "file": "agents/healthcare.agent.json",
+      "doc": "agents/healthcare.agent.md"
+    },
+    {
+      "uuid": "9c567854-c565-52bf-a073-8c56878e110a",
+      "category": "insurance",
+      "name": "United Kingdom Insurance Agent",
+      "description": "End-to-end Insurance workflow for United Kingdom. Intakes source data, runs each of the 2 Insurance skills in order, then validates, reconciles and packages the outputs for submission. Wraps: Build the Insurance Premium Tax Return (IPT100); Build a Solvency UK Return (PRA XBRL Instance).",
+      "skillCount": 2,
+      "stepCount": 5,
+      "file": "agents/insurance.agent.json",
+      "doc": "agents/insurance.agent.md"
+    },
+    {
+      "uuid": "91aa8de5-74d2-51c1-811e-32f06362a946",
+      "category": "intrastat",
+      "name": "United Kingdom Intrastat Agent",
+      "description": "End-to-end Intrastat workflow for United Kingdom. Intakes source data, runs the Intrastat skill in order, then validates, reconciles and packages the output for submission. Wraps: Build Intrastat Declaration — Northern Ireland (INSTAT CSV/Online).",
+      "skillCount": 1,
+      "stepCount": 4,
+      "file": "agents/intrastat.agent.json",
+      "doc": "agents/intrastat.agent.md"
+    },
+    {
+      "uuid": "2e5080ec-3ee9-5e22-996f-b4f92e5381e0",
+      "category": "legal-ediscovery",
+      "name": "United Kingdom Legal e-Discovery Agent",
+      "description": "End-to-end Legal e-Discovery workflow for United Kingdom. Intakes source data, runs each of the 4 Legal e-Discovery skills in order, then validates, reconciles and packages the outputs for submission. Wraps: Build Extended Disclosure Order Draft (PD57AD Models A–E); Build LEDES 1998B Billing File — UK Solicitor (Fixed-Layout); Build Electronic Documents Questionnaire (PD31B EDQ); Generate UK Litigation Hold Notice (PD57AD-aligned).",
+      "skillCount": 4,
+      "stepCount": 7,
+      "file": "agents/legal-ediscovery.agent.json",
+      "doc": "agents/legal-ediscovery.agent.md"
+    },
+    {
+      "uuid": "0572e09d-c41d-5411-ba5f-3f6dd4d82b35",
+      "category": "mtd",
+      "name": "United Kingdom MTD VAT Agent",
+      "description": "End-to-end MTD VAT workflow for United Kingdom. Intakes source data, runs each of the 3 MTD VAT skills in order, then validates, reconciles and packages the outputs for submission. Wraps: Build MTD ITSA Final Declaration (JSON); Build MTD for Income Tax Quarterly Update (JSON); Build MTD VAT Return JSON (HMRC API).",
+      "skillCount": 3,
+      "stepCount": 6,
+      "file": "agents/mtd.agent.json",
+      "doc": "agents/mtd.agent.md"
+    },
+    {
+      "uuid": "4a513f21-e4c5-5c09-9b97-493a3810ed5f",
+      "category": "paye-rti",
+      "name": "United Kingdom PAYE RTI Agent",
+      "description": "End-to-end PAYE RTI workflow for United Kingdom. Intakes source data, runs each of the 3 PAYE RTI skills in order, then validates, reconciles and packages the outputs for submission. Wraps: Build P11D and P11D(b) Benefits Returns; Build PAYE RTI Employer Payment Summary (EPS XML); Build PAYE RTI Full Payment Submission (FPS) XML.",
+      "skillCount": 3,
+      "stepCount": 6,
+      "file": "agents/paye-rti.agent.json",
+      "doc": "agents/paye-rti.agent.md"
+    },
+    {
+      "uuid": "83c2013e-25e9-5945-8df1-90a466617bfd",
+      "category": "payments",
+      "name": "United Kingdom Payments Agent",
+      "description": "End-to-end Payments workflow for United Kingdom. Intakes source data, runs the Payments skill in order, then validates, reconciles and packages the output for submission. Wraps: Build a Bacs Standard 18 Payment File.",
+      "skillCount": 1,
+      "stepCount": 4,
+      "file": "agents/payments.agent.json",
+      "doc": "agents/payments.agent.md"
+    },
+    {
+      "uuid": "26cf89ca-69d8-5f99-8360-c13f09046594",
+      "category": "pensions",
+      "name": "United Kingdom Pensions Agent",
+      "description": "End-to-end Pensions workflow for United Kingdom. Intakes source data, runs the Pensions skill in order, then validates, reconciles and packages the output for submission. Wraps: Build Auto-Enrolment Pension PAPDIS File (CSV).",
+      "skillCount": 1,
+      "stepCount": 4,
+      "file": "agents/pensions.agent.json",
+      "doc": "agents/pensions.agent.md"
+    },
+    {
+      "uuid": "fa47dbba-d8fb-5165-b8ae-94a22bb78f6d",
+      "category": "regulatory",
+      "name": "United Kingdom Regulatory Reporting Agent",
+      "description": "End-to-end Regulatory Reporting workflow for United Kingdom. Intakes source data, runs the Regulatory Reporting skill in order, then validates, reconciles and packages the output for submission. Wraps: Generate FCA RegData / BoE BEEDS Return (XBRL).",
+      "skillCount": 1,
+      "stepCount": 4,
+      "file": "agents/regulatory.agent.json",
+      "doc": "agents/regulatory.agent.md"
+    },
+    {
+      "uuid": "a600ab5c-6c41-556c-9a2f-b132dd6a719e",
+      "category": "trusts",
+      "name": "United Kingdom Trusts Agent",
+      "description": "End-to-end Trusts workflow for United Kingdom. Intakes source data, runs the Trusts skill in order, then validates, reconciles and packages the output for submission. Wraps: Register Trust on the Trust Registration Service (TRS).",
+      "skillCount": 1,
+      "stepCount": 4,
+      "file": "agents/trusts.agent.json",
+      "doc": "agents/trusts.agent.md"
+    },
+    {
+      "uuid": "304f3e23-5e02-5100-8738-77f2f3603948",
+      "category": "vat",
+      "name": "United Kingdom VAT Agent",
+      "description": "End-to-end VAT workflow for United Kingdom. Intakes source data, runs the VAT skill in order, then validates, reconciles and packages the output for submission. Wraps: Build EC Sales List VAT101 — Northern Ireland (XML/Online).",
+      "skillCount": 1,
+      "stepCount": 4,
+      "file": "agents/vat.agent.json",
+      "doc": "agents/vat.agent.md"
+    }
+  ]
+}

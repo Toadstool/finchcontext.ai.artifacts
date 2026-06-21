@@ -1,0 +1,75 @@
+{
+  "region": "australia",
+  "agents": [
+    {
+      "uuid": "4be741df-74f1-579e-9972-9f0fcb690074",
+      "category": "aml",
+      "name": "Australia AML Agent",
+      "description": "End-to-end AML workflow for Australia. Intakes source data, runs the AML skill in order, then validates, reconciles and packages the output for submission. Wraps: Build an AUSTRAC IFTI / SMR Report (XML).",
+      "skillCount": 1,
+      "stepCount": 4,
+      "file": "agents/aml.agent.json",
+      "doc": "agents/aml.agent.md"
+    },
+    {
+      "uuid": "8de7ffe2-b014-5e9c-ae6f-ca359635ae23",
+      "category": "einvoicing",
+      "name": "Australia E-Invoicing Agent",
+      "description": "End-to-end E-Invoicing workflow for Australia. Intakes source data, runs the E-Invoicing skill in order, then validates, reconciles and packages the output for submission. Wraps: Build a Peppol A-NZ e-Invoice (BIS Billing 3.0, UBL).",
+      "skillCount": 1,
+      "stepCount": 4,
+      "file": "agents/einvoicing.agent.json",
+      "doc": "agents/einvoicing.agent.md"
+    },
+    {
+      "uuid": "365a8595-e530-519d-bec6-062ce36836ff",
+      "category": "legal-ediscovery",
+      "name": "Australia Legal e-Discovery Agent",
+      "description": "End-to-end Legal e-Discovery workflow for Australia. Intakes source data, runs the Legal e-Discovery skill in order, then validates, reconciles and packages the output for submission. Wraps: Build a Federal Court Discovery Load File (Default Document Protocol).",
+      "skillCount": 1,
+      "stepCount": 4,
+      "file": "agents/legal-ediscovery.agent.json",
+      "doc": "agents/legal-ediscovery.agent.md"
+    },
+    {
+      "uuid": "9750b252-34ff-5355-a20e-d3d7b0f76faa",
+      "category": "payments",
+      "name": "Australia Payments Agent",
+      "description": "End-to-end Payments workflow for Australia. Intakes source data, runs the Payments skill in order, then validates, reconciles and packages the output for submission. Wraps: Build a BECS (ABA) Direct Entry File.",
+      "skillCount": 1,
+      "stepCount": 4,
+      "file": "agents/payments.agent.json",
+      "doc": "agents/payments.agent.md"
+    },
+    {
+      "uuid": "c9156436-67c4-5c07-a559-fea52ec2971c",
+      "category": "payroll",
+      "name": "Australia Payroll Agent",
+      "description": "End-to-end Payroll workflow for Australia. Intakes source data, runs each of the 2 Payroll skills in order, then validates, reconciles and packages the outputs for submission. Wraps: Build Single Touch Payroll (STP) Phase 2 Pay Event; Build the TFN Declaration Report.",
+      "skillCount": 2,
+      "stepCount": 5,
+      "file": "agents/payroll.agent.json",
+      "doc": "agents/payroll.agent.md"
+    },
+    {
+      "uuid": "9a725d89-be43-5d4a-85d4-02fa508c99cf",
+      "category": "super",
+      "name": "Australia Superannuation Agent",
+      "description": "End-to-end Superannuation workflow for Australia. Intakes source data, runs the Superannuation skill in order, then validates, reconciles and packages the output for submission. Wraps: Build a SuperStream Contribution Message.",
+      "skillCount": 1,
+      "stepCount": 4,
+      "file": "agents/super.agent.json",
+      "doc": "agents/super.agent.md"
+    },
+    {
+      "uuid": "cd6d64fc-d86c-55b7-ab88-721130a6210b",
+      "category": "tax",
+      "name": "Australia Tax Agent",
+      "description": "End-to-end Tax workflow for Australia. Intakes source data, runs each of the 2 Tax skills in order, then validates, reconciles and packages the outputs for submission. Wraps: Build Business Activity Statement (BAS); Build a Taxable Payments Annual Report (TPAR).",
+      "skillCount": 2,
+      "stepCount": 5,
+      "file": "agents/tax.agent.json",
+      "doc": "agents/tax.agent.md"
+    }
+  ]
+}

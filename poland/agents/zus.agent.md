@@ -1,0 +1,89 @@
+# Agent: Poland ZUS Agent
+
+End-to-end ZUS workflow for Poland. Intakes source data, runs each of the 4 ZUS skills in order, then validates, reconciles and packages the outputs for submission. Wraps: Budowa pliku XML ZUS DRA/RCA (rozliczenie składek); Budowa dokumentu zbiorczego ZUS KEDU (koperta rozliczeniowa); Budowa raportów ZUS ZUA/ZWUA i RSA (zgłoszenia i przerwy) w pliku KEDU XML; Budowa pliku XML ZUS ZSWA (praca w szczególnych warunkach).
+
+**Region:** Poland  
+**Category:** ZUS  
+**Agent ID:** `15dd30f3-a02e-56c9-8733-1b098664ea47`
+
+---
+
+## Steps
+
+### Step 1: Intake & scope
+
+**Type:** Custom
+
+Collect the source data needed for Poland ZUS (PDFs, CSVs, ledger exports, JSON). Confirm the legal entity, identifiers (tax/registration numbers) and the filing period in scope, and confirm which of the following outputs are required this cycle: Budowa pliku XML ZUS DRA/RCA (rozliczenie składek); Budowa dokumentu zbiorczego ZUS KEDU (koperta rozliczeniowa); Budowa raportów ZUS ZUA/ZWUA i RSA (zgłoszenia i przerwy) w pliku KEDU XML; Budowa pliku XML ZUS ZSWA (praca w szczególnych warunkach).
+
+> **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
+
+---
+
+### Step 2: Budowa pliku XML ZUS DRA/RCA (rozliczenie składek)
+
+**Type:** Skill  
+**Region:** poland  
+**Skill ID:** `c4feaa3c-a920-45b3-9d0e-e5dd930e3d8d`
+
+Przekształć miesięczne dane płacowe w deklarację rozliczeniową ZUS DRA oraz imienne raporty ZUS RCA w dokumencie XML KEDU — identyfikacja płatnika, kod tytułu ubezpieczenia, podstawy i składki na ubezpieczenia społeczne (emerytalne, rentowe, chorobowe, wypadkowe) oraz zdrowotne, podział na finansowane przez ubezpieczonego i płatnika, uzgodnienie sum DRA z raportami RCA i przykład gotowy do wysyłki przez Płatnik/ePłatnik do ZUS
+
+> **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
+
+---
+
+### Step 3: Budowa dokumentu zbiorczego ZUS KEDU (koperta rozliczeniowa)
+
+**Type:** Skill  
+**Region:** poland  
+**Skill ID:** `eb4c488f-5292-43cb-a68c-1e0fbf8faa10`
+
+Złóż dokumenty ubezpieczeniowe wytworzone z danych płacowych (DRA, RCA, RSA) oraz zgłoszeniowe (ZUA, ZWUA, ZZA) w jeden plik XML KEDU — nadrzędną jednostkę przekazu, którą płatnik składek wysyła przez Płatnik/ePłatnik (PUE/eZUS) do ZUS; spójny blok płatnika dla całego pliku, kolejność i numeracja dokumentów, uzgodnienie sum DRA z RCA oraz przerw RSA z podstawami RCA; uzupełnia skille build-zus-dra-rca-xml i build-zus-rsa-zua-xml (szablony zmienione w maju 2025)
+
+> **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
+
+---
+
+### Step 4: Budowa raportów ZUS ZUA/ZWUA i RSA (zgłoszenia i przerwy) w pliku KEDU XML
+
+**Type:** Skill  
+**Region:** poland  
+**Skill ID:** `79e56eb2-ffcf-44b8-be78-ce171fc577b6`
+
+Przekształć zdarzenia kadrowe i dane o przerwach w opłacaniu składek w dokumenty ZUS ZUA (zgłoszenie do ubezpieczeń), ZWUA (wyrejestrowanie) i RSA (imienny raport o wypłaconych świadczeniach i przerwach) w pliku KEDU XML — identyfikacja ubezpieczonego (PESEL), kod tytułu ubezpieczenia, kody przyczyn wyrejestrowania, kody świadczeń/przerw, uzgodnienie z raportem RCA i przykład gotowy do wysyłki przez Płatnik/ePłatnik (PUE/eZUS)
+
+> **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
+
+---
+
+### Step 5: Budowa pliku XML ZUS ZSWA (praca w szczególnych warunkach)
+
+**Type:** Skill  
+**Region:** poland  
+**Skill ID:** `217e9607-3f29-4867-a93c-bdcee9e18be0`
+
+Przekształć ewidencję pracowników wykonujących pracę w szczególnych warunkach lub o szczególnym charakterze w roczne zgłoszenie ZUS ZSWA zasilające prawo do emerytur pomostowych, zapakowane w dokument XML KEDU i składane przez Płatnik/ePłatnik (PUE/eZUS) — blok na ubezpieczonego (PESEL), okresy od–do, punkt załącznika 1 lub 2 ustawy o emeryturach pomostowych i wymiar czasu pracy, uzgodnienie z ewidencją i składką FEP; termin 31 marca
+
+> **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
+
+---
+
+### Step 6: Validate & reconcile
+
+**Type:** Custom
+
+Run each generated output through its skill's own validation checklist. Reconcile shared figures and identifiers across the outputs (e.g. totals, tax IDs, period) so the ZUS submissions are mutually consistent. Recompute — do not trust printed totals. Flag anything ambiguous to the user before continuing.
+
+> **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
+
+---
+
+### Step 7: Package & submit
+
+**Type:** Custom
+
+Assemble the validated ZUS output(s) for Poland. State the submission channel and statutory deadline for each, list any pre-submission checks the user must perform in the official portal, and confirm with the user before they file.
+
+---
+
+*Generated by FinchContext Regional Agent Builder · Schema version 1*

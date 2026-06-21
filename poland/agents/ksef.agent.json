@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "generatedBy": "FinchContext Regional Agent Builder",
+  "uuid": "dccf2c13-d553-5242-95ed-ddfbc0bbe5a2",
+  "region": "poland",
+  "category": "ksef",
+  "name": "Poland KSeF Agent",
+  "description": "End-to-end KSeF workflow for Poland. Intakes source data, runs the KSeF skill in order, then validates, reconciles and packages the output for submission. Wraps: Konwersja faktury do formatu XML KSeF FA(2).",
+  "steps": [
+    {
+      "order": 1,
+      "type": "custom",
+      "title": "Intake & scope",
+      "instruction": "Collect the source data needed for Poland KSeF (PDFs, CSVs, ledger exports, JSON). Confirm the legal entity, identifiers (tax/registration numbers) and the filing period in scope, and confirm which of the following outputs are required this cycle: Konwersja faktury do formatu XML KSeF FA(2)."
+    },
+    {
+      "order": 2,
+      "type": "skill",
+      "name": "Konwersja faktury do formatu XML KSeF FA(2)",
+      "skillId": "b30d20b9-3817-423e-9708-06ccbe3a774b",
+      "region": "poland",
+      "description": "Przekształć fakturę źródłową (PDF, CSV lub JSON) w gotowy do przesłania plik XML KSeF FA(2) — procedura krok po kroku, która wyodrębnia dane ze źródła (w tym tekst PDF/OCR), normalizuje je (NIP, daty, kwoty), mapuje pola źródłowe na elementy FA(2), przelicza sumy, generuje XML i waliduje go; z tabelami kodów oraz kompletnym przykładem od PDF na wejściu po XML na wyjściu"
+    },
+    {
+      "order": 3,
+      "type": "custom",
+      "title": "Validate & reconcile",
+      "instruction": "Run each generated output through its skill's own validation checklist. Reconcile shared figures and identifiers across the outputs (e.g. totals, tax IDs, period) so the KSeF submissions are mutually consistent. Recompute — do not trust printed totals. Flag anything ambiguous to the user before continuing."
+    },
+    {
+      "order": 4,
+      "type": "custom",
+      "title": "Package & submit",
+      "instruction": "Assemble the validated KSeF output(s) for Poland. State the submission channel and statutory deadline for each, list any pre-submission checks the user must perform in the official portal, and confirm with the user before they file."
+    }
+  ]
+}

@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "generatedBy": "FinchContext Regional Agent Builder",
+  "uuid": "6db67eb4-35e6-5e9a-8d88-957cf6da9666",
+  "region": "malaysia",
+  "category": "einvoicing",
+  "name": "Malaysia E-Invoicing Agent",
+  "description": "End-to-end E-Invoicing workflow for Malaysia. Intakes source data, runs the E-Invoicing skill in order, then validates, reconciles and packages the output for submission. Wraps: Build a MyInvois E-Invoice (UBL JSON).",
+  "steps": [
+    {
+      "order": 1,
+      "type": "custom",
+      "title": "Intake & scope",
+      "instruction": "Collect the source data needed for Malaysia E-Invoicing (PDFs, CSVs, ledger exports, JSON). Confirm the legal entity, identifiers (tax/registration numbers) and the filing period in scope, and confirm which of the following outputs are required this cycle: Build a MyInvois E-Invoice (UBL JSON)."
+    },
+    {
+      "order": 2,
+      "type": "skill",
+      "name": "Build a MyInvois E-Invoice (UBL JSON)",
+      "skillId": "97c50254-a89c-439d-834a-4839ec1ae267",
+      "region": "malaysia",
+      "description": "Convert invoice data into an LHDN MyInvois e-invoice in UBL 2.1 JSON — TIN/BRN identification, classification and tax-type codes, consolidated B2C e-invoice, the 72-hour validation/cancellation window, and the QR validation link"
+    },
+    {
+      "order": 3,
+      "type": "custom",
+      "title": "Validate & reconcile",
+      "instruction": "Run each generated output through its skill's own validation checklist. Reconcile shared figures and identifiers across the outputs (e.g. totals, tax IDs, period) so the E-Invoicing submissions are mutually consistent. Recompute — do not trust printed totals. Flag anything ambiguous to the user before continuing."
+    },
+    {
+      "order": 4,
+      "type": "custom",
+      "title": "Package & submit",
+      "instruction": "Assemble the validated E-Invoicing output(s) for Malaysia. State the submission channel and statutory deadline for each, list any pre-submission checks the user must perform in the official portal, and confirm with the user before they file."
+    }
+  ]
+}

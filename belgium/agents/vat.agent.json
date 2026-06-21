@@ -1,0 +1,45 @@
+{
+  "schemaVersion": 1,
+  "generatedBy": "FinchContext Regional Agent Builder",
+  "uuid": "c8459bda-2ea2-55f2-bddd-fa04d7987385",
+  "region": "belgium",
+  "category": "vat",
+  "name": "Belgium VAT Agent",
+  "description": "End-to-end VAT workflow for Belgium. Intakes source data, runs each of the 2 VAT skills in order, then validates, reconciles and packages the outputs for submission. Wraps: Build the Annual Client Listing XML; File the Periodic VAT Return via Intervat.",
+  "steps": [
+    {
+      "order": 1,
+      "type": "custom",
+      "title": "Intake & scope",
+      "instruction": "Collect the source data needed for Belgium VAT (PDFs, CSVs, ledger exports, JSON). Confirm the legal entity, identifiers (tax/registration numbers) and the filing period in scope, and confirm which of the following outputs are required this cycle: Build the Annual Client Listing XML; File the Periodic VAT Return via Intervat."
+    },
+    {
+      "order": 2,
+      "type": "skill",
+      "name": "Build the Annual Client Listing XML",
+      "skillId": "2283b2c8-f10e-4a1d-97b7-50edd87a7e79",
+      "region": "belgium",
+      "description": "Convert customer revenue data into the Belgian annual VAT client-listing XML for Intervat (ClientListingConsignment) — declarant header, one Client per VAT-registered customer over EUR 250 turnover with turnover and VAT, plus nil and replacement listings, due 31 March"
+    },
+    {
+      "order": 3,
+      "type": "skill",
+      "name": "File the Periodic VAT Return via Intervat",
+      "skillId": "02fa7c68-1526-4ebf-b94f-cdf75745da55",
+      "region": "belgium",
+      "description": "Convert a VAT ledger into the Belgian periodic VAT-return XML for Intervat (FOD Financien / SPF Finances) — declarant, monthly/quarterly period, and each total mapped to its official grid (00-03, 44-49, 54-59, 81-91) with the payable grid 71 / refundable grid 72 balance"
+    },
+    {
+      "order": 4,
+      "type": "custom",
+      "title": "Validate & reconcile",
+      "instruction": "Run each generated output through its skill's own validation checklist. Reconcile shared figures and identifiers across the outputs (e.g. totals, tax IDs, period) so the VAT submissions are mutually consistent. Recompute — do not trust printed totals. Flag anything ambiguous to the user before continuing."
+    },
+    {
+      "order": 5,
+      "type": "custom",
+      "title": "Package & submit",
+      "instruction": "Assemble the validated VAT output(s) for Belgium. State the submission channel and statutory deadline for each, list any pre-submission checks the user must perform in the official portal, and confirm with the user before they file."
+    }
+  ]
+}

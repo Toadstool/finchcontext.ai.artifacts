@@ -1,0 +1,95 @@
+{
+  "region": "japan",
+  "agents": [
+    {
+      "uuid": "ef25aa19-4942-5c60-8420-bacc1ee43dad",
+      "category": "disclosure",
+      "name": "Japan Disclosure Agent",
+      "description": "End-to-end Disclosure workflow for Japan. Intakes source data, runs the Disclosure skill in order, then validates, reconciles and packages the output for submission. Wraps: EDINET インラインXBRL（有価証券報告書）を生成.",
+      "skillCount": 1,
+      "stepCount": 4,
+      "file": "agents/disclosure.agent.json",
+      "doc": "agents/disclosure.agent.md"
+    },
+    {
+      "uuid": "a2715ba1-8e4e-5c75-9806-c848560da52f",
+      "category": "healthcare",
+      "name": "Japan Healthcare Agent",
+      "description": "End-to-end Healthcare workflow for Japan. Intakes source data, runs the Healthcare skill in order, then validates, reconciles and packages the output for submission. Wraps: 電子レセプト（RECEIPT .UKE）をオンライン請求向けに生成.",
+      "skillCount": 1,
+      "stepCount": 4,
+      "file": "agents/healthcare.agent.json",
+      "doc": "agents/healthcare.agent.md"
+    },
+    {
+      "uuid": "3e882cd3-244a-55d0-af10-58b038eca632",
+      "category": "local-tax",
+      "name": "Japan Local Tax Agent",
+      "description": "End-to-end Local Tax workflow for Japan. Intakes source data, runs the Local Tax skill in order, then validates, reconciles and packages the output for submission. Wraps: 地方税申告データを作成（eLTAX）.",
+      "skillCount": 1,
+      "stepCount": 4,
+      "file": "agents/local-tax.agent.json",
+      "doc": "agents/local-tax.agent.md"
+    },
+    {
+      "uuid": "ae6a8f97-747a-5baf-89fd-334403d4601e",
+      "category": "payroll",
+      "name": "Japan Payroll Agent",
+      "description": "End-to-end Payroll workflow for Japan. Intakes source data, runs the Payroll skill in order, then validates, reconciles and packages the output for submission. Wraps: 年末調整による源泉徴収票・給与支払報告書を生成.",
+      "skillCount": 1,
+      "stepCount": 4,
+      "file": "agents/payroll.agent.json",
+      "doc": "agents/payroll.agent.md"
+    },
+    {
+      "uuid": "acb1465b-d36a-5631-94b4-688a16972c23",
+      "category": "qualified-invoice",
+      "name": "Japan Qualified Invoice Agent",
+      "description": "End-to-end Qualified Invoice workflow for Japan. Intakes source data, runs the Qualified Invoice skill in order, then validates, reconciles and packages the output for submission. Wraps: JP PINT 請求書XML（適格請求書）を生成.",
+      "skillCount": 1,
+      "stepCount": 4,
+      "file": "agents/qualified-invoice.agent.json",
+      "doc": "agents/qualified-invoice.agent.md"
+    },
+    {
+      "uuid": "32215159-0b95-51ec-a20e-4305322268a8",
+      "category": "social-security",
+      "name": "Japan Social Security Agent",
+      "description": "End-to-end Social Security workflow for Japan. Intakes source data, runs each of the 2 Social Security skills in order, then validates, reconciles and packages the outputs for submission. Wraps: 労働保険 年度更新（e-Gov）を生成; 社会保険の届出（e-Gov）を生成.",
+      "skillCount": 2,
+      "stepCount": 5,
+      "file": "agents/social-security.agent.json",
+      "doc": "agents/social-security.agent.md"
+    },
+    {
+      "uuid": "d2acbc58-c894-53f5-a550-b2fc5911693d",
+      "category": "statistics",
+      "name": "Japan Statistics Agent",
+      "description": "End-to-end Statistics workflow for Japan. Intakes source data, runs the Statistics skill in order, then validates, reconciles and packages the output for submission. Wraps: 政府統計調査の回答（e-Stat オンライン調査）を生成.",
+      "skillCount": 1,
+      "stepCount": 4,
+      "file": "agents/statistics.agent.json",
+      "doc": "agents/statistics.agent.md"
+    },
+    {
+      "uuid": "0e59a226-5afe-5c13-b8eb-0fba7fd2eb7d",
+      "category": "tax",
+      "name": "Japan Tax Agent",
+      "description": "End-to-end Tax workflow for Japan. Intakes source data, runs each of the 3 Tax skills in order, then validates, reconciles and packages the outputs for submission. Wraps: 法人税確定申告XMLを作成（e-Tax）; 法定調書および合計表（e-Tax XML）を生成; 消費税及び地方消費税の申告（e-Tax XML）を生成.",
+      "skillCount": 3,
+      "stepCount": 6,
+      "file": "agents/tax.agent.json",
+      "doc": "agents/tax.agent.md"
+    },
+    {
+      "uuid": "47354ac4-17e4-501f-bba5-8b41a9d430b2",
+      "category": "tax-optimization",
+      "name": "Japan Tax Optimization Agent",
+      "description": "End-to-end Tax Optimization workflow for Japan. Intakes source data, runs the Tax Optimization skill in order, then validates, reconciles and packages the output for submission. Wraps: 節税プラン（JSON）を作成.",
+      "skillCount": 1,
+      "stepCount": 4,
+      "file": "agents/tax-optimization.agent.json",
+      "doc": "agents/tax-optimization.agent.md"
+    }
+  ]
+}

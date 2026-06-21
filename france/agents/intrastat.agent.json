@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "generatedBy": "FinchContext Regional Agent Builder",
+  "uuid": "0b11bf70-6c34-5c4a-9218-02f6d646de94",
+  "region": "france",
+  "category": "intrastat",
+  "name": "France Intrastat Agent",
+  "description": "End-to-end Intrastat workflow for France. Intakes source data, runs the Intrastat skill in order, then validates, reconciles and packages the output for submission. Wraps: Générer l'enquête statistique EMEBI (DEBWEB2).",
+  "steps": [
+    {
+      "order": 1,
+      "type": "custom",
+      "title": "Intake & scope",
+      "instruction": "Collect the source data needed for France Intrastat (PDFs, CSVs, ledger exports, JSON). Confirm the legal entity, identifiers (tax/registration numbers) and the filing period in scope, and confirm which of the following outputs are required this cycle: Générer l'enquête statistique EMEBI (DEBWEB2)."
+    },
+    {
+      "order": 2,
+      "type": "skill",
+      "name": "Générer l'enquête statistique EMEBI (DEBWEB2)",
+      "skillId": "c5dbf7c1-1285-4bc1-a960-e052514be8c6",
+      "region": "france",
+      "description": "Convertissez les mouvements de biens intra-UE en enquête mensuelle statistique sur les échanges de biens (EMEBI, ex-DEB) — l'Intrastat français — pour dépôt auprès de la Douane (DGDDI) via le portail DEBWEB2 — sens (expédition/introduction), nomenclature NC8, valeur, masse nette, régime, pays partenaire et code nature de transaction, et un exemple complet"
+    },
+    {
+      "order": 3,
+      "type": "custom",
+      "title": "Validate & reconcile",
+      "instruction": "Run each generated output through its skill's own validation checklist. Reconcile shared figures and identifiers across the outputs (e.g. totals, tax IDs, period) so the Intrastat submissions are mutually consistent. Recompute — do not trust printed totals. Flag anything ambiguous to the user before continuing."
+    },
+    {
+      "order": 4,
+      "type": "custom",
+      "title": "Package & submit",
+      "instruction": "Assemble the validated Intrastat output(s) for France. State the submission channel and statutory deadline for each, list any pre-submission checks the user must perform in the official portal, and confirm with the user before they file."
+    }
+  ]
+}

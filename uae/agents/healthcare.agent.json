@@ -1,0 +1,53 @@
+{
+  "schemaVersion": 1,
+  "generatedBy": "FinchContext Regional Agent Builder",
+  "uuid": "7984ae6b-bd90-5434-9c80-61d535a34efe",
+  "region": "uae",
+  "category": "healthcare",
+  "name": "United Arab Emirates Healthcare Agent",
+  "description": "End-to-end Healthcare workflow for United Arab Emirates. Intakes source data, runs each of the 3 Healthcare skills in order, then validates, reconciles and packages the outputs for submission. Wraps: إنشاء مطالبة صحية لدبي (eClaimLink) بصيغة XML; إنشاء مطالبة صحية لأبوظبي (شفافية / دائرة الصحة) بصيغة XML; إنشاء الوصفة الطبية الإلكترونية لدبي (eClaimLink) بصيغة XML.",
+  "steps": [
+    {
+      "order": 1,
+      "type": "custom",
+      "title": "Intake & scope",
+      "instruction": "Collect the source data needed for United Arab Emirates Healthcare (PDFs, CSVs, ledger exports, JSON). Confirm the legal entity, identifiers (tax/registration numbers) and the filing period in scope, and confirm which of the following outputs are required this cycle: إنشاء مطالبة صحية لدبي (eClaimLink) بصيغة XML; إنشاء مطالبة صحية لأبوظبي (شفافية / دائرة الصحة) بصيغة XML; إنشاء الوصفة الطبية الإلكترونية لدبي (eClaimLink) بصيغة XML."
+    },
+    {
+      "order": 2,
+      "type": "skill",
+      "name": "إنشاء مطالبة صحية لدبي (eClaimLink) بصيغة XML",
+      "skillId": "0ea72abf-c8b0-4561-909d-ce2c9041881a",
+      "region": "uae",
+      "description": "حوّل زيارة سريرية وبيانات الفوترة إلى ملف مطالبة DHA eClaim بصيغة XML — المطالبة الصحية الإلكترونية التي يقدّمها مزوّدو دبي عبر منصة eClaimLink التابعة لهيئة الصحة بدبي (DHA) — معرّفات المرسِل والمستلِم، وبيانات المنتفع والهوية الإماراتية، وتشخيصات ICD-10-CM، وأنشطة بأكواد CPT/HCPCS والأدوية، والموافقة المسبقة، ومطابقتها مع إشعار الدفع، مع مثال"
+    },
+    {
+      "order": 3,
+      "type": "skill",
+      "name": "إنشاء مطالبة صحية لأبوظبي (شفافية / دائرة الصحة) بصيغة XML",
+      "skillId": "8768ca6b-b72c-428f-bcf1-02322a1ffac9",
+      "region": "uae",
+      "description": "حوّل زيارة سريرية إلى ملف Claim.Submission بصيغة XML وفق قاموس بيانات شفافية التابع لدائرة الصحة بأبوظبي للإرسال عبر منصة شفافية/رعاية — معرّفات المرسِل والمستلِم (ترخيص المزوّد، الدافع)، بيانات المطالبة (المنتفع، رقم الهوية الإماراتية، الإجمالي/حصة المريض/الصافي)، تشخيصات ICD-10-CM، أنشطة بأكواد CPT/HCPCS وأكواد الأدوية والخدمات، الموافقة المسبقة، مع مثال جاهز ومطابقته مع إشعار الدفع (Remittance.Advice)"
+    },
+    {
+      "order": 4,
+      "type": "skill",
+      "name": "إنشاء الوصفة الطبية الإلكترونية لدبي (eClaimLink) بصيغة XML",
+      "skillId": "20cf4095-e60f-4774-aea1-36fb62bc86de",
+      "region": "uae",
+      "description": "حوّل وصفة طبية سريرية إلى ملف الوصفة الطبية الإلكترونية بصيغة XML ضمن منظومة eClaimLink التابعة لهيئة الصحة بدبي (DHA) — رأس الوصفة وتوجيهها، وبيانات المنتفع والدافع والهوية الإماراتية، والطبيب الواصف برقم ترخيص DHA، والتشخيصات بترميز ICD-10-CM، وأسطر الأدوية بكود دواء دبي (DDC) مع الجرعة والتكرار والمدة والكمية، وعدد السجلات، مع مثال يُربط لاحقاً بمطالبة الصيدلية"
+    },
+    {
+      "order": 5,
+      "type": "custom",
+      "title": "Validate & reconcile",
+      "instruction": "Run each generated output through its skill's own validation checklist. Reconcile shared figures and identifiers across the outputs (e.g. totals, tax IDs, period) so the Healthcare submissions are mutually consistent. Recompute — do not trust printed totals. Flag anything ambiguous to the user before continuing."
+    },
+    {
+      "order": 6,
+      "type": "custom",
+      "title": "Package & submit",
+      "instruction": "Assemble the validated Healthcare output(s) for United Arab Emirates. State the submission channel and statutory deadline for each, list any pre-submission checks the user must perform in the official portal, and confirm with the user before they file."
+    }
+  ]
+}

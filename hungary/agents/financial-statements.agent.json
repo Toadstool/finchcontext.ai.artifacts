@@ -1,0 +1,45 @@
+{
+  "schemaVersion": 1,
+  "generatedBy": "FinchContext Regional Agent Builder",
+  "uuid": "bdc40a3b-764f-5029-bc17-3c66293e4207",
+  "region": "hungary",
+  "category": "financial-statements",
+  "name": "Hungary Financial Statements Agent",
+  "description": "End-to-end Financial Statements workflow for Hungary. Intakes source data, runs each of the 2 Financial Statements skills in order, then validates, reconciles and packages the outputs for submission. Wraps: ESEF éves pénzügyi beszámoló (Inline XBRL XHTML) létrehozása; Éves beszámoló benyújtása (OBR e-beszámoló).",
+  "steps": [
+    {
+      "order": 1,
+      "type": "custom",
+      "title": "Intake & scope",
+      "instruction": "Collect the source data needed for Hungary Financial Statements (PDFs, CSVs, ledger exports, JSON). Confirm the legal entity, identifiers (tax/registration numbers) and the filing period in scope, and confirm which of the following outputs are required this cycle: ESEF éves pénzügyi beszámoló (Inline XBRL XHTML) létrehozása; Éves beszámoló benyújtása (OBR e-beszámoló)."
+    },
+    {
+      "order": 2,
+      "type": "skill",
+      "name": "ESEF éves pénzügyi beszámoló (Inline XBRL XHTML) létrehozása",
+      "skillId": "356dc979-cead-4091-816d-4682d94df53f",
+      "region": "hungary",
+      "description": "Alakítsa át a kibocsátó konszolidált IFRS éves pénzügyi beszámolóját ESEF (European Single Electronic Format) jelentéssé Inline XBRL (iXBRL) formátumban, XHTML-be ágyazva, az MNB-hez (tőkepiaci kibocsátói felügyelet) történő benyújtáshoz és a BÉT csatornákon való közzétételhez — a fő kimutatások részletes (detail) címkézése és a kiegészítő mellékletek blokk-címkézése a 2025-ös IFRS taxonómia szerint, a kiterjesztések (extension) bekötésével (anchoring) és az ESEF beadási szabályok szerinti validálással, LEI-azonosítóval, kidolgozott példával"
+    },
+    {
+      "order": 3,
+      "type": "skill",
+      "name": "Éves beszámoló benyújtása (OBR e-beszámoló)",
+      "skillId": "111d684e-82c6-4c21-acc5-85a0106cbd36",
+      "region": "hungary",
+      "description": "Alakítsa át a társaság éves beszámolóját elektronikus e-beszámoló adattá — mérleg, eredménykimutatás és kiegészítő melléklet —, amelyet az Igazságügyi Minisztérium Online Beszámoló- és Űrlapkitöltő Rendszerén (OBR) keresztül, Cégkapun át nyújtanak be — cégadatok és üzleti év, a mérlegfőösszeg és az eredmény egyezősége, a beszámoló típusa, és egy kidolgozott példa"
+    },
+    {
+      "order": 4,
+      "type": "custom",
+      "title": "Validate & reconcile",
+      "instruction": "Run each generated output through its skill's own validation checklist. Reconcile shared figures and identifiers across the outputs (e.g. totals, tax IDs, period) so the Financial Statements submissions are mutually consistent. Recompute — do not trust printed totals. Flag anything ambiguous to the user before continuing."
+    },
+    {
+      "order": 5,
+      "type": "custom",
+      "title": "Package & submit",
+      "instruction": "Assemble the validated Financial Statements output(s) for Hungary. State the submission channel and statutory deadline for each, list any pre-submission checks the user must perform in the official portal, and confirm with the user before they file."
+    }
+  ]
+}

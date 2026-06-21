@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "generatedBy": "FinchContext Regional Agent Builder",
+  "uuid": "6e900837-0616-59d0-8937-5c0d80a4f16a",
+  "region": "slovakia",
+  "category": "ubo",
+  "name": "Slovakia UBO Agent",
+  "description": "End-to-end UBO workflow for Slovakia. Intakes source data, runs the UBO skill in order, then validates, reconciles and packages the output for submission. Wraps: Podanie do Registra partnerov verejného sektora (RPVS).",
+  "steps": [
+    {
+      "order": 1,
+      "type": "custom",
+      "title": "Intake & scope",
+      "instruction": "Collect the source data needed for Slovakia UBO (PDFs, CSVs, ledger exports, JSON). Confirm the legal entity, identifiers (tax/registration numbers) and the filing period in scope, and confirm which of the following outputs are required this cycle: Podanie do Registra partnerov verejného sektora (RPVS)."
+    },
+    {
+      "order": 2,
+      "type": "skill",
+      "name": "Podanie do Registra partnerov verejného sektora (RPVS)",
+      "skillId": "ff3f91ce-4029-4436-9c13-0858b8a87cdd",
+      "region": "slovakia",
+      "description": "Pripravte údaje partnera verejného sektora a jeho konečných užívateľov výhod (KÚV) pre zápis do RPVS — identifikácia KÚV podľa testu vlastníctva (>25%)/kontroly s vystopovaním celého vlastníckeho reťazca, identita osôb (meno, dátum narodenia, adresa, štátna príslušnosť), príznak verejného funkcionára, verifikačný dokument a podanie prostredníctvom oprávnenej osoby, s príkladom (zákon 315/2016)"
+    },
+    {
+      "order": 3,
+      "type": "custom",
+      "title": "Validate & reconcile",
+      "instruction": "Run each generated output through its skill's own validation checklist. Reconcile shared figures and identifiers across the outputs (e.g. totals, tax IDs, period) so the UBO submissions are mutually consistent. Recompute — do not trust printed totals. Flag anything ambiguous to the user before continuing."
+    },
+    {
+      "order": 4,
+      "type": "custom",
+      "title": "Package & submit",
+      "instruction": "Assemble the validated UBO output(s) for Slovakia. State the submission channel and statutory deadline for each, list any pre-submission checks the user must perform in the official portal, and confirm with the user before they file."
+    }
+  ]
+}

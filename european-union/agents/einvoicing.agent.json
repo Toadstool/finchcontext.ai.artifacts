@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "generatedBy": "FinchContext Regional Agent Builder",
+  "uuid": "81cc18fe-c63f-54e4-83e3-2fd73324e648",
+  "region": "european-union",
+  "category": "einvoicing",
+  "name": "European Union E-Invoicing Agent",
+  "description": "End-to-end E-Invoicing workflow for European Union. Intakes source data, runs the E-Invoicing skill in order, then validates, reconciles and packages the output for submission. Wraps: Build EN 16931 / Peppol BIS Billing 3.0 e-Invoice (UBL).",
+  "steps": [
+    {
+      "order": 1,
+      "type": "custom",
+      "title": "Intake & scope",
+      "instruction": "Collect the source data needed for European Union E-Invoicing (PDFs, CSVs, ledger exports, JSON). Confirm the legal entity, identifiers (tax/registration numbers) and the filing period in scope, and confirm which of the following outputs are required this cycle: Build EN 16931 / Peppol BIS Billing 3.0 e-Invoice (UBL)."
+    },
+    {
+      "order": 2,
+      "type": "skill",
+      "name": "Build EN 16931 / Peppol BIS Billing 3.0 e-Invoice (UBL)",
+      "skillId": "495bc2ae-4125-4b13-8870-5c8be0552df9",
+      "region": "european-union",
+      "description": "Convert ordinary invoice data into an EN 16931-compliant UBL 2.1 Invoice in the Peppol BIS Billing 3.0 profile — CustomizationID/ProfileID, seller/buyer Peppol endpoints, per-category VAT breakdown and document totals — the EU core invoice standard (Directive 2014/55/EU) routed over the Peppol network and basis for ViDA digital reporting"
+    },
+    {
+      "order": 3,
+      "type": "custom",
+      "title": "Validate & reconcile",
+      "instruction": "Run each generated output through its skill's own validation checklist. Reconcile shared figures and identifiers across the outputs (e.g. totals, tax IDs, period) so the E-Invoicing submissions are mutually consistent. Recompute — do not trust printed totals. Flag anything ambiguous to the user before continuing."
+    },
+    {
+      "order": 4,
+      "type": "custom",
+      "title": "Package & submit",
+      "instruction": "Assemble the validated E-Invoicing output(s) for European Union. State the submission channel and statutory deadline for each, list any pre-submission checks the user must perform in the official portal, and confirm with the user before they file."
+    }
+  ]
+}

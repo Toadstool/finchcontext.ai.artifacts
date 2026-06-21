@@ -1,0 +1,45 @@
+{
+  "region": "saudi-arabia",
+  "agents": [
+    {
+      "uuid": "8180dc01-8a7a-5161-8a69-6290c3d641a5",
+      "category": "einvoicing",
+      "name": "Saudi Arabia E-Invoicing Agent",
+      "description": "End-to-end E-Invoicing workflow for Saudi Arabia. Intakes source data, runs the E-Invoicing skill in order, then validates, reconciles and packages the output for submission. Wraps: Build ZATCA FATOORAH (فاتورة) Phase 2 e-invoice XML.",
+      "skillCount": 1,
+      "stepCount": 4,
+      "file": "agents/einvoicing.agent.json",
+      "doc": "agents/einvoicing.agent.md"
+    },
+    {
+      "uuid": "8c9f56e4-7bbe-53ed-9249-af42ce34d7a5",
+      "category": "payroll",
+      "name": "Saudi Arabia Payroll Agent",
+      "description": "End-to-end Payroll workflow for Saudi Arabia. Intakes source data, runs the Payroll skill in order, then validates, reconciles and packages the output for submission. Wraps: Build the GOSI contribution & WPS wage file (Mudad).",
+      "skillCount": 1,
+      "stepCount": 4,
+      "file": "agents/payroll.agent.json",
+      "doc": "agents/payroll.agent.md"
+    },
+    {
+      "uuid": "7abab603-3a0f-55e7-a95f-a45c4e7a2052",
+      "category": "tax",
+      "name": "Saudi Arabia Tax Agent",
+      "description": "End-to-end Tax workflow for Saudi Arabia. Intakes source data, runs each of the 2 Tax skills in order, then validates, reconciles and packages the outputs for submission. Wraps: Build the withholding tax (WHT) return — ZATCA; Build the ZATCA Zakat declaration.",
+      "skillCount": 2,
+      "stepCount": 5,
+      "file": "agents/tax.agent.json",
+      "doc": "agents/tax.agent.md"
+    },
+    {
+      "uuid": "c1795c7d-e485-5b54-8934-f545e9a2a858",
+      "category": "vat",
+      "name": "Saudi Arabia VAT Agent",
+      "description": "End-to-end VAT workflow for Saudi Arabia. Intakes source data, runs the VAT skill in order, then validates, reconciles and packages the output for submission. Wraps: Build the ZATCA VAT return.",
+      "skillCount": 1,
+      "stepCount": 4,
+      "file": "agents/vat.agent.json",
+      "doc": "agents/vat.agent.md"
+    }
+  ]
+}

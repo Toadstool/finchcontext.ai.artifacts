@@ -1,0 +1,53 @@
+{
+  "schemaVersion": 1,
+  "generatedBy": "FinchContext Regional Agent Builder",
+  "uuid": "ad89a061-cfef-5bf3-b81d-5cbee74492b3",
+  "region": "us",
+  "category": "legal-billing",
+  "name": "United States Legal Billing Agent",
+  "description": "End-to-end Legal Billing workflow for United States. Intakes source data, runs each of the 3 Legal Billing skills in order, then validates, reconciles and packages the outputs for submission. Wraps: Build a Legal Spend Analytics Summary; Build a Phased Matter Budget (UTBMS); Build an Outside-Counsel-Guidelines Billing Exception Report.",
+  "steps": [
+    {
+      "order": 1,
+      "type": "custom",
+      "title": "Intake & scope",
+      "instruction": "Collect the source data needed for United States Legal Billing (PDFs, CSVs, ledger exports, JSON). Confirm the legal entity, identifiers (tax/registration numbers) and the filing period in scope, and confirm which of the following outputs are required this cycle: Build a Legal Spend Analytics Summary; Build a Phased Matter Budget (UTBMS); Build an Outside-Counsel-Guidelines Billing Exception Report."
+    },
+    {
+      "order": 2,
+      "type": "skill",
+      "name": "Build a Legal Spend Analytics Summary",
+      "skillId": "c8419860-65cc-49ae-8f1e-9662bfbebd3b",
+      "region": "us",
+      "description": "Convert e-billing data into a legal spend analytics summary — spend by matter/firm/practice/timekeeper, blended rates, AFA-vs-hourly mix and budget variance, and a worked example"
+    },
+    {
+      "order": 3,
+      "type": "skill",
+      "name": "Build a Phased Matter Budget (UTBMS)",
+      "skillId": "95efe3e4-b708-4287-845c-5d1b275df06a",
+      "region": "us",
+      "description": "Convert a matter plan into a phased budget on the ABA/UTBMS code set — budgeted fees/hours by phase, actuals-to-date, estimate-at-completion and variance flags, and a worked example"
+    },
+    {
+      "order": 4,
+      "type": "skill",
+      "name": "Build an Outside-Counsel-Guidelines Billing Exception Report",
+      "skillId": "658ed181-dad7-4eaf-b3a7-d51f21e8447f",
+      "region": "us",
+      "description": "Convert a LEDES invoice and OCG ruleset into a billing exception report — block-billing, rate-cap and timekeeper violations, no-charge tasks and UTBMS misuse, with a proposed adjustment per line, and a worked example"
+    },
+    {
+      "order": 5,
+      "type": "custom",
+      "title": "Validate & reconcile",
+      "instruction": "Run each generated output through its skill's own validation checklist. Reconcile shared figures and identifiers across the outputs (e.g. totals, tax IDs, period) so the Legal Billing submissions are mutually consistent. Recompute — do not trust printed totals. Flag anything ambiguous to the user before continuing."
+    },
+    {
+      "order": 6,
+      "type": "custom",
+      "title": "Package & submit",
+      "instruction": "Assemble the validated Legal Billing output(s) for United States. State the submission channel and statutory deadline for each, list any pre-submission checks the user must perform in the official portal, and confirm with the user before they file."
+    }
+  ]
+}

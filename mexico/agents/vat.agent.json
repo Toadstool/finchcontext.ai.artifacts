@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "generatedBy": "FinchContext Regional Agent Builder",
+  "uuid": "ac494eac-eab4-5922-bc6d-b2f803b30dbf",
+  "region": "mexico",
+  "category": "vat",
+  "name": "Mexico VAT Agent",
+  "description": "End-to-end VAT workflow for Mexico. Intakes source data, runs the VAT skill in order, then validates, reconciles and packages the output for submission. Wraps: Construir el archivo de lote DIOT (operaciones con terceros).",
+  "steps": [
+    {
+      "order": 1,
+      "type": "custom",
+      "title": "Intake & scope",
+      "instruction": "Collect the source data needed for Mexico VAT (PDFs, CSVs, ledger exports, JSON). Confirm the legal entity, identifiers (tax/registration numbers) and the filing period in scope, and confirm which of the following outputs are required this cycle: Construir el archivo de lote DIOT (operaciones con terceros)."
+    },
+    {
+      "order": 2,
+      "type": "skill",
+      "name": "Construir el archivo de lote DIOT (operaciones con terceros)",
+      "skillId": "453e5aed-2880-4c21-a49e-e85db350cfd4",
+      "region": "mexico",
+      "description": "Convierta las operaciones con terceros del periodo en el archivo de lote de la DIOT (Declaración Informativa de Operaciones con Terceros) que se carga en el portal del SAT —un registro por proveedor con Tipo de Tercero, Tipo de Operación, RFC del proveedor (o datos del extranjero), valor de actos por tasa de IVA y el IVA acreditable—, con reglas de cálculo, layout delimitado por barras y un ejemplo trabajado"
+    },
+    {
+      "order": 3,
+      "type": "custom",
+      "title": "Validate & reconcile",
+      "instruction": "Run each generated output through its skill's own validation checklist. Reconcile shared figures and identifiers across the outputs (e.g. totals, tax IDs, period) so the VAT submissions are mutually consistent. Recompute — do not trust printed totals. Flag anything ambiguous to the user before continuing."
+    },
+    {
+      "order": 4,
+      "type": "custom",
+      "title": "Package & submit",
+      "instruction": "Assemble the validated VAT output(s) for Mexico. State the submission channel and statutory deadline for each, list any pre-submission checks the user must perform in the official portal, and confirm with the user before they file."
+    }
+  ]
+}

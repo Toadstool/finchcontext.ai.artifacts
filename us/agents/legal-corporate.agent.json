@@ -1,0 +1,69 @@
+{
+  "schemaVersion": 1,
+  "generatedBy": "FinchContext Regional Agent Builder",
+  "uuid": "9cc16309-7986-5f22-baac-73f8b4fa9160",
+  "region": "us",
+  "category": "legal-corporate",
+  "name": "United States Legal Corporate Agent",
+  "description": "End-to-end Legal Corporate workflow for United States. Intakes source data, runs each of the 5 Legal Corporate skills in order, then validates, reconciles and packages the outputs for submission. Wraps: Build a Contract Abstract (Metadata Summary); Build a Playbook-Based Contract Review Issues List; Build M&A Disclosure Schedules; Build an M&A Due Diligence Index & Red-Flag List; Build a Contract Obligation & Milestone Register.",
+  "steps": [
+    {
+      "order": 1,
+      "type": "custom",
+      "title": "Intake & scope",
+      "instruction": "Collect the source data needed for United States Legal Corporate (PDFs, CSVs, ledger exports, JSON). Confirm the legal entity, identifiers (tax/registration numbers) and the filing period in scope, and confirm which of the following outputs are required this cycle: Build a Contract Abstract (Metadata Summary); Build a Playbook-Based Contract Review Issues List; Build M&A Disclosure Schedules; Build an M&A Due Diligence Index & Red-Flag List; Build a Contract Obligation & Milestone Register."
+    },
+    {
+      "order": 2,
+      "type": "skill",
+      "name": "Build a Contract Abstract (Metadata Summary)",
+      "skillId": "0009b44d-131a-492d-b67b-f1a1151536b3",
+      "region": "us",
+      "description": "Convert a contract into a structured metadata abstract — parties, term/renewal/notice, value, and key clauses (assignment, change of control, indemnity, limitation of liability, IP, governing law) with clause references, and a worked example"
+    },
+    {
+      "order": 3,
+      "type": "skill",
+      "name": "Build a Playbook-Based Contract Review Issues List",
+      "skillId": "7cf1c389-598e-4ab1-8360-7dea7ea286be",
+      "region": "us",
+      "description": "Convert a contract and a review playbook into a clause-by-clause issues list — deviation from standard, risk rating, preferred/fallback position and a redline-ready note per issue, and a worked example"
+    },
+    {
+      "order": 4,
+      "type": "skill",
+      "name": "Build M&A Disclosure Schedules",
+      "skillId": "8d1ac891-462e-48c7-ada0-da7aa5ad9afc",
+      "region": "us",
+      "description": "Convert diligence findings into disclosure schedules keyed to the reps & warranties — schedule per rep, exceptions with supporting-document references, explicit None entries and cross-references, and a worked example"
+    },
+    {
+      "order": 5,
+      "type": "skill",
+      "name": "Build an M&A Due Diligence Index & Red-Flag List",
+      "skillId": "73bcb149-6882-4c4a-9cc1-bb56b5f48e56",
+      "region": "us",
+      "description": "Convert a data room into a due-diligence index and red-flag issues list — documents by workstream (corporate, commercial, IP, employment, data/privacy, litigation), severity, impact and follow-ups, and a worked example"
+    },
+    {
+      "order": 6,
+      "type": "skill",
+      "name": "Build a Contract Obligation & Milestone Register",
+      "skillId": "5629158c-8910-443b-abb6-61e2f73db046",
+      "region": "us",
+      "description": "Convert executed contracts into an obligations register — obligation, obligated party, clause reference, trigger/due date, deliverable, penalty/SLA and status, and a worked example"
+    },
+    {
+      "order": 7,
+      "type": "custom",
+      "title": "Validate & reconcile",
+      "instruction": "Run each generated output through its skill's own validation checklist. Reconcile shared figures and identifiers across the outputs (e.g. totals, tax IDs, period) so the Legal Corporate submissions are mutually consistent. Recompute — do not trust printed totals. Flag anything ambiguous to the user before continuing."
+    },
+    {
+      "order": 8,
+      "type": "custom",
+      "title": "Package & submit",
+      "instruction": "Assemble the validated Legal Corporate output(s) for United States. State the submission channel and statutory deadline for each, list any pre-submission checks the user must perform in the official portal, and confirm with the user before they file."
+    }
+  ]
+}

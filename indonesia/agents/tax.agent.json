@@ -1,0 +1,45 @@
+{
+  "schemaVersion": 1,
+  "generatedBy": "FinchContext Regional Agent Builder",
+  "uuid": "b350d01b-2d33-580a-835b-c582a5ed4de4",
+  "region": "indonesia",
+  "category": "tax",
+  "name": "Indonesia Tax Agent",
+  "description": "End-to-end Tax workflow for Indonesia. Intakes source data, runs each of the 2 Tax skills in order, then validates, reconciles and packages the outputs for submission. Wraps: Build e-Bupot Unifikasi (bukti potong) XML; Build SPT Tahunan PPh Badan (Formulir 1771).",
+  "steps": [
+    {
+      "order": 1,
+      "type": "custom",
+      "title": "Intake & scope",
+      "instruction": "Collect the source data needed for Indonesia Tax (PDFs, CSVs, ledger exports, JSON). Confirm the legal entity, identifiers (tax/registration numbers) and the filing period in scope, and confirm which of the following outputs are required this cycle: Build e-Bupot Unifikasi (bukti potong) XML; Build SPT Tahunan PPh Badan (Formulir 1771)."
+    },
+    {
+      "order": 2,
+      "type": "skill",
+      "name": "Build e-Bupot Unifikasi (bukti potong) XML",
+      "skillId": "51d1406e-c3d4-4b11-80f6-4eefbcf913d9",
+      "region": "indonesia",
+      "description": "Convert withholding-tax data into e-Bupot Unifikasi electronic bukti potong for PPh Pasal 23, 26, 4 ayat (2) and 15 and roll them into the consolidated SPT Masa PPh Unifikasi filed via DJP / Coretax — kode objek pajak, penghasilan bruto, tarif, PPh dipotong, the higher non-NPWP rate, P3B treaty handling, and SKB/DTP facilities."
+    },
+    {
+      "order": 3,
+      "type": "skill",
+      "name": "Build SPT Tahunan PPh Badan (Formulir 1771)",
+      "skillId": "3e202405-62f0-4c7d-89a5-1d50d3400402",
+      "region": "indonesia",
+      "description": "Convert a company's annual financials and koreksi fiskal into the SPT Tahunan PPh Badan formulir 1771 corporate return filed as e-SPT / e-Form via DJP / Coretax — penghasilan neto fiskal, kompensasi kerugian, penghasilan kena pajak, PPh terutang at the 22% rate or Pasal 31E / 0,5% facility, kredit pajak PPh 22/23/24/25, and the PPh Pasal 29 / 28A settlement."
+    },
+    {
+      "order": 4,
+      "type": "custom",
+      "title": "Validate & reconcile",
+      "instruction": "Run each generated output through its skill's own validation checklist. Reconcile shared figures and identifiers across the outputs (e.g. totals, tax IDs, period) so the Tax submissions are mutually consistent. Recompute — do not trust printed totals. Flag anything ambiguous to the user before continuing."
+    },
+    {
+      "order": 5,
+      "type": "custom",
+      "title": "Package & submit",
+      "instruction": "Assemble the validated Tax output(s) for Indonesia. State the submission channel and statutory deadline for each, list any pre-submission checks the user must perform in the official portal, and confirm with the user before they file."
+    }
+  ]
+}

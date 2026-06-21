@@ -1,0 +1,45 @@
+{
+  "region": "indonesia",
+  "agents": [
+    {
+      "uuid": "1391b385-8a97-5d74-baff-5b2132971490",
+      "category": "einvoicing",
+      "name": "Indonesia E-Invoicing Agent",
+      "description": "End-to-end E-Invoicing workflow for Indonesia. Intakes source data, runs the E-Invoicing skill in order, then validates, reconciles and packages the output for submission. Wraps: Build e-Faktur (Faktur Pajak elektronik) XML.",
+      "skillCount": 1,
+      "stepCount": 4,
+      "file": "agents/einvoicing.agent.json",
+      "doc": "agents/einvoicing.agent.md"
+    },
+    {
+      "uuid": "59834409-5fdb-56f7-ac5a-c925ffb2c926",
+      "category": "payroll",
+      "name": "Indonesia Payroll Agent",
+      "description": "End-to-end Payroll workflow for Indonesia. Intakes source data, runs the Payroll skill in order, then validates, reconciles and packages the output for submission. Wraps: Build BPJS Contribution File (Ketenagakerjaan & Kesehatan).",
+      "skillCount": 1,
+      "stepCount": 4,
+      "file": "agents/payroll.agent.json",
+      "doc": "agents/payroll.agent.md"
+    },
+    {
+      "uuid": "b350d01b-2d33-580a-835b-c582a5ed4de4",
+      "category": "tax",
+      "name": "Indonesia Tax Agent",
+      "description": "End-to-end Tax workflow for Indonesia. Intakes source data, runs each of the 2 Tax skills in order, then validates, reconciles and packages the outputs for submission. Wraps: Build e-Bupot Unifikasi (bukti potong) XML; Build SPT Tahunan PPh Badan (Formulir 1771).",
+      "skillCount": 2,
+      "stepCount": 5,
+      "file": "agents/tax.agent.json",
+      "doc": "agents/tax.agent.md"
+    },
+    {
+      "uuid": "bc6933d0-ff04-502b-ab5d-d03ca8e14198",
+      "category": "vat",
+      "name": "Indonesia VAT Agent",
+      "description": "End-to-end VAT workflow for Indonesia. Intakes source data, runs the VAT skill in order, then validates, reconciles and packages the output for submission. Wraps: Build SPT Masa PPN (Formulir 1111).",
+      "skillCount": 1,
+      "stepCount": 4,
+      "file": "agents/vat.agent.json",
+      "doc": "agents/vat.agent.md"
+    }
+  ]
+}

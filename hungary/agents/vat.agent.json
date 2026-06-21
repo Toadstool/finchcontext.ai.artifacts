@@ -1,0 +1,61 @@
+{
+  "schemaVersion": 1,
+  "generatedBy": "FinchContext Regional Agent Builder",
+  "uuid": "be96a002-5d6d-5a48-adc0-c6fb523f638c",
+  "region": "hungary",
+  "category": "vat",
+  "name": "Hungary VAT Agent",
+  "description": "End-to-end VAT workflow for Hungary. Intakes source data, runs each of the 4 VAT skills in order, then validates, reconciles and packages the outputs for submission. Wraps: NAV áfabevallás (2565A) XML létrehozása; NAV belföldi összesítő (M-lap / 2565M) XML létrehozása; Összesítő nyilatkozat létrehozása (NAV A60 XML); NAV eÁFA gép-gép (M2M) áfabevallás XML létrehozása.",
+  "steps": [
+    {
+      "order": 1,
+      "type": "custom",
+      "title": "Intake & scope",
+      "instruction": "Collect the source data needed for Hungary VAT (PDFs, CSVs, ledger exports, JSON). Confirm the legal entity, identifiers (tax/registration numbers) and the filing period in scope, and confirm which of the following outputs are required this cycle: NAV áfabevallás (2565A) XML létrehozása; NAV belföldi összesítő (M-lap / 2565M) XML létrehozása; Összesítő nyilatkozat létrehozása (NAV A60 XML); NAV eÁFA gép-gép (M2M) áfabevallás XML létrehozása."
+    },
+    {
+      "order": 2,
+      "type": "skill",
+      "name": "NAV áfabevallás (2565A) XML létrehozása",
+      "skillId": "e88067a1-bab2-4ae7-98c4-d226956350e8",
+      "region": "hungary",
+      "description": "Alakítsa át az időszak áfa-analitikáját a NAV 2565A áfabevallás XML-jévé (ÁNYK), illetve az eÁFA rendszerbe — adószám és időszak, fizetendő áfa kulcsonként (27% / 18% / 5%), levonható előzetes áfa, fordított adózás és Közösségen belüli ügyletek, elszámolás (befizetendő/visszaigényelhető), egyeztetés a 2565M melléklettel és az Online Számla adatokkal, kidolgozott példával"
+    },
+    {
+      "order": 3,
+      "type": "skill",
+      "name": "NAV belföldi összesítő (M-lap / 2565M) XML létrehozása",
+      "skillId": "608c5ab5-82bd-40d5-8f8e-97d4896fe15d",
+      "region": "hungary",
+      "description": "Alakítsa át a belföldi beszerzési számlákat — amelyeken előzetesen felszámított áfát von le — a 2565A áfabevalláshoz csatolt belföldi összesítő nyilatkozattá (M-lap / 2565M) az ÁNYK (→ eÁFA) beküldéshez — számlánként a partner adószáma, a számla sorszáma, az adóalap és az áthárított (levonható) adó, módosító számlák kezelése, egyeztetés a 2565A levonható áfa soraival és az Online Számla adataival, kidolgozott példával (értékhatár nélküli tételes adatszolgáltatás)"
+    },
+    {
+      "order": 4,
+      "type": "skill",
+      "name": "Összesítő nyilatkozat létrehozása (NAV A60 XML)",
+      "skillId": "0bfcc20b-2b9e-4567-9822-ee333e61f2f1",
+      "region": "hungary",
+      "description": "Alakítsa át a Közösségen belüli termékértékesítés, -beszerzés és szolgáltatás adatait a magyar összesítő nyilatkozat (A60 nyomtatvány, EU áfa-összesítő) XML-lé (ÁNYK) a NAV-hoz történő benyújtáshoz — közösségi adószámok, ügyletkód, partnerenkénti összesítés, időszak, az áfabevallással való egyezőség, és egy kidolgozott példa"
+    },
+    {
+      "order": 5,
+      "type": "skill",
+      "name": "NAV eÁFA gép-gép (M2M) áfabevallás XML létrehozása",
+      "skillId": "cabcb800-5b49-45dc-8506-3375e0df190d",
+      "region": "hungary",
+      "description": "Alakítsa át az időszak áfa-analitikáját az eÁFA gép-gép (M2M) interfészen a NAV-hoz beküldött áfabevallás XML-jévé — adószám és időszak, fizetendő áfa kulcsonként (27% / 18% / 5%), levonható előzetes áfa, fordított adózás és Közösségen belüli ügyletek, elszámolási egyenleg, a NAV által előtöltött tervezettel (Online Számla adatokból) való egyeztetés és felülírások, kidolgozott példával"
+    },
+    {
+      "order": 6,
+      "type": "custom",
+      "title": "Validate & reconcile",
+      "instruction": "Run each generated output through its skill's own validation checklist. Reconcile shared figures and identifiers across the outputs (e.g. totals, tax IDs, period) so the VAT submissions are mutually consistent. Recompute — do not trust printed totals. Flag anything ambiguous to the user before continuing."
+    },
+    {
+      "order": 7,
+      "type": "custom",
+      "title": "Package & submit",
+      "instruction": "Assemble the validated VAT output(s) for Hungary. State the submission channel and statutory deadline for each, list any pre-submission checks the user must perform in the official portal, and confirm with the user before they file."
+    }
+  ]
+}

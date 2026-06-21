@@ -1,0 +1,45 @@
+{
+  "schemaVersion": 1,
+  "generatedBy": "FinchContext Regional Agent Builder",
+  "uuid": "32215159-0b95-51ec-a20e-4305322268a8",
+  "region": "japan",
+  "category": "social-security",
+  "name": "Japan Social Security Agent",
+  "description": "End-to-end Social Security workflow for Japan. Intakes source data, runs each of the 2 Social Security skills in order, then validates, reconciles and packages the outputs for submission. Wraps: 労働保険 年度更新（e-Gov）を生成; 社会保険の届出（e-Gov）を生成.",
+  "steps": [
+    {
+      "order": 1,
+      "type": "custom",
+      "title": "Intake & scope",
+      "instruction": "Collect the source data needed for Japan Social Security (PDFs, CSVs, ledger exports, JSON). Confirm the legal entity, identifiers (tax/registration numbers) and the filing period in scope, and confirm which of the following outputs are required this cycle: 労働保険 年度更新（e-Gov）を生成; 社会保険の届出（e-Gov）を生成."
+    },
+    {
+      "order": 2,
+      "type": "skill",
+      "name": "労働保険 年度更新（e-Gov）を生成",
+      "skillId": "7c429424-3876-494c-bd5a-d3644d2cdc41",
+      "region": "japan",
+      "description": "年間の賃金総額を労働保険の年度更新申告書（確定保険料・概算保険料）に変換し、GビズID認証によりe-Gov電子申請（API XML／CSV）として厚生労働省・労働局へ提出する形式を組み立てます — 労災保険（業種別料率）と雇用保険（一般／農林水産・建設）の賃金区分、労働保険番号（14桁）・法人番号、一般拠出金、概算と確定の差額精算、延納（最大3分割）、円の端数切り捨て、6月1日〜7月10日の申告・納付に対応した作成例を含みます"
+    },
+    {
+      "order": 3,
+      "type": "skill",
+      "name": "社会保険の届出（e-Gov）を生成",
+      "skillId": "33b8bc3b-dc05-41c3-b26e-6346f95dfee8",
+      "region": "japan",
+      "description": "従業員データを社会保険（健康保険・厚生年金保険）の届出（資格取得届・資格喪失届・算定基礎届・月額変更届・賞与支払届）に変換し、e-Gov電子申請（GビズID）または届書作成プログラムのCSV/XMLで日本年金機構へ提出します — 事業所整理記号、基礎年金番号/マイナンバーによる従業員特定、報酬の等級表からの標準報酬月額の決定、資格取得は5日以内、被扶養者、計算例を含みます"
+    },
+    {
+      "order": 4,
+      "type": "custom",
+      "title": "Validate & reconcile",
+      "instruction": "Run each generated output through its skill's own validation checklist. Reconcile shared figures and identifiers across the outputs (e.g. totals, tax IDs, period) so the Social Security submissions are mutually consistent. Recompute — do not trust printed totals. Flag anything ambiguous to the user before continuing."
+    },
+    {
+      "order": 5,
+      "type": "custom",
+      "title": "Package & submit",
+      "instruction": "Assemble the validated Social Security output(s) for Japan. State the submission channel and statutory deadline for each, list any pre-submission checks the user must perform in the official portal, and confirm with the user before they file."
+    }
+  ]
+}

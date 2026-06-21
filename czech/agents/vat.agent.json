@@ -1,0 +1,53 @@
+{
+  "schemaVersion": 1,
+  "generatedBy": "FinchContext Regional Agent Builder",
+  "uuid": "7dbb6503-2fcc-54e2-9a39-e816cf264e25",
+  "region": "czech",
+  "category": "vat",
+  "name": "Czech Republic VAT Agent",
+  "description": "End-to-end VAT workflow for Czech Republic. Intakes source data, runs each of the 3 VAT skills in order, then validates, reconciles and packages the outputs for submission. Wraps: Vytvoření přiznání k DPH (DPHDP3) ve formátu XML; Vytvoření kontrolního hlášení (DPHKH1) ve formátu XML; Vytvořit souhrnné hlášení (Souhrnné hlášení XML).",
+  "steps": [
+    {
+      "order": 1,
+      "type": "custom",
+      "title": "Intake & scope",
+      "instruction": "Collect the source data needed for Czech Republic VAT (PDFs, CSVs, ledger exports, JSON). Confirm the legal entity, identifiers (tax/registration numbers) and the filing period in scope, and confirm which of the following outputs are required this cycle: Vytvoření přiznání k DPH (DPHDP3) ve formátu XML; Vytvoření kontrolního hlášení (DPHKH1) ve formátu XML; Vytvořit souhrnné hlášení (Souhrnné hlášení XML)."
+    },
+    {
+      "order": 2,
+      "type": "skill",
+      "name": "Vytvoření přiznání k DPH (DPHDP3) ve formátu XML",
+      "skillId": "6a2d4e8c-1b39-4f7a-9d05-3e8c7b2a1f64",
+      "region": "czech",
+      "description": "Převeďte evidenci DPH na české přiznání k DPH (DPHDP3) ve formátu XML pro EPO / MOJE daně — řádky pro tuzemská plnění v základní a snížené sazbě, pořízení z EU a reverse charge, nárok na odpočet (plný/poměrný/krácený koeficientem), výpočet daňové povinnosti (ř.64) nebo nadměrného odpočtu (ř.65), zosúladenie s kontrolním a souhrnným hlášením, s příkladem (schéma dphdp3_epo2.xsd)"
+    },
+    {
+      "order": 3,
+      "type": "skill",
+      "name": "Vytvoření kontrolního hlášení (DPHKH1) ve formátu XML",
+      "skillId": "f62684c6-138f-4f11-90b7-19db07655a60",
+      "region": "czech",
+      "description": "Převeďte transakční evidenci DPH na české kontrolní hlášení (DPHKH1) ve formátu XML pro EPO / MOJE daně — oddíly A.1–A.5 a B.1–B.3 podle prahu 10 000 Kč, identifikace odběratele/dodavatele (DIČ), evidenční číslo daňového dokladu, DUZP, základ a daň podle sazby, kontrolní součty oddílu C a zosúladenie s přiznáním DPHDP3, s příkladem (schéma dphkh1_epo2.xsd)"
+    },
+    {
+      "order": 4,
+      "type": "skill",
+      "name": "Vytvořit souhrnné hlášení (Souhrnné hlášení XML)",
+      "skillId": "d92f7241-a898-45e1-aba1-5120639d36bf",
+      "region": "czech",
+      "description": "Převeďte záznamy o plněních v rámci EU na XML souhrnného hlášení (EC Sales List) pro elektronické podání přes EPO / MOJE daně Finanční správy — identifikace plátce a DIČ, řádky podle pořizovatele s kódem plnění, DIČ odběratele v jiném členském státě, počet plnění a úhrn hodnot, kontrola na přiznání k DPH, a vyřešený příklad"
+    },
+    {
+      "order": 5,
+      "type": "custom",
+      "title": "Validate & reconcile",
+      "instruction": "Run each generated output through its skill's own validation checklist. Reconcile shared figures and identifiers across the outputs (e.g. totals, tax IDs, period) so the VAT submissions are mutually consistent. Recompute — do not trust printed totals. Flag anything ambiguous to the user before continuing."
+    },
+    {
+      "order": 6,
+      "type": "custom",
+      "title": "Package & submit",
+      "instruction": "Assemble the validated VAT output(s) for Czech Republic. State the submission channel and statutory deadline for each, list any pre-submission checks the user must perform in the official portal, and confirm with the user before they file."
+    }
+  ]
+}

@@ -1,0 +1,53 @@
+{
+  "schemaVersion": 1,
+  "generatedBy": "FinchContext Regional Agent Builder",
+  "uuid": "0e59a226-5afe-5c13-b8eb-0fba7fd2eb7d",
+  "region": "japan",
+  "category": "tax",
+  "name": "Japan Tax Agent",
+  "description": "End-to-end Tax workflow for Japan. Intakes source data, runs each of the 3 Tax skills in order, then validates, reconciles and packages the outputs for submission. Wraps: 法人税確定申告XMLを作成（e-Tax）; 法定調書および合計表（e-Tax XML）を生成; 消費税及び地方消費税の申告（e-Tax XML）を生成.",
+  "steps": [
+    {
+      "order": 1,
+      "type": "custom",
+      "title": "Intake & scope",
+      "instruction": "Collect the source data needed for Japan Tax (PDFs, CSVs, ledger exports, JSON). Confirm the legal entity, identifiers (tax/registration numbers) and the filing period in scope, and confirm which of the following outputs are required this cycle: 法人税確定申告XMLを作成（e-Tax）; 法定調書および合計表（e-Tax XML）を生成; 消費税及び地方消費税の申告（e-Tax XML）を生成."
+    },
+    {
+      "order": 2,
+      "type": "skill",
+      "name": "法人税確定申告XMLを作成（e-Tax）",
+      "skillId": "4a569b66-c141-4665-b9c2-60a1adaca414",
+      "region": "japan",
+      "description": "会社の財務数値と税務調整を法人税の確定申告（国税庁の e-Tax XML 形式）に対応付けます — 別表（各種付表）と本表、所得金額の計算、税率と税額、地方法人税、欠損金の繰越、納付税額、合計の整合、および電子申告に対応した実例を含みます"
+    },
+    {
+      "order": 3,
+      "type": "skill",
+      "name": "法定調書および合計表（e-Tax XML）を生成",
+      "skillId": "33b67d4b-c80a-41a9-b92d-89ed2babd497",
+      "region": "japan",
+      "description": "年間の支払・源泉徴収記録を国税庁e-Taxの法定調書XMLに変換します — 報酬・料金等の支払調書、不動産の使用料等の支払調書、配当等の支払調書などの各調書と、対応する法定調書合計表をまとめます。提出義務者の法人番号、受給者のマイナンバー（個人番号）／法人番号、支払区分ごとの提出基準、支払金額・源泉徴収税額（10.21%等）、円の小数なしルール、合計表と明細の整合、1月31日提出期限に対応した作成例を含みます"
+    },
+    {
+      "order": 4,
+      "type": "skill",
+      "name": "消費税及び地方消費税の申告（e-Tax XML）を生成",
+      "skillId": "4a9d2f61-7c38-4e05-8b1a-9f3e6d0c7245",
+      "region": "japan",
+      "description": "売上・仕入の元帳を消費税及び地方消費税の申告書（e-Tax XML）に変換します — 税率別（標準10%＝国税7.8%、軽減8%＝国税6.24%）の課税標準、適格請求書（インボイス）制度に対応した仕入税額控除（一般／簡易課税／2割特例）、地方消費税（国税×22/78）、中間納付控除、円未満の端数処理、計算例を含みます"
+    },
+    {
+      "order": 5,
+      "type": "custom",
+      "title": "Validate & reconcile",
+      "instruction": "Run each generated output through its skill's own validation checklist. Reconcile shared figures and identifiers across the outputs (e.g. totals, tax IDs, period) so the Tax submissions are mutually consistent. Recompute — do not trust printed totals. Flag anything ambiguous to the user before continuing."
+    },
+    {
+      "order": 6,
+      "type": "custom",
+      "title": "Package & submit",
+      "instruction": "Assemble the validated Tax output(s) for Japan. State the submission channel and statutory deadline for each, list any pre-submission checks the user must perform in the official portal, and confirm with the user before they file."
+    }
+  ]
+}

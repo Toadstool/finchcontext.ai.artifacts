@@ -1,0 +1,53 @@
+{
+  "schemaVersion": 1,
+  "generatedBy": "FinchContext Regional Agent Builder",
+  "uuid": "4a513f21-e4c5-5c09-9b97-493a3810ed5f",
+  "region": "uk",
+  "category": "paye-rti",
+  "name": "United Kingdom PAYE RTI Agent",
+  "description": "End-to-end PAYE RTI workflow for United Kingdom. Intakes source data, runs each of the 3 PAYE RTI skills in order, then validates, reconciles and packages the outputs for submission. Wraps: Build P11D and P11D(b) Benefits Returns; Build PAYE RTI Employer Payment Summary (EPS XML); Build PAYE RTI Full Payment Submission (FPS) XML.",
+  "steps": [
+    {
+      "order": 1,
+      "type": "custom",
+      "title": "Intake & scope",
+      "instruction": "Collect the source data needed for United Kingdom PAYE RTI (PDFs, CSVs, ledger exports, JSON). Confirm the legal entity, identifiers (tax/registration numbers) and the filing period in scope, and confirm which of the following outputs are required this cycle: Build P11D and P11D(b) Benefits Returns; Build PAYE RTI Employer Payment Summary (EPS XML); Build PAYE RTI Full Payment Submission (FPS) XML."
+    },
+    {
+      "order": 2,
+      "type": "skill",
+      "name": "Build P11D and P11D(b) Benefits Returns",
+      "skillId": "e8d64bdd-0891-4b7a-b501-001f630f352b",
+      "region": "uk",
+      "description": "Convert employee benefits data into HMRC P11D and P11D(b) submission XML — benefit cash equivalents (cars, fuel, loans, medical), Class 1A NIC, payrolling interaction, and the 6 July deadline"
+    },
+    {
+      "order": 3,
+      "type": "skill",
+      "name": "Build PAYE RTI Employer Payment Summary (EPS XML)",
+      "skillId": "238497ee-740e-4535-b36f-6be14193f0ba",
+      "region": "uk",
+      "description": "Convert an employer's period-level adjustments into the Employer Payment Summary (EPS) — the GovTalk XML that reports amounts reducing the PAYE liability (statutory-pay recovery, CIS deductions suffered, apprenticeship levy) and signals nil payments — sent to HMRC alongside the per-payday FPS, with a worked example"
+    },
+    {
+      "order": 4,
+      "type": "skill",
+      "name": "Build PAYE RTI Full Payment Submission (FPS) XML",
+      "skillId": "ee08e425-6514-432b-95b3-4a33b80a8f62",
+      "region": "uk",
+      "description": "Convert a payroll run into the HMRC PAYE Real Time Information Full Payment Submission (FPS) GovTalk XML (HMRC-PAYE-RTI-FPS) — envelope with IRmark and EmpRefs, per-employee pay/tax/NIC reported this period and year-to-date, NI category and LEL/PT/UEL bands, tax code basis, student-loan and statutory payments, starter/leaver handling, and a worked example sent on or before payday"
+    },
+    {
+      "order": 5,
+      "type": "custom",
+      "title": "Validate & reconcile",
+      "instruction": "Run each generated output through its skill's own validation checklist. Reconcile shared figures and identifiers across the outputs (e.g. totals, tax IDs, period) so the PAYE RTI submissions are mutually consistent. Recompute — do not trust printed totals. Flag anything ambiguous to the user before continuing."
+    },
+    {
+      "order": 6,
+      "type": "custom",
+      "title": "Package & submit",
+      "instruction": "Assemble the validated PAYE RTI output(s) for United Kingdom. State the submission channel and statutory deadline for each, list any pre-submission checks the user must perform in the official portal, and confirm with the user before they file."
+    }
+  ]
+}

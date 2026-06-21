@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "generatedBy": "FinchContext Regional Agent Builder",
+  "uuid": "2bfc5d55-64d6-5478-ad6f-18593832bc02",
+  "region": "european-union",
+  "category": "customs",
+  "name": "European Union Customs Agent",
+  "description": "End-to-end Customs workflow for European Union. Intakes source data, runs the Customs skill in order, then validates, reconciles and packages the output for submission. Wraps: Build CBAM Quarterly Report (Transitional Registry XML).",
+  "steps": [
+    {
+      "order": 1,
+      "type": "custom",
+      "title": "Intake & scope",
+      "instruction": "Collect the source data needed for European Union Customs (PDFs, CSVs, ledger exports, JSON). Confirm the legal entity, identifiers (tax/registration numbers) and the filing period in scope, and confirm which of the following outputs are required this cycle: Build CBAM Quarterly Report (Transitional Registry XML)."
+    },
+    {
+      "order": 2,
+      "type": "skill",
+      "name": "Build CBAM Quarterly Report (Transitional Registry XML)",
+      "skillId": "03d9fe31-7d1c-4a0e-846f-8c35807a9bb4",
+      "region": "european-union",
+      "description": "Convert data on imports of CBAM-covered goods (steel, aluminium, cement, fertilisers, hydrogen, electricity) and their embedded direct/indirect emissions into the CBAM quarterly report XML uploaded to the Transitional Registry — CN code, country of origin, quantity, installation, emissions and carbon price — under Regulation (EU) 2023/956"
+    },
+    {
+      "order": 3,
+      "type": "custom",
+      "title": "Validate & reconcile",
+      "instruction": "Run each generated output through its skill's own validation checklist. Reconcile shared figures and identifiers across the outputs (e.g. totals, tax IDs, period) so the Customs submissions are mutually consistent. Recompute — do not trust printed totals. Flag anything ambiguous to the user before continuing."
+    },
+    {
+      "order": 4,
+      "type": "custom",
+      "title": "Package & submit",
+      "instruction": "Assemble the validated Customs output(s) for European Union. State the submission channel and statutory deadline for each, list any pre-submission checks the user must perform in the official portal, and confirm with the user before they file."
+    }
+  ]
+}
