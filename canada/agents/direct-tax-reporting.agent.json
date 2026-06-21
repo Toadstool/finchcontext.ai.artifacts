@@ -1,0 +1,54 @@
+{
+  "schemaVersion": 1,
+  "generatedBy": "FinchContext Regional Agent Builder",
+  "uuid": "d9836ce1-a204-561a-a357-c62b20243f12",
+  "region": "canada",
+  "process": "direct-tax-reporting",
+  "name": "Canada Corporate Tax & Statutory Reporting Agent",
+  "description": "Complex, multi-step Corporate Tax & Statutory Reporting process for Canada: the annual close — corporate/income-tax returns and withholding, plus statutory financial statements, disclosures and statistics filings. Orchestrates 3 skills end to end with intake, cross-filing reconciliation and submission gates.",
+  "skillStepCount": 3,
+  "steps": [
+    {
+      "order": 1,
+      "type": "custom",
+      "title": "Intake & scope",
+      "instruction": "Collect the source data for the Canada Corporate Tax & Statutory Reporting cycle (PDFs, CSVs, ledger/payroll exports, JSON). Confirm the legal entity, identifiers (tax / registration numbers) and the period in scope, then confirm which of these outputs are required this cycle: Build the GST/HST Return (Form GST34) for CRA NETFILE; Build a T2 Corporation Income Tax Return (Corporation Internet Filing); Build a T5 Statement of Investment Income Return (XML)."
+    },
+    {
+      "order": 2,
+      "type": "skill",
+      "name": "Build the GST/HST Return (Form GST34) for CRA NETFILE",
+      "skillId": "771912a5-f7df-4d70-9945-3f26bb768a41",
+      "region": "canada",
+      "description": "Convert sales/purchase data into the GST/HST return (form GST34) filed via CRA GST/HST NETFILE — line 101 sales, 103 tax collected, 106 input tax credits and 109 net tax — accounting for place-of-supply HST rates by province"
+    },
+    {
+      "order": 3,
+      "type": "skill",
+      "name": "Build a T2 Corporation Income Tax Return (Corporation Internet Filing)",
+      "skillId": "ccf64486-3f6f-4360-863a-8fe9e6d4d5a3",
+      "region": "canada",
+      "description": "Convert corporate financial statements into the T2 return for CRA Corporation Internet Filing — GIFI-coded balance sheet and income statement (Schedules 100/125), Schedule 1 reconciliation, CCA and the small-business deduction — transmitted as certified-software output"
+    },
+    {
+      "order": 4,
+      "type": "skill",
+      "name": "Build a T5 Statement of Investment Income Return (XML)",
+      "skillId": "16eee4da-90a3-4835-805d-fd6d2f6ad714",
+      "region": "canada",
+      "description": "Convert investment income into the T5 information return XML filed via CRA Internet File Transfer — eligible/other-than-eligible dividends with gross-up and dividend tax credit, Canadian-source interest, and the T5 Summary box totals"
+    },
+    {
+      "order": 5,
+      "type": "custom",
+      "title": "Cross-filing reconciliation",
+      "instruction": "Reconcile shared figures and identifiers across every output produced above so the Corporate Tax & Statutory Reporting filings agree with one another (e.g. invoice totals vs. the VAT return, gross pay vs. social-security bases, ledger vs. statutory accounts). Recompute every derived total — never trust a printed figure. Surface any discrepancy to the user before continuing."
+    },
+    {
+      "order": 6,
+      "type": "custom",
+      "title": "Validate & submit",
+      "instruction": "Run each output through its skill's own validation checklist. For each filing, state the submission channel and statutory deadline, list the pre-submission checks the user must perform in the official portal, and confirm with the user before they file."
+    }
+  ]
+}

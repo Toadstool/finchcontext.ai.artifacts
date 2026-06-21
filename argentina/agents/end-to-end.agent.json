@@ -1,0 +1,70 @@
+{
+  "schemaVersion": 1,
+  "generatedBy": "FinchContext Regional Agent Builder",
+  "uuid": "66135779-3f6e-5289-aaaa-09eda6c9ada0",
+  "region": "argentina",
+  "process": "end-to-end",
+  "name": "Argentina End-to-End Compliance Agent",
+  "description": "Complex, multi-step End-to-End Compliance process for Argentina: the whole-of-entity compliance calendar — every mandated filing the market requires, run as one coordinated, cross-checked process. Orchestrates 5 skills end to end with intake, cross-filing reconciliation and submission gates.",
+  "skillStepCount": 5,
+  "steps": [
+    {
+      "order": 1,
+      "type": "custom",
+      "title": "Intake & scope",
+      "instruction": "Collect the source data for the Argentina End-to-End Compliance cycle (PDFs, CSVs, ledger/payroll exports, JSON). Confirm the legal entity, identifiers (tax / registration numbers) and the period in scope, then confirm which of these outputs are required this cycle: Build Factura Electrónica with CAE (ARCA WSFEv1); Build Libro de Sueldos Digital (LSD) Import File; Build F.931 / SICOSS Social Security Declaration; Build SIRE Retenciones/Percepciones File; Build Libro IVA Digital Import Files."
+    },
+    {
+      "order": 2,
+      "type": "skill",
+      "name": "Build Factura Electrónica with CAE (ARCA WSFEv1)",
+      "skillId": "e0b99cb1-6788-4078-8283-991482263b22",
+      "region": "argentina",
+      "description": "Convert a sale into the factura electrónica via the ARCA (ex-AFIP) web service WSFEv1, obtaining the CAE (Código de Autorización Electrónico) — CUIT, tipo de comprobante A/B/C, punto de venta, IVA 21%/10.5%, and the CAE plus vencimiento returned"
+    },
+    {
+      "order": 3,
+      "type": "skill",
+      "name": "Build Libro de Sueldos Digital (LSD) Import File",
+      "skillId": "fd2761b6-66b7-4429-80bb-3a24d21da4a1",
+      "region": "argentina",
+      "description": "Convert payroll into the Libro de Sueldos Digital import file submitted to ARCA — conceptos remunerativos and no remunerativos producing the F.1357 — the digital payroll book"
+    },
+    {
+      "order": 4,
+      "type": "skill",
+      "name": "Build F.931 / SICOSS Social Security Declaration",
+      "skillId": "335260ff-88d9-479b-ad1e-7d616449e03f",
+      "region": "argentina",
+      "description": "Convert payroll into the F.931 / SICOSS declaración jurada de aportes y contribuciones de seguridad social via the SICOSS / Declaración en Línea — aportes (jubilación, obra social) and contribuciones patronales"
+    },
+    {
+      "order": 5,
+      "type": "skill",
+      "name": "Build SIRE Retenciones/Percepciones File",
+      "skillId": "b51e6612-8192-477e-9066-59dcc012f002",
+      "region": "argentina",
+      "description": "Convert withholding data into the SIRE (Sistema Integral de Retenciones Electrónicas) file for ARCA — retenciones and percepciones of IVA and Ganancias and the resulting certificados"
+    },
+    {
+      "order": 6,
+      "type": "skill",
+      "name": "Build Libro IVA Digital Import Files",
+      "skillId": "57b97b74-9928-4f13-82a8-e98750179539",
+      "region": "argentina",
+      "description": "Convert sales and purchase ledgers into the Libro IVA Digital import files for the ARCA portal — comprobantes emitidos and recibidos with alícuotas de IVA — the digital VAT books that replace the manual libros"
+    },
+    {
+      "order": 7,
+      "type": "custom",
+      "title": "Cross-filing reconciliation",
+      "instruction": "Reconcile shared figures and identifiers across every output produced above so the End-to-End Compliance filings agree with one another (e.g. invoice totals vs. the VAT return, gross pay vs. social-security bases, ledger vs. statutory accounts). Recompute every derived total — never trust a printed figure. Surface any discrepancy to the user before continuing."
+    },
+    {
+      "order": 8,
+      "type": "custom",
+      "title": "Validate & submit",
+      "instruction": "Run each output through its skill's own validation checklist. For each filing, state the submission channel and statutory deadline, list the pre-submission checks the user must perform in the official portal, and confirm with the user before they file."
+    }
+  ]
+}

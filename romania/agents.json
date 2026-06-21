@@ -2,44 +2,14 @@
   "region": "romania",
   "agents": [
     {
-      "uuid": "83900a1a-ab4b-55e8-b64f-969e90949844",
-      "category": "einvoicing",
-      "name": "Romania E-Invoicing Agent",
-      "description": "End-to-end E-Invoicing workflow for Romania. Intakes source data, runs the E-Invoicing skill in order, then validates, reconciles and packages the output for submission. Wraps: Build a RO e-Factura UBL 2.1 Invoice XML (ANAF).",
-      "skillCount": 1,
-      "stepCount": 4,
-      "file": "agents/einvoicing.agent.json",
-      "doc": "agents/einvoicing.agent.md"
-    },
-    {
-      "uuid": "19eef097-ec7e-5a43-b385-da731395c63d",
-      "category": "logistics",
-      "name": "Romania Logistics Agent",
-      "description": "End-to-end Logistics workflow for Romania. Intakes source data, runs the Logistics skill in order, then validates, reconciles and packages the output for submission. Wraps: Build a RO e-Transport Declaration XML (ANAF).",
-      "skillCount": 1,
-      "stepCount": 4,
-      "file": "agents/logistics.agent.json",
-      "doc": "agents/logistics.agent.md"
-    },
-    {
-      "uuid": "a76d5b97-5da8-560b-83c2-f053802e1be2",
-      "category": "saf-t",
-      "name": "Romania SAF-T Agent",
-      "description": "End-to-end SAF-T workflow for Romania. Intakes source data, runs the SAF-T skill in order, then validates, reconciles and packages the output for submission. Wraps: Build the SAF-T D406 Informative Declaration XML.",
-      "skillCount": 1,
-      "stepCount": 4,
-      "file": "agents/saf-t.agent.json",
-      "doc": "agents/saf-t.agent.md"
-    },
-    {
-      "uuid": "16dd4551-e274-5079-92d1-41430d8da6c4",
-      "category": "vat",
-      "name": "Romania VAT Agent",
-      "description": "End-to-end VAT workflow for Romania. Intakes source data, runs the VAT skill in order, then validates, reconciles and packages the output for submission. Wraps: Build the D300 VAT Return XML (Decont de TVA).",
-      "skillCount": 1,
-      "stepCount": 4,
-      "file": "agents/vat.agent.json",
-      "doc": "agents/vat.agent.md"
+      "uuid": "e7792a7e-56ab-52fd-8ddd-c9dedc4701cd",
+      "process": "indirect-tax",
+      "name": "Romania Indirect Tax & E-Invoicing Agent",
+      "description": "Complex, multi-step Indirect Tax & E-Invoicing process for Romania: the recurring indirect-tax cycle — issue/convert structured e-invoices, build the VAT/sales-tax return and control statements, and file the related customs / trade-statistics declarations. Orchestrates 4 skills end to end with intake, cross-filing reconciliation and submission gates.",
+      "skillStepCount": 4,
+      "stepCount": 7,
+      "file": "agents/indirect-tax.agent.json",
+      "doc": "agents/indirect-tax.agent.md"
     }
   ]
 }

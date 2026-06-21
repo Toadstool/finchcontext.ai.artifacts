@@ -2,34 +2,14 @@
   "region": "portugal",
   "agents": [
     {
-      "uuid": "48a73bfe-095c-5841-8b6f-a6634eb2e29d",
-      "category": "payroll",
-      "name": "Portugal Payroll Agent",
-      "description": "End-to-end Payroll workflow for Portugal. Intakes source data, runs the Payroll skill in order, then validates, reconciles and packages the output for submission. Wraps: Build the DMR Monthly Remuneration Declaration.",
-      "skillCount": 1,
-      "stepCount": 4,
-      "file": "agents/payroll.agent.json",
-      "doc": "agents/payroll.agent.md"
-    },
-    {
-      "uuid": "68bef08f-0760-539c-a745-c9a422177cc2",
-      "category": "saf-t",
-      "name": "Portugal SAF-T Agent",
-      "description": "End-to-end SAF-T workflow for Portugal. Intakes source data, runs the SAF-T skill in order, then validates, reconciles and packages the output for submission. Wraps: Build the SAF-T (PT) File.",
-      "skillCount": 1,
-      "stepCount": 4,
-      "file": "agents/saf-t.agent.json",
-      "doc": "agents/saf-t.agent.md"
-    },
-    {
-      "uuid": "fde00ca0-8e44-5f79-a4ba-69a03b965441",
-      "category": "tax-optimization",
-      "name": "Portugal Tax Optimization Agent",
-      "description": "End-to-end Tax Optimization workflow for Portugal. Intakes source data, runs the Tax Optimization skill in order, then validates, reconciles and packages the output for submission. Wraps: Build a Portugal Personal Tax-Optimization Plan (JSON).",
-      "skillCount": 1,
-      "stepCount": 4,
-      "file": "agents/tax-optimization.agent.json",
-      "doc": "agents/tax-optimization.agent.md"
+      "uuid": "fb7e5570-98e1-5d6b-bcb0-5f4f91311077",
+      "process": "end-to-end",
+      "name": "Portugal End-to-End Compliance Agent",
+      "description": "Complex, multi-step End-to-End Compliance process for Portugal: the whole-of-entity compliance calendar — every mandated filing the market requires, run as one coordinated, cross-checked process. Orchestrates 3 skills end to end with intake, cross-filing reconciliation and submission gates.",
+      "skillStepCount": 3,
+      "stepCount": 6,
+      "file": "agents/end-to-end.agent.json",
+      "doc": "agents/end-to-end.agent.md"
     }
   ]
 }

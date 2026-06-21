@@ -2,34 +2,14 @@
   "region": "belgium",
   "agents": [
     {
-      "uuid": "564b4049-9a77-5ba5-b421-50f7762a396a",
-      "category": "einvoicing",
-      "name": "Belgium E-Invoicing Agent",
-      "description": "End-to-end E-Invoicing workflow for Belgium. Intakes source data, runs the E-Invoicing skill in order, then validates, reconciles and packages the output for submission. Wraps: Build a Belgian Peppol BIS B2B E-Invoice.",
-      "skillCount": 1,
-      "stepCount": 4,
-      "file": "agents/einvoicing.agent.json",
-      "doc": "agents/einvoicing.agent.md"
-    },
-    {
-      "uuid": "355db9c9-ec2d-5edb-9b88-30951a9d0973",
-      "category": "tax-optimization",
-      "name": "Belgium Tax Optimization Agent",
-      "description": "End-to-end Tax Optimization workflow for Belgium. Intakes source data, runs the Tax Optimization skill in order, then validates, reconciles and packages the output for submission. Wraps: Build a Belgium Personal Tax-Optimization Plan (JSON).",
-      "skillCount": 1,
-      "stepCount": 4,
-      "file": "agents/tax-optimization.agent.json",
-      "doc": "agents/tax-optimization.agent.md"
-    },
-    {
-      "uuid": "c8459bda-2ea2-55f2-bddd-fa04d7987385",
-      "category": "vat",
-      "name": "Belgium VAT Agent",
-      "description": "End-to-end VAT workflow for Belgium. Intakes source data, runs each of the 2 VAT skills in order, then validates, reconciles and packages the outputs for submission. Wraps: Build the Annual Client Listing XML; File the Periodic VAT Return via Intervat.",
-      "skillCount": 2,
-      "stepCount": 5,
-      "file": "agents/vat.agent.json",
-      "doc": "agents/vat.agent.md"
+      "uuid": "519f8298-a428-5e2f-afec-9e65798f8414",
+      "process": "indirect-tax",
+      "name": "Belgium Indirect Tax & E-Invoicing Agent",
+      "description": "Complex, multi-step Indirect Tax & E-Invoicing process for Belgium: the recurring indirect-tax cycle — issue/convert structured e-invoices, build the VAT/sales-tax return and control statements, and file the related customs / trade-statistics declarations. Orchestrates 3 skills end to end with intake, cross-filing reconciliation and submission gates.",
+      "skillStepCount": 3,
+      "stepCount": 6,
+      "file": "agents/indirect-tax.agent.json",
+      "doc": "agents/indirect-tax.agent.md"
     }
   ]
 }

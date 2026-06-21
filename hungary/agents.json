@@ -2,94 +2,34 @@
   "region": "hungary",
   "agents": [
     {
-      "uuid": "3855b579-1dd3-5b99-9ab5-dd65996d0da3",
-      "category": "ekaer",
-      "name": "Hungary EKÁER Agent",
-      "description": "End-to-end EKÁER workflow for Hungary. Intakes source data, runs the EKÁER skill in order, then validates, reconciles and packages the output for submission. Wraps: EKÁER közúti áruforgalom-bejelentés XML létrehozása.",
-      "skillCount": 1,
-      "stepCount": 4,
-      "file": "agents/ekaer.agent.json",
-      "doc": "agents/ekaer.agent.md"
+      "uuid": "d1d4b9bf-f4ad-5005-b91d-efff05595b4a",
+      "process": "indirect-tax",
+      "name": "Hungary Indirect Tax & E-Invoicing Agent",
+      "description": "Complex, multi-step Indirect Tax & E-Invoicing process for Hungary: the recurring indirect-tax cycle — issue/convert structured e-invoices, build the VAT/sales-tax return and control statements, and file the related customs / trade-statistics declarations. Orchestrates 7 skills end to end with intake, cross-filing reconciliation and submission gates.",
+      "skillStepCount": 7,
+      "stepCount": 10,
+      "file": "agents/indirect-tax.agent.json",
+      "doc": "agents/indirect-tax.agent.md"
     },
     {
-      "uuid": "bdc40a3b-764f-5029-bc17-3c66293e4207",
-      "category": "financial-statements",
-      "name": "Hungary Financial Statements Agent",
-      "description": "End-to-end Financial Statements workflow for Hungary. Intakes source data, runs each of the 2 Financial Statements skills in order, then validates, reconciles and packages the outputs for submission. Wraps: ESEF éves pénzügyi beszámoló (Inline XBRL XHTML) létrehozása; Éves beszámoló benyújtása (OBR e-beszámoló).",
-      "skillCount": 2,
-      "stepCount": 5,
-      "file": "agents/financial-statements.agent.json",
-      "doc": "agents/financial-statements.agent.md"
+      "uuid": "622203e2-d955-52b6-b3ad-e16fb7ed1e23",
+      "process": "direct-tax-reporting",
+      "name": "Hungary Corporate Tax & Statutory Reporting Agent",
+      "description": "Complex, multi-step Corporate Tax & Statutory Reporting process for Hungary: the annual close — corporate/income-tax returns and withholding, plus statutory financial statements, disclosures and statistics filings. Orchestrates 3 skills end to end with intake, cross-filing reconciliation and submission gates.",
+      "skillStepCount": 3,
+      "stepCount": 6,
+      "file": "agents/direct-tax-reporting.agent.json",
+      "doc": "agents/direct-tax-reporting.agent.md"
     },
     {
       "uuid": "4f410dfa-8940-5d42-ae8f-c312fea2c975",
-      "category": "healthcare",
-      "name": "Hungary Healthcare Agent",
-      "description": "End-to-end Healthcare workflow for Hungary. Intakes source data, runs each of the 3 Healthcare skills in order, then validates, reconciles and packages the outputs for submission. Wraps: EESZT eRecept (eVény) felírási esemény létrehozása; EESZT egészségügyi esemény (EHR) rekord létrehozása; NEAK támogatási / finanszírozási elszámolás létrehozása.",
-      "skillCount": 3,
+      "process": "healthcare",
+      "name": "Hungary Healthcare Data Exchange Agent",
+      "description": "Complex, multi-step Healthcare Data Exchange process for Hungary: healthcare transaction processing — claims, eligibility, prescriptions and enrolment in the market's mandated formats. Orchestrates 3 skills end to end with intake, cross-filing reconciliation and submission gates.",
+      "skillStepCount": 3,
       "stepCount": 6,
       "file": "agents/healthcare.agent.json",
       "doc": "agents/healthcare.agent.md"
-    },
-    {
-      "uuid": "70059892-0d71-5a9a-915e-d2b32003d40a",
-      "category": "intrastat",
-      "name": "Hungary Intrastat Agent",
-      "description": "End-to-end Intrastat workflow for Hungary. Intakes source data, runs the Intrastat skill in order, then validates, reconciles and packages the output for submission. Wraps: Intrastat-jelentés létrehozása (KSH-ELEKTRA).",
-      "skillCount": 1,
-      "stepCount": 4,
-      "file": "agents/intrastat.agent.json",
-      "doc": "agents/intrastat.agent.md"
-    },
-    {
-      "uuid": "77aac5e1-cc12-50c8-b5f4-9be99c3f1d36",
-      "category": "online-szamla",
-      "name": "Hungary Online Számla Agent",
-      "description": "End-to-end Online Számla workflow for Hungary. Intakes source data, runs the Online Számla skill in order, then validates, reconciles and packages the output for submission. Wraps: NAV Online Számla invoiceData XML létrehozása (OSA 3.0).",
-      "skillCount": 1,
-      "stepCount": 4,
-      "file": "agents/online-szamla.agent.json",
-      "doc": "agents/online-szamla.agent.md"
-    },
-    {
-      "uuid": "d63b1b97-b0cb-5811-9be1-a4400bf99e7a",
-      "category": "regulatory",
-      "name": "Hungary Regulatory Reporting Agent",
-      "description": "End-to-end Regulatory Reporting workflow for Hungary. Intakes source data, runs the Regulatory Reporting skill in order, then validates, reconciles and packages the output for submission. Wraps: MNB felügyeleti adatszolgáltatás (XML / XBRL) létrehozása.",
-      "skillCount": 1,
-      "stepCount": 4,
-      "file": "agents/regulatory.agent.json",
-      "doc": "agents/regulatory.agent.md"
-    },
-    {
-      "uuid": "fd8c665f-588a-51fe-8dcc-c5ef0ee9dd4d",
-      "category": "social-security",
-      "name": "Hungary Social Security Agent",
-      "description": "End-to-end Social Security workflow for Hungary. Intakes source data, runs each of the 2 Social Security skills in order, then validates, reconciles and packages the outputs for submission. Wraps: NAV havi járulékbevallás (08) XML létrehozása; NAV biztosítotti bejelentés (T1041) XML létrehozása.",
-      "skillCount": 2,
-      "stepCount": 5,
-      "file": "agents/social-security.agent.json",
-      "doc": "agents/social-security.agent.md"
-    },
-    {
-      "uuid": "6a646c33-5682-5045-82e8-28fcfccafc99",
-      "category": "statistics",
-      "name": "Hungary Statistics Agent",
-      "description": "End-to-end Statistics workflow for Hungary. Intakes source data, runs the Statistics skill in order, then validates, reconciles and packages the output for submission. Wraps: KSH OSAP statisztikai kérdőív létrehozása (KSH-ELEKTRA / iFORM).",
-      "skillCount": 1,
-      "stepCount": 4,
-      "file": "agents/statistics.agent.json",
-      "doc": "agents/statistics.agent.md"
-    },
-    {
-      "uuid": "be96a002-5d6d-5a48-adc0-c6fb523f638c",
-      "category": "vat",
-      "name": "Hungary VAT Agent",
-      "description": "End-to-end VAT workflow for Hungary. Intakes source data, runs each of the 4 VAT skills in order, then validates, reconciles and packages the outputs for submission. Wraps: NAV áfabevallás (2565A) XML létrehozása; NAV belföldi összesítő (M-lap / 2565M) XML létrehozása; Összesítő nyilatkozat létrehozása (NAV A60 XML); NAV eÁFA gép-gép (M2M) áfabevallás XML létrehozása.",
-      "skillCount": 4,
-      "stepCount": 7,
-      "file": "agents/vat.agent.json",
-      "doc": "agents/vat.agent.md"
     }
   ]
 }

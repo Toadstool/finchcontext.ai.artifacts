@@ -2,54 +2,14 @@
   "region": "argentina",
   "agents": [
     {
-      "uuid": "401e9e46-2685-594d-8461-0c8d0f02d613",
-      "category": "einvoicing",
-      "name": "Argentina E-Invoicing Agent",
-      "description": "End-to-end E-Invoicing workflow for Argentina. Intakes source data, runs the E-Invoicing skill in order, then validates, reconciles and packages the output for submission. Wraps: Build Factura Electrónica with CAE (ARCA WSFEv1).",
-      "skillCount": 1,
-      "stepCount": 4,
-      "file": "agents/einvoicing.agent.json",
-      "doc": "agents/einvoicing.agent.md"
-    },
-    {
-      "uuid": "d78d02cf-6065-5dc7-a94a-84aa7812dd88",
-      "category": "payroll",
-      "name": "Argentina Payroll Agent",
-      "description": "End-to-end Payroll workflow for Argentina. Intakes source data, runs the Payroll skill in order, then validates, reconciles and packages the output for submission. Wraps: Build Libro de Sueldos Digital (LSD) Import File.",
-      "skillCount": 1,
-      "stepCount": 4,
-      "file": "agents/payroll.agent.json",
-      "doc": "agents/payroll.agent.md"
-    },
-    {
-      "uuid": "caac1090-7d30-5fbc-a68d-015e92a0be7c",
-      "category": "social-security",
-      "name": "Argentina Social Security Agent",
-      "description": "End-to-end Social Security workflow for Argentina. Intakes source data, runs the Social Security skill in order, then validates, reconciles and packages the output for submission. Wraps: Build F.931 / SICOSS Social Security Declaration.",
-      "skillCount": 1,
-      "stepCount": 4,
-      "file": "agents/social-security.agent.json",
-      "doc": "agents/social-security.agent.md"
-    },
-    {
-      "uuid": "291545dd-6b5b-5043-954b-3be9b8f7a104",
-      "category": "tax",
-      "name": "Argentina Tax Agent",
-      "description": "End-to-end Tax workflow for Argentina. Intakes source data, runs the Tax skill in order, then validates, reconciles and packages the output for submission. Wraps: Build SIRE Retenciones/Percepciones File.",
-      "skillCount": 1,
-      "stepCount": 4,
-      "file": "agents/tax.agent.json",
-      "doc": "agents/tax.agent.md"
-    },
-    {
-      "uuid": "ae352c1f-5d40-521b-994c-7629611d8985",
-      "category": "vat",
-      "name": "Argentina VAT Agent",
-      "description": "End-to-end VAT workflow for Argentina. Intakes source data, runs the VAT skill in order, then validates, reconciles and packages the output for submission. Wraps: Build Libro IVA Digital Import Files.",
-      "skillCount": 1,
-      "stepCount": 4,
-      "file": "agents/vat.agent.json",
-      "doc": "agents/vat.agent.md"
+      "uuid": "66135779-3f6e-5289-aaaa-09eda6c9ada0",
+      "process": "end-to-end",
+      "name": "Argentina End-to-End Compliance Agent",
+      "description": "Complex, multi-step End-to-End Compliance process for Argentina: the whole-of-entity compliance calendar — every mandated filing the market requires, run as one coordinated, cross-checked process. Orchestrates 5 skills end to end with intake, cross-filing reconciliation and submission gates.",
+      "skillStepCount": 5,
+      "stepCount": 8,
+      "file": "agents/end-to-end.agent.json",
+      "doc": "agents/end-to-end.agent.md"
     }
   ]
 }

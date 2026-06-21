@@ -1,0 +1,54 @@
+{
+  "schemaVersion": 1,
+  "generatedBy": "FinchContext Regional Agent Builder",
+  "uuid": "622203e2-d955-52b6-b3ad-e16fb7ed1e23",
+  "region": "hungary",
+  "process": "direct-tax-reporting",
+  "name": "Hungary Corporate Tax & Statutory Reporting Agent",
+  "description": "Complex, multi-step Corporate Tax & Statutory Reporting process for Hungary: the annual close — corporate/income-tax returns and withholding, plus statutory financial statements, disclosures and statistics filings. Orchestrates 3 skills end to end with intake, cross-filing reconciliation and submission gates.",
+  "skillStepCount": 3,
+  "steps": [
+    {
+      "order": 1,
+      "type": "custom",
+      "title": "Intake & scope",
+      "instruction": "Collect the source data for the Hungary Corporate Tax & Statutory Reporting cycle (PDFs, CSVs, ledger/payroll exports, JSON). Confirm the legal entity, identifiers (tax / registration numbers) and the period in scope, then confirm which of these outputs are required this cycle: ESEF éves pénzügyi beszámoló (Inline XBRL XHTML) létrehozása; Éves beszámoló benyújtása (OBR e-beszámoló); KSH OSAP statisztikai kérdőív létrehozása (KSH-ELEKTRA / iFORM)."
+    },
+    {
+      "order": 2,
+      "type": "skill",
+      "name": "ESEF éves pénzügyi beszámoló (Inline XBRL XHTML) létrehozása",
+      "skillId": "356dc979-cead-4091-816d-4682d94df53f",
+      "region": "hungary",
+      "description": "Alakítsa át a kibocsátó konszolidált IFRS éves pénzügyi beszámolóját ESEF (European Single Electronic Format) jelentéssé Inline XBRL (iXBRL) formátumban, XHTML-be ágyazva, az MNB-hez (tőkepiaci kibocsátói felügyelet) történő benyújtáshoz és a BÉT csatornákon való közzétételhez — a fő kimutatások részletes (detail) címkézése és a kiegészítő mellékletek blokk-címkézése a 2025-ös IFRS taxonómia szerint, a kiterjesztések (extension) bekötésével (anchoring) és az ESEF beadási szabályok szerinti validálással, LEI-azonosítóval, kidolgozott példával"
+    },
+    {
+      "order": 3,
+      "type": "skill",
+      "name": "Éves beszámoló benyújtása (OBR e-beszámoló)",
+      "skillId": "111d684e-82c6-4c21-acc5-85a0106cbd36",
+      "region": "hungary",
+      "description": "Alakítsa át a társaság éves beszámolóját elektronikus e-beszámoló adattá — mérleg, eredménykimutatás és kiegészítő melléklet —, amelyet az Igazságügyi Minisztérium Online Beszámoló- és Űrlapkitöltő Rendszerén (OBR) keresztül, Cégkapun át nyújtanak be — cégadatok és üzleti év, a mérlegfőösszeg és az eredmény egyezősége, a beszámoló típusa, és egy kidolgozott példa"
+    },
+    {
+      "order": 4,
+      "type": "skill",
+      "name": "KSH OSAP statisztikai kérdőív létrehozása (KSH-ELEKTRA / iFORM)",
+      "skillId": "dd7cf973-2791-41a6-9d49-32e64e89baea",
+      "region": "hungary",
+      "description": "Alakítsa át a vállalkozás adatait (árbevétel, létszám, termelés, árak stb.) kötelező OSAP statisztikai kérdőívvé a KSH-hoz, a KSH-ELEKTRA / iFORM portálon, CSV vagy dataXML formátumban — az adatszolgáltató (statisztikai számjel / adószám), az OSAP-szám és a vonatkozási időszak, a kérdőív mezőkódjaihoz rendelt adatcellák a megadott mértékegységekkel, a beépített összefüggés-ellenőrzések, a nemleges adatszolgáltatás és a helyesbítés kezelésével, kidolgozott példával"
+    },
+    {
+      "order": 5,
+      "type": "custom",
+      "title": "Cross-filing reconciliation",
+      "instruction": "Reconcile shared figures and identifiers across every output produced above so the Corporate Tax & Statutory Reporting filings agree with one another (e.g. invoice totals vs. the VAT return, gross pay vs. social-security bases, ledger vs. statutory accounts). Recompute every derived total — never trust a printed figure. Surface any discrepancy to the user before continuing."
+    },
+    {
+      "order": 6,
+      "type": "custom",
+      "title": "Validate & submit",
+      "instruction": "Run each output through its skill's own validation checklist. For each filing, state the submission channel and statutory deadline, list the pre-submission checks the user must perform in the official portal, and confirm with the user before they file."
+    }
+  ]
+}

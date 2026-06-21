@@ -1,9 +1,10 @@
-# Agent: United Arab Emirates Healthcare Agent
+# Agent: United Arab Emirates Healthcare Data Exchange Agent
 
-End-to-end Healthcare workflow for United Arab Emirates. Intakes source data, runs each of the 3 Healthcare skills in order, then validates, reconciles and packages the outputs for submission. Wraps: إنشاء مطالبة صحية لدبي (eClaimLink) بصيغة XML; إنشاء مطالبة صحية لأبوظبي (شفافية / دائرة الصحة) بصيغة XML; إنشاء الوصفة الطبية الإلكترونية لدبي (eClaimLink) بصيغة XML.
+Complex, multi-step Healthcare Data Exchange process for United Arab Emirates: healthcare transaction processing — claims, eligibility, prescriptions and enrolment in the market's mandated formats. Orchestrates 3 skills end to end with intake, cross-filing reconciliation and submission gates.
 
 **Region:** United Arab Emirates  
-**Category:** Healthcare  
+**Process:** Healthcare Data Exchange  
+**Skill steps:** 3  
 **Agent ID:** `7984ae6b-bd90-5434-9c80-61d535a34efe`
 
 ---
@@ -14,7 +15,7 @@ End-to-end Healthcare workflow for United Arab Emirates. Intakes source data, ru
 
 **Type:** Custom
 
-Collect the source data needed for United Arab Emirates Healthcare (PDFs, CSVs, ledger exports, JSON). Confirm the legal entity, identifiers (tax/registration numbers) and the filing period in scope, and confirm which of the following outputs are required this cycle: إنشاء مطالبة صحية لدبي (eClaimLink) بصيغة XML; إنشاء مطالبة صحية لأبوظبي (شفافية / دائرة الصحة) بصيغة XML; إنشاء الوصفة الطبية الإلكترونية لدبي (eClaimLink) بصيغة XML.
+Collect the source data for the United Arab Emirates Healthcare Data Exchange cycle (PDFs, CSVs, ledger/payroll exports, JSON). Confirm the legal entity, identifiers (tax / registration numbers) and the period in scope, then confirm which of these outputs are required this cycle: إنشاء مطالبة صحية لدبي (eClaimLink) بصيغة XML; إنشاء مطالبة صحية لأبوظبي (شفافية / دائرة الصحة) بصيغة XML; إنشاء الوصفة الطبية الإلكترونية لدبي (eClaimLink) بصيغة XML.
 
 > **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
 
@@ -56,21 +57,21 @@ Collect the source data needed for United Arab Emirates Healthcare (PDFs, CSVs, 
 
 ---
 
-### Step 5: Validate & reconcile
+### Step 5: Cross-filing reconciliation
 
 **Type:** Custom
 
-Run each generated output through its skill's own validation checklist. Reconcile shared figures and identifiers across the outputs (e.g. totals, tax IDs, period) so the Healthcare submissions are mutually consistent. Recompute — do not trust printed totals. Flag anything ambiguous to the user before continuing.
+Reconcile shared figures and identifiers across every output produced above so the Healthcare Data Exchange filings agree with one another (e.g. invoice totals vs. the VAT return, gross pay vs. social-security bases, ledger vs. statutory accounts). Recompute every derived total — never trust a printed figure. Surface any discrepancy to the user before continuing.
 
 > **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
 
 ---
 
-### Step 6: Package & submit
+### Step 6: Validate & submit
 
 **Type:** Custom
 
-Assemble the validated Healthcare output(s) for United Arab Emirates. State the submission channel and statutory deadline for each, list any pre-submission checks the user must perform in the official portal, and confirm with the user before they file.
+Run each output through its skill's own validation checklist. For each filing, state the submission channel and statutory deadline, list the pre-submission checks the user must perform in the official portal, and confirm with the user before they file.
 
 ---
 

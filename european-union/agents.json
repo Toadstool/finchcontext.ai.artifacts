@@ -2,94 +2,34 @@
   "region": "european-union",
   "agents": [
     {
-      "uuid": "2bfc5d55-64d6-5478-ad6f-18593832bc02",
-      "category": "customs",
-      "name": "European Union Customs Agent",
-      "description": "End-to-end Customs workflow for European Union. Intakes source data, runs the Customs skill in order, then validates, reconciles and packages the output for submission. Wraps: Build CBAM Quarterly Report (Transitional Registry XML).",
-      "skillCount": 1,
-      "stepCount": 4,
-      "file": "agents/customs.agent.json",
-      "doc": "agents/customs.agent.md"
-    },
-    {
-      "uuid": "3874d388-6399-5b8f-9f74-37c02e287e2a",
-      "category": "data-protection",
-      "name": "European Union Data Protection Agent",
-      "description": "End-to-end Data Protection workflow for European Union. Intakes source data, runs each of the 4 Data Protection skills in order, then validates, reconciles and packages the outputs for submission. Wraps: Build a Personal Data Inventory / Data Map; Build a Data Protection Impact Assessment (DPIA); Build a GDPR Personal Data Breach Notification; Build a Records of Processing Activities (ROPA) Register.",
-      "skillCount": 4,
-      "stepCount": 7,
-      "file": "agents/data-protection.agent.json",
-      "doc": "agents/data-protection.agent.md"
-    },
-    {
-      "uuid": "81cc18fe-c63f-54e4-83e3-2fd73324e648",
-      "category": "einvoicing",
-      "name": "European Union E-Invoicing Agent",
-      "description": "End-to-end E-Invoicing workflow for European Union. Intakes source data, runs the E-Invoicing skill in order, then validates, reconciles and packages the output for submission. Wraps: Build EN 16931 / Peppol BIS Billing 3.0 e-Invoice (UBL).",
-      "skillCount": 1,
-      "stepCount": 4,
-      "file": "agents/einvoicing.agent.json",
-      "doc": "agents/einvoicing.agent.md"
-    },
-    {
-      "uuid": "746b7c30-4a1e-5f18-b6b7-d1a252cddcfa",
-      "category": "financial-reporting",
-      "name": "European Union Financial Reporting Agent",
-      "description": "End-to-end Financial Reporting workflow for European Union. Intakes source data, runs the Financial Reporting skill in order, then validates, reconciles and packages the output for submission. Wraps: Build ESEF Annual Financial Report (Inline XBRL).",
-      "skillCount": 1,
-      "stepCount": 4,
-      "file": "agents/financial-reporting.agent.json",
-      "doc": "agents/financial-reporting.agent.md"
-    },
-    {
-      "uuid": "35dc335f-0b55-5b95-ba0e-1eb1acb0196d",
-      "category": "insurance",
-      "name": "European Union Insurance Agent",
-      "description": "End-to-end Insurance workflow for European Union. Intakes source data, runs each of the 2 Insurance skills in order, then validates, reconciles and packages the outputs for submission. Wraps: Tag an IFRS 17 Insurance Disclosure (ESEF Inline XBRL); Build a Solvency II QRT (EIOPA XBRL Instance).",
-      "skillCount": 2,
-      "stepCount": 5,
-      "file": "agents/insurance.agent.json",
-      "doc": "agents/insurance.agent.md"
-    },
-    {
-      "uuid": "b1dd18a5-b4cc-5856-b2a1-d9379d184384",
-      "category": "regulatory",
-      "name": "European Union Regulatory Reporting Agent",
-      "description": "End-to-end Regulatory Reporting workflow for European Union. Intakes source data, runs each of the 3 Regulatory Reporting skills in order, then validates, reconciles and packages the outputs for submission. Wraps: Build an EBA COREP / FINREP Return (DPM XBRL); Build an EMIR REFIT Derivative Report (ISO 20022); Build a MiFIR Transaction Report (ESMA ISO 20022).",
-      "skillCount": 3,
+      "uuid": "3b2a4cc5-9b99-52ce-98c8-ef473f1d31aa",
+      "process": "indirect-tax",
+      "name": "European Union Indirect Tax & E-Invoicing Agent",
+      "description": "Complex, multi-step Indirect Tax & E-Invoicing process for European Union: the recurring indirect-tax cycle — issue/convert structured e-invoices, build the VAT/sales-tax return and control statements, and file the related customs / trade-statistics declarations. Orchestrates 3 skills end to end with intake, cross-filing reconciliation and submission gates.",
+      "skillStepCount": 3,
       "stepCount": 6,
-      "file": "agents/regulatory.agent.json",
-      "doc": "agents/regulatory.agent.md"
+      "file": "agents/indirect-tax.agent.json",
+      "doc": "agents/indirect-tax.agent.md"
     },
     {
-      "uuid": "63153c51-f87f-5871-a683-d0b24a0c6340",
-      "category": "sustainability",
-      "name": "European Union Sustainability Agent",
-      "description": "End-to-end Sustainability workflow for European Union. Intakes source data, runs the Sustainability skill in order, then validates, reconciles and packages the output for submission. Wraps: Build CSRD / ESRS Sustainability Statement (Digital XBRL Tagging).",
-      "skillCount": 1,
-      "stepCount": 4,
-      "file": "agents/sustainability.agent.json",
-      "doc": "agents/sustainability.agent.md"
+      "uuid": "8885943a-7b54-596d-9311-0f107060fc0f",
+      "process": "direct-tax-reporting",
+      "name": "European Union Corporate Tax & Statutory Reporting Agent",
+      "description": "Complex, multi-step Corporate Tax & Statutory Reporting process for European Union: the annual close — corporate/income-tax returns and withholding, plus statutory financial statements, disclosures and statistics filings. Orchestrates 7 skills end to end with intake, cross-filing reconciliation and submission gates.",
+      "skillStepCount": 7,
+      "stepCount": 10,
+      "file": "agents/direct-tax-reporting.agent.json",
+      "doc": "agents/direct-tax-reporting.agent.md"
     },
     {
-      "uuid": "3069910d-bd1a-503e-a503-932e8d0630b1",
-      "category": "tax",
-      "name": "European Union Tax Agent",
-      "description": "End-to-end Tax workflow for European Union. Intakes source data, runs each of the 3 Tax skills in order, then validates, reconciles and packages the outputs for submission. Wraps: Build Country-by-Country Report (CbCR / DAC4, XML); Build DAC6 / MDR Cross-Border Arrangement Disclosure (XML); Build DAC7 / DPI Digital Platform Operator Report (XML).",
-      "skillCount": 3,
-      "stepCount": 6,
-      "file": "agents/tax.agent.json",
-      "doc": "agents/tax.agent.md"
-    },
-    {
-      "uuid": "b8ded754-258d-5863-91da-3a61ff846818",
-      "category": "vat",
-      "name": "European Union VAT Agent",
-      "description": "End-to-end VAT workflow for European Union. Intakes source data, runs the VAT skill in order, then validates, reconciles and packages the output for submission. Wraps: Build VAT One Stop Shop (Union scheme) Return.",
-      "skillCount": 1,
-      "stepCount": 4,
-      "file": "agents/vat.agent.json",
-      "doc": "agents/vat.agent.md"
+      "uuid": "1d9dbdad-c462-5cfa-80ad-ec835605e31d",
+      "process": "risk-compliance-legal",
+      "name": "European Union Risk, Compliance & Legal Agent",
+      "description": "Complex, multi-step Risk, Compliance & Legal process for European Union: the risk & integrity workflow — AML/sanctions and regulatory reporting, beneficial-ownership and information-exchange filings, and legal / e-discovery production. Orchestrates 7 skills end to end with intake, cross-filing reconciliation and submission gates.",
+      "skillStepCount": 7,
+      "stepCount": 10,
+      "file": "agents/risk-compliance-legal.agent.json",
+      "doc": "agents/risk-compliance-legal.agent.md"
     }
   ]
 }

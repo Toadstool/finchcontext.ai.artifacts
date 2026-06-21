@@ -2,34 +2,14 @@
   "region": "netherlands",
   "agents": [
     {
-      "uuid": "736eeaf1-b4b0-54d5-8e38-15ad1bbc696e",
-      "category": "payroll",
-      "name": "Netherlands Payroll Agent",
-      "description": "End-to-end Payroll workflow for Netherlands. Intakes source data, runs the Payroll skill in order, then validates, reconciles and packages the output for submission. Wraps: Build the Loonaangifte Payroll Declaration.",
-      "skillCount": 1,
-      "stepCount": 4,
-      "file": "agents/payroll.agent.json",
-      "doc": "agents/payroll.agent.md"
-    },
-    {
-      "uuid": "2e78162c-f91c-56e3-8ea1-d6dddec2f0e0",
-      "category": "tax-optimization",
-      "name": "Netherlands Tax Optimization Agent",
-      "description": "End-to-end Tax Optimization workflow for Netherlands. Intakes source data, runs the Tax Optimization skill in order, then validates, reconciles and packages the output for submission. Wraps: Build a Netherlands Personal Tax-Optimization Plan (JSON).",
-      "skillCount": 1,
-      "stepCount": 4,
-      "file": "agents/tax-optimization.agent.json",
-      "doc": "agents/tax-optimization.agent.md"
-    },
-    {
-      "uuid": "38ab256b-9453-56bd-bffd-2aacad85eba7",
-      "category": "vat",
-      "name": "Netherlands VAT Agent",
-      "description": "End-to-end VAT workflow for Netherlands. Intakes source data, runs the VAT skill in order, then validates, reconciles and packages the output for submission. Wraps: Build the Dutch VAT Return (BTW-aangifte).",
-      "skillCount": 1,
-      "stepCount": 4,
-      "file": "agents/vat.agent.json",
-      "doc": "agents/vat.agent.md"
+      "uuid": "a2bbf662-564b-5d26-b9ba-042ad8ca39c3",
+      "process": "end-to-end",
+      "name": "Netherlands End-to-End Compliance Agent",
+      "description": "Complex, multi-step End-to-End Compliance process for Netherlands: the whole-of-entity compliance calendar — every mandated filing the market requires, run as one coordinated, cross-checked process. Orchestrates 3 skills end to end with intake, cross-filing reconciliation and submission gates.",
+      "skillStepCount": 3,
+      "stepCount": 6,
+      "file": "agents/end-to-end.agent.json",
+      "doc": "agents/end-to-end.agent.md"
     }
   ]
 }

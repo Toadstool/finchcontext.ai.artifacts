@@ -2,44 +2,14 @@
   "region": "global",
   "agents": [
     {
-      "uuid": "2e9bbeea-d30b-5bde-b8f1-aea07324f351",
-      "category": "banking",
-      "name": "Global Banking Agent",
-      "description": "End-to-end Banking workflow for Global. Intakes source data, runs each of the 2 Banking skills in order, then validates, reconciles and packages the outputs for submission. Wraps: Parse a camt.053 Bank Statement into Reconciliation Data; Parse an MT940 Statement into Reconciliation Data.",
-      "skillCount": 2,
-      "stepCount": 5,
-      "file": "agents/banking.agent.json",
-      "doc": "agents/banking.agent.md"
-    },
-    {
-      "uuid": "81b50489-f3ab-5ca2-9d6f-8aeb60fee210",
-      "category": "customs",
-      "name": "Global Customs Agent",
-      "description": "End-to-end Customs workflow for Global. Intakes source data, runs the Customs skill in order, then validates, reconciles and packages the output for submission. Wraps: Build a Customs SAD / Single-Window Declaration Dataset.",
-      "skillCount": 1,
-      "stepCount": 4,
-      "file": "agents/customs.agent.json",
-      "doc": "agents/customs.agent.md"
-    },
-    {
-      "uuid": "d1e14712-153c-5d40-b7f7-9a17c0457dce",
-      "category": "payments",
-      "name": "Global Payments Agent",
-      "description": "End-to-end Payments workflow for Global. Intakes source data, runs each of the 2 Payments skills in order, then validates, reconciles and packages the outputs for submission. Wraps: Build an ISO 20022 pain.001 Credit Transfer XML; Build a SEPA Direct Debit pain.008 XML.",
-      "skillCount": 2,
-      "stepCount": 5,
-      "file": "agents/payments.agent.json",
-      "doc": "agents/payments.agent.md"
-    },
-    {
-      "uuid": "3ab94855-fe0d-5e57-aaf5-6b08d6feb857",
-      "category": "tax",
-      "name": "Global Tax Agent",
-      "description": "End-to-end Tax workflow for Global. Intakes source data, runs each of the 2 Tax skills in order, then validates, reconciles and packages the outputs for submission. Wraps: Build a CRS Report XML (OECD Schema); Build the Pillar Two GloBE Information Return (GIR).",
-      "skillCount": 2,
-      "stepCount": 5,
-      "file": "agents/tax.agent.json",
-      "doc": "agents/tax.agent.md"
+      "uuid": "a499c334-d5f2-52c1-a448-00732ac054b9",
+      "process": "payments-treasury",
+      "name": "Global Payments & Treasury Agent",
+      "description": "Complex, multi-step Payments & Treasury process for Global: treasury disbursement — building bank-ready payment and collection files in the market's clearing formats. Orchestrates 4 skills end to end with intake, cross-filing reconciliation and submission gates.",
+      "skillStepCount": 4,
+      "stepCount": 7,
+      "file": "agents/payments-treasury.agent.json",
+      "doc": "agents/payments-treasury.agent.md"
     }
   ]
 }

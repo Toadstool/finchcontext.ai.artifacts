@@ -1,0 +1,54 @@
+{
+  "schemaVersion": 1,
+  "generatedBy": "FinchContext Regional Agent Builder",
+  "uuid": "fb7e5570-98e1-5d6b-bcb0-5f4f91311077",
+  "region": "portugal",
+  "process": "end-to-end",
+  "name": "Portugal End-to-End Compliance Agent",
+  "description": "Complex, multi-step End-to-End Compliance process for Portugal: the whole-of-entity compliance calendar — every mandated filing the market requires, run as one coordinated, cross-checked process. Orchestrates 3 skills end to end with intake, cross-filing reconciliation and submission gates.",
+  "skillStepCount": 3,
+  "steps": [
+    {
+      "order": 1,
+      "type": "custom",
+      "title": "Intake & scope",
+      "instruction": "Collect the source data for the Portugal End-to-End Compliance cycle (PDFs, CSVs, ledger/payroll exports, JSON). Confirm the legal entity, identifiers (tax / registration numbers) and the period in scope, then confirm which of these outputs are required this cycle: Build the DMR Monthly Remuneration Declaration; Build the SAF-T (PT) File; Build a Portugal Personal Tax-Optimization Plan (JSON)."
+    },
+    {
+      "order": 2,
+      "type": "skill",
+      "name": "Build the DMR Monthly Remuneration Declaration",
+      "skillId": "8b9c4211-36d4-43ba-b185-5fe13be94231",
+      "region": "portugal",
+      "description": "Convert monthly payroll into the Declaração Mensal de Remunerações (DMR) XML for the AT — entity NIF, per-employee rendimento codes, IRS withholding and sobretaxa, location codes, and reconciliation"
+    },
+    {
+      "order": 3,
+      "type": "skill",
+      "name": "Build the SAF-T (PT) File",
+      "skillId": "bd4effc2-1fe6-4895-918e-8dfed38bf15c",
+      "region": "portugal",
+      "description": "Convert invoicing and accounting data into the Portuguese SAF-T (PT) XML for the AT — Header, MasterFiles, GeneralLedgerEntries and SourceDocuments, ATCUD series codes, document hash chain, and taxonomy codes"
+    },
+    {
+      "order": 4,
+      "type": "skill",
+      "name": "Build a Portugal Personal Tax-Optimization Plan (JSON)",
+      "skillId": "ebabbde7-fe74-4ae7-9a76-1445d89b0776",
+      "region": "portugal",
+      "description": "Convert a Portuguese taxpayer’s income and asset profile into a prioritized tax-optimization plan (JSON) — legal levers (regime simplificado, PPR, IFICI, deduções à coleta) with CIRS basis, estimated saving and deadline."
+    },
+    {
+      "order": 5,
+      "type": "custom",
+      "title": "Cross-filing reconciliation",
+      "instruction": "Reconcile shared figures and identifiers across every output produced above so the End-to-End Compliance filings agree with one another (e.g. invoice totals vs. the VAT return, gross pay vs. social-security bases, ledger vs. statutory accounts). Recompute every derived total — never trust a printed figure. Surface any discrepancy to the user before continuing."
+    },
+    {
+      "order": 6,
+      "type": "custom",
+      "title": "Validate & submit",
+      "instruction": "Run each output through its skill's own validation checklist. For each filing, state the submission channel and statutory deadline, list the pre-submission checks the user must perform in the official portal, and confirm with the user before they file."
+    }
+  ]
+}

@@ -2,54 +2,14 @@
   "region": "south-africa",
   "agents": [
     {
-      "uuid": "eb161d75-08e6-59c9-a291-2e87231cca4f",
-      "category": "aml",
-      "name": "South Africa AML Agent",
-      "description": "End-to-end AML workflow for South Africa. Intakes source data, runs the AML skill in order, then validates, reconciles and packages the output for submission. Wraps: Build a FIC Suspicious Transaction Report (goAML XML).",
-      "skillCount": 1,
-      "stepCount": 4,
-      "file": "agents/aml.agent.json",
-      "doc": "agents/aml.agent.md"
-    },
-    {
-      "uuid": "83eda77a-033e-532d-a5ff-b6514f5e9fe0",
-      "category": "customs",
-      "name": "South Africa Customs Agent",
-      "description": "End-to-end Customs workflow for South Africa. Intakes source data, runs the Customs skill in order, then validates, reconciles and packages the output for submission. Wraps: Build a SARS Customs Declaration (SAD500 / CCD).",
-      "skillCount": 1,
-      "stepCount": 4,
-      "file": "agents/customs.agent.json",
-      "doc": "agents/customs.agent.md"
-    },
-    {
-      "uuid": "61ff1151-99f1-5bc8-91bd-8acb91b00c5e",
-      "category": "payroll",
-      "name": "South Africa Payroll Agent",
-      "description": "End-to-end Payroll workflow for South Africa. Intakes source data, runs each of the 2 Payroll skills in order, then validates, reconciles and packages the outputs for submission. Wraps: Build the Monthly EMP201 Declaration (PAYE / UIF / SDL); Build the EMP501 Reconciliation with IRP5 / IT3(a) Certificates.",
-      "skillCount": 2,
-      "stepCount": 5,
-      "file": "agents/payroll.agent.json",
-      "doc": "agents/payroll.agent.md"
-    },
-    {
-      "uuid": "fc615bba-0b89-565d-acf1-d8f40ae8dfa0",
-      "category": "tax",
-      "name": "South Africa Tax Agent",
-      "description": "End-to-end Tax workflow for South Africa. Intakes source data, runs the Tax skill in order, then validates, reconciles and packages the output for submission. Wraps: Build an ITR14 Company Income Tax Return (SARS eFiling).",
-      "skillCount": 1,
-      "stepCount": 4,
-      "file": "agents/tax.agent.json",
-      "doc": "agents/tax.agent.md"
-    },
-    {
-      "uuid": "119f55c9-79e8-5c80-a535-45c674ebff31",
-      "category": "vat",
-      "name": "South Africa VAT Agent",
-      "description": "End-to-end VAT workflow for South Africa. Intakes source data, runs the VAT skill in order, then validates, reconciles and packages the output for submission. Wraps: Build the VAT201 Return (SARS eFiling).",
-      "skillCount": 1,
-      "stepCount": 4,
-      "file": "agents/vat.agent.json",
-      "doc": "agents/vat.agent.md"
+      "uuid": "98fdcc9c-caa7-5632-84b3-e9102597c6e1",
+      "process": "end-to-end",
+      "name": "South Africa End-to-End Compliance Agent",
+      "description": "Complex, multi-step End-to-End Compliance process for South Africa: the whole-of-entity compliance calendar — every mandated filing the market requires, run as one coordinated, cross-checked process. Orchestrates 6 skills end to end with intake, cross-filing reconciliation and submission gates.",
+      "skillStepCount": 6,
+      "stepCount": 9,
+      "file": "agents/end-to-end.agent.json",
+      "doc": "agents/end-to-end.agent.md"
     }
   ]
 }

@@ -2,204 +2,44 @@
   "region": "us",
   "agents": [
     {
-      "uuid": "09bca415-5b45-55e2-9de7-a0154463f408",
-      "category": "business-tax",
-      "name": "United States Business Tax Agent",
-      "description": "End-to-end Business Tax workflow for United States. Intakes source data, runs each of the 2 Business Tax skills in order, then validates, reconciles and packages the outputs for submission. Wraps: Build IRS Form 1065 E-File (Partnership MeF XML); Build IRS Form 1120 E-File (Business MeF XML).",
-      "skillCount": 2,
-      "stepCount": 5,
-      "file": "agents/business-tax.agent.json",
-      "doc": "agents/business-tax.agent.md"
-    },
-    {
-      "uuid": "75ff2fce-3b11-5fc7-89bb-ea56e6880007",
-      "category": "data-protection",
-      "name": "United States Data Protection Agent",
-      "description": "End-to-end Data Protection workflow for United States. Intakes source data, runs the Data Protection skill in order, then validates, reconciles and packages the output for submission. Wraps: Build a US State-Privacy Consumer-Rights Request Log.",
-      "skillCount": 1,
-      "stepCount": 4,
-      "file": "agents/data-protection.agent.json",
-      "doc": "agents/data-protection.agent.md"
-    },
-    {
-      "uuid": "252e3e29-63ce-51b5-af0a-09556820b1ba",
-      "category": "employment-tax",
-      "name": "United States Employment Tax Agent",
-      "description": "End-to-end Employment Tax workflow for United States. Intakes source data, runs each of the 3 Employment Tax skills in order, then validates, reconciles and packages the outputs for submission. Wraps: Build IRS Form 940 E-File (94x MeF XML); Build IRS Form 941 E-File (94x MeF XML); Build IRS Form 943/944/945 E-File (94x MeF XML).",
-      "skillCount": 3,
-      "stepCount": 6,
-      "file": "agents/employment-tax.agent.json",
-      "doc": "agents/employment-tax.agent.md"
-    },
-    {
-      "uuid": "3d26da6c-3f98-5eb8-aadd-bd6561f6b6e6",
-      "category": "fatca",
-      "name": "United States FATCA Agent",
-      "description": "End-to-end FATCA workflow for United States. Intakes source data, runs the FATCA skill in order, then validates, reconciles and packages the output for submission. Wraps: Build the FATCA Form 8966 XML.",
-      "skillCount": 1,
-      "stepCount": 4,
-      "file": "agents/fatca.agent.json",
-      "doc": "agents/fatca.agent.md"
-    },
-    {
-      "uuid": "1daa035e-1050-50ea-b2fe-0955cc749948",
-      "category": "fincen",
-      "name": "United States FinCEN Agent",
-      "description": "End-to-end FinCEN workflow for United States. Intakes source data, runs each of the 2 FinCEN skills in order, then validates, reconciles and packages the outputs for submission. Wraps: File Beneficial Ownership Information Report (BOIR); Build FBAR Batch E-File (FinCEN 114 XML).",
-      "skillCount": 2,
-      "stepCount": 5,
-      "file": "agents/fincen.agent.json",
-      "doc": "agents/fincen.agent.md"
-    },
-    {
-      "uuid": "5e4f5157-eaf8-5607-a640-5bfcd960a3a2",
-      "category": "foia",
-      "name": "United States FOIA Agent",
-      "description": "End-to-end FOIA workflow for United States. Intakes source data, runs the FOIA skill in order, then validates, reconciles and packages the output for submission. Wraps: FOIA Request Guide.",
-      "skillCount": 1,
-      "stepCount": 4,
-      "file": "agents/foia.agent.json",
-      "doc": "agents/foia.agent.md"
-    },
-    {
-      "uuid": "bc5d281e-666c-5a17-b6ad-406db99cf990",
-      "category": "healthcare-edi",
-      "name": "United States Healthcare EDI Agent",
-      "description": "End-to-end Healthcare EDI workflow for United States. Intakes source data, runs each of the 6 Healthcare EDI skills in order, then validates, reconciles and packages the outputs for submission. Wraps: Build Eligibility Inquiry/Response EDI (X12 270/271); Build Benefit Enrollment EDI (X12 834); Build Health Care Claim EDI (X12 837); Build ACA 1094-C/1095-C E-File (IRS AIR XML); Build E-Prescribing Transaction (NCPDP SCRIPT); Parse Health Care Remittance EDI (X12 835).",
-      "skillCount": 6,
+      "uuid": "0135fb4b-6d41-5485-b385-04913962109a",
+      "process": "payroll-workforce",
+      "name": "United States Payroll & Workforce Compliance Agent",
+      "description": "Complex, multi-step Payroll & Workforce Compliance process for United States: the pay-cycle close — payroll tax returns, social-security / pension contributions and year-end wage statements. Orchestrates 6 skills end to end with intake, cross-filing reconciliation and submission gates.",
+      "skillStepCount": 6,
       "stepCount": 9,
-      "file": "agents/healthcare-edi.agent.json",
-      "doc": "agents/healthcare-edi.agent.md"
+      "file": "agents/payroll-workforce.agent.json",
+      "doc": "agents/payroll-workforce.agent.md"
     },
     {
-      "uuid": "a1e42549-971b-5761-998b-94f9a103e85e",
-      "category": "information-returns",
-      "name": "United States Information Returns Agent",
-      "description": "End-to-end Information Returns workflow for United States. Intakes source data, runs each of the 8 Information Returns skills in order, then validates, reconciles and packages the outputs for submission. Wraps: Build IRS Form 1042-S E-File (IRIS); Build Form 1042-S E-File XML; Build IRS 1099 E-File (IRIS CSV / A2A XML); Build IRS Bulk TIN Matching Request File; Build Combined Federal/State Filing (CF/SF) 1099 CSV; Build IRIS Transmitter Control Code (TCC) Application Worksheet; Build IRS 1099 Correction (IRIS CSV); Migrate Publication 1220 (FIRE) File to IRIS CSV.",
-      "skillCount": 8,
-      "stepCount": 11,
-      "file": "agents/information-returns.agent.json",
-      "doc": "agents/information-returns.agent.md"
+      "uuid": "c40ae0f4-f027-5e97-85e7-243b64619a69",
+      "process": "direct-tax-reporting",
+      "name": "United States Corporate Tax & Statutory Reporting Agent",
+      "description": "Complex, multi-step Corporate Tax & Statutory Reporting process for United States: the annual close — corporate/income-tax returns and withholding, plus statutory financial statements, disclosures and statistics filings. Orchestrates 13 skills end to end with intake, cross-filing reconciliation and submission gates.",
+      "skillStepCount": 13,
+      "stepCount": 16,
+      "file": "agents/direct-tax-reporting.agent.json",
+      "doc": "agents/direct-tax-reporting.agent.md"
     },
     {
-      "uuid": "90e20a17-79d3-5d39-b193-24ae7b258664",
-      "category": "insurance",
-      "name": "United States Insurance Agent",
-      "description": "End-to-end Insurance workflow for United States. Intakes source data, runs each of the 2 Insurance skills in order, then validates, reconciles and packages the outputs for submission. Wraps: Build an ACORD P&C Data Message (XML); Build a NAIC Statutory Annual Statement Dataset.",
-      "skillCount": 2,
-      "stepCount": 5,
-      "file": "agents/insurance.agent.json",
-      "doc": "agents/insurance.agent.md"
+      "uuid": "fa1a16fd-95ea-5c9b-9c7a-c6e32c53a5ea",
+      "process": "risk-compliance-legal",
+      "name": "United States Risk, Compliance & Legal Agent",
+      "description": "Complex, multi-step Risk, Compliance & Legal process for United States: the risk & integrity workflow — AML/sanctions and regulatory reporting, beneficial-ownership and information-exchange filings, and legal / e-discovery production. Orchestrates 41 skills end to end with intake, cross-filing reconciliation and submission gates.",
+      "skillStepCount": 41,
+      "stepCount": 44,
+      "file": "agents/risk-compliance-legal.agent.json",
+      "doc": "agents/risk-compliance-legal.agent.md"
     },
     {
-      "uuid": "ad89a061-cfef-5bf3-b81d-5cbee74492b3",
-      "category": "legal-billing",
-      "name": "United States Legal Billing Agent",
-      "description": "End-to-end Legal Billing workflow for United States. Intakes source data, runs each of the 3 Legal Billing skills in order, then validates, reconciles and packages the outputs for submission. Wraps: Build a Legal Spend Analytics Summary; Build a Phased Matter Budget (UTBMS); Build an Outside-Counsel-Guidelines Billing Exception Report.",
-      "skillCount": 3,
-      "stepCount": 6,
-      "file": "agents/legal-billing.agent.json",
-      "doc": "agents/legal-billing.agent.md"
-    },
-    {
-      "uuid": "9cc16309-7986-5f22-baac-73f8b4fa9160",
-      "category": "legal-corporate",
-      "name": "United States Legal Corporate Agent",
-      "description": "End-to-end Legal Corporate workflow for United States. Intakes source data, runs each of the 5 Legal Corporate skills in order, then validates, reconciles and packages the outputs for submission. Wraps: Build a Contract Abstract (Metadata Summary); Build a Playbook-Based Contract Review Issues List; Build M&A Disclosure Schedules; Build an M&A Due Diligence Index & Red-Flag List; Build a Contract Obligation & Milestone Register.",
-      "skillCount": 5,
-      "stepCount": 8,
-      "file": "agents/legal-corporate.agent.json",
-      "doc": "agents/legal-corporate.agent.md"
-    },
-    {
-      "uuid": "1ca76076-d80c-549f-81ae-ce1e47e4bbdf",
-      "category": "legal-disputes",
-      "name": "United States Legal Disputes Agent",
-      "description": "End-to-end Legal Disputes workflow for United States. Intakes source data, runs each of the 7 Legal Disputes skills in order, then validates, reconciles and packages the outputs for submission. Wraps: Build an Early Data Assessment (EDA) Report; Build a Witness Interview Memo (Upjohn); Build an Investigation Chronology / Timeline; Build an Internal Investigation Plan & Scoping Memo; Build a Regulatory RFI / Request Response Tracker; Build an HSR Second Request Compliance Tracker; Build a Subpoena / Third-Party Request Response Index.",
-      "skillCount": 7,
-      "stepCount": 10,
-      "file": "agents/legal-disputes.agent.json",
-      "doc": "agents/legal-disputes.agent.md"
-    },
-    {
-      "uuid": "7fc9d45f-c7e7-5523-928b-4fd1f8486389",
-      "category": "legal-ediscovery",
-      "name": "United States Legal e-Discovery Agent",
-      "description": "End-to-end Legal e-Discovery workflow for United States. Intakes source data, runs each of the 17 Legal e-Discovery skills in order, then validates, reconciles and packages the outputs for submission. Wraps: Build Concordance/Relativity Load File (DAT + OPT); Build Custodian ESI Source Map; Build EDRM XML Load File (Interchange Package); Build FRCP 26(f) ESI Protocol; Build Legal Hold Compliance Report; Build Legal E-Billing File (LEDES 1998B); Build Legal Hold Notice Schema; Build Cross-Border Privacy Review Log; Build Privilege Log; Build Production QC Report; Build Production Transmittal Letter; Build Redaction Instruction Set; Build TAR Validation Report; Detect PII / PHI in a Document Corpus; Generate Bates Number Plan; Generate Litigation Hold Notice; Generate Document Review Coding Protocol.",
-      "skillCount": 17,
-      "stepCount": 20,
-      "file": "agents/legal-ediscovery.agent.json",
-      "doc": "agents/legal-ediscovery.agent.md"
-    },
-    {
-      "uuid": "63cd1bcd-bce1-5a86-af3a-347e51724873",
-      "category": "legal-ops",
-      "name": "United States Legal Ops Agent",
-      "description": "End-to-end Legal Ops workflow for United States. Intakes source data, runs each of the 2 Legal Ops skills in order, then validates, reconciles and packages the outputs for submission. Wraps: Build a Matter Intake & Conflicts-Triage Record; Build a Matter Status / Reporting Dataset.",
-      "skillCount": 2,
-      "stepCount": 5,
-      "file": "agents/legal-ops.agent.json",
-      "doc": "agents/legal-ops.agent.md"
-    },
-    {
-      "uuid": "d2be4d57-0be2-5c06-a349-d051e356d84e",
-      "category": "payments",
-      "name": "United States Payments Agent",
-      "description": "End-to-end Payments workflow for United States. Intakes source data, runs the Payments skill in order, then validates, reconciles and packages the output for submission. Wraps: Build a NACHA ACH Payment File.",
-      "skillCount": 1,
-      "stepCount": 4,
-      "file": "agents/payments.agent.json",
-      "doc": "agents/payments.agent.md"
-    },
-    {
-      "uuid": "06cd96d9-622e-581b-a6c2-3f4f0cced58c",
-      "category": "payroll",
-      "name": "United States Payroll Agent",
-      "description": "End-to-end Payroll workflow for United States. Intakes source data, runs each of the 3 Payroll skills in order, then validates, reconciles and packages the outputs for submission. Wraps: Build State SUI/SUTA Wage File (ICESA Fixed-Width); Build SSA W-2 EFW2 File (Publication 42-007); File New-Hire Report.",
-      "skillCount": 3,
-      "stepCount": 6,
-      "file": "agents/payroll.agent.json",
-      "doc": "agents/payroll.agent.md"
-    },
-    {
-      "uuid": "4104d5a5-2db1-5d94-b332-96cf66858556",
-      "category": "regulatory",
-      "name": "United States Regulatory Reporting Agent",
-      "description": "End-to-end Regulatory Reporting workflow for United States. Intakes source data, runs the Regulatory Reporting skill in order, then validates, reconciles and packages the output for submission. Wraps: Build an FFIEC Call Report (XBRL).",
-      "skillCount": 1,
-      "stepCount": 4,
-      "file": "agents/regulatory.agent.json",
-      "doc": "agents/regulatory.agent.md"
-    },
-    {
-      "uuid": "3e4a7af6-3387-596b-803f-1c62a4e3c91b",
-      "category": "sales-tax",
-      "name": "United States Sales & Use Tax Agent",
-      "description": "End-to-end Sales & Use Tax workflow for United States. Intakes source data, runs the Sales & Use Tax skill in order, then validates, reconciles and packages the output for submission. Wraps: Build a State Sales & Use Tax Return Dataset.",
-      "skillCount": 1,
-      "stepCount": 4,
-      "file": "agents/sales-tax.agent.json",
-      "doc": "agents/sales-tax.agent.md"
-    },
-    {
-      "uuid": "2fb1b979-3425-5af9-83f0-1f9f090d22a7",
-      "category": "sanctions",
-      "name": "United States Sanctions Agent",
-      "description": "End-to-end Sanctions workflow for United States. Intakes source data, runs the Sanctions skill in order, then validates, reconciles and packages the output for submission. Wraps: Screen Against OFAC SDN / Consolidated Sanctions List.",
-      "skillCount": 1,
-      "stepCount": 4,
-      "file": "agents/sanctions.agent.json",
-      "doc": "agents/sanctions.agent.md"
-    },
-    {
-      "uuid": "7ead4b2b-1e69-5311-8733-d327cf836fe0",
-      "category": "sec",
-      "name": "United States SEC Reporting Agent",
-      "description": "End-to-end SEC Reporting workflow for United States. Intakes source data, runs the SEC Reporting skill in order, then validates, reconciles and packages the output for submission. Wraps: Build SEC EDGAR Inline XBRL (iXBRL).",
-      "skillCount": 1,
-      "stepCount": 4,
-      "file": "agents/sec.agent.json",
-      "doc": "agents/sec.agent.md"
+      "uuid": "90290d78-e963-5b79-9d71-058ed3b03e08",
+      "process": "healthcare",
+      "name": "United States Healthcare Data Exchange Agent",
+      "description": "Complex, multi-step Healthcare Data Exchange process for United States: healthcare transaction processing — claims, eligibility, prescriptions and enrolment in the market's mandated formats. Orchestrates 6 skills end to end with intake, cross-filing reconciliation and submission gates.",
+      "skillStepCount": 6,
+      "stepCount": 9,
+      "file": "agents/healthcare.agent.json",
+      "doc": "agents/healthcare.agent.md"
     }
   ]
 }

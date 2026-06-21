@@ -2,54 +2,14 @@
   "region": "mexico",
   "agents": [
     {
-      "uuid": "e53b9968-4442-57b3-956e-a6db29757015",
-      "category": "accounting",
-      "name": "Mexico Accounting Agent",
-      "description": "End-to-end Accounting workflow for Mexico. Intakes source data, runs the Accounting skill in order, then validates, reconciles and packages the output for submission. Wraps: Construir la Contabilidad Electrónica (Catálogo + Balanza) XML.",
-      "skillCount": 1,
-      "stepCount": 4,
-      "file": "agents/accounting.agent.json",
-      "doc": "agents/accounting.agent.md"
-    },
-    {
-      "uuid": "b7937032-57b1-51fc-a578-b2bbaba571a7",
-      "category": "einvoicing",
-      "name": "Mexico E-Invoicing Agent",
-      "description": "End-to-end E-Invoicing workflow for Mexico. Intakes source data, runs each of the 2 E-Invoicing skills in order, then validates, reconciles and packages the outputs for submission. Wraps: Generar CFDI 4.0 (Comprobante) timbrado por un PAC; Generar CFDI de Retenciones e información de pagos XML.",
-      "skillCount": 2,
-      "stepCount": 5,
-      "file": "agents/einvoicing.agent.json",
-      "doc": "agents/einvoicing.agent.md"
-    },
-    {
-      "uuid": "0c9c2847-3756-5fdb-a8bb-5b0ee1fc8db5",
-      "category": "logistics",
-      "name": "Mexico Logistics Agent",
-      "description": "End-to-end Logistics workflow for Mexico. Intakes source data, runs the Logistics skill in order, then validates, reconciles and packages the output for submission. Wraps: Generar CFDI con complemento Carta Porte 3.1.",
-      "skillCount": 1,
-      "stepCount": 4,
-      "file": "agents/logistics.agent.json",
-      "doc": "agents/logistics.agent.md"
-    },
-    {
-      "uuid": "1e5393a7-c4f8-5874-b8b3-364d79d25c77",
-      "category": "payroll",
-      "name": "Mexico Payroll Agent",
-      "description": "End-to-end Payroll workflow for Mexico. Intakes source data, runs the Payroll skill in order, then validates, reconciles and packages the output for submission. Wraps: Generar CFDI de Nómina (complemento Nómina 1.2).",
-      "skillCount": 1,
-      "stepCount": 4,
-      "file": "agents/payroll.agent.json",
-      "doc": "agents/payroll.agent.md"
-    },
-    {
-      "uuid": "ac494eac-eab4-5922-bc6d-b2f803b30dbf",
-      "category": "vat",
-      "name": "Mexico VAT Agent",
-      "description": "End-to-end VAT workflow for Mexico. Intakes source data, runs the VAT skill in order, then validates, reconciles and packages the output for submission. Wraps: Construir el archivo de lote DIOT (operaciones con terceros).",
-      "skillCount": 1,
-      "stepCount": 4,
-      "file": "agents/vat.agent.json",
-      "doc": "agents/vat.agent.md"
+      "uuid": "bd0bff21-0b53-540b-b4e0-bd77213fb629",
+      "process": "indirect-tax",
+      "name": "Mexico Indirect Tax & E-Invoicing Agent",
+      "description": "Complex, multi-step Indirect Tax & E-Invoicing process for Mexico: the recurring indirect-tax cycle — issue/convert structured e-invoices, build the VAT/sales-tax return and control statements, and file the related customs / trade-statistics declarations. Orchestrates 4 skills end to end with intake, cross-filing reconciliation and submission gates.",
+      "skillStepCount": 4,
+      "stepCount": 7,
+      "file": "agents/indirect-tax.agent.json",
+      "doc": "agents/indirect-tax.agent.md"
     }
   ]
 }

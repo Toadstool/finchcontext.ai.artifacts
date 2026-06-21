@@ -1,0 +1,54 @@
+{
+  "schemaVersion": 1,
+  "generatedBy": "FinchContext Regional Agent Builder",
+  "uuid": "519f8298-a428-5e2f-afec-9e65798f8414",
+  "region": "belgium",
+  "process": "indirect-tax",
+  "name": "Belgium Indirect Tax & E-Invoicing Agent",
+  "description": "Complex, multi-step Indirect Tax & E-Invoicing process for Belgium: the recurring indirect-tax cycle — issue/convert structured e-invoices, build the VAT/sales-tax return and control statements, and file the related customs / trade-statistics declarations. Orchestrates 3 skills end to end with intake, cross-filing reconciliation and submission gates.",
+  "skillStepCount": 3,
+  "steps": [
+    {
+      "order": 1,
+      "type": "custom",
+      "title": "Intake & scope",
+      "instruction": "Collect the source data for the Belgium Indirect Tax & E-Invoicing cycle (PDFs, CSVs, ledger/payroll exports, JSON). Confirm the legal entity, identifiers (tax / registration numbers) and the period in scope, then confirm which of these outputs are required this cycle: Build a Belgian Peppol BIS B2B E-Invoice; Build the Annual Client Listing XML; File the Periodic VAT Return via Intervat."
+    },
+    {
+      "order": 2,
+      "type": "skill",
+      "name": "Build a Belgian Peppol BIS B2B E-Invoice",
+      "skillId": "d493d2b4-4c5e-46a2-8c11-a645631309f3",
+      "region": "belgium",
+      "description": "Convert invoice data into a Peppol BIS Billing 3.0 (EN 16931) UBL Invoice for Belgium's mandatory 2026 B2B regime — CBE/KBO 0208 endpoint, BE VAT category codes, +++/+++ structured communication, Hermes fallback"
+    },
+    {
+      "order": 3,
+      "type": "skill",
+      "name": "Build the Annual Client Listing XML",
+      "skillId": "2283b2c8-f10e-4a1d-97b7-50edd87a7e79",
+      "region": "belgium",
+      "description": "Convert customer revenue data into the Belgian annual VAT client-listing XML for Intervat (ClientListingConsignment) — declarant header, one Client per VAT-registered customer over EUR 250 turnover with turnover and VAT, plus nil and replacement listings, due 31 March"
+    },
+    {
+      "order": 4,
+      "type": "skill",
+      "name": "File the Periodic VAT Return via Intervat",
+      "skillId": "02fa7c68-1526-4ebf-b94f-cdf75745da55",
+      "region": "belgium",
+      "description": "Convert a VAT ledger into the Belgian periodic VAT-return XML for Intervat (FOD Financien / SPF Finances) — declarant, monthly/quarterly period, and each total mapped to its official grid (00-03, 44-49, 54-59, 81-91) with the payable grid 71 / refundable grid 72 balance"
+    },
+    {
+      "order": 5,
+      "type": "custom",
+      "title": "Cross-filing reconciliation",
+      "instruction": "Reconcile shared figures and identifiers across every output produced above so the Indirect Tax & E-Invoicing filings agree with one another (e.g. invoice totals vs. the VAT return, gross pay vs. social-security bases, ledger vs. statutory accounts). Recompute every derived total — never trust a printed figure. Surface any discrepancy to the user before continuing."
+    },
+    {
+      "order": 6,
+      "type": "custom",
+      "title": "Validate & submit",
+      "instruction": "Run each output through its skill's own validation checklist. For each filing, state the submission channel and statutory deadline, list the pre-submission checks the user must perform in the official portal, and confirm with the user before they file."
+    }
+  ]
+}

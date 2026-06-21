@@ -2,74 +2,24 @@
   "region": "italy",
   "agents": [
     {
-      "uuid": "73db345d-2e68-5b8a-b7fa-581d0ccc5a48",
-      "category": "einvoicing",
-      "name": "Italy E-Invoicing Agent",
-      "description": "End-to-end E-Invoicing workflow for Italy. Intakes source data, runs each of the 2 E-Invoicing skills in order, then validates, reconciles and packages the outputs for submission. Wraps: Generate Cross-Border SdI XML (TD17 / TD18 / TD19); Generate FatturaPA Electronic Invoice XML (SdI).",
-      "skillCount": 2,
-      "stepCount": 5,
-      "file": "agents/einvoicing.agent.json",
-      "doc": "agents/einvoicing.agent.md"
+      "uuid": "993036ee-7d39-5159-8778-46d8e39acbc0",
+      "process": "indirect-tax",
+      "name": "Italy Indirect Tax & E-Invoicing Agent",
+      "description": "Complex, multi-step Indirect Tax & E-Invoicing process for Italy: the recurring indirect-tax cycle — issue/convert structured e-invoices, build the VAT/sales-tax return and control statements, and file the related customs / trade-statistics declarations. Orchestrates 4 skills end to end with intake, cross-filing reconciliation and submission gates.",
+      "skillStepCount": 4,
+      "stepCount": 7,
+      "file": "agents/indirect-tax.agent.json",
+      "doc": "agents/indirect-tax.agent.md"
     },
     {
-      "uuid": "96411e87-135d-541e-8ede-1cb503c8fe70",
-      "category": "financial-statements",
-      "name": "Italy Financial Statements Agent",
-      "description": "End-to-end Financial Statements workflow for Italy. Intakes source data, runs the Financial Statements skill in order, then validates, reconciles and packages the output for submission. Wraps: Build Bilancio d'Esercizio XBRL (Registro delle Imprese).",
-      "skillCount": 1,
-      "stepCount": 4,
-      "file": "agents/financial-statements.agent.json",
-      "doc": "agents/financial-statements.agent.md"
-    },
-    {
-      "uuid": "8c2b01bc-1370-5bf5-81ce-e80c70822aae",
-      "category": "financial-tax",
-      "name": "Italy Financial Transaction Tax Agent",
-      "description": "End-to-end Financial Transaction Tax workflow for Italy. Intakes source data, runs the Financial Transaction Tax skill in order, then validates, reconciles and packages the output for submission. Wraps: Build the Italian FTT (Tobin Tax) Declaration.",
-      "skillCount": 1,
-      "stepCount": 4,
-      "file": "agents/financial-tax.agent.json",
-      "doc": "agents/financial-tax.agent.md"
-    },
-    {
-      "uuid": "330b751e-fe55-596e-a7dc-3ebeda43b159",
-      "category": "payroll",
-      "name": "Italy Payroll Agent",
-      "description": "End-to-end Payroll workflow for Italy. Intakes source data, runs the Payroll skill in order, then validates, reconciles and packages the output for submission. Wraps: Build UniEmens XML (Denuncia Individuale/Aziendale — INPS).",
-      "skillCount": 1,
-      "stepCount": 4,
-      "file": "agents/payroll.agent.json",
-      "doc": "agents/payroll.agent.md"
-    },
-    {
-      "uuid": "35863cc9-9d29-52d9-ae24-6350635f0936",
-      "category": "tax",
-      "name": "Italy Tax Agent",
-      "description": "End-to-end Tax workflow for Italy. Intakes source data, runs the Tax skill in order, then validates, reconciles and packages the output for submission. Wraps: Build F24 Delega di Pagamento (Telematico).",
-      "skillCount": 1,
-      "stepCount": 4,
-      "file": "agents/tax.agent.json",
-      "doc": "agents/tax.agent.md"
-    },
-    {
-      "uuid": "a275ef09-fb47-5d73-b3d8-ebb439afa5a7",
-      "category": "tax-optimization",
-      "name": "Italy Tax Optimization Agent",
-      "description": "End-to-end Tax Optimization workflow for Italy. Intakes source data, runs the Tax Optimization skill in order, then validates, reconciles and packages the output for submission. Wraps: Build an Italy Personal Tax-Optimization Plan (JSON).",
-      "skillCount": 1,
-      "stepCount": 4,
-      "file": "agents/tax-optimization.agent.json",
-      "doc": "agents/tax-optimization.agent.md"
-    },
-    {
-      "uuid": "5a5a3753-6b0f-5e2b-8888-4a8aedd69403",
-      "category": "vat",
-      "name": "Italy VAT Agent",
-      "description": "End-to-end VAT workflow for Italy. Intakes source data, runs each of the 2 VAT skills in order, then validates, reconciles and packages the outputs for submission. Wraps: Build INTRASTAT Elenchi Riepilogativi (INTRA-1 / INTRA-2); Build LIPE — Comunicazione Liquidazioni Periodiche IVA XML.",
-      "skillCount": 2,
-      "stepCount": 5,
-      "file": "agents/vat.agent.json",
-      "doc": "agents/vat.agent.md"
+      "uuid": "14abda8c-0564-5711-a2ad-bd29728d137d",
+      "process": "direct-tax-reporting",
+      "name": "Italy Corporate Tax & Statutory Reporting Agent",
+      "description": "Complex, multi-step Corporate Tax & Statutory Reporting process for Italy: the annual close — corporate/income-tax returns and withholding, plus statutory financial statements, disclosures and statistics filings. Orchestrates 4 skills end to end with intake, cross-filing reconciliation and submission gates.",
+      "skillStepCount": 4,
+      "stepCount": 7,
+      "file": "agents/direct-tax-reporting.agent.json",
+      "doc": "agents/direct-tax-reporting.agent.md"
     }
   ]
 }

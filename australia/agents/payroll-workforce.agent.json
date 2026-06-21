@@ -1,0 +1,54 @@
+{
+  "schemaVersion": 1,
+  "generatedBy": "FinchContext Regional Agent Builder",
+  "uuid": "ca2b2692-c6e9-5c72-8792-99bffa936a80",
+  "region": "australia",
+  "process": "payroll-workforce",
+  "name": "Australia Payroll & Workforce Compliance Agent",
+  "description": "Complex, multi-step Payroll & Workforce Compliance process for Australia: the pay-cycle close — payroll tax returns, social-security / pension contributions and year-end wage statements. Orchestrates 3 skills end to end with intake, cross-filing reconciliation and submission gates.",
+  "skillStepCount": 3,
+  "steps": [
+    {
+      "order": 1,
+      "type": "custom",
+      "title": "Intake & scope",
+      "instruction": "Collect the source data for the Australia Payroll & Workforce Compliance cycle (PDFs, CSVs, ledger/payroll exports, JSON). Confirm the legal entity, identifiers (tax / registration numbers) and the period in scope, then confirm which of these outputs are required this cycle: Build Single Touch Payroll (STP) Phase 2 Pay Event; Build the TFN Declaration Report; Build a SuperStream Contribution Message."
+    },
+    {
+      "order": 2,
+      "type": "skill",
+      "name": "Build Single Touch Payroll (STP) Phase 2 Pay Event",
+      "skillId": "247d75cf-f55c-446d-85b7-4723e96160a8",
+      "region": "australia",
+      "description": "Convert a pay run into a Single Touch Payroll Phase 2 pay event reported to the ATO via SBR2 — YTD gross with the STP2 disaggregation of gross, PAYG withholding and super, keyed by ABN/WPN, BMS ID and payee TFN"
+    },
+    {
+      "order": 3,
+      "type": "skill",
+      "name": "Build the TFN Declaration Report",
+      "skillId": "108c754b-d3b6-42b7-a0f9-8da2fc3d8528",
+      "region": "australia",
+      "description": "Convert new-employee TFN declaration data into the ATO electronic TFN declaration report XML — payee TFN/exemption codes, residency status, tax-free threshold, STSL debt, and basis of payment, aligned with STP Phase 2"
+    },
+    {
+      "order": 4,
+      "type": "skill",
+      "name": "Build a SuperStream Contribution Message",
+      "skillId": "a46c691b-c6b3-4d68-9509-a1f58376f9e6",
+      "region": "australia",
+      "description": "Convert employer superannuation-guarantee and other contributions into the SuperStream contribution data message (SBR/ISO 20022-based MIG) sent with the matching payment to APRA funds (USI) and SMSFs (ABN+ESA) via a clearing house, linked by the Payment Reference Number"
+    },
+    {
+      "order": 5,
+      "type": "custom",
+      "title": "Cross-filing reconciliation",
+      "instruction": "Reconcile shared figures and identifiers across every output produced above so the Payroll & Workforce Compliance filings agree with one another (e.g. invoice totals vs. the VAT return, gross pay vs. social-security bases, ledger vs. statutory accounts). Recompute every derived total — never trust a printed figure. Surface any discrepancy to the user before continuing."
+    },
+    {
+      "order": 6,
+      "type": "custom",
+      "title": "Validate & submit",
+      "instruction": "Run each output through its skill's own validation checklist. For each filing, state the submission channel and statutory deadline, list the pre-submission checks the user must perform in the official portal, and confirm with the user before they file."
+    }
+  ]
+}

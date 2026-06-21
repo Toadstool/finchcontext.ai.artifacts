@@ -2,44 +2,14 @@
   "region": "korea",
   "agents": [
     {
-      "uuid": "5b83e5c8-021a-5339-96c5-2d8f1d3f7430",
-      "category": "einvoicing",
-      "name": "South Korea E-Invoicing Agent",
-      "description": "End-to-end E-Invoicing workflow for South Korea. Intakes source data, runs the E-Invoicing skill in order, then validates, reconciles and packages the output for submission. Wraps: Build Korean Electronic Tax Invoice (전자세금계산서) XML.",
-      "skillCount": 1,
-      "stepCount": 4,
-      "file": "agents/einvoicing.agent.json",
-      "doc": "agents/einvoicing.agent.md"
-    },
-    {
-      "uuid": "b1662321-a61e-53f9-a847-a0dd2f648a7e",
-      "category": "payroll",
-      "name": "South Korea Payroll Agent",
-      "description": "End-to-end Payroll workflow for South Korea. Intakes source data, runs the Payroll skill in order, then validates, reconciles and packages the output for submission. Wraps: Build Korean Four Major Social Insurances (4대 사회보험) Report.",
-      "skillCount": 1,
-      "stepCount": 4,
-      "file": "agents/payroll.agent.json",
-      "doc": "agents/payroll.agent.md"
-    },
-    {
-      "uuid": "5985894c-db62-57f7-800c-33e47a05ef3f",
-      "category": "tax",
-      "name": "South Korea Tax Agent",
-      "description": "End-to-end Tax workflow for South Korea. Intakes source data, runs each of the 2 Tax skills in order, then validates, reconciles and packages the outputs for submission. Wraps: Build Korean Withholding Tax Return (원천징수이행상황신고서); Build Korean Year-End Tax Settlement (연말정산) Dataset.",
-      "skillCount": 2,
-      "stepCount": 5,
-      "file": "agents/tax.agent.json",
-      "doc": "agents/tax.agent.md"
-    },
-    {
-      "uuid": "6b87f91e-a201-53f6-ae64-6f90c7e11a47",
-      "category": "vat",
-      "name": "South Korea VAT Agent",
-      "description": "End-to-end VAT workflow for South Korea. Intakes source data, runs the VAT skill in order, then validates, reconciles and packages the output for submission. Wraps: Build Korean VAT Return (부가가치세 신고서) for HomeTax.",
-      "skillCount": 1,
-      "stepCount": 4,
-      "file": "agents/vat.agent.json",
-      "doc": "agents/vat.agent.md"
+      "uuid": "d4c8db2f-9805-5be0-a2ce-457179b5c5f2",
+      "process": "end-to-end",
+      "name": "South Korea End-to-End Compliance Agent",
+      "description": "Complex, multi-step End-to-End Compliance process for South Korea: the whole-of-entity compliance calendar — every mandated filing the market requires, run as one coordinated, cross-checked process. Orchestrates 5 skills end to end with intake, cross-filing reconciliation and submission gates.",
+      "skillStepCount": 5,
+      "stepCount": 8,
+      "file": "agents/end-to-end.agent.json",
+      "doc": "agents/end-to-end.agent.md"
     }
   ]
 }

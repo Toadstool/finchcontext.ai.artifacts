@@ -2,94 +2,34 @@
   "region": "uae",
   "agents": [
     {
-      "uuid": "949b0b91-29be-55d3-a899-c47f0b3fa8b1",
-      "category": "aml",
-      "name": "United Arab Emirates AML Agent",
-      "description": "End-to-end AML workflow for United Arab Emirates. Intakes source data, runs the AML skill in order, then validates, reconciles and packages the output for submission. Wraps: إنشاء بلاغ المعاملات المشبوهة (STR/SAR) بصيغة goAML.",
-      "skillCount": 1,
-      "stepCount": 4,
-      "file": "agents/aml.agent.json",
-      "doc": "agents/aml.agent.md"
+      "uuid": "ff3ca4b3-0ece-5249-907d-d714b1279697",
+      "process": "indirect-tax",
+      "name": "United Arab Emirates Indirect Tax & E-Invoicing Agent",
+      "description": "Complex, multi-step Indirect Tax & E-Invoicing process for United Arab Emirates: the recurring indirect-tax cycle — issue/convert structured e-invoices, build the VAT/sales-tax return and control statements, and file the related customs / trade-statistics declarations. Orchestrates 3 skills end to end with intake, cross-filing reconciliation and submission gates.",
+      "skillStepCount": 3,
+      "stepCount": 6,
+      "file": "agents/indirect-tax.agent.json",
+      "doc": "agents/indirect-tax.agent.md"
     },
     {
-      "uuid": "ed1688bf-807b-5d51-a439-5ad5dd558c97",
-      "category": "corporate-tax",
-      "name": "United Arab Emirates Corporate Tax Agent",
-      "description": "End-to-end Corporate Tax workflow for United Arab Emirates. Intakes source data, runs the Corporate Tax skill in order, then validates, reconciles and packages the output for submission. Wraps: تقديم إقرار ضريبة الشركات عبر إمارات تاكس.",
-      "skillCount": 1,
-      "stepCount": 4,
-      "file": "agents/corporate-tax.agent.json",
-      "doc": "agents/corporate-tax.agent.md"
-    },
-    {
-      "uuid": "0f269254-17ef-5ccc-ad75-f7e3c97c1079",
-      "category": "einvoicing",
-      "name": "United Arab Emirates E-Invoicing Agent",
-      "description": "End-to-end E-Invoicing workflow for United Arab Emirates. Intakes source data, runs each of the 2 E-Invoicing skills in order, then validates, reconciles and packages the outputs for submission. Wraps: توجيه فاتورة PINT AE عبر نموذج الزوايا الخمس (مزوّد خدمة معتمد); إنشاء ملف XML لفاتورة PINT AE (نموذج الزوايا الخمس).",
-      "skillCount": 2,
-      "stepCount": 5,
-      "file": "agents/einvoicing.agent.json",
-      "doc": "agents/einvoicing.agent.md"
-    },
-    {
-      "uuid": "52607a19-affb-5e7d-8088-84af6b6d971d",
-      "category": "esr",
-      "name": "United Arab Emirates ESR Agent",
-      "description": "End-to-end ESR workflow for United Arab Emirates. Intakes source data, runs the ESR skill in order, then validates, reconciles and packages the output for submission. Wraps: تقديم إخطار وتقرير قواعد الجوهر الاقتصادي (ESR).",
-      "skillCount": 1,
-      "stepCount": 4,
-      "file": "agents/esr.agent.json",
-      "doc": "agents/esr.agent.md"
+      "uuid": "4101c62b-70b3-55e7-8f8b-4802aba0c928",
+      "process": "risk-compliance-legal",
+      "name": "United Arab Emirates Risk, Compliance & Legal Agent",
+      "description": "Complex, multi-step Risk, Compliance & Legal process for United Arab Emirates: the risk & integrity workflow — AML/sanctions and regulatory reporting, beneficial-ownership and information-exchange filings, and legal / e-discovery production. Orchestrates 5 skills end to end with intake, cross-filing reconciliation and submission gates.",
+      "skillStepCount": 5,
+      "stepCount": 8,
+      "file": "agents/risk-compliance-legal.agent.json",
+      "doc": "agents/risk-compliance-legal.agent.md"
     },
     {
       "uuid": "7984ae6b-bd90-5434-9c80-61d535a34efe",
-      "category": "healthcare",
-      "name": "United Arab Emirates Healthcare Agent",
-      "description": "End-to-end Healthcare workflow for United Arab Emirates. Intakes source data, runs each of the 3 Healthcare skills in order, then validates, reconciles and packages the outputs for submission. Wraps: إنشاء مطالبة صحية لدبي (eClaimLink) بصيغة XML; إنشاء مطالبة صحية لأبوظبي (شفافية / دائرة الصحة) بصيغة XML; إنشاء الوصفة الطبية الإلكترونية لدبي (eClaimLink) بصيغة XML.",
-      "skillCount": 3,
+      "process": "healthcare",
+      "name": "United Arab Emirates Healthcare Data Exchange Agent",
+      "description": "Complex, multi-step Healthcare Data Exchange process for United Arab Emirates: healthcare transaction processing — claims, eligibility, prescriptions and enrolment in the market's mandated formats. Orchestrates 3 skills end to end with intake, cross-filing reconciliation and submission gates.",
+      "skillStepCount": 3,
       "stepCount": 6,
       "file": "agents/healthcare.agent.json",
       "doc": "agents/healthcare.agent.md"
-    },
-    {
-      "uuid": "6e7d47ce-f7ed-59a0-abd6-5a034b83e400",
-      "category": "legal-arbitration",
-      "name": "United Arab Emirates Legal Arbitration Agent",
-      "description": "End-to-end Legal Arbitration workflow for United Arab Emirates. Intakes source data, runs each of the 2 Legal Arbitration skills in order, then validates, reconciles and packages the outputs for submission. Wraps: إنشاء فهرس الإفصاح للتحكيم (DIFC-LCIA / DIAC) بصيغة PDF/A وملف CSV; إنشاء فاتورة قانونية بصيغة LEDES 1998B (UTBMS، بالدولار/الدرهم).",
-      "skillCount": 2,
-      "stepCount": 5,
-      "file": "agents/legal-arbitration.agent.json",
-      "doc": "agents/legal-arbitration.agent.md"
-    },
-    {
-      "uuid": "fa83553e-a24b-5453-93a1-8f4600bcee47",
-      "category": "payroll",
-      "name": "United Arab Emirates Payroll Agent",
-      "description": "End-to-end Payroll workflow for United Arab Emirates. Intakes source data, runs each of the 2 Payroll skills in order, then validates, reconciles and packages the outputs for submission. Wraps: إنشاء ملف اشتراكات المعاشات لدى الهيئة العامة للمعاشات (GPSSA); إنشاء ملف معلومات الرواتب (SIF) لنظام حماية الأجور.",
-      "skillCount": 2,
-      "stepCount": 5,
-      "file": "agents/payroll.agent.json",
-      "doc": "agents/payroll.agent.md"
-    },
-    {
-      "uuid": "07832858-f051-5de7-8c3f-d39e891fe39c",
-      "category": "ubo",
-      "name": "United Arab Emirates UBO Agent",
-      "description": "End-to-end UBO workflow for United Arab Emirates. Intakes source data, runs the UBO skill in order, then validates, reconciles and packages the output for submission. Wraps: تقديم إقرار المالك المستفيد الحقيقي (UBO).",
-      "skillCount": 1,
-      "stepCount": 4,
-      "file": "agents/ubo.agent.json",
-      "doc": "agents/ubo.agent.md"
-    },
-    {
-      "uuid": "4fd7faf9-8afa-544c-b78a-9d46a09e1973",
-      "category": "vat",
-      "name": "United Arab Emirates VAT Agent",
-      "description": "End-to-end VAT workflow for United Arab Emirates. Intakes source data, runs the VAT skill in order, then validates, reconciles and packages the output for submission. Wraps: تقديم إقرار ضريبة القيمة المضافة (VAT 201) عبر إمارات تاكس.",
-      "skillCount": 1,
-      "stepCount": 4,
-      "file": "agents/vat.agent.json",
-      "doc": "agents/vat.agent.md"
     }
   ]
 }

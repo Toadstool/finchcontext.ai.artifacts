@@ -1,0 +1,54 @@
+{
+  "schemaVersion": 1,
+  "generatedBy": "FinchContext Regional Agent Builder",
+  "uuid": "8dabbcce-bc93-5ddb-8c59-d45a9b8c2e8d",
+  "region": "singapore",
+  "process": "end-to-end",
+  "name": "Singapore End-to-End Compliance Agent",
+  "description": "Complex, multi-step End-to-End Compliance process for Singapore: the whole-of-entity compliance calendar — every mandated filing the market requires, run as one coordinated, cross-checked process. Orchestrates 3 skills end to end with intake, cross-filing reconciliation and submission gates.",
+  "skillStepCount": 3,
+  "steps": [
+    {
+      "order": 1,
+      "type": "custom",
+      "title": "Intake & scope",
+      "instruction": "Collect the source data for the Singapore End-to-End Compliance cycle (PDFs, CSVs, ledger/payroll exports, JSON). Confirm the legal entity, identifiers (tax / registration numbers) and the period in scope, then confirm which of these outputs are required this cycle: Build an InvoiceNow (Peppol SG) E-Invoice; Build ACRA Simplified XBRL Financial Statements; Build the GST F5 Return."
+    },
+    {
+      "order": 2,
+      "type": "skill",
+      "name": "Build an InvoiceNow (Peppol SG) E-Invoice",
+      "skillId": "b9b77411-e17b-4689-bdad-6be5b78be7fa",
+      "region": "singapore",
+      "description": "Convert invoice data into a Peppol PINT SG UBL Invoice for Singapore's InvoiceNow network — UEN-based Peppol participant ID, GST category codes, 9% GST breakdown, and IRAS GST InvoiceNow transmission"
+    },
+    {
+      "order": 3,
+      "type": "skill",
+      "name": "Build ACRA Simplified XBRL Financial Statements",
+      "skillId": "839a6b37-62ed-41d2-a467-fc13009a9b5f",
+      "region": "singapore",
+      "description": "Convert financial statements into the ACRA Simplified/Full XBRL format (BizFinx/Seamless Filing) for ACRA — minimum required elements, UEN context, balance-sheet reconciliation, validation, and a worked example"
+    },
+    {
+      "order": 4,
+      "type": "skill",
+      "name": "Build the GST F5 Return",
+      "skillId": "728cf1b7-65f2-448f-abba-5b35b2200e84",
+      "region": "singapore",
+      "description": "Convert sales and purchase data into the IRAS GST F5 return boxes (JSON) — standard/zero-rated/exempt supplies, taxable purchases, output and input tax, net GST, imports under schemes, and reverse charge"
+    },
+    {
+      "order": 5,
+      "type": "custom",
+      "title": "Cross-filing reconciliation",
+      "instruction": "Reconcile shared figures and identifiers across every output produced above so the End-to-End Compliance filings agree with one another (e.g. invoice totals vs. the VAT return, gross pay vs. social-security bases, ledger vs. statutory accounts). Recompute every derived total — never trust a printed figure. Surface any discrepancy to the user before continuing."
+    },
+    {
+      "order": 6,
+      "type": "custom",
+      "title": "Validate & submit",
+      "instruction": "Run each output through its skill's own validation checklist. For each filing, state the submission channel and statutory deadline, list the pre-submission checks the user must perform in the official portal, and confirm with the user before they file."
+    }
+  ]
+}

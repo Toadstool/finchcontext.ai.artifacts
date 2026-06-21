@@ -2,34 +2,14 @@
   "region": "singapore",
   "agents": [
     {
-      "uuid": "9267efcc-bc8e-5fc7-bfcf-37ad047a77b2",
-      "category": "einvoicing",
-      "name": "Singapore E-Invoicing Agent",
-      "description": "End-to-end E-Invoicing workflow for Singapore. Intakes source data, runs the E-Invoicing skill in order, then validates, reconciles and packages the output for submission. Wraps: Build an InvoiceNow (Peppol SG) E-Invoice.",
-      "skillCount": 1,
-      "stepCount": 4,
-      "file": "agents/einvoicing.agent.json",
-      "doc": "agents/einvoicing.agent.md"
-    },
-    {
-      "uuid": "6f440eb3-4d52-530d-8d68-ef73e7d62bfb",
-      "category": "financial-statements",
-      "name": "Singapore Financial Statements Agent",
-      "description": "End-to-end Financial Statements workflow for Singapore. Intakes source data, runs the Financial Statements skill in order, then validates, reconciles and packages the output for submission. Wraps: Build ACRA Simplified XBRL Financial Statements.",
-      "skillCount": 1,
-      "stepCount": 4,
-      "file": "agents/financial-statements.agent.json",
-      "doc": "agents/financial-statements.agent.md"
-    },
-    {
-      "uuid": "f4673d2f-c33e-57c6-bca6-98988e2d23f8",
-      "category": "tax",
-      "name": "Singapore Tax Agent",
-      "description": "End-to-end Tax workflow for Singapore. Intakes source data, runs the Tax skill in order, then validates, reconciles and packages the output for submission. Wraps: Build the GST F5 Return.",
-      "skillCount": 1,
-      "stepCount": 4,
-      "file": "agents/tax.agent.json",
-      "doc": "agents/tax.agent.md"
+      "uuid": "8dabbcce-bc93-5ddb-8c59-d45a9b8c2e8d",
+      "process": "end-to-end",
+      "name": "Singapore End-to-End Compliance Agent",
+      "description": "Complex, multi-step End-to-End Compliance process for Singapore: the whole-of-entity compliance calendar — every mandated filing the market requires, run as one coordinated, cross-checked process. Orchestrates 3 skills end to end with intake, cross-filing reconciliation and submission gates.",
+      "skillStepCount": 3,
+      "stepCount": 6,
+      "file": "agents/end-to-end.agent.json",
+      "doc": "agents/end-to-end.agent.md"
     }
   ]
 }

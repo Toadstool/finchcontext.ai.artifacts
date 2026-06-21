@@ -1,250 +1,221 @@
 # Regional Agents — Design & Build Plan
 
 **Date:** 2026-06-21
-**Scope:** Analyze the skill library, design **one agent per category per region**, generate the agent definitions, and stage the skill gaps that each agent surfaces.
-**Status:** Plan + generated agents landed on branch `claude/skills-regional-agents-design-32hzex`.
+**Scope:** Analyze the skill library and design **complex, multi-step process agents** —
+each chaining **at least 3 skills** — one per process per region, plus the skill gaps
+that block the processes that can't yet reach three.
+**Status:** Plan + generated agents on branch `claude/skills-regional-agents-design-32hzex`.
 
 ---
 
 ## 1. What is an "agent" here?
 
-The web app already ships an **Agent Designer** (`finchcontext.web` → `/agent-design`,
-`src/components/AgentDesignPage.jsx`). An *agent* is a portable workflow definition the
-user runs in their own AI assistant — the same delivery model as a skill, one level up.
-It chains **ordered steps**, where each step is either:
+The web app already ships an **Agent Designer** (`finchcontext.web → /agent-design`,
+`src/components/AgentDesignPage.jsx`). An *agent* is a portable workflow the user runs in
+their own AI assistant — the same delivery model as a skill, one level up. It chains
+**ordered steps**, each either a **skill** step (references an existing skill by `uuid` +
+`region`) or a **custom** step (free-text instruction).
 
-- a **skill** step (references an existing skill by `uuid` + `region`), or
-- a **custom** step (a free-text instruction — intake, validation, hand-off, etc.).
-
-This plan reuses that exact schema so anything generated here is interchangeable with
-what the designer produces and consumable by the same front-end.
+This plan reuses that exact schema so anything generated here is interchangeable with the
+designer's output and consumable by the same front-end.
 
 ```jsonc
 {
   "schemaVersion": 1,
   "generatedBy": "FinchContext Regional Agent Builder",
-  "uuid": "<deterministic uuid v5 from region/category>",
+  "uuid": "<deterministic uuid v5 from region/process>",
   "region": "germany",
-  "category": "vat",
-  "name": "Germany VAT Agent",
-  "description": "End-to-end VAT workflow for Germany. …",
+  "process": "indirect-tax",
+  "name": "Germany Indirect Tax & E-Invoicing Agent",
+  "description": "Complex, multi-step Indirect Tax & E-Invoicing process for Germany …",
+  "skillStepCount": 5,
   "steps": [
     { "order": 1, "type": "custom", "title": "Intake & scope", "instruction": "…" },
     { "order": 2, "type": "skill",  "name": "…", "skillId": "<uuid>", "region": "germany", "description": "…" },
-    { "order": 3, "type": "custom", "title": "Validate & reconcile", "instruction": "…" },
-    { "order": 4, "type": "custom", "title": "Package & submit", "instruction": "…" }
+    /* … ≥3 skill steps … */
+    { "order": 7, "type": "custom", "title": "Cross-filing reconciliation", "instruction": "…" },
+    { "order": 8, "type": "custom", "title": "Validate & submit", "instruction": "…" }
   ]
 }
 ```
 
-> The only additions to the designer's runtime shape are the top-level `uuid`,
-> `region`, and `category` keys — needed because these agents are *catalogued* in the
-> repo (the designer's in-browser agents are ephemeral). They are additive and ignored
-> by the existing front-end.
+> Additions to the designer's runtime shape (`uuid`, `region`, `process`,
+> `skillStepCount`) are needed because these agents are *catalogued* in the repo; they are
+> additive and ignored by the existing front-end.
 
 ---
 
 ## 2. Library analysis (what exists today)
 
-Inventoried from every `<region>/skills.json` manifest:
+Inventoried from every `<region>/skills.json`:
 
-- **33 regions**, **222 categories**, **365 skills**.
-- A *category* is the first path segment of a skill's `file` (`vat/generate-…md` → `vat`) —
-  the stable, language-independent grouping signal the web app already uses
-  (`finchcontext.web/src/categories.js`).
-- Coverage is dense in **e-invoicing, VAT/sales-tax, payroll/social-security,
-  financial statements, legal e-discovery/billing, and customs/intrastat**; the US is by
-  far the deepest region (20 categories, 68 skills).
-
-**Key finding for agent design:** **146 of 222 categories contain exactly one skill.** A
-naïve "agent = the list of skills in a category" would therefore produce 146
-single-step "workflows" that add nothing over running the skill directly. The design
-below solves this without fabricating regulatory content (see §3, §6).
+- **33 regions**, **222 categories** (folder slugs), **365 skills**.
+- **146 of 222 categories hold exactly one skill** — so "one agent per category" would
+  mostly produce one-step pass-throughs. **An agent must model a complex, multi-step
+  process, so it needs ≥3 skill steps** — which means grouping skills across categories.
 
 ---
 
-## 3. Design decision — agents wrap skills in a standard workflow
+## 3. Design — process bundles, ≥3 skill steps
 
-Every agent follows the same four-phase spine, so even a single-skill category becomes a
-genuine, auditable workflow:
+### Grouping
 
-1. **Intake & scope** *(custom)* — collect source data; confirm legal entity,
-   identifiers, and filing period; confirm which outputs are in scope this cycle.
-2. **Run each skill** *(one skill step per skill in the category, ordered by file name)* —
-   the actual conversions.
-3. **Validate & reconcile** *(custom)* — run each output through its skill's own
-   validation checklist; reconcile shared figures/identifiers *across* outputs;
-   recompute, never trust printed totals.
-4. **Package & submit** *(custom)* — assemble outputs; state submission channel and
-   statutory deadline; confirm with the user before filing.
+The web app already collapses the 222 folder slugs into **ten top-level domains**
+(`finchcontext.web/src/categories.js`: tax, vat, einvoicing, payroll, customs, reporting,
+compliance, healthcare, legal, payments). This plan groups those domains into **six
+real-world compliance processes** (a partition — every skill belongs to exactly one):
 
-Between every pair of steps the generated markdown inserts the designer's standard
-**"Confirmation required"** gate, matching `buildAgentMarkdown` in the web app.
+| Process | Domains bundled | The business cycle it runs |
+|---|---|---|
+| **Indirect Tax & E-Invoicing** | einvoicing + vat + customs | issue/convert e-invoices → VAT/sales-tax return & control statements → customs / trade-statistics filings |
+| **Payroll & Workforce Compliance** | payroll | payroll-tax returns → social-security / pension contributions → year-end wage statements |
+| **Corporate Tax & Statutory Reporting** | tax + reporting | corporate/income-tax & withholding → statutory accounts, disclosures, statistics |
+| **Risk, Compliance & Legal** | compliance + legal | AML/sanctions & regulatory → UBO / information-exchange → legal & e-discovery production |
+| **Healthcare Data Exchange** | healthcare | claims, eligibility, prescriptions, enrolment in mandated formats |
+| **Payments & Treasury** | payments | bank-ready payment / collection files in clearing formats |
 
-This means: multi-skill categories get a real orchestration (e.g. Germany VAT chains
-UStVA + Jahreserklärung + ZM and reconciles them); single-skill categories still get a
-sound intake/validate/submit scaffold around their one conversion.
+### The ≥3 rule
+
+- A process agent is emitted **only when its bundle has ≥3 skills** in that region.
+- **Fallback:** if a region has **no** themed bundle reaching 3 but **≥3 skills overall**,
+  it gets one region-wide **End-to-End Compliance** agent over all its skills — the whole
+  compliance calendar as a single coordinated process.
+- A region with **<3 skills total** gets **no agent** (skill gap — §6).
+
+### Workflow spine
+
+Every agent wraps its ≥3 skill steps in a standard, auditable spine:
+
+1. **Intake & scope** *(custom)* — gather data; confirm entity, identifiers, period;
+   confirm which outputs are in scope this cycle.
+2. **Run each skill** *(≥3 skill steps, ordered by domain then file)* — the conversions.
+3. **Cross-filing reconciliation** *(custom)* — reconcile shared figures/identifiers
+   *across* outputs (invoice totals vs. VAT return; gross pay vs. SV bases; ledger vs.
+   statutory accounts). Recompute; never trust printed totals.
+4. **Validate & submit** *(custom)* — per-output validation checklist, submission channel
+   and statutory deadline, confirm before filing.
+
+Between every pair of steps the markdown inserts the designer's **"Confirmation
+required"** gate (matching `buildAgentMarkdown` in the web app).
 
 ---
 
-## 4. Repository layout
+## 4. What was generated
+
+**59 agents across 31 regions**, every one with **≥3 skill steps**:
+
+| Process | Agents |
+|---|---|
+| Indirect Tax & E-Invoicing | 18 |
+| Corporate Tax & Statutory Reporting | 14 |
+| Payroll & Workforce Compliance | 8 |
+| End-to-End Compliance *(fallback)* | 8 |
+| Risk, Compliance & Legal | 6 |
+| Healthcare Data Exchange | 4 |
+| Payments & Treasury | 1 |
+| **Total** | **59** |
+
+- **Fallback (End-to-End) regions:** argentina, indonesia, korea, netherlands, portugal,
+  saudi-arabia, singapore, south-africa.
+- **No agent yet (\<3 skills total):** greece (2), malaysia (1) — see §6.
+
+The full per-region list is in [AGENTS.md](AGENTS.md).
+
+---
+
+## 5. Repository layout & generation
 
 ```
 <region>/
-  skills.json                         ← existing
-  agents.json                         ← NEW  manifest of this region's agents
+  skills.json                          ← existing
+  agents.json                          ← NEW  manifest of this region's agents
   agents/
-    <category>.agent.json             ← NEW  agent definition (runtime schema)
-    <category>.agent.md               ← NEW  human-readable workflow
-AGENTS.md                             ← NEW  repo-wide index of all 222 agents
-AGENTS-PLAN.md                        ← this document
-build-agents.mjs                      ← NEW  deterministic generator
+    <process>.agent.json               ← NEW  agent definition (runtime schema)
+    <process>.agent.md                 ← NEW  human-readable workflow
+AGENTS.md                              ← NEW  repo-wide index
+AGENTS-PLAN.md                         ← this document
+build-agents.mjs                       ← NEW  deterministic generator
 ```
 
-`agents.json` is fetchable exactly like `skills.json`
-(`/skills/<region>/agents.json`), so the front-end can later offer **"Start from a
-ready-made regional agent"** in the designer with zero schema work.
+`build-agents.mjs` reads every `skills.json`, groups by domain, bundles into processes,
+and emits the files above. It is **deterministic and idempotent**: agent `uuid`s are
+UUIDv5 from `region/process`; skill steps carry the live skill `uuid` + `description`
+straight from the manifest, so agents resync with `node build-agents.mjs` whenever skills
+change. A guard throws if any emitted agent has fewer than 3 skill steps.
+
+`agents.json` is fetchable exactly like `skills.json` (`/skills/<region>/agents.json`), so
+the front-end can later offer **"Start from a ready-made regional agent"** with no schema
+work.
 
 ---
 
-## 5. Generation (reproducible)
+## 6. Skill-gap backlog — what blocks more complex agents
 
-`build-agents.mjs` reads every `skills.json`, groups by category, and emits the files
-above. It is **deterministic and idempotent**:
+A process can't become an agent until it has 3 skills. These are the highest-value skills
+to author next so that under-filled processes cross the threshold. (Authored through the
+repo's reviewed proposal process — `PROPOSED-SKILLS.md` — not bulk-fabricated, because
+each skill is a precise regulator-specific recipe.)
 
-- Agent `uuid`s are **UUIDv5** derived from `region/category` in a fixed namespace, so
-  re-running never churns IDs.
-- Skill steps carry the live skill `uuid` + `description` straight from the manifest, so
-  agents stay in sync when skills change — just re-run `node build-agents.mjs`.
+**P0 — unlock a region that has NO agent at all**
+- **greece** (2 skills): add a 3rd e-invoicing/VAT skill (e.g. myDATA *income/expense
+  classifications* or the *VAT return (Φ2)*) → unlocks an Indirect Tax agent.
+- **malaysia** (1 skill): add MyInvois *consolidated e-invoice* + an *SST return* → unlocks
+  an Indirect Tax agent.
 
-Region display names mirror `REGION_NAMES` in `build.mjs`; category labels resolve
-through a small acronym map (VAT, AML, UBO, KSeF, SAF-T, myDATA, EKÁER, FinCEN…) with a
-Title-Case fallback.
+**P1 — turn a fallback End-to-End region into focused themed agents** (each is 1 skill short)
+- **korea** indirect-tax (2→3): add the *VAT annual return* or *e-invoice summary*.
+- **saudi-arabia** indirect-tax (2→3): add the *annual VAT adjustment* or *e-invoice
+  reporting (Phase-2 clearance summary)*.
+- **indonesia** indirect-tax (2→3): add *SPT Masa PPh* withholding or *unifikasi* e-bupot.
+- **netherlands / portugal / singapore**: add a 3rd skill in their strongest domain
+  (NL VAT *ICP/EC sales list*; PT *IES annual*; SG *Form C-S* corporate tax) to split the
+  End-to-End agent into a focused themed one.
 
----
+**P2 — add a second themed agent to single-agent regions**
+- **australia** has only Payroll; add *BAS/GST* + Peppol + an AML companion → Indirect Tax
+  & Risk agents.
+- **belgium / china / brazil / mexico / romania / turkey** have only Indirect Tax; add 3
+  payroll or direct-tax skills → a second process agent.
+- **india / japan / spain / italy** payroll (2/1→3): add year-end wage statements
+  (Form 16 Part A; CU/770; Modelo 190; UniEmens companions) → a Payroll agent.
 
-## 6. Skill-gap analysis — "missing skills"
+**P3 — depth in already-covered processes**
+- Healthcare for **germany** (2→3), **japan**/**poland** (companions); Risk &
+  Compliance for **hungary**/**poland**/**slovakia**/**india** (each 1–2 → 3).
 
-An agent is only as complete as the skills it can call. The single-skill categories are
-where the category's real-world compliance workflow is **broader than one filing**. These
-are the genuine "missing skills."
-
-**Why these are staged as reviewed proposals, not bulk-authored now:** every skill in this
-library is a precise, regulator-specific recipe (exact schema paths, code maps, worked
-example) — the repo's established process authors them through reviewed proposals
-(`PROPOSED-SKILLS.md`, `PROPOSED-SKILLS-FINANCE-LEGAL-INSURANCE.md`), not in bulk.
-Auto-generating 146 regulatory documents would fabricate schema detail that can't be
-trusted. So the gaps are enumerated here for authoring; the agents already include the
-custom scaffolding so they are useful **today** and absorb each new skill automatically on
-the next `build-agents.mjs` run.
-
-### Single-skill categories by region (agent = scaffold + 1 skill today)
-
-| Region | Categories | Skills | Single-skill categories |
-|---|---|---|---|
-| argentina | 5 | 5 | 5 |
-| australia | 7 | 9 | 5 |
-| belgium | 3 | 4 | 2 |
-| brazil | 5 | 8 | 2 |
-| canada | 5 | 9 | 2 |
-| china | 5 | 5 | 5 |
-| czech | 9 | 16 | 6 |
-| european-union | 9 | 17 | 5 |
-| france | 10 | 16 | 6 |
-| germany | 12 | 19 | 6 |
-| global | 4 | 7 | 1 |
-| greece | 2 | 2 | 2 |
-| hungary | 9 | 16 | 5 |
-| india | 10 | 14 | 8 |
-| indonesia | 4 | 5 | 3 |
-| italy | 7 | 9 | 5 |
-| japan | 9 | 12 | 7 |
-| korea | 4 | 5 | 3 |
-| malaysia | 1 | 1 | 1 |
-| mexico | 5 | 6 | 4 |
-| netherlands | 3 | 3 | 3 |
-| poland | 11 | 18 | 7 |
-| portugal | 3 | 3 | 3 |
-| romania | 4 | 4 | 4 |
-| saudi-arabia | 4 | 5 | 3 |
-| singapore | 3 | 3 | 3 |
-| slovakia | 10 | 16 | 6 |
-| south-africa | 5 | 6 | 4 |
-| spain | 6 | 11 | 4 |
-| turkey | 4 | 5 | 3 |
-| uae | 9 | 14 | 5 |
-| uk | 15 | 24 | 10 |
-| us | 20 | 68 | 8 |
-| **Total** | **222** | **365** | **146** |
-
-### Highest-value skills to author next (turn single-step agents into real chains)
-
-Prioritized by mandate pressure and how much they complete an agent's workflow:
-
-**P1 — completes a high-traffic agent's core chain**
-- `korea/vat` → add the VAT **annual** return + **fixed-asset/credit schedules** to pair with the periodic return; `korea/payroll` → add **year-end settlement (연말정산)**.
-- `china/vat` → add **VAT prepayment** + **input-VAT verification**; `china/payroll` → split IIT withholding vs. social-insurance into reconciling steps.
-- `netherlands/vat` → add the **ICP (EC sales list)** declaration to pair with the BTW return; `netherlands/payroll` → add the **wage-tax year-end (jaaropgaaf)**.
-- `saudi-arabia/vat` → add the **annual VAT adjustment**; `saudi-arabia/payroll` → split GOSI vs. WPS.
-- `singapore/tax` → add **Form C-S / C corporate income tax** alongside GST F5.
-
-**P2 — strong steady volume**
-- `romania` (e-Factura / SAF-T D406 / e-Transport / D300) → add **D394 (informative declaration)** and a **VAT register** companion.
-- `india/tax` → add **Form 16 Part A**, **Form 26AS reconciliation**; `india/gst` already multi-skill — leave.
-- `italy/payroll` → add **CU (Certificazione Unica)** and **770**; `italy/tax` → add **F24 reconciliation / ravvedimento**.
-- `poland/vat` (VAT-UE) → add **VAT-7/JPK_V7 reconciliation** companion; `poland/pit` → add **PIT-11 vs. PIT-4R cross-check**.
-- `spain/payroll` (RED/SILTRA) → add **Modelo 111 / 190 withholding** companions.
-
-**P3 — topical-authority builders (single-filing categories that benefit from a prep/validation companion skill)**
-- Tax-optimization categories (`belgium`, `greece`, `france`, `germany`, `italy`, `netherlands`, `portugal`, `spain`, `japan`) → add a **document-checklist / evidence-pack** companion skill so the optimization plan has an intake artifact.
-- UBO categories (`france`, `poland`, `slovakia`, `uae`) → add a **beneficial-owner evidence index** companion.
-- Statistics/regulatory single filings (`czech`, `hungary`, `slovakia`, `uk`, `france`) → add the **second most common return** for that regulator.
-
-The full machine-readable list of all 146 single-skill categories is reproducible at any
-time with the inventory snippet in §8.
+Reproducible gap snapshot: `node build-agents.mjs` prints `skipped N (…)` for regions
+with no agent; bundles that fell one or two skills short are visible by diffing each
+region's domains against the ≥3 threshold (see `SLUG_DOMAIN` / `PROCESSES` in
+`build-agents.mjs`).
 
 ---
 
 ## 7. Web integration (follow-up, `finchcontext.web`)
 
-No code change is required for the agents to exist, but to surface them:
+No code change is required for the agents to exist. To surface them later:
 
-1. Fetch `/skills/<region>/agents.json` in `AgentDesignPage` and offer a **"Load a
-   ready-made regional agent"** picker that seeds `name`/`description`/`steps`.
-2. Optional: a `/agents/<region>` index page (mirrors the region skills hub) for SEO —
-   each agent becomes an indexable "<Region> <Category> Agent" URL.
+1. Fetch `/skills/<region>/agents.json` in `AgentDesignPage` → a **"Load a ready-made
+   regional agent"** picker that seeds `name`/`description`/`steps`.
+2. Optional `/agents/<region>` index pages for SEO — each agent an indexable
+   "<Region> <Process> Agent" URL.
 
-These are listed for a future PR and are **out of scope for this branch**, which only
-adds the agent catalogue to the skill repo.
+Out of scope for this branch, which only adds the agent catalogue to the skill repo.
 
 ---
 
 ## 8. How to regenerate / verify
 
 ```bash
-node build-agents.mjs        # regenerate all 222 agents + manifests + AGENTS.md
-```
-
-Inventory + gap snapshot:
-
-```bash
-python3 - <<'PY'
-import json, os
-for r in sorted(d for d in os.listdir('.') if os.path.isdir(d) and os.path.exists(f"{d}/skills.json")):
-    cats={}
-    for s in json.load(open(f"{r}/skills.json"))['skills']:
-        cats.setdefault(s['file'].split('/')[0],[]).append(s)
-    singles=[c for c,v in cats.items() if len(v)==1]
-    print(r, "cats",len(cats),"skills",sum(len(v) for v in cats.values()),"single",singles)
-PY
+node build-agents.mjs        # regenerate all agents + manifests + AGENTS.md
+npx vitest run               # 3350 structural/content tests (agents/ excluded from skill orphan check)
 ```
 
 ---
 
 ## 9. Deliverables on this branch
 
-- `build-agents.mjs` — reproducible generator.
-- `<region>/agents/<category>.agent.{json,md}` — **222 agents** across 33 regions.
-- `<region>/agents.json` — 33 region manifests.
-- `AGENTS.md` — repo-wide index.
-- `AGENTS-PLAN.md` — this plan, including the skill-gap backlog (§6).
+- `build-agents.mjs` — reproducible generator (≥3-skill-step guard).
+- `<region>/agents/<process>.agent.{json,md}` — **59 agents** across 31 regions.
+- `<region>/agents.json` — 31 region manifests.
+- `AGENTS.md` — repo-wide index (incl. the 2 regions with no agent yet).
+- `AGENTS-PLAN.md` — this plan + skill-gap backlog (§6).

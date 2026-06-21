@@ -2,124 +2,44 @@
   "region": "germany",
   "agents": [
     {
-      "uuid": "dc22e631-1d09-5171-9e8b-7af1edfd9fb3",
-      "category": "aml",
-      "name": "Germany AML Agent",
-      "description": "End-to-end AML workflow for Germany. Intakes source data, runs the AML skill in order, then validates, reconciles and packages the output for submission. Wraps: Verdachtsmeldung (STR) als goAML-XML einreichen.",
-      "skillCount": 1,
-      "stepCount": 4,
-      "file": "agents/aml.agent.json",
-      "doc": "agents/aml.agent.md"
+      "uuid": "b6e71f22-91e0-5d48-aa78-3a164c279337",
+      "process": "indirect-tax",
+      "name": "Germany Indirect Tax & E-Invoicing Agent",
+      "description": "Complex, multi-step Indirect Tax & E-Invoicing process for Germany: the recurring indirect-tax cycle — issue/convert structured e-invoices, build the VAT/sales-tax return and control statements, and file the related customs / trade-statistics declarations. Orchestrates 5 skills end to end with intake, cross-filing reconciliation and submission gates.",
+      "skillStepCount": 5,
+      "stepCount": 8,
+      "file": "agents/indirect-tax.agent.json",
+      "doc": "agents/indirect-tax.agent.md"
     },
     {
-      "uuid": "1c15c8d1-cfea-5827-bb59-5252748f5083",
-      "category": "dac7",
-      "name": "Germany DAC7 Agent",
-      "description": "End-to-end DAC7 workflow for Germany. Intakes source data, runs the DAC7 skill in order, then validates, reconciles and packages the output for submission. Wraps: DAC7-Plattformmeldung (PStTG) als DIP-XML erzeugen.",
-      "skillCount": 1,
-      "stepCount": 4,
-      "file": "agents/dac7.agent.json",
-      "doc": "agents/dac7.agent.md"
+      "uuid": "900a1ea4-1958-5ffb-9c80-0e2814425a95",
+      "process": "payroll-workforce",
+      "name": "Germany Payroll & Workforce Compliance Agent",
+      "description": "Complex, multi-step Payroll & Workforce Compliance process for Germany: the pay-cycle close — payroll tax returns, social-security / pension contributions and year-end wage statements. Orchestrates 4 skills end to end with intake, cross-filing reconciliation and submission gates.",
+      "skillStepCount": 4,
+      "stepCount": 7,
+      "file": "agents/payroll-workforce.agent.json",
+      "doc": "agents/payroll-workforce.agent.md"
     },
     {
-      "uuid": "c6f23b5c-29e7-5b7e-87df-e333d013d141",
-      "category": "einvoicing",
-      "name": "Germany E-Invoicing Agent",
-      "description": "End-to-end E-Invoicing workflow for Germany. Intakes source data, runs the E-Invoicing skill in order, then validates, reconciles and packages the output for submission. Wraps: XRechnung-Rechnungs-XML (EN 16931) erzeugen.",
-      "skillCount": 1,
-      "stepCount": 4,
-      "file": "agents/einvoicing.agent.json",
-      "doc": "agents/einvoicing.agent.md"
+      "uuid": "1c91eb62-dfef-5b24-8f1d-4f3f11d7c42a",
+      "process": "direct-tax-reporting",
+      "name": "Germany Corporate Tax & Statutory Reporting Agent",
+      "description": "Complex, multi-step Corporate Tax & Statutory Reporting process for Germany: the annual close — corporate/income-tax returns and withholding, plus statutory financial statements, disclosures and statistics filings. Orchestrates 4 skills end to end with intake, cross-filing reconciliation and submission gates.",
+      "skillStepCount": 4,
+      "stepCount": 7,
+      "file": "agents/direct-tax-reporting.agent.json",
+      "doc": "agents/direct-tax-reporting.agent.md"
     },
     {
-      "uuid": "56832c4e-4e22-5c60-9e6d-f2d52589532e",
-      "category": "financial-statements",
-      "name": "Germany Financial Statements Agent",
-      "description": "End-to-end Financial Statements workflow for Germany. Intakes source data, runs each of the 2 Financial Statements skills in order, then validates, reconciles and packages the outputs for submission. Wraps: Offenlegung im Bundesanzeiger erzeugen (XBRL); E-Bilanz (XBRL) nach § 5b EStG erzeugen.",
-      "skillCount": 2,
-      "stepCount": 5,
-      "file": "agents/financial-statements.agent.json",
-      "doc": "agents/financial-statements.agent.md"
-    },
-    {
-      "uuid": "65b3d792-2546-556f-a763-c7767cc07617",
-      "category": "healthcare",
-      "name": "Germany Healthcare Agent",
-      "description": "End-to-end Healthcare workflow for Germany. Intakes source data, runs each of the 2 Healthcare skills in order, then validates, reconciles and packages the outputs for submission. Wraps: eAU-Arbeitgeberabruf erstellen; eRezept-FHIR-Bundle (gematik-Profile) erzeugen.",
-      "skillCount": 2,
-      "stepCount": 5,
-      "file": "agents/healthcare.agent.json",
-      "doc": "agents/healthcare.agent.md"
-    },
-    {
-      "uuid": "7ce2edfe-0127-50f7-87c9-f793cb86eab1",
-      "category": "insurance",
-      "name": "Germany Insurance Agent",
-      "description": "End-to-end Insurance workflow for Germany. Intakes source data, runs the Insurance skill in order, then validates, reconciles and packages the output for submission. Wraps: Build the German Insurance Tax Return (Versicherungsteuer-Anmeldung — ELSTER XML).",
-      "skillCount": 1,
-      "stepCount": 4,
-      "file": "agents/insurance.agent.json",
-      "doc": "agents/insurance.agent.md"
-    },
-    {
-      "uuid": "267d785d-19a7-5c68-8fd6-a27092cff0c5",
-      "category": "intrastat",
-      "name": "Germany Intrastat Agent",
-      "description": "End-to-end Intrastat workflow for Germany. Intakes source data, runs the Intrastat skill in order, then validates, reconciles and packages the output for submission. Wraps: Intrastat-Meldung (Intrahandelsstatistik) über IDEV erstellen.",
-      "skillCount": 1,
-      "stepCount": 4,
-      "file": "agents/intrastat.agent.json",
-      "doc": "agents/intrastat.agent.md"
-    },
-    {
-      "uuid": "907d8764-20ac-5a62-b5fa-43db44775e95",
-      "category": "legal-ediscovery",
-      "name": "Germany Legal e-Discovery Agent",
-      "description": "End-to-end Legal e-Discovery workflow for Germany. Intakes source data, runs each of the 2 Legal e-Discovery skills in order, then validates, reconciles and packages the outputs for submission. Wraps: DSGVO-eDiscovery-Rechtmäßigkeitsbewertung erstellen; GoBD-Z3-Datenexport (index.xml) erstellen.",
-      "skillCount": 2,
-      "stepCount": 5,
-      "file": "agents/legal-ediscovery.agent.json",
-      "doc": "agents/legal-ediscovery.agent.md"
-    },
-    {
-      "uuid": "1e053647-f032-578b-8098-3033499a1471",
-      "category": "payroll",
-      "name": "Germany Payroll Agent",
-      "description": "End-to-end Payroll workflow for Germany. Intakes source data, runs each of the 2 Payroll skills in order, then validates, reconciles and packages the outputs for submission. Wraps: ELStAM An-/Abmeldung als ELSTER-XML erstellen; Lohnsteuer-Anmeldung erzeugen (ELSTER XML).",
-      "skillCount": 2,
-      "stepCount": 5,
-      "file": "agents/payroll.agent.json",
-      "doc": "agents/payroll.agent.md"
-    },
-    {
-      "uuid": "8c74b4e6-e3c0-51e8-a44e-a09e7722da74",
-      "category": "social-security",
-      "name": "Germany Social Security Agent",
-      "description": "End-to-end Social Security workflow for Germany. Intakes source data, runs each of the 2 Social Security skills in order, then validates, reconciles and packages the outputs for submission. Wraps: Beitragsnachweis-Datensatz (DSBD) an die Einzugsstelle erstellen; DEÜV-SV-Meldung (Datensatz DSME/DBME) erstellen.",
-      "skillCount": 2,
-      "stepCount": 5,
-      "file": "agents/social-security.agent.json",
-      "doc": "agents/social-security.agent.md"
-    },
-    {
-      "uuid": "5bd48956-6a82-52a9-be94-0dc71a79dfbe",
-      "category": "tax-optimization",
-      "name": "Germany Tax Optimization Agent",
-      "description": "End-to-end Tax Optimization workflow for Germany. Intakes source data, runs the Tax Optimization skill in order, then validates, reconciles and packages the output for submission. Wraps: Steueroptimierungsplan erstellen (JSON).",
-      "skillCount": 1,
-      "stepCount": 4,
-      "file": "agents/tax-optimization.agent.json",
-      "doc": "agents/tax-optimization.agent.md"
-    },
-    {
-      "uuid": "2788d6ac-13ae-5243-9a31-e86160a02c92",
-      "category": "vat",
-      "name": "Germany VAT Agent",
-      "description": "End-to-end VAT workflow for Germany. Intakes source data, runs each of the 3 VAT skills in order, then validates, reconciles and packages the outputs for submission. Wraps: Umsatzsteuer-Jahreserklärung als ELSTER-XML erzeugen; Umsatzsteuer-Voranmeldung (UStVA) als ELSTER-XML erzeugen; Zusammenfassende Meldung (ZM) als ELSTER-XML erzeugen.",
-      "skillCount": 3,
-      "stepCount": 6,
-      "file": "agents/vat.agent.json",
-      "doc": "agents/vat.agent.md"
+      "uuid": "84b9f49a-105e-5f95-9c7b-fb46423fca68",
+      "process": "risk-compliance-legal",
+      "name": "Germany Risk, Compliance & Legal Agent",
+      "description": "Complex, multi-step Risk, Compliance & Legal process for Germany: the risk & integrity workflow — AML/sanctions and regulatory reporting, beneficial-ownership and information-exchange filings, and legal / e-discovery production. Orchestrates 4 skills end to end with intake, cross-filing reconciliation and submission gates.",
+      "skillStepCount": 4,
+      "stepCount": 7,
+      "file": "agents/risk-compliance-legal.agent.json",
+      "doc": "agents/risk-compliance-legal.agent.md"
     }
   ]
 }

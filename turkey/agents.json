@@ -2,44 +2,14 @@
   "region": "turkey",
   "agents": [
     {
-      "uuid": "94811e21-c61b-553d-bc04-0ebac1dd767a",
-      "category": "accounting",
-      "name": "Türkiye Accounting Agent",
-      "description": "End-to-end Accounting workflow for Türkiye. Intakes source data, runs the Accounting skill in order, then validates, reconciles and packages the output for submission. Wraps: e-Defter (XBRL-GL) yevmiye/büyük defter ve berat oluştur.",
-      "skillCount": 1,
-      "stepCount": 4,
-      "file": "agents/accounting.agent.json",
-      "doc": "agents/accounting.agent.md"
-    },
-    {
-      "uuid": "aae0d2d1-95e1-571d-99d5-c0ef0c3280fb",
-      "category": "einvoicing",
-      "name": "Türkiye E-Invoicing Agent",
-      "description": "End-to-end E-Invoicing workflow for Türkiye. Intakes source data, runs each of the 2 E-Invoicing skills in order, then validates, reconciles and packages the outputs for submission. Wraps: e-Arşiv Fatura (UBL-TR) faturası XML oluştur; e-Fatura (UBL-TR 1.2) faturası XML oluştur.",
-      "skillCount": 2,
-      "stepCount": 5,
-      "file": "agents/einvoicing.agent.json",
-      "doc": "agents/einvoicing.agent.md"
-    },
-    {
-      "uuid": "693b6911-84f9-51fe-afd3-eae88e104693",
-      "category": "tax",
-      "name": "Türkiye Tax Agent",
-      "description": "End-to-end Tax workflow for Türkiye. Intakes source data, runs the Tax skill in order, then validates, reconciles and packages the output for submission. Wraps: Muhtasar ve Prim Hizmet Beyannamesi hazırla ve e-Beyanname ile gönder.",
-      "skillCount": 1,
-      "stepCount": 4,
-      "file": "agents/tax.agent.json",
-      "doc": "agents/tax.agent.md"
-    },
-    {
-      "uuid": "ea5d7954-f073-5c3a-b3e7-82224ab18e94",
-      "category": "vat",
-      "name": "Türkiye VAT Agent",
-      "description": "End-to-end VAT workflow for Türkiye. Intakes source data, runs the VAT skill in order, then validates, reconciles and packages the output for submission. Wraps: KDV beyannamesi (KDV1) hazırla ve e-Beyanname ile gönder.",
-      "skillCount": 1,
-      "stepCount": 4,
-      "file": "agents/vat.agent.json",
-      "doc": "agents/vat.agent.md"
+      "uuid": "b1192de8-012b-517a-b801-fcb798cafd80",
+      "process": "indirect-tax",
+      "name": "Türkiye Indirect Tax & E-Invoicing Agent",
+      "description": "Complex, multi-step Indirect Tax & E-Invoicing process for Türkiye: the recurring indirect-tax cycle — issue/convert structured e-invoices, build the VAT/sales-tax return and control statements, and file the related customs / trade-statistics declarations. Orchestrates 3 skills end to end with intake, cross-filing reconciliation and submission gates.",
+      "skillStepCount": 3,
+      "stepCount": 6,
+      "file": "agents/indirect-tax.agent.json",
+      "doc": "agents/indirect-tax.agent.md"
     }
   ]
 }

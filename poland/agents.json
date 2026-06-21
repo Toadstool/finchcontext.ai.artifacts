@@ -2,114 +2,34 @@
   "region": "poland",
   "agents": [
     {
-      "uuid": "7dee967a-6e8f-51ea-9dc4-a0a7329a45da",
-      "category": "financial-statements",
-      "name": "Poland Financial Statements Agent",
-      "description": "End-to-end Financial Statements workflow for Poland. Intakes source data, runs the Financial Statements skill in order, then validates, reconciles and packages the output for submission. Wraps: Budowa ustrukturyzowanego sprawozdania finansowego (e-Sprawozdanie Finansowe / JPK_SF).",
-      "skillCount": 1,
-      "stepCount": 4,
-      "file": "agents/financial-statements.agent.json",
-      "doc": "agents/financial-statements.agent.md"
+      "uuid": "aac21c48-9c14-51af-93a4-afdbe0ad4a3c",
+      "process": "indirect-tax",
+      "name": "Poland Indirect Tax & E-Invoicing Agent",
+      "description": "Complex, multi-step Indirect Tax & E-Invoicing process for Poland: the recurring indirect-tax cycle — issue/convert structured e-invoices, build the VAT/sales-tax return and control statements, and file the related customs / trade-statistics declarations. Orchestrates 6 skills end to end with intake, cross-filing reconciliation and submission gates.",
+      "skillStepCount": 6,
+      "stepCount": 9,
+      "file": "agents/indirect-tax.agent.json",
+      "doc": "agents/indirect-tax.agent.md"
     },
     {
-      "uuid": "21c9e615-ac41-53d5-b8a0-8e99cb9e119b",
-      "category": "healthcare",
-      "name": "Poland Healthcare Agent",
-      "description": "End-to-end Healthcare workflow for Poland. Intakes source data, runs each of the 2 Healthcare skills in order, then validates, reconciles and packages the outputs for submission. Wraps: Budowa dokumentu zdarzenia medycznego (HL7 CDA dla platformy P1); Budowa elektronicznego zwolnienia lekarskiego (eZLA).",
-      "skillCount": 2,
-      "stepCount": 5,
-      "file": "agents/healthcare.agent.json",
-      "doc": "agents/healthcare.agent.md"
-    },
-    {
-      "uuid": "8b93951b-0d1f-5914-84df-b94c4821a2c9",
-      "category": "intrastat",
-      "name": "Poland Intrastat Agent",
-      "description": "End-to-end Intrastat workflow for Poland. Intakes source data, runs the Intrastat skill in order, then validates, reconciles and packages the output for submission. Wraps: Budowa deklaracji Intrastat (XML) dla PUESC.",
-      "skillCount": 1,
-      "stepCount": 4,
-      "file": "agents/intrastat.agent.json",
-      "doc": "agents/intrastat.agent.md"
-    },
-    {
-      "uuid": "910b551f-a798-5e01-9b3b-082db21d11f0",
-      "category": "jpk",
-      "name": "Poland JPK Agent",
-      "description": "End-to-end JPK workflow for Poland. Intakes source data, runs each of the 3 JPK skills in order, then validates, reconciles and packages the outputs for submission. Wraps: Budowa pliku XML JPK_KR_PD (księgi rachunkowe CIT); Budowa pliku XML JPK_ST_KR (ewidencja środków trwałych CIT); Budowa pliku XML JPK_V7M (JPK_VAT z deklaracją).",
-      "skillCount": 3,
-      "stepCount": 6,
-      "file": "agents/jpk.agent.json",
-      "doc": "agents/jpk.agent.md"
-    },
-    {
-      "uuid": "dccf2c13-d553-5242-95ed-ddfbc0bbe5a2",
-      "category": "ksef",
-      "name": "Poland KSeF Agent",
-      "description": "End-to-end KSeF workflow for Poland. Intakes source data, runs the KSeF skill in order, then validates, reconciles and packages the output for submission. Wraps: Konwersja faktury do formatu XML KSeF FA(2).",
-      "skillCount": 1,
-      "stepCount": 4,
-      "file": "agents/ksef.agent.json",
-      "doc": "agents/ksef.agent.md"
-    },
-    {
-      "uuid": "6658578b-0d50-544c-ba6d-f996b19bbfbd",
-      "category": "pit",
-      "name": "Poland PIT Agent",
-      "description": "End-to-end PIT workflow for Poland. Intakes source data, runs the PIT skill in order, then validates, reconciles and packages the output for submission. Wraps: Budowa rocznych informacji płatnika PIT (PIT-11 / PIT-4R / PIT-8AR / IFT-1R XML).",
-      "skillCount": 1,
-      "stepCount": 4,
-      "file": "agents/pit.agent.json",
-      "doc": "agents/pit.agent.md"
-    },
-    {
-      "uuid": "0e4a0264-5f13-5ef2-8aa0-9984089c30db",
-      "category": "statistics",
-      "name": "Poland Statistics Agent",
-      "description": "End-to-end Statistics workflow for Poland. Intakes source data, runs each of the 2 Statistics skills in order, then validates, reconciles and packages the outputs for submission. Wraps: Budowa miesięcznego sprawozdania GUS DG-1; Budowa rocznego sprawozdania GUS Z-06 (zatrudnienie i wynagrodzenia).",
-      "skillCount": 2,
-      "stepCount": 5,
-      "file": "agents/statistics.agent.json",
-      "doc": "agents/statistics.agent.md"
-    },
-    {
-      "uuid": "b0089b95-25c8-50e3-8fb0-e23d21d76325",
-      "category": "ubo",
-      "name": "Poland UBO Agent",
-      "description": "End-to-end UBO workflow for Poland. Intakes source data, runs the UBO skill in order, then validates, reconciles and packages the output for submission. Wraps: Zgłoszenie do CRBR (Centralny Rejestr Beneficjentów Rzeczywistych).",
-      "skillCount": 1,
-      "stepCount": 4,
-      "file": "agents/ubo.agent.json",
-      "doc": "agents/ubo.agent.md"
-    },
-    {
-      "uuid": "ba1a4f54-bc59-53fa-867c-40a9e81dda54",
-      "category": "vat",
-      "name": "Poland VAT Agent",
-      "description": "End-to-end VAT workflow for Poland. Intakes source data, runs the VAT skill in order, then validates, reconciles and packages the output for submission. Wraps: Budowa pliku XML VAT-UE (informacja podsumowująca).",
-      "skillCount": 1,
-      "stepCount": 4,
-      "file": "agents/vat.agent.json",
-      "doc": "agents/vat.agent.md"
-    },
-    {
-      "uuid": "e070465b-c0f2-5ef7-a2ad-8511bce25cfe",
-      "category": "wht",
-      "name": "Poland WHT Agent",
-      "description": "End-to-end WHT workflow for Poland. Intakes source data, runs the WHT skill in order, then validates, reconciles and packages the output for submission. Wraps: Budowa pliku XML IFT-2R (podatek u źródła od zagranicznych osób prawnych).",
-      "skillCount": 1,
-      "stepCount": 4,
-      "file": "agents/wht.agent.json",
-      "doc": "agents/wht.agent.md"
-    },
-    {
-      "uuid": "15dd30f3-a02e-56c9-8733-1b098664ea47",
-      "category": "zus",
-      "name": "Poland ZUS Agent",
-      "description": "End-to-end ZUS workflow for Poland. Intakes source data, runs each of the 4 ZUS skills in order, then validates, reconciles and packages the outputs for submission. Wraps: Budowa pliku XML ZUS DRA/RCA (rozliczenie składek); Budowa dokumentu zbiorczego ZUS KEDU (koperta rozliczeniowa); Budowa raportów ZUS ZUA/ZWUA i RSA (zgłoszenia i przerwy) w pliku KEDU XML; Budowa pliku XML ZUS ZSWA (praca w szczególnych warunkach).",
-      "skillCount": 4,
+      "uuid": "98243747-dfab-5974-a5cc-76ec5e3fee3f",
+      "process": "payroll-workforce",
+      "name": "Poland Payroll & Workforce Compliance Agent",
+      "description": "Complex, multi-step Payroll & Workforce Compliance process for Poland: the pay-cycle close — payroll tax returns, social-security / pension contributions and year-end wage statements. Orchestrates 4 skills end to end with intake, cross-filing reconciliation and submission gates.",
+      "skillStepCount": 4,
       "stepCount": 7,
-      "file": "agents/zus.agent.json",
-      "doc": "agents/zus.agent.md"
+      "file": "agents/payroll-workforce.agent.json",
+      "doc": "agents/payroll-workforce.agent.md"
+    },
+    {
+      "uuid": "d7f04b60-dcc3-5798-a2c0-12d6d5a515a1",
+      "process": "direct-tax-reporting",
+      "name": "Poland Corporate Tax & Statutory Reporting Agent",
+      "description": "Complex, multi-step Corporate Tax & Statutory Reporting process for Poland: the annual close — corporate/income-tax returns and withholding, plus statutory financial statements, disclosures and statistics filings. Orchestrates 5 skills end to end with intake, cross-filing reconciliation and submission gates.",
+      "skillStepCount": 5,
+      "stepCount": 8,
+      "file": "agents/direct-tax-reporting.agent.json",
+      "doc": "agents/direct-tax-reporting.agent.md"
     }
   ]
 }

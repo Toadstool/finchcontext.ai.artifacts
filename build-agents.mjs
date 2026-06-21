@@ -1,30 +1,36 @@
-// build-agents.mjs — Regional Agent generator.
+// build-agents.mjs — Regional process-Agent generator.
 //
-// Reads every region's skills.json, groups skills by category (the first path
-// segment of skill.file), and emits one *agent* per category per region. An
-// agent is an ordered workflow that wraps a category's skill(s) in standard
-// scaffolding steps (intake → run each skill → validate → package), using the
-// same agent schema the web Agent Designer produces (schemaVersion 1, ordered
-// skill/custom steps). See AGENTS-PLAN.md for the design rationale.
+// An *agent* here models a COMPLEX, MULTI-STEP business process, not a thin
+// wrapper around a single skill. Each agent chains **at least 3 skill steps**
+// (the substance of the process) inside a standard workflow spine
+// (intake → run skills → reconcile → validate/submit), using the same agent
+// schema the web Agent Designer produces (schemaVersion 1, ordered skill/custom
+// steps). See AGENTS-PLAN.md for the design rationale.
+//
+// Skills are grouped into process bundles (a partition of the ten top-level
+// domains the web app already defines in src/categories.js). An agent is emitted
+// for a bundle only when it has >= 3 skills. Regions where no single bundle
+// reaches 3 — but that have >= 3 skills overall — get one region-wide
+// "End-to-End Compliance" agent instead, so the whole compliance calendar still
+// forms a genuine multi-step process. Regions with < 3 skills total get no agent
+// (documented as a skill gap in AGENTS-PLAN.md).
 //
 // Output per region:
-//   <region>/agents.json                     ← manifest of the region's agents
-//   <region>/agents/<category>.agent.json     ← agent definition (JSON)
-//   <region>/agents/<category>.agent.md       ← human-readable workflow
+//   <region>/agents.json                      ← manifest of the region's agents
+//   <region>/agents/<process>.agent.json        ← agent definition (JSON)
+//   <region>/agents/<process>.agent.md          ← human-readable workflow
 // Plus a repo-root AGENTS.md index.
 //
-// Usage: node build-agents.mjs
-//
-// Deterministic: agent UUIDs are derived (UUIDv5) from region+category, so
-// re-running is stable and idempotent.
+// Usage: node build-agents.mjs   (deterministic & idempotent; UUIDv5 ids).
 
-import { readFileSync, writeFileSync, mkdirSync, readdirSync, statSync, existsSync } from "node:fs";
+import { readFileSync, writeFileSync, mkdirSync, readdirSync, statSync, existsSync, rmSync } from "node:fs";
 import { join } from "node:path";
 import { createHash } from "node:crypto";
 
 const ROOT = process.cwd();
-const SKILL_REPO_DESC = "FinchContext Regional Agent Builder";
+const GENERATED_BY = "FinchContext Regional Agent Builder";
 const SCHEMA_VERSION = 1;
+const MIN_SKILL_STEPS = 3;
 
 const REGION_NAMES = {
   poland: "Poland", us: "United States", uk: "United Kingdom", germany: "Germany",
@@ -38,79 +44,130 @@ const REGION_NAMES = {
   malaysia: "Malaysia", singapore: "Singapore", global: "Global",
 };
 
-// Category slug → display label. Acronyms and official system names are spelled
-// the way they appear in skill titles; unknown slugs fall back to Title Case.
-const CATEGORY_LABELS = {
-  vat: "VAT", "sales-tax": "Sales & Use Tax", gst: "GST", mtd: "MTD VAT",
-  tax: "Tax", "corporate-tax": "Corporate Tax", "corporation-tax": "Corporation Tax",
-  "business-tax": "Business Tax", "local-tax": "Local Tax", "withholding-tax": "Withholding Tax",
-  "financial-tax": "Financial Transaction Tax", "tax-optimization": "Tax Optimization",
-  pit: "PIT", wht: "WHT", tds: "TDS", cis: "CIS", trusts: "Trusts",
-  "information-returns": "Information Returns", einvoicing: "E-Invoicing", ksef: "KSeF",
-  jpk: "JPK", mydata: "myDATA", "online-szamla": "Online Számla",
-  "qualified-invoice": "Qualified Invoice", "saf-t": "SAF-T", sped: "SPED",
-  payroll: "Payroll", "paye-rti": "PAYE RTI", "social-security": "Social Security",
-  super: "Superannuation", pensions: "Pensions", zus: "ZUS",
-  "health-insurance": "Health Insurance", healthcare: "Healthcare", "healthcare-edi": "Healthcare EDI",
-  aml: "AML", sanctions: "Sanctions", fincen: "FinCEN", fatca: "FATCA", esr: "ESR",
-  ubo: "UBO", dac7: "DAC7", "data-protection": "Data Protection",
-  "legal-ediscovery": "Legal e-Discovery", "legal-disputes": "Legal Disputes",
-  "legal-billing": "Legal Billing", "legal-corporate": "Legal Corporate", "legal-ops": "Legal Ops",
-  "legal-arbitration": "Legal Arbitration", regulatory: "Regulatory Reporting",
-  "financial-statements": "Financial Statements", "financial-reporting": "Financial Reporting",
-  disclosure: "Disclosure", sec: "SEC Reporting", "companies-house": "Companies House",
-  customs: "Customs", intrastat: "Intrastat", eway: "E-Way Bill", ekaer: "EKÁER",
-  logistics: "Logistics", statistics: "Statistics", payments: "Payments", banking: "Banking",
-  insurance: "Insurance", sustainability: "Sustainability", esrs: "ESRS", foia: "FOIA",
-  accounting: "Accounting",
+// Folder slug → top-level domain (mirrors finchcontext.web/src/categories.js
+// CATEGORY_BY_SLUG, plus the two slugs that file falls back on: insurance,
+// financial-tax). Unknown slugs default to "tax".
+const SLUG_DOMAIN = {
+  tax: "tax", "corporate-tax": "tax", "corporation-tax": "tax", "business-tax": "tax",
+  "local-tax": "tax", pit: "tax", "withholding-tax": "tax", wht: "tax", tds: "tax",
+  cis: "tax", trusts: "tax", "information-returns": "tax", "tax-optimization": "tax",
+  "financial-tax": "tax",
+  vat: "vat", "sales-tax": "vat", gst: "vat", mtd: "vat",
+  einvoicing: "einvoicing", ksef: "einvoicing", jpk: "einvoicing", mydata: "einvoicing",
+  "online-szamla": "einvoicing", "qualified-invoice": "einvoicing", "saf-t": "einvoicing",
+  sped: "einvoicing",
+  payroll: "payroll", "employment-tax": "payroll", "social-security": "payroll",
+  "health-insurance": "payroll", super: "payroll", pensions: "payroll",
+  "paye-rti": "payroll", zus: "payroll",
+  customs: "customs", intrastat: "customs", eway: "customs", ekaer: "customs",
+  logistics: "customs",
+  "financial-statements": "reporting", "financial-reporting": "reporting", sec: "reporting",
+  accounting: "reporting", statistics: "reporting", "companies-house": "reporting",
+  disclosure: "reporting", sustainability: "reporting", insurance: "reporting",
+  aml: "compliance", sanctions: "compliance", fincen: "compliance", fatca: "compliance",
+  dac7: "compliance", ubo: "compliance", esr: "compliance", regulatory: "compliance",
+  healthcare: "healthcare", "healthcare-edi": "healthcare",
+  "legal-ediscovery": "legal", "legal-arbitration": "legal", foia: "legal",
+  "legal-billing": "legal", "legal-corporate": "legal", "legal-disputes": "legal",
+  "legal-ops": "legal", "data-protection": "legal",
+  payments: "payments", banking: "payments",
 };
+
+// Process bundles — a partition of the ten domains into coherent, real-world
+// compliance processes. `domains` is order-significant (drives step order).
+const PROCESSES = [
+  {
+    key: "indirect-tax",
+    title: "Indirect Tax & E-Invoicing",
+    domains: ["einvoicing", "vat", "customs"],
+    blurb:
+      "the recurring indirect-tax cycle — issue/convert structured e-invoices, " +
+      "build the VAT/sales-tax return and control statements, and file the " +
+      "related customs / trade-statistics declarations",
+  },
+  {
+    key: "payroll-workforce",
+    title: "Payroll & Workforce Compliance",
+    domains: ["payroll"],
+    blurb:
+      "the pay-cycle close — payroll tax returns, social-security / pension " +
+      "contributions and year-end wage statements",
+  },
+  {
+    key: "direct-tax-reporting",
+    title: "Corporate Tax & Statutory Reporting",
+    domains: ["tax", "reporting"],
+    blurb:
+      "the annual close — corporate/income-tax returns and withholding, plus " +
+      "statutory financial statements, disclosures and statistics filings",
+  },
+  {
+    key: "risk-compliance-legal",
+    title: "Risk, Compliance & Legal",
+    domains: ["compliance", "legal"],
+    blurb:
+      "the risk & integrity workflow — AML/sanctions and regulatory reporting, " +
+      "beneficial-ownership and information-exchange filings, and legal / " +
+      "e-discovery production",
+  },
+  {
+    key: "healthcare",
+    title: "Healthcare Data Exchange",
+    domains: ["healthcare"],
+    blurb:
+      "healthcare transaction processing — claims, eligibility, prescriptions " +
+      "and enrolment in the market's mandated formats",
+  },
+  {
+    key: "payments-treasury",
+    title: "Payments & Treasury",
+    domains: ["payments"],
+    blurb:
+      "treasury disbursement — building bank-ready payment and collection files " +
+      "in the market's clearing formats",
+  },
+];
+const PROCESS_BY_KEY = Object.fromEntries(PROCESSES.map((p) => [p.key, p]));
 
 function titleCase(slug) {
   return slug.split("-").map((w) => w.charAt(0).toUpperCase() + w.slice(1)).join(" ");
 }
-const catLabel = (slug) => CATEGORY_LABELS[slug] || titleCase(slug);
 
-// Deterministic UUIDv5 (SHA-1 based) in the FinchContext agents namespace.
-const NS = "6f1b3d4e-7c2a-4a9f-9b6d-3e0a5c8d2f10"; // fixed namespace for agents
+// Deterministic UUIDv5 in a fixed FinchContext-agents namespace.
+const NS = "6f1b3d4e-7c2a-4a9f-9b6d-3e0a5c8d2f10";
 function uuidv5(name) {
   const nsBytes = NS.replace(/-/g, "").match(/.{2}/g).map((h) => parseInt(h, 16));
-  const nameBytes = Buffer.from(name, "utf8");
   const h = createHash("sha1");
   h.update(Buffer.from(nsBytes));
-  h.update(nameBytes);
+  h.update(Buffer.from(name, "utf8"));
   const b = h.digest();
-  b[6] = (b[6] & 0x0f) | 0x50; // version 5
-  b[8] = (b[8] & 0x3f) | 0x80; // variant
+  b[6] = (b[6] & 0x0f) | 0x50;
+  b[8] = (b[8] & 0x3f) | 0x80;
   const hex = b.toString("hex").slice(0, 32);
   return `${hex.slice(0, 8)}-${hex.slice(8, 12)}-${hex.slice(12, 16)}-${hex.slice(16, 20)}-${hex.slice(20, 32)}`;
 }
 
-function buildAgent(region, category, skills) {
+function buildAgent(region, proc, skills) {
   const regionName = REGION_NAMES[region] || titleCase(region);
-  const label = catLabel(category);
-  const name = `${regionName} ${label} Agent`;
+  const name = `${regionName} ${proc.title} Agent`;
   const skillNames = skills.map((s) => s.name);
   const description =
-    `End-to-end ${label} workflow for ${regionName}. Intakes source data, runs ` +
-    `${skills.length === 1 ? "the" : `each of the ${skills.length}`} ` +
-    `${label} skill${skills.length === 1 ? "" : "s"} in order, then validates, reconciles ` +
-    `and packages the output${skills.length === 1 ? "" : "s"} for submission. ` +
-    `Wraps: ${skillNames.join("; ")}.`;
+    `Complex, multi-step ${proc.title} process for ${regionName}: ${proc.blurb}. ` +
+    `Orchestrates ${skills.length} skills end to end with intake, cross-filing ` +
+    `reconciliation and submission gates.`;
 
   const steps = [];
   let order = 1;
-
   steps.push({
     order: order++,
     type: "custom",
     title: "Intake & scope",
     instruction:
-      `Collect the source data needed for ${regionName} ${label} (PDFs, CSVs, ledger ` +
-      `exports, JSON). Confirm the legal entity, identifiers (tax/registration numbers) ` +
-      `and the filing period in scope, and confirm which of the following outputs are ` +
-      `required this cycle: ${skillNames.join("; ")}.`,
+      `Collect the source data for the ${regionName} ${proc.title} cycle (PDFs, CSVs, ` +
+      `ledger/payroll exports, JSON). Confirm the legal entity, identifiers (tax / ` +
+      `registration numbers) and the period in scope, then confirm which of these ` +
+      `outputs are required this cycle: ${skillNames.join("; ")}.`,
   });
-
   for (const s of skills) {
     steps.push({
       order: order++,
@@ -121,46 +178,48 @@ function buildAgent(region, category, skills) {
       description: s.description,
     });
   }
-
   steps.push({
     order: order++,
     type: "custom",
-    title: "Validate & reconcile",
+    title: "Cross-filing reconciliation",
     instruction:
-      `Run each generated output through its skill's own validation checklist. ` +
-      `Reconcile shared figures and identifiers across the outputs (e.g. totals, tax ` +
-      `IDs, period) so the ${label} submissions are mutually consistent. Recompute — do ` +
-      `not trust printed totals. Flag anything ambiguous to the user before continuing.`,
+      `Reconcile shared figures and identifiers across every output produced above so ` +
+      `the ${proc.title} filings agree with one another (e.g. invoice totals vs. the VAT ` +
+      `return, gross pay vs. social-security bases, ledger vs. statutory accounts). ` +
+      `Recompute every derived total — never trust a printed figure. Surface any ` +
+      `discrepancy to the user before continuing.`,
   });
-
   steps.push({
     order: order++,
     type: "custom",
-    title: "Package & submit",
+    title: "Validate & submit",
     instruction:
-      `Assemble the validated ${label} output(s) for ${regionName}. State the submission ` +
-      `channel and statutory deadline for each, list any pre-submission checks the user ` +
-      `must perform in the official portal, and confirm with the user before they file.`,
+      `Run each output through its skill's own validation checklist. For each filing, ` +
+      `state the submission channel and statutory deadline, list the pre-submission ` +
+      `checks the user must perform in the official portal, and confirm with the user ` +
+      `before they file.`,
   });
 
   return {
     schemaVersion: SCHEMA_VERSION,
-    generatedBy: SKILL_REPO_DESC,
-    uuid: uuidv5(`${region}/${category}`),
+    generatedBy: GENERATED_BY,
+    uuid: uuidv5(`${region}/${proc.key}`),
     region,
-    category,
+    process: proc.key,
     name,
     description,
+    skillStepCount: skills.length,
     steps,
   };
 }
 
-function agentMarkdown(agent) {
+function agentMarkdown(agent, proc) {
   const L = [];
   L.push(`# Agent: ${agent.name}`, "");
   L.push(agent.description, "");
   L.push(`**Region:** ${REGION_NAMES[agent.region] || agent.region}  `);
-  L.push(`**Category:** ${catLabel(agent.category)}  `);
+  L.push(`**Process:** ${proc.title}  `);
+  L.push(`**Skill steps:** ${agent.skillStepCount}  `);
   L.push(`**Agent ID:** \`${agent.uuid}\``, "");
   L.push("---", "", "## Steps", "");
   agent.steps.forEach((step, idx) => {
@@ -181,51 +240,84 @@ function agentMarkdown(agent) {
     }
     L.push("---", "");
   });
-  L.push(`*Generated by ${SKILL_REPO_DESC} · Schema version ${agent.schemaVersion}*`);
+  L.push(`*Generated by ${GENERATED_BY} · Schema version ${agent.schemaVersion}*`);
   return L.join("\n");
 }
 
+// The region-wide fallback process (only used when no themed bundle reaches 3).
+const ENDTOEND = {
+  key: "end-to-end",
+  title: "End-to-End Compliance",
+  domains: null,
+  blurb:
+    "the whole-of-entity compliance calendar — every mandated filing the market " +
+    "requires, run as one coordinated, cross-checked process",
+};
+
 // ── Drive over all regions ──────────────────────────────────────────────────
-const regions = readdirSync(ROOT).filter((d) => {
-  if (d.startsWith(".")) return false;
-  const p = join(ROOT, d);
-  return statSync(p).isDirectory() && existsSync(join(p, "skills.json"));
-}).sort();
+const regions = readdirSync(ROOT)
+  .filter((d) => !d.startsWith(".") && statSync(join(ROOT, d)).isDirectory() && existsSync(join(ROOT, d, "skills.json")))
+  .sort();
 
 const indexRows = [];
+const skipped = [];
 let agentCount = 0;
 
 for (const region of regions) {
   const manifest = JSON.parse(readFileSync(join(ROOT, region, "skills.json"), "utf8"));
-  const byCat = new Map();
+  // group skills by domain
+  const byDomain = new Map();
   for (const s of manifest.skills) {
-    const cat = s.file.split("/")[0];
-    if (!byCat.has(cat)) byCat.set(cat, []);
-    byCat.get(cat).push(s);
+    const slug = s.file.split("/")[0];
+    const dom = SLUG_DOMAIN[slug] || "tax";
+    if (!byDomain.has(dom)) byDomain.set(dom, []);
+    byDomain.get(dom).push(s);
   }
-  const cats = [...byCat.keys()].sort();
-  const agentsDir = join(ROOT, region, "agents");
-  mkdirSync(agentsDir, { recursive: true });
 
+  // Build themed process agents where the bundle has >= MIN_SKILL_STEPS skills.
+  const built = [];
+  for (const proc of PROCESSES) {
+    const skills = proc.domains
+      .flatMap((d) => byDomain.get(d) || [])
+      .sort((a, b) => a.file.localeCompare(b.file));
+    if (skills.length >= MIN_SKILL_STEPS) built.push({ proc, skills });
+  }
+
+  // Fallback: no themed agent but >= MIN_SKILL_STEPS skills overall → one
+  // region-wide End-to-End Compliance agent over every skill.
+  if (built.length === 0) {
+    const all = manifest.skills.slice().sort((a, b) => a.file.localeCompare(b.file));
+    if (all.length >= MIN_SKILL_STEPS) built.push({ proc: ENDTOEND, skills: all });
+  }
+
+  if (built.length === 0) {
+    skipped.push({ region, skills: manifest.skills.length });
+    continue;
+  }
+
+  const agentsDir = join(ROOT, region, "agents");
+  rmSync(agentsDir, { recursive: true, force: true });
+  mkdirSync(agentsDir, { recursive: true });
   const regionManifest = { region, agents: [] };
-  for (const cat of cats) {
-    const skills = byCat.get(cat).slice().sort((a, b) => a.file.localeCompare(b.file));
-    const agent = buildAgent(region, cat, skills);
-    const jsonFile = `agents/${cat}.agent.json`;
-    const mdFile = `agents/${cat}.agent.md`;
+
+  for (const { proc, skills } of built) {
+    const agent = buildAgent(region, proc, skills);
+    if (agent.skillStepCount < MIN_SKILL_STEPS) throw new Error(`agent ${region}/${proc.key} has < ${MIN_SKILL_STEPS} skill steps`);
+    const jsonFile = `agents/${proc.key}.agent.json`;
+    const mdFile = `agents/${proc.key}.agent.md`;
     writeFileSync(join(ROOT, region, jsonFile), JSON.stringify(agent, null, 2) + "\n");
-    writeFileSync(join(ROOT, region, mdFile), agentMarkdown(agent) + "\n");
+    writeFileSync(join(ROOT, region, mdFile), agentMarkdown(agent, proc) + "\n");
     regionManifest.agents.push({
       uuid: agent.uuid,
-      category: cat,
+      process: proc.key,
       name: agent.name,
       description: agent.description,
-      skillCount: skills.length,
+      skillStepCount: agent.skillStepCount,
       stepCount: agent.steps.length,
       file: jsonFile,
       doc: mdFile,
     });
-    indexRows.push({ region, regionName: REGION_NAMES[region] || region, cat, label: catLabel(cat), name: agent.name, skillCount: skills.length });
+    indexRows.push({ region, regionName: REGION_NAMES[region] || region, proc: proc.title, key: proc.key, name: agent.name, skillSteps: agent.skillStepCount });
     agentCount++;
   }
   writeFileSync(join(ROOT, region, "agents.json"), JSON.stringify(regionManifest, null, 2) + "\n");
@@ -234,18 +326,24 @@ for (const region of regions) {
 // ── Root AGENTS.md index ────────────────────────────────────────────────────
 const idx = [];
 idx.push("# Regional Agents Index", "");
-idx.push(`Auto-generated by \`build-agents.mjs\`. **${agentCount} agents** — one per category per region — across **${regions.length} regions**.`, "");
-idx.push("Each agent is an ordered workflow (intake → run each skill → validate → package) built on the region's existing skills, using the same schema as the web Agent Designer. See [AGENTS-PLAN.md](AGENTS-PLAN.md) for design and [AUTHORING.md](AUTHORING.md) for skills.", "");
-let curRegion = null;
+idx.push(`Auto-generated by \`build-agents.mjs\`. **${agentCount} agents** across **${new Set(indexRows.map((r) => r.region)).size} regions** — each a complex, multi-step process with **at least ${MIN_SKILL_STEPS} skill steps**.`, "");
+idx.push("Skills are grouped into process bundles (a partition of the ten top-level domains in the web app's `categories.js`); an agent is emitted only when a bundle has ≥3 skills. Regions where no bundle reaches 3 but that have ≥3 skills get one region-wide *End-to-End Compliance* agent. See [AGENTS-PLAN.md](AGENTS-PLAN.md).", "");
+let cur = null;
 for (const r of indexRows) {
-  if (r.region !== curRegion) {
-    curRegion = r.region;
+  if (r.region !== cur) {
+    cur = r.region;
     idx.push("", `## ${r.regionName} (\`${r.region}\`)`, "");
-    idx.push("| Agent | Category | Skills | Definition |", "|---|---|---|---|");
+    idx.push("| Agent | Process | Skill steps | Definition |", "|---|---|---|---|");
   }
-  idx.push(`| ${r.name} | \`${r.cat}\` | ${r.skillCount} | [\`${r.region}/agents/${r.cat}.agent.json\`](${r.region}/agents/${r.cat}.agent.json) |`);
+  idx.push(`| ${r.name} | ${r.proc} | ${r.skillSteps} | [\`${r.region}/agents/${r.key}.agent.json\`](${r.region}/agents/${r.key}.agent.json) |`);
+}
+if (skipped.length) {
+  idx.push("", "## Regions without an agent (insufficient skills)", "");
+  idx.push("These markets have fewer than 3 skills total, so no complex multi-step agent can be formed yet — see the skill-gap backlog in AGENTS-PLAN.md.", "");
+  idx.push("| Region | Skills |", "|---|---|");
+  for (const s of skipped) idx.push(`| ${REGION_NAMES[s.region] || s.region} (\`${s.region}\`) | ${s.skills} |`);
 }
 idx.push("");
 writeFileSync(join(ROOT, "AGENTS.md"), idx.join("\n"));
 
-console.log(`Generated ${agentCount} agents across ${regions.length} regions.`);
+console.log(`Generated ${agentCount} agents across ${new Set(indexRows.map((r) => r.region)).size} regions; skipped ${skipped.length} (${skipped.map((s) => s.region).join(", ") || "none"}).`);

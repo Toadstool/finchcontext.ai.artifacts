@@ -2,54 +2,14 @@
   "region": "brazil",
   "agents": [
     {
-      "uuid": "390bd963-991a-53d3-bce8-7aa54848b43d",
-      "category": "einvoicing",
-      "name": "Brazil E-Invoicing Agent",
-      "description": "End-to-end E-Invoicing workflow for Brazil. Intakes source data, runs each of the 2 E-Invoicing skills in order, then validates, reconciles and packages the outputs for submission. Wraps: Generate NF-e (Nota Fiscal Eletrônica, modelo 55) XML; Generate NFS-e Padrão Nacional (DPS → NFS-e) XML.",
-      "skillCount": 2,
-      "stepCount": 5,
-      "file": "agents/einvoicing.agent.json",
-      "doc": "agents/einvoicing.agent.md"
-    },
-    {
-      "uuid": "37e76c30-e84b-5798-b599-76455124db39",
-      "category": "payments",
-      "name": "Brazil Payments Agent",
-      "description": "End-to-end Payments workflow for Brazil. Intakes source data, runs the Payments skill in order, then validates, reconciles and packages the output for submission. Wraps: Build a CNAB 240 Payment / Collection File.",
-      "skillCount": 1,
-      "stepCount": 4,
-      "file": "agents/payments.agent.json",
-      "doc": "agents/payments.agent.md"
-    },
-    {
-      "uuid": "84a2409c-31dd-5c37-8408-b05c5a5c720d",
-      "category": "payroll",
-      "name": "Brazil Payroll Agent",
-      "description": "End-to-end Payroll workflow for Brazil. Intakes source data, runs each of the 2 Payroll skills in order, then validates, reconciles and packages the outputs for submission. Wraps: Build EFD-Reinf Event XML (R-2010 Retenção Previdenciária); Build eSocial Event XML (S-1200 Remuneração).",
-      "skillCount": 2,
-      "stepCount": 5,
-      "file": "agents/payroll.agent.json",
-      "doc": "agents/payroll.agent.md"
-    },
-    {
-      "uuid": "568e8ccd-318c-5719-9acb-0c5ef2e3169f",
-      "category": "sped",
-      "name": "Brazil SPED Agent",
-      "description": "End-to-end SPED workflow for Brazil. Intakes source data, runs each of the 2 SPED skills in order, then validates, reconciles and packages the outputs for submission. Wraps: Build SPED EFD-Contribuições (PIS/COFINS) text file; Build SPED Fiscal — EFD ICMS/IPI text file.",
-      "skillCount": 2,
-      "stepCount": 5,
-      "file": "agents/sped.agent.json",
-      "doc": "agents/sped.agent.md"
-    },
-    {
-      "uuid": "e0f93020-eaf3-5689-81e5-dce62a675b5b",
-      "category": "tax",
-      "name": "Brazil Tax Agent",
-      "description": "End-to-end Tax workflow for Brazil. Intakes source data, runs the Tax skill in order, then validates, reconciles and packages the output for submission. Wraps: Build DCTFWeb Declaration (eSocial + EFD-Reinf → DARF).",
-      "skillCount": 1,
-      "stepCount": 4,
-      "file": "agents/tax.agent.json",
-      "doc": "agents/tax.agent.md"
+      "uuid": "8accb16f-0adc-5042-b01c-f872ef042ea6",
+      "process": "indirect-tax",
+      "name": "Brazil Indirect Tax & E-Invoicing Agent",
+      "description": "Complex, multi-step Indirect Tax & E-Invoicing process for Brazil: the recurring indirect-tax cycle — issue/convert structured e-invoices, build the VAT/sales-tax return and control statements, and file the related customs / trade-statistics declarations. Orchestrates 4 skills end to end with intake, cross-filing reconciliation and submission gates.",
+      "skillStepCount": 4,
+      "stepCount": 7,
+      "file": "agents/indirect-tax.agent.json",
+      "doc": "agents/indirect-tax.agent.md"
     }
   ]
 }

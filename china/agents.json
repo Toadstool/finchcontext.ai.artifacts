@@ -2,54 +2,14 @@
   "region": "china",
   "agents": [
     {
-      "uuid": "e03b532c-0177-5012-a37e-93f723f4d9ee",
-      "category": "customs",
-      "name": "China Customs Agent",
-      "description": "End-to-end Customs workflow for China. Intakes source data, runs the Customs skill in order, then validates, reconciles and packages the output for submission. Wraps: Build China customs declaration (报关单) data via the Single Window.",
-      "skillCount": 1,
-      "stepCount": 4,
-      "file": "agents/customs.agent.json",
-      "doc": "agents/customs.agent.md"
-    },
-    {
-      "uuid": "45bc0a61-574b-5d64-9990-e084d4c9fc04",
-      "category": "einvoicing",
-      "name": "China E-Invoicing Agent",
-      "description": "End-to-end E-Invoicing workflow for China. Intakes source data, runs the E-Invoicing skill in order, then validates, reconciles and packages the output for submission. Wraps: Build fully digitalized e-fapiao (全电发票) issuance data.",
-      "skillCount": 1,
-      "stepCount": 4,
-      "file": "agents/einvoicing.agent.json",
-      "doc": "agents/einvoicing.agent.md"
-    },
-    {
-      "uuid": "abd78983-5b6c-5e99-adea-77fb033d190a",
-      "category": "payroll",
-      "name": "China Payroll Agent",
-      "description": "End-to-end Payroll workflow for China. Intakes source data, runs the Payroll skill in order, then validates, reconciles and packages the output for submission. Wraps: Build China social insurance + housing fund (五险一金) contribution data.",
-      "skillCount": 1,
-      "stepCount": 4,
-      "file": "agents/payroll.agent.json",
-      "doc": "agents/payroll.agent.md"
-    },
-    {
-      "uuid": "b320ec24-6866-5dc4-9de2-a60423414773",
-      "category": "tax",
-      "name": "China Tax Agent",
-      "description": "End-to-end Tax workflow for China. Intakes source data, runs the Tax skill in order, then validates, reconciles and packages the output for submission. Wraps: Build China IIT withholding declaration (个人所得税扣缴申报表) data.",
-      "skillCount": 1,
-      "stepCount": 4,
-      "file": "agents/tax.agent.json",
-      "doc": "agents/tax.agent.md"
-    },
-    {
-      "uuid": "ba1ce6d8-298e-5939-926a-95b5dad64b4f",
-      "category": "vat",
-      "name": "China VAT Agent",
-      "description": "End-to-end VAT workflow for China. Intakes source data, runs the VAT skill in order, then validates, reconciles and packages the output for submission. Wraps: Build China VAT return (增值税纳税申报表) filing data.",
-      "skillCount": 1,
-      "stepCount": 4,
-      "file": "agents/vat.agent.json",
-      "doc": "agents/vat.agent.md"
+      "uuid": "52e8036e-2dbd-5111-aa3c-528ce3ca5f9d",
+      "process": "indirect-tax",
+      "name": "China Indirect Tax & E-Invoicing Agent",
+      "description": "Complex, multi-step Indirect Tax & E-Invoicing process for China: the recurring indirect-tax cycle — issue/convert structured e-invoices, build the VAT/sales-tax return and control statements, and file the related customs / trade-statistics declarations. Orchestrates 3 skills end to end with intake, cross-filing reconciliation and submission gates.",
+      "skillStepCount": 3,
+      "stepCount": 6,
+      "file": "agents/indirect-tax.agent.json",
+      "doc": "agents/indirect-tax.agent.md"
     }
   ]
 }
