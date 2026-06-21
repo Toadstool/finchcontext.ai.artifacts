@@ -99,6 +99,26 @@ function extractSteps(md = "") {
   return steps;
 }
 
+// Agent docs use `### Step N: <title>` headings; turn each into a HowTo step
+// (with the first line of prose beneath it) so agent pages get rich JSON-LD.
+function extractAgentSteps(md = "") {
+  const lines = md.split("\n");
+  const steps = [];
+  for (let i = 0; i < lines.length; i++) {
+    const m = lines[i].match(/^###\s+Step\s+\d+:\s*(.+?)\s*$/);
+    if (!m) continue;
+    const name = m[1].trim();
+    let text = "";
+    for (let j = i + 1; j < lines.length; j++) {
+      if (/^#{1,3}\s/.test(lines[j]) || /^---/.test(lines[j])) break;
+      const t = lines[j].trim();
+      if (t && !t.startsWith("**") && !t.startsWith(">")) { text = t; break; }
+    }
+    steps.push({ name, text: (text || name).slice(0, 320) });
+  }
+  return steps;
+}
+
 function copyDirSync(src, dest) {
   mkdirSync(dest, { recursive: true });
   for (const entry of readdirSync(src, { withFileTypes: true })) {
@@ -328,10 +348,10 @@ ${items}
 // Regional page: lists every skill for a single region, each linking to its
 // own skill page. One of these is emitted at dist/<region>/index.html.
 function regionTemplate(group) {
-  const { region, regionName, skills } = group;
+  const { region, regionName, skills, agents = [] } = group;
   const canonical = `${BASE}/${region}/`;
   const count = skills.length;
-  const description = `Browse ${count} ready-to-use AI skill${count === 1 ? "" : "s"} for ${regionName} regulatory, tax, and e-invoicing workflows. Copy any skill or run it instantly in Claude or ChatGPT.`;
+  const description = `Browse ${count} ready-to-use AI skill${count === 1 ? "" : "s"}${agents.length ? ` and ${agents.length} multi-step agent${agents.length === 1 ? "" : "s"}` : ""} for ${regionName} regulatory, tax, and e-invoicing workflows. Copy any skill or run it instantly in Claude or ChatGPT.`;
   const items = skills
     .map(
       (s) => `          <li class="index-item">
@@ -340,6 +360,23 @@ function regionTemplate(group) {
           </li>`
     )
     .join("\n");
+
+  const agentItems = agents
+    .map(
+      (a) => `          <li class="index-item">
+            <a class="index-item__link" href="${BASE}/${esc(a.htmlPath)}">${esc(a.name)}</a>
+            <p class="index-item__desc">${esc(a.description)}</p>
+          </li>`
+    )
+    .join("\n");
+  const agentsSection = agents.length
+    ? `
+      <h2 class="index-title index-title--agents">${esc(regionName)} agents</h2>
+      <p class="index-sub">${agents.length} multi-step agent${agents.length === 1 ? "" : "s"} that chain these skills into complete compliance workflows.</p>
+      <ul class="index-list">
+${agentItems}
+      </ul>`
+    : "";
 
   return `<!DOCTYPE html>
 <html lang="en">
@@ -377,7 +414,7 @@ function regionTemplate(group) {
       <p class="index-sub">${count} ready-to-use skill${count === 1 ? "" : "s"} for ${esc(regionName)}. Open a skill to read it, copy it, or run it in Claude or ChatGPT.</p>
       <ul class="index-list">
 ${items}
-      </ul>
+      </ul>${agentsSection}
       <footer class="skill-footer">
         <a href="${BASE}/">← All regions</a>
         <span>© FinchContext</span>
@@ -392,19 +429,22 @@ ${items}
 // engines (https://llmstxt.org). Auto-generated so it never drifts.
 function llmsTxt(groups) {
   const total = groups.reduce((n, g) => n + g.skills.length, 0);
+  const totalAgents = groups.reduce((n, g) => n + (g.agents?.length || 0), 0);
   const sections = groups
-    .map(
-      (g) =>
-        `## ${g.regionName}\n\n` +
-        g.skills
-          .map((s) => `- [${s.h1 || s.name}](${BASE}/${s.htmlPath}): ${mdToText(s.description)}`)
-          .join("\n")
-    )
+    .map((g) => {
+      const skillLines = g.skills
+        .map((s) => `- [${s.h1 || s.name}](${BASE}/${s.htmlPath}): ${mdToText(s.description)}`)
+        .join("\n");
+      const agentLines = (g.agents || [])
+        .map((a) => `- [${a.h1 || a.name}](${BASE}/${a.htmlPath}): ${mdToText(a.description)}`)
+        .join("\n");
+      return `## ${g.regionName}\n\n` + skillLines + (agentLines ? "\n" + agentLines : "");
+    })
     .join("\n\n");
 
   return `# FinchContext Skills
 
-> ${total} ready-to-use regulatory, tax and e-invoicing skills across ${groups.length} regions. Each skill converts ordinary invoice, payroll or return data into the exact structured file (XML/JSON/EDI) a country's tax authority or e-invoicing system requires. Skills run inside the user's own Claude or ChatGPT, so source data never leaves their control.
+> ${total} ready-to-use regulatory, tax and e-invoicing skills — plus ${totalAgents} multi-step agents that chain them into complete compliance workflows — across ${groups.length} regions. Each skill converts ordinary invoice, payroll or return data into the exact structured file (XML/JSON/EDI) a country's tax authority or e-invoicing system requires. Skills and agents run inside the user's own Claude or ChatGPT, so source data never leaves their control.
 
 - [All skills (index)](${BASE}/)
 - [FinchContext home](${SITE}/)
@@ -493,7 +533,60 @@ for (const region of regionDirs) {
     sitemapUrls.push({ loc: canonical, priority: "0.6" });
   }
 
-  groups.push({ region, regionName, skills: groupSkills });
+  // Render an indexable HTML page for each pre-built agent (from agents.json),
+  // so search engines and answer engines can discover the regional agents the
+  // same way they discover skills.
+  const groupAgents = [];
+  let agentsManifest = null;
+  try {
+    agentsManifest = JSON.parse(readFileSync(join(region, "agents.json"), "utf8"));
+  } catch {
+    agentsManifest = null;
+  }
+  for (const a of agentsManifest?.agents || []) {
+    let md;
+    try {
+      md = readFileSync(join(region, a.doc), "utf8");
+    } catch {
+      continue;
+    }
+    const bodyHtml = marked.parse(md);
+    const htmlPath = `${region}/agents/${a.process}.html`;
+    const canonical = `${BASE}/${htmlPath}`;
+    const h1 = extractH1(md) || a.name;
+    const steps = extractAgentSteps(md);
+    const keywords = [
+      manifest.region,
+      regionName.toLowerCase(),
+      a.process.replace(/-/g, " "),
+      "ai agent",
+      "compliance automation",
+      "multi-step workflow",
+    ].join(", ");
+
+    const html = pageTemplate({
+      title: a.name,
+      description: a.description,
+      keywords,
+      canonical,
+      region: manifest.region,
+      regionName,
+      bodyHtml,
+      source: jsString(md),
+      h1,
+      steps,
+    });
+
+    const outFile = join(OUT, htmlPath);
+    mkdirSync(dirname(outFile), { recursive: true });
+    writeFileSync(outFile, html);
+    pageCount += 1;
+
+    groupAgents.push({ ...a, htmlPath, h1 });
+    sitemapUrls.push({ loc: canonical, priority: "0.6" });
+  }
+
+  groups.push({ region, regionName, skills: groupSkills, agents: groupAgents });
 }
 
 // One regional landing page per region (dist/<region>/index.html), plus the
@@ -508,5 +601,6 @@ writeFileSync(join(OUT, "sitemap.xml"), sitemapXml(sitemapUrls));
 writeFileSync(join(OUT, "llms.txt"), llmsTxt(groups));
 copyFileSync("skill.css", join(OUT, "skill.css"));
 
-console.log(`Generated ${pageCount} skill page(s) across ${groups.length} region(s) into ${OUT}/`);
+const agentPageCount = groups.reduce((n, g) => n + (g.agents?.length || 0), 0);
+console.log(`Generated ${pageCount} page(s) (incl. ${agentPageCount} agent page(s)) across ${groups.length} region(s) into ${OUT}/`);
 console.log(`Index: ${OUT}/index.html  Sitemap: ${OUT}/sitemap.xml (${sitemapUrls.length} URLs)`);
