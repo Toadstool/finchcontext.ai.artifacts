@@ -1,0 +1,54 @@
+{
+  "schemaVersion": 1,
+  "generatedBy": "FinchContext Regional Agent Builder",
+  "uuid": "98833621-fede-5c81-afbe-128ac2b900bf",
+  "region": "spain",
+  "process": "direct-tax-reporting",
+  "name": "Spain Corporate Tax & Statutory Reporting Agent",
+  "description": "Complex, multi-step Corporate Tax & Statutory Reporting process for Spain: the annual close — corporate/income-tax returns and withholding, plus statutory financial statements, disclosures and statistics filings. Orchestrates 3 skills end to end with intake, cross-filing reconciliation and submission gates.",
+  "skillStepCount": 3,
+  "steps": [
+    {
+      "order": 1,
+      "type": "custom",
+      "title": "Intake & scope",
+      "instruction": "Collect the source data for the Spain Corporate Tax & Statutory Reporting cycle (PDFs, CSVs, ledger/payroll exports, JSON). Confirm the legal entity, identifiers (tax / registration numbers) and the period in scope, then confirm which of these outputs are required this cycle: Build the Modelo 200 Corporate Tax Return; Build Cuentas Anuales XBRL (Registro Mercantil); Build a Spain Personal Tax-Optimization Plan (JSON)."
+    },
+    {
+      "order": 2,
+      "type": "skill",
+      "name": "Build the Modelo 200 Corporate Tax Return",
+      "skillId": "e944e230-5987-44b3-8ded-39a025ec1760",
+      "region": "spain",
+      "description": "Convert annual accounts and tax adjustments into the AEAT Modelo 200 (Impuesto sobre Sociedades) return dataset — resultado contable to base imponible bridge, ajustes extracontables, tipo de gravamen, deducciones, retenciones y pagos fraccionados"
+    },
+    {
+      "order": 3,
+      "type": "skill",
+      "name": "Build Cuentas Anuales XBRL (Registro Mercantil)",
+      "skillId": "21d2ef23-39d1-444e-96bf-2e8539210561",
+      "region": "spain",
+      "description": "Convert annual accounts into the Cuentas Anuales XBRL instance (taxonomía PGC) for the depósito digital de cuentas at the Registro Mercantil — schemaRef, period/entity contexts, EUR unit and Balance / Pérdidas y Ganancias facts with the Activo = Patrimonio Neto + Pasivo balance check and prior-year comparatives"
+    },
+    {
+      "order": 4,
+      "type": "skill",
+      "name": "Build a Spain Personal Tax-Optimization Plan (JSON)",
+      "skillId": "ef113ca3-ef60-4441-bd86-0ae8ff0bae0b",
+      "region": "spain",
+      "description": "Convert a Spanish taxpayer’s income and asset profile into a prioritized tax-optimization plan (JSON) — legal levers (pension plans, Beckham regime, donations, reinvestment) with Ley 35/2006 basis, estimated saving and deadline."
+    },
+    {
+      "order": 5,
+      "type": "custom",
+      "title": "Cross-filing reconciliation",
+      "instruction": "Reconcile shared figures and identifiers across every output produced above so the Corporate Tax & Statutory Reporting filings agree with one another (e.g. invoice totals vs. the VAT return, gross pay vs. social-security bases, ledger vs. statutory accounts). Recompute every derived total — never trust a printed figure. Surface any discrepancy to the user before continuing."
+    },
+    {
+      "order": 6,
+      "type": "custom",
+      "title": "Validate & submit",
+      "instruction": "Run each output through its skill's own validation checklist. For each filing, state the submission channel and statutory deadline, list the pre-submission checks the user must perform in the official portal, and confirm with the user before they file."
+    }
+  ]
+}

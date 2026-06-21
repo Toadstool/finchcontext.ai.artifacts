@@ -1,0 +1,35 @@
+{
+  "region": "european-union",
+  "agents": [
+    {
+      "uuid": "3b2a4cc5-9b99-52ce-98c8-ef473f1d31aa",
+      "process": "indirect-tax",
+      "name": "European Union Indirect Tax & E-Invoicing Agent",
+      "description": "Complex, multi-step Indirect Tax & E-Invoicing process for European Union: the recurring indirect-tax cycle — issue/convert structured e-invoices, build the VAT/sales-tax return and control statements, and file the related customs / trade-statistics declarations. Orchestrates 3 skills end to end with intake, cross-filing reconciliation and submission gates.",
+      "skillStepCount": 3,
+      "stepCount": 6,
+      "file": "agents/indirect-tax.agent.json",
+      "doc": "agents/indirect-tax.agent.md"
+    },
+    {
+      "uuid": "8885943a-7b54-596d-9311-0f107060fc0f",
+      "process": "direct-tax-reporting",
+      "name": "European Union Corporate Tax & Statutory Reporting Agent",
+      "description": "Complex, multi-step Corporate Tax & Statutory Reporting process for European Union: the annual close — corporate/income-tax returns and withholding, plus statutory financial statements, disclosures and statistics filings. Orchestrates 7 skills end to end with intake, cross-filing reconciliation and submission gates.",
+      "skillStepCount": 7,
+      "stepCount": 10,
+      "file": "agents/direct-tax-reporting.agent.json",
+      "doc": "agents/direct-tax-reporting.agent.md"
+    },
+    {
+      "uuid": "1d9dbdad-c462-5cfa-80ad-ec835605e31d",
+      "process": "risk-compliance-legal",
+      "name": "European Union Risk, Compliance & Legal Agent",
+      "description": "Complex, multi-step Risk, Compliance & Legal process for European Union: the risk & integrity workflow — AML/sanctions and regulatory reporting, beneficial-ownership and information-exchange filings, and legal / e-discovery production. Orchestrates 7 skills end to end with intake, cross-filing reconciliation and submission gates.",
+      "skillStepCount": 7,
+      "stepCount": 10,
+      "file": "agents/risk-compliance-legal.agent.json",
+      "doc": "agents/risk-compliance-legal.agent.md"
+    }
+  ]
+}

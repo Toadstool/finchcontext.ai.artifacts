@@ -1,0 +1,62 @@
+{
+  "schemaVersion": 1,
+  "generatedBy": "FinchContext Regional Agent Builder",
+  "uuid": "14abda8c-0564-5711-a2ad-bd29728d137d",
+  "region": "italy",
+  "process": "direct-tax-reporting",
+  "name": "Italy Corporate Tax & Statutory Reporting Agent",
+  "description": "Complex, multi-step Corporate Tax & Statutory Reporting process for Italy: the annual close — corporate/income-tax returns and withholding, plus statutory financial statements, disclosures and statistics filings. Orchestrates 4 skills end to end with intake, cross-filing reconciliation and submission gates.",
+  "skillStepCount": 4,
+  "steps": [
+    {
+      "order": 1,
+      "type": "custom",
+      "title": "Intake & scope",
+      "instruction": "Collect the source data for the Italy Corporate Tax & Statutory Reporting cycle (PDFs, CSVs, ledger/payroll exports, JSON). Confirm the legal entity, identifiers (tax / registration numbers) and the period in scope, then confirm which of these outputs are required this cycle: Build Bilancio d'Esercizio XBRL (Registro delle Imprese); Build the Italian FTT (Tobin Tax) Declaration; Build an Italy Personal Tax-Optimization Plan (JSON); Build F24 Delega di Pagamento (Telematico)."
+    },
+    {
+      "order": 2,
+      "type": "skill",
+      "name": "Build Bilancio d'Esercizio XBRL (Registro delle Imprese)",
+      "skillId": "381ea8a8-53a6-4ee7-a8f9-2a7c0db8de96",
+      "region": "italy",
+      "description": "Convert annual financial statements into the Bilancio d'esercizio XBRL instance (tassonomia XBRL Italia, itcc-ci — Stato Patrimoniale, Conto Economico, Nota Integrativa, Rendiconto Finanziario) for deposit at the Registro delle Imprese via InfoCamere (DIRE / Webtelemaco)"
+    },
+    {
+      "order": 3,
+      "type": "skill",
+      "name": "Build the Italian FTT (Tobin Tax) Declaration",
+      "skillId": "9a11a8ca-daa6-47b1-8255-6637ad3bcbfd",
+      "region": "italy",
+      "description": "Convert in-scope transactions into the Italian FTT return (Modello FTT) — share-transfer component (0.1%/0.2%) on net daily balances, derivative fixed tariffs, HFT component, exemptions, and a worked example"
+    },
+    {
+      "order": 4,
+      "type": "skill",
+      "name": "Build an Italy Personal Tax-Optimization Plan (JSON)",
+      "skillId": "d84c2df2-bd2e-4235-9852-696caf53a1b4",
+      "region": "italy",
+      "description": "Convert an Italian taxpayer’s income and asset profile into a prioritized tax-optimization plan (JSON) — legal levers (regime forfettario, cedolare secca, previdenza, impatriati) with TUIR basis, estimated saving and deadline."
+    },
+    {
+      "order": 5,
+      "type": "skill",
+      "name": "Build F24 Delega di Pagamento (Telematico)",
+      "skillId": "a586ece1-c72e-4385-a889-48b463680596",
+      "region": "italy",
+      "description": "Convert tax and contribution amounts due into the F24 delega di pagamento (modello F24 telematico) with the correct codici tributo / causali contributo, transmitted via Entratel/Fisconline for unified payment of imposte and contributi and the compensazione of crediti"
+    },
+    {
+      "order": 6,
+      "type": "custom",
+      "title": "Cross-filing reconciliation",
+      "instruction": "Reconcile shared figures and identifiers across every output produced above so the Corporate Tax & Statutory Reporting filings agree with one another (e.g. invoice totals vs. the VAT return, gross pay vs. social-security bases, ledger vs. statutory accounts). Recompute every derived total — never trust a printed figure. Surface any discrepancy to the user before continuing."
+    },
+    {
+      "order": 7,
+      "type": "custom",
+      "title": "Validate & submit",
+      "instruction": "Run each output through its skill's own validation checklist. For each filing, state the submission channel and statutory deadline, list the pre-submission checks the user must perform in the official portal, and confirm with the user before they file."
+    }
+  ]
+}

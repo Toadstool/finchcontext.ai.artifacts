@@ -1,0 +1,15 @@
+{
+  "region": "portugal",
+  "agents": [
+    {
+      "uuid": "fb7e5570-98e1-5d6b-bcb0-5f4f91311077",
+      "process": "end-to-end",
+      "name": "Portugal End-to-End Compliance Agent",
+      "description": "Complex, multi-step End-to-End Compliance process for Portugal: the whole-of-entity compliance calendar — every mandated filing the market requires, run as one coordinated, cross-checked process. Orchestrates 3 skills end to end with intake, cross-filing reconciliation and submission gates.",
+      "skillStepCount": 3,
+      "stepCount": 6,
+      "file": "agents/end-to-end.agent.json",
+      "doc": "agents/end-to-end.agent.md"
+    }
+  ]
+}

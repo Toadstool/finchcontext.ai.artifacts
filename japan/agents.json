@@ -1,0 +1,25 @@
+{
+  "region": "japan",
+  "agents": [
+    {
+      "uuid": "7cfcac03-49bd-5e77-9640-94da79800221",
+      "process": "payroll-workforce",
+      "name": "Japan Payroll & Workforce Compliance Agent",
+      "description": "Complex, multi-step Payroll & Workforce Compliance process for Japan: the pay-cycle close — payroll tax returns, social-security / pension contributions and year-end wage statements. Orchestrates 3 skills end to end with intake, cross-filing reconciliation and submission gates.",
+      "skillStepCount": 3,
+      "stepCount": 6,
+      "file": "agents/payroll-workforce.agent.json",
+      "doc": "agents/payroll-workforce.agent.md"
+    },
+    {
+      "uuid": "5857ece1-30d1-52c0-92ae-6d0827434b6a",
+      "process": "direct-tax-reporting",
+      "name": "Japan Corporate Tax & Statutory Reporting Agent",
+      "description": "Complex, multi-step Corporate Tax & Statutory Reporting process for Japan: the annual close — corporate/income-tax returns and withholding, plus statutory financial statements, disclosures and statistics filings. Orchestrates 7 skills end to end with intake, cross-filing reconciliation and submission gates.",
+      "skillStepCount": 7,
+      "stepCount": 10,
+      "file": "agents/direct-tax-reporting.agent.json",
+      "doc": "agents/direct-tax-reporting.agent.md"
+    }
+  ]
+}

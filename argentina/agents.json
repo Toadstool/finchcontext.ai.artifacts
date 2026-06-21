@@ -1,0 +1,15 @@
+{
+  "region": "argentina",
+  "agents": [
+    {
+      "uuid": "66135779-3f6e-5289-aaaa-09eda6c9ada0",
+      "process": "end-to-end",
+      "name": "Argentina End-to-End Compliance Agent",
+      "description": "Complex, multi-step End-to-End Compliance process for Argentina: the whole-of-entity compliance calendar — every mandated filing the market requires, run as one coordinated, cross-checked process. Orchestrates 5 skills end to end with intake, cross-filing reconciliation and submission gates.",
+      "skillStepCount": 5,
+      "stepCount": 8,
+      "file": "agents/end-to-end.agent.json",
+      "doc": "agents/end-to-end.agent.md"
+    }
+  ]
+}

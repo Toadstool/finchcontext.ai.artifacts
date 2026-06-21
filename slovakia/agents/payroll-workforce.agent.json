@@ -1,0 +1,70 @@
+{
+  "schemaVersion": 1,
+  "generatedBy": "FinchContext Regional Agent Builder",
+  "uuid": "f2d102e6-471c-54fe-a377-b6d8de1aa5ae",
+  "region": "slovakia",
+  "process": "payroll-workforce",
+  "name": "Slovakia Payroll & Workforce Compliance Agent",
+  "description": "Complex, multi-step Payroll & Workforce Compliance process for Slovakia: the pay-cycle close — payroll tax returns, social-security / pension contributions and year-end wage statements. Orchestrates 5 skills end to end with intake, cross-filing reconciliation and submission gates.",
+  "skillStepCount": 5,
+  "steps": [
+    {
+      "order": 1,
+      "type": "custom",
+      "title": "Intake & scope",
+      "instruction": "Collect the source data for the Slovakia Payroll & Workforce Compliance cycle (PDFs, CSVs, ledger/payroll exports, JSON). Confirm the legal entity, identifiers (tax / registration numbers) and the period in scope, then confirm which of these outputs are required this cycle: Vytvorenie oznámenia zamestnávateľa o poistencoch (XML) pre zdravotnú poisťovňu; Vytvorenie výkazu preddavkov na poistné (dávka 514 XML) pre zdravotnú poisťovňu; Vytvoriť mesačný výkaz poistného (Sociálna poisťovňa MVP XML); Vytvorenie registračného listu fyzickej osoby (RLFO XML) pre Sociálnu poisťovňu; Vytvorenie výkazu poistného a príspevkov (VPP XML) pre Sociálnu poisťovňu."
+    },
+    {
+      "order": 2,
+      "type": "skill",
+      "name": "Vytvorenie oznámenia zamestnávateľa o poistencoch (XML) pre zdravotnú poisťovňu",
+      "skillId": "68a96266-a367-4ee6-ab08-fdbda47bf51e",
+      "region": "slovakia",
+      "description": "Preveďte udalosti vzniku, zániku a zmeny zdravotného poistenia zamestnancov na oznámenie zamestnávateľa o poistencoch vo formáte XML pre zdravotné poisťovne VšZP, Dôvera a Union cez ePobočku — identifikácia zamestnávateľa a poistenca (rodné číslo), kód udalosti a dátum udalosti, kategória platiteľa poistného, samostatné oznámenie pre každú poisťovňu, lehota (spravidla 8 dní) a nadväznosť na výkaz preddavkov (dávka 514), s vyriešeným príkladom"
+    },
+    {
+      "order": 3,
+      "type": "skill",
+      "name": "Vytvorenie výkazu preddavkov na poistné (dávka 514 XML) pre zdravotnú poisťovňu",
+      "skillId": "ad5db7f2-430d-4d4f-830f-845c0770356d",
+      "region": "slovakia",
+      "description": "Preveďte mesačnú mzdovú agendu na výkaz preddavkov na poistné (dávka 514) vo formáte XML pre zdravotné poisťovne VšZP, Dôvera a Union cez ePobočku — identifikácia zamestnávateľa a poistenca (rodné číslo), vymeriavací základ a sadzba, preddavok zamestnanca a zamestnávateľa, znížená sadzba pre osoby so zdravotným postihnutím, samostatný výkaz pre každú poisťovňu a súčty splatné, s vyriešeným príkladom"
+    },
+    {
+      "order": 4,
+      "type": "skill",
+      "name": "Vytvoriť mesačný výkaz poistného (Sociálna poisťovňa MVP XML)",
+      "skillId": "de64be03-1c7c-4d90-8cdb-1a12e59f1961",
+      "region": "slovakia",
+      "description": "Preveďte mesačné mzdové údaje na XML mesačný výkaz poistného a príspevkov (MVP) na elektronické podanie do Sociálnej poisťovne cez portál e-Služby — identifikácia zamestnávateľa (IČO, variabilný symbol), riadky zamestnancov s rodným číslom, vymeriavacie základy a sadzby jednotlivých fondov, podiel zamestnanca a zamestnávateľa, kontrola súčtov a vyriešený príklad"
+    },
+    {
+      "order": 5,
+      "type": "skill",
+      "name": "Vytvorenie registračného listu fyzickej osoby (RLFO XML) pre Sociálnu poisťovňu",
+      "skillId": "af90439f-ac28-4008-a2ce-1eb41f41975e",
+      "region": "slovakia",
+      "description": "Preveďte prihlášky, odhlášky a zmeny zamestnancov na registračný list fyzickej osoby (RLFO) vo formáte XML pre e-Služby Sociálnej poisťovne — identifikácia zamestnávateľa (IČO, odvodové číslo), identifikácia zamestnanca (rodné číslo/BIČ), druh poistenia a typ právneho vzťahu (vrátane dohôd DoVP/DoPČ/DoBPŠ), dátum vzniku/zániku poistenia, príznaky poistení (NP/DP/PvN/GP/UP) a vyriešený príklad pripravený na odoslanie (schéma v2026 platná od 1.11.2025)"
+    },
+    {
+      "order": 6,
+      "type": "skill",
+      "name": "Vytvorenie výkazu poistného a príspevkov (VPP XML) pre Sociálnu poisťovňu",
+      "skillId": "79f1ebd6-5e36-439b-85e5-cdfdbd6a844c",
+      "region": "slovakia",
+      "description": "Preveďte nepravidelné a obdobné príjmy na výkaz poistného a príspevkov (VPP) vo formáte XML pre e-Služby Sociálnej poisťovne — identifikácia zamestnávateľa (IČO, odvodové číslo) a poistenca (rodné číslo/BIČ), priznané obdobie, vymeriavací základ, príspevky podľa jednotlivých fondov (starobné, invalidné, nemocenské, poistenie v nezamestnanosti, garančné, úrazové, rezervný fond) s rozdelením na zamestnanca a zamestnávateľa, maximálny vymeriavací základ a súčty splatné, s vyriešeným príkladom (schéma v2026)"
+    },
+    {
+      "order": 7,
+      "type": "custom",
+      "title": "Cross-filing reconciliation",
+      "instruction": "Reconcile shared figures and identifiers across every output produced above so the Payroll & Workforce Compliance filings agree with one another (e.g. invoice totals vs. the VAT return, gross pay vs. social-security bases, ledger vs. statutory accounts). Recompute every derived total — never trust a printed figure. Surface any discrepancy to the user before continuing."
+    },
+    {
+      "order": 8,
+      "type": "custom",
+      "title": "Validate & submit",
+      "instruction": "Run each output through its skill's own validation checklist. For each filing, state the submission channel and statutory deadline, list the pre-submission checks the user must perform in the official portal, and confirm with the user before they file."
+    }
+  ]
+}
