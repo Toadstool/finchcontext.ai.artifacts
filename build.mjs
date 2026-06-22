@@ -7,9 +7,11 @@ const BASE = `${SITE}/skills`;
 const OUT = "dist";
 const TODAY = new Date().toISOString().slice(0, 10);
 
-// Contact address used by the "Request premium version" CTA on every skill
-// page. Mirrors VITE_CONTACT_EMAIL in the web app.
-const PREMIUM_EMAIL = "finch.krk@gmail.com";
+// The "Request premium version" CTA on every skill page links here — the web
+// app's "Pro Skill Upgrade" page, which explains the premium offer and takes
+// the request. The skill identity is passed via query params (the static pages
+// can't write to the SPA's sessionStorage).
+const PREMIUM_URL = `${SITE}/validate`;
 
 // Human-readable region names, keyed by the folder / skills.json "region" value.
 const REGION_NAMES = {
@@ -117,7 +119,7 @@ function htmlPathFor(region, file) {
   return `${region}/${file.replace(/\.md$/, ".html")}`;
 }
 
-function pageTemplate({ title, description, keywords, canonical, region, regionName, bodyHtml, source, h1, steps }) {
+function pageTemplate({ title, description, keywords, canonical, region, regionName, bodyHtml, source, h1, steps, uuid }) {
   const techArticle = {
     "@type": "TechArticle",
     "@id": `${canonical}#article`,
@@ -190,17 +192,15 @@ function pageTemplate({ title, description, keywords, canonical, region, regionN
     "@graph": [techArticle, ...(howTo ? [howTo] : []), faq],
   };
 
-  // "Request premium version" CTA — a mailto so the static page needs no
-  // backend. Prefilled subject/body identify the exact skill and region so the
-  // owner can follow up with the professionally validated & tested version.
-  const premiumSubject = `Premium version request: ${h1 || title}`;
-  const premiumBody =
-    `Hi FinchContext team,\n\n` +
-    `I'd like to request the premium, professionally validated & tested version of the "${h1 || title}" skill (${regionName}).\n\n` +
-    `Page: ${canonical}\n`;
-  const premiumHref = `mailto:${PREMIUM_EMAIL}?subject=${encodeURIComponent(
-    premiumSubject
-  )}&body=${encodeURIComponent(premiumBody)}`;
+  // "Request premium version" CTA — links to the web app's Pro Skill Upgrade
+  // page, carrying the skill identity so that page can explain the request and
+  // attribute it to this exact skill.
+  const premiumParams = new URLSearchParams({
+    skill: h1 || title,
+    region,
+    uuid: uuid || "",
+  }).toString();
+  const premiumHref = `${PREMIUM_URL}?${premiumParams}`;
 
   return `<!DOCTYPE html>
 <html lang="en">
@@ -499,6 +499,7 @@ for (const region of regionDirs) {
       source: jsString(md),
       h1,
       steps,
+      uuid: skill.uuid,
     });
 
     const outFile = join(OUT, htmlPath);
