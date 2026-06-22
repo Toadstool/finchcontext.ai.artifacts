@@ -5,7 +5,7 @@
 import { describe, it, expect, beforeAll } from "vitest";
 import { existsSync, readFileSync } from "node:fs";
 import { join } from "node:path";
-import { ROOT, allSkills, regionDirs } from "../lib/skills.mjs";
+import { ROOT, allSkills, allAgents, regionDirs } from "../lib/skills.mjs";
 
 const out = join(ROOT, "dist");
 
@@ -58,6 +58,13 @@ describe("static site build", () => {
   it("emits an HTML page for every skill", () => {
     const missing = allSkills()
       .map((s) => join(s.region, s.file.replace(/\.md$/, ".html")))
+      .filter((p) => !existsSync(join(out, p)));
+    expect(missing).toEqual([]);
+  });
+
+  it("emits an HTML page for every agent", () => {
+    const missing = allAgents()
+      .map((a) => a.htmlPath)
       .filter((p) => !existsSync(join(out, p)));
     expect(missing).toEqual([]);
   });
@@ -315,13 +322,16 @@ describe("sitemap.xml", () => {
     expect(open).toBe(close);
   });
 
-  it("includes the skills index, one entry per region, and one per skill, each with lastmod & priority", () => {
+  it("includes the skills index, one entry per region, one per skill, and one per agent, each with lastmod & priority", () => {
     const xml = sitemap();
-    // index (1) + one regional page per region + one page per skill.
-    const total = 1 + regionDirs().length + allSkills().length;
+    // index (1) + one regional page per region + one page per skill + one per agent.
+    const total = 1 + regionDirs().length + allSkills().length + allAgents().length;
     expect(xml).toContain(`<loc>${BASE}/</loc>`);
     for (const region of regionDirs()) {
       expect(xml).toContain(`<loc>${BASE}/${region}/</loc>`);
+    }
+    for (const a of allAgents()) {
+      expect(xml).toContain(`<loc>${BASE}/${a.htmlPath}</loc>`);
     }
     expect((xml.match(/<loc>/g) || []).length).toBe(total);
     expect((xml.match(/<lastmod>\d{4}-\d{2}-\d{2}<\/lastmod>/g) || []).length).toBe(total);
@@ -330,16 +340,16 @@ describe("sitemap.xml", () => {
 });
 
 describe("llms.txt map", () => {
-  it("has the header, a section per region, and a bullet per skill", () => {
+  it("has the header, a section per region, and a bullet per skill and per agent", () => {
     const txt = readFileSync(join(out, "llms.txt"), "utf8");
     expect(txt.startsWith("# FinchContext Skills")).toBe(true);
 
     // one "## <Region>" heading per region; one "- [name](url): desc" bullet
-    // per skill (the header nav bullets have no ": description" suffix).
+    // per skill and per agent (the header nav bullets have no ": description").
     const headings = (txt.match(/^## .+$/gm) || []).length;
     const bullets = (txt.match(/^- \[.+\]\([^)]*\): .+$/gm) || []).length;
     expect(headings).toBe(regionDirs().length);
-    expect(bullets).toBe(allSkills().length);
+    expect(bullets).toBe(allSkills().length + allAgents().length);
   });
 
   it("carries the intro blockquote and the three nav links", () => {

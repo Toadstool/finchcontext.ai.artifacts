@@ -1,0 +1,70 @@
+{
+  "schemaVersion": 1,
+  "generatedBy": "FinchContext Regional Agent Builder",
+  "uuid": "d1c8d90f-c5d9-5cfe-9c82-83f2f5f63c01",
+  "region": "us",
+  "process": "risk-compliance",
+  "name": "United States Risk & Compliance Agent",
+  "description": "Complex, multi-step Risk & Compliance process for United States: the financial-crime & regulatory watch — sanctions screening, BSA/FinCEN filings, FATCA information reporting and prudential call reports. Orchestrates 5 skills end to end with intake, cross-filing reconciliation and submission gates.",
+  "skillStepCount": 5,
+  "steps": [
+    {
+      "order": 1,
+      "type": "custom",
+      "title": "Intake & scope",
+      "instruction": "Collect the source data for the United States Risk & Compliance cycle (PDFs, CSVs, ledger/payroll exports, JSON). Confirm the legal entity, identifiers (tax / registration numbers) and the period in scope, then confirm which of these outputs are required this cycle: Screen Against OFAC SDN / Consolidated Sanctions List; Build FBAR Batch E-File (FinCEN 114 XML); File Beneficial Ownership Information Report (BOIR); Build the FATCA Form 8966 XML; Build an FFIEC Call Report (XBRL)."
+    },
+    {
+      "order": 2,
+      "type": "skill",
+      "name": "Screen Against OFAC SDN / Consolidated Sanctions List",
+      "skillId": "4196b400-66bc-4509-b110-d7c78c554255",
+      "region": "us",
+      "description": "Screen a party list against the OFAC SDN and Consolidated Sanctions lists — ingest the official OFAC XML/CSV/SDN-Advanced files, normalize and fuzzy-match names against primary names and aliases (AKA/FKA), disambiguate with DOB/nationality/ID/vessel-IMO, apply the 50% Rule, and emit scored potential matches with block/reject/clear decisions and a worked example"
+    },
+    {
+      "order": 3,
+      "type": "skill",
+      "name": "Build FBAR Batch E-File (FinCEN 114 XML)",
+      "skillId": "c9d2c460-1ed1-4a79-961b-439bc4a8bc92",
+      "region": "us",
+      "description": "Convert foreign financial account data into a FinCEN Report 114 (FBAR) batch XML for the BSA E-Filing System — the $10,000 aggregate threshold, filer identity, financial-interest vs signature-authority accounts, max-value USD conversion, amended/late handling, deadlines (Apr 15 / auto Oct 15), and a worked example"
+    },
+    {
+      "order": 4,
+      "type": "skill",
+      "name": "File Beneficial Ownership Information Report (BOIR)",
+      "skillId": "81402784-e1a8-409b-a897-edefa5aa00b9",
+      "region": "us",
+      "description": "Convert beneficial-ownership data into a FinCEN Beneficial Ownership Information Report filed through the BOI E-Filing System. LOW confidence: the March 2025 interim final rule exempts US-formed entities, leaving only foreign reporting companies obligated, and the rule remains subject to litigation — verify current status before any filing."
+    },
+    {
+      "order": 5,
+      "type": "skill",
+      "name": "Build the FATCA Form 8966 XML",
+      "skillId": "16b6872f-90df-4e7a-a711-52d9cb90fa67",
+      "region": "us",
+      "description": "Convert account-holder data into the FATCA Report (Form 8966) XML for IDES — MessageSpec, ReportingFI GIIN, AccountReport with US TIN and balance, pooled and nil reports, and DocSpec DocRefId/CorrDocRefId corrections"
+    },
+    {
+      "order": 6,
+      "type": "skill",
+      "name": "Build an FFIEC Call Report (XBRL)",
+      "skillId": "65faa982-c3c2-4734-9783-e3bfa3bf6c62",
+      "region": "us",
+      "description": "Convert a US bank's balance-sheet and income figures into the FFIEC 031/041/051 Call Report XBRL for the CDR — MDRM data points (RCFD/RCON/RIAD), Schedules RC/RI/RC-R, balance-sheet and ratio reconciliation, edits, and a worked example"
+    },
+    {
+      "order": 7,
+      "type": "custom",
+      "title": "Cross-filing reconciliation",
+      "instruction": "Reconcile shared figures and identifiers across every output produced above so the Risk & Compliance filings agree with one another (e.g. invoice totals vs. the VAT return, gross pay vs. social-security bases, ledger vs. statutory accounts). Recompute every derived total — never trust a printed figure. Surface any discrepancy to the user before continuing."
+    },
+    {
+      "order": 8,
+      "type": "custom",
+      "title": "Validate & submit",
+      "instruction": "Run each output through its skill's own validation checklist. For each filing, state the submission channel and statutory deadline, list the pre-submission checks the user must perform in the official portal, and confirm with the user before they file."
+    }
+  ]
+}
