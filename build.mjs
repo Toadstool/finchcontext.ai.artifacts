@@ -7,9 +7,49 @@ const BASE = `${SITE}/skills`;
 const OUT = "dist";
 const TODAY = new Date().toISOString().slice(0, 10);
 
-// Contact address used by the "Request premium version" CTA on every skill
-// page. Mirrors VITE_CONTACT_EMAIL in the web app.
-const PREMIUM_EMAIL = "finch.krk@gmail.com";
+// The "Request premium version" CTA on every skill page links to the web app's
+// localized "Pro Skill Upgrade" page — https://finchcontext.com/{localePrefix}/validate
+// The skill identity is passed via query params (the static pages can't write
+// to the SPA's sessionStorage).
+const PREMIUM_PATH = "validate";
+
+// Region slug → web-app locale URL prefix (without leading slash). Mirrors
+// LOCALE_TO_REGION + LOCALE_PREFIXES in the finchcontext.web repo; keep in sync.
+// Regions with no dedicated locale (e.g. "spain", "global") are omitted and fall
+// back to the unprefixed /validate route.
+const REGION_TO_LOCALE_PREFIX = {
+  poland: "pl-pl",
+  us: "en-us",
+  uk: "en-gb",
+  germany: "de-de",
+  france: "fr-fr",
+  japan: "ja-jp",
+  uae: "ar-ae",
+  czech: "cs-cz",
+  slovakia: "sk-sk",
+  hungary: "hu-hu",
+  india: "en-in",
+  brazil: "pt-br",
+  mexico: "es-mx",
+  italy: "it-it",
+  china: "zh-cn",
+  korea: "ko-kr",
+  indonesia: "id-id",
+  "saudi-arabia": "ar-sa",
+  turkey: "tr-tr",
+  australia: "en-au",
+  canada: "en-ca",
+  argentina: "es-ar",
+  "south-africa": "en-za",
+  "european-union": "en-eu",
+  romania: "ro-ro",
+  greece: "el-gr",
+  netherlands: "nl-nl",
+  portugal: "pt-pt",
+  belgium: "fr-be",
+  malaysia: "en-my",
+  singapore: "en-sg",
+};
 
 // Human-readable region names, keyed by the folder / skills.json "region" value.
 const REGION_NAMES = {
@@ -117,7 +157,7 @@ function htmlPathFor(region, file) {
   return `${region}/${file.replace(/\.md$/, ".html")}`;
 }
 
-function pageTemplate({ title, description, keywords, canonical, region, regionName, bodyHtml, source, h1, steps }) {
+function pageTemplate({ title, description, keywords, canonical, region, regionName, bodyHtml, source, h1, steps, uuid }) {
   const techArticle = {
     "@type": "TechArticle",
     "@id": `${canonical}#article`,
@@ -190,17 +230,17 @@ function pageTemplate({ title, description, keywords, canonical, region, regionN
     "@graph": [techArticle, ...(howTo ? [howTo] : []), faq],
   };
 
-  // "Request premium version" CTA — a mailto so the static page needs no
-  // backend. Prefilled subject/body identify the exact skill and region so the
-  // owner can follow up with the professionally validated & tested version.
-  const premiumSubject = `Premium version request: ${h1 || title}`;
-  const premiumBody =
-    `Hi FinchContext team,\n\n` +
-    `I'd like to request the premium, professionally validated & tested version of the "${h1 || title}" skill (${regionName}).\n\n` +
-    `Page: ${canonical}\n`;
-  const premiumHref = `mailto:${PREMIUM_EMAIL}?subject=${encodeURIComponent(
-    premiumSubject
-  )}&body=${encodeURIComponent(premiumBody)}`;
+  // "Request premium version" CTA — links to the web app's localized Pro Skill
+  // Upgrade page, carrying the skill identity so that page can explain the
+  // request and attribute it to this exact skill.
+  const premiumParams = new URLSearchParams({
+    skill: h1 || title,
+    region,
+    uuid: uuid || "",
+  }).toString();
+  const localePrefix = REGION_TO_LOCALE_PREFIX[region];
+  const premiumBase = `${SITE}${localePrefix ? `/${localePrefix}` : ""}/${PREMIUM_PATH}`;
+  const premiumHref = `${premiumBase}?${premiumParams}`;
 
   return `<!DOCTYPE html>
 <html lang="en">
@@ -499,6 +539,7 @@ for (const region of regionDirs) {
       source: jsString(md),
       h1,
       steps,
+      uuid: skill.uuid,
     });
 
     const outFile = join(OUT, htmlPath);
