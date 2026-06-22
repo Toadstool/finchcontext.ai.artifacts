@@ -7,6 +7,10 @@ const BASE = `${SITE}/skills`;
 const OUT = "dist";
 const TODAY = new Date().toISOString().slice(0, 10);
 
+// Contact address used by the "Request premium version" CTA on every skill
+// page. Mirrors VITE_CONTACT_EMAIL in the web app.
+const PREMIUM_EMAIL = "finch.krk@gmail.com";
+
 // Human-readable region names, keyed by the folder / skills.json "region" value.
 const REGION_NAMES = {
   poland: "Poland",
@@ -186,6 +190,18 @@ function pageTemplate({ title, description, keywords, canonical, region, regionN
     "@graph": [techArticle, ...(howTo ? [howTo] : []), faq],
   };
 
+  // "Request premium version" CTA — a mailto so the static page needs no
+  // backend. Prefilled subject/body identify the exact skill and region so the
+  // owner can follow up with the professionally validated & tested version.
+  const premiumSubject = `Premium version request: ${h1 || title}`;
+  const premiumBody =
+    `Hi FinchContext team,\n\n` +
+    `I'd like to request the premium, professionally validated & tested version of the "${h1 || title}" skill (${regionName}).\n\n` +
+    `Page: ${canonical}\n`;
+  const premiumHref = `mailto:${PREMIUM_EMAIL}?subject=${encodeURIComponent(
+    premiumSubject
+  )}&body=${encodeURIComponent(premiumBody)}`;
+
   return `<!DOCTYPE html>
 <html lang="en">
   <head>
@@ -231,6 +247,7 @@ ${JSON.stringify(jsonLd, null, 2)}
         <span class="skill-actions__label">Run with</span>
         <button type="button" class="skill-btn skill-btn--claude" id="claude-btn">Claude</button>
         <button type="button" class="skill-btn skill-btn--chatgpt" id="chatgpt-btn">ChatGPT</button>
+        <a class="skill-btn skill-btn--premium" id="premium-btn" href="${esc(premiumHref)}">Request premium version</a>
       </div>
       <article class="skill-content">
 ${bodyHtml}
