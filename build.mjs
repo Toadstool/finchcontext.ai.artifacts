@@ -7,11 +7,49 @@ const BASE = `${SITE}/skills`;
 const OUT = "dist";
 const TODAY = new Date().toISOString().slice(0, 10);
 
-// The "Request premium version" CTA on every skill page links here — the web
-// app's "Pro Skill Upgrade" page, which explains the premium offer and takes
-// the request. The skill identity is passed via query params (the static pages
-// can't write to the SPA's sessionStorage).
-const PREMIUM_URL = `${SITE}/validate`;
+// The "Request premium version" CTA on every skill page links to the web app's
+// localized "Pro Skill Upgrade" page — https://finchcontext.com/{localePrefix}/validate
+// The skill identity is passed via query params (the static pages can't write
+// to the SPA's sessionStorage).
+const PREMIUM_PATH = "validate";
+
+// Region slug → web-app locale URL prefix (without leading slash). Mirrors
+// LOCALE_TO_REGION + LOCALE_PREFIXES in the finchcontext.web repo; keep in sync.
+// Regions with no dedicated locale (e.g. "spain", "global") are omitted and fall
+// back to the unprefixed /validate route.
+const REGION_TO_LOCALE_PREFIX = {
+  poland: "pl-pl",
+  us: "en-us",
+  uk: "en-gb",
+  germany: "de-de",
+  france: "fr-fr",
+  japan: "ja-jp",
+  uae: "ar-ae",
+  czech: "cs-cz",
+  slovakia: "sk-sk",
+  hungary: "hu-hu",
+  india: "en-in",
+  brazil: "pt-br",
+  mexico: "es-mx",
+  italy: "it-it",
+  china: "zh-cn",
+  korea: "ko-kr",
+  indonesia: "id-id",
+  "saudi-arabia": "ar-sa",
+  turkey: "tr-tr",
+  australia: "en-au",
+  canada: "en-ca",
+  argentina: "es-ar",
+  "south-africa": "en-za",
+  "european-union": "en-eu",
+  romania: "ro-ro",
+  greece: "el-gr",
+  netherlands: "nl-nl",
+  portugal: "pt-pt",
+  belgium: "fr-be",
+  malaysia: "en-my",
+  singapore: "en-sg",
+};
 
 // Human-readable region names, keyed by the folder / skills.json "region" value.
 const REGION_NAMES = {
@@ -192,15 +230,17 @@ function pageTemplate({ title, description, keywords, canonical, region, regionN
     "@graph": [techArticle, ...(howTo ? [howTo] : []), faq],
   };
 
-  // "Request premium version" CTA — links to the web app's Pro Skill Upgrade
-  // page, carrying the skill identity so that page can explain the request and
-  // attribute it to this exact skill.
+  // "Request premium version" CTA — links to the web app's localized Pro Skill
+  // Upgrade page, carrying the skill identity so that page can explain the
+  // request and attribute it to this exact skill.
   const premiumParams = new URLSearchParams({
     skill: h1 || title,
     region,
     uuid: uuid || "",
   }).toString();
-  const premiumHref = `${PREMIUM_URL}?${premiumParams}`;
+  const localePrefix = REGION_TO_LOCALE_PREFIX[region];
+  const premiumBase = `${SITE}${localePrefix ? `/${localePrefix}` : ""}/${PREMIUM_PATH}`;
+  const premiumHref = `${premiumBase}?${premiumParams}`;
 
   return `<!DOCTYPE html>
 <html lang="en">

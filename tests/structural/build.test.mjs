@@ -218,7 +218,7 @@ describe("per-page SEO payload", () => {
     for (const s of allSkills()) {
       const html = readFileSync(pageFor(s), "utf8");
       const hasButton =
-        /class="skill-btn skill-btn--premium"[^>]*href="https:\/\/finchcontext\.com\/validate\?[^"]*"[^>]*>Request premium version<\/a>/.test(
+        /class="skill-btn skill-btn--premium"[^>]*href="https:\/\/finchcontext\.com(\/[a-z]{2}-[a-z]{2})?\/validate\?[^"]*"[^>]*>Request premium version<\/a>/.test(
           html
         );
       if (!hasButton) offenders.push(s.relPath);
