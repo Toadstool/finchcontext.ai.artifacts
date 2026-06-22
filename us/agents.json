@@ -4,7 +4,7 @@
     {
       "uuid": "0135fb4b-6d41-5485-b385-04913962109a",
       "process": "payroll-workforce",
-      "name": "United States Payroll & Workforce Compliance Agent",
+      "name": "Payroll & Workforce Compliance Agent",
       "description": "Complex, multi-step Payroll & Workforce Compliance process for United States: the pay-cycle close — payroll tax returns, social-security / pension contributions and year-end wage statements. Orchestrates 6 skills end to end with intake, cross-filing reconciliation and submission gates.",
       "skillStepCount": 6,
       "stepCount": 9,
@@ -14,7 +14,7 @@
     {
       "uuid": "c40ae0f4-f027-5e97-85e7-243b64619a69",
       "process": "direct-tax-reporting",
-      "name": "United States Corporate Tax & Statutory Reporting Agent",
+      "name": "Corporate Tax & Statutory Reporting Agent",
       "description": "Complex, multi-step Corporate Tax & Statutory Reporting process for United States: the annual close — corporate/income-tax returns and withholding, plus statutory financial statements, disclosures and statistics filings. Orchestrates 13 skills end to end with intake, cross-filing reconciliation and submission gates.",
       "skillStepCount": 13,
       "stepCount": 16,
@@ -24,7 +24,7 @@
     {
       "uuid": "90290d78-e963-5b79-9d71-058ed3b03e08",
       "process": "healthcare",
-      "name": "United States Healthcare Data Exchange Agent",
+      "name": "Healthcare Data Exchange Agent",
       "description": "Complex, multi-step Healthcare Data Exchange process for United States: healthcare transaction processing — claims, eligibility, prescriptions and enrolment in the market's mandated formats. Orchestrates 6 skills end to end with intake, cross-filing reconciliation and submission gates.",
       "skillStepCount": 6,
       "stepCount": 9,
@@ -34,7 +34,7 @@
     {
       "uuid": "d1c8d90f-c5d9-5cfe-9c82-83f2f5f63c01",
       "process": "risk-compliance",
-      "name": "United States Risk & Compliance Agent",
+      "name": "Risk & Compliance Agent",
       "description": "Complex, multi-step Risk & Compliance process for United States: the financial-crime & regulatory watch — sanctions screening, BSA/FinCEN filings, FATCA information reporting and prudential call reports. Orchestrates 5 skills end to end with intake, cross-filing reconciliation and submission gates.",
       "skillStepCount": 5,
       "stepCount": 8,
@@ -44,7 +44,7 @@
     {
       "uuid": "9b31badf-4354-5195-9e6f-8d9649c1e3b1",
       "process": "legal-ediscovery-preservation",
-      "name": "United States Legal E-Discovery — Preservation & Collection Agent",
+      "name": "Legal E-Discovery — Preservation & Collection Agent",
       "description": "Complex, multi-step Legal E-Discovery — Preservation & Collection process for United States: the duty-to-preserve phase — issue and track the litigation hold, map custodian ESI sources, set the FRCP 26(f) protocol and run early data assessment before collection. Orchestrates 6 skills end to end with intake, cross-filing reconciliation and submission gates.",
       "skillStepCount": 6,
       "stepCount": 9,
@@ -54,7 +54,7 @@
     {
       "uuid": "ca665604-2ba2-5c7a-98ee-2027f8219307",
       "process": "legal-review-privilege",
-      "name": "United States Legal Document Review & Privilege Agent",
+      "name": "Legal Document Review & Privilege Agent",
       "description": "Complex, multi-step Legal Document Review & Privilege process for United States: the review phase — coding protocol, PII/PHI and cross-border privacy screening, redaction instructions and the privilege log. Orchestrates 5 skills end to end with intake, cross-filing reconciliation and submission gates.",
       "skillStepCount": 5,
       "stepCount": 8,
@@ -64,7 +64,7 @@
     {
       "uuid": "b7dfdad3-2d49-559b-8823-1107693a00ac",
       "process": "legal-ediscovery-production",
-      "name": "United States Legal E-Discovery — Production & Delivery Agent",
+      "name": "Legal E-Discovery — Production & Delivery Agent",
       "description": "Complex, multi-step Legal E-Discovery — Production & Delivery process for United States: the production phase — Bates numbering, TAR validation, production QC, the transmittal letter and the EDRM / Concordance-Relativity load files. Orchestrates 6 skills end to end with intake, cross-filing reconciliation and submission gates.",
       "skillStepCount": 6,
       "stepCount": 9,
@@ -74,7 +74,7 @@
     {
       "uuid": "70302475-7b2a-54a4-b786-11b3e73741f4",
       "process": "legal-investigations",
-      "name": "United States Internal Investigations & Regulatory Response Agent",
+      "name": "Internal Investigations & Regulatory Response Agent",
       "description": "Complex, multi-step Internal Investigations & Regulatory Response process for United States: the investigation workflow — scoping memo, chronology, Upjohn interview memos, and second-request / subpoena response tracking. Orchestrates 5 skills end to end with intake, cross-filing reconciliation and submission gates.",
       "skillStepCount": 5,
       "stepCount": 8,
@@ -84,7 +84,7 @@
     {
       "uuid": "9bfea8d4-f889-5732-96dd-9750daa6256f",
       "process": "legal-contracts-ma",
-      "name": "United States Contracts & M&A Agent",
+      "name": "Contracts & M&A Agent",
       "description": "Complex, multi-step Contracts & M&A process for United States: the transactional workflow — contract abstraction and playbook review, obligation tracking, and M&A due-diligence index and disclosure schedules. Orchestrates 5 skills end to end with intake, cross-filing reconciliation and submission gates.",
       "skillStepCount": 5,
       "stepCount": 8,
@@ -94,7 +94,7 @@
     {
       "uuid": "dc2e788f-bb83-5e7e-9cd0-393269db0d1c",
       "process": "legal-operations",
-      "name": "United States Legal Operations, Billing & Spend Agent",
+      "name": "Legal Operations, Billing & Spend Agent",
       "description": "Complex, multi-step Legal Operations, Billing & Spend process for United States: the legal-ops workflow — matter intake and conflicts triage, status reporting, LEDES e-billing, OCG exception review, UTBMS budgeting and spend analytics. Orchestrates 6 skills end to end with intake, cross-filing reconciliation and submission gates.",
       "skillStepCount": 6,
       "stepCount": 9,
@@ -104,7 +104,7 @@
     {
       "uuid": "0443e086-d0d5-5eb0-9578-66214041f3b4",
       "process": "legal-info-requests",
-      "name": "United States Information Requests & Disclosure Agent",
+      "name": "Information Requests & Disclosure Agent",
       "description": "Complex, multi-step Information Requests & Disclosure process for United States: the records & privacy-request workflow — FOIA requests, state-privacy consumer-rights logging, and regulatory RFI / subpoena response tracking. Orchestrates 4 skills end to end with intake, cross-filing reconciliation and submission gates.",
       "skillStepCount": 4,
       "stepCount": 7,

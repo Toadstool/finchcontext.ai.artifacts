@@ -4,7 +4,7 @@
   "uuid": "dc2e788f-bb83-5e7e-9cd0-393269db0d1c",
   "region": "us",
   "process": "legal-operations",
-  "name": "United States Legal Operations, Billing & Spend Agent",
+  "name": "Legal Operations, Billing & Spend Agent",
   "description": "Complex, multi-step Legal Operations, Billing & Spend process for United States: the legal-ops workflow — matter intake and conflicts triage, status reporting, LEDES e-billing, OCG exception review, UTBMS budgeting and spend analytics. Orchestrates 6 skills end to end with intake, cross-filing reconciliation and submission gates.",
   "skillStepCount": 6,
   "steps": [

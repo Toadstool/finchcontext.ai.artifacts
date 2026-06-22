@@ -1,4 +1,4 @@
-# Agent: United States Legal Document Review & Privilege Agent
+# Agent: Legal Document Review & Privilege Agent
 
 Complex, multi-step Legal Document Review & Privilege process for United States: the review phase — coding protocol, PII/PHI and cross-border privacy screening, redaction instructions and the privilege log. Orchestrates 5 skills end to end with intake, cross-filing reconciliation and submission gates.
 

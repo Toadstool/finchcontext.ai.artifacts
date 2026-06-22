@@ -1,4 +1,4 @@
-# Agent: Global Payments & Treasury Agent
+# Agent: Payments & Treasury Agent
 
 Complex, multi-step Payments & Treasury process for Global: treasury disbursement — building bank-ready payment and collection files in the market's clearing formats. Orchestrates 4 skills end to end with intake, cross-filing reconciliation and submission gates.
 

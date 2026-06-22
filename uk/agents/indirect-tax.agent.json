@@ -4,7 +4,7 @@
   "uuid": "b76cf9e2-f9d0-5f4e-998b-3e75d0d390e7",
   "region": "uk",
   "process": "indirect-tax",
-  "name": "United Kingdom Indirect Tax & E-Invoicing Agent",
+  "name": "Indirect Tax & E-Invoicing Agent",
   "description": "Complex, multi-step Indirect Tax & E-Invoicing process for United Kingdom: the recurring indirect-tax cycle — issue/convert structured e-invoices, build the VAT/sales-tax return and control statements, and file the related customs / trade-statistics declarations. Orchestrates 5 skills end to end with intake, cross-filing reconciliation and submission gates.",
   "skillStepCount": 5,
   "steps": [

@@ -1,4 +1,4 @@
-# Agent: United States Legal E-Discovery — Preservation & Collection Agent
+# Agent: Legal E-Discovery — Preservation & Collection Agent
 
 Complex, multi-step Legal E-Discovery — Preservation & Collection process for United States: the duty-to-preserve phase — issue and track the litigation hold, map custodian ESI sources, set the FRCP 26(f) protocol and run early data assessment before collection. Orchestrates 6 skills end to end with intake, cross-filing reconciliation and submission gates.
 

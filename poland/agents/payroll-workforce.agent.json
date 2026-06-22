@@ -4,7 +4,7 @@
   "uuid": "98243747-dfab-5974-a5cc-76ec5e3fee3f",
   "region": "poland",
   "process": "payroll-workforce",
-  "name": "Poland Payroll & Workforce Compliance Agent",
+  "name": "Payroll & Workforce Compliance Agent",
   "description": "Complex, multi-step Payroll & Workforce Compliance process for Poland: the pay-cycle close — payroll tax returns, social-security / pension contributions and year-end wage statements. Orchestrates 4 skills end to end with intake, cross-filing reconciliation and submission gates.",
   "skillStepCount": 4,
   "steps": [

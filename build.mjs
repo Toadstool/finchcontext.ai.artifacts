@@ -623,7 +623,9 @@ for (const region of regionDirs) {
     ].join(", ");
 
     const html = pageTemplate({
-      title: a.name,
+      // Agent display names are region-free; prefix the region here so each
+      // agent page keeps a unique, region-specific <title>/og:title for search.
+      title: `${regionName} ${a.name}`,
       description: a.description,
       keywords,
       canonical,

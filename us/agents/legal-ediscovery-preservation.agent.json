@@ -4,7 +4,7 @@
   "uuid": "9b31badf-4354-5195-9e6f-8d9649c1e3b1",
   "region": "us",
   "process": "legal-ediscovery-preservation",
-  "name": "United States Legal E-Discovery — Preservation & Collection Agent",
+  "name": "Legal E-Discovery — Preservation & Collection Agent",
   "description": "Complex, multi-step Legal E-Discovery — Preservation & Collection process for United States: the duty-to-preserve phase — issue and track the litigation hold, map custodian ESI sources, set the FRCP 26(f) protocol and run early data assessment before collection. Orchestrates 6 skills end to end with intake, cross-filing reconciliation and submission gates.",
   "skillStepCount": 6,
   "steps": [

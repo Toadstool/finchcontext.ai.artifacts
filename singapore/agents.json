@@ -4,7 +4,7 @@
     {
       "uuid": "8dabbcce-bc93-5ddb-8c59-d45a9b8c2e8d",
       "process": "end-to-end",
-      "name": "Singapore End-to-End Compliance Agent",
+      "name": "End-to-End Compliance Agent",
       "description": "Complex, multi-step End-to-End Compliance process for Singapore: the whole-of-entity compliance calendar — every mandated filing the market requires, run as one coordinated, cross-checked process. Orchestrates 3 skills end to end with intake, cross-filing reconciliation and submission gates.",
       "skillStepCount": 3,
       "stepCount": 6,

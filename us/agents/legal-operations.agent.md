@@ -1,4 +1,4 @@
-# Agent: United States Legal Operations, Billing & Spend Agent
+# Agent: Legal Operations, Billing & Spend Agent
 
 Complex, multi-step Legal Operations, Billing & Spend process for United States: the legal-ops workflow — matter intake and conflicts triage, status reporting, LEDES e-billing, OCG exception review, UTBMS budgeting and spend analytics. Orchestrates 6 skills end to end with intake, cross-filing reconciliation and submission gates.
 

@@ -4,7 +4,7 @@
   "uuid": "e7792a7e-56ab-52fd-8ddd-c9dedc4701cd",
   "region": "romania",
   "process": "indirect-tax",
-  "name": "Romania Indirect Tax & E-Invoicing Agent",
+  "name": "Indirect Tax & E-Invoicing Agent",
   "description": "Complex, multi-step Indirect Tax & E-Invoicing process for Romania: the recurring indirect-tax cycle — issue/convert structured e-invoices, build the VAT/sales-tax return and control statements, and file the related customs / trade-statistics declarations. Orchestrates 4 skills end to end with intake, cross-filing reconciliation and submission gates.",
   "skillStepCount": 4,
   "steps": [

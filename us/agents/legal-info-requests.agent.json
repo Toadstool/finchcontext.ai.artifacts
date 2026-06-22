@@ -4,7 +4,7 @@
   "uuid": "0443e086-d0d5-5eb0-9578-66214041f3b4",
   "region": "us",
   "process": "legal-info-requests",
-  "name": "United States Information Requests & Disclosure Agent",
+  "name": "Information Requests & Disclosure Agent",
   "description": "Complex, multi-step Information Requests & Disclosure process for United States: the records & privacy-request workflow — FOIA requests, state-privacy consumer-rights logging, and regulatory RFI / subpoena response tracking. Orchestrates 4 skills end to end with intake, cross-filing reconciliation and submission gates.",
   "skillStepCount": 4,
   "steps": [

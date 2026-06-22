@@ -1,4 +1,4 @@
-# Agent: Japan Corporate Tax & Statutory Reporting Agent
+# Agent: Corporate Tax & Statutory Reporting Agent
 
 Complex, multi-step Corporate Tax & Statutory Reporting process for Japan: the annual close — corporate/income-tax returns and withholding, plus statutory financial statements, disclosures and statistics filings. Orchestrates 7 skills end to end with intake, cross-filing reconciliation and submission gates.
 

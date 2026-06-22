@@ -4,7 +4,7 @@
   "uuid": "aa1bb15b-79a1-51e9-941a-deb19c952a95",
   "region": "saudi-arabia",
   "process": "end-to-end",
-  "name": "Saudi Arabia End-to-End Compliance Agent",
+  "name": "End-to-End Compliance Agent",
   "description": "Complex, multi-step End-to-End Compliance process for Saudi Arabia: the whole-of-entity compliance calendar — every mandated filing the market requires, run as one coordinated, cross-checked process. Orchestrates 5 skills end to end with intake, cross-filing reconciliation and submission gates.",
   "skillStepCount": 5,
   "steps": [

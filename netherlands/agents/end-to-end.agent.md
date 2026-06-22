@@ -1,4 +1,4 @@
-# Agent: Netherlands End-to-End Compliance Agent
+# Agent: End-to-End Compliance Agent
 
 Complex, multi-step End-to-End Compliance process for Netherlands: the whole-of-entity compliance calendar — every mandated filing the market requires, run as one coordinated, cross-checked process. Orchestrates 3 skills end to end with intake, cross-filing reconciliation and submission gates.
 

@@ -1,4 +1,4 @@
-# Agent: Italy Indirect Tax & E-Invoicing Agent
+# Agent: Indirect Tax & E-Invoicing Agent
 
 Complex, multi-step Indirect Tax & E-Invoicing process for Italy: the recurring indirect-tax cycle — issue/convert structured e-invoices, build the VAT/sales-tax return and control statements, and file the related customs / trade-statistics declarations. Orchestrates 4 skills end to end with intake, cross-filing reconciliation and submission gates.
 

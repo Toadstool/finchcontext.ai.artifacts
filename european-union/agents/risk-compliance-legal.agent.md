@@ -1,4 +1,4 @@
-# Agent: European Union Risk, Compliance & Legal Agent
+# Agent: Risk, Compliance & Legal Agent
 
 Complex, multi-step Risk, Compliance & Legal process for European Union: the risk & integrity workflow — AML/sanctions and regulatory reporting, beneficial-ownership and information-exchange filings, and legal / e-discovery production. Orchestrates 7 skills end to end with intake, cross-filing reconciliation and submission gates.
 

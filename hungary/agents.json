@@ -4,7 +4,7 @@
     {
       "uuid": "d1d4b9bf-f4ad-5005-b91d-efff05595b4a",
       "process": "indirect-tax",
-      "name": "Hungary Indirect Tax & E-Invoicing Agent",
+      "name": "Indirect Tax & E-Invoicing Agent",
       "description": "Complex, multi-step Indirect Tax & E-Invoicing process for Hungary: the recurring indirect-tax cycle — issue/convert structured e-invoices, build the VAT/sales-tax return and control statements, and file the related customs / trade-statistics declarations. Orchestrates 7 skills end to end with intake, cross-filing reconciliation and submission gates.",
       "skillStepCount": 7,
       "stepCount": 10,
@@ -14,7 +14,7 @@
     {
       "uuid": "622203e2-d955-52b6-b3ad-e16fb7ed1e23",
       "process": "direct-tax-reporting",
-      "name": "Hungary Corporate Tax & Statutory Reporting Agent",
+      "name": "Corporate Tax & Statutory Reporting Agent",
       "description": "Complex, multi-step Corporate Tax & Statutory Reporting process for Hungary: the annual close — corporate/income-tax returns and withholding, plus statutory financial statements, disclosures and statistics filings. Orchestrates 3 skills end to end with intake, cross-filing reconciliation and submission gates.",
       "skillStepCount": 3,
       "stepCount": 6,
@@ -24,7 +24,7 @@
     {
       "uuid": "4f410dfa-8940-5d42-ae8f-c312fea2c975",
       "process": "healthcare",
-      "name": "Hungary Healthcare Data Exchange Agent",
+      "name": "Healthcare Data Exchange Agent",
       "description": "Complex, multi-step Healthcare Data Exchange process for Hungary: healthcare transaction processing — claims, eligibility, prescriptions and enrolment in the market's mandated formats. Orchestrates 3 skills end to end with intake, cross-filing reconciliation and submission gates.",
       "skillStepCount": 3,
       "stepCount": 6,

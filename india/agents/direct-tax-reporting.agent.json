@@ -4,7 +4,7 @@
   "uuid": "e5113039-88e0-5224-9460-f6a61f637b48",
   "region": "india",
   "process": "direct-tax-reporting",
-  "name": "India Corporate Tax & Statutory Reporting Agent",
+  "name": "Corporate Tax & Statutory Reporting Agent",
   "description": "Complex, multi-step Corporate Tax & Statutory Reporting process for India: the annual close — corporate/income-tax returns and withholding, plus statutory financial statements, disclosures and statistics filings. Orchestrates 3 skills end to end with intake, cross-filing reconciliation and submission gates.",
   "skillStepCount": 3,
   "steps": [

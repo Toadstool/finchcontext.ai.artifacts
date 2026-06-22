@@ -4,7 +4,7 @@
   "uuid": "a8227b3d-d634-562b-a7c3-52b7c48dc908",
   "region": "uk",
   "process": "risk-compliance-legal",
-  "name": "United Kingdom Risk, Compliance & Legal Agent",
+  "name": "Risk, Compliance & Legal Agent",
   "description": "Complex, multi-step Risk, Compliance & Legal process for United Kingdom: the risk & integrity workflow — AML/sanctions and regulatory reporting, beneficial-ownership and information-exchange filings, and legal / e-discovery production. Orchestrates 6 skills end to end with intake, cross-filing reconciliation and submission gates.",
   "skillStepCount": 6,
   "steps": [

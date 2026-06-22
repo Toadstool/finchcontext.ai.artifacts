@@ -4,7 +4,7 @@
   "uuid": "4101c62b-70b3-55e7-8f8b-4802aba0c928",
   "region": "uae",
   "process": "risk-compliance-legal",
-  "name": "United Arab Emirates Risk, Compliance & Legal Agent",
+  "name": "Risk, Compliance & Legal Agent",
   "description": "Complex, multi-step Risk, Compliance & Legal process for United Arab Emirates: the risk & integrity workflow — AML/sanctions and regulatory reporting, beneficial-ownership and information-exchange filings, and legal / e-discovery production. Orchestrates 5 skills end to end with intake, cross-filing reconciliation and submission gates.",
   "skillStepCount": 5,
   "steps": [

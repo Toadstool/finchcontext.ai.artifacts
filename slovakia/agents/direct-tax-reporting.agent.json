@@ -4,7 +4,7 @@
   "uuid": "767e84dc-5e7e-545f-bef8-766f4748bfe2",
   "region": "slovakia",
   "process": "direct-tax-reporting",
-  "name": "Slovakia Corporate Tax & Statutory Reporting Agent",
+  "name": "Corporate Tax & Statutory Reporting Agent",
   "description": "Complex, multi-step Corporate Tax & Statutory Reporting process for Slovakia: the annual close — corporate/income-tax returns and withholding, plus statutory financial statements, disclosures and statistics filings. Orchestrates 4 skills end to end with intake, cross-filing reconciliation and submission gates.",
   "skillStepCount": 4,
   "steps": [

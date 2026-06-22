@@ -149,7 +149,10 @@ function uuidv5(name) {
 
 function buildAgent(region, proc, skills) {
   const regionName = REGION_NAMES[region] || titleCase(region);
-  const name = `${regionName} ${proc.title} Agent`;
+  // The agent name is region-free (e.g. "Indirect Tax & E-Invoicing Agent") — the
+  // region is conveyed by the URL, breadcrumb, description and the page <title>,
+  // not repeated in the display name.
+  const name = `${proc.title} Agent`;
   const skillNames = skills.map((s) => s.name);
   const description =
     `Complex, multi-step ${proc.title} process for ${regionName}: ${proc.blurb}. ` +

@@ -4,7 +4,7 @@
     {
       "uuid": "b6e71f22-91e0-5d48-aa78-3a164c279337",
       "process": "indirect-tax",
-      "name": "Germany Indirect Tax & E-Invoicing Agent",
+      "name": "Indirect Tax & E-Invoicing Agent",
       "description": "Complex, multi-step Indirect Tax & E-Invoicing process for Germany: the recurring indirect-tax cycle — issue/convert structured e-invoices, build the VAT/sales-tax return and control statements, and file the related customs / trade-statistics declarations. Orchestrates 5 skills end to end with intake, cross-filing reconciliation and submission gates.",
       "skillStepCount": 5,
       "stepCount": 8,
@@ -14,7 +14,7 @@
     {
       "uuid": "900a1ea4-1958-5ffb-9c80-0e2814425a95",
       "process": "payroll-workforce",
-      "name": "Germany Payroll & Workforce Compliance Agent",
+      "name": "Payroll & Workforce Compliance Agent",
       "description": "Complex, multi-step Payroll & Workforce Compliance process for Germany: the pay-cycle close — payroll tax returns, social-security / pension contributions and year-end wage statements. Orchestrates 4 skills end to end with intake, cross-filing reconciliation and submission gates.",
       "skillStepCount": 4,
       "stepCount": 7,
@@ -24,7 +24,7 @@
     {
       "uuid": "1c91eb62-dfef-5b24-8f1d-4f3f11d7c42a",
       "process": "direct-tax-reporting",
-      "name": "Germany Corporate Tax & Statutory Reporting Agent",
+      "name": "Corporate Tax & Statutory Reporting Agent",
       "description": "Complex, multi-step Corporate Tax & Statutory Reporting process for Germany: the annual close — corporate/income-tax returns and withholding, plus statutory financial statements, disclosures and statistics filings. Orchestrates 4 skills end to end with intake, cross-filing reconciliation and submission gates.",
       "skillStepCount": 4,
       "stepCount": 7,
@@ -34,7 +34,7 @@
     {
       "uuid": "84b9f49a-105e-5f95-9c7b-fb46423fca68",
       "process": "risk-compliance-legal",
-      "name": "Germany Risk, Compliance & Legal Agent",
+      "name": "Risk, Compliance & Legal Agent",
       "description": "Complex, multi-step Risk, Compliance & Legal process for Germany: the risk & integrity workflow — AML/sanctions and regulatory reporting, beneficial-ownership and information-exchange filings, and legal / e-discovery production. Orchestrates 4 skills end to end with intake, cross-filing reconciliation and submission gates.",
       "skillStepCount": 4,
       "stepCount": 7,

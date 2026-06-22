@@ -1,4 +1,4 @@
-# Agent: United States Legal E-Discovery — Production & Delivery Agent
+# Agent: Legal E-Discovery — Production & Delivery Agent
 
 Complex, multi-step Legal E-Discovery — Production & Delivery process for United States: the production phase — Bates numbering, TAR validation, production QC, the transmittal letter and the EDRM / Concordance-Relativity load files. Orchestrates 6 skills end to end with intake, cross-filing reconciliation and submission gates.
 

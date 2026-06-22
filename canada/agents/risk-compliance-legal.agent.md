@@ -1,4 +1,4 @@
-# Agent: Canada Risk, Compliance & Legal Agent
+# Agent: Risk, Compliance & Legal Agent
 
 Complex, multi-step Risk, Compliance & Legal process for Canada: the risk & integrity workflow — AML/sanctions and regulatory reporting, beneficial-ownership and information-exchange filings, and legal / e-discovery production. Orchestrates 3 skills end to end with intake, cross-filing reconciliation and submission gates.
 

@@ -4,7 +4,7 @@
   "uuid": "7cfcac03-49bd-5e77-9640-94da79800221",
   "region": "japan",
   "process": "payroll-workforce",
-  "name": "Japan Payroll & Workforce Compliance Agent",
+  "name": "Payroll & Workforce Compliance Agent",
   "description": "Complex, multi-step Payroll & Workforce Compliance process for Japan: the pay-cycle close — payroll tax returns, social-security / pension contributions and year-end wage statements. Orchestrates 3 skills end to end with intake, cross-filing reconciliation and submission gates.",
   "skillStepCount": 3,
   "steps": [

@@ -1,4 +1,4 @@
-# Agent: United States Internal Investigations & Regulatory Response Agent
+# Agent: Internal Investigations & Regulatory Response Agent
 
 Complex, multi-step Internal Investigations & Regulatory Response process for United States: the investigation workflow — scoping memo, chronology, Upjohn interview memos, and second-request / subpoena response tracking. Orchestrates 5 skills end to end with intake, cross-filing reconciliation and submission gates.
 

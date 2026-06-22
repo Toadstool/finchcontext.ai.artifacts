@@ -4,7 +4,7 @@
   "uuid": "98833621-fede-5c81-afbe-128ac2b900bf",
   "region": "spain",
   "process": "direct-tax-reporting",
-  "name": "Spain Corporate Tax & Statutory Reporting Agent",
+  "name": "Corporate Tax & Statutory Reporting Agent",
   "description": "Complex, multi-step Corporate Tax & Statutory Reporting process for Spain: the annual close — corporate/income-tax returns and withholding, plus statutory financial statements, disclosures and statistics filings. Orchestrates 3 skills end to end with intake, cross-filing reconciliation and submission gates.",
   "skillStepCount": 3,
   "steps": [

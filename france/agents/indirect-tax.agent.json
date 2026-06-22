@@ -4,7 +4,7 @@
   "uuid": "6fc3fd25-ff98-5009-904c-55dc17b357ce",
   "region": "france",
   "process": "indirect-tax",
-  "name": "France Indirect Tax & E-Invoicing Agent",
+  "name": "Indirect Tax & E-Invoicing Agent",
   "description": "Complex, multi-step Indirect Tax & E-Invoicing process for France: the recurring indirect-tax cycle — issue/convert structured e-invoices, build the VAT/sales-tax return and control statements, and file the related customs / trade-statistics declarations. Orchestrates 6 skills end to end with intake, cross-filing reconciliation and submission gates.",
   "skillStepCount": 6,
   "steps": [

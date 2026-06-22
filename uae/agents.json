@@ -4,7 +4,7 @@
     {
       "uuid": "ff3ca4b3-0ece-5249-907d-d714b1279697",
       "process": "indirect-tax",
-      "name": "United Arab Emirates Indirect Tax & E-Invoicing Agent",
+      "name": "Indirect Tax & E-Invoicing Agent",
       "description": "Complex, multi-step Indirect Tax & E-Invoicing process for United Arab Emirates: the recurring indirect-tax cycle — issue/convert structured e-invoices, build the VAT/sales-tax return and control statements, and file the related customs / trade-statistics declarations. Orchestrates 3 skills end to end with intake, cross-filing reconciliation and submission gates.",
       "skillStepCount": 3,
       "stepCount": 6,
@@ -14,7 +14,7 @@
     {
       "uuid": "4101c62b-70b3-55e7-8f8b-4802aba0c928",
       "process": "risk-compliance-legal",
-      "name": "United Arab Emirates Risk, Compliance & Legal Agent",
+      "name": "Risk, Compliance & Legal Agent",
       "description": "Complex, multi-step Risk, Compliance & Legal process for United Arab Emirates: the risk & integrity workflow — AML/sanctions and regulatory reporting, beneficial-ownership and information-exchange filings, and legal / e-discovery production. Orchestrates 5 skills end to end with intake, cross-filing reconciliation and submission gates.",
       "skillStepCount": 5,
       "stepCount": 8,
@@ -24,7 +24,7 @@
     {
       "uuid": "7984ae6b-bd90-5434-9c80-61d535a34efe",
       "process": "healthcare",
-      "name": "United Arab Emirates Healthcare Data Exchange Agent",
+      "name": "Healthcare Data Exchange Agent",
       "description": "Complex, multi-step Healthcare Data Exchange process for United Arab Emirates: healthcare transaction processing — claims, eligibility, prescriptions and enrolment in the market's mandated formats. Orchestrates 3 skills end to end with intake, cross-filing reconciliation and submission gates.",
       "skillStepCount": 3,
       "stepCount": 6,

@@ -1,4 +1,4 @@
-# Agent: United States Information Requests & Disclosure Agent
+# Agent: Information Requests & Disclosure Agent
 
 Complex, multi-step Information Requests & Disclosure process for United States: the records & privacy-request workflow — FOIA requests, state-privacy consumer-rights logging, and regulatory RFI / subpoena response tracking. Orchestrates 4 skills end to end with intake, cross-filing reconciliation and submission gates.
 

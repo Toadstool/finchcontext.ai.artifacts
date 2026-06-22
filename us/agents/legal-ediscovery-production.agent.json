@@ -4,7 +4,7 @@
   "uuid": "b7dfdad3-2d49-559b-8823-1107693a00ac",
   "region": "us",
   "process": "legal-ediscovery-production",
-  "name": "United States Legal E-Discovery — Production & Delivery Agent",
+  "name": "Legal E-Discovery — Production & Delivery Agent",
   "description": "Complex, multi-step Legal E-Discovery — Production & Delivery process for United States: the production phase — Bates numbering, TAR validation, production QC, the transmittal letter and the EDRM / Concordance-Relativity load files. Orchestrates 6 skills end to end with intake, cross-filing reconciliation and submission gates.",
   "skillStepCount": 6,
   "steps": [

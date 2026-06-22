@@ -4,7 +4,7 @@
   "uuid": "698e09a0-3638-5884-a15d-5956f957e3b6",
   "region": "france",
   "process": "healthcare",
-  "name": "France Healthcare Data Exchange Agent",
+  "name": "Healthcare Data Exchange Agent",
   "description": "Complex, multi-step Healthcare Data Exchange process for France: healthcare transaction processing — claims, eligibility, prescriptions and enrolment in the market's mandated formats. Orchestrates 3 skills end to end with intake, cross-filing reconciliation and submission gates.",
   "skillStepCount": 3,
   "steps": [

@@ -1,4 +1,4 @@
-# Agent: United States Risk & Compliance Agent
+# Agent: Risk & Compliance Agent
 
 Complex, multi-step Risk & Compliance process for United States: the financial-crime & regulatory watch — sanctions screening, BSA/FinCEN filings, FATCA information reporting and prudential call reports. Orchestrates 5 skills end to end with intake, cross-filing reconciliation and submission gates.
 

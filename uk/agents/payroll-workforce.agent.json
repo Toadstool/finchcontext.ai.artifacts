@@ -4,7 +4,7 @@
   "uuid": "dd92449a-ab36-53fd-8b8d-eefed86c24d4",
   "region": "uk",
   "process": "payroll-workforce",
-  "name": "United Kingdom Payroll & Workforce Compliance Agent",
+  "name": "Payroll & Workforce Compliance Agent",
   "description": "Complex, multi-step Payroll & Workforce Compliance process for United Kingdom: the pay-cycle close — payroll tax returns, social-security / pension contributions and year-end wage statements. Orchestrates 4 skills end to end with intake, cross-filing reconciliation and submission gates.",
   "skillStepCount": 4,
   "steps": [

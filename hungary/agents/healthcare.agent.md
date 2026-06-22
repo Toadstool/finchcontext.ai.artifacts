@@ -1,4 +1,4 @@
-# Agent: Hungary Healthcare Data Exchange Agent
+# Agent: Healthcare Data Exchange Agent
 
 Complex, multi-step Healthcare Data Exchange process for Hungary: healthcare transaction processing — claims, eligibility, prescriptions and enrolment in the market's mandated formats. Orchestrates 3 skills end to end with intake, cross-filing reconciliation and submission gates.
 

@@ -4,7 +4,7 @@
   "uuid": "a2bbf662-564b-5d26-b9ba-042ad8ca39c3",
   "region": "netherlands",
   "process": "end-to-end",
-  "name": "Netherlands End-to-End Compliance Agent",
+  "name": "End-to-End Compliance Agent",
   "description": "Complex, multi-step End-to-End Compliance process for Netherlands: the whole-of-entity compliance calendar — every mandated filing the market requires, run as one coordinated, cross-checked process. Orchestrates 3 skills end to end with intake, cross-filing reconciliation and submission gates.",
   "skillStepCount": 3,
   "steps": [

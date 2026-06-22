@@ -4,7 +4,7 @@
   "uuid": "d4c8db2f-9805-5be0-a2ce-457179b5c5f2",
   "region": "korea",
   "process": "end-to-end",
-  "name": "South Korea End-to-End Compliance Agent",
+  "name": "End-to-End Compliance Agent",
   "description": "Complex, multi-step End-to-End Compliance process for South Korea: the whole-of-entity compliance calendar — every mandated filing the market requires, run as one coordinated, cross-checked process. Orchestrates 5 skills end to end with intake, cross-filing reconciliation and submission gates.",
   "skillStepCount": 5,
   "steps": [

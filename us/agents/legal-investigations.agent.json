@@ -4,7 +4,7 @@
   "uuid": "70302475-7b2a-54a4-b786-11b3e73741f4",
   "region": "us",
   "process": "legal-investigations",
-  "name": "United States Internal Investigations & Regulatory Response Agent",
+  "name": "Internal Investigations & Regulatory Response Agent",
   "description": "Complex, multi-step Internal Investigations & Regulatory Response process for United States: the investigation workflow — scoping memo, chronology, Upjohn interview memos, and second-request / subpoena response tracking. Orchestrates 5 skills end to end with intake, cross-filing reconciliation and submission gates.",
   "skillStepCount": 5,
   "steps": [

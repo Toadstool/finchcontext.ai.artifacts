@@ -4,7 +4,7 @@
     {
       "uuid": "98fdcc9c-caa7-5632-84b3-e9102597c6e1",
       "process": "end-to-end",
-      "name": "South Africa End-to-End Compliance Agent",
+      "name": "End-to-End Compliance Agent",
       "description": "Complex, multi-step End-to-End Compliance process for South Africa: the whole-of-entity compliance calendar — every mandated filing the market requires, run as one coordinated, cross-checked process. Orchestrates 6 skills end to end with intake, cross-filing reconciliation and submission gates.",
       "skillStepCount": 6,
       "stepCount": 9,

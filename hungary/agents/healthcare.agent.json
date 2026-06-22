@@ -4,7 +4,7 @@
   "uuid": "4f410dfa-8940-5d42-ae8f-c312fea2c975",
   "region": "hungary",
   "process": "healthcare",
-  "name": "Hungary Healthcare Data Exchange Agent",
+  "name": "Healthcare Data Exchange Agent",
   "description": "Complex, multi-step Healthcare Data Exchange process for Hungary: healthcare transaction processing — claims, eligibility, prescriptions and enrolment in the market's mandated formats. Orchestrates 3 skills end to end with intake, cross-filing reconciliation and submission gates.",
   "skillStepCount": 3,
   "steps": [

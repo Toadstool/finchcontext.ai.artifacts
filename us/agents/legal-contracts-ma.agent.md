@@ -1,4 +1,4 @@
-# Agent: United States Contracts & M&A Agent
+# Agent: Contracts & M&A Agent
 
 Complex, multi-step Contracts & M&A process for United States: the transactional workflow — contract abstraction and playbook review, obligation tracking, and M&A due-diligence index and disclosure schedules. Orchestrates 5 skills end to end with intake, cross-filing reconciliation and submission gates.
 

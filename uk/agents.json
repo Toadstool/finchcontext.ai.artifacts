@@ -4,7 +4,7 @@
     {
       "uuid": "b76cf9e2-f9d0-5f4e-998b-3e75d0d390e7",
       "process": "indirect-tax",
-      "name": "United Kingdom Indirect Tax & E-Invoicing Agent",
+      "name": "Indirect Tax & E-Invoicing Agent",
       "description": "Complex, multi-step Indirect Tax & E-Invoicing process for United Kingdom: the recurring indirect-tax cycle — issue/convert structured e-invoices, build the VAT/sales-tax return and control statements, and file the related customs / trade-statistics declarations. Orchestrates 5 skills end to end with intake, cross-filing reconciliation and submission gates.",
       "skillStepCount": 5,
       "stepCount": 8,
@@ -14,7 +14,7 @@
     {
       "uuid": "dd92449a-ab36-53fd-8b8d-eefed86c24d4",
       "process": "payroll-workforce",
-      "name": "United Kingdom Payroll & Workforce Compliance Agent",
+      "name": "Payroll & Workforce Compliance Agent",
       "description": "Complex, multi-step Payroll & Workforce Compliance process for United Kingdom: the pay-cycle close — payroll tax returns, social-security / pension contributions and year-end wage statements. Orchestrates 4 skills end to end with intake, cross-filing reconciliation and submission gates.",
       "skillStepCount": 4,
       "stepCount": 7,
@@ -24,7 +24,7 @@
     {
       "uuid": "96521409-7e18-57bb-a15d-dad803eea378",
       "process": "direct-tax-reporting",
-      "name": "United Kingdom Corporate Tax & Statutory Reporting Agent",
+      "name": "Corporate Tax & Statutory Reporting Agent",
       "description": "Complex, multi-step Corporate Tax & Statutory Reporting process for United Kingdom: the annual close — corporate/income-tax returns and withholding, plus statutory financial statements, disclosures and statistics filings. Orchestrates 7 skills end to end with intake, cross-filing reconciliation and submission gates.",
       "skillStepCount": 7,
       "stepCount": 10,
@@ -34,7 +34,7 @@
     {
       "uuid": "a8227b3d-d634-562b-a7c3-52b7c48dc908",
       "process": "risk-compliance-legal",
-      "name": "United Kingdom Risk, Compliance & Legal Agent",
+      "name": "Risk, Compliance & Legal Agent",
       "description": "Complex, multi-step Risk, Compliance & Legal process for United Kingdom: the risk & integrity workflow — AML/sanctions and regulatory reporting, beneficial-ownership and information-exchange filings, and legal / e-discovery production. Orchestrates 6 skills end to end with intake, cross-filing reconciliation and submission gates.",
       "skillStepCount": 6,
       "stepCount": 9,

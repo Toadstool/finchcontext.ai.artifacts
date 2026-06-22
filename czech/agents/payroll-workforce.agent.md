@@ -1,4 +1,4 @@
-# Agent: Czech Republic Payroll & Workforce Compliance Agent
+# Agent: Payroll & Workforce Compliance Agent
 
 Complex, multi-step Payroll & Workforce Compliance process for Czech Republic: the pay-cycle close — payroll tax returns, social-security / pension contributions and year-end wage statements. Orchestrates 5 skills end to end with intake, cross-filing reconciliation and submission gates.
 
