@@ -97,6 +97,13 @@ const REGION_NAMES = {
   netherlands: "Netherlands",
   malaysia: "Malaysia",
   singapore: "Singapore",
+  switzerland: "Switzerland",
+  taiwan: "Taiwan",
+  sweden: "Sweden",
+  ireland: "Ireland",
+  thailand: "Thailand",
+  norway: "Norway",
+  israel: "Israel",
   global: "Global",
 };
 

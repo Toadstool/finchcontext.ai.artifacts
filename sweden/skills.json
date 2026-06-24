@@ -1,0 +1,56 @@
+{
+  "region": "sweden",
+  "skills": [
+    {
+      "uuid": "e3030e4f-09cd-4fe8-8c44-f52644565cfb",
+      "name": "Build the Swedish VAT Return (Momsdeklaration)",
+      "description": "Convert a VAT ledger into the Swedish Momsdeklaration dataset for Skatteverket — rutor 05-49 mapping, 25/12/6% rates, intra-EU acquisitions and reverse charge, box 49 net VAT and periodisk sammanställning consistency",
+      "tags": [
+        "vat",
+        "moms",
+        "momsdeklaration",
+        "sweden",
+        "skatteverket",
+        "eskd",
+        "reverse-charge",
+        "intra-eu",
+        "build",
+        "convert"
+      ],
+      "file": "vat/build-momsdeklaration.md"
+    },
+    {
+      "uuid": "6d196a76-3b1d-4bb1-af1e-ea2e182e631f",
+      "name": "Build the Swedish Employer Declaration (Arbetsgivardeklaration / AGI)",
+      "description": "Convert payroll into the Swedish arbetsgivardeklaration på individnivå (AGI) — per-employee IU records, withheld preliminary tax, and arbetsgivaravgifter on the employer HU summary for Skatteverket",
+      "tags": [
+        "payroll",
+        "sweden",
+        "agi",
+        "arbetsgivardeklaration",
+        "skatteverket",
+        "arbetsgivaravgift",
+        "paye",
+        "build",
+        "convert"
+      ],
+      "file": "payroll/build-arbetsgivardeklaration-agi.md"
+    },
+    {
+      "uuid": "8fc224ee-63d7-4800-a8b2-0d77fb5bad63",
+      "name": "Build a Sweden Personal Tax-Optimization Plan (JSON)",
+      "description": "Convert a Sweden taxpayer's income and asset profile into a prioritized tax-optimization plan (JSON) — legal levers with their statutory basis, estimated saving, eligibility and deadline.",
+      "tags": [
+        "sweden",
+        "se",
+        "tax optimization",
+        "income tax",
+        "planning",
+        "json",
+        "build",
+        "personal"
+      ],
+      "file": "tax-optimization/build-sweden-tax-optimization-plan.md"
+    }
+  ]
+}

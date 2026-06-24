@@ -1,0 +1,54 @@
+{
+  "schemaVersion": 1,
+  "generatedBy": "FinchContext Regional Agent Builder",
+  "uuid": "1060e47b-2c19-4899-88fc-c6034b917feb",
+  "region": "taiwan",
+  "process": "end-to-end",
+  "name": "Taiwan End-to-End Compliance Agent",
+  "description": "Complex, multi-step End-to-End Compliance process for Taiwan: the whole-of-entity compliance calendar — every mandated filing the market requires, run as one coordinated, cross-checked process. Orchestrates 3 skills end to end with intake, cross-filing reconciliation and submission gates.",
+  "skillStepCount": 3,
+  "steps": [
+    {
+      "order": 1,
+      "type": "custom",
+      "title": "Intake & scope",
+      "instruction": "Collect the source data for the Taiwan End-to-End Compliance cycle (PDFs, CSVs, ledger/payroll exports, JSON). Confirm the legal entity, identifiers (tax / registration numbers) and the period in scope, then confirm which of these outputs are required this cycle: Build a Taiwan eGUI Uniform Invoice (MIG 4.0); Build a Taiwan Withholding Tax Statement; Build a Taiwan Personal Tax-Optimization Plan (JSON)."
+    },
+    {
+      "order": 2,
+      "type": "skill",
+      "name": "Build a Taiwan eGUI Uniform Invoice (MIG 4.0)",
+      "skillId": "8a853d4a-1c44-45ce-bd4b-1692a7ab7664",
+      "region": "taiwan",
+      "description": "Convert invoice data into a Taiwan electronic Government Uniform Invoice (eGUI) MIG XML — C0401 B2B / B2C, seller-buyer 統一編號, MOF track numbers, line items, 5% business tax and totals for the e-Invoice platform"
+    },
+    {
+      "order": 3,
+      "type": "skill",
+      "name": "Build a Taiwan Withholding Tax Statement",
+      "skillId": "e15da176-644d-452d-ade4-785bb8f1b257",
+      "region": "taiwan",
+      "description": "Convert payroll/payment data into a Taiwan withholding tax statement (各類所得扣繳憑單) — income category codes, resident vs non-resident rates, salary withholding tables or 5% flat, and the monthly remittance"
+    },
+    {
+      "order": 4,
+      "type": "skill",
+      "name": "Build a Taiwan Personal Tax-Optimization Plan (JSON)",
+      "skillId": "ea80fa57-7712-47c6-aca6-806c6ad0d159",
+      "region": "taiwan",
+      "description": "Convert a Taiwan taxpayer's income and asset profile into a prioritized tax-optimization plan (JSON) — legal levers with their statutory basis, estimated saving, eligibility and deadline."
+    },
+    {
+      "order": 5,
+      "type": "custom",
+      "title": "Cross-filing reconciliation",
+      "instruction": "Reconcile shared figures and identifiers across every output produced above so the End-to-End Compliance filings agree with one another (e.g. invoice totals vs. the VAT return, ledger vs. statutory accounts). Recompute every derived total — never trust a printed figure. Surface any discrepancy to the user before continuing."
+    },
+    {
+      "order": 6,
+      "type": "custom",
+      "title": "Validate & submit",
+      "instruction": "Run each output through its skill's own validation checklist. For each filing, state the submission channel and statutory deadline, list the pre-submission checks the user must perform in the official portal, and confirm with the user before they file."
+    }
+  ]
+}

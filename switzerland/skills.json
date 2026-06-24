@@ -1,0 +1,57 @@
+{
+  "region": "switzerland",
+  "skills": [
+    {
+      "uuid": "abd7f12f-9077-446a-a1ce-4b1c9b56eeb2",
+      "name": "Build the Swiss VAT Return (MWST-Abrechnung)",
+      "description": "Convert a VAT ledger into the Swiss MWST-Abrechnung figure set for ESTV SuisseTax — Ziffer 200-900 mapping, effective vs Saldosteuersatz method, post-2024 rates (8.1/2.6/3.8%), Bezugsteuer and input-tax reconciliation",
+      "tags": [
+        "vat",
+        "mwst",
+        "switzerland",
+        "estv",
+        "suissetax",
+        "tva",
+        "bezugsteuer",
+        "saldosteuersatz",
+        "build",
+        "convert"
+      ],
+      "file": "vat/build-mwst-abrechnung.md"
+    },
+    {
+      "uuid": "99b57c89-da2e-4e51-8f8e-5c84c5695b03",
+      "name": "Build the Swiss Payroll Declaration (swissdec ELM / Lohnausweis)",
+      "description": "Convert a payroll register into the Swiss swissdec ELM salary declaration and per-employee Lohnausweis — AHV/IV/EO and ALV bases, BVG, Quellensteuer by cantonal tariff, and cross-recipient reconciliation",
+      "tags": [
+        "payroll",
+        "switzerland",
+        "swissdec",
+        "elm",
+        "lohnausweis",
+        "ahv",
+        "quellensteuer",
+        "bvg",
+        "build",
+        "convert"
+      ],
+      "file": "payroll/build-swissdec-elm-lohnmeldung.md"
+    },
+    {
+      "uuid": "6ed94f05-9a6c-4277-ba2c-79957df0cb7c",
+      "name": "Build a Switzerland Personal Tax-Optimization Plan (JSON)",
+      "description": "Convert a Switzerland taxpayer's income and asset profile into a prioritized tax-optimization plan (JSON) — legal levers with their statutory basis, estimated saving, eligibility and deadline.",
+      "tags": [
+        "switzerland",
+        "ch",
+        "tax optimization",
+        "income tax",
+        "planning",
+        "json",
+        "build",
+        "personal"
+      ],
+      "file": "tax-optimization/build-switzerland-tax-optimization-plan.md"
+    }
+  ]
+}

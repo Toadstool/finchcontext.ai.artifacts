@@ -1,0 +1,15 @@
+{
+  "region": "ireland",
+  "agents": [
+    {
+      "uuid": "db5432dc-2af5-4a2c-91b0-5d57a17254bc",
+      "process": "end-to-end",
+      "name": "Ireland End-to-End Compliance Agent",
+      "description": "Complex, multi-step End-to-End Compliance process for Ireland: the whole-of-entity compliance calendar — every mandated filing the market requires, run as one coordinated, cross-checked process. Orchestrates 3 skills end to end with intake, cross-filing reconciliation and submission gates.",
+      "skillStepCount": 3,
+      "stepCount": 6,
+      "file": "agents/end-to-end.agent.json",
+      "doc": "agents/end-to-end.agent.md"
+    }
+  ]
+}

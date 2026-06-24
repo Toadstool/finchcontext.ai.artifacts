@@ -1,0 +1,54 @@
+{
+  "schemaVersion": 1,
+  "generatedBy": "FinchContext Regional Agent Builder",
+  "uuid": "3b548757-adfd-4bbf-93a1-af6fd49a104f",
+  "region": "israel",
+  "process": "end-to-end",
+  "name": "Israel End-to-End Compliance Agent",
+  "description": "Complex, multi-step End-to-End Compliance process for Israel: the whole-of-entity compliance calendar — every mandated filing the market requires, run as one coordinated, cross-checked process. Orchestrates 3 skills end to end with intake, cross-filing reconciliation and submission gates.",
+  "skillStepCount": 3,
+  "steps": [
+    {
+      "order": 1,
+      "type": "custom",
+      "title": "Intake & scope",
+      "instruction": "Collect the source data for the Israel End-to-End Compliance cycle (PDFs, CSVs, ledger/payroll exports, JSON). Confirm the legal entity, identifiers (tax / registration numbers) and the period in scope, then confirm which of these outputs are required this cycle: Build the Israeli VAT Return & PCN874 File; Build the Israeli Employer Payroll Report (Form 102); Build an Israel Personal Tax-Optimization Plan (JSON)."
+    },
+    {
+      "order": 2,
+      "type": "skill",
+      "name": "Build the Israeli VAT Return & PCN874 File",
+      "skillId": "feab7ce1-fdf9-4ec7-9f03-d8007048e1dd",
+      "region": "israel",
+      "description": "Convert a VAT ledger into the Israeli periodic VAT return totals and the PCN874 detailed transaction file for Shaam — output tax, equipment vs other input tax, net VAT, and PCN874 control reconciliation at the period's rate"
+    },
+    {
+      "order": 3,
+      "type": "skill",
+      "name": "Build the Israeli Employer Payroll Report (Form 102)",
+      "skillId": "a1ddc055-fec8-4998-9daf-9b8aa86c5d0b",
+      "region": "israel",
+      "description": "Convert monthly payroll into the Israeli Form 102 employer report — income tax withheld net of credit points and Bituach Leumi/health across the reduced and full bands, feeding the annual Form 126"
+    },
+    {
+      "order": 4,
+      "type": "skill",
+      "name": "Build an Israel Personal Tax-Optimization Plan (JSON)",
+      "skillId": "de31ed94-25da-4478-b7c7-a436d7eff5f9",
+      "region": "israel",
+      "description": "Convert a Israel taxpayer's income and asset profile into a prioritized tax-optimization plan (JSON) — legal levers with their statutory basis, estimated saving, eligibility and deadline."
+    },
+    {
+      "order": 5,
+      "type": "custom",
+      "title": "Cross-filing reconciliation",
+      "instruction": "Reconcile shared figures and identifiers across every output produced above so the End-to-End Compliance filings agree with one another (e.g. invoice totals vs. the VAT return, ledger vs. statutory accounts). Recompute every derived total — never trust a printed figure. Surface any discrepancy to the user before continuing."
+    },
+    {
+      "order": 6,
+      "type": "custom",
+      "title": "Validate & submit",
+      "instruction": "Run each output through its skill's own validation checklist. For each filing, state the submission channel and statutory deadline, list the pre-submission checks the user must perform in the official portal, and confirm with the user before they file."
+    }
+  ]
+}

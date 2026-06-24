@@ -1,0 +1,56 @@
+{
+  "region": "taiwan",
+  "skills": [
+    {
+      "uuid": "8a853d4a-1c44-45ce-bd4b-1692a7ab7664",
+      "name": "Build a Taiwan eGUI Uniform Invoice (MIG 4.0)",
+      "description": "Convert invoice data into a Taiwan electronic Government Uniform Invoice (eGUI) MIG XML — C0401 B2B / B2C, seller-buyer 統一編號, MOF track numbers, line items, 5% business tax and totals for the e-Invoice platform",
+      "tags": [
+        "e-invoicing",
+        "egui",
+        "uniform-invoice",
+        "taiwan",
+        "mof",
+        "mig",
+        "business-tax",
+        "統一發票",
+        "xml",
+        "build"
+      ],
+      "file": "einvoicing/build-egui-uniform-invoice.md"
+    },
+    {
+      "uuid": "e15da176-644d-452d-ade4-785bb8f1b257",
+      "name": "Build a Taiwan Withholding Tax Statement",
+      "description": "Convert payroll/payment data into a Taiwan withholding tax statement (各類所得扣繳憑單) — income category codes, resident vs non-resident rates, salary withholding tables or 5% flat, and the monthly remittance",
+      "tags": [
+        "payroll",
+        "withholding",
+        "taiwan",
+        "mof",
+        "扣繳憑單",
+        "salary",
+        "non-resident",
+        "build",
+        "convert"
+      ],
+      "file": "payroll/build-withholding-tax-statement.md"
+    },
+    {
+      "uuid": "ea80fa57-7712-47c6-aca6-806c6ad0d159",
+      "name": "Build a Taiwan Personal Tax-Optimization Plan (JSON)",
+      "description": "Convert a Taiwan taxpayer's income and asset profile into a prioritized tax-optimization plan (JSON) — legal levers with their statutory basis, estimated saving, eligibility and deadline.",
+      "tags": [
+        "taiwan",
+        "tw",
+        "tax optimization",
+        "income tax",
+        "planning",
+        "json",
+        "build",
+        "personal"
+      ],
+      "file": "tax-optimization/build-taiwan-tax-optimization-plan.md"
+    }
+  ]
+}

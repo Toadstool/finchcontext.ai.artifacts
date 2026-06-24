@@ -1,0 +1,15 @@
+{
+  "region": "sweden",
+  "agents": [
+    {
+      "uuid": "8bbbf5ab-d2e1-469c-9ea8-ce7a2c57d834",
+      "process": "end-to-end",
+      "name": "Sweden End-to-End Compliance Agent",
+      "description": "Complex, multi-step End-to-End Compliance process for Sweden: the whole-of-entity compliance calendar — every mandated filing the market requires, run as one coordinated, cross-checked process. Orchestrates 3 skills end to end with intake, cross-filing reconciliation and submission gates.",
+      "skillStepCount": 3,
+      "stepCount": 6,
+      "file": "agents/end-to-end.agent.json",
+      "doc": "agents/end-to-end.agent.md"
+    }
+  ]
+}

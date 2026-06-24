@@ -1,0 +1,57 @@
+{
+  "region": "ireland",
+  "skills": [
+    {
+      "uuid": "87512afa-a04a-4664-90cb-acba2ce56ec0",
+      "name": "Build the Irish VAT3 Return (ROS)",
+      "description": "Convert a VAT ledger into the Irish VAT3 dataset for Revenue Online Service — T1-T4 net VAT, E1/E2 and ES1/ES2 intra-EU boxes, PA1 postponed accounting, 23/13.5/9% rates, and VIES/RTD consistency",
+      "tags": [
+        "vat",
+        "vat3",
+        "ireland",
+        "revenue",
+        "ros",
+        "postponed-accounting",
+        "vies",
+        "rtd",
+        "build",
+        "convert"
+      ],
+      "file": "vat/build-vat3-return.md"
+    },
+    {
+      "uuid": "fe712e07-b9e2-49c2-a191-ad138a508a28",
+      "name": "Build the Irish PAYE Payroll Submission (PSR)",
+      "description": "Convert a payroll run into the Irish PAYE Payroll Submission (PSR) for ROS real-time reporting — per-employee PAYE, USC and PRSI computed against each RPN, plus LPT and the monthly statement",
+      "tags": [
+        "payroll",
+        "ireland",
+        "paye",
+        "psr",
+        "ros",
+        "usc",
+        "prsi",
+        "rpn",
+        "build",
+        "convert"
+      ],
+      "file": "payroll/build-paye-payroll-submission.md"
+    },
+    {
+      "uuid": "35c08ea3-0219-4c92-bb83-9f2fac4deb52",
+      "name": "Build an Ireland Personal Tax-Optimization Plan (JSON)",
+      "description": "Convert a Ireland taxpayer's income and asset profile into a prioritized tax-optimization plan (JSON) — legal levers with their statutory basis, estimated saving, eligibility and deadline.",
+      "tags": [
+        "ireland",
+        "ie",
+        "tax optimization",
+        "income tax",
+        "planning",
+        "json",
+        "build",
+        "personal"
+      ],
+      "file": "tax-optimization/build-ireland-tax-optimization-plan.md"
+    }
+  ]
+}

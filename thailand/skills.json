@@ -1,0 +1,56 @@
+{
+  "region": "thailand",
+  "skills": [
+    {
+      "uuid": "271bfa1e-11bc-44ec-bffc-2ba69bc177d2",
+      "name": "Build the Thai VAT Return (P.P.30)",
+      "description": "Convert the monthly sales and purchase tax reports into the Thai P.P.30 (ภ.พ.30) dataset for Revenue Department e-Filing — output vs input tax at 7%, zero-rated vs exempt, P.P.36 self-assessment and excess-credit carry-forward",
+      "tags": [
+        "vat",
+        "pp30",
+        "thailand",
+        "revenue-department",
+        "e-filing",
+        "ภพ30",
+        "input-tax",
+        "output-tax",
+        "build",
+        "convert"
+      ],
+      "file": "vat/build-pp30-return.md"
+    },
+    {
+      "uuid": "e0416b00-082c-4df8-868b-5b29bbcc85f4",
+      "name": "Build the Thai Payroll Withholding Return (P.N.D.1)",
+      "description": "Convert monthly payroll into the Thai P.N.D.1 withholding return — PIT withheld on the projected-annual method, Social Security 5%/5% to the ceiling, and the remittance total for Revenue Department e-Filing",
+      "tags": [
+        "payroll",
+        "thailand",
+        "pnd1",
+        "ภงด1",
+        "withholding",
+        "social-security",
+        "revenue-department",
+        "build",
+        "convert"
+      ],
+      "file": "payroll/build-pnd1-withholding-return.md"
+    },
+    {
+      "uuid": "6c8a8b0d-50af-4cd1-8a52-04d00984e481",
+      "name": "Build a Thailand Personal Tax-Optimization Plan (JSON)",
+      "description": "Convert a Thailand taxpayer's income and asset profile into a prioritized tax-optimization plan (JSON) — legal levers with their statutory basis, estimated saving, eligibility and deadline.",
+      "tags": [
+        "thailand",
+        "th",
+        "tax optimization",
+        "income tax",
+        "planning",
+        "json",
+        "build",
+        "personal"
+      ],
+      "file": "tax-optimization/build-thailand-tax-optimization-plan.md"
+    }
+  ]
+}
