@@ -1,10 +1,10 @@
 # Agent: Norway End-to-End Compliance Agent
 
-Complex, multi-step End-to-End Compliance process for Norway: the whole-of-entity compliance calendar — every mandated filing the market requires, run as one coordinated, cross-checked process. Orchestrates 2 skills end to end with intake, cross-filing reconciliation and submission gates.
+Complex, multi-step End-to-End Compliance process for Norway: the whole-of-entity compliance calendar — every mandated filing the market requires, run as one coordinated, cross-checked process. Orchestrates 3 skills end to end with intake, cross-filing reconciliation and submission gates.
 
 **Region:** Norway  
 **Process:** End-to-End Compliance  
-**Skill steps:** 2  
+**Skill steps:** 3  
 **Agent ID:** `94f4efc9-4291-4c46-b926-90e99ddca1ef`
 
 ---
@@ -15,7 +15,7 @@ Complex, multi-step End-to-End Compliance process for Norway: the whole-of-entit
 
 **Type:** Custom
 
-Collect the source data for the Norway End-to-End Compliance cycle (PDFs, CSVs, ledger/payroll exports, JSON). Confirm the legal entity, identifiers (tax / registration numbers) and the period in scope, then confirm which of these outputs are required this cycle: Build the Norwegian VAT Return (MVA-melding); Build a Norway Personal Tax-Optimization Plan (JSON).
+Collect the source data for the Norway End-to-End Compliance cycle (PDFs, CSVs, ledger/payroll exports, JSON). Confirm the legal entity, identifiers (tax / registration numbers) and the period in scope, then confirm which of these outputs are required this cycle: Build the Norwegian VAT Return (MVA-melding); Build the Norwegian a-melding Payroll Report; Build a Norway Personal Tax-Optimization Plan (JSON).
 
 > **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
 
@@ -33,7 +33,19 @@ Convert a VAT ledger into the Norwegian MVA-melding for Altinn/Skatteetaten — 
 
 ---
 
-### Step 3: Build a Norway Personal Tax-Optimization Plan (JSON)
+### Step 3: Build the Norwegian a-melding Payroll Report
+
+**Type:** Skill  
+**Region:** norway  
+**Skill ID:** `1102be86-d16e-44ac-bb5b-76467441992b`
+
+Convert monthly payroll into the Norwegian a-melding for Altinn — per-employee employment and income records, forskuddstrekk, and arbeidsgiveravgift by zone (sone) for the a-ordningen
+
+> **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
+
+---
+
+### Step 4: Build a Norway Personal Tax-Optimization Plan (JSON)
 
 **Type:** Skill  
 **Region:** norway  
@@ -45,7 +57,7 @@ Convert a Norway taxpayer's income and asset profile into a prioritized tax-opti
 
 ---
 
-### Step 4: Cross-filing reconciliation
+### Step 5: Cross-filing reconciliation
 
 **Type:** Custom
 
@@ -55,7 +67,7 @@ Reconcile shared figures and identifiers across every output produced above so t
 
 ---
 
-### Step 5: Validate & submit
+### Step 6: Validate & submit
 
 **Type:** Custom
 

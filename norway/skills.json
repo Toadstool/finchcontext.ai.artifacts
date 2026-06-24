@@ -20,6 +20,23 @@
       "file": "vat/build-mva-melding.md"
     },
     {
+      "uuid": "1102be86-d16e-44ac-bb5b-76467441992b",
+      "name": "Build the Norwegian a-melding Payroll Report",
+      "description": "Convert monthly payroll into the Norwegian a-melding for Altinn — per-employee employment and income records, forskuddstrekk, and arbeidsgiveravgift by zone (sone) for the a-ordningen",
+      "tags": [
+        "payroll",
+        "norway",
+        "a-melding",
+        "a-ordningen",
+        "altinn",
+        "forskuddstrekk",
+        "arbeidsgiveravgift",
+        "build",
+        "convert"
+      ],
+      "file": "payroll/build-a-melding.md"
+    },
+    {
       "uuid": "23925329-a757-4ec9-a7f4-0c70402ee031",
       "name": "Build a Norway Personal Tax-Optimization Plan (JSON)",
       "description": "Convert a Norway taxpayer's income and asset profile into a prioritized tax-optimization plan (JSON) — legal levers with their statutory basis, estimated saving, eligibility and deadline.",

@@ -1,10 +1,10 @@
 # Agent: Israel End-to-End Compliance Agent
 
-Complex, multi-step End-to-End Compliance process for Israel: the whole-of-entity compliance calendar — every mandated filing the market requires, run as one coordinated, cross-checked process. Orchestrates 2 skills end to end with intake, cross-filing reconciliation and submission gates.
+Complex, multi-step End-to-End Compliance process for Israel: the whole-of-entity compliance calendar — every mandated filing the market requires, run as one coordinated, cross-checked process. Orchestrates 3 skills end to end with intake, cross-filing reconciliation and submission gates.
 
 **Region:** Israel  
 **Process:** End-to-End Compliance  
-**Skill steps:** 2  
+**Skill steps:** 3  
 **Agent ID:** `3b548757-adfd-4bbf-93a1-af6fd49a104f`
 
 ---
@@ -15,7 +15,7 @@ Complex, multi-step End-to-End Compliance process for Israel: the whole-of-entit
 
 **Type:** Custom
 
-Collect the source data for the Israel End-to-End Compliance cycle (PDFs, CSVs, ledger/payroll exports, JSON). Confirm the legal entity, identifiers (tax / registration numbers) and the period in scope, then confirm which of these outputs are required this cycle: Build the Israeli VAT Return & PCN874 File; Build an Israel Personal Tax-Optimization Plan (JSON).
+Collect the source data for the Israel End-to-End Compliance cycle (PDFs, CSVs, ledger/payroll exports, JSON). Confirm the legal entity, identifiers (tax / registration numbers) and the period in scope, then confirm which of these outputs are required this cycle: Build the Israeli VAT Return & PCN874 File; Build the Israeli Employer Payroll Report (Form 102); Build an Israel Personal Tax-Optimization Plan (JSON).
 
 > **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
 
@@ -33,7 +33,19 @@ Convert a VAT ledger into the Israeli periodic VAT return totals and the PCN874 
 
 ---
 
-### Step 3: Build an Israel Personal Tax-Optimization Plan (JSON)
+### Step 3: Build the Israeli Employer Payroll Report (Form 102)
+
+**Type:** Skill  
+**Region:** israel  
+**Skill ID:** `a1ddc055-fec8-4998-9daf-9b8aa86c5d0b`
+
+Convert monthly payroll into the Israeli Form 102 employer report — income tax withheld net of credit points and Bituach Leumi/health across the reduced and full bands, feeding the annual Form 126
+
+> **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
+
+---
+
+### Step 4: Build an Israel Personal Tax-Optimization Plan (JSON)
 
 **Type:** Skill  
 **Region:** israel  
@@ -45,7 +57,7 @@ Convert a Israel taxpayer's income and asset profile into a prioritized tax-opti
 
 ---
 
-### Step 4: Cross-filing reconciliation
+### Step 5: Cross-filing reconciliation
 
 **Type:** Custom
 
@@ -55,7 +67,7 @@ Reconcile shared figures and identifiers across every output produced above so t
 
 ---
 
-### Step 5: Validate & submit
+### Step 6: Validate & submit
 
 **Type:** Custom
 

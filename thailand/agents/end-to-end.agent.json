@@ -5,14 +5,14 @@
   "region": "thailand",
   "process": "end-to-end",
   "name": "Thailand End-to-End Compliance Agent",
-  "description": "Complex, multi-step End-to-End Compliance process for Thailand: the whole-of-entity compliance calendar — every mandated filing the market requires, run as one coordinated, cross-checked process. Orchestrates 2 skills end to end with intake, cross-filing reconciliation and submission gates.",
-  "skillStepCount": 2,
+  "description": "Complex, multi-step End-to-End Compliance process for Thailand: the whole-of-entity compliance calendar — every mandated filing the market requires, run as one coordinated, cross-checked process. Orchestrates 3 skills end to end with intake, cross-filing reconciliation and submission gates.",
+  "skillStepCount": 3,
   "steps": [
     {
       "order": 1,
       "type": "custom",
       "title": "Intake & scope",
-      "instruction": "Collect the source data for the Thailand End-to-End Compliance cycle (PDFs, CSVs, ledger/payroll exports, JSON). Confirm the legal entity, identifiers (tax / registration numbers) and the period in scope, then confirm which of these outputs are required this cycle: Build the Thai VAT Return (P.P.30); Build a Thailand Personal Tax-Optimization Plan (JSON)."
+      "instruction": "Collect the source data for the Thailand End-to-End Compliance cycle (PDFs, CSVs, ledger/payroll exports, JSON). Confirm the legal entity, identifiers (tax / registration numbers) and the period in scope, then confirm which of these outputs are required this cycle: Build the Thai VAT Return (P.P.30); Build the Thai Payroll Withholding Return (P.N.D.1); Build a Thailand Personal Tax-Optimization Plan (JSON)."
     },
     {
       "order": 2,
@@ -25,19 +25,27 @@
     {
       "order": 3,
       "type": "skill",
+      "name": "Build the Thai Payroll Withholding Return (P.N.D.1)",
+      "skillId": "e0416b00-082c-4df8-868b-5b29bbcc85f4",
+      "region": "thailand",
+      "description": "Convert monthly payroll into the Thai P.N.D.1 withholding return — PIT withheld on the projected-annual method, Social Security 5%/5% to the ceiling, and the remittance total for Revenue Department e-Filing"
+    },
+    {
+      "order": 4,
+      "type": "skill",
       "name": "Build a Thailand Personal Tax-Optimization Plan (JSON)",
       "skillId": "6c8a8b0d-50af-4cd1-8a52-04d00984e481",
       "region": "thailand",
       "description": "Convert a Thailand taxpayer's income and asset profile into a prioritized tax-optimization plan (JSON) — legal levers with their statutory basis, estimated saving, eligibility and deadline."
     },
     {
-      "order": 4,
+      "order": 5,
       "type": "custom",
       "title": "Cross-filing reconciliation",
       "instruction": "Reconcile shared figures and identifiers across every output produced above so the End-to-End Compliance filings agree with one another (e.g. invoice totals vs. the VAT return, ledger vs. statutory accounts). Recompute every derived total — never trust a printed figure. Surface any discrepancy to the user before continuing."
     },
     {
-      "order": 5,
+      "order": 6,
       "type": "custom",
       "title": "Validate & submit",
       "instruction": "Run each output through its skill's own validation checklist. For each filing, state the submission channel and statutory deadline, list the pre-submission checks the user must perform in the official portal, and confirm with the user before they file."

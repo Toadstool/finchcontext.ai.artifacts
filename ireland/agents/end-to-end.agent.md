@@ -1,10 +1,10 @@
 # Agent: Ireland End-to-End Compliance Agent
 
-Complex, multi-step End-to-End Compliance process for Ireland: the whole-of-entity compliance calendar — every mandated filing the market requires, run as one coordinated, cross-checked process. Orchestrates 2 skills end to end with intake, cross-filing reconciliation and submission gates.
+Complex, multi-step End-to-End Compliance process for Ireland: the whole-of-entity compliance calendar — every mandated filing the market requires, run as one coordinated, cross-checked process. Orchestrates 3 skills end to end with intake, cross-filing reconciliation and submission gates.
 
 **Region:** Ireland  
 **Process:** End-to-End Compliance  
-**Skill steps:** 2  
+**Skill steps:** 3  
 **Agent ID:** `db5432dc-2af5-4a2c-91b0-5d57a17254bc`
 
 ---
@@ -15,7 +15,7 @@ Complex, multi-step End-to-End Compliance process for Ireland: the whole-of-enti
 
 **Type:** Custom
 
-Collect the source data for the Ireland End-to-End Compliance cycle (PDFs, CSVs, ledger/payroll exports, JSON). Confirm the legal entity, identifiers (tax / registration numbers) and the period in scope, then confirm which of these outputs are required this cycle: Build the Irish VAT3 Return (ROS); Build an Ireland Personal Tax-Optimization Plan (JSON).
+Collect the source data for the Ireland End-to-End Compliance cycle (PDFs, CSVs, ledger/payroll exports, JSON). Confirm the legal entity, identifiers (tax / registration numbers) and the period in scope, then confirm which of these outputs are required this cycle: Build the Irish VAT3 Return (ROS); Build the Irish PAYE Payroll Submission (PSR); Build an Ireland Personal Tax-Optimization Plan (JSON).
 
 > **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
 
@@ -33,7 +33,19 @@ Convert a VAT ledger into the Irish VAT3 dataset for Revenue Online Service — 
 
 ---
 
-### Step 3: Build an Ireland Personal Tax-Optimization Plan (JSON)
+### Step 3: Build the Irish PAYE Payroll Submission (PSR)
+
+**Type:** Skill  
+**Region:** ireland  
+**Skill ID:** `fe712e07-b9e2-49c2-a191-ad138a508a28`
+
+Convert a payroll run into the Irish PAYE Payroll Submission (PSR) for ROS real-time reporting — per-employee PAYE, USC and PRSI computed against each RPN, plus LPT and the monthly statement
+
+> **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
+
+---
+
+### Step 4: Build an Ireland Personal Tax-Optimization Plan (JSON)
 
 **Type:** Skill  
 **Region:** ireland  
@@ -45,7 +57,7 @@ Convert a Ireland taxpayer's income and asset profile into a prioritized tax-opt
 
 ---
 
-### Step 4: Cross-filing reconciliation
+### Step 5: Cross-filing reconciliation
 
 **Type:** Custom
 
@@ -55,7 +67,7 @@ Reconcile shared figures and identifiers across every output produced above so t
 
 ---
 
-### Step 5: Validate & submit
+### Step 6: Validate & submit
 
 **Type:** Custom
 

@@ -1,10 +1,10 @@
 # Agent: Taiwan End-to-End Compliance Agent
 
-Complex, multi-step End-to-End Compliance process for Taiwan: the whole-of-entity compliance calendar — every mandated filing the market requires, run as one coordinated, cross-checked process. Orchestrates 2 skills end to end with intake, cross-filing reconciliation and submission gates.
+Complex, multi-step End-to-End Compliance process for Taiwan: the whole-of-entity compliance calendar — every mandated filing the market requires, run as one coordinated, cross-checked process. Orchestrates 3 skills end to end with intake, cross-filing reconciliation and submission gates.
 
 **Region:** Taiwan  
 **Process:** End-to-End Compliance  
-**Skill steps:** 2  
+**Skill steps:** 3  
 **Agent ID:** `1060e47b-2c19-4899-88fc-c6034b917feb`
 
 ---
@@ -15,7 +15,7 @@ Complex, multi-step End-to-End Compliance process for Taiwan: the whole-of-entit
 
 **Type:** Custom
 
-Collect the source data for the Taiwan End-to-End Compliance cycle (PDFs, CSVs, ledger/payroll exports, JSON). Confirm the legal entity, identifiers (tax / registration numbers) and the period in scope, then confirm which of these outputs are required this cycle: Build a Taiwan eGUI Uniform Invoice (MIG 4.0); Build a Taiwan Personal Tax-Optimization Plan (JSON).
+Collect the source data for the Taiwan End-to-End Compliance cycle (PDFs, CSVs, ledger/payroll exports, JSON). Confirm the legal entity, identifiers (tax / registration numbers) and the period in scope, then confirm which of these outputs are required this cycle: Build a Taiwan eGUI Uniform Invoice (MIG 4.0); Build a Taiwan Withholding Tax Statement; Build a Taiwan Personal Tax-Optimization Plan (JSON).
 
 > **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
 
@@ -33,7 +33,19 @@ Convert invoice data into a Taiwan electronic Government Uniform Invoice (eGUI) 
 
 ---
 
-### Step 3: Build a Taiwan Personal Tax-Optimization Plan (JSON)
+### Step 3: Build a Taiwan Withholding Tax Statement
+
+**Type:** Skill  
+**Region:** taiwan  
+**Skill ID:** `e15da176-644d-452d-ade4-785bb8f1b257`
+
+Convert payroll/payment data into a Taiwan withholding tax statement (各類所得扣繳憑單) — income category codes, resident vs non-resident rates, salary withholding tables or 5% flat, and the monthly remittance
+
+> **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
+
+---
+
+### Step 4: Build a Taiwan Personal Tax-Optimization Plan (JSON)
 
 **Type:** Skill  
 **Region:** taiwan  
@@ -45,7 +57,7 @@ Convert a Taiwan taxpayer's income and asset profile into a prioritized tax-opti
 
 ---
 
-### Step 4: Cross-filing reconciliation
+### Step 5: Cross-filing reconciliation
 
 **Type:** Custom
 
@@ -55,7 +67,7 @@ Reconcile shared figures and identifiers across every output produced above so t
 
 ---
 
-### Step 5: Validate & submit
+### Step 6: Validate & submit
 
 **Type:** Custom
 

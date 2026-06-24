@@ -1,10 +1,10 @@
 # Agent: Sweden End-to-End Compliance Agent
 
-Complex, multi-step End-to-End Compliance process for Sweden: the whole-of-entity compliance calendar — every mandated filing the market requires, run as one coordinated, cross-checked process. Orchestrates 2 skills end to end with intake, cross-filing reconciliation and submission gates.
+Complex, multi-step End-to-End Compliance process for Sweden: the whole-of-entity compliance calendar — every mandated filing the market requires, run as one coordinated, cross-checked process. Orchestrates 3 skills end to end with intake, cross-filing reconciliation and submission gates.
 
 **Region:** Sweden  
 **Process:** End-to-End Compliance  
-**Skill steps:** 2  
+**Skill steps:** 3  
 **Agent ID:** `8bbbf5ab-d2e1-469c-9ea8-ce7a2c57d834`
 
 ---
@@ -15,7 +15,7 @@ Complex, multi-step End-to-End Compliance process for Sweden: the whole-of-entit
 
 **Type:** Custom
 
-Collect the source data for the Sweden End-to-End Compliance cycle (PDFs, CSVs, ledger/payroll exports, JSON). Confirm the legal entity, identifiers (tax / registration numbers) and the period in scope, then confirm which of these outputs are required this cycle: Build the Swedish VAT Return (Momsdeklaration); Build a Sweden Personal Tax-Optimization Plan (JSON).
+Collect the source data for the Sweden End-to-End Compliance cycle (PDFs, CSVs, ledger/payroll exports, JSON). Confirm the legal entity, identifiers (tax / registration numbers) and the period in scope, then confirm which of these outputs are required this cycle: Build the Swedish VAT Return (Momsdeklaration); Build the Swedish Employer Declaration (Arbetsgivardeklaration / AGI); Build a Sweden Personal Tax-Optimization Plan (JSON).
 
 > **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
 
@@ -33,7 +33,19 @@ Convert a VAT ledger into the Swedish Momsdeklaration dataset for Skatteverket �
 
 ---
 
-### Step 3: Build a Sweden Personal Tax-Optimization Plan (JSON)
+### Step 3: Build the Swedish Employer Declaration (Arbetsgivardeklaration / AGI)
+
+**Type:** Skill  
+**Region:** sweden  
+**Skill ID:** `6d196a76-3b1d-4bb1-af1e-ea2e182e631f`
+
+Convert payroll into the Swedish arbetsgivardeklaration på individnivå (AGI) — per-employee IU records, withheld preliminary tax, and arbetsgivaravgifter on the employer HU summary for Skatteverket
+
+> **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
+
+---
+
+### Step 4: Build a Sweden Personal Tax-Optimization Plan (JSON)
 
 **Type:** Skill  
 **Region:** sweden  
@@ -45,7 +57,7 @@ Convert a Sweden taxpayer's income and asset profile into a prioritized tax-opti
 
 ---
 
-### Step 4: Cross-filing reconciliation
+### Step 5: Cross-filing reconciliation
 
 **Type:** Custom
 
@@ -55,7 +67,7 @@ Reconcile shared figures and identifiers across every output produced above so t
 
 ---
 
-### Step 5: Validate & submit
+### Step 6: Validate & submit
 
 **Type:** Custom
 

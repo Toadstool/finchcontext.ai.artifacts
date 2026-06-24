@@ -20,6 +20,23 @@
       "file": "vat/build-momsdeklaration.md"
     },
     {
+      "uuid": "6d196a76-3b1d-4bb1-af1e-ea2e182e631f",
+      "name": "Build the Swedish Employer Declaration (Arbetsgivardeklaration / AGI)",
+      "description": "Convert payroll into the Swedish arbetsgivardeklaration på individnivå (AGI) — per-employee IU records, withheld preliminary tax, and arbetsgivaravgifter on the employer HU summary for Skatteverket",
+      "tags": [
+        "payroll",
+        "sweden",
+        "agi",
+        "arbetsgivardeklaration",
+        "skatteverket",
+        "arbetsgivaravgift",
+        "paye",
+        "build",
+        "convert"
+      ],
+      "file": "payroll/build-arbetsgivardeklaration-agi.md"
+    },
+    {
       "uuid": "8fc224ee-63d7-4800-a8b2-0d77fb5bad63",
       "name": "Build a Sweden Personal Tax-Optimization Plan (JSON)",
       "description": "Convert a Sweden taxpayer's income and asset profile into a prioritized tax-optimization plan (JSON) — legal levers with their statutory basis, estimated saving, eligibility and deadline.",

@@ -5,9 +5,9 @@
       "uuid": "1060e47b-2c19-4899-88fc-c6034b917feb",
       "process": "end-to-end",
       "name": "Taiwan End-to-End Compliance Agent",
-      "description": "Complex, multi-step End-to-End Compliance process for Taiwan: the whole-of-entity compliance calendar — every mandated filing the market requires, run as one coordinated, cross-checked process. Orchestrates 2 skills end to end with intake, cross-filing reconciliation and submission gates.",
-      "skillStepCount": 2,
-      "stepCount": 5,
+      "description": "Complex, multi-step End-to-End Compliance process for Taiwan: the whole-of-entity compliance calendar — every mandated filing the market requires, run as one coordinated, cross-checked process. Orchestrates 3 skills end to end with intake, cross-filing reconciliation and submission gates.",
+      "skillStepCount": 3,
+      "stepCount": 6,
       "file": "agents/end-to-end.agent.json",
       "doc": "agents/end-to-end.agent.md"
     }
