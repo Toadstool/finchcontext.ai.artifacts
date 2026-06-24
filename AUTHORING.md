@@ -248,6 +248,7 @@ compliance, healthcare, legal, payments). Those domains are partitioned into six
 | Indirect Tax & E-Invoicing (`indirect-tax`) | einvoicing + vat + customs | e-invoices → VAT/sales-tax return & control statements → customs / trade-statistics filings |
 | Payroll & Workforce Compliance (`payroll-workforce`) | payroll | payroll-tax returns → social-security / pension contributions → year-end wage statements |
 | Corporate Tax & Statutory Reporting (`direct-tax-reporting`) | tax + reporting | corporate/income-tax & withholding → statutory accounts, disclosures, statistics |
+| Audit & Assurance (`audit`) | audit | tax-authority audit files (SAF-T / FEC / e-audit exports) → statutory-audit support (PBC lists, lead schedules, confirmations, sampling, JE testing) reconciled to the books — see [AUDIT-PLAN.md](AUDIT-PLAN.md) |
 | Risk, Compliance & Legal (`risk-compliance-legal`) | compliance + legal | AML/sanctions & regulatory → UBO / information-exchange → legal & e-discovery |
 | Healthcare Data Exchange (`healthcare`) | healthcare | claims, eligibility, prescriptions, enrolment |
 | Payments & Treasury (`payments-treasury`) | payments | bank-ready payment / collection files |

@@ -28,6 +28,20 @@
       "description": "Convert a VAT ledger into the Romanian D300 (Decont de TVA) XML for ANAF — output and input TVA by rate, intra-EU acquisitions and reverse-charge rows, official rand numbering, sold TVA de plata / de recuperat, and consistency with e-Factura and SAF-T",
       "tags": ["vat", "tva", "d300", "decont-tva", "romania", "anaf", "vat-return", "reverse-charge", "xml", "build", "convert"],
       "file": "vat/build-d300-vat-return.md"
+    },
+    {
+      "uuid": "46998d49-0a34-4a55-8c09-4885f9155c6d",
+      "name": "Build the SAF-T D406 Assets (D406A) On-Demand XML",
+      "description": "Convert a fixed-asset register and depreciation data into the Romanian SAF-T D406 Assets (D406A) AuditFile XML for ANAF — Assets MasterFiles and AssetTransactions with acquisition cost roll-forward, depreciation method/life, accumulated depreciation and net book value; the on-request assets module validated by DUKIntegrator, with a worked example",
+      "tags": ["saf-t", "d406", "d406a", "fixed-assets", "depreciation", "audit", "romania", "anaf", "oecd", "xml", "build", "convert"],
+      "file": "saf-t/build-saft-d406-assets.md"
+    },
+    {
+      "uuid": "eaec00aa-cc2f-4bab-be8a-ffea4c5f9df6",
+      "name": "Build the SAF-T D406 Stocks (D406T) On-Demand XML",
+      "description": "Convert warehouse/inventory movement data into the Romanian SAF-T D406 Stocks (D406T) AuditFile XML for ANAF — Products MasterFiles and MovementOfGoods with receipts/issues/transfers, quantities, unit prices and control totals; the on-request stocks module validated by DUKIntegrator, with a worked example",
+      "tags": ["saf-t", "d406", "d406t", "stocks", "inventory", "movement-of-goods", "audit", "romania", "anaf", "oecd", "xml", "build", "convert"],
+      "file": "saf-t/build-saft-d406-stocks.md"
     }
   ]
 }

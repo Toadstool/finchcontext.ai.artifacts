@@ -1,10 +1,10 @@
 # Agent: Romania Indirect Tax & E-Invoicing Agent
 
-Complex, multi-step Indirect Tax & E-Invoicing process for Romania: the recurring indirect-tax cycle — issue/convert structured e-invoices, build the VAT/sales-tax return and control statements, and file the related customs / trade-statistics declarations. Orchestrates 4 skills end to end with intake, cross-filing reconciliation and submission gates.
+Complex, multi-step Indirect Tax & E-Invoicing process for Romania: the recurring indirect-tax cycle — issue/convert structured e-invoices, build the VAT/sales-tax return and control statements, and file the related customs / trade-statistics declarations. Orchestrates 3 skills end to end with intake, cross-filing reconciliation and submission gates.
 
 **Region:** Romania  
 **Process:** Indirect Tax & E-Invoicing  
-**Skill steps:** 4  
+**Skill steps:** 3  
 **Agent ID:** `e7792a7e-56ab-52fd-8ddd-c9dedc4701cd`
 
 ---
@@ -15,7 +15,7 @@ Complex, multi-step Indirect Tax & E-Invoicing process for Romania: the recurrin
 
 **Type:** Custom
 
-Collect the source data for the Romania Indirect Tax & E-Invoicing cycle (PDFs, CSVs, ledger/payroll exports, JSON). Confirm the legal entity, identifiers (tax / registration numbers) and the period in scope, then confirm which of these outputs are required this cycle: Build a RO e-Factura UBL 2.1 Invoice XML (ANAF); Build a RO e-Transport Declaration XML (ANAF); Build the SAF-T D406 Informative Declaration XML; Build the D300 VAT Return XML (Decont de TVA).
+Collect the source data for the Romania Indirect Tax & E-Invoicing cycle (PDFs, CSVs, ledger/payroll exports, JSON). Confirm the legal entity, identifiers (tax / registration numbers) and the period in scope, then confirm which of these outputs are required this cycle: Build a RO e-Factura UBL 2.1 Invoice XML (ANAF); Build a RO e-Transport Declaration XML (ANAF); Build the D300 VAT Return XML (Decont de TVA).
 
 > **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
 
@@ -45,19 +45,7 @@ Convert a road shipment of high-fiscal-risk goods into the Romanian RO e-Transpo
 
 ---
 
-### Step 4: Build the SAF-T D406 Informative Declaration XML
-
-**Type:** Skill  
-**Region:** romania  
-**Skill ID:** `7f089117-50c7-4709-a79a-36d1e73b1b5b`
-
-Convert accounting, ledger and invoice data into the Romanian SAF-T (D406) informative declaration XML for ANAF — OECD-based Header, MasterFiles (accounts, customers, suppliers, TaxTable, products), GeneralLedgerEntries and SourceDocuments, with monthly/quarterly cadence and nomenclature codes
-
-> **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
-
----
-
-### Step 5: Build the D300 VAT Return XML (Decont de TVA)
+### Step 4: Build the D300 VAT Return XML (Decont de TVA)
 
 **Type:** Skill  
 **Region:** romania  
@@ -69,7 +57,7 @@ Convert a VAT ledger into the Romanian D300 (Decont de TVA) XML for ANAF — out
 
 ---
 
-### Step 6: Cross-filing reconciliation
+### Step 5: Cross-filing reconciliation
 
 **Type:** Custom
 
@@ -79,7 +67,7 @@ Reconcile shared figures and identifiers across every output produced above so t
 
 ---
 
-### Step 7: Validate & submit
+### Step 6: Validate & submit
 
 **Type:** Custom
 

@@ -54,8 +54,14 @@ const SLUG_DOMAIN = {
   "financial-tax": "tax",
   vat: "vat", "sales-tax": "vat", gst: "vat", mtd: "vat",
   einvoicing: "einvoicing", ksef: "einvoicing", jpk: "einvoicing", mydata: "einvoicing",
-  "online-szamla": "einvoicing", "qualified-invoice": "einvoicing", "saf-t": "einvoicing",
+  "online-szamla": "einvoicing", "qualified-invoice": "einvoicing",
   sped: "einvoicing",
+  // Audit & assurance — the tax authority's standard audit files (SAF-T is the
+  // OECD "Standard Audit File for Tax"; FEC, GoBD/GDPdU exports, e-audit data
+  // extracts) and the statutory-audit support artifacts (PBC lists, lead
+  // schedules, confirmations, sampling, JE testing, ICFR matrices).
+  audit: "audit", "audit-support": "audit", "tax-audit": "audit", "e-audit": "audit",
+  "saf-t": "audit", fec: "audit", gobd: "audit", assurance: "audit",
   payroll: "payroll", "employment-tax": "payroll", "social-security": "payroll",
   "health-insurance": "payroll", super: "payroll", pensions: "payroll",
   "paye-rti": "payroll", zus: "payroll",
@@ -100,6 +106,16 @@ const PROCESSES = [
     blurb:
       "the annual close — corporate/income-tax returns and withholding, plus " +
       "statutory financial statements, disclosures and statistics filings",
+  },
+  {
+    key: "audit",
+    title: "Audit & Assurance",
+    domains: ["audit"],
+    blurb:
+      "the audit & assurance cycle — produce the tax authority's standard audit " +
+      "files (SAF-T / FEC / e-audit data exports) and the statutory-audit support " +
+      "artifacts (PBC request lists, lead schedules, external confirmations, " +
+      "sampling plans and journal-entry testing), each reconciled back to the books",
   },
   {
     key: "risk-compliance-legal",
