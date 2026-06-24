@@ -177,7 +177,7 @@ function htmlPathFor(region, file) {
   return `${region}/${file.replace(/\.md$/, ".html")}`;
 }
 
-function pageTemplate({ title, description, keywords, canonical, region, regionName, bodyHtml, source, h1, steps, uuid }) {
+function pageTemplate({ title, description, keywords, canonical, region, regionName, bodyHtml, source, h1, steps, uuid, copyLabel = "Copy Skill" }) {
   const techArticle = {
     "@type": "TechArticle",
     "@id": `${canonical}#article`,
@@ -303,7 +303,7 @@ ${JSON.stringify(jsonLd, null, 2)}
     </header>
     <main class="skill-main">
       <div class="skill-actions">
-        <button type="button" class="skill-btn" id="copy-btn">Copy Skill</button>
+        <button type="button" class="skill-btn" id="copy-btn">${esc(copyLabel)}</button>
         <span class="skill-actions__label">Run with</span>
         <button type="button" class="skill-btn skill-btn--claude" id="claude-btn">Claude</button>
         <button type="button" class="skill-btn skill-btn--chatgpt" id="chatgpt-btn">ChatGPT</button>
@@ -633,6 +633,7 @@ for (const region of regionDirs) {
       source: jsString(md),
       h1,
       steps,
+      copyLabel: "Copy Agent",
     });
 
     const outFile = join(OUT, htmlPath);
