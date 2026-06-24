@@ -51,6 +51,33 @@ const REGION_TO_LOCALE_PREFIX = {
   singapore: "en-sg",
 };
 
+// Region-aware links into the web app (SPA). The SPA derives the active market
+// purely from the locale URL prefix (see LOCALE_PREFIXES / getLocaleFromUrl in
+// the finchcontext.web repo), so carrying the region's prefix makes the Skills
+// browser (home) and the Agents gallery (/agents) open with that market already
+// selected — the same mechanism the "Request premium version" CTA uses. Regions
+// with no dedicated locale (e.g. spain, global) fall back to the unprefixed
+// routes, which show the full library.
+function appHref(region, page = "") {
+  const prefix = REGION_TO_LOCALE_PREFIX[region];
+  return `${SITE}${prefix ? `/${prefix}` : ""}/${page}`;
+}
+
+// Topbar nav that links a static page back into the SPA, keeping the region.
+// The labels name the region (e.g. "Belgium skills") only when it actually has
+// a locale the SPA can select; regions with no dedicated locale (spain, global)
+// and the library index fall back to the generic "Skills"/"Agents" labels so a
+// link never promises a market it can't preselect.
+function appNav(region, regionName) {
+  const named = regionName && REGION_TO_LOCALE_PREFIX[region];
+  const skillsLabel = named ? `${regionName} skills` : "Skills";
+  const agentsLabel = named ? `${regionName} agents` : "Agents";
+  return `<nav class="skill-topbar__app" aria-label="Browse FinchContext">
+        <a href="${esc(appHref(region))}">${esc(skillsLabel)}</a>
+        <a href="${esc(appHref(region, "agents"))}">${esc(agentsLabel)}</a>
+      </nav>`;
+}
+
 // Human-readable region names, keyed by the folder / skills.json "region" value.
 const REGION_NAMES = {
   poland: "Poland",
@@ -300,6 +327,7 @@ ${JSON.stringify(jsonLd, null, 2)}
         <span aria-hidden="true">›</span>
         <span class="skill-breadcrumb__current">${esc(title)}</span>
       </nav>
+      ${appNav(region, regionName)}
     </header>
     <main class="skill-main">
       <div class="skill-actions">
@@ -385,6 +413,7 @@ function indexTemplate(groups) {
         <span aria-hidden="true">›</span>
         <span class="skill-breadcrumb__current">Skills</span>
       </nav>
+      ${appNav()}
     </header>
     <main class="skill-main">
       <h1 class="index-title">AI Skills Library</h1>
@@ -465,6 +494,7 @@ ${agentItems}
         <span aria-hidden="true">›</span>
         <span class="skill-breadcrumb__current">${esc(regionName)}</span>
       </nav>
+      ${appNav(region, regionName)}
     </header>
     <main class="skill-main">
       <h1 class="index-title">${esc(regionName)} skills</h1>

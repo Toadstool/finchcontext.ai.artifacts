@@ -248,6 +248,23 @@ describe("per-page SEO payload", () => {
     expect(offenders).toEqual([]);
   });
 
+  it("every page links back into the app's Skills browser and Agents gallery, keeping the region", () => {
+    // The SPA picks the active market from the locale URL prefix, so the topbar
+    // app links must carry it (e.g. /fr-be) — otherwise navigating to Skills or
+    // Agents drops the region and shows the full library. Regions with no
+    // dedicated locale legitimately omit the prefix and link to the full list.
+    const PREFIX = "(?:\\/[a-z]{2}-[a-z]{2})?";
+    const skillsLink = new RegExp(`<a href="https:\\/\\/finchcontext\\.com${PREFIX}\\/">[^<]+<\\/a>`);
+    const agentsLink = new RegExp(`<a href="https:\\/\\/finchcontext\\.com${PREFIX}\\/agents">[^<]+<\\/a>`);
+    const offenders = [];
+    for (const s of allSkills()) {
+      const html = readFileSync(pageFor(s), "utf8");
+      const nav = html.match(/<nav class="skill-topbar__app"[^>]*>([\s\S]*?)<\/nav>/)?.[1];
+      if (!nav || !skillsLink.test(nav) || !agentsLink.test(nav)) offenders.push(s.relPath);
+    }
+    expect(offenders).toEqual([]);
+  });
+
   it("embeds the exact skill markdown as copy source, safely escaped", () => {
     // The source is inlined into a <script>; build.mjs escapes "<" to "\\u003c"
     // so a "</script>" inside a skill can't break out of the tag. We assert (a)
