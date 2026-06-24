@@ -1,0 +1,46 @@
+{
+  "schemaVersion": 1,
+  "generatedBy": "FinchContext Regional Agent Builder",
+  "uuid": "db5432dc-2af5-4a2c-91b0-5d57a17254bc",
+  "region": "ireland",
+  "process": "end-to-end",
+  "name": "Ireland End-to-End Compliance Agent",
+  "description": "Complex, multi-step End-to-End Compliance process for Ireland: the whole-of-entity compliance calendar — every mandated filing the market requires, run as one coordinated, cross-checked process. Orchestrates 2 skills end to end with intake, cross-filing reconciliation and submission gates.",
+  "skillStepCount": 2,
+  "steps": [
+    {
+      "order": 1,
+      "type": "custom",
+      "title": "Intake & scope",
+      "instruction": "Collect the source data for the Ireland End-to-End Compliance cycle (PDFs, CSVs, ledger/payroll exports, JSON). Confirm the legal entity, identifiers (tax / registration numbers) and the period in scope, then confirm which of these outputs are required this cycle: Build the Irish VAT3 Return (ROS); Build an Ireland Personal Tax-Optimization Plan (JSON)."
+    },
+    {
+      "order": 2,
+      "type": "skill",
+      "name": "Build the Irish VAT3 Return (ROS)",
+      "skillId": "87512afa-a04a-4664-90cb-acba2ce56ec0",
+      "region": "ireland",
+      "description": "Convert a VAT ledger into the Irish VAT3 dataset for Revenue Online Service — T1-T4 net VAT, E1/E2 and ES1/ES2 intra-EU boxes, PA1 postponed accounting, 23/13.5/9% rates, and VIES/RTD consistency"
+    },
+    {
+      "order": 3,
+      "type": "skill",
+      "name": "Build an Ireland Personal Tax-Optimization Plan (JSON)",
+      "skillId": "35c08ea3-0219-4c92-bb83-9f2fac4deb52",
+      "region": "ireland",
+      "description": "Convert a Ireland taxpayer's income and asset profile into a prioritized tax-optimization plan (JSON) — legal levers with their statutory basis, estimated saving, eligibility and deadline."
+    },
+    {
+      "order": 4,
+      "type": "custom",
+      "title": "Cross-filing reconciliation",
+      "instruction": "Reconcile shared figures and identifiers across every output produced above so the End-to-End Compliance filings agree with one another (e.g. invoice totals vs. the VAT return, ledger vs. statutory accounts). Recompute every derived total — never trust a printed figure. Surface any discrepancy to the user before continuing."
+    },
+    {
+      "order": 5,
+      "type": "custom",
+      "title": "Validate & submit",
+      "instruction": "Run each output through its skill's own validation checklist. For each filing, state the submission channel and statutory deadline, list the pre-submission checks the user must perform in the official portal, and confirm with the user before they file."
+    }
+  ]
+}

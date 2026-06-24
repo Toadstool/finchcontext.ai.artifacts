@@ -1,0 +1,46 @@
+{
+  "schemaVersion": 1,
+  "generatedBy": "FinchContext Regional Agent Builder",
+  "uuid": "94f4efc9-4291-4c46-b926-90e99ddca1ef",
+  "region": "norway",
+  "process": "end-to-end",
+  "name": "Norway End-to-End Compliance Agent",
+  "description": "Complex, multi-step End-to-End Compliance process for Norway: the whole-of-entity compliance calendar — every mandated filing the market requires, run as one coordinated, cross-checked process. Orchestrates 2 skills end to end with intake, cross-filing reconciliation and submission gates.",
+  "skillStepCount": 2,
+  "steps": [
+    {
+      "order": 1,
+      "type": "custom",
+      "title": "Intake & scope",
+      "instruction": "Collect the source data for the Norway End-to-End Compliance cycle (PDFs, CSVs, ledger/payroll exports, JSON). Confirm the legal entity, identifiers (tax / registration numbers) and the period in scope, then confirm which of these outputs are required this cycle: Build the Norwegian VAT Return (MVA-melding); Build a Norway Personal Tax-Optimization Plan (JSON)."
+    },
+    {
+      "order": 2,
+      "type": "skill",
+      "name": "Build the Norwegian VAT Return (MVA-melding)",
+      "skillId": "35fd9e4e-0a10-47e9-8852-6577a4c015c7",
+      "region": "norway",
+      "description": "Convert a VAT ledger into the Norwegian MVA-melding for Altinn/Skatteetaten — SAF-T standard VAT codes, 25/15/12% rates, self-assessed import VAT and reverse charge, and the settlement total"
+    },
+    {
+      "order": 3,
+      "type": "skill",
+      "name": "Build a Norway Personal Tax-Optimization Plan (JSON)",
+      "skillId": "23925329-a757-4ec9-a7f4-0c70402ee031",
+      "region": "norway",
+      "description": "Convert a Norway taxpayer's income and asset profile into a prioritized tax-optimization plan (JSON) — legal levers with their statutory basis, estimated saving, eligibility and deadline."
+    },
+    {
+      "order": 4,
+      "type": "custom",
+      "title": "Cross-filing reconciliation",
+      "instruction": "Reconcile shared figures and identifiers across every output produced above so the End-to-End Compliance filings agree with one another (e.g. invoice totals vs. the VAT return, ledger vs. statutory accounts). Recompute every derived total — never trust a printed figure. Surface any discrepancy to the user before continuing."
+    },
+    {
+      "order": 5,
+      "type": "custom",
+      "title": "Validate & submit",
+      "instruction": "Run each output through its skill's own validation checklist. For each filing, state the submission channel and statutory deadline, list the pre-submission checks the user must perform in the official portal, and confirm with the user before they file."
+    }
+  ]
+}

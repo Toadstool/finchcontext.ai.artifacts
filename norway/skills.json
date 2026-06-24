@@ -1,0 +1,39 @@
+{
+  "region": "norway",
+  "skills": [
+    {
+      "uuid": "35fd9e4e-0a10-47e9-8852-6577a4c015c7",
+      "name": "Build the Norwegian VAT Return (MVA-melding)",
+      "description": "Convert a VAT ledger into the Norwegian MVA-melding for Altinn/Skatteetaten — SAF-T standard VAT codes, 25/15/12% rates, self-assessed import VAT and reverse charge, and the settlement total",
+      "tags": [
+        "vat",
+        "mva",
+        "mva-melding",
+        "norway",
+        "skatteetaten",
+        "altinn",
+        "saf-t",
+        "reverse-charge",
+        "build",
+        "convert"
+      ],
+      "file": "vat/build-mva-melding.md"
+    },
+    {
+      "uuid": "23925329-a757-4ec9-a7f4-0c70402ee031",
+      "name": "Build a Norway Personal Tax-Optimization Plan (JSON)",
+      "description": "Convert a Norway taxpayer's income and asset profile into a prioritized tax-optimization plan (JSON) — legal levers with their statutory basis, estimated saving, eligibility and deadline.",
+      "tags": [
+        "norway",
+        "no",
+        "tax optimization",
+        "income tax",
+        "planning",
+        "json",
+        "build",
+        "personal"
+      ],
+      "file": "tax-optimization/build-norway-tax-optimization-plan.md"
+    }
+  ]
+}
