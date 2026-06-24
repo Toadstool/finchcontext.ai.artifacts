@@ -220,6 +220,21 @@ describe("per-page SEO payload", () => {
     expect(offenders).toEqual([]);
   });
 
+  it("labels the copy button per page type: 'Copy Skill' on skills, 'Copy Agent' on agents", () => {
+    const offenders = [];
+    for (const s of allSkills()) {
+      const html = readFileSync(pageFor(s), "utf8");
+      if (!html.includes('id="copy-btn">Copy Skill<'))
+        offenders.push(`${s.relPath}: expected 'Copy Skill'`);
+    }
+    for (const a of allAgents()) {
+      const html = readFileSync(join(out, a.htmlPath), "utf8");
+      if (!html.includes('id="copy-btn">Copy Agent<'))
+        offenders.push(`${a.htmlPath}: expected 'Copy Agent'`);
+    }
+    expect(offenders).toEqual([]);
+  });
+
   it("every page carries a 'Request premium version' CTA linking to the upgrade page", () => {
     const offenders = [];
     for (const s of allSkills()) {
