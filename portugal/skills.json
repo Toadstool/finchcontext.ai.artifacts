@@ -54,6 +54,20 @@
         "cirs"
       ],
       "file": "tax-optimization/build-portugal-tax-optimization-plan.md"
+    },
+    {
+      "uuid": "352f123d-b80e-4c50-b1a2-4444007eac7c",
+      "name": "Build the Monthly SAF-T (PT) Billing File (AT)",
+      "description": "Convert a month's issued invoices into the SAF-T (PT) billing AuditFile XML communicated to the Portuguese tax authority (AT) — Header (TaxAccountingBasis F), MasterFiles (customers, products, IVA tax table) and SalesInvoices with ATCUD, document hash, special-regime flags and per-rate totals; schema v1.04_01, with a worked example",
+      "tags": ["saf-t", "saft-pt", "billing", "faturacao", "atcud", "audit", "portugal", "at", "iva", "xml", "build", "convert"],
+      "file": "saf-t/build-saft-pt-billing.md"
+    },
+    {
+      "uuid": "05db0344-417b-45d7-9399-f25a1b4b1024",
+      "name": "Build a ROC Statutory-Audit PBC & Lead-Schedule Pack",
+      "description": "Convert a trial balance and engagement scope for a Portuguese statutory audit (Certificação Legal das Contas by a ROC/SROC) into a combined PBC request list and lead-schedule pack (CSV + JSON) — document requests mapped to SNC/IFRS captions and assertions, with current/prior balances, movements and a materiality focus flag; ISA/OROC aligned with a worked example",
+      "tags": ["audit-support", "roc", "statutory-audit", "certificacao-legal", "pbc", "lead-schedule", "audit", "assurance", "portugal", "snc", "build", "convert"],
+      "file": "audit-support/build-roc-audit-pbc-pack.md"
     }
   ]
 }

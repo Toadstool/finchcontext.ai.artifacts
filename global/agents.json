@@ -2,6 +2,16 @@
   "region": "global",
   "agents": [
     {
+      "uuid": "0fcda8dd-9c15-594c-929a-3464b6f1ee94",
+      "process": "audit",
+      "name": "Global Audit & Assurance Agent",
+      "description": "Complex, multi-step Audit & Assurance process for Global: the audit & assurance cycle — produce the tax authority's standard audit files (SAF-T / FEC / e-audit data exports) and the statutory-audit support artifacts (PBC request lists, lead schedules, external confirmations, sampling plans and journal-entry testing), each reconciled back to the books. Orchestrates 4 skills end to end with intake, cross-filing reconciliation and submission gates.",
+      "skillStepCount": 4,
+      "stepCount": 7,
+      "file": "agents/audit.agent.json",
+      "doc": "agents/audit.agent.md"
+    },
+    {
       "uuid": "a499c334-d5f2-52c1-a448-00732ac054b9",
       "process": "payments-treasury",
       "name": "Global Payments & Treasury Agent",
