@@ -248,19 +248,34 @@ describe("per-page SEO payload", () => {
     expect(offenders).toEqual([]);
   });
 
-  it("every page links back into the app's Skills browser and Agents gallery, keeping the region", () => {
-    // The SPA picks the active market from the locale URL prefix, so the topbar
-    // app links must carry it (e.g. /fr-be) — otherwise navigating to Skills or
-    // Agents drops the region and shows the full library. Regions with no
-    // dedicated locale legitimately omit the prefix and link to the full list.
-    const PREFIX = "(?:\\/[a-z]{2}-[a-z]{2})?";
-    const skillsLink = new RegExp(`<a href="https:\\/\\/finchcontext\\.com${PREFIX}\\/">[^<]+<\\/a>`);
-    const agentsLink = new RegExp(`<a href="https:\\/\\/finchcontext\\.com${PREFIX}\\/agents">[^<]+<\\/a>`);
+  it("the brand and breadcrumb 'Home' links carry the region into the app", () => {
+    // The SPA picks the active market from the locale URL prefix, so the "Home"
+    // links must carry it (e.g. /fr-be) — otherwise clicking Home from a regional
+    // skill page drops the region and shows the full library. The premium CTA on
+    // the same page already encodes the right prefix, so the Home links must use
+    // the exact same one (or none, for regions without a dedicated locale).
+    const prefixOf = (re, html) => {
+      const m = html.match(re);
+      return m ? m[1] ?? "" : null;
+    };
     const offenders = [];
     for (const s of allSkills()) {
       const html = readFileSync(pageFor(s), "utf8");
-      const nav = html.match(/<nav class="skill-topbar__app"[^>]*>([\s\S]*?)<\/nav>/)?.[1];
-      if (!nav || !skillsLink.test(nav) || !agentsLink.test(nav)) offenders.push(s.relPath);
+      const premium = prefixOf(
+        /href="https:\/\/finchcontext\.com(\/[a-z]{2}-[a-z]{2})?\/validate\?/,
+        html
+      );
+      const brand = prefixOf(
+        /class="skill-topbar__brand" href="https:\/\/finchcontext\.com(\/[a-z]{2}-[a-z]{2})?\/"/,
+        html
+      );
+      const home = prefixOf(
+        /<a href="https:\/\/finchcontext\.com(\/[a-z]{2}-[a-z]{2})?\/">Home<\/a>/,
+        html
+      );
+      if (brand !== premium || home !== premium) {
+        offenders.push(`${s.relPath}: home=${home} brand=${brand} premium=${premium}`);
+      }
     }
     expect(offenders).toEqual([]);
   });
