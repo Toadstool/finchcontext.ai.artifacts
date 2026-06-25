@@ -678,6 +678,8 @@ writeFileSync(join(OUT, "index.html"), indexTemplate(groups));
 writeFileSync(join(OUT, "sitemap.xml"), sitemapXml(sitemapUrls));
 writeFileSync(join(OUT, "llms.txt"), llmsTxt(groups));
 copyFileSync("skill.css", join(OUT, "skill.css"));
+// Apache rules that redirect non-existent /skills/ URLs to the library home.
+copyFileSync(".htaccess", join(OUT, ".htaccess"));
 
 const agentPageCount = groups.reduce((n, g) => n + (g.agents?.length || 0), 0);
 console.log(`Generated ${pageCount} page(s) (incl. ${agentPageCount} agent page(s)) across ${groups.length} region(s) into ${OUT}/`);

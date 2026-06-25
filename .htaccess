@@ -1,0 +1,26 @@
+# Hosting rules for the static skill library, deployed at finchcontext.com/skills/.
+# Real skill/region pages are emitted as files (e.g. /skills/germany/vat/foo.html)
+# and directories (e.g. /skills/germany/). Any request that maps to neither is a
+# broken or stale link, so we redirect it to the library home instead of serving
+# a bare 404.
+#
+# This file is copied verbatim into dist/ by build.mjs.
+
+Options -MultiViews
+
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  RewriteBase /skills/
+
+  # Serve real files and directories as-is (skill pages, region landings,
+  # skills.json / agents.json, skill.css, sitemap.xml, …).
+  RewriteCond %{REQUEST_FILENAME} -f [OR]
+  RewriteCond %{REQUEST_FILENAME} -d
+  RewriteRule ^ - [L]
+
+  # Everything else does not exist → send it to the skill library home.
+  RewriteRule ^ /skills/ [R=302,L]
+</IfModule>
+
+# Fallback for hosts without mod_rewrite: serve the library home for any 404.
+ErrorDocument 404 /skills/index.html

@@ -50,9 +50,19 @@ beforeAll(() => {
 
 describe("static site build", () => {
   it("emits the top-level artifacts", () => {
-    for (const f of ["index.html", "sitemap.xml", "llms.txt", "skill.css"]) {
+    for (const f of ["index.html", "sitemap.xml", "llms.txt", "skill.css", ".htaccess"]) {
       expect(existsSync(join(out, f)), f).toBe(true);
     }
+  });
+
+  it("ships .htaccess rules that redirect unknown URLs to the library home", () => {
+    const htaccess = readFileSync(join(out, ".htaccess"), "utf8");
+    // Real files/directories are served as-is…
+    expect(htaccess).toMatch(/RewriteCond\s+%\{REQUEST_FILENAME\}\s+-f/);
+    expect(htaccess).toMatch(/RewriteCond\s+%\{REQUEST_FILENAME\}\s+-d/);
+    // …and everything else is redirected to the /skills/ home.
+    expect(htaccess).toMatch(/RewriteRule\s+\^\s+\/skills\/\s+\[R=302,L\]/);
+    expect(htaccess).toMatch(/ErrorDocument\s+404\s+\/skills\/index\.html/);
   });
 
   it("emits an HTML page for every skill", () => {
