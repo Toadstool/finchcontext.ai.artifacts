@@ -1,6 +1,9 @@
-# Skill Authoring Guide
+# FinchContext — Skill & Agent Authoring Guide
 
-This document explains how a FinchContext skill is built, what it must contain, what input it accepts, and what outcome a user gets when they run it.
+> This is the repository README. It explains how a FinchContext **skill** is built,
+> what it must contain, what input it accepts, and what outcome a user gets when they
+> run it — and, one level up, how **agents** chain skills into complete compliance
+> processes and what separates a genuinely useful agent from a thin one.
 
 ---
 
@@ -40,7 +43,7 @@ Examples of what a skill produces:
 - **Region** folder names match the keys in `REGION_NAMES` in `build.mjs` (e.g. `us`, `poland`, `uk`).
 - **Category** folders group related skills (e.g. `ksef`, `employment-tax`, `healthcare-edi`).
 - **Skill file names** use lowercase kebab-case and describe the action: `generate-ksef-fa2-xml.md`, `build-941-mef-xml.md`.
-- **Agents** are not hand-authored — the `agents/` tree and `agents.json` are generated from the skills by `build-agents.mjs` (see [Agents](#agents)). The repo-root `AGENTS.md` indexes them all and `AGENTS-PLAN.md` records the design.
+- **Agents** are not hand-authored — the `agents/` tree and `agents.json` are generated from the skills by `build-agents.mjs` (see [Agents](#agents)). The repo-root `AGENTS.md` indexes them all.
 
 ---
 
@@ -236,6 +239,70 @@ region**, generated from the skill library so every market has ready-made workfl
 - It **reconciles across** its outputs (e.g. invoice totals vs. the VAT return; gross pay
   vs. social-security bases) — the value an agent adds over running skills one by one.
 
+### Criteria for the most useful agents
+
+The bar for *"agent exists"* (≥3 skills in a bundle) is low on purpose — the generator
+enforces it mechanically. The bar for a *genuinely useful* agent is higher. Use the
+criteria below, in priority order, when deciding how to bundle skills, where to split a
+bundle, and whether a new agent earns its place. They are also the rubric the
+[Agent Designer](https://finchcontext.com/agent-design) hints at and that
+`build-agents.mjs` is built to satisfy.
+
+1. **Mirrors a real, recurring cycle.** The single most important test. A useful agent
+   maps one-to-one onto a process a real role actually repeats on a calendar — the monthly
+   indirect-tax close, the pay-run close, the annual statutory close, an e-discovery
+   production. If you can't name the cycle and who owns it, it's a list of skills, not an
+   agent.
+2. **Reconciles across its outputs — this is the whole point.** Anyone can run skills
+   back-to-back. The agent's reason to exist is the **cross-filing reconciliation** step:
+   shared figures and identifiers must agree across the filings it produces (invoice totals
+   vs. the VAT return, gross pay vs. social-security bases, ledger vs. statutory accounts),
+   with every derived total **recomputed, never trusted**. An agent that produces outputs
+   nobody cross-checks adds little over the raw skills.
+3. **Right altitude — one process one role owns, end to end.** Bundle the outputs a single
+   cycle-owner produces *together* in one sitting. Not so thin it's a single conversion
+   wearing a spine; not so coarse the steps share no reconciliation surface. When a bundle
+   grows broad and multi-disciplinary (e.g. a 40-skill US legal library), **split it** into
+   finer agents along the real sub-workflows — preservation, review, production,
+   investigations, contracts/M&A, legal-ops — the way `REGION_OVERRIDES` does, rather than
+   ship one agent too coarse to be actionable.
+4. **Substantive depth, ordered deterministically.** ≥3 skill steps of genuine substance,
+   ordered the way the process runs (by domain, then file). The skills *are* the substance;
+   the spine just sequences and guards them. A region with too few skills gets **no** agent
+   (a documented skill gap) — padding to reach three produces a weak agent, so close the gap
+   by authoring skills instead.
+5. **Wrapped in a standard, auditable spine.** Every agent uses the same four-part shape:
+   **intake & scope → run each skill → cross-filing reconciliation → validate & submit**,
+   with a **"Confirmation required"** gate between steps. Intake confirms entity,
+   identifiers and period and which outputs are in scope; validation states each filing's
+   submission channel and **statutory deadline** and the portal checks the user must do
+   before filing. Predictable structure is what makes an agent auditable and trustworthy.
+6. **Stays in lock-step with its skills.** Each skill step copies its `skillId` and
+   `description` **live from the region manifest**, so the agent never drifts from the
+   skills it orchestrates. To change what an agent does, **edit the skills** (or the
+   bundling maps) and regenerate — never hand-edit the generated agent.
+7. **Portable and self-contained — like the skills it wraps.** It runs in the user's own AI
+   assistant with no installs, credentials, or code; source data stays under the user's
+   control; and the output is **production-ready**, not a draft. The agent inherits each
+   skill's *"ask, don't guess"* and *"recompute every total"* discipline rather than
+   relaxing it.
+8. **Deterministic and idempotent to build.** Agent `uuid`s are UUIDv5 from
+   `region/process`, generation is reproducible, and a guard throws if any emitted agent
+   has fewer than 3 skill steps — so the catalogue is stable and every shipped agent
+   provably clears the bar.
+
+**Quick scorecard** — the strongest agents tick every box:
+
+- [ ] Names a real, recurring compliance cycle and the role that owns it
+- [ ] Produces outputs that **share figures/identifiers** worth reconciling
+- [ ] Has a cross-filing reconciliation step that **recomputes** every shared total
+- [ ] Sits at the right altitude — split if too coarse, dropped if too thin (<3 skills)
+- [ ] ≥3 substantive skill steps, ordered the way the process actually runs
+- [ ] Uses the intake → skills → reconcile → validate/submit spine with confirmation gates
+- [ ] States each filing's submission channel and statutory deadline
+- [ ] Skill steps are sourced live from the manifest (generated, never hand-edited)
+- [ ] Runs entirely in the user's own AI assistant; output is production-ready
+
 ### Process grouping
 
 Skills are grouped by the ten top-level **domains** the web app defines in
@@ -248,7 +315,7 @@ compliance, healthcare, legal, payments). Those domains are partitioned into six
 | Indirect Tax & E-Invoicing (`indirect-tax`) | einvoicing + vat + customs | e-invoices → VAT/sales-tax return & control statements → customs / trade-statistics filings |
 | Payroll & Workforce Compliance (`payroll-workforce`) | payroll | payroll-tax returns → social-security / pension contributions → year-end wage statements |
 | Corporate Tax & Statutory Reporting (`direct-tax-reporting`) | tax + reporting | corporate/income-tax & withholding → statutory accounts, disclosures, statistics |
-| Audit & Assurance (`audit`) | audit | tax-authority audit files (SAF-T / FEC / e-audit exports) → statutory-audit support (PBC lists, lead schedules, confirmations, sampling, JE testing) reconciled to the books — see [AUDIT-PLAN.md](AUDIT-PLAN.md) |
+| Audit & Assurance (`audit`) | audit | tax-authority audit files (SAF-T / FEC / e-audit exports) → statutory-audit support (PBC lists, lead schedules, confirmations, sampling, JE testing) reconciled to the books |
 | Risk, Compliance & Legal (`risk-compliance-legal`) | compliance + legal | AML/sanctions & regulatory → UBO / information-exchange → legal & e-discovery |
 | Healthcare Data Exchange (`healthcare`) | healthcare | claims, eligibility, prescriptions, enrolment |
 | Payments & Treasury (`payments-treasury`) | payments | bank-ready payment / collection files |
@@ -259,7 +326,10 @@ compliance, healthcare, legal, payments). Those domains are partitioned into six
 - If a region has **no** bundle reaching 3 but **≥3 skills overall**, it gets one
   region-wide **End-to-End Compliance** agent (`end-to-end`) over all its skills.
 - A region with **<3 skills total** gets **no agent** (a skill gap — adding skills is how
-  you unlock its first agent; the backlog lives in `AGENTS-PLAN.md`).
+  you unlock its first agent).
+- Where a default bundle is too coarse for a deep, multi-disciplinary library (e.g. the US
+  legal practice), `REGION_OVERRIDES` in `build-agents.mjs` swaps it for finer-grained,
+  hand-curated agents — see criterion 3 above.
 
 ### Workflow spine
 
@@ -373,7 +443,7 @@ The web app (`finchcontext.web`) fetches `skills.json` at runtime and renders sk
 
 The skill's raw markdown is what gets copied or URL-encoded. The user's source data is added by the user after the skill opens in the AI assistant.
 
-Each region's `agents.json` is served the same way (`/skills/<region>/agents.json`), so the Agent Designer can offer the pre-built regional agents as ready-made starting points (a planned enhancement — see `AGENTS-PLAN.md`).
+Each region's `agents.json` is served the same way (`/skills/<region>/agents.json`), so the Agent Designer (`/agent-design`) and the Agents gallery (`/agents`) can offer the pre-built regional agents as ready-made starting points.
 
 ---
 
