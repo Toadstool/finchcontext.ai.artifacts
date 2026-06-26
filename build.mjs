@@ -13,60 +13,25 @@ const TODAY = new Date().toISOString().slice(0, 10);
 // to the SPA's sessionStorage).
 const PREMIUM_PATH = "validate";
 
-// Region slug → the web app's language code for that market. Mirrors LANG_CODE
-// in the finchcontext.web repo; keep in sync. The market itself is the region
-// slug, so the web-app URL prefix is /<lang>-<region> (e.g. /sk-slovakia). The
-// cross-border "global" market has no single locale and is omitted, so its links
-// fall back to the unprefixed home/route (the full library).
-const REGION_TO_LANG = {
-  poland: "pl",
-  us: "en",
-  uk: "en",
-  germany: "de",
-  france: "fr",
-  japan: "ja",
-  uae: "ar",
-  czech: "cs",
-  slovakia: "sk",
-  hungary: "hu",
-  india: "en",
-  brazil: "pt",
-  mexico: "es",
-  italy: "it",
-  spain: "es",
-  china: "zh",
-  korea: "ko",
-  indonesia: "id",
-  "saudi-arabia": "ar",
-  turkey: "tr",
-  australia: "en",
-  canada: "en",
-  argentina: "es",
-  "south-africa": "en",
-  "european-union": "en",
-  romania: "ro",
-  belgium: "fr",
-  portugal: "pt",
-  greece: "el",
-  netherlands: "nl",
-  malaysia: "en",
-  singapore: "en",
-  switzerland: "de",
-  taiwan: "zh-tw",
-  sweden: "sv",
-  ireland: "en",
-  thailand: "th",
-  norway: "nb",
-  israel: "he",
-};
+// Regions that map to a selectable market in the web app. Mirrors ALL_REGIONS
+// (minus the cross-border "global") in the finchcontext.web repo; keep in sync.
+// The market is the region slug itself.
+const APP_MARKET_REGIONS = new Set([
+  "poland", "us", "uk", "germany", "france", "japan", "uae", "czech", "slovakia",
+  "hungary", "india", "brazil", "mexico", "italy", "spain", "china", "korea",
+  "indonesia", "saudi-arabia", "turkey", "australia", "canada", "argentina",
+  "south-africa", "european-union", "romania", "belgium", "portugal", "greece",
+  "netherlands", "malaysia", "singapore", "switzerland", "taiwan", "sweden",
+  "ireland", "thailand", "norway", "israel",
+]);
 
-// The web-app URL prefix for a region: /<lang>-<region>, or "" when the region
-// has no single market (global / unknown). The web app reads the market from
-// this prefix (see parseLocaleRegion / resolveRegionOnLoad in finchcontext.web),
-// so links carrying it open the app with that market already selected.
+// The web-app URL prefix for a region: /en-<region>, or "" when the region has
+// no single market (global / unknown). Skill pages link into the app in English
+// (the app reads the market from this prefix — see parseLocaleRegion /
+// resolveRegionOnLoad in finchcontext.web), so the user lands on the English UI
+// with the right market already selected.
 function appPrefix(region) {
-  const lang = REGION_TO_LANG[region];
-  return lang ? `/${lang}-${region}` : "";
+  return APP_MARKET_REGIONS.has(region) ? `/en-${region}` : "";
 }
 
 // Region-aware "Home" link into the web app (SPA): pointing the brand and

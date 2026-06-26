@@ -290,17 +290,18 @@ describe("per-page SEO payload", () => {
     expect(offenders).toEqual([]);
   });
 
-  it("the region-aware app links use the web's /<lang>-<region> scheme", () => {
-    // e.g. a Slovak skill page must link Home to /sk-slovakia so the web app
-    // opens with the Slovakia market selected (not the dropped /sk-sk locale).
+  it("the region-aware app links open the English UI with the right market (/en-<region>)", () => {
+    // e.g. a Slovak skill page must link Home to /en-slovakia so the web app
+    // opens in English with the Slovakia market selected (not the dropped /sk-sk
+    // locale, and not the region's own language).
     const slovak = allSkills().find((s) => s.region === "slovakia");
     expect(slovak, "expected at least one slovakia skill").toBeTruthy();
     const html = readFileSync(pageFor(slovak), "utf8");
-    expect(html).toContain('href="https://finchcontext.com/sk-slovakia/">Home</a>');
+    expect(html).toContain('href="https://finchcontext.com/en-slovakia/">Home</a>');
     expect(html).toContain(
-      'class="skill-topbar__brand" href="https://finchcontext.com/sk-slovakia/"'
+      'class="skill-topbar__brand" href="https://finchcontext.com/en-slovakia/"'
     );
-    expect(html).toMatch(/href="https:\/\/finchcontext\.com\/sk-slovakia\/validate\?/);
+    expect(html).toMatch(/href="https:\/\/finchcontext\.com\/en-slovakia\/validate\?/);
   });
 
   it("embeds the exact skill markdown as copy source, safely escaped", () => {
