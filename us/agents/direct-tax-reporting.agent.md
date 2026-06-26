@@ -1,10 +1,10 @@
 # Agent: United States Corporate Tax & Statutory Reporting Agent
 
-Complex, multi-step Corporate Tax & Statutory Reporting process for United States: the annual close — corporate/income-tax returns and withholding, plus statutory financial statements, disclosures and statistics filings. Orchestrates 13 skills end to end with intake, cross-filing reconciliation and submission gates.
+Complex, multi-step Corporate Tax & Statutory Reporting process for United States: the annual close — corporate/income-tax returns and withholding, plus statutory financial statements, disclosures and statistics filings. Orchestrates 14 skills end to end with intake, cross-filing reconciliation and submission gates.
 
 **Region:** United States  
 **Process:** Corporate Tax & Statutory Reporting  
-**Skill steps:** 13  
+**Skill steps:** 14  
 **Agent ID:** `c40ae0f4-f027-5e97-85e7-243b64619a69`
 
 ---
@@ -15,7 +15,7 @@ Complex, multi-step Corporate Tax & Statutory Reporting process for United State
 
 **Type:** Custom
 
-Collect the source data for the United States Corporate Tax & Statutory Reporting cycle (PDFs, CSVs, ledger/payroll exports, JSON). Confirm the legal entity, identifiers (tax / registration numbers) and the period in scope, then confirm which of these outputs are required this cycle: Build IRS Form 1065 E-File (Partnership MeF XML); Build IRS Form 1120 E-File (Business MeF XML); Build IRS Form 1042-S E-File (IRIS); Build Form 1042-S E-File XML; Build IRS 1099 E-File (IRIS CSV / A2A XML); Build IRS Bulk TIN Matching Request File; Build Combined Federal/State Filing (CF/SF) 1099 CSV; Build IRIS Transmitter Control Code (TCC) Application Worksheet; Build IRS 1099 Correction (IRIS CSV); Migrate Publication 1220 (FIRE) File to IRIS CSV; Build an ACORD P&C Data Message (XML); Build a NAIC Statutory Annual Statement Dataset; Build SEC EDGAR Inline XBRL (iXBRL).
+Collect the source data for the United States Corporate Tax & Statutory Reporting cycle (PDFs, CSVs, ledger/payroll exports, JSON). Confirm the legal entity, identifiers (tax / registration numbers) and the period in scope, then confirm which of these outputs are required this cycle: Build IRS Form 1065 E-File (Partnership MeF XML); Build IRS Form 1120 E-File (Business MeF XML); Build IRS Form 1120-S E-File (Business MeF XML); Build IRS Form 1042-S E-File (IRIS); Build Form 1042-S E-File XML; Build IRS 1099 E-File (IRIS CSV / A2A XML); Build IRS Bulk TIN Matching Request File; Build Combined Federal/State Filing (CF/SF) 1099 CSV; Build IRIS Transmitter Control Code (TCC) Application Worksheet; Build IRS 1099 Correction (IRIS CSV); Migrate Publication 1220 (FIRE) File to IRIS CSV; Build an ACORD P&C Data Message (XML); Build a NAIC Statutory Annual Statement Dataset; Build SEC EDGAR Inline XBRL (iXBRL).
 
 > **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
 
@@ -45,7 +45,19 @@ Convert C-corporation financials into a Form 1120 (U.S. Corporation Income Tax R
 
 ---
 
-### Step 4: Build IRS Form 1042-S E-File (IRIS)
+### Step 4: Build IRS Form 1120-S E-File (Business MeF XML)
+
+**Type:** Skill  
+**Region:** us  
+**Skill ID:** `887cf023-d337-45aa-968a-33118ef97437`
+
+Convert an S-corporation's books into Form 1120-S MeF XML — ordinary business income, Schedule K totals and per-shareholder K-1 allocations — for an authorized e-file provider
+
+> **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
+
+---
+
+### Step 5: Build IRS Form 1042-S E-File (IRIS)
 
 **Type:** Skill  
 **Region:** us  
@@ -57,7 +69,7 @@ Convert US-source payments to foreign persons into a Form 1042-S IRIS CSV — in
 
 ---
 
-### Step 5: Build Form 1042-S E-File XML
+### Step 6: Build Form 1042-S E-File XML
 
 **Type:** Skill  
 **Region:** us  
@@ -69,7 +81,7 @@ Convert US-source FDAP payments to foreign persons into the IRS Form 1042-S elec
 
 ---
 
-### Step 6: Build IRS 1099 E-File (IRIS CSV / A2A XML)
+### Step 7: Build IRS 1099 E-File (IRIS CSV / A2A XML)
 
 **Type:** Skill  
 **Region:** us  
@@ -81,7 +93,7 @@ Convert payee payment data into an IRIS-ready information-return file for the 10
 
 ---
 
-### Step 7: Build IRS Bulk TIN Matching Request File
+### Step 8: Build IRS Bulk TIN Matching Request File
 
 **Type:** Skill  
 **Region:** us  
@@ -93,7 +105,7 @@ Convert a payee list into an IRS e-Services Bulk TIN Matching request — semico
 
 ---
 
-### Step 8: Build Combined Federal/State Filing (CF/SF) 1099 CSV
+### Step 9: Build Combined Federal/State Filing (CF/SF) 1099 CSV
 
 **Type:** Skill  
 **Region:** us  
@@ -105,7 +117,7 @@ Map 1099 state income and withholding onto the IRIS CSV state block for the Comb
 
 ---
 
-### Step 9: Build IRIS Transmitter Control Code (TCC) Application Worksheet
+### Step 10: Build IRIS Transmitter Control Code (TCC) Application Worksheet
 
 **Type:** Skill  
 **Region:** us  
@@ -117,7 +129,7 @@ Convert a firm's organizational, official, and filing details into a complete IR
 
 ---
 
-### Step 10: Build IRS 1099 Correction (IRIS CSV)
+### Step 11: Build IRS 1099 Correction (IRIS CSV)
 
 **Type:** Skill  
 **Region:** us  
@@ -129,7 +141,7 @@ Convert a previously filed 1099 and its error into an IRIS corrected-return CSV 
 
 ---
 
-### Step 11: Migrate Publication 1220 (FIRE) File to IRIS CSV
+### Step 12: Migrate Publication 1220 (FIRE) File to IRIS CSV
 
 **Type:** Skill  
 **Region:** us  
@@ -141,7 +153,7 @@ Convert an existing IRS Publication 1220 fixed-width FIRE file into IRIS Taxpaye
 
 ---
 
-### Step 12: Build an ACORD P&C Data Message (XML)
+### Step 13: Build an ACORD P&C Data Message (XML)
 
 **Type:** Skill  
 **Region:** us  
@@ -153,7 +165,7 @@ Convert policy or claim (FNOL) data into an ACORD P&C/Surety XML message — Sig
 
 ---
 
-### Step 13: Build a NAIC Statutory Annual Statement Dataset
+### Step 14: Build a NAIC Statutory Annual Statement Dataset
 
 **Type:** Skill  
 **Region:** us  
@@ -165,7 +177,7 @@ Convert a US insurer's statutory-basis financials into the NAIC Annual/Quarterly
 
 ---
 
-### Step 14: Build SEC EDGAR Inline XBRL (iXBRL)
+### Step 15: Build SEC EDGAR Inline XBRL (iXBRL)
 
 **Type:** Skill  
 **Region:** us  
@@ -177,7 +189,7 @@ Convert financial statements into SEC EDGAR Inline XBRL — facts (nonFraction/n
 
 ---
 
-### Step 15: Cross-filing reconciliation
+### Step 16: Cross-filing reconciliation
 
 **Type:** Custom
 
@@ -187,7 +199,7 @@ Reconcile shared figures and identifiers across every output produced above so t
 
 ---
 
-### Step 16: Validate & submit
+### Step 17: Validate & submit
 
 **Type:** Custom
 

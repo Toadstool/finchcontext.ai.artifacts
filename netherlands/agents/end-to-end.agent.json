@@ -5,17 +5,25 @@
   "region": "netherlands",
   "process": "end-to-end",
   "name": "Netherlands End-to-End Compliance Agent",
-  "description": "Complex, multi-step End-to-End Compliance process for Netherlands: the whole-of-entity compliance calendar — every mandated filing the market requires, run as one coordinated, cross-checked process. Orchestrates 3 skills end to end with intake, cross-filing reconciliation and submission gates.",
-  "skillStepCount": 3,
+  "description": "Complex, multi-step End-to-End Compliance process for Netherlands: the whole-of-entity compliance calendar — every mandated filing the market requires, run as one coordinated, cross-checked process. Orchestrates 5 skills end to end with intake, cross-filing reconciliation and submission gates.",
+  "skillStepCount": 5,
   "steps": [
     {
       "order": 1,
       "type": "custom",
       "title": "Intake & scope",
-      "instruction": "Collect the source data for the Netherlands End-to-End Compliance cycle (PDFs, CSVs, ledger/payroll exports, JSON). Confirm the legal entity, identifiers (tax / registration numbers) and the period in scope, then confirm which of these outputs are required this cycle: Build the Loonaangifte Payroll Declaration; Build a Netherlands Personal Tax-Optimization Plan (JSON); Build the Dutch VAT Return (BTW-aangifte)."
+      "instruction": "Collect the source data for the Netherlands End-to-End Compliance cycle (PDFs, CSVs, ledger/payroll exports, JSON). Confirm the legal entity, identifiers (tax / registration numbers) and the period in scope, then confirm which of these outputs are required this cycle: Build the VPB Corporate Income Tax Return; Build the Loonaangifte Payroll Declaration; Build a Netherlands Personal Tax-Optimization Plan (JSON); Build the Dutch VAT Return (BTW-aangifte); Build the ICP Declaration (EC Sales List)."
     },
     {
       "order": 2,
+      "type": "skill",
+      "name": "Build the VPB Corporate Income Tax Return",
+      "skillId": "ca952220-0fba-4dab-a91e-aa9a259fd871",
+      "region": "netherlands",
+      "description": "Convert accounts and tax adjustments into the Dutch VPB (vennootschapsbelasting) return — taxable profit, participation exemption, loss relief and the two-bracket tax — for SBR filing"
+    },
+    {
+      "order": 3,
       "type": "skill",
       "name": "Build the Loonaangifte Payroll Declaration",
       "skillId": "bc763210-fae8-412a-93df-6421dc8079e7",
@@ -23,7 +31,7 @@
       "description": "Convert payroll into the Dutch loonaangifte XML for the Belastingdienst — collectieve totals plus nominatieve per-employee records keyed by BSN, loonheffingen, sector/premium codes, and correction records"
     },
     {
-      "order": 3,
+      "order": 4,
       "type": "skill",
       "name": "Build a Netherlands Personal Tax-Optimization Plan (JSON)",
       "skillId": "1949a90c-7087-4e7e-99ed-b3221685b081",
@@ -31,7 +39,7 @@
       "description": "Convert a Dutch taxpayer’s income and asset profile into a prioritized tax-optimization plan (JSON) — legal levers (30%/27% ruling, lijfrente, box-3 allocation, mortgage interest) with Wet IB 2001 basis, estimated saving and deadline."
     },
     {
-      "order": 4,
+      "order": 5,
       "type": "skill",
       "name": "Build the Dutch VAT Return (BTW-aangifte)",
       "skillId": "09c29ec5-99b2-4d37-9936-0f17e39ed1b2",
@@ -39,13 +47,21 @@
       "description": "Convert a VAT ledger into the Dutch BTW-aangifte SBR/XBRL dataset for Digipoort — rubriek 1a-5g mapping, reverse-charge and intra-EU rubrieken, KOR small-business scheme, and ICP consistency"
     },
     {
-      "order": 5,
+      "order": 6,
+      "type": "skill",
+      "name": "Build the ICP Declaration (EC Sales List)",
+      "skillId": "687e3acb-e11f-442f-a563-873490f5f449",
+      "region": "netherlands",
+      "description": "Convert intra-EU supplies into the Dutch ICP declaration (Opgaaf ICP) — per-customer EU VAT number, value and goods/services/triangulation indicator — reconciled to rubriek 3b"
+    },
+    {
+      "order": 7,
       "type": "custom",
       "title": "Cross-filing reconciliation",
       "instruction": "Reconcile shared figures and identifiers across every output produced above so the End-to-End Compliance filings agree with one another (e.g. invoice totals vs. the VAT return, gross pay vs. social-security bases, ledger vs. statutory accounts). Recompute every derived total — never trust a printed figure. Surface any discrepancy to the user before continuing."
     },
     {
-      "order": 6,
+      "order": 8,
       "type": "custom",
       "title": "Validate & submit",
       "instruction": "Run each output through its skill's own validation checklist. For each filing, state the submission channel and statutory deadline, list the pre-submission checks the user must perform in the official portal, and confirm with the user before they file."

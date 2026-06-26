@@ -51,6 +51,35 @@
         "personal"
       ],
       "file": "tax-optimization/build-thailand-tax-optimization-plan.md"
+    },
+    {
+      "uuid": "77debaa2-5795-4365-a428-33eea1770721",
+      "name": "Build the Withholding Returns P.N.D.3 / P.N.D.53",
+      "description": "Convert payments to suppliers into the Thai P.N.D.3 (individuals) and P.N.D.53 (juristic persons) withholding returns — payee, income type, rate and tax withheld — for RD e-Filing",
+      "tags": [
+        "tax",
+        "pnd3",
+        "pnd53",
+        "thailand",
+        "withholding",
+        "revenue-department",
+        "build"
+      ],
+      "file": "tax/build-pnd3-pnd53.md"
+    },
+    {
+      "uuid": "6ffbde6f-6a65-4431-9d7c-d8fdf0210286",
+      "name": "Build the Social Security Fund (SSO) Contribution File",
+      "description": "Convert payroll into the Thai SSO monthly contribution return (ส.ป.ส.1-10) — capped wages and the 5% employee/employer contributions — for the SSO e-Service",
+      "tags": [
+        "payroll",
+        "sso",
+        "thailand",
+        "social-security",
+        "contributions",
+        "build"
+      ],
+      "file": "payroll/build-sso-contribution.md"
     }
   ]
 }

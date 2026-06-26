@@ -1,11 +1,11 @@
 # Agent: Israel End-to-End Compliance Agent
 
-Complex, multi-step End-to-End Compliance process for Israel: the whole-of-entity compliance calendar — every mandated filing the market requires, run as one coordinated, cross-checked process. Orchestrates 3 skills end to end with intake, cross-filing reconciliation and submission gates.
+Complex, multi-step End-to-End Compliance process for Israel: the whole-of-entity compliance calendar — every mandated filing the market requires, run as one coordinated, cross-checked process. Orchestrates 5 skills end to end with intake, cross-filing reconciliation and submission gates.
 
-**Region:** Israel  
+**Region:** israel  
 **Process:** End-to-End Compliance  
-**Skill steps:** 3  
-**Agent ID:** `3b548757-adfd-4bbf-93a1-af6fd49a104f`
+**Skill steps:** 5  
+**Agent ID:** `3ea35d95-6356-5bd2-9f40-c4ea0d476ac9`
 
 ---
 
@@ -15,19 +15,19 @@ Complex, multi-step End-to-End Compliance process for Israel: the whole-of-entit
 
 **Type:** Custom
 
-Collect the source data for the Israel End-to-End Compliance cycle (PDFs, CSVs, ledger/payroll exports, JSON). Confirm the legal entity, identifiers (tax / registration numbers) and the period in scope, then confirm which of these outputs are required this cycle: Build the Israeli VAT Return & PCN874 File; Build the Israeli Employer Payroll Report (Form 102); Build an Israel Personal Tax-Optimization Plan (JSON).
+Collect the source data for the Israel End-to-End Compliance cycle (PDFs, CSVs, ledger/payroll exports, JSON). Confirm the legal entity, identifiers (tax / registration numbers) and the period in scope, then confirm which of these outputs are required this cycle: Build the Uniform Format File (BKMVDATA); Build the Israeli Employer Payroll Report (Form 102); Build the Form 126 Payroll Reconciliation; Build an Israel Personal Tax-Optimization Plan (JSON); Build the Israeli VAT Return & PCN874 File.
 
 > **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
 
 ---
 
-### Step 2: Build the Israeli VAT Return & PCN874 File
+### Step 2: Build the Uniform Format File (BKMVDATA)
 
 **Type:** Skill  
 **Region:** israel  
-**Skill ID:** `feab7ce1-fdf9-4ec7-9f03-d8007048e1dd`
+**Skill ID:** `64569c59-a2c3-43ee-b5b3-98a3607def2f`
 
-Convert a VAT ledger into the Israeli periodic VAT return totals and the PCN874 detailed transaction file for Shaam — output tax, equipment vs other input tax, net VAT, and PCN874 control reconciliation at the period's rate
+Convert accounting records into the Israel Tax Authority uniform-structure export (מבנה אחיד 1.31) — BKMVDATA records plus the INI index — produced on demand for a tax audit
 
 > **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
 
@@ -45,7 +45,19 @@ Convert monthly payroll into the Israeli Form 102 employer report — income tax
 
 ---
 
-### Step 4: Build an Israel Personal Tax-Optimization Plan (JSON)
+### Step 4: Build the Form 126 Payroll Reconciliation
+
+**Type:** Skill  
+**Region:** israel  
+**Skill ID:** `d69a3efd-e5d8-41b6-94a7-9ff9c986f656`
+
+Convert a year's payroll into the Israeli Form 126 annual withholding reconciliation — per-employee income tax, National Insurance and health tax — reconciled to the monthly Form 102
+
+> **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
+
+---
+
+### Step 5: Build an Israel Personal Tax-Optimization Plan (JSON)
 
 **Type:** Skill  
 **Region:** israel  
@@ -57,17 +69,29 @@ Convert a Israel taxpayer's income and asset profile into a prioritized tax-opti
 
 ---
 
-### Step 5: Cross-filing reconciliation
+### Step 6: Build the Israeli VAT Return & PCN874 File
 
-**Type:** Custom
+**Type:** Skill  
+**Region:** israel  
+**Skill ID:** `feab7ce1-fdf9-4ec7-9f03-d8007048e1dd`
 
-Reconcile shared figures and identifiers across every output produced above so the End-to-End Compliance filings agree with one another (e.g. invoice totals vs. the VAT return, ledger vs. statutory accounts). Recompute every derived total — never trust a printed figure. Surface any discrepancy to the user before continuing.
+Convert a VAT ledger into the Israeli periodic VAT return totals and the PCN874 detailed transaction file for Shaam — output tax, equipment vs other input tax, net VAT, and PCN874 control reconciliation at the period's rate
 
 > **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
 
 ---
 
-### Step 6: Validate & submit
+### Step 7: Cross-filing reconciliation
+
+**Type:** Custom
+
+Reconcile shared figures and identifiers across every output produced above so the End-to-End Compliance filings agree with one another (e.g. invoice totals vs. the VAT return, gross pay vs. social-security bases, ledger vs. statutory accounts). Recompute every derived total — never trust a printed figure. Surface any discrepancy to the user before continuing.
+
+> **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
+
+---
+
+### Step 8: Validate & submit
 
 **Type:** Custom
 

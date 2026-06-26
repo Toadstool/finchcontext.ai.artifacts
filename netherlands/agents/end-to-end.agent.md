@@ -1,10 +1,10 @@
 # Agent: Netherlands End-to-End Compliance Agent
 
-Complex, multi-step End-to-End Compliance process for Netherlands: the whole-of-entity compliance calendar — every mandated filing the market requires, run as one coordinated, cross-checked process. Orchestrates 3 skills end to end with intake, cross-filing reconciliation and submission gates.
+Complex, multi-step End-to-End Compliance process for Netherlands: the whole-of-entity compliance calendar — every mandated filing the market requires, run as one coordinated, cross-checked process. Orchestrates 5 skills end to end with intake, cross-filing reconciliation and submission gates.
 
 **Region:** Netherlands  
 **Process:** End-to-End Compliance  
-**Skill steps:** 3  
+**Skill steps:** 5  
 **Agent ID:** `a2bbf662-564b-5d26-b9ba-042ad8ca39c3`
 
 ---
@@ -15,13 +15,25 @@ Complex, multi-step End-to-End Compliance process for Netherlands: the whole-of-
 
 **Type:** Custom
 
-Collect the source data for the Netherlands End-to-End Compliance cycle (PDFs, CSVs, ledger/payroll exports, JSON). Confirm the legal entity, identifiers (tax / registration numbers) and the period in scope, then confirm which of these outputs are required this cycle: Build the Loonaangifte Payroll Declaration; Build a Netherlands Personal Tax-Optimization Plan (JSON); Build the Dutch VAT Return (BTW-aangifte).
+Collect the source data for the Netherlands End-to-End Compliance cycle (PDFs, CSVs, ledger/payroll exports, JSON). Confirm the legal entity, identifiers (tax / registration numbers) and the period in scope, then confirm which of these outputs are required this cycle: Build the VPB Corporate Income Tax Return; Build the Loonaangifte Payroll Declaration; Build a Netherlands Personal Tax-Optimization Plan (JSON); Build the Dutch VAT Return (BTW-aangifte); Build the ICP Declaration (EC Sales List).
 
 > **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
 
 ---
 
-### Step 2: Build the Loonaangifte Payroll Declaration
+### Step 2: Build the VPB Corporate Income Tax Return
+
+**Type:** Skill  
+**Region:** netherlands  
+**Skill ID:** `ca952220-0fba-4dab-a91e-aa9a259fd871`
+
+Convert accounts and tax adjustments into the Dutch VPB (vennootschapsbelasting) return — taxable profit, participation exemption, loss relief and the two-bracket tax — for SBR filing
+
+> **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
+
+---
+
+### Step 3: Build the Loonaangifte Payroll Declaration
 
 **Type:** Skill  
 **Region:** netherlands  
@@ -33,7 +45,7 @@ Convert payroll into the Dutch loonaangifte XML for the Belastingdienst — coll
 
 ---
 
-### Step 3: Build a Netherlands Personal Tax-Optimization Plan (JSON)
+### Step 4: Build a Netherlands Personal Tax-Optimization Plan (JSON)
 
 **Type:** Skill  
 **Region:** netherlands  
@@ -45,7 +57,7 @@ Convert a Dutch taxpayer’s income and asset profile into a prioritized tax-opt
 
 ---
 
-### Step 4: Build the Dutch VAT Return (BTW-aangifte)
+### Step 5: Build the Dutch VAT Return (BTW-aangifte)
 
 **Type:** Skill  
 **Region:** netherlands  
@@ -57,7 +69,19 @@ Convert a VAT ledger into the Dutch BTW-aangifte SBR/XBRL dataset for Digipoort 
 
 ---
 
-### Step 5: Cross-filing reconciliation
+### Step 6: Build the ICP Declaration (EC Sales List)
+
+**Type:** Skill  
+**Region:** netherlands  
+**Skill ID:** `687e3acb-e11f-442f-a563-873490f5f449`
+
+Convert intra-EU supplies into the Dutch ICP declaration (Opgaaf ICP) — per-customer EU VAT number, value and goods/services/triangulation indicator — reconciled to rubriek 3b
+
+> **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
+
+---
+
+### Step 7: Cross-filing reconciliation
 
 **Type:** Custom
 
@@ -67,7 +91,7 @@ Reconcile shared figures and identifiers across every output produced above so t
 
 ---
 
-### Step 6: Validate & submit
+### Step 8: Validate & submit
 
 **Type:** Custom
 

@@ -1,10 +1,10 @@
 # Agent: Germany Corporate Tax & Statutory Reporting Agent
 
-Complex, multi-step Corporate Tax & Statutory Reporting process for Germany: the annual close — corporate/income-tax returns and withholding, plus statutory financial statements, disclosures and statistics filings. Orchestrates 4 skills end to end with intake, cross-filing reconciliation and submission gates.
+Complex, multi-step Corporate Tax & Statutory Reporting process for Germany: the annual close — corporate/income-tax returns and withholding, plus statutory financial statements, disclosures and statistics filings. Orchestrates 5 skills end to end with intake, cross-filing reconciliation and submission gates.
 
 **Region:** Germany  
 **Process:** Corporate Tax & Statutory Reporting  
-**Skill steps:** 4  
+**Skill steps:** 5  
 **Agent ID:** `1c91eb62-dfef-5b24-8f1d-4f3f11d7c42a`
 
 ---
@@ -15,7 +15,7 @@ Complex, multi-step Corporate Tax & Statutory Reporting process for Germany: the
 
 **Type:** Custom
 
-Collect the source data for the Germany Corporate Tax & Statutory Reporting cycle (PDFs, CSVs, ledger/payroll exports, JSON). Confirm the legal entity, identifiers (tax / registration numbers) and the period in scope, then confirm which of these outputs are required this cycle: Offenlegung im Bundesanzeiger erzeugen (XBRL); E-Bilanz (XBRL) nach § 5b EStG erzeugen; Build the German Insurance Tax Return (Versicherungsteuer-Anmeldung — ELSTER XML); Steueroptimierungsplan erstellen (JSON).
+Collect the source data for the Germany Corporate Tax & Statutory Reporting cycle (PDFs, CSVs, ledger/payroll exports, JSON). Confirm the legal entity, identifiers (tax / registration numbers) and the period in scope, then confirm which of these outputs are required this cycle: Offenlegung im Bundesanzeiger erzeugen (XBRL); E-Bilanz (XBRL) nach § 5b EStG erzeugen; Build the German Insurance Tax Return (Versicherungsteuer-Anmeldung — ELSTER XML); Steueroptimierungsplan erstellen (JSON); Gewerbesteuererklärung als ELSTER-XML erzeugen.
 
 > **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
 
@@ -69,7 +69,19 @@ Wandelt das Einkommens- und Vermögensprofil eines Steuerpflichtigen in einen pr
 
 ---
 
-### Step 6: Cross-filing reconciliation
+### Step 6: Gewerbesteuererklärung als ELSTER-XML erzeugen
+
+**Type:** Skill  
+**Region:** germany  
+**Skill ID:** `6983e98b-eb43-4b81-a86f-a70d4405dca0`
+
+Convert trade-income data into the German Gewerbesteuererklärung — §8 add-backs, §9 reductions, the 3.5% Messbetrag and trade tax at the municipal Hebesatz — for ELSTER
+
+> **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
+
+---
+
+### Step 7: Cross-filing reconciliation
 
 **Type:** Custom
 
@@ -79,7 +91,7 @@ Reconcile shared figures and identifiers across every output produced above so t
 
 ---
 
-### Step 7: Validate & submit
+### Step 8: Validate & submit
 
 **Type:** Custom
 

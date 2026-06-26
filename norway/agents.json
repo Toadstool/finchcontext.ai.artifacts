@@ -2,12 +2,12 @@
   "region": "norway",
   "agents": [
     {
-      "uuid": "94f4efc9-4291-4c46-b926-90e99ddca1ef",
+      "uuid": "cfc993d9-c078-530b-be0b-cb82851df518",
       "process": "end-to-end",
       "name": "Norway End-to-End Compliance Agent",
-      "description": "Complex, multi-step End-to-End Compliance process for Norway: the whole-of-entity compliance calendar — every mandated filing the market requires, run as one coordinated, cross-checked process. Orchestrates 3 skills end to end with intake, cross-filing reconciliation and submission gates.",
-      "skillStepCount": 3,
-      "stepCount": 6,
+      "description": "Complex, multi-step End-to-End Compliance process for Norway: the whole-of-entity compliance calendar — every mandated filing the market requires, run as one coordinated, cross-checked process. Orchestrates 4 skills end to end with intake, cross-filing reconciliation and submission gates.",
+      "skillStepCount": 4,
+      "stepCount": 7,
       "file": "agents/end-to-end.agent.json",
       "doc": "agents/end-to-end.agent.md"
     }

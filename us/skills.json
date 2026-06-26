@@ -1228,22 +1228,106 @@
       "uuid": "67a0c2e2-9c6f-4b30-93f9-75e7eb36b7ec",
       "name": "Build an IRS Information Document Request (IDR) Response Index",
       "description": "Convert an IRS Form 4564 IDR and a document set into a structured response index (CSV + JSON) — each numbered IDR item mapped to responsive documents, Bates ranges, privilege/withheld status and page counts, plus a privilege log and a transmittal summary; LB&I / IRM 4.46 aligned with a worked example",
-      "tags": ["tax-audit", "irs", "idr", "form-4564", "examination", "lb&i", "audit", "us", "bates", "build", "convert"],
+      "tags": [
+        "tax-audit",
+        "irs",
+        "idr",
+        "form-4564",
+        "examination",
+        "lb&i",
+        "audit",
+        "us",
+        "bates",
+        "build",
+        "convert"
+      ],
       "file": "tax-audit/build-irs-idr-response-index.md"
     },
     {
       "uuid": "ad688229-319a-4a6c-9ec0-3ed17aa30968",
       "name": "Build a Journal-Entry Testing Plan (AU-C 240)",
       "description": "Convert a general-ledger journal export into a risk-scored journal-entry testing plan (CSV + JSON) — every entry scored against fraud-risk characteristics (manual, period-end, round, after-hours, seldom-used accounts, unusual pairings, backdating) with a transparent score, the selected entries and the rationale; AU-C 240 / ISA 240 aligned with a worked example",
-      "tags": ["audit-support", "journal-entry-testing", "au-c-240", "isa-240", "fraud", "audit", "assurance", "us", "management-override", "build", "convert"],
+      "tags": [
+        "audit-support",
+        "journal-entry-testing",
+        "au-c-240",
+        "isa-240",
+        "fraud",
+        "audit",
+        "assurance",
+        "us",
+        "management-override",
+        "build",
+        "convert"
+      ],
       "file": "audit-support/build-journal-entry-testing-plan.md"
     },
     {
       "uuid": "d19563d5-bdd0-4613-9fea-38bcbb014c3a",
       "name": "Build a SOX 404 ICFR Risk-Control Matrix (RCM)",
       "description": "Convert process narratives, risks and control descriptions into a SOX 404 risk-control matrix (CSV + JSON) — each control mapped to assertions and risks, with key/non-key, preventive/detective, manual/automated, frequency, COSO component and the planned test of design and operating-effectiveness sample size; COSO 2013 aligned with a worked example",
-      "tags": ["audit-support", "sox-404", "icfr", "risk-control-matrix", "coso", "internal-controls", "audit", "assurance", "us", "build", "convert"],
+      "tags": [
+        "audit-support",
+        "sox-404",
+        "icfr",
+        "risk-control-matrix",
+        "coso",
+        "internal-controls",
+        "audit",
+        "assurance",
+        "us",
+        "build",
+        "convert"
+      ],
       "file": "audit-support/build-sox-icfr-control-matrix.md"
+    },
+    {
+      "uuid": "887cf023-d337-45aa-968a-33118ef97437",
+      "name": "Build IRS Form 1120-S E-File (Business MeF XML)",
+      "description": "Convert an S-corporation's books into Form 1120-S MeF XML — ordinary business income, Schedule K totals and per-shareholder K-1 allocations — for an authorized e-file provider",
+      "tags": [
+        "1120s",
+        "business-tax",
+        "united-states",
+        "mef",
+        "s-corporation",
+        "irs",
+        "xml",
+        "build"
+      ],
+      "file": "business-tax/build-1120s-mef-xml.md"
+    },
+    {
+      "uuid": "b034364d-1480-4ff1-8a5a-deaf87046256",
+      "name": "Build Form 5500 / 5500-SF E-File (EFAST2 XML)",
+      "description": "Convert employee-benefit-plan data into a Form 5500 / 5500-SF EFAST2 filing — plan and sponsor identity, participant counts and the financial schedules — for EFAST2 submission",
+      "tags": [
+        "form-5500",
+        "employee-benefits",
+        "united-states",
+        "efast2",
+        "dol",
+        "erisa",
+        "xml",
+        "build"
+      ],
+      "file": "employee-benefits/build-5500-efast2-xml.md"
+    },
+    {
+      "uuid": "089e1843-7c05-4894-ab76-95b7ce279eef",
+      "name": "Build a FinCEN CTR Batch XML (Form 112)",
+      "description": "Convert cash-transaction data into a FinCEN Currency Transaction Report (Form 112) batch XML — filing institution, persons and aggregated cash-in/out over $10,000 — for BSA E-Filing",
+      "tags": [
+        "ctr",
+        "fincen",
+        "united-states",
+        "bsa",
+        "form-112",
+        "aml",
+        "xml",
+        "build"
+      ],
+      "file": "fincen/build-ctr-bsa-xml.md"
     }
   ]
 }

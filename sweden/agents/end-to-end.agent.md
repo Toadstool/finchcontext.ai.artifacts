@@ -1,11 +1,11 @@
 # Agent: Sweden End-to-End Compliance Agent
 
-Complex, multi-step End-to-End Compliance process for Sweden: the whole-of-entity compliance calendar — every mandated filing the market requires, run as one coordinated, cross-checked process. Orchestrates 3 skills end to end with intake, cross-filing reconciliation and submission gates.
+Complex, multi-step End-to-End Compliance process for Sweden: the whole-of-entity compliance calendar — every mandated filing the market requires, run as one coordinated, cross-checked process. Orchestrates 4 skills end to end with intake, cross-filing reconciliation and submission gates.
 
-**Region:** Sweden  
+**Region:** sweden  
 **Process:** End-to-End Compliance  
-**Skill steps:** 3  
-**Agent ID:** `8bbbf5ab-d2e1-469c-9ea8-ce7a2c57d834`
+**Skill steps:** 4  
+**Agent ID:** `c73aa8d8-e98d-5575-a7fd-8a9f3c4896e6`
 
 ---
 
@@ -15,25 +15,13 @@ Complex, multi-step End-to-End Compliance process for Sweden: the whole-of-entit
 
 **Type:** Custom
 
-Collect the source data for the Sweden End-to-End Compliance cycle (PDFs, CSVs, ledger/payroll exports, JSON). Confirm the legal entity, identifiers (tax / registration numbers) and the period in scope, then confirm which of these outputs are required this cycle: Build the Swedish VAT Return (Momsdeklaration); Build the Swedish Employer Declaration (Arbetsgivardeklaration / AGI); Build a Sweden Personal Tax-Optimization Plan (JSON).
+Collect the source data for the Sweden End-to-End Compliance cycle (PDFs, CSVs, ledger/payroll exports, JSON). Confirm the legal entity, identifiers (tax / registration numbers) and the period in scope, then confirm which of these outputs are required this cycle: Build the Swedish Employer Declaration (Arbetsgivardeklaration / AGI); Build a Sweden Personal Tax-Optimization Plan (JSON); Build the Swedish VAT Return (Momsdeklaration); Build the Periodisk sammanställning (EC Sales).
 
 > **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
 
 ---
 
-### Step 2: Build the Swedish VAT Return (Momsdeklaration)
-
-**Type:** Skill  
-**Region:** sweden  
-**Skill ID:** `e3030e4f-09cd-4fe8-8c44-f52644565cfb`
-
-Convert a VAT ledger into the Swedish Momsdeklaration dataset for Skatteverket — rutor 05-49 mapping, 25/12/6% rates, intra-EU acquisitions and reverse charge, box 49 net VAT and periodisk sammanställning consistency
-
-> **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
-
----
-
-### Step 3: Build the Swedish Employer Declaration (Arbetsgivardeklaration / AGI)
+### Step 2: Build the Swedish Employer Declaration (Arbetsgivardeklaration / AGI)
 
 **Type:** Skill  
 **Region:** sweden  
@@ -45,7 +33,7 @@ Convert payroll into the Swedish arbetsgivardeklaration på individnivå (AGI) �
 
 ---
 
-### Step 4: Build a Sweden Personal Tax-Optimization Plan (JSON)
+### Step 3: Build a Sweden Personal Tax-Optimization Plan (JSON)
 
 **Type:** Skill  
 **Region:** sweden  
@@ -57,17 +45,41 @@ Convert a Sweden taxpayer's income and asset profile into a prioritized tax-opti
 
 ---
 
-### Step 5: Cross-filing reconciliation
+### Step 4: Build the Swedish VAT Return (Momsdeklaration)
 
-**Type:** Custom
+**Type:** Skill  
+**Region:** sweden  
+**Skill ID:** `e3030e4f-09cd-4fe8-8c44-f52644565cfb`
 
-Reconcile shared figures and identifiers across every output produced above so the End-to-End Compliance filings agree with one another (e.g. invoice totals vs. the VAT return, ledger vs. statutory accounts). Recompute every derived total — never trust a printed figure. Surface any discrepancy to the user before continuing.
+Convert a VAT ledger into the Swedish Momsdeklaration dataset for Skatteverket — rutor 05-49 mapping, 25/12/6% rates, intra-EU acquisitions and reverse charge, box 49 net VAT and periodisk sammanställning consistency
 
 > **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
 
 ---
 
-### Step 6: Validate & submit
+### Step 5: Build the Periodisk sammanställning (EC Sales)
+
+**Type:** Skill  
+**Region:** sweden  
+**Skill ID:** `62580e00-8da3-47a7-8a7e-cd6d75d8e5df`
+
+Convert intra-EU supplies into the Swedish periodisk sammanställning (EC Sales List) — per-customer EU VAT number, value and supply indicator — reconciled to the momsdeklaration
+
+> **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
+
+---
+
+### Step 6: Cross-filing reconciliation
+
+**Type:** Custom
+
+Reconcile shared figures and identifiers across every output produced above so the End-to-End Compliance filings agree with one another (e.g. invoice totals vs. the VAT return, gross pay vs. social-security bases, ledger vs. statutory accounts). Recompute every derived total — never trust a printed figure. Surface any discrepancy to the user before continuing.
+
+> **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
+
+---
+
+### Step 7: Validate & submit
 
 **Type:** Custom
 

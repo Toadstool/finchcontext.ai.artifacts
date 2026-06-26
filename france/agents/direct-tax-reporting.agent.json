@@ -5,14 +5,14 @@
   "region": "france",
   "process": "direct-tax-reporting",
   "name": "France Corporate Tax & Statutory Reporting Agent",
-  "description": "Complex, multi-step Corporate Tax & Statutory Reporting process for France: the annual close — corporate/income-tax returns and withholding, plus statutory financial statements, disclosures and statistics filings. Orchestrates 3 skills end to end with intake, cross-filing reconciliation and submission gates.",
-  "skillStepCount": 3,
+  "description": "Complex, multi-step Corporate Tax & Statutory Reporting process for France: the annual close — corporate/income-tax returns and withholding, plus statutory financial statements, disclosures and statistics filings. Orchestrates 4 skills end to end with intake, cross-filing reconciliation and submission gates.",
+  "skillStepCount": 4,
   "steps": [
     {
       "order": 1,
       "type": "custom",
       "title": "Intake & scope",
-      "instruction": "Collect the source data for the France Corporate Tax & Statutory Reporting cycle (PDFs, CSVs, ledger/payroll exports, JSON). Confirm the legal entity, identifiers (tax / registration numbers) and the period in scope, then confirm which of these outputs are required this cycle: Générer la liasse fiscale (EDI-TDFC); Build the French Financial Transaction Tax (TTF) Declaration; Élaborer un plan d’optimisation fiscale (JSON)."
+      "instruction": "Collect the source data for the France Corporate Tax & Statutory Reporting cycle (PDFs, CSVs, ledger/payroll exports, JSON). Confirm the legal entity, identifiers (tax / registration numbers) and the period in scope, then confirm which of these outputs are required this cycle: Générer la liasse fiscale (EDI-TDFC); Build the French Financial Transaction Tax (TTF) Declaration; Élaborer un plan d’optimisation fiscale (JSON); Générer la déclaration DAS2 (honoraires)."
     },
     {
       "order": 2,
@@ -40,12 +40,20 @@
     },
     {
       "order": 5,
+      "type": "skill",
+      "name": "Générer la déclaration DAS2 (honoraires)",
+      "skillId": "bb1904f8-7d1a-4d1f-9d55-f22520a4d953",
+      "region": "france",
+      "description": "Convert fees and commissions paid to third parties into the French DAS2 declaration — per-beneficiary identity and amounts by nature — filed through the DSN / TD bilateral channel to the DGFiP"
+    },
+    {
+      "order": 6,
       "type": "custom",
       "title": "Cross-filing reconciliation",
       "instruction": "Reconcile shared figures and identifiers across every output produced above so the Corporate Tax & Statutory Reporting filings agree with one another (e.g. invoice totals vs. the VAT return, gross pay vs. social-security bases, ledger vs. statutory accounts). Recompute every derived total — never trust a printed figure. Surface any discrepancy to the user before continuing."
     },
     {
-      "order": 6,
+      "order": 7,
       "type": "custom",
       "title": "Validate & submit",
       "instruction": "Run each output through its skill's own validation checklist. For each filing, state the submission channel and statutory deadline, list the pre-submission checks the user must perform in the official portal, and confirm with the user before they file."

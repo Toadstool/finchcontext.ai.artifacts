@@ -50,6 +50,50 @@
         "convert"
       ],
       "file": "financial-statements/build-acra-xbrl.md"
+    },
+    {
+      "uuid": "4e12dafa-a6cc-41a0-acff-fc08e69b7042",
+      "name": "Build the CPF Contribution Submission File",
+      "description": "Convert a month's payroll into the CPF monthly contribution dataset — OW/AW ceilings, employee/employer shares by age band and citizenship, and CDAC/MBMF/SINDA/ECF funds — for CPF EZPay",
+      "tags": [
+        "payroll",
+        "cpf",
+        "singapore",
+        "ezpay",
+        "social-security",
+        "contributions",
+        "build"
+      ],
+      "file": "payroll/build-cpf-contribution-file.md"
+    },
+    {
+      "uuid": "6c5c4808-9128-4da4-92ed-aeb7aef1291d",
+      "name": "Build IR8A / Auto-Inclusion Scheme (AIS) Income",
+      "description": "Convert annual payroll into the IRAS IR8A / Auto-Inclusion Scheme employment-income records — salary, bonus, director's fees, benefits-in-kind and CPF — for AIS submission",
+      "tags": [
+        "payroll",
+        "ir8a",
+        "ais",
+        "singapore",
+        "iras",
+        "employment-income",
+        "build"
+      ],
+      "file": "payroll/build-ir8a-ais.md"
+    },
+    {
+      "uuid": "f800ea2d-8894-4824-bbfd-16b50a852b2c",
+      "name": "Build the Form C-S Corporate Income Tax Return",
+      "description": "Convert accounts and tax adjustments into the IRAS Form C-S return — chargeable income, partial exemption and 17% tax payable — for myTax Portal e-Filing",
+      "tags": [
+        "corporate-tax",
+        "form-c-s",
+        "singapore",
+        "iras",
+        "corporate-income-tax",
+        "build"
+      ],
+      "file": "corporate-tax/build-form-c-s.md"
     }
   ]
 }

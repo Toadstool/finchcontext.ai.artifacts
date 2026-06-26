@@ -1,10 +1,10 @@
 # Agent: United States Payroll & Workforce Compliance Agent
 
-Complex, multi-step Payroll & Workforce Compliance process for United States: the pay-cycle close — payroll tax returns, social-security / pension contributions and year-end wage statements. Orchestrates 6 skills end to end with intake, cross-filing reconciliation and submission gates.
+Complex, multi-step Payroll & Workforce Compliance process for United States: the pay-cycle close — payroll tax returns, social-security / pension contributions and year-end wage statements. Orchestrates 7 skills end to end with intake, cross-filing reconciliation and submission gates.
 
 **Region:** United States  
 **Process:** Payroll & Workforce Compliance  
-**Skill steps:** 6  
+**Skill steps:** 7  
 **Agent ID:** `0135fb4b-6d41-5485-b385-04913962109a`
 
 ---
@@ -15,13 +15,25 @@ Complex, multi-step Payroll & Workforce Compliance process for United States: th
 
 **Type:** Custom
 
-Collect the source data for the United States Payroll & Workforce Compliance cycle (PDFs, CSVs, ledger/payroll exports, JSON). Confirm the legal entity, identifiers (tax / registration numbers) and the period in scope, then confirm which of these outputs are required this cycle: Build IRS Form 940 E-File (94x MeF XML); Build IRS Form 941 E-File (94x MeF XML); Build IRS Form 943/944/945 E-File (94x MeF XML); Build State SUI/SUTA Wage File (ICESA Fixed-Width); Build SSA W-2 EFW2 File (Publication 42-007); File New-Hire Report.
+Collect the source data for the United States Payroll & Workforce Compliance cycle (PDFs, CSVs, ledger/payroll exports, JSON). Confirm the legal entity, identifiers (tax / registration numbers) and the period in scope, then confirm which of these outputs are required this cycle: Build Form 5500 / 5500-SF E-File (EFAST2 XML); Build IRS Form 940 E-File (94x MeF XML); Build IRS Form 941 E-File (94x MeF XML); Build IRS Form 943/944/945 E-File (94x MeF XML); Build State SUI/SUTA Wage File (ICESA Fixed-Width); Build SSA W-2 EFW2 File (Publication 42-007); File New-Hire Report.
 
 > **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
 
 ---
 
-### Step 2: Build IRS Form 940 E-File (94x MeF XML)
+### Step 2: Build Form 5500 / 5500-SF E-File (EFAST2 XML)
+
+**Type:** Skill  
+**Region:** us  
+**Skill ID:** `b034364d-1480-4ff1-8a5a-deaf87046256`
+
+Convert employee-benefit-plan data into a Form 5500 / 5500-SF EFAST2 filing — plan and sponsor identity, participant counts and the financial schedules — for EFAST2 submission
+
+> **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
+
+---
+
+### Step 3: Build IRS Form 940 E-File (94x MeF XML)
 
 **Type:** Skill  
 **Region:** us  
@@ -33,7 +45,7 @@ Convert annual FUTA wage data into a Form 940 (Employer's Annual Federal Unemplo
 
 ---
 
-### Step 3: Build IRS Form 941 E-File (94x MeF XML)
+### Step 4: Build IRS Form 941 E-File (94x MeF XML)
 
 **Type:** Skill  
 **Region:** us  
@@ -45,7 +57,7 @@ Convert a quarter's payroll figures into a Form 941 (Employer's Quarterly Federa
 
 ---
 
-### Step 4: Build IRS Form 943/944/945 E-File (94x MeF XML)
+### Step 5: Build IRS Form 943/944/945 E-File (94x MeF XML)
 
 **Type:** Skill  
 **Region:** us  
@@ -57,7 +69,7 @@ Convert annual payroll or nonpayroll-withholding figures into a Form 943 (agricu
 
 ---
 
-### Step 5: Build State SUI/SUTA Wage File (ICESA Fixed-Width)
+### Step 6: Build State SUI/SUTA Wage File (ICESA Fixed-Width)
 
 **Type:** Skill  
 **Region:** us  
@@ -69,7 +81,7 @@ Convert quarterly per-employee payroll into a state unemployment-insurance wage-
 
 ---
 
-### Step 6: Build SSA W-2 EFW2 File (Publication 42-007)
+### Step 7: Build SSA W-2 EFW2 File (Publication 42-007)
 
 **Type:** Skill  
 **Region:** us  
@@ -81,7 +93,7 @@ Convert annual payroll data into the EFW2 512-byte fixed-width file for SSA Busi
 
 ---
 
-### Step 7: File New-Hire Report
+### Step 8: File New-Hire Report
 
 **Type:** Skill  
 **Region:** us  
@@ -93,7 +105,7 @@ Convert a newly hired or rehired employee's W-4 dataset into a state new-hire re
 
 ---
 
-### Step 8: Cross-filing reconciliation
+### Step 9: Cross-filing reconciliation
 
 **Type:** Custom
 
@@ -103,7 +115,7 @@ Reconcile shared figures and identifiers across every output produced above so t
 
 ---
 
-### Step 9: Validate & submit
+### Step 10: Validate & submit
 
 **Type:** Custom
 

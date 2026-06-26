@@ -51,6 +51,21 @@
         "personal"
       ],
       "file": "tax-optimization/build-norway-tax-optimization-plan.md"
+    },
+    {
+      "uuid": "2b8bff0a-8fc7-4b4b-a006-c61302d97788",
+      "name": "Build the Norwegian SAF-T Financial Export",
+      "description": "Convert the general ledger into the Norwegian SAF-T Financial XML — master files plus GL journal entries with control totals — produced on demand for Skatteetaten",
+      "tags": [
+        "saf-t",
+        "saf-t-financial",
+        "norway",
+        "skatteetaten",
+        "general-ledger",
+        "xml",
+        "build"
+      ],
+      "file": "saf-t/build-saft-financial.md"
     }
   ]
 }

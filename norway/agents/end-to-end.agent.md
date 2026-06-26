@@ -1,11 +1,11 @@
 # Agent: Norway End-to-End Compliance Agent
 
-Complex, multi-step End-to-End Compliance process for Norway: the whole-of-entity compliance calendar — every mandated filing the market requires, run as one coordinated, cross-checked process. Orchestrates 3 skills end to end with intake, cross-filing reconciliation and submission gates.
+Complex, multi-step End-to-End Compliance process for Norway: the whole-of-entity compliance calendar — every mandated filing the market requires, run as one coordinated, cross-checked process. Orchestrates 4 skills end to end with intake, cross-filing reconciliation and submission gates.
 
-**Region:** Norway  
+**Region:** norway  
 **Process:** End-to-End Compliance  
-**Skill steps:** 3  
-**Agent ID:** `94f4efc9-4291-4c46-b926-90e99ddca1ef`
+**Skill steps:** 4  
+**Agent ID:** `cfc993d9-c078-530b-be0b-cb82851df518`
 
 ---
 
@@ -15,31 +15,31 @@ Complex, multi-step End-to-End Compliance process for Norway: the whole-of-entit
 
 **Type:** Custom
 
-Collect the source data for the Norway End-to-End Compliance cycle (PDFs, CSVs, ledger/payroll exports, JSON). Confirm the legal entity, identifiers (tax / registration numbers) and the period in scope, then confirm which of these outputs are required this cycle: Build the Norwegian VAT Return (MVA-melding); Build the Norwegian a-melding Payroll Report; Build a Norway Personal Tax-Optimization Plan (JSON).
+Collect the source data for the Norway End-to-End Compliance cycle (PDFs, CSVs, ledger/payroll exports, JSON). Confirm the legal entity, identifiers (tax / registration numbers) and the period in scope, then confirm which of these outputs are required this cycle: Build the Norwegian a-melding Payroll Report; Build the Norwegian SAF-T Financial Export; Build a Norway Personal Tax-Optimization Plan (JSON); Build the Norwegian VAT Return (MVA-melding).
 
 > **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
 
 ---
 
-### Step 2: Build the Norwegian VAT Return (MVA-melding)
-
-**Type:** Skill  
-**Region:** norway  
-**Skill ID:** `35fd9e4e-0a10-47e9-8852-6577a4c015c7`
-
-Convert a VAT ledger into the Norwegian MVA-melding for Altinn/Skatteetaten — SAF-T standard VAT codes, 25/15/12% rates, self-assessed import VAT and reverse charge, and the settlement total
-
-> **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
-
----
-
-### Step 3: Build the Norwegian a-melding Payroll Report
+### Step 2: Build the Norwegian a-melding Payroll Report
 
 **Type:** Skill  
 **Region:** norway  
 **Skill ID:** `1102be86-d16e-44ac-bb5b-76467441992b`
 
 Convert monthly payroll into the Norwegian a-melding for Altinn — per-employee employment and income records, forskuddstrekk, and arbeidsgiveravgift by zone (sone) for the a-ordningen
+
+> **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
+
+---
+
+### Step 3: Build the Norwegian SAF-T Financial Export
+
+**Type:** Skill  
+**Region:** norway  
+**Skill ID:** `2b8bff0a-8fc7-4b4b-a006-c61302d97788`
+
+Convert the general ledger into the Norwegian SAF-T Financial XML — master files plus GL journal entries with control totals — produced on demand for Skatteetaten
 
 > **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
 
@@ -57,17 +57,29 @@ Convert a Norway taxpayer's income and asset profile into a prioritized tax-opti
 
 ---
 
-### Step 5: Cross-filing reconciliation
+### Step 5: Build the Norwegian VAT Return (MVA-melding)
 
-**Type:** Custom
+**Type:** Skill  
+**Region:** norway  
+**Skill ID:** `35fd9e4e-0a10-47e9-8852-6577a4c015c7`
 
-Reconcile shared figures and identifiers across every output produced above so the End-to-End Compliance filings agree with one another (e.g. invoice totals vs. the VAT return, ledger vs. statutory accounts). Recompute every derived total — never trust a printed figure. Surface any discrepancy to the user before continuing.
+Convert a VAT ledger into the Norwegian MVA-melding for Altinn/Skatteetaten — SAF-T standard VAT codes, 25/15/12% rates, self-assessed import VAT and reverse charge, and the settlement total
 
 > **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
 
 ---
 
-### Step 6: Validate & submit
+### Step 6: Cross-filing reconciliation
+
+**Type:** Custom
+
+Reconcile shared figures and identifiers across every output produced above so the End-to-End Compliance filings agree with one another (e.g. invoice totals vs. the VAT return, gross pay vs. social-security bases, ledger vs. statutory accounts). Recompute every derived total — never trust a printed figure. Surface any discrepancy to the user before continuing.
+
+> **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
+
+---
+
+### Step 7: Validate & submit
 
 **Type:** Custom
 

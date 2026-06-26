@@ -81,6 +81,20 @@
         "build"
       ],
       "file": "customs/build-customs-declaration-single-window.md"
+    },
+    {
+      "uuid": "7fc530ad-102d-45b4-a284-484f84c7fba6",
+      "name": "Build China CIT Annual Reconciliation (Form A)",
+      "description": "Convert accounts and tax adjustments into the China corporate income tax annual reconciliation (企业所得税年度纳税申报表 A类) — taxable income, the 25% rate and tax net of prepayments",
+      "tags": [
+        "china",
+        "corporate-income-tax",
+        "cit",
+        "annual-reconciliation",
+        "huisuanqingjiao",
+        "build"
+      ],
+      "file": "tax/build-cit-annual-reconciliation.md"
     }
   ]
 }
