@@ -250,7 +250,7 @@ describe("per-page SEO payload", () => {
     for (const s of allSkills()) {
       const html = readFileSync(pageFor(s), "utf8");
       const hasButton =
-        /class="skill-btn skill-btn--premium"[^>]*href="https:\/\/finchcontext\.com(\/[a-z]{2}-[a-z]{2})?\/validate\?[^"]*"[^>]*>Request premium version<\/a>/.test(
+        /class="skill-btn skill-btn--premium"[^>]*href="https:\/\/finchcontext\.com(\/[a-z-]+)?\/validate\?[^"]*"[^>]*>Request premium version<\/a>/.test(
           html
         );
       if (!hasButton) offenders.push(s.relPath);
@@ -272,15 +272,15 @@ describe("per-page SEO payload", () => {
     for (const s of allSkills()) {
       const html = readFileSync(pageFor(s), "utf8");
       const premium = prefixOf(
-        /href="https:\/\/finchcontext\.com(\/[a-z]{2}-[a-z]{2})?\/validate\?/,
+        /href="https:\/\/finchcontext\.com(\/[a-z-]+)?\/validate\?/,
         html
       );
       const brand = prefixOf(
-        /class="skill-topbar__brand" href="https:\/\/finchcontext\.com(\/[a-z]{2}-[a-z]{2})?\/"/,
+        /class="skill-topbar__brand" href="https:\/\/finchcontext\.com(\/[a-z-]+)?\/"/,
         html
       );
       const home = prefixOf(
-        /<a href="https:\/\/finchcontext\.com(\/[a-z]{2}-[a-z]{2})?\/">Home<\/a>/,
+        /<a href="https:\/\/finchcontext\.com(\/[a-z-]+)?\/">Home<\/a>/,
         html
       );
       if (brand !== premium || home !== premium) {
@@ -288,6 +288,20 @@ describe("per-page SEO payload", () => {
       }
     }
     expect(offenders).toEqual([]);
+  });
+
+  it("the region-aware app links open the English UI with the right market (/en-<region>)", () => {
+    // e.g. a Slovak skill page must link Home to /en-slovakia so the web app
+    // opens in English with the Slovakia market selected (not the dropped /sk-sk
+    // locale, and not the region's own language).
+    const slovak = allSkills().find((s) => s.region === "slovakia");
+    expect(slovak, "expected at least one slovakia skill").toBeTruthy();
+    const html = readFileSync(pageFor(slovak), "utf8");
+    expect(html).toContain('href="https://finchcontext.com/en-slovakia/">Home</a>');
+    expect(html).toContain(
+      'class="skill-topbar__brand" href="https://finchcontext.com/en-slovakia/"'
+    );
+    expect(html).toMatch(/href="https:\/\/finchcontext\.com\/en-slovakia\/validate\?/);
   });
 
   it("embeds the exact skill markdown as copy source, safely escaped", () => {

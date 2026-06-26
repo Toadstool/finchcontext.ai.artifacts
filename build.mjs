@@ -8,59 +8,38 @@ const OUT = "dist";
 const TODAY = new Date().toISOString().slice(0, 10);
 
 // The "Request premium version" CTA on every skill page links to the web app's
-// localized "Pro Skill Upgrade" page — https://finchcontext.com/{localePrefix}/validate
+// localized "Pro Skill Upgrade" page — https://finchcontext.com/<lang>-<region>/validate
 // The skill identity is passed via query params (the static pages can't write
 // to the SPA's sessionStorage).
 const PREMIUM_PATH = "validate";
 
-// Region slug → web-app locale URL prefix (without leading slash). Mirrors
-// LOCALE_TO_REGION + LOCALE_PREFIXES in the finchcontext.web repo; keep in sync.
-// Regions with no dedicated locale (e.g. "spain", "global") are omitted and fall
-// back to the unprefixed /validate route.
-const REGION_TO_LOCALE_PREFIX = {
-  poland: "pl-pl",
-  us: "en-us",
-  uk: "en-gb",
-  germany: "de-de",
-  france: "fr-fr",
-  japan: "ja-jp",
-  uae: "ar-ae",
-  czech: "cs-cz",
-  slovakia: "sk-sk",
-  hungary: "hu-hu",
-  india: "en-in",
-  brazil: "pt-br",
-  mexico: "es-mx",
-  italy: "it-it",
-  china: "zh-cn",
-  korea: "ko-kr",
-  indonesia: "id-id",
-  "saudi-arabia": "ar-sa",
-  turkey: "tr-tr",
-  australia: "en-au",
-  canada: "en-ca",
-  argentina: "es-ar",
-  "south-africa": "en-za",
-  "european-union": "en-eu",
-  romania: "ro-ro",
-  greece: "el-gr",
-  netherlands: "nl-nl",
-  portugal: "pt-pt",
-  belgium: "fr-be",
-  malaysia: "en-my",
-  singapore: "en-sg",
-};
+// Regions that map to a selectable market in the web app. Mirrors ALL_REGIONS
+// (minus the cross-border "global") in the finchcontext.web repo; keep in sync.
+// The market is the region slug itself.
+const APP_MARKET_REGIONS = new Set([
+  "poland", "us", "uk", "germany", "france", "japan", "uae", "czech", "slovakia",
+  "hungary", "india", "brazil", "mexico", "italy", "spain", "china", "korea",
+  "indonesia", "saudi-arabia", "turkey", "australia", "canada", "argentina",
+  "south-africa", "european-union", "romania", "belgium", "portugal", "greece",
+  "netherlands", "malaysia", "singapore", "switzerland", "taiwan", "sweden",
+  "ireland", "thailand", "norway", "israel",
+]);
 
-// Region-aware "Home" link into the web app (SPA). The SPA derives the active
-// market purely from the locale URL prefix (see LOCALE_PREFIXES / getLocaleFromUrl
-// in the finchcontext.web repo), so pointing the brand and breadcrumb "Home"
-// links at the region's prefix makes the home page open with that market already
-// selected — the same mechanism the "Request premium version" CTA uses. Regions
-// with no dedicated locale (e.g. spain, global) fall back to the unprefixed home,
-// which shows the full library.
+// The web-app URL prefix for a region: /en-<region>, or "" when the region has
+// no single market (global / unknown). Skill pages link into the app in English
+// (the app reads the market from this prefix — see parseLocaleRegion /
+// resolveRegionOnLoad in finchcontext.web), so the user lands on the English UI
+// with the right market already selected.
+function appPrefix(region) {
+  return APP_MARKET_REGIONS.has(region) ? `/en-${region}` : "";
+}
+
+// Region-aware "Home" link into the web app (SPA): pointing the brand and
+// breadcrumb "Home" links at /<lang>-<region> makes the home page open with that
+// market already selected. Regions with no single market fall back to the
+// unprefixed home, which shows the full library.
 function appHome(region) {
-  const prefix = REGION_TO_LOCALE_PREFIX[region];
-  return `${SITE}${prefix ? `/${prefix}` : ""}/`;
+  return `${SITE}${appPrefix(region)}/`;
 }
 
 // Human-readable region names, keyed by the folder / skills.json "region" value.
@@ -277,8 +256,7 @@ function pageTemplate({ title, description, keywords, canonical, region, regionN
     region,
     uuid: uuid || "",
   }).toString();
-  const localePrefix = REGION_TO_LOCALE_PREFIX[region];
-  const premiumBase = `${SITE}${localePrefix ? `/${localePrefix}` : ""}/${PREMIUM_PATH}`;
+  const premiumBase = `${SITE}${appPrefix(region)}/${PREMIUM_PATH}`;
   const premiumHref = `${premiumBase}?${premiumParams}`;
 
   return `<!DOCTYPE html>
