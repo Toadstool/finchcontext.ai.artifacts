@@ -1,11 +1,11 @@
 # Agent: Taiwan End-to-End Compliance Agent
 
-Complex, multi-step End-to-End Compliance process for Taiwan: the whole-of-entity compliance calendar — every mandated filing the market requires, run as one coordinated, cross-checked process. Orchestrates 3 skills end to end with intake, cross-filing reconciliation and submission gates.
+Complex, multi-step End-to-End Compliance process for Taiwan: the whole-of-entity compliance calendar — every mandated filing the market requires, run as one coordinated, cross-checked process. Orchestrates 5 skills end to end with intake, cross-filing reconciliation and submission gates.
 
-**Region:** Taiwan  
+**Region:** taiwan  
 **Process:** End-to-End Compliance  
-**Skill steps:** 3  
-**Agent ID:** `1060e47b-2c19-4899-88fc-c6034b917feb`
+**Skill steps:** 5  
+**Agent ID:** `458bd971-a062-5b1f-983e-ed7bced48946`
 
 ---
 
@@ -15,7 +15,7 @@ Complex, multi-step End-to-End Compliance process for Taiwan: the whole-of-entit
 
 **Type:** Custom
 
-Collect the source data for the Taiwan End-to-End Compliance cycle (PDFs, CSVs, ledger/payroll exports, JSON). Confirm the legal entity, identifiers (tax / registration numbers) and the period in scope, then confirm which of these outputs are required this cycle: Build a Taiwan eGUI Uniform Invoice (MIG 4.0); Build a Taiwan Withholding Tax Statement; Build a Taiwan Personal Tax-Optimization Plan (JSON).
+Collect the source data for the Taiwan End-to-End Compliance cycle (PDFs, CSVs, ledger/payroll exports, JSON). Confirm the legal entity, identifiers (tax / registration numbers) and the period in scope, then confirm which of these outputs are required this cycle: Build a Taiwan eGUI Uniform Invoice (MIG 4.0); Build the Labor & Health Insurance Contribution File; Build a Taiwan Withholding Tax Statement; Build a Taiwan Personal Tax-Optimization Plan (JSON); Build the Business Tax Return (Form 401).
 
 > **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
 
@@ -33,7 +33,19 @@ Convert invoice data into a Taiwan electronic Government Uniform Invoice (eGUI) 
 
 ---
 
-### Step 3: Build a Taiwan Withholding Tax Statement
+### Step 3: Build the Labor & Health Insurance Contribution File
+
+**Type:** Skill  
+**Region:** taiwan  
+**Skill ID:** `a668b571-9b54-40f6-910f-7c78fed1708d`
+
+Convert payroll into the Taiwan labor insurance, labor pension (6%) and NHI contribution dataset — graded insured salary and the employee/employer/government shares
+
+> **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
+
+---
+
+### Step 4: Build a Taiwan Withholding Tax Statement
 
 **Type:** Skill  
 **Region:** taiwan  
@@ -45,7 +57,7 @@ Convert payroll/payment data into a Taiwan withholding tax statement (各類所�
 
 ---
 
-### Step 4: Build a Taiwan Personal Tax-Optimization Plan (JSON)
+### Step 5: Build a Taiwan Personal Tax-Optimization Plan (JSON)
 
 **Type:** Skill  
 **Region:** taiwan  
@@ -57,17 +69,29 @@ Convert a Taiwan taxpayer's income and asset profile into a prioritized tax-opti
 
 ---
 
-### Step 5: Cross-filing reconciliation
+### Step 6: Build the Business Tax Return (Form 401)
 
-**Type:** Custom
+**Type:** Skill  
+**Region:** taiwan  
+**Skill ID:** `6d256108-3011-4495-ab65-34f80f9db0e3`
 
-Reconcile shared figures and identifiers across every output produced above so the End-to-End Compliance filings agree with one another (e.g. invoice totals vs. the VAT return, ledger vs. statutory accounts). Recompute every derived total — never trust a printed figure. Surface any discrepancy to the user before continuing.
+Convert sales and purchases into the Taiwan Form 401 business-tax return — taxable/zero-rated/exempt sales, 5% output tax, deductible input tax and tax payable — for MOF e-Filing
 
 > **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
 
 ---
 
-### Step 6: Validate & submit
+### Step 7: Cross-filing reconciliation
+
+**Type:** Custom
+
+Reconcile shared figures and identifiers across every output produced above so the End-to-End Compliance filings agree with one another (e.g. invoice totals vs. the VAT return, gross pay vs. social-security bases, ledger vs. statutory accounts). Recompute every derived total — never trust a printed figure. Surface any discrepancy to the user before continuing.
+
+> **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
+
+---
+
+### Step 8: Validate & submit
 
 **Type:** Custom
 

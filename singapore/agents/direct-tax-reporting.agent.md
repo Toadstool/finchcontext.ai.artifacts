@@ -1,11 +1,11 @@
-# Agent: Singapore End-to-End Compliance Agent
+# Agent: Singapore Corporate Tax & Statutory Reporting Agent
 
-Complex, multi-step End-to-End Compliance process for Singapore: the whole-of-entity compliance calendar — every mandated filing the market requires, run as one coordinated, cross-checked process. Orchestrates 3 skills end to end with intake, cross-filing reconciliation and submission gates.
+Complex, multi-step Corporate Tax & Statutory Reporting process for Singapore: the annual close — corporate/income-tax returns and withholding, plus statutory financial statements, disclosures and statistics filings. Orchestrates 3 skills end to end with intake, cross-filing reconciliation and submission gates.
 
 **Region:** Singapore  
-**Process:** End-to-End Compliance  
+**Process:** Corporate Tax & Statutory Reporting  
 **Skill steps:** 3  
-**Agent ID:** `8dabbcce-bc93-5ddb-8c59-d45a9b8c2e8d`
+**Agent ID:** `80c347a1-5441-5c73-a975-2da83ef67dd9`
 
 ---
 
@@ -15,19 +15,19 @@ Complex, multi-step End-to-End Compliance process for Singapore: the whole-of-en
 
 **Type:** Custom
 
-Collect the source data for the Singapore End-to-End Compliance cycle (PDFs, CSVs, ledger/payroll exports, JSON). Confirm the legal entity, identifiers (tax / registration numbers) and the period in scope, then confirm which of these outputs are required this cycle: Build an InvoiceNow (Peppol SG) E-Invoice; Build ACRA Simplified XBRL Financial Statements; Build the GST F5 Return.
+Collect the source data for the Singapore Corporate Tax & Statutory Reporting cycle (PDFs, CSVs, ledger/payroll exports, JSON). Confirm the legal entity, identifiers (tax / registration numbers) and the period in scope, then confirm which of these outputs are required this cycle: Build the Form C-S Corporate Income Tax Return; Build ACRA Simplified XBRL Financial Statements; Build the GST F5 Return.
 
 > **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
 
 ---
 
-### Step 2: Build an InvoiceNow (Peppol SG) E-Invoice
+### Step 2: Build the Form C-S Corporate Income Tax Return
 
 **Type:** Skill  
 **Region:** singapore  
-**Skill ID:** `b9b77411-e17b-4689-bdad-6be5b78be7fa`
+**Skill ID:** `f800ea2d-8894-4824-bbfd-16b50a852b2c`
 
-Convert invoice data into a Peppol PINT SG UBL Invoice for Singapore's InvoiceNow network — UEN-based Peppol participant ID, GST category codes, 9% GST breakdown, and IRAS GST InvoiceNow transmission
+Convert accounts and tax adjustments into the IRAS Form C-S return — chargeable income, partial exemption and 17% tax payable — for myTax Portal e-Filing
 
 > **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
 
@@ -61,7 +61,7 @@ Convert sales and purchase data into the IRAS GST F5 return boxes (JSON) — sta
 
 **Type:** Custom
 
-Reconcile shared figures and identifiers across every output produced above so the End-to-End Compliance filings agree with one another (e.g. invoice totals vs. the VAT return, gross pay vs. social-security bases, ledger vs. statutory accounts). Recompute every derived total — never trust a printed figure. Surface any discrepancy to the user before continuing.
+Reconcile shared figures and identifiers across every output produced above so the Corporate Tax & Statutory Reporting filings agree with one another (e.g. invoice totals vs. the VAT return, gross pay vs. social-security bases, ledger vs. statutory accounts). Recompute every derived total — never trust a printed figure. Surface any discrepancy to the user before continuing.
 
 > **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
 

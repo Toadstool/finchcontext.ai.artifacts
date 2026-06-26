@@ -54,6 +54,35 @@
         "wet ib 2001"
       ],
       "file": "tax-optimization/build-netherlands-tax-optimization-plan.md"
+    },
+    {
+      "uuid": "687e3acb-e11f-442f-a563-873490f5f449",
+      "name": "Build the ICP Declaration (EC Sales List)",
+      "description": "Convert intra-EU supplies into the Dutch ICP declaration (Opgaaf ICP) — per-customer EU VAT number, value and goods/services/triangulation indicator — reconciled to rubriek 3b",
+      "tags": [
+        "vat",
+        "icp",
+        "netherlands",
+        "ec-sales-list",
+        "belastingdienst",
+        "intra-eu",
+        "build"
+      ],
+      "file": "vat/build-icp-opgaaf.md"
+    },
+    {
+      "uuid": "ca952220-0fba-4dab-a91e-aa9a259fd871",
+      "name": "Build the VPB Corporate Income Tax Return",
+      "description": "Convert accounts and tax adjustments into the Dutch VPB (vennootschapsbelasting) return — taxable profit, participation exemption, loss relief and the two-bracket tax — for SBR filing",
+      "tags": [
+        "corporate-tax",
+        "vpb",
+        "netherlands",
+        "vennootschapsbelasting",
+        "sbr",
+        "build"
+      ],
+      "file": "corporate-tax/build-vpb-return.md"
     }
   ]
 }

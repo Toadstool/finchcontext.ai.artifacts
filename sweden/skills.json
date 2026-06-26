@@ -51,6 +51,20 @@
         "personal"
       ],
       "file": "tax-optimization/build-sweden-tax-optimization-plan.md"
+    },
+    {
+      "uuid": "62580e00-8da3-47a7-8a7e-cd6d75d8e5df",
+      "name": "Build the Periodisk sammanställning (EC Sales)",
+      "description": "Convert intra-EU supplies into the Swedish periodisk sammanställning (EC Sales List) — per-customer EU VAT number, value and supply indicator — reconciled to the momsdeklaration",
+      "tags": [
+        "vat",
+        "periodisk-sammanstallning",
+        "sweden",
+        "ec-sales-list",
+        "skatteverket",
+        "build"
+      ],
+      "file": "vat/build-periodisk-sammanstallning.md"
     }
   ]
 }

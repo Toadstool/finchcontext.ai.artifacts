@@ -1,11 +1,11 @@
 # Agent: Switzerland End-to-End Compliance Agent
 
-Complex, multi-step End-to-End Compliance process for Switzerland: the whole-of-entity compliance calendar — every mandated filing the market requires, run as one coordinated, cross-checked process. Orchestrates 3 skills end to end with intake, cross-filing reconciliation and submission gates.
+Complex, multi-step End-to-End Compliance process for Switzerland: the whole-of-entity compliance calendar — every mandated filing the market requires, run as one coordinated, cross-checked process. Orchestrates 4 skills end to end with intake, cross-filing reconciliation and submission gates.
 
-**Region:** Switzerland  
+**Region:** switzerland  
 **Process:** End-to-End Compliance  
-**Skill steps:** 3  
-**Agent ID:** `6a2cd74b-24ab-4fae-89c1-871bbb161772`
+**Skill steps:** 4  
+**Agent ID:** `ffeeb22a-d3e3-5d20-84aa-d4ef90db917d`
 
 ---
 
@@ -15,25 +15,13 @@ Complex, multi-step End-to-End Compliance process for Switzerland: the whole-of-
 
 **Type:** Custom
 
-Collect the source data for the Switzerland End-to-End Compliance cycle (PDFs, CSVs, ledger/payroll exports, JSON). Confirm the legal entity, identifiers (tax / registration numbers) and the period in scope, then confirm which of these outputs are required this cycle: Build the Swiss VAT Return (MWST-Abrechnung); Build the Swiss Payroll Declaration (swissdec ELM / Lohnausweis); Build a Switzerland Personal Tax-Optimization Plan (JSON).
+Collect the source data for the Switzerland End-to-End Compliance cycle (PDFs, CSVs, ledger/payroll exports, JSON). Confirm the legal entity, identifiers (tax / registration numbers) and the period in scope, then confirm which of these outputs are required this cycle: Build the Swiss Payroll Declaration (swissdec ELM / Lohnausweis); Build a Switzerland Personal Tax-Optimization Plan (JSON); Build the Swiss VAT Return (MWST-Abrechnung); Build the Swiss VAT Annual Reconciliation.
 
 > **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
 
 ---
 
-### Step 2: Build the Swiss VAT Return (MWST-Abrechnung)
-
-**Type:** Skill  
-**Region:** switzerland  
-**Skill ID:** `abd7f12f-9077-446a-a1ce-4b1c9b56eeb2`
-
-Convert a VAT ledger into the Swiss MWST-Abrechnung figure set for ESTV SuisseTax — Ziffer 200-900 mapping, effective vs Saldosteuersatz method, post-2024 rates (8.1/2.6/3.8%), Bezugsteuer and input-tax reconciliation
-
-> **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
-
----
-
-### Step 3: Build the Swiss Payroll Declaration (swissdec ELM / Lohnausweis)
+### Step 2: Build the Swiss Payroll Declaration (swissdec ELM / Lohnausweis)
 
 **Type:** Skill  
 **Region:** switzerland  
@@ -45,7 +33,7 @@ Convert a payroll register into the Swiss swissdec ELM salary declaration and pe
 
 ---
 
-### Step 4: Build a Switzerland Personal Tax-Optimization Plan (JSON)
+### Step 3: Build a Switzerland Personal Tax-Optimization Plan (JSON)
 
 **Type:** Skill  
 **Region:** switzerland  
@@ -57,17 +45,41 @@ Convert a Switzerland taxpayer's income and asset profile into a prioritized tax
 
 ---
 
-### Step 5: Cross-filing reconciliation
+### Step 4: Build the Swiss VAT Return (MWST-Abrechnung)
 
-**Type:** Custom
+**Type:** Skill  
+**Region:** switzerland  
+**Skill ID:** `abd7f12f-9077-446a-a1ce-4b1c9b56eeb2`
 
-Reconcile shared figures and identifiers across every output produced above so the End-to-End Compliance filings agree with one another (e.g. invoice totals vs. the VAT return, ledger vs. statutory accounts). Recompute every derived total — never trust a printed figure. Surface any discrepancy to the user before continuing.
+Convert a VAT ledger into the Swiss MWST-Abrechnung figure set for ESTV SuisseTax — Ziffer 200-900 mapping, effective vs Saldosteuersatz method, post-2024 rates (8.1/2.6/3.8%), Bezugsteuer and input-tax reconciliation
 
 > **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
 
 ---
 
-### Step 6: Validate & submit
+### Step 5: Build the Swiss VAT Annual Reconciliation
+
+**Type:** Skill  
+**Region:** switzerland  
+**Skill ID:** `4e804a14-df6f-4d33-bf3a-588cb59dfabb`
+
+Convert the year's VAT returns and accounts into the Swiss annual reconciliation (Umsatz- und Bezugsteuerabstimmung / Finalisierung) — turnover and input-tax differences and the net correction — for ESTV
+
+> **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
+
+---
+
+### Step 6: Cross-filing reconciliation
+
+**Type:** Custom
+
+Reconcile shared figures and identifiers across every output produced above so the End-to-End Compliance filings agree with one another (e.g. invoice totals vs. the VAT return, gross pay vs. social-security bases, ledger vs. statutory accounts). Recompute every derived total — never trust a printed figure. Surface any discrepancy to the user before continuing.
+
+> **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
+
+---
+
+### Step 7: Validate & submit
 
 **Type:** Custom
 

@@ -2,14 +2,14 @@
   "region": "singapore",
   "agents": [
     {
-      "uuid": "8dabbcce-bc93-5ddb-8c59-d45a9b8c2e8d",
-      "process": "end-to-end",
-      "name": "Singapore End-to-End Compliance Agent",
-      "description": "Complex, multi-step End-to-End Compliance process for Singapore: the whole-of-entity compliance calendar — every mandated filing the market requires, run as one coordinated, cross-checked process. Orchestrates 3 skills end to end with intake, cross-filing reconciliation and submission gates.",
+      "uuid": "80c347a1-5441-5c73-a975-2da83ef67dd9",
+      "process": "direct-tax-reporting",
+      "name": "Singapore Corporate Tax & Statutory Reporting Agent",
+      "description": "Complex, multi-step Corporate Tax & Statutory Reporting process for Singapore: the annual close — corporate/income-tax returns and withholding, plus statutory financial statements, disclosures and statistics filings. Orchestrates 3 skills end to end with intake, cross-filing reconciliation and submission gates.",
       "skillStepCount": 3,
       "stepCount": 6,
-      "file": "agents/end-to-end.agent.json",
-      "doc": "agents/end-to-end.agent.md"
+      "file": "agents/direct-tax-reporting.agent.json",
+      "doc": "agents/direct-tax-reporting.agent.md"
     }
   ]
 }

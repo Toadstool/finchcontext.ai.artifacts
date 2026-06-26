@@ -51,6 +51,35 @@
         "personal"
       ],
       "file": "tax-optimization/build-israel-tax-optimization-plan.md"
+    },
+    {
+      "uuid": "64569c59-a2c3-43ee-b5b3-98a3607def2f",
+      "name": "Build the Uniform Format File (BKMVDATA)",
+      "description": "Convert accounting records into the Israel Tax Authority uniform-structure export (מבנה אחיד 1.31) — BKMVDATA records plus the INI index — produced on demand for a tax audit",
+      "tags": [
+        "audit",
+        "uniform-format",
+        "israel",
+        "bkmvdata",
+        "saf-t",
+        "mvne-ahid",
+        "build"
+      ],
+      "file": "audit/build-uniform-format-file.md"
+    },
+    {
+      "uuid": "d69a3efd-e5d8-41b6-94a7-9ff9c986f656",
+      "name": "Build the Form 126 Payroll Reconciliation",
+      "description": "Convert a year's payroll into the Israeli Form 126 annual withholding reconciliation — per-employee income tax, National Insurance and health tax — reconciled to the monthly Form 102",
+      "tags": [
+        "payroll",
+        "form-126",
+        "israel",
+        "withholding",
+        "reconciliation",
+        "build"
+      ],
+      "file": "payroll/build-form-126.md"
     }
   ]
 }

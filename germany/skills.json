@@ -367,6 +367,21 @@
         "convert"
       ],
       "file": "insurance/build-versicherungsteuer-anmeldung.md"
+    },
+    {
+      "uuid": "6983e98b-eb43-4b81-a86f-a70d4405dca0",
+      "name": "Gewerbesteuererklärung als ELSTER-XML erzeugen",
+      "description": "Convert trade-income data into the German Gewerbesteuererklärung — §8 add-backs, §9 reductions, the 3.5% Messbetrag and trade tax at the municipal Hebesatz — for ELSTER",
+      "tags": [
+        "tax",
+        "gewerbesteuer",
+        "germany",
+        "trade-tax",
+        "elster",
+        "messbetrag",
+        "build"
+      ],
+      "file": "tax/build-gewerbesteuer-xml.md"
     }
   ]
 }

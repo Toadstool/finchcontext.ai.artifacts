@@ -52,6 +52,49 @@
         "personal"
       ],
       "file": "tax-optimization/build-ireland-tax-optimization-plan.md"
+    },
+    {
+      "uuid": "af51a1a7-92b1-4ae8-996f-751c7a658819",
+      "name": "Build the VAT Return of Trading Details (RTD)",
+      "description": "Convert a year's sales and purchases into the Irish RTD — supplies and acquisitions/purchases by VAT rate — reconciled to the year's VAT3 returns, for ROS",
+      "tags": [
+        "vat",
+        "rtd",
+        "ireland",
+        "ros",
+        "return-of-trading-details",
+        "build"
+      ],
+      "file": "vat/build-rtd-return.md"
+    },
+    {
+      "uuid": "7d7d7a3f-69d5-4b5d-8cb2-60cbdde798eb",
+      "name": "Build the VIES Statement (EC Sales List)",
+      "description": "Convert intra-EU supplies into the Irish VIES statement — per-customer EU VAT number, value and goods/triangulation/services indicator — reconciled to the VAT3, for ROS",
+      "tags": [
+        "vat",
+        "vies",
+        "ireland",
+        "ec-sales-list",
+        "ros",
+        "intra-eu",
+        "build"
+      ],
+      "file": "vat/build-vies-statement.md"
+    },
+    {
+      "uuid": "575fa6b1-ae96-4796-a9c1-57bc32bd9eda",
+      "name": "Build the CT1 Corporation Tax Return",
+      "description": "Convert accounts and adjustments into the Irish Form CT1 — trading income at 12.5%, passive income at 25%, reliefs and tax payable — for ROS e-Filing",
+      "tags": [
+        "corporate-tax",
+        "ct1",
+        "ireland",
+        "ros",
+        "corporation-tax",
+        "build"
+      ],
+      "file": "corporate-tax/build-ct1-return.md"
     }
   ]
 }

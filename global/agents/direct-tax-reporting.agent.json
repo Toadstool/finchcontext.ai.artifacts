@@ -1,0 +1,62 @@
+{
+  "schemaVersion": 1,
+  "generatedBy": "FinchContext Regional Agent Builder",
+  "uuid": "7d6238eb-c36d-5b03-aa9a-e45b476dda74",
+  "region": "global",
+  "process": "direct-tax-reporting",
+  "name": "Global Corporate Tax & Statutory Reporting Agent",
+  "description": "Complex, multi-step Corporate Tax & Statutory Reporting process for Global: the annual close — corporate/income-tax returns and withholding, plus statutory financial statements, disclosures and statistics filings. Orchestrates 4 skills end to end with intake, cross-filing reconciliation and submission gates.",
+  "skillStepCount": 4,
+  "steps": [
+    {
+      "order": 1,
+      "type": "custom",
+      "title": "Intake & scope",
+      "instruction": "Collect the source data for the Global Corporate Tax & Statutory Reporting cycle (PDFs, CSVs, ledger/payroll exports, JSON). Confirm the legal entity, identifiers (tax / registration numbers) and the period in scope, then confirm which of these outputs are required this cycle: Build a CRS Report XML (OECD Schema); Build the Pillar Two GloBE Information Return (GIR); Build a Transfer Pricing Local File (BEPS Action 13); Build a Transfer Pricing Master File (BEPS Action 13)."
+    },
+    {
+      "order": 2,
+      "type": "skill",
+      "name": "Build a CRS Report XML (OECD Schema)",
+      "skillId": "453ec50d-1b32-41c3-bad3-c18fc77640bc",
+      "region": "global",
+      "description": "Convert reportable-account data into the OECD CRS XML schema v3 — reporting FI/account-holder/controlling-person blocks, TIN rules per jurisdiction, nil reporting, and corrections (DocRefId/CorrDocRefId)"
+    },
+    {
+      "order": 3,
+      "type": "skill",
+      "name": "Build the Pillar Two GloBE Information Return (GIR)",
+      "skillId": "d1237584-e846-4d71-941c-420b266f8ff7",
+      "region": "global",
+      "description": "Convert MNE constituent-entity data into the OECD GIR XML — jurisdictional ETR and top-up tax computation, safe-harbour elections, corporate-structure section, first filings due 30 June 2026, and a worked example"
+    },
+    {
+      "order": 4,
+      "type": "skill",
+      "name": "Build a Transfer Pricing Local File (BEPS Action 13)",
+      "skillId": "cf4c04b7-5abc-4439-a29d-ff03b015235b",
+      "region": "global",
+      "description": "Convert intercompany and benchmarking data into a structured OECD Local File — controlled transactions, functional analysis, method selection and the arm's-length range (Annex II)"
+    },
+    {
+      "order": 5,
+      "type": "skill",
+      "name": "Build a Transfer Pricing Master File (BEPS Action 13)",
+      "skillId": "b1d2c5b2-d9a4-4b4e-9802-d8dfefe9b3b3",
+      "region": "global",
+      "description": "Convert group data into a structured OECD Master File — organisational structure, value drivers, intangibles ownership, intercompany financing and the consolidated position (Annex I)"
+    },
+    {
+      "order": 6,
+      "type": "custom",
+      "title": "Cross-filing reconciliation",
+      "instruction": "Reconcile shared figures and identifiers across every output produced above so the Corporate Tax & Statutory Reporting filings agree with one another (e.g. invoice totals vs. the VAT return, gross pay vs. social-security bases, ledger vs. statutory accounts). Recompute every derived total — never trust a printed figure. Surface any discrepancy to the user before continuing."
+    },
+    {
+      "order": 7,
+      "type": "custom",
+      "title": "Validate & submit",
+      "instruction": "Run each output through its skill's own validation checklist. For each filing, state the submission channel and statutory deadline, list the pre-submission checks the user must perform in the official portal, and confirm with the user before they file."
+    }
+  ]
+}

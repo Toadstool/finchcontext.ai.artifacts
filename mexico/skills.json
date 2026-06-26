@@ -119,6 +119,21 @@
         "generate"
       ],
       "file": "einvoicing/generate-cfdi-retenciones-xml.md"
+    },
+    {
+      "uuid": "34778965-d343-4a8d-9a9d-7db99f7fa555",
+      "name": "Construir el archivo de cuotas IMSS (SUA / IDSE)",
+      "description": "Convert payroll into the Mexican IMSS contribution dataset — integrated daily wage (SBC), employer/worker quotas by branch, plus bimonthly RCV and INFONAVIT — for SUA determination",
+      "tags": [
+        "mexico",
+        "imss",
+        "sua",
+        "idse",
+        "social-security",
+        "cuotas",
+        "build"
+      ],
+      "file": "payroll/build-imss-sua-idse.md"
     }
   ]
 }

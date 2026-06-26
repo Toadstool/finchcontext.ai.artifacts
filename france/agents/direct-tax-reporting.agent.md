@@ -1,10 +1,10 @@
 # Agent: France Corporate Tax & Statutory Reporting Agent
 
-Complex, multi-step Corporate Tax & Statutory Reporting process for France: the annual close — corporate/income-tax returns and withholding, plus statutory financial statements, disclosures and statistics filings. Orchestrates 3 skills end to end with intake, cross-filing reconciliation and submission gates.
+Complex, multi-step Corporate Tax & Statutory Reporting process for France: the annual close — corporate/income-tax returns and withholding, plus statutory financial statements, disclosures and statistics filings. Orchestrates 4 skills end to end with intake, cross-filing reconciliation and submission gates.
 
 **Region:** France  
 **Process:** Corporate Tax & Statutory Reporting  
-**Skill steps:** 3  
+**Skill steps:** 4  
 **Agent ID:** `a5ea6c92-8603-5906-bdaf-21eda491188e`
 
 ---
@@ -15,7 +15,7 @@ Complex, multi-step Corporate Tax & Statutory Reporting process for France: the 
 
 **Type:** Custom
 
-Collect the source data for the France Corporate Tax & Statutory Reporting cycle (PDFs, CSVs, ledger/payroll exports, JSON). Confirm the legal entity, identifiers (tax / registration numbers) and the period in scope, then confirm which of these outputs are required this cycle: Générer la liasse fiscale (EDI-TDFC); Build the French Financial Transaction Tax (TTF) Declaration; Élaborer un plan d’optimisation fiscale (JSON).
+Collect the source data for the France Corporate Tax & Statutory Reporting cycle (PDFs, CSVs, ledger/payroll exports, JSON). Confirm the legal entity, identifiers (tax / registration numbers) and the period in scope, then confirm which of these outputs are required this cycle: Générer la liasse fiscale (EDI-TDFC); Build the French Financial Transaction Tax (TTF) Declaration; Élaborer un plan d’optimisation fiscale (JSON); Générer la déclaration DAS2 (honoraires).
 
 > **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
 
@@ -57,7 +57,19 @@ Convertit le profil de revenus et de patrimoine d’un contribuable français en
 
 ---
 
-### Step 5: Cross-filing reconciliation
+### Step 5: Générer la déclaration DAS2 (honoraires)
+
+**Type:** Skill  
+**Region:** france  
+**Skill ID:** `bb1904f8-7d1a-4d1f-9d55-f22520a4d953`
+
+Convert fees and commissions paid to third parties into the French DAS2 declaration — per-beneficiary identity and amounts by nature — filed through the DSN / TD bilateral channel to the DGFiP
+
+> **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
+
+---
+
+### Step 6: Cross-filing reconciliation
 
 **Type:** Custom
 
@@ -67,7 +79,7 @@ Reconcile shared figures and identifiers across every output produced above so t
 
 ---
 
-### Step 6: Validate & submit
+### Step 7: Validate & submit
 
 **Type:** Custom
 

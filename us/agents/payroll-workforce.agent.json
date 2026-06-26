@@ -5,17 +5,25 @@
   "region": "us",
   "process": "payroll-workforce",
   "name": "United States Payroll & Workforce Compliance Agent",
-  "description": "Complex, multi-step Payroll & Workforce Compliance process for United States: the pay-cycle close — payroll tax returns, social-security / pension contributions and year-end wage statements. Orchestrates 6 skills end to end with intake, cross-filing reconciliation and submission gates.",
-  "skillStepCount": 6,
+  "description": "Complex, multi-step Payroll & Workforce Compliance process for United States: the pay-cycle close — payroll tax returns, social-security / pension contributions and year-end wage statements. Orchestrates 7 skills end to end with intake, cross-filing reconciliation and submission gates.",
+  "skillStepCount": 7,
   "steps": [
     {
       "order": 1,
       "type": "custom",
       "title": "Intake & scope",
-      "instruction": "Collect the source data for the United States Payroll & Workforce Compliance cycle (PDFs, CSVs, ledger/payroll exports, JSON). Confirm the legal entity, identifiers (tax / registration numbers) and the period in scope, then confirm which of these outputs are required this cycle: Build IRS Form 940 E-File (94x MeF XML); Build IRS Form 941 E-File (94x MeF XML); Build IRS Form 943/944/945 E-File (94x MeF XML); Build State SUI/SUTA Wage File (ICESA Fixed-Width); Build SSA W-2 EFW2 File (Publication 42-007); File New-Hire Report."
+      "instruction": "Collect the source data for the United States Payroll & Workforce Compliance cycle (PDFs, CSVs, ledger/payroll exports, JSON). Confirm the legal entity, identifiers (tax / registration numbers) and the period in scope, then confirm which of these outputs are required this cycle: Build Form 5500 / 5500-SF E-File (EFAST2 XML); Build IRS Form 940 E-File (94x MeF XML); Build IRS Form 941 E-File (94x MeF XML); Build IRS Form 943/944/945 E-File (94x MeF XML); Build State SUI/SUTA Wage File (ICESA Fixed-Width); Build SSA W-2 EFW2 File (Publication 42-007); File New-Hire Report."
     },
     {
       "order": 2,
+      "type": "skill",
+      "name": "Build Form 5500 / 5500-SF E-File (EFAST2 XML)",
+      "skillId": "b034364d-1480-4ff1-8a5a-deaf87046256",
+      "region": "us",
+      "description": "Convert employee-benefit-plan data into a Form 5500 / 5500-SF EFAST2 filing — plan and sponsor identity, participant counts and the financial schedules — for EFAST2 submission"
+    },
+    {
+      "order": 3,
       "type": "skill",
       "name": "Build IRS Form 940 E-File (94x MeF XML)",
       "skillId": "f2e058b9-ba2a-41a0-8d4c-5530a048cc12",
@@ -23,7 +31,7 @@
       "description": "Convert annual FUTA wage data into a Form 940 (Employer's Annual Federal Unemployment Tax Return) 94x MeF XML — $7,000 wage base, 6.0% rate with 5.4% credit (net 0.6%), Schedule A multi-state and credit-reduction states, deposit threshold, deadlines, and a worked example"
     },
     {
-      "order": 3,
+      "order": 4,
       "type": "skill",
       "name": "Build IRS Form 941 E-File (94x MeF XML)",
       "skillId": "092cd98d-20fe-49ff-9385-6962990075d6",
@@ -31,7 +39,7 @@
       "description": "Convert a quarter's payroll figures into a Form 941 (Employer's Quarterly Federal Tax Return) 94x MeF XML — line mapping, Social Security 12.4% / Medicare 2.9% / Additional Medicare 0.9%, deposit reconciliation, Schedule B vs Line 16, signature options, deadlines, and a worked example"
     },
     {
-      "order": 4,
+      "order": 5,
       "type": "skill",
       "name": "Build IRS Form 943/944/945 E-File (94x MeF XML)",
       "skillId": "5c2168d5-478c-469d-8a0d-bf3467dbc644",
@@ -39,7 +47,7 @@
       "description": "Convert annual payroll or nonpayroll-withholding figures into a Form 943 (agricultural), 944 (small-employer annual), or 945 (nonpayroll/backup withholding) 94x MeF XML — form selection, SS/Medicare for 943/944, income-tax + backup withholding for 945, deposit reconciliation, 943-A/945-A liability schedules, deadlines, and a worked 945 example"
     },
     {
-      "order": 5,
+      "order": 6,
       "type": "skill",
       "name": "Build State SUI/SUTA Wage File (ICESA Fixed-Width)",
       "skillId": "b17ad3c3-a571-4148-ae54-632e342629c7",
@@ -47,7 +55,7 @@
       "description": "Convert quarterly per-employee payroll into a state unemployment-insurance wage-detail file in the ICESA fixed-width layout — A/B/E/S/T/F record sequence, state account number, taxable-wage-base capping and excess wages, cents formatting, reconciliation, and a worked example (state-specific — confirm the target state's spec)"
     },
     {
-      "order": 6,
+      "order": 7,
       "type": "skill",
       "name": "Build SSA W-2 EFW2 File (Publication 42-007)",
       "skillId": "a3e9b7c1-2d4f-4e6a-8b1c-9f0d3a5e7c28",
@@ -55,7 +63,7 @@
       "description": "Convert annual payroll data into the EFW2 512-byte fixed-width file for SSA Business Services Online — record sequence (RA/RE/RW/RO/RS/RT/RU/RF), key W-2 box mapping, cents-formatting and reconciliation rules, deadlines, and a worked example"
     },
     {
-      "order": 7,
+      "order": 8,
       "type": "skill",
       "name": "File New-Hire Report",
       "skillId": "7acf13f5-a6a9-4683-9078-00096a722197",
@@ -63,13 +71,13 @@
       "description": "Convert a newly hired or rehired employee's W-4 dataset into a state new-hire report (CSV or fixed-width) submitted to the state workforce/new-hire reporting agency and forwarded to the National Directory of New Hires, satisfying the federal mandate to report within ~20 days of hire, with a worked example."
     },
     {
-      "order": 8,
+      "order": 9,
       "type": "custom",
       "title": "Cross-filing reconciliation",
       "instruction": "Reconcile shared figures and identifiers across every output produced above so the Payroll & Workforce Compliance filings agree with one another (e.g. invoice totals vs. the VAT return, gross pay vs. social-security bases, ledger vs. statutory accounts). Recompute every derived total — never trust a printed figure. Surface any discrepancy to the user before continuing."
     },
     {
-      "order": 9,
+      "order": 10,
       "type": "custom",
       "title": "Validate & submit",
       "instruction": "Run each output through its skill's own validation checklist. For each filing, state the submission channel and statutory deadline, list the pre-submission checks the user must perform in the official portal, and confirm with the user before they file."

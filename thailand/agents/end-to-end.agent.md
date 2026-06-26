@@ -1,11 +1,11 @@
 # Agent: Thailand End-to-End Compliance Agent
 
-Complex, multi-step End-to-End Compliance process for Thailand: the whole-of-entity compliance calendar — every mandated filing the market requires, run as one coordinated, cross-checked process. Orchestrates 3 skills end to end with intake, cross-filing reconciliation and submission gates.
+Complex, multi-step End-to-End Compliance process for Thailand: the whole-of-entity compliance calendar — every mandated filing the market requires, run as one coordinated, cross-checked process. Orchestrates 5 skills end to end with intake, cross-filing reconciliation and submission gates.
 
-**Region:** Thailand  
+**Region:** thailand  
 **Process:** End-to-End Compliance  
-**Skill steps:** 3  
-**Agent ID:** `9d0cde96-dd8a-4555-a5ef-e8bf36b9c54a`
+**Skill steps:** 5  
+**Agent ID:** `3543555b-d104-58df-a6ce-ddccf4b5e584`
 
 ---
 
@@ -15,31 +15,31 @@ Complex, multi-step End-to-End Compliance process for Thailand: the whole-of-ent
 
 **Type:** Custom
 
-Collect the source data for the Thailand End-to-End Compliance cycle (PDFs, CSVs, ledger/payroll exports, JSON). Confirm the legal entity, identifiers (tax / registration numbers) and the period in scope, then confirm which of these outputs are required this cycle: Build the Thai VAT Return (P.P.30); Build the Thai Payroll Withholding Return (P.N.D.1); Build a Thailand Personal Tax-Optimization Plan (JSON).
+Collect the source data for the Thailand End-to-End Compliance cycle (PDFs, CSVs, ledger/payroll exports, JSON). Confirm the legal entity, identifiers (tax / registration numbers) and the period in scope, then confirm which of these outputs are required this cycle: Build the Thai Payroll Withholding Return (P.N.D.1); Build the Social Security Fund (SSO) Contribution File; Build a Thailand Personal Tax-Optimization Plan (JSON); Build the Withholding Returns P.N.D.3 / P.N.D.53; Build the Thai VAT Return (P.P.30).
 
 > **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
 
 ---
 
-### Step 2: Build the Thai VAT Return (P.P.30)
-
-**Type:** Skill  
-**Region:** thailand  
-**Skill ID:** `271bfa1e-11bc-44ec-bffc-2ba69bc177d2`
-
-Convert the monthly sales and purchase tax reports into the Thai P.P.30 (ภ.พ.30) dataset for Revenue Department e-Filing — output vs input tax at 7%, zero-rated vs exempt, P.P.36 self-assessment and excess-credit carry-forward
-
-> **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
-
----
-
-### Step 3: Build the Thai Payroll Withholding Return (P.N.D.1)
+### Step 2: Build the Thai Payroll Withholding Return (P.N.D.1)
 
 **Type:** Skill  
 **Region:** thailand  
 **Skill ID:** `e0416b00-082c-4df8-868b-5b29bbcc85f4`
 
 Convert monthly payroll into the Thai P.N.D.1 withholding return — PIT withheld on the projected-annual method, Social Security 5%/5% to the ceiling, and the remittance total for Revenue Department e-Filing
+
+> **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
+
+---
+
+### Step 3: Build the Social Security Fund (SSO) Contribution File
+
+**Type:** Skill  
+**Region:** thailand  
+**Skill ID:** `6ffbde6f-6a65-4431-9d7c-d8fdf0210286`
+
+Convert payroll into the Thai SSO monthly contribution return (ส.ป.ส.1-10) — capped wages and the 5% employee/employer contributions — for the SSO e-Service
 
 > **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
 
@@ -57,17 +57,41 @@ Convert a Thailand taxpayer's income and asset profile into a prioritized tax-op
 
 ---
 
-### Step 5: Cross-filing reconciliation
+### Step 5: Build the Withholding Returns P.N.D.3 / P.N.D.53
 
-**Type:** Custom
+**Type:** Skill  
+**Region:** thailand  
+**Skill ID:** `77debaa2-5795-4365-a428-33eea1770721`
 
-Reconcile shared figures and identifiers across every output produced above so the End-to-End Compliance filings agree with one another (e.g. invoice totals vs. the VAT return, ledger vs. statutory accounts). Recompute every derived total — never trust a printed figure. Surface any discrepancy to the user before continuing.
+Convert payments to suppliers into the Thai P.N.D.3 (individuals) and P.N.D.53 (juristic persons) withholding returns — payee, income type, rate and tax withheld — for RD e-Filing
 
 > **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
 
 ---
 
-### Step 6: Validate & submit
+### Step 6: Build the Thai VAT Return (P.P.30)
+
+**Type:** Skill  
+**Region:** thailand  
+**Skill ID:** `271bfa1e-11bc-44ec-bffc-2ba69bc177d2`
+
+Convert the monthly sales and purchase tax reports into the Thai P.P.30 (ภ.พ.30) dataset for Revenue Department e-Filing — output vs input tax at 7%, zero-rated vs exempt, P.P.36 self-assessment and excess-credit carry-forward
+
+> **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
+
+---
+
+### Step 7: Cross-filing reconciliation
+
+**Type:** Custom
+
+Reconcile shared figures and identifiers across every output produced above so the End-to-End Compliance filings agree with one another (e.g. invoice totals vs. the VAT return, gross pay vs. social-security bases, ledger vs. statutory accounts). Recompute every derived total — never trust a printed figure. Surface any discrepancy to the user before continuing.
+
+> **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
+
+---
+
+### Step 8: Validate & submit
 
 **Type:** Custom
 

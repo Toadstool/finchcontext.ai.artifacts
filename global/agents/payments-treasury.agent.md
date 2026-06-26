@@ -1,10 +1,10 @@
 # Agent: Global Payments & Treasury Agent
 
-Complex, multi-step Payments & Treasury process for Global: treasury disbursement — building bank-ready payment and collection files in the market's clearing formats. Orchestrates 4 skills end to end with intake, cross-filing reconciliation and submission gates.
+Complex, multi-step Payments & Treasury process for Global: treasury disbursement — building bank-ready payment and collection files in the market's clearing formats. Orchestrates 6 skills end to end with intake, cross-filing reconciliation and submission gates.
 
 **Region:** Global  
 **Process:** Payments & Treasury  
-**Skill steps:** 4  
+**Skill steps:** 6  
 **Agent ID:** `a499c334-d5f2-52c1-a448-00732ac054b9`
 
 ---
@@ -15,7 +15,7 @@ Complex, multi-step Payments & Treasury process for Global: treasury disbursemen
 
 **Type:** Custom
 
-Collect the source data for the Global Payments & Treasury cycle (PDFs, CSVs, ledger/payroll exports, JSON). Confirm the legal entity, identifiers (tax / registration numbers) and the period in scope, then confirm which of these outputs are required this cycle: Parse a camt.053 Bank Statement into Reconciliation Data; Parse an MT940 Statement into Reconciliation Data; Build an ISO 20022 pain.001 Credit Transfer XML; Build a SEPA Direct Debit pain.008 XML.
+Collect the source data for the Global Payments & Treasury cycle (PDFs, CSVs, ledger/payroll exports, JSON). Confirm the legal entity, identifiers (tax / registration numbers) and the period in scope, then confirm which of these outputs are required this cycle: Parse a camt.053 Bank Statement into Reconciliation Data; Parse a camt.054 Debit/Credit Notification; Parse an MT940 Statement into Reconciliation Data; Build an ISO 20022 pain.001 Credit Transfer XML; Build a SEPA Direct Debit pain.008 XML; Parse a pain.002 Payment Status Report.
 
 > **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
 
@@ -33,7 +33,19 @@ Parse an ISO 20022 camt.053 end-of-day statement into postable cash-application 
 
 ---
 
-### Step 3: Parse an MT940 Statement into Reconciliation Data
+### Step 3: Parse a camt.054 Debit/Credit Notification
+
+**Type:** Skill  
+**Region:** global  
+**Skill ID:** `97a2a788-da21-4f00-89dd-ca01943f51de`
+
+Convert an ISO 20022 camt.054 into structured notification data — each debit/credit entry with amounts, dates, references and remittance — to break a batch booking into its transactions
+
+> **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
+
+---
+
+### Step 4: Parse an MT940 Statement into Reconciliation Data
 
 **Type:** Skill  
 **Region:** global  
@@ -45,7 +57,7 @@ Parse a SWIFT MT940 customer statement into structured reconciliation data — :
 
 ---
 
-### Step 4: Build an ISO 20022 pain.001 Credit Transfer XML
+### Step 5: Build an ISO 20022 pain.001 Credit Transfer XML
 
 **Type:** Skill  
 **Region:** global  
@@ -57,7 +69,7 @@ Convert a payment batch into a pain.001.001.09 customer credit transfer initiati
 
 ---
 
-### Step 5: Build a SEPA Direct Debit pain.008 XML
+### Step 6: Build a SEPA Direct Debit pain.008 XML
 
 **Type:** Skill  
 **Region:** global  
@@ -69,7 +81,19 @@ Convert collection instructions into a pain.008 SEPA direct debit XML — credit
 
 ---
 
-### Step 6: Cross-filing reconciliation
+### Step 7: Parse a pain.002 Payment Status Report
+
+**Type:** Skill  
+**Region:** global  
+**Skill ID:** `2899c26a-8964-443b-9a71-b525dd399230`
+
+Convert an ISO 20022 pain.002 into structured payment-status data — group/payment/transaction status and ISO reason codes — to match accepted vs rejected items against the original pain.001/pain.008
+
+> **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
+
+---
+
+### Step 8: Cross-filing reconciliation
 
 **Type:** Custom
 
@@ -79,7 +103,7 @@ Reconcile shared figures and identifiers across every output produced above so t
 
 ---
 
-### Step 7: Validate & submit
+### Step 9: Validate & submit
 
 **Type:** Custom
 

@@ -2,6 +2,16 @@
   "region": "global",
   "agents": [
     {
+      "uuid": "7d6238eb-c36d-5b03-aa9a-e45b476dda74",
+      "process": "direct-tax-reporting",
+      "name": "Global Corporate Tax & Statutory Reporting Agent",
+      "description": "Complex, multi-step Corporate Tax & Statutory Reporting process for Global: the annual close — corporate/income-tax returns and withholding, plus statutory financial statements, disclosures and statistics filings. Orchestrates 4 skills end to end with intake, cross-filing reconciliation and submission gates.",
+      "skillStepCount": 4,
+      "stepCount": 7,
+      "file": "agents/direct-tax-reporting.agent.json",
+      "doc": "agents/direct-tax-reporting.agent.md"
+    },
+    {
       "uuid": "0fcda8dd-9c15-594c-929a-3464b6f1ee94",
       "process": "audit",
       "name": "Global Audit & Assurance Agent",
@@ -15,9 +25,9 @@
       "uuid": "a499c334-d5f2-52c1-a448-00732ac054b9",
       "process": "payments-treasury",
       "name": "Global Payments & Treasury Agent",
-      "description": "Complex, multi-step Payments & Treasury process for Global: treasury disbursement — building bank-ready payment and collection files in the market's clearing formats. Orchestrates 4 skills end to end with intake, cross-filing reconciliation and submission gates.",
-      "skillStepCount": 4,
-      "stepCount": 7,
+      "description": "Complex, multi-step Payments & Treasury process for Global: treasury disbursement — building bank-ready payment and collection files in the market's clearing formats. Orchestrates 6 skills end to end with intake, cross-filing reconciliation and submission gates.",
+      "skillStepCount": 6,
+      "stepCount": 9,
       "file": "agents/payments-treasury.agent.json",
       "doc": "agents/payments-treasury.agent.md"
     }

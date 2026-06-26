@@ -2,14 +2,14 @@
   "region": "ireland",
   "agents": [
     {
-      "uuid": "db5432dc-2af5-4a2c-91b0-5d57a17254bc",
-      "process": "end-to-end",
-      "name": "Ireland End-to-End Compliance Agent",
-      "description": "Complex, multi-step End-to-End Compliance process for Ireland: the whole-of-entity compliance calendar — every mandated filing the market requires, run as one coordinated, cross-checked process. Orchestrates 3 skills end to end with intake, cross-filing reconciliation and submission gates.",
+      "uuid": "fe5e085c-735b-5083-a87c-a5ca53a34ca7",
+      "process": "indirect-tax",
+      "name": "Ireland Indirect Tax & E-Invoicing Agent",
+      "description": "Complex, multi-step Indirect Tax & E-Invoicing process for Ireland: the recurring indirect-tax cycle — issue/convert structured e-invoices, build the VAT/sales-tax return and control statements, and file the related customs / trade-statistics declarations. Orchestrates 3 skills end to end with intake, cross-filing reconciliation and submission gates.",
       "skillStepCount": 3,
       "stepCount": 6,
-      "file": "agents/end-to-end.agent.json",
-      "doc": "agents/end-to-end.agent.md"
+      "file": "agents/indirect-tax.agent.json",
+      "doc": "agents/indirect-tax.agent.md"
     }
   ]
 }
