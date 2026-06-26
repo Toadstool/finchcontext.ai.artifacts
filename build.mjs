@@ -14,9 +14,10 @@ const TODAY = new Date().toISOString().slice(0, 10);
 const PREMIUM_PATH = "validate";
 
 // Regions that map to a selectable market in the web app. Mirrors ALL_REGIONS
-// (minus the cross-border "global") in the finchcontext.web repo; keep in sync.
-// The market is the region slug itself.
+// (including the cross-border "global") in the finchcontext.web repo; keep in
+// sync. The market is the region slug itself.
 const APP_MARKET_REGIONS = new Set([
+  "global",
   "poland", "us", "uk", "germany", "france", "japan", "uae", "czech", "slovakia",
   "hungary", "india", "brazil", "mexico", "italy", "spain", "china", "korea",
   "indonesia", "saudi-arabia", "turkey", "australia", "canada", "argentina",
@@ -25,11 +26,12 @@ const APP_MARKET_REGIONS = new Set([
   "ireland", "thailand", "norway", "israel",
 ]);
 
-// The web-app URL prefix for a region: /en-<region>, or "" when the region has
-// no single market (global / unknown). Skill pages link into the app in English
-// (the app reads the market from this prefix — see parseLocaleRegion /
+// The web-app URL prefix for a region: /en-<region>, or "" when the region maps
+// to no selectable market (an unknown slug). Skill pages link into the app in
+// English (the app reads the market from this prefix — see parseLocaleRegion /
 // resolveRegionOnLoad in finchcontext.web), so the user lands on the English UI
-// with the right market already selected.
+// with the right market already selected. "global" is a selectable market too
+// (/en-global → the cross-border library), so global skill pages carry it.
 function appPrefix(region) {
   return APP_MARKET_REGIONS.has(region) ? `/en-${region}` : "";
 }
