@@ -279,8 +279,53 @@ const ENDTOEND = {
 // are workflows, not a partition.
 const REGION_OVERRIDES = {
   us: {
-    replaces: ["risk-compliance-legal"],
+    // The default tax+reporting bundle (14 skills, four unrelated owners) is too
+    // coarse — split it the way the legal library is split, into role-aligned agents.
+    replaces: ["risk-compliance-legal", "direct-tax-reporting"],
     agents: [
+      {
+        key: "federal-business-income-tax",
+        title: "Federal Business Income Tax",
+        blurb:
+          "the annual entity-return cycle — partnership and corporate income-tax " +
+          "e-files (1065, 1120, 1120-S) built from the books and reconciled to the " +
+          "trial balance",
+        files: [
+          "business-tax/build-1065-mef-xml.md",
+          "business-tax/build-1120-mef-xml.md",
+          "business-tax/build-1120s-mef-xml.md",
+        ],
+      },
+      {
+        key: "information-returns-withholding",
+        title: "Information Returns & Withholding",
+        blurb:
+          "the January information-return run — 1099 and 1042-S e-files, state CF/SF, " +
+          "corrections, bulk TIN matching and IRIS TCC onboarding, all reconciled to " +
+          "the ledger's vendor and payment totals",
+        files: [
+          "information-returns/build-iris-tcc-application-worksheet.md",
+          "information-returns/build-bulk-tin-matching-request.md",
+          "information-returns/build-1099-iris-csv.md",
+          "information-returns/build-cfsf-state-1099-csv.md",
+          "information-returns/correct-1099-iris-csv.md",
+          "information-returns/migrate-publication-1220-to-iris-csv.md",
+          "information-returns/build-1042-s-iris.md",
+          "information-returns/build-1042-s-xml.md",
+        ],
+      },
+      {
+        key: "statutory-securities-reporting",
+        title: "Statutory & Securities Reporting",
+        blurb:
+          "the regulated-filer reporting cycle — NAIC statutory annual statement, " +
+          "ACORD P&C data message and SEC EDGAR inline XBRL",
+        files: [
+          "insurance/build-naic-annual-statement.md",
+          "insurance/build-acord-xml.md",
+          "sec/build-edgar-ixbrl.md",
+        ],
+      },
       {
         key: "risk-compliance",
         title: "Risk & Compliance",
@@ -395,6 +440,75 @@ const REGION_OVERRIDES = {
           "data-protection/build-consumer-rights-request-log.md",
           "legal-disputes/build-rfi-response-tracker.md",
           "legal-disputes/build-subpoena-response-index.md",
+        ],
+      },
+    ],
+  },
+  // Global: the default tax+reporting bundle mixes two unrelated cycles —
+  // international corporate income tax (transfer pricing + Pillar Two) and the
+  // CRS automatic exchange of financial-account information. Split out a dedicated
+  // BEPS documentation agent; CRS is left as a standalone skill until enough AEOI
+  // companions (FATCA 8966, DAC2) exist to stand up an information-exchange agent.
+  global: {
+    replaces: ["direct-tax-reporting"],
+    agents: [
+      {
+        key: "transfer-pricing",
+        title: "Transfer Pricing & BEPS Documentation",
+        blurb:
+          "the annual transfer-pricing file — the BEPS Action 13 Master File and " +
+          "Local File and the Pillar Two GloBE figures they feed, reconciled so the " +
+          "arm's-length results tie across all three tiers",
+        files: [
+          "transfer-pricing/build-tp-master-file.md",
+          "transfer-pricing/build-tp-local-file.md",
+          "tax/build-pillar2-globe-information-return.md",
+        ],
+      },
+    ],
+  },
+  // UK & Germany: add a cross-domain Annual Statutory Close *workflow* agent on top
+  // of the default partition agents (replaces nothing). Its whole reason to exist is
+  // the year-end tie-out that the per-domain agents cannot express — payroll year-end
+  // -> statutory accounts -> the income/trade-tax return, reconciled and co-filed.
+  uk: {
+    replaces: [],
+    agents: [
+      {
+        key: "annual-statutory-close",
+        title: "Annual Statutory Close",
+        blurb:
+          "the UK year-end close — PAYE year-end (final FPS, EPS) and P11D benefits, " +
+          "the iXBRL statutory accounts, the CT600 corporation-tax return built from " +
+          "those accounts, and the Companies House accounts and confirmation statement, " +
+          "all reconciled to one set of figures",
+        files: [
+          "paye-rti/build-rti-fps-xml.md",
+          "paye-rti/build-rti-eps-xml.md",
+          "paye-rti/build-p11d-expenses-benefits.md",
+          "companies-house/file-companies-house-ixbrl-accounts.md",
+          "corporation-tax/generate-ct600-and-ixbrl-accounts.md",
+          "companies-house/file-companies-house-confirmation-statement.md",
+        ],
+      },
+    ],
+  },
+  germany: {
+    replaces: [],
+    agents: [
+      {
+        key: "annual-statutory-close",
+        title: "Annual Statutory Close",
+        blurb:
+          "the German Jahresabschluss close — the Lohnsteuer-Anmeldung wage-tax leg, " +
+          "the E-Bilanz tax balance sheet, the Gewerbesteuer trade-tax return computed " +
+          "from it, and the Bundesanzeiger publication of the statutory accounts, all " +
+          "reconciled to one set of figures",
+        files: [
+          "payroll/generate-lohnsteuer-anmeldung-xml.md",
+          "financial-statements/generate-e-bilanz-xbrl.md",
+          "tax/build-gewerbesteuer-xml.md",
+          "financial-statements/generate-bundesanzeiger-offenlegung-xbrl.md",
         ],
       },
     ],

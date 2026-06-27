@@ -2,16 +2,6 @@
   "region": "global",
   "agents": [
     {
-      "uuid": "7d6238eb-c36d-5b03-aa9a-e45b476dda74",
-      "process": "direct-tax-reporting",
-      "name": "Global Corporate Tax & Statutory Reporting Agent",
-      "description": "Complex, multi-step Corporate Tax & Statutory Reporting process for Global: the annual close — corporate/income-tax returns and withholding, plus statutory financial statements, disclosures and statistics filings. Orchestrates 4 skills end to end with intake, cross-filing reconciliation and submission gates.",
-      "skillStepCount": 4,
-      "stepCount": 7,
-      "file": "agents/direct-tax-reporting.agent.json",
-      "doc": "agents/direct-tax-reporting.agent.md"
-    },
-    {
       "uuid": "0fcda8dd-9c15-594c-929a-3464b6f1ee94",
       "process": "audit",
       "name": "Global Audit & Assurance Agent",
@@ -30,6 +20,16 @@
       "stepCount": 9,
       "file": "agents/payments-treasury.agent.json",
       "doc": "agents/payments-treasury.agent.md"
+    },
+    {
+      "uuid": "1188e9d0-9d68-52a0-9ec0-f2af533ad7a4",
+      "process": "transfer-pricing",
+      "name": "Global Transfer Pricing & BEPS Documentation Agent",
+      "description": "Complex, multi-step Transfer Pricing & BEPS Documentation process for Global: the annual transfer-pricing file — the BEPS Action 13 Master File and Local File and the Pillar Two GloBE figures they feed, reconciled so the arm's-length results tie across all three tiers. Orchestrates 3 skills end to end with intake, cross-filing reconciliation and submission gates.",
+      "skillStepCount": 3,
+      "stepCount": 6,
+      "file": "agents/transfer-pricing.agent.json",
+      "doc": "agents/transfer-pricing.agent.md"
     }
   ]
 }

@@ -12,16 +12,6 @@
       "doc": "agents/payroll-workforce.agent.md"
     },
     {
-      "uuid": "c40ae0f4-f027-5e97-85e7-243b64619a69",
-      "process": "direct-tax-reporting",
-      "name": "United States Corporate Tax & Statutory Reporting Agent",
-      "description": "Complex, multi-step Corporate Tax & Statutory Reporting process for United States: the annual close — corporate/income-tax returns and withholding, plus statutory financial statements, disclosures and statistics filings. Orchestrates 14 skills end to end with intake, cross-filing reconciliation and submission gates.",
-      "skillStepCount": 14,
-      "stepCount": 17,
-      "file": "agents/direct-tax-reporting.agent.json",
-      "doc": "agents/direct-tax-reporting.agent.md"
-    },
-    {
       "uuid": "f532b410-2fe0-5ddb-85bb-1438e170ffed",
       "process": "audit",
       "name": "United States Audit & Assurance Agent",
@@ -40,6 +30,36 @@
       "stepCount": 9,
       "file": "agents/healthcare.agent.json",
       "doc": "agents/healthcare.agent.md"
+    },
+    {
+      "uuid": "d86a6c6d-ba81-507d-a720-753340effe35",
+      "process": "federal-business-income-tax",
+      "name": "United States Federal Business Income Tax Agent",
+      "description": "Complex, multi-step Federal Business Income Tax process for United States: the annual entity-return cycle — partnership and corporate income-tax e-files (1065, 1120, 1120-S) built from the books and reconciled to the trial balance. Orchestrates 3 skills end to end with intake, cross-filing reconciliation and submission gates.",
+      "skillStepCount": 3,
+      "stepCount": 6,
+      "file": "agents/federal-business-income-tax.agent.json",
+      "doc": "agents/federal-business-income-tax.agent.md"
+    },
+    {
+      "uuid": "cfd3246d-6243-542f-af0c-496a1cdf7174",
+      "process": "information-returns-withholding",
+      "name": "United States Information Returns & Withholding Agent",
+      "description": "Complex, multi-step Information Returns & Withholding process for United States: the January information-return run — 1099 and 1042-S e-files, state CF/SF, corrections, bulk TIN matching and IRIS TCC onboarding, all reconciled to the ledger's vendor and payment totals. Orchestrates 8 skills end to end with intake, cross-filing reconciliation and submission gates.",
+      "skillStepCount": 8,
+      "stepCount": 11,
+      "file": "agents/information-returns-withholding.agent.json",
+      "doc": "agents/information-returns-withholding.agent.md"
+    },
+    {
+      "uuid": "db6b75da-a104-5837-bac3-dccbee71a670",
+      "process": "statutory-securities-reporting",
+      "name": "United States Statutory & Securities Reporting Agent",
+      "description": "Complex, multi-step Statutory & Securities Reporting process for United States: the regulated-filer reporting cycle — NAIC statutory annual statement, ACORD P&C data message and SEC EDGAR inline XBRL. Orchestrates 3 skills end to end with intake, cross-filing reconciliation and submission gates.",
+      "skillStepCount": 3,
+      "stepCount": 6,
+      "file": "agents/statutory-securities-reporting.agent.json",
+      "doc": "agents/statutory-securities-reporting.agent.md"
     },
     {
       "uuid": "d1c8d90f-c5d9-5cfe-9c82-83f2f5f63c01",

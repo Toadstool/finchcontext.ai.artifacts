@@ -40,6 +40,16 @@
       "stepCount": 7,
       "file": "agents/risk-compliance-legal.agent.json",
       "doc": "agents/risk-compliance-legal.agent.md"
+    },
+    {
+      "uuid": "d98b9d36-98bb-5bb1-9a9e-c205a37cd4fe",
+      "process": "annual-statutory-close",
+      "name": "Germany Annual Statutory Close Agent",
+      "description": "Complex, multi-step Annual Statutory Close process for Germany: the German Jahresabschluss close — the Lohnsteuer-Anmeldung wage-tax leg, the E-Bilanz tax balance sheet, the Gewerbesteuer trade-tax return computed from it, and the Bundesanzeiger publication of the statutory accounts, all reconciled to one set of figures. Orchestrates 4 skills end to end with intake, cross-filing reconciliation and submission gates.",
+      "skillStepCount": 4,
+      "stepCount": 7,
+      "file": "agents/annual-statutory-close.agent.json",
+      "doc": "agents/annual-statutory-close.agent.md"
     }
   ]
 }

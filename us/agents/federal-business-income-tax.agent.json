@@ -1,0 +1,54 @@
+{
+  "schemaVersion": 1,
+  "generatedBy": "FinchContext Regional Agent Builder",
+  "uuid": "d86a6c6d-ba81-507d-a720-753340effe35",
+  "region": "us",
+  "process": "federal-business-income-tax",
+  "name": "United States Federal Business Income Tax Agent",
+  "description": "Complex, multi-step Federal Business Income Tax process for United States: the annual entity-return cycle — partnership and corporate income-tax e-files (1065, 1120, 1120-S) built from the books and reconciled to the trial balance. Orchestrates 3 skills end to end with intake, cross-filing reconciliation and submission gates.",
+  "skillStepCount": 3,
+  "steps": [
+    {
+      "order": 1,
+      "type": "custom",
+      "title": "Intake & scope",
+      "instruction": "Collect the source data for the United States Federal Business Income Tax cycle (PDFs, CSVs, ledger/payroll exports, JSON). Confirm the legal entity, identifiers (tax / registration numbers) and the period in scope, then confirm which of these outputs are required this cycle: Build IRS Form 1065 E-File (Partnership MeF XML); Build IRS Form 1120 E-File (Business MeF XML); Build IRS Form 1120-S E-File (Business MeF XML)."
+    },
+    {
+      "order": 2,
+      "type": "skill",
+      "name": "Build IRS Form 1065 E-File (Partnership MeF XML)",
+      "skillId": "f0268e47-bed8-4df9-99fc-ba558378c76e",
+      "region": "us",
+      "description": "Convert partnership books and per-partner allocations into a Form 1065 (U.S. Return of Partnership Income) Partnership MeF XML with Schedule K and per-partner Schedule K-1 — distributive-share allocation (ΣK-1 = K), separately-stated items, tax-basis capital accounts, M-1/M-3, BBA representative, deadlines, and a worked example"
+    },
+    {
+      "order": 3,
+      "type": "skill",
+      "name": "Build IRS Form 1120 E-File (Business MeF XML)",
+      "skillId": "fb5b742f-d38b-42fd-80d5-5d8a7f3c4476",
+      "region": "us",
+      "description": "Convert C-corporation financials into a Form 1120 (U.S. Corporation Income Tax Return) Business MeF XML — income/deduction lines, Schedules C/J/K/L/M-1 or M-3, 21% tax computation, balance-sheet and book-to-tax reconciliation, e-file mandate thresholds, deadlines, and a worked example"
+    },
+    {
+      "order": 4,
+      "type": "skill",
+      "name": "Build IRS Form 1120-S E-File (Business MeF XML)",
+      "skillId": "887cf023-d337-45aa-968a-33118ef97437",
+      "region": "us",
+      "description": "Convert an S-corporation's books into Form 1120-S MeF XML — ordinary business income, Schedule K totals and per-shareholder K-1 allocations — for an authorized e-file provider"
+    },
+    {
+      "order": 5,
+      "type": "custom",
+      "title": "Cross-filing reconciliation",
+      "instruction": "Reconcile shared figures and identifiers across every output produced above so the Federal Business Income Tax filings agree with one another (e.g. invoice totals vs. the VAT return, gross pay vs. social-security bases, ledger vs. statutory accounts). Recompute every derived total — never trust a printed figure. Surface any discrepancy to the user before continuing."
+    },
+    {
+      "order": 6,
+      "type": "custom",
+      "title": "Validate & submit",
+      "instruction": "Run each output through its skill's own validation checklist. For each filing, state the submission channel and statutory deadline, list the pre-submission checks the user must perform in the official portal, and confirm with the user before they file."
+    }
+  ]
+}

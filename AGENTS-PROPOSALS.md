@@ -5,12 +5,20 @@
 > real, recurring compliance cycle, **reconcile across their outputs**, and sit at
 > the right altitude for the single role that owns them.
 >
-> Scope: this is a planning document (the agent-side companion to
-> `SKILL-PROPOSALS.md`). It does **not** add or hand-edit agents — the `agents/`
-> tree, `agents.json`, and `AGENTS.md` are build artifacts of `build-agents.mjs`.
-> Each proposal is expressed as a concrete change to that generator's bundling
-> maps (`PROCESSES`, `SLUG_DOMAIN`, `REGION_OVERRIDES`), so it can be applied and
-> regenerated deterministically with `node build-agents.mjs`.
+> Scope: this is the design record for the agent-layer changes (the agent-side
+> companion to `SKILL-PROPOSALS.md`). No agent files are ever hand-edited — the
+> `agents/` tree, `agents.json`, and `AGENTS.md` are build artifacts of
+> `build-agents.mjs`. Each change is expressed as an edit to that generator's
+> bundling maps (`PROCESSES`, `SLUG_DOMAIN`, `REGION_OVERRIDES`) and regenerated
+> deterministically with `node build-agents.mjs`.
+
+> **Status — implemented.** Tiers 1 and the year-end close (§§3.1, 3.2, 4.2) are
+> live in `build-agents.mjs`: the catalogue went from **77 → 81 agents** — the US
+> 14-step bundle became three role-aligned agents, Global gained a dedicated
+> Transfer Pricing & BEPS agent, and the UK and Germany each gained an Annual
+> Statutory Close workflow agent. The TP *archetype generalization* (§4.1) remains
+> forward-looking (it needs the BEPS skills re-foldered). All 3903 structural tests
+> pass after regeneration.
 
 ---
 
@@ -245,74 +253,82 @@ Until then, replicate the §3.2 override per region that has ≥3 BEPS skills (e
 EU, which already ships `build-cbcr-dac4-xml`). Gated on skill foldering, not on new
 skills.
 
-### 4.2 Year-End / Annual Statutory Close (forward-looking, cross-domain)
+### 4.2 Year-End / Annual Statutory Close (implemented — UK & Germany)
 
-The highest-value finance cycle of all — the annual close — is currently **invisible
-to the catalogue** because it spans three domains the partition keeps apart: year-end
-wage statements (`payroll`), the income-tax & withholding annual reconciliations
-(`tax`), and the statutory financial statements (`reporting`). Its entire reason to
-exist is the cross-domain tie-out: total wages on the year-end statements = the
-withholding-return base = the payroll expense in the statutory accounts.
+The highest-value finance cycle of all — the annual close — was **invisible to the
+catalogue** because it spans three domains the partition keeps apart: payroll
+year-end, the income/trade-tax return, and the statutory financial statements. Its
+entire reason to exist is the cross-domain tie-out: payroll cost on the year-end
+returns = the payroll expense in the statutory accounts = the basis the income/trade
+-tax computation starts from.
 
 This is a *workflow* agent (it reuses skills that also belong to their home process
-agents — exactly as the US legal overrides do), so it fits the override mechanism
-rather than the partition. It is listed as **Tier 2, forward-looking** because it is
-only worth generating where a region actually has all three legs:
+agents — exactly as the US legal overrides do), so it is added via the override
+mechanism with `replaces: []` (it sits **on top of** the default partition agents
+rather than replacing them). It is only worth generating where a region actually has
+all three legs already authored, which on inspection of the live library is **UK and
+Germany** — both now ship one:
 
-- a year-end wage statement (e.g. US W-2 EFW2, IE/UK P60-equivalent, IL Form 126),
-- an annual withholding/income-tax reconciliation, and
-- a statutory financial-statement skill.
+| Region | Annual Statutory Close agent (steps) | The tie-out |
+|---|---|---|
+| **UK** (6) | final FPS + EPS + P11D → Companies House iXBRL accounts → CT600 (+ tax accounts) → CS01 confirmation statement | the CT600 is built *from* the iXBRL accounts and co-filed; director pay/benefits tie across PAYE and the accounts |
+| **Germany** (4) | Lohnsteuer-Anmeldung → E-Bilanz (§5b tax balance sheet) → Gewerbesteuer return → Bundesanzeiger publication | the Gewerbesteuer profit ties to the E-Bilanz, which ties to the published Bundesanzeiger accounts |
 
-Today only the deepest regions (us, uk, germany) clear that bar. Recommended next
-step: author the missing year-end legs in those three regions, then add a
-`REGION_OVERRIDES` *Annual Statutory Close* workflow agent per region. Flagged here so
-it is on the roadmap; not proposed for immediate generation.
+The **US was deliberately excluded**: its only filed "statutory accounts" leg is SEC
+iXBRL (public companies only), which now lives in the §3.1 *Statutory & Securities
+Reporting* agent, and its payroll year-end (W-2 + 94x reconciliation) already forms a
+coherent `payroll-workforce` agent — a US close agent would only duplicate those
+without a genuine private-company accounts leg to reconcile against. The pattern
+extends to any other region once it has all three legs (see `SKILL-PROPOSALS.md` for
+the year-end wage-statement and statutory-accounts gaps that would unlock more).
 
 ---
 
-## 5. Agent impact summary
+## 5. Agent impact summary (implemented)
 
 | Change | Before | After |
 |---|---|---|
 | US `direct-tax-reporting` split (3.1) | 1 coarse agent, 14 steps | 3 role-aligned agents (3 / 8 / 3) |
 | Global TP split via override (3.2) | TP buried in a 4-step mixed bundle | dedicated 3-step **Transfer Pricing & BEPS** agent; CRS gap documented |
-| Year-end close archetype (4.2) | annual close invisible | roadmap: 1 cross-domain workflow agent per deep region |
+| UK Annual Statutory Close (4.2) | annual close invisible | +1 cross-domain workflow agent (6 steps) |
+| Germany Annual Statutory Close (4.2) | annual close invisible | +1 cross-domain workflow agent (4 steps) |
 
-Net: **+4 immediately shippable agents** (3 US + 1 global), each clearing all eight
-README criteria, with the catalogue's two coarsest bundles retired. No agent files
-are hand-edited — apply the `build-agents.mjs` map changes above and regenerate.
-
----
-
-## 6. Suggested sequencing
-
-1. **Wave 1 — US split (3.1).** Pure `REGION_OVERRIDES` edit; biggest single
-   altitude win; unlocks the 8-step information-returns agent that is currently
-   buried.
-2. **Wave 2 — Transfer Pricing split (3.2).** One `REGION_OVERRIDES.global` edit;
-   ships a clean 3-step global BEPS agent and documents the CRS/AEOI gap. Promote to
-   the first-class archetype (4.1) once the BEPS skills are foldered as their own slug.
-3. **Wave 3 — Year-end close (4.2).** Author the missing year-end legs (coordinate
-   with `SKILL-PROPOSALS.md`), then add the cross-domain workflow override.
+Net: **+4 agents (77 → 81)**, each clearing all eight README criteria, with the
+catalogue's two coarsest bundles retired. No agent files were hand-edited — the
+`build-agents.mjs` map changes were applied and the catalogue regenerated.
 
 ---
 
-## 7. Before applying — verification checklist
+## 6. Sequencing (status)
 
-- [ ] Re-run `node build-agents.mjs` and confirm every new agent reports ≥3 skill
-      steps (the guard) and that the retired bundles no longer appear.
-- [ ] Confirm each `REGION_OVERRIDES` file path resolves against the live
-      `skills.json` (the generator throws on a missing path).
-- [ ] Confirm the `REGION_OVERRIDES.global` TP entry resolves all three file paths
-      and that removing `direct-tax-reporting` from `global` does not strand a region
-      below 3 (CRS becomes a documented orphan — expected).
-- [ ] Run the structural test suite (`npm test`) — it excludes `agents/` from orphan
-      detection, so regenerated agents should not perturb it.
-- [ ] Spot-check one regenerated `*.agent.md` for the intake → skills → reconcile →
-      validate spine and the confirmation gates.
+1. **Wave 1 — US split (3.1).** ✅ Done — `REGION_OVERRIDES.us` now drops the 14-step
+   bundle and ships the three role-aligned agents, including the 8-step
+   information-returns agent that was buried.
+2. **Wave 2 — Transfer Pricing split (3.2).** ✅ Done — `REGION_OVERRIDES.global`
+   ships the 3-step BEPS agent and leaves CRS as the documented AEOI gap. The
+   first-class archetype (4.1) stays open until the BEPS skills are re-foldered.
+3. **Wave 3 — Year-end close (4.2).** ✅ Done for UK & Germany (the regions whose
+   three legs already exist); extends to more regions as `SKILL-PROPOSALS.md` closes
+   the year-end wage-statement / statutory-accounts gaps.
 
 ---
 
-*Prepared as a review-and-proposal artifact. No agents are added or hand-edited by
-this document; say which waves to apply and the `build-agents.mjs` map changes above
-can be made and the catalogue regenerated to the repository standard.*
+## 7. Verification (done)
+
+- [x] Re-ran `node build-agents.mjs`: 77 → 81 agents; every new agent reports ≥3 skill
+      steps; the retired US and Global `direct-tax-reporting` bundles no longer appear.
+- [x] Every `REGION_OVERRIDES` file path resolves against the live `skills.json`
+      (the generator throws on a missing path; it did not).
+- [x] The `REGION_OVERRIDES.global` TP entry resolves all three file paths; removing
+      `direct-tax-reporting` from `global` strands no region below 3 (CRS is the
+      expected documented orphan).
+- [x] Ran the structural test suite (`npm test`): **3903 tests pass**; the build
+      renders 81 agent pages across 40 regions.
+- [x] Spot-checked the regenerated `*.agent.md` files for the intake → skills →
+      reconcile → validate spine and the confirmation gates.
+
+---
+
+*Design record for the agent-layer changes. The agents themselves are generated by
+`build-agents.mjs`; the §4.1 transfer-pricing archetype generalization remains the
+one open follow-up, gated on re-foldering the BEPS skills under their own slug.*

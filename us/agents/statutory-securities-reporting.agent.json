@@ -1,0 +1,54 @@
+{
+  "schemaVersion": 1,
+  "generatedBy": "FinchContext Regional Agent Builder",
+  "uuid": "db6b75da-a104-5837-bac3-dccbee71a670",
+  "region": "us",
+  "process": "statutory-securities-reporting",
+  "name": "United States Statutory & Securities Reporting Agent",
+  "description": "Complex, multi-step Statutory & Securities Reporting process for United States: the regulated-filer reporting cycle — NAIC statutory annual statement, ACORD P&C data message and SEC EDGAR inline XBRL. Orchestrates 3 skills end to end with intake, cross-filing reconciliation and submission gates.",
+  "skillStepCount": 3,
+  "steps": [
+    {
+      "order": 1,
+      "type": "custom",
+      "title": "Intake & scope",
+      "instruction": "Collect the source data for the United States Statutory & Securities Reporting cycle (PDFs, CSVs, ledger/payroll exports, JSON). Confirm the legal entity, identifiers (tax / registration numbers) and the period in scope, then confirm which of these outputs are required this cycle: Build a NAIC Statutory Annual Statement Dataset; Build an ACORD P&C Data Message (XML); Build SEC EDGAR Inline XBRL (iXBRL)."
+    },
+    {
+      "order": 2,
+      "type": "skill",
+      "name": "Build a NAIC Statutory Annual Statement Dataset",
+      "skillId": "245d8758-e88b-4d8a-978f-820b5e930946",
+      "region": "us",
+      "description": "Convert a US insurer's statutory-basis financials into the NAIC Annual/Quarterly Statement dataset — Assets/Liabilities-Surplus/Statement of Income pages, Schedule T premium allocation, P&C vs Life vs Health blank, balance-sheet and surplus reconciliation, and a worked example"
+    },
+    {
+      "order": 3,
+      "type": "skill",
+      "name": "Build an ACORD P&C Data Message (XML)",
+      "skillId": "fa1f3e69-f420-44af-9247-b769ab46a6e2",
+      "region": "us",
+      "description": "Convert policy or claim (FNOL) data into an ACORD P&C/Surety XML message — SignonRq envelope, ClaimsNotificationAddRq / PolicyAddRq patterns, parties and coverages, ACORD code lists, and a worked example"
+    },
+    {
+      "order": 4,
+      "type": "skill",
+      "name": "Build SEC EDGAR Inline XBRL (iXBRL)",
+      "skillId": "80c967e7-b1d5-4ab4-9991-dc2fae17708e",
+      "region": "us",
+      "description": "Convert financial statements into SEC EDGAR Inline XBRL — facts (nonFraction/nonNumeric), contexts (period + entity CIK), units, dimensions (axis/member), scale/sign/decimals, custom-extension anchoring, calculation footing, and DEI cover data per the EDGAR Filer Manual and the current US-GAAP taxonomy, with a worked example"
+    },
+    {
+      "order": 5,
+      "type": "custom",
+      "title": "Cross-filing reconciliation",
+      "instruction": "Reconcile shared figures and identifiers across every output produced above so the Statutory & Securities Reporting filings agree with one another (e.g. invoice totals vs. the VAT return, gross pay vs. social-security bases, ledger vs. statutory accounts). Recompute every derived total — never trust a printed figure. Surface any discrepancy to the user before continuing."
+    },
+    {
+      "order": 6,
+      "type": "custom",
+      "title": "Validate & submit",
+      "instruction": "Run each output through its skill's own validation checklist. For each filing, state the submission channel and statutory deadline, list the pre-submission checks the user must perform in the official portal, and confirm with the user before they file."
+    }
+  ]
+}
