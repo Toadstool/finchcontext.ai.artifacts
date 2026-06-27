@@ -1,0 +1,94 @@
+{
+  "schemaVersion": 1,
+  "generatedBy": "FinchContext Regional Agent Builder",
+  "uuid": "cfd3246d-6243-542f-af0c-496a1cdf7174",
+  "region": "us",
+  "process": "information-returns-withholding",
+  "name": "United States Information Returns & Withholding Agent",
+  "description": "Complex, multi-step Information Returns & Withholding process for United States: the January information-return run — 1099 and 1042-S e-files, state CF/SF, corrections, bulk TIN matching and IRIS TCC onboarding, all reconciled to the ledger's vendor and payment totals. Orchestrates 8 skills end to end with intake, cross-filing reconciliation and submission gates.",
+  "skillStepCount": 8,
+  "steps": [
+    {
+      "order": 1,
+      "type": "custom",
+      "title": "Intake & scope",
+      "instruction": "Collect the source data for the United States Information Returns & Withholding cycle (PDFs, CSVs, ledger/payroll exports, JSON). Confirm the legal entity, identifiers (tax / registration numbers) and the period in scope, then confirm which of these outputs are required this cycle: Build IRIS Transmitter Control Code (TCC) Application Worksheet; Build IRS Bulk TIN Matching Request File; Build IRS 1099 E-File (IRIS CSV / A2A XML); Build Combined Federal/State Filing (CF/SF) 1099 CSV; Build IRS 1099 Correction (IRIS CSV); Migrate Publication 1220 (FIRE) File to IRIS CSV; Build IRS Form 1042-S E-File (IRIS); Build Form 1042-S E-File XML."
+    },
+    {
+      "order": 2,
+      "type": "skill",
+      "name": "Build IRIS Transmitter Control Code (TCC) Application Worksheet",
+      "skillId": "6b0feb17-6385-444a-961f-259068df2d8a",
+      "region": "us",
+      "description": "Convert a firm's organizational, official, and filing details into a complete IRIS IR-Application-for-TCC worksheet — firm block, roles, transmission method, Responsible Officials and Contacts with their minimums, forms, and the ID.me/e-signature out-of-band steps (a new IRIS TCC is required and a FIRE TCC does not carry over)"
+    },
+    {
+      "order": 3,
+      "type": "skill",
+      "name": "Build IRS Bulk TIN Matching Request File",
+      "skillId": "07c1ee29-fa1c-4628-8c69-97ad08322b9d",
+      "region": "us",
+      "description": "Convert a payee list into an IRS e-Services Bulk TIN Matching request — semicolon-delimited TIN Type/TIN/Name/Account lines (≤100,000 records), TIN normalization, name-to-TIN-kind rules, and interpretation of the response match-indicator codes to catch mismatches before filing 1099s and avoid CP2100/B-notices"
+    },
+    {
+      "order": 4,
+      "type": "skill",
+      "name": "Build IRS 1099 E-File (IRIS CSV / A2A XML)",
+      "skillId": "f1c0a2d4-5b6e-4a3c-9d8f-2e7b1c0a4d59",
+      "region": "us",
+      "description": "Convert payee payment data into an IRIS-ready information-return file for the 1099 series — the IRIS Taxpayer Portal CSV (≤250/file) or A2A XML, the 10-return e-file threshold, issuer/recipient/amount/state field mapping, deadlines, and a worked 1099-NEC example (FIRE/Publication 1220 retires after TY2026)"
+    },
+    {
+      "order": 5,
+      "type": "skill",
+      "name": "Build Combined Federal/State Filing (CF/SF) 1099 CSV",
+      "skillId": "5c1ac2c4-415f-4a19-9566-6880e70beda0",
+      "region": "us",
+      "description": "Map 1099 state income and withholding onto the IRIS CSV state block for the Combined Federal/State Filing program — state code, payer state ID, state income and tax withheld, multi-state splits, and flagging non-participating or direct-filing states so the IRS forwards data to participating states"
+    },
+    {
+      "order": 6,
+      "type": "skill",
+      "name": "Build IRS 1099 Correction (IRIS CSV)",
+      "skillId": "87114723-e5bf-49d0-b11f-8d03488496d5",
+      "region": "us",
+      "description": "Convert a previously filed 1099 and its error into an IRIS corrected-return CSV — classify one-step (Type 1, wrong amount/code) vs two-step (Type 2, wrong TIN/name/payer) corrections, set the corrected indicator, carry forward unchanged identifiers, and emit the void-then-replace pair where the recipient could not be matched (corrections route through IRIS, not FIRE)"
+    },
+    {
+      "order": 7,
+      "type": "skill",
+      "name": "Migrate Publication 1220 (FIRE) File to IRIS CSV",
+      "skillId": "b83de7ff-f060-4c8f-bdfb-64f0a1b83e60",
+      "region": "us",
+      "description": "Convert an existing IRS Publication 1220 fixed-width FIRE file into IRIS Taxpayer Portal CSV files — un-imputing implied-decimal money fields, splitting by A-record Type of Return into one CSV per form, mapping amount codes to numbered boxes, and dropping the T/C/K/F records IRIS no longer uses (FIRE retires after TY2026)"
+    },
+    {
+      "order": 8,
+      "type": "skill",
+      "name": "Build IRS Form 1042-S E-File (IRIS)",
+      "skillId": "549875c5-2c1d-4093-a61d-9bae0feb63a3",
+      "region": "us",
+      "description": "Convert US-source payments to foreign persons into a Form 1042-S IRIS CSV — income code, chapter 3 vs chapter 4 indicators, exemption/status codes, treaty and withholding rates, gross-income and withholding amounts, and Form 1042 reconciliation (1042-S e-filing moves to IRIS as FIRE retires after TY2026)"
+    },
+    {
+      "order": 9,
+      "type": "skill",
+      "name": "Build Form 1042-S E-File XML",
+      "skillId": "12157d32-a518-4f8f-89aa-3899eeeeaa98",
+      "region": "us",
+      "description": "Convert US-source FDAP payments to foreign persons into the IRS Form 1042-S electronic file XML — income and exemption codes, chapter 3 vs chapter 4 withholding, treaty rates, recipient TIN rules, and 1042 reconciliation"
+    },
+    {
+      "order": 10,
+      "type": "custom",
+      "title": "Cross-filing reconciliation",
+      "instruction": "Reconcile shared figures and identifiers across every output produced above so the Information Returns & Withholding filings agree with one another (e.g. invoice totals vs. the VAT return, gross pay vs. social-security bases, ledger vs. statutory accounts). Recompute every derived total — never trust a printed figure. Surface any discrepancy to the user before continuing."
+    },
+    {
+      "order": 11,
+      "type": "custom",
+      "title": "Validate & submit",
+      "instruction": "Run each output through its skill's own validation checklist. For each filing, state the submission channel and statutory deadline, list the pre-submission checks the user must perform in the official portal, and confirm with the user before they file."
+    }
+  ]
+}
