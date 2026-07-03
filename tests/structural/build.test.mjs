@@ -276,7 +276,7 @@ describe("per-page SEO payload", () => {
         html
       );
       const brand = prefixOf(
-        /class="skill-topbar__brand" href="https:\/\/finchcontext\.com(\/[a-z-]+)?\/"/,
+        /class="header__logo" href="https:\/\/finchcontext\.com(\/[a-z-]+)?\/"/,
         html
       );
       const home = prefixOf(
@@ -299,7 +299,7 @@ describe("per-page SEO payload", () => {
     const html = readFileSync(pageFor(slovak), "utf8");
     expect(html).toContain('href="https://finchcontext.com/en-slovakia/">Home</a>');
     expect(html).toContain(
-      'class="skill-topbar__brand" href="https://finchcontext.com/en-slovakia/"'
+      'class="header__logo" href="https://finchcontext.com/en-slovakia/"'
     );
     expect(html).toMatch(/href="https:\/\/finchcontext\.com\/en-slovakia\/validate\?/);
   });

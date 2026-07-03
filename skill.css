@@ -34,28 +34,120 @@ a {
   color: var(--teal-dark);
 }
 
-/* Top bar + breadcrumb */
-.skill-topbar {
-  display: flex;
-  align-items: center;
-  gap: 1.5rem;
-  flex-wrap: wrap;
-  padding: 1rem 1.5rem;
+/* Site header — mirrors the web app's <Header> so every static page shares the
+   same header as the main site. */
+.header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
   background: var(--white);
-  border-bottom: 1px solid var(--border);
+  border-bottom: 1px solid rgba(46, 202, 196, 0.15);
   box-shadow: var(--shadow-sm);
 }
 
-.skill-topbar__brand {
-  font-weight: 700;
-  font-size: 1.15rem;
-  text-decoration: none;
-  background: var(--gradient);
-  -webkit-background-clip: text;
-  background-clip: text;
-  -webkit-text-fill-color: transparent;
+.header__inner {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 32px;
+  height: 80px;
+  display: flex;
+  align-items: center;
+  gap: 40px;
 }
 
+.header__logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  text-decoration: none;
+  color: var(--teal-dark);
+  white-space: nowrap;
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 0;
+}
+
+.header__logo-text {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  line-height: 1;
+  gap: 3px;
+}
+
+.header__logo-name {
+  font-family: 'Inter', 'Segoe UI', Arial, sans-serif;
+  font-size: 1.35rem;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  color: var(--teal-dark);
+}
+
+.header__logo-sub {
+  font-family: 'Inter', 'Segoe UI', Arial, sans-serif;
+  font-size: 0.6rem;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: lowercase;
+  color: var(--text-light);
+}
+
+.header__logo-img {
+  width: auto;
+  height: 52px;
+  display: block;
+}
+
+.header__nav {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-left: auto;
+}
+
+.header__link {
+  background: none;
+  border: none;
+  cursor: pointer;
+  text-decoration: none;
+  color: var(--text-mid);
+  font-size: 0.9rem;
+  font-weight: 500;
+  padding: 6px 14px;
+  border-radius: 6px;
+  transition: color 0.2s, background 0.2s;
+}
+
+.header__link:hover {
+  color: var(--teal-mid);
+  background: var(--teal-pale);
+}
+
+.header__link--active {
+  color: var(--teal-dark);
+  background: var(--teal-pale);
+  font-weight: 600;
+}
+
+@media (max-width: 640px) {
+  .header__inner {
+    padding: 0 16px;
+    gap: 16px;
+    height: 72px;
+  }
+
+  .header__nav {
+    gap: 2px;
+  }
+
+  .header__link {
+    padding: 6px 8px;
+    font-size: 0.82rem;
+  }
+}
+
+/* Breadcrumb — sits at the top of the main content area, below the header. */
 .skill-breadcrumb {
   display: flex;
   align-items: center;
@@ -63,6 +155,7 @@ a {
   flex-wrap: wrap;
   font-size: 0.85rem;
   color: var(--text-light);
+  margin-bottom: 1.5rem;
 }
 
 .skill-breadcrumb a {
@@ -238,28 +331,89 @@ a {
   word-break: break-word;
 }
 
-/* Footer */
-.skill-footer {
+/* Site footer — mirrors the web app's <LanguageSwitcher> so every static page
+   shares the same footer (language picker + legal links) as the main site. */
+.language-footer {
+  border-top: 1px solid var(--teal-pale);
+  background: #f9fefe;
+  padding: 1.25rem 1.5rem;
+}
+
+.language-footer__inner {
+  max-width: 1100px;
+  margin: 0 auto;
   display: flex;
-  justify-content: space-between;
   align-items: center;
-  flex-wrap: wrap;
   gap: 1rem;
-  margin-top: 2rem;
-  padding-top: 1.5rem;
-  border-top: 1px solid var(--border);
-  font-size: 0.85rem;
-  color: var(--text-light);
+  flex-wrap: wrap;
 }
 
-.skill-footer a {
-  color: var(--teal-dark);
-  text-decoration: none;
+.language-footer__label {
+  font-size: 0.8rem;
   font-weight: 600;
+  color: var(--teal-dark);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  white-space: nowrap;
 }
 
-.skill-footer a:hover {
+.language-select {
+  padding: 0.35rem 2rem 0.35rem 0.75rem;
+  border: 1.5px solid var(--teal-pale);
+  border-radius: 999px;
+  background: #fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M0 0l5 6 5-6z' fill='%232ecac4'/%3E%3C/svg%3E") no-repeat right 0.75rem center;
+  appearance: none;
+  font-family: inherit;
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--teal-dark);
+  cursor: pointer;
+  transition: border-color 0.15s, box-shadow 0.15s;
+  max-width: 260px;
+}
+
+.language-select:hover {
+  border-color: var(--teal-mid);
+}
+
+.language-select:focus {
+  outline: none;
+  border-color: var(--teal-mid);
+  box-shadow: 0 0 0 2px rgba(46, 202, 196, 0.2);
+}
+
+.language-footer__legal {
+  margin-left: auto;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem 1rem;
+}
+
+.language-footer__privacy {
+  background: none;
+  border: none;
+  padding: 0;
+  font-family: inherit;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--teal-dark);
+  cursor: pointer;
+  white-space: nowrap;
+  text-decoration: none;
+}
+
+.language-footer__privacy:hover {
   text-decoration: underline;
+}
+
+@media (max-width: 480px) {
+  .language-footer__inner {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  .language-footer__legal {
+    margin-left: 0;
+  }
 }
 
 /* Index page */
