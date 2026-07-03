@@ -96,12 +96,6 @@ a {
   margin-bottom: 1.75rem;
 }
 
-.skill-actions__label {
-  font-size: 0.85rem;
-  color: var(--text-light);
-  margin-left: 0.4rem;
-}
-
 .skill-btn {
   font-family: inherit;
   font-size: 0.9rem;
@@ -121,19 +115,6 @@ a {
 
 .skill-btn:active {
   transform: translateY(1px);
-}
-
-.skill-btn--claude {
-  border-color: var(--coral);
-  color: #b5482c;
-}
-
-.skill-btn--claude:hover {
-  background: var(--coral-pale);
-}
-
-.skill-btn--chatgpt {
-  border-color: var(--teal-dark);
 }
 
 /* Premium request CTA — rendered as a link styled to match the action buttons */
