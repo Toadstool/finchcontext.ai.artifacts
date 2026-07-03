@@ -267,7 +267,33 @@ function htmlPathFor(region, file) {
   return `${region}/${file.replace(/\.md$/, ".html")}`;
 }
 
-function pageTemplate({ title, description, keywords, canonical, region, regionName, bodyHtml, source, h1, steps, uuid, copyLabel = "Copy & use skill" }) {
+// Short, generic "what is this / how to use it" blurb shown at the top of every
+// skill and agent page, so a first-time visitor understands the value and the
+// copy-and-run workflow before reading the detailed steps below.
+const INTRO_COPY = {
+  skill: {
+    heading: "What is a skill?",
+    value:
+      "A ready-made instruction set that turns your own data into the exact file this authority requires — no template hunting, no manual formatting.",
+    how: "Copy it into Claude or ChatGPT, add your data, and run. Everything stays in your own account.",
+  },
+  agent: {
+    heading: "What is an agent?",
+    value:
+      "A ready-made workflow that chains several skills into one complete, multi-step compliance process.",
+    how: "Copy it into Claude or ChatGPT, provide your data, and it runs each step end to end. Everything stays in your own account.",
+  },
+};
+
+function introBlock(kind) {
+  const c = INTRO_COPY[kind] || INTRO_COPY.skill;
+  return `      <aside class="skill-intro" aria-label="How to use this ${kind}">
+        <p class="skill-intro__value"><strong>${esc(c.heading)}</strong> ${esc(c.value)}</p>
+        <p class="skill-intro__how"><strong>How to use it:</strong> ${esc(c.how)}</p>
+      </aside>`;
+}
+
+function pageTemplate({ title, description, keywords, canonical, region, regionName, bodyHtml, source, h1, steps, uuid, kind = "skill", copyLabel = "Copy & use skill" }) {
   const techArticle = {
     "@type": "TechArticle",
     "@id": `${canonical}#article`,
@@ -389,6 +415,7 @@ ${siteHeader(region)}
         <span aria-hidden="true">›</span>
         <span class="skill-breadcrumb__current">${esc(title)}</span>
       </nav>
+${introBlock(kind)}
       <div class="skill-actions">
         <button type="button" class="skill-btn" id="copy-btn">${esc(copyLabel)}</button>
         <a class="skill-btn skill-btn--premium" id="premium-btn" href="${esc(premiumHref)}">Request premium version</a>
@@ -645,6 +672,7 @@ for (const region of regionDirs) {
       h1,
       steps,
       uuid: skill.uuid,
+      kind: "skill",
     });
 
     const outFile = join(OUT, htmlPath);
@@ -698,6 +726,7 @@ for (const region of regionDirs) {
       source: jsString(md),
       h1,
       steps,
+      kind: "agent",
       copyLabel: "Copy & use agent",
     });
 

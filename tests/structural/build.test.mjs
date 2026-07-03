@@ -245,6 +245,29 @@ describe("per-page SEO payload", () => {
     expect(offenders).toEqual([]);
   });
 
+  it("opens every page with a short 'what is this / how to use it' intro, typed per page", () => {
+    const offenders = [];
+    // The intro must appear before the copy action so the page starts with it.
+    const introBeforeActions = (html) => {
+      const i = html.indexOf('class="skill-intro"');
+      const a = html.indexOf('class="skill-actions"');
+      return i !== -1 && a !== -1 && i < a;
+    };
+    for (const s of allSkills()) {
+      const html = readFileSync(pageFor(s), "utf8");
+      if (!introBeforeActions(html)) offenders.push(`${s.relPath}: intro missing/misplaced`);
+      if (!html.includes("What is a skill?") || !html.includes("How to use it:"))
+        offenders.push(`${s.relPath}: expected skill intro copy`);
+    }
+    for (const a of allAgents()) {
+      const html = readFileSync(join(out, a.htmlPath), "utf8");
+      if (!introBeforeActions(html)) offenders.push(`${a.htmlPath}: intro missing/misplaced`);
+      if (!html.includes("What is an agent?") || !html.includes("How to use it:"))
+        offenders.push(`${a.htmlPath}: expected agent intro copy`);
+    }
+    expect(offenders).toEqual([]);
+  });
+
   it("every page carries a 'Request premium version' CTA linking to the upgrade page", () => {
     const offenders = [];
     for (const s of allSkills()) {
