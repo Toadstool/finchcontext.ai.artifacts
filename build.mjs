@@ -177,7 +177,7 @@ function htmlPathFor(region, file) {
   return `${region}/${file.replace(/\.md$/, ".html")}`;
 }
 
-function pageTemplate({ title, description, keywords, canonical, region, regionName, bodyHtml, source, h1, steps, uuid, copyLabel = "Copy Skill" }) {
+function pageTemplate({ title, description, keywords, canonical, region, regionName, bodyHtml, source, h1, steps, uuid, copyLabel = "Copy & use skill" }) {
   const techArticle = {
     "@type": "TechArticle",
     "@id": `${canonical}#article`,
@@ -303,9 +303,6 @@ ${JSON.stringify(jsonLd, null, 2)}
     <main class="skill-main">
       <div class="skill-actions">
         <button type="button" class="skill-btn" id="copy-btn">${esc(copyLabel)}</button>
-        <span class="skill-actions__label">Run with</span>
-        <button type="button" class="skill-btn skill-btn--claude" id="claude-btn">Claude</button>
-        <button type="button" class="skill-btn skill-btn--chatgpt" id="chatgpt-btn">ChatGPT</button>
         <a class="skill-btn skill-btn--premium" id="premium-btn" href="${esc(premiumHref)}">Request premium version</a>
       </div>
       <article class="skill-content">
@@ -327,12 +324,6 @@ ${bodyHtml}
             copyBtn.textContent = "Copied!";
             setTimeout(function () { copyBtn.textContent = prev; }, 2000);
           });
-        });
-        document.getElementById("claude-btn").addEventListener("click", function () {
-          window.open("https://claude.ai/new?q=" + encodeURIComponent(src), "_blank", "noopener,noreferrer");
-        });
-        document.getElementById("chatgpt-btn").addEventListener("click", function () {
-          window.open("https://chatgpt.com/?q=" + encodeURIComponent(src), "_blank", "noopener,noreferrer");
         });
       })();
     </script>
@@ -632,7 +623,7 @@ for (const region of regionDirs) {
       source: jsString(md),
       h1,
       steps,
-      copyLabel: "Copy Agent",
+      copyLabel: "Copy & use agent",
     });
 
     const outFile = join(OUT, htmlPath);

@@ -230,17 +230,17 @@ describe("per-page SEO payload", () => {
     expect(offenders).toEqual([]);
   });
 
-  it("labels the copy button per page type: 'Copy Skill' on skills, 'Copy Agent' on agents", () => {
+  it("labels the copy button per page type: 'Copy & use skill' on skills, 'Copy & use agent' on agents", () => {
     const offenders = [];
     for (const s of allSkills()) {
       const html = readFileSync(pageFor(s), "utf8");
-      if (!html.includes('id="copy-btn">Copy Skill<'))
-        offenders.push(`${s.relPath}: expected 'Copy Skill'`);
+      if (!html.includes('id="copy-btn">Copy &amp; use skill<'))
+        offenders.push(`${s.relPath}: expected 'Copy & use skill'`);
     }
     for (const a of allAgents()) {
       const html = readFileSync(join(out, a.htmlPath), "utf8");
-      if (!html.includes('id="copy-btn">Copy Agent<'))
-        offenders.push(`${a.htmlPath}: expected 'Copy Agent'`);
+      if (!html.includes('id="copy-btn">Copy &amp; use agent<'))
+        offenders.push(`${a.htmlPath}: expected 'Copy & use agent'`);
     }
     expect(offenders).toEqual([]);
   });
