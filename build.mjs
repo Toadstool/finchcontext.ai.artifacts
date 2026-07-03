@@ -1,11 +1,21 @@
 import { readdirSync, readFileSync, writeFileSync, mkdirSync, rmSync, statSync, copyFileSync } from "node:fs";
 import { join, dirname, relative } from "node:path";
+import { createHash } from "node:crypto";
 import { marked } from "marked";
 
 const SITE = "https://finchcontext.com";
 const BASE = `${SITE}/skills`;
 const OUT = "dist";
 const TODAY = new Date().toISOString().slice(0, 10);
+
+// Cache-busting version for the stylesheet. The file name (skill.css) is stable,
+// so without a version query a browser/CDN keeps serving a cached copy after a
+// deploy — which leaves the new HTML (e.g. the .header / .language-footer markup)
+// styled by an old stylesheet that lacks those rules. A short content hash makes
+// the URL change whenever the CSS changes, forcing a fresh fetch. Mirrors the web
+// app's asset versioning (favicon.ico?v=3).
+const CSS_VERSION = createHash("sha256").update(readFileSync("skill.css")).digest("hex").slice(0, 8);
+const CSS_HREF = `${BASE}/skill.css?v=${CSS_VERSION}`;
 
 // The "Request premium version" CTA on every skill page links to the web app's
 // localized "Pro Skill Upgrade" page — https://finchcontext.com/<lang>-<region>/validate
@@ -365,7 +375,7 @@ function pageTemplate({ title, description, keywords, canonical, region, regionN
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
-    <link rel="stylesheet" href="${BASE}/skill.css" />
+    <link rel="stylesheet" href="${CSS_HREF}" />
     <meta property="og:type" content="article" />
     <meta property="og:site_name" content="FinchContext" />
     <meta property="og:title" content="${esc(title)}" />
@@ -445,7 +455,7 @@ function indexTemplate(groups) {
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
-    <link rel="stylesheet" href="${BASE}/skill.css" />
+    <link rel="stylesheet" href="${CSS_HREF}" />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="FinchContext" />
     <meta property="og:title" content="AI Skills Library — FinchContext" />
@@ -518,7 +528,7 @@ ${agentItems}
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
-    <link rel="stylesheet" href="${BASE}/skill.css" />
+    <link rel="stylesheet" href="${CSS_HREF}" />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="FinchContext" />
     <meta property="og:title" content="${esc(regionName)} AI Skills — FinchContext" />
