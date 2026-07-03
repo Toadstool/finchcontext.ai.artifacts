@@ -1,58 +1,79 @@
-# Skill Review & New-Skill Proposals
+# Skill Review & New-Skill Proposals (Round 2)
 
-> A review of the existing FinchContext skill library and a prioritized set of
+> A fresh review of the FinchContext skill library and a prioritized set of
 > proposed new skills, chosen for **high business value** — mandatory, recurring,
 > high-volume filings that real compliance roles repeat on a calendar.
 >
-> Scope: this is a planning document (like the earlier `AUDIT-PLAN.md` /
-> `AGENTS-PLAN.md`). It does not add skills by itself. Each proposal is sized so
-> it can be authored to the standard in `README.md` and slotted into the existing
-> `skills.json` / `build-agents.mjs` pipeline.
+> Scope: this is a planning document. **It does not add skills by itself.** Each
+> proposal is sized so it can be authored to the standard in `README.md` and
+> slotted into the existing `skills.json` / `build-agents.mjs` pipeline. Nothing
+> here should be built until a wave/region is chosen.
+
+---
+
+## 0. What changed since Round 1
+
+The previous `SKILL-PROPOSALS.md` round has, in effect, **fully shipped**. Every
+Tier-1/2/3 item it proposed is now in the tree — confirmed present:
+
+- Ireland RTD / VIES / CT1; Netherlands ICP + VPB; Singapore direct-tax set;
+  Israel Uniform Format File + Form 126; Sweden Periodisk sammanställning;
+  Norway SAF-T Financial; Thailand PND3/53 + SSO; Taiwan Form 401 + labor/health.
+- Global Transfer Pricing **Local + Master File**; ISO 20022 **pain.002** +
+  **camt.054**.
+- US **1120-S**, **Form 5500**, **FinCEN CTR**; Germany **Gewerbesteuer**;
+  France **DAS2**; China **CIT annual reconciliation**; Mexico **IMSS SUA/IDSE**.
+
+So this is a genuine clean-slate second pass, scored against the **current** tree.
 
 ---
 
 ## 1. What was reviewed
 
-The library currently holds **~530 skills across 43 regions**, plus a generated
-agent layer. Coverage by region (skill count → category folders):
+The library currently holds **425 skills across 40 regions**, plus a generated
+agent layer. Measured coverage (skill count per region):
 
-| Tier | Regions | Skills each |
-|---|---|---|
-| Deep | us (71), uk (24), germany (19), poland (18), eu (17) | very broad |
-| Solid | slovakia, hungary, france, czech (16), india/uae (14), japan (12), spain/global (11) | core cycles covered |
-| Mid | italy/australia/canada (9), brazil (8), mexico/romania/south-africa (6) | one or two processes |
-| **Thin** | argentina, china, indonesia, korea, portugal, saudi-arabia, turkey (5); belgium (4) | partial |
-| **Minimal** | **ireland, israel, netherlands, norway, singapore, sweden, switzerland, taiwan, thailand (3)**; greece (2); malaysia (1) | VAT + payroll + tax-plan only |
+| Tier | Regions (skill count) |
+|---|---|
+| Deep | us (74), uk (24), germany (20), poland (18), eu (17), france (17) |
+| Solid | czech / hungary / slovakia (16), global (15), india / uae (14), japan (12), spain (11) |
+| Mid | australia / canada / italy (9), brazil (8), mexico (7), china / ireland / romania / singapore / south-africa (6) |
+| **Thin** | argentina, indonesia, israel, korea, netherlands, portugal, saudi-arabia, taiwan, thailand, turkey (5) |
+| **Minimal** | belgium, norway, sweden, switzerland (4); **greece (2); malaysia (1)** |
 
-### Strengths (keep doing this)
+### Strengths (unchanged — keep doing this)
 
 - **Right unit of work.** Every skill is one auditable conversion (source → exact
-  official format), with a field map, worked example, code tables, calculation
-  rules, and a validation checklist. The depth is consistent and genuinely useful.
-- **E-invoicing and VAT/GST are well covered** in nearly every active market — the
-  highest-frequency filings are the ones most complete.
-- **The US legal/e-discovery and audit suites are exceptional** and correctly split
-  into fine-grained agents via `REGION_OVERRIDES`.
-- **Cross-border standards are present**: EN 16931/Peppol, ISO 20022, SAF-T, CRS,
-  FATCA, Pillar Two, the DAC suite, CBAM.
+  official format) with a field map, worked example, code tables, calculation
+  rules, and a validation checklist.
+- **E-invoicing and VAT/GST are well covered** in nearly every active market.
+- **The US legal / audit / information-return suites are exceptional** and correctly
+  split into fine-grained agents via `REGION_OVERRIDES`.
+- **Cross-border standards are present**: EN 16931/Peppol, ISO 20022 (now including
+  pain.002 + camt.054), SAF-T, CRS, FATCA, Pillar Two, the DAC suite, CBAM,
+  BEPS Action 13 (CbCR + Local + Master File).
 
-### The core structural gap
+### The core structural gap (this round's target)
 
-Nine major economies sit at **exactly 3 skills** (VAT + payroll + a tax-optimization
-plan). Because no single *process* bundle reaches the 3-skill threshold, each of them
-gets only a fallback **`end-to-end` agent** rather than the sharper process agents
-(`indirect-tax`, `payroll-workforce`, `direct-tax-reporting`) that deeper regions
-ship. Confirmed from `agents.json`:
+The agent generator emits a **process agent only when its bundle reaches ≥3 skills**
+in that region (`indirect-tax` = einvoicing+vat+customs; `payroll-workforce` =
+payroll; `direct-tax-reporting` = tax+reporting; etc.). Below that it falls back to
+one vague **`end-to-end`** agent, and below 3 skills total it emits **no agent**.
+
+Confirmed from the current `agents.json` files:
 
 ```
-ireland, israel, netherlands, norway, singapore,
-sweden, switzerland, taiwan, thailand   →  end-to-end(3) only
+end-to-end (fallback) only:  argentina, indonesia, israel, korea, netherlands,
+                             norway, saudi-arabia, south-africa, sweden,
+                             switzerland, taiwan, thailand      (12 regions)
+no agent at all (<3 skills):  greece (2), malaysia (1)          (2 regions)
 ```
 
-This makes the thin markets the **highest-leverage place to add skills**: each
-well-chosen addition both fills a mandatory-filing gap *and* helps convert a vague
-end-to-end agent into the process agents users actually want. That principle drives
-the prioritization below.
+**The good news:** almost every one of these 12 regions is *one or two skills away*
+from a real process agent. The bucket math (below) shows exactly which filing
+unlocks each. That makes this the highest-leverage place to add skills — each
+well-chosen addition fills a mandatory-filing gap **and** converts a vague
+end-to-end agent into the process agents users actually want.
 
 ---
 
@@ -62,168 +83,211 @@ A proposed skill scores high when it is:
 
 1. **Mandatory** — a legal filing/obligation, not a nice-to-have.
 2. **Recurring & high-volume** — monthly/quarterly/annual, filed by many entities.
-3. **Format-bound** — there is an exact target format (XML/JSON/EDI/fixed-width),
+3. **Format-bound** — an exact target format (XML/JSON/EDI/fixed-width) exists,
    so the "convert to the precise structure" model fits and adds real value.
-4. **Agent-unlocking** — closes a skill gap that promotes a region from a single
-   end-to-end agent to a proper process agent, or deepens a weak one.
-5. **Distinct** — not already covered, and not a thin re-skin of an existing skill.
+4. **Agent-unlocking** — pushes a bundle to the ≥3 threshold, promoting a region
+   from a bare `end-to-end` agent (or none) to a proper process agent.
+5. **Distinct** — not already covered, not a thin re-skin of an existing skill.
+
+Each proposal below lists the **current bundle count → after**, so the unlock is
+verifiable before anything is authored.
 
 ---
 
-## 3. Proposals — Tier 1: fill mandatory gaps in thin major markets
+## 3. Tier 1 — unlock the 12 `end-to-end` regions
 
-These are the highest-value additions: each one is a payroll/social-security or
-direct-tax filing every registered employer or company in that country must make,
-and each helps unlock a process agent.
+Each row is a mandatory, recurring, format-bound filing. The **Unlocks** column
+shows which process bundle crosses ≥3.
 
-### Singapore (currently 3 → propose +3)
+### Argentina — `end-to-end(5)` → **indirect-tax + payroll-workforce**
 
-| Proposed skill | Category | Target format | Who files / cadence |
+Buckets today: indirect-tax **2**, payroll-workforce **2**, direct-tax 1.
+
+| Proposed skill | Category | Target format / cadence | Unlocks |
 |---|---|---|---|
-| **Build the CPF Contribution Submission File** | `payroll/build-cpf-contribution-file.md` | CPF e-Submit file (CSV/.txt schema) | Every SG employer, **monthly** |
-| **Build IR8A / Auto-Inclusion Scheme (AIS) Employment Income** | `payroll/build-ir8a-ais.md` | IRAS AIS file (validated TXT/XML) | Every AIS employer, **annual** |
-| **Build the Form C-S Corporate Income Tax Return** | `corporate-tax/build-form-c-s.md` | IRAS Form C-S dataset (myTax Portal) | SG companies, **annual (YA)** |
+| **Build the SIM/MALVINA Import Destination (Destinación de importación)** | `customs/build-sim-import-destination.md` | AFIP/ARCA SIM (Sistema Informático MALVINA) declaration | indirect-tax → **3** |
+| **Build the F.649 Annual 4th-Category Income-Tax Reconciliation** | `payroll/build-f649-ganancias-anual.md` | AFIP F.649 employer annual reconciliation of salary WHT | payroll-workforce → **3** |
 
-*Value:* CPF and IR8A are universal Singapore employer obligations and currently
-absent. Adding CPF + IR8A creates a 2-skill payroll base; with the existing GST F5
-this region can support an `indirect-tax` view and, with Form C-S, a
-`direct-tax-reporting` agent — replacing the bare end-to-end agent.
+### Indonesia — `end-to-end(5)` → **indirect-tax + direct-tax-reporting**
 
-### Netherlands (currently 3 → propose +2)
+Buckets today: indirect-tax **2**, direct-tax **2**, payroll 1.
 
-| Proposed skill | Category | Target format | Cadence |
+| Proposed skill | Category | Target format / cadence | Unlocks |
 |---|---|---|---|
-| **Build the ICP Declaration (EC Sales List)** | `vat/build-icp-opgaaf.md` | Belastingdienst ICP (Digipoort/SBR) | Monthly/quarterly |
-| **Build the VPB Corporate Income Tax Return** | `corporate-tax/build-vpb-return.md` | SBR/XBRL (Vennootschapsbelasting) | Annual |
+| **Build the PIB / PEB Customs Declaration (CEISA)** | `customs/build-pib-peb-ceisa.md` | DJBC CEISA import (PIB) / export (PEB) declaration | indirect-tax → **3** |
+| **Build the SPT Masa PPh 23/26 Withholding Return** | `tax/build-spt-masa-pph-23-26.md` | DJP e-Bupot unifikasi PPh 23/26, monthly | direct-tax → **3** |
 
-*Value:* ICP pairs directly with the existing BTW-aangifte to reconcile intra-EU
-supplies (a real `indirect-tax` agent); VPB adds the `direct-tax-reporting` process.
+### Israel — `end-to-end(5)` → **payroll-workforce**
 
-### Ireland (currently 3 → propose +3)
+Buckets today: payroll-workforce **2** (Form 102, Form 126), vat 1, audit 1, tax 1.
 
-| Proposed skill | Category | Target format | Cadence |
+| Proposed skill | Category | Target format / cadence | Unlocks |
 |---|---|---|---|
-| **Build the VAT Return of Trading Details (RTD)** | `vat/build-rtd-return.md` | ROS RTD | Annual |
-| **Build the VIES Statement (EC Sales List)** | `vat/build-vies-statement.md` | ROS VIES | Monthly/quarterly |
-| **Build the CT1 Corporation Tax Return** | `corporate-tax/build-ct1-return.md` | ROS CT1 | Annual |
+| **Build the Pension Clearing-House Contribution File (מסלקה פנסיונית)** | `payroll/build-pension-clearinghouse-file.md` | Maslaka standard employer contribution file (monthly) | payroll-workforce → **3** |
 
-*Value:* RTD + VIES + the existing VAT3 form a genuine `indirect-tax` cycle that
-reconciles to the VAT3; CT1 unlocks `direct-tax-reporting`.
+*Also worth authoring (deepens, doesn't yet unlock): **Form 1214 Corporate Income Tax Return** — with the existing tax-optimization plan it takes the `direct-tax` bundle to 2; a statutory-accounts/reporting skill would then unlock it.*
 
-### Israel (currently 3 → propose +2)
+### Korea — `end-to-end(5)` → **indirect-tax + direct-tax-reporting**
 
-| Proposed skill | Category | Target format | Cadence |
+Buckets today: indirect-tax **2**, direct-tax **2**, payroll 1.
+
+| Proposed skill | Category | Target format / cadence | Unlocks |
 |---|---|---|---|
-| **Build the Uniform Format File (SHAAM 1.31, מבנה אחיד)** | `audit/build-uniform-format-file.md` | Israel Tax Authority uniform structure (BKMVDATA + INI) | On audit demand / mandatory accounting export |
-| **Build the Form 126 Annual Payroll Reconciliation** | `payroll/build-form-126.md` | ITA Form 126 (ניכויים) | Annual (reconciles to Form 102) |
+| **Build the Corporate Income Tax Return (법인세 신고서, HomeTax)** | `tax/build-corporate-income-tax-return.md` | NTS HomeTax CIT return, annual | direct-tax → **3** |
+| **Build the Import/Export Declaration (수입·수출신고, UNI-PASS)** | `customs/build-unipass-declaration.md` | Korea Customs UNI-PASS declaration | indirect-tax → **3** |
 
-*Value:* The uniform-format file is Israel's SAF-T equivalent and is mandatory for
-audited businesses — it would seed an `audit` process; Form 126 reconciles the
-monthly Form 102 already present, strengthening `payroll-workforce`.
+### Netherlands — `end-to-end(5)` → **indirect-tax + direct-tax-reporting**
 
-### Sweden / Norway (currently 3 each → propose +1–2)
+Buckets today: indirect-tax **2** (BTW + ICP), direct-tax **2** (VPB + plan), payroll 1.
 
-| Proposed skill | Region | Category | Target format |
+| Proposed skill | Category | Target format / cadence | Unlocks |
 |---|---|---|---|
-| **Build the Periodisk sammanställning (EC Sales List)** | sweden | `vat/build-periodisk-sammanstallning.md` | Skatteverket EU-sales (XML/eservice) |
-| **Build the Norwegian SAF-T Financial export** | norway | `saf-t/build-saft-financial.md` | Norwegian SAF-T Financial XML |
-| **Build the Norwegian EC Sales / RF-0004-style return** | norway | `vat/...` | (confirm exact form) |
+| **Build the Intrastat / IHG Declaration (CBS)** | `customs/build-cbs-intrastat.md` | CBS Intrastat (arrivals/dispatches), monthly | indirect-tax → **3** |
+| **Build the SBR/XBRL Statutory Accounts (KVK deponering jaarrekening)** | `financial-statements/build-kvk-sbr-jaarrekening.md` | SBR/XBRL (NT taxonomy) filed to KVK/Digipoort, annual | direct-tax → **3** |
 
-*Value:* The Swedish EC sales list reconciles to the existing Momsdeklaration
-(`indirect-tax`); the Norwegian SAF-T Financial export is mandatory on tax-authority
-demand and seeds an `audit` agent.
+### Norway — `end-to-end(4)` → **direct-tax-reporting** *(needs +2)*
 
-### Thailand / Taiwan (currently 3 each → propose +1–2)
+Buckets today: everything at **1** (vat, payroll, tax, audit). Cheapest unlock is the
+corporate-tax cycle, which pairs with the existing tax-optimization plan.
 
-| Proposed skill | Region | Category | Target format / cadence |
+| Proposed skill | Category | Target format / cadence | Unlocks |
 |---|---|---|---|
-| **Build the Withholding Returns PND 3 / PND 53** | thailand | `tax/build-pnd3-pnd53.md` | RD e-filing, monthly |
-| **Build the Social Security Fund (SSO) Contribution File (SPS 1-10)** | thailand | `payroll/build-sso-contribution.md` | SSO monthly |
-| **Build the Business Tax Return (Form 401)** | taiwan | `vat/build-401-business-tax.md` | MOF bi-monthly |
-| **Build the Labor & Health Insurance Contribution File** | taiwan | `payroll/build-labor-health-insurance.md` | Monthly |
+| **Build the Corporate Tax Return (Skattemelding for selskaper)** | `tax/build-skattemelding-selskap.md` | Skatteetaten company tax return (XML/Altinn), annual | (with below) |
+| **Build the Business Income Specification (Næringsspesifikasjon)** | `reporting/build-naeringsspesifikasjon.md` | Skatteetaten næringsspesifikasjon, annual | direct-tax → **3** |
 
-*Value:* These add the second/third skills these regions need to support
-`indirect-tax` and `payroll-workforce` agents instead of a single end-to-end one.
+*Alternative single-skill unlock to weigh: a second **SAF-T** export (e.g. SAF-T Cash Register) plus the existing SAF-T Financial would still be only 2 in `audit`; the corporate-tax pair is the surer path.*
 
-### Switzerland (currently 3 → propose +1)
+### Saudi Arabia — `end-to-end(5)` → **indirect-tax + direct-tax-reporting**
+
+Buckets today: indirect-tax **2**, direct-tax **2** (Zakat + WHT), payroll 1.
+
+| Proposed skill | Category | Target format / cadence | Unlocks |
+|---|---|---|---|
+| **Build the Corporate Income Tax Return (ضريبة الدخل, ZATCA)** | `tax/build-corporate-income-tax-zatca.md` | ZATCA CIT return (foreign-owned share), annual | direct-tax → **3** |
+| **Build the FASAH/Bayan Import Customs Declaration** | `customs/build-fasah-bayan-import.md` | Saudi Customs FASAH/Bayan declaration | indirect-tax → **3** |
+
+### South Africa — `end-to-end(6)` → **payroll-workforce**
+
+Buckets today: payroll-workforce **2** (EMP201, EMP501), indirect-tax **2**, tax 1, compliance 1.
+
+| Proposed skill | Category | Target format / cadence | Unlocks |
+|---|---|---|---|
+| **Build the Compensation Fund Return of Earnings (W.As.8 / ROE, COIDA)** | `payroll/build-coida-roe.md` | CompEasy Return of Earnings, annual | payroll-workforce → **3** |
+
+*A second customs/excise skill (e.g. an SAD500 deferment or excise return) would take `indirect-tax` to 3 as an alternative; ROE is the higher-volume, universal-employer choice.*
+
+### Sweden — `end-to-end(4)` → **indirect-tax**
+
+Buckets today: indirect-tax **2** (Momsdeklaration + Periodisk sammanställning).
+
+| Proposed skill | Category | Target format / cadence | Unlocks |
+|---|---|---|---|
+| **Build the Intrastat Declaration (SCB)** | `customs/build-scb-intrastat.md` | SCB Intrastat (arrivals/dispatches), monthly | indirect-tax → **3** |
+
+*Deepen later: **Inkomstdeklaration 2 (INK2)** corporate return (SRU files) takes `direct-tax` to 2 alongside the tax-optimization plan.*
+
+### Switzerland — `end-to-end(4)` → **indirect-tax**
+
+Buckets today: indirect-tax **2** (MWST return + annual reconciliation).
+
+| Proposed skill | Category | Target format / cadence | Unlocks |
+|---|---|---|---|
+| **Build the Import Customs Declaration (Passar / e-dec)** | `customs/build-passar-import-declaration.md` | FOCBS Passar (successor to e-dec) import declaration | indirect-tax → **3** |
+
+*Deepen later: an **AHV annual wage declaration** (confirm it isn't already inside the swissdec ELM skill) would move `payroll-workforce` toward 3.*
+
+### Taiwan — `end-to-end(5)` → **indirect-tax + payroll-workforce**
+
+Buckets today: indirect-tax **2** (eGUI + Form 401), payroll-workforce **2** (WHT statement + labor/health), tax 1.
+
+| Proposed skill | Category | Target format / cadence | Unlocks |
+|---|---|---|---|
+| **Build the Customs Import/Export Declaration (關港貿單一窗口)** | `customs/build-customs-declaration.md` | Customs Administration single-window declaration | indirect-tax → **3** |
+| **Build the Labor Pension Contribution File (勞退 6%)** | `payroll/build-labor-pension-contribution.md` | Bureau of Labor Funds monthly contribution file | payroll-workforce → **3** |
+
+### Thailand — `end-to-end(5)` → **payroll-workforce + direct-tax-reporting**
+
+Buckets today: payroll-workforce **2** (PND1 + SSO), direct-tax **2** (PND3/53 + plan), vat 1.
+
+| Proposed skill | Category | Target format / cadence | Unlocks |
+|---|---|---|---|
+| **Build the PND1 Kor Annual Withholding Reconciliation (ภ.ง.ด.1ก)** | `payroll/build-pnd1-kor-annual.md` | RD annual employer WHT reconciliation | payroll-workforce → **3** |
+| **Build the PND50 Corporate Income Tax Return (annual)** | `tax/build-pnd50-corporate.md` | RD PND50 (and optionally PND51 half-year) | direct-tax → **3** |
+
+---
+
+## 4. Tier 2 — give Greece & Malaysia their first agent
+
+Both currently emit **no agent** (below the 3-skill floor). A small, mandatory core
+gives each region a real process agent from a standing start.
+
+### Greece — `2 skills` → seed **indirect-tax** (+ start payroll)
+
+Has myDATA e-invoicing (einvoicing) + one tax skill.
 
 | Proposed skill | Category | Target format / cadence |
 |---|---|---|
-| **Build the VAT EC/Reconciliation correction (Jahresabstimmung) or the AHV annual wage declaration** | `payroll/` or `vat/` | swissdec / ESTV; annual |
+| **Build the Greek VAT Return (Φ2 / F2, AADE myDATA-linked)** | `vat/build-f2-vat-return.md` | AADE VAT return, monthly/quarterly |
+| **Build the Intrastat Declaration (ELSTAT)** | `customs/build-elstat-intrastat.md` | ELSTAT Intrastat, monthly |
+| **Build the APD Analytical Periodic Declaration (EFKA)** | `payroll/build-efka-apd.md` | EFKA ΑΠΔ social-security declaration, monthly |
 
-*Value:* one more payroll or VAT skill tips Switzerland into a real process agent.
-(Confirm whether the existing swissdec ELM skill already covers the AHV wage
-declaration before authoring, to avoid overlap.)
+*myDATA + F2 + Intrastat → `indirect-tax` (3) unlocks immediately; APD begins a payroll bundle.*
+
+### Malaysia — `1 skill` → seed **indirect-tax** (+ start payroll / direct-tax)
+
+Has MyInvois e-invoicing only.
+
+| Proposed skill | Category | Target format / cadence |
+|---|---|---|
+| **Build the SST-02 Sales & Service Tax Return** | `vat/build-sst-02-return.md` | RMCD SST-02, bi-monthly |
+| **Build the EPF/SOCSO/EIS Monthly Contribution File** | `payroll/build-epf-socso-eis.md` | KWSP/PERKESO monthly contribution text file |
+| **Build the Form C / CP204 Corporate Income Tax Filing** | `tax/build-form-c-cp204.md` | LHDN Form C return + CP204 estimate |
+
+*MyInvois + SST-02 gets `indirect-tax` to 2 (a customs/import skill would complete it); EPF/SOCSO and Form C seed payroll and direct-tax. At minimum, 3+ skills gives Malaysia its first `end-to-end` agent.*
 
 ---
 
-## 4. Proposals — Tier 2: cross-cutting global skills
+## 5. Tier 3 — selective mature-market deepening (candidates)
 
-These live in `global/` (or `european-union/`) and apply to **every** multinational,
-so their value compounds across the whole user base.
+High-volume mandatory filings worth adding even to deep regions. These **do not
+change** the agent topology (those regions already have the relevant process agent)
+but fill real gaps. Each should be confirmed as genuinely absent at authoring time.
 
-### Transfer Pricing — the biggest single gap
-
-| Proposed skill | Category | Target format |
-|---|---|---|
-| **Build a BEPS Action 13 Local File** | `global/transfer-pricing/build-tp-local-file.md` | Structured Local File (OECD Annex II outline) |
-| **Build a BEPS Action 13 Master File** | `global/transfer-pricing/build-tp-master-file.md` | Structured Master File (OECD Annex I outline) |
-
-*Value:* Transfer-pricing documentation is mandatory for virtually every
-multinational group above local thresholds, is prepared annually, and is entirely
-absent from the library. CbCR already exists (`european-union/.../build-cbcr-dac4-xml`),
-so Local + Master File complete the BEPS Action 13 three-tier set and would seed a
-genuinely new global process. These produce structured documents rather than a
-government XML, but the field-map/worked-example model still applies.
-
-### Complete the ISO 20022 payments suite
-
-| Proposed skill | Category | Target format |
-|---|---|---|
-| **Parse a pain.002 Payment Status Report** | `global/payments/parse-pain002-status.md` | ISO 20022 pain.002 |
-| **Parse a camt.054 Debit/Credit Notification** | `global/banking/parse-camt054-notification.md` | ISO 20022 camt.054 |
-
-*Value:* The library already builds pain.001/pain.008 and parses camt.053/MT940.
-pain.002 (the bank's acceptance/rejection response) and camt.054 (transaction-level
-debit/credit advice) close the loop and strengthen the `payments-treasury` agent.
-
----
-
-## 5. Proposals — Tier 3: deepen mature markets (clear mandatory gaps)
-
-High-value even though these regions are already deep, because each is a very
-high-volume mandatory filing that is currently missing.
-
-| Proposed skill | Region | Category | Why it's high value |
+| Candidate skill | Region | Category | Why it's high value |
 |---|---|---|---|
-| **Build IRS Form 1120-S E-File (S-Corporation, MeF XML)** | us | `business-tax/build-1120s-mef-xml.md` | Millions of S-corps file annually; only 1120 and 1065 exist today. |
-| **Build Form 5500 / 5500-SF (EFAST2 XML)** | us | `employee-benefits/build-5500-efast2-xml.md` | Mandatory annual filing for employee-benefit plan sponsors; no current coverage. |
-| **Build a FinCEN CTR (Currency Transaction Report, BSA E-File)** | us | `fincen/build-ctr-bsa-xml.md` | Completes the BSA set alongside the existing SAR/FBAR/BOIR skills. |
-| **Build the Gewerbesteuererklärung (Trade Tax, ELSTER XML)** | germany | `tax/build-gewerbesteuer-xml.md` | Every German business pays trade tax; currently absent despite deep DE coverage. |
-| **Build the DAS2 Fees Declaration** | france | `tax/build-das2.md` | Mandatory annual declaration of fees/commissions; complements the DSN/PASRAU set. |
-| **Build the China Corporate Income Tax Annual Reconciliation (企业所得税年度纳税申报 A类)** | china | `tax/build-cit-annual-reconciliation.md` | Every resident enterprise files annually; would unlock `direct-tax-reporting` for China. |
-| **Build the Mexico IMSS SUA / IDSE Contribution File** | mexico | `payroll/build-imss-sua-idse.md` | Every Mexican employer; pairs with CFDI de Nómina to seed `payroll-workforce`. |
+| **P11D Expenses & Benefits return** | uk | `payroll/` | Universal annual employer benefit-in-kind return; verify not already covered by the RTI/PAYE set. |
+| **Intrastat (arrivals/dispatches)** | uk | `customs/` | Still required for GB↔NI / relevant movements; confirm current post-Brexit scope. |
+| **DAC7 platform-operator report** | european-union | `compliance/` | Mandatory digital-platform reporting; confirm it isn't already in the DAC suite. |
+| **e-Way Bill** | india | `customs/` | Very high-volume goods-movement document; confirm absence vs. the GST set. |
+| **Beneficial-ownership / registry filing** | various thin regions | `compliance/` | UBO registers are now near-universal; cheap way to seed `risk-compliance-legal`. |
+
+*(Tier 3 is deliberately short and flagged "verify first" — the deep regions have
+had the obvious gaps closed in Round 1, so the ROI here is lower than Tier 1/2.)*
 
 ---
 
 ## 6. Agent impact summary
 
-Authoring Tier 1 + the China/Mexico items in Tier 3 would **promote 9 regions from a
-single `end-to-end` agent to proper process agents**, the single biggest qualitative
-improvement to the agent catalogue:
+Authoring **Tier 1 + Tier 2** would promote **12 regions off the bare `end-to-end`
+agent** and give **2 regions their first agent** — the single biggest qualitative
+improvement available to the catalogue right now:
 
 | Region | Today | After proposals |
 |---|---|---|
-| singapore | end-to-end(3) | indirect-tax + payroll-workforce + direct-tax-reporting |
-| ireland | end-to-end(3) | indirect-tax + direct-tax-reporting |
-| netherlands | end-to-end(3) | indirect-tax + direct-tax-reporting |
-| israel | end-to-end(3) | payroll-workforce + audit |
-| sweden | end-to-end(3) | indirect-tax (deeper) |
-| norway | end-to-end(3) | + audit (SAF-T) |
-| thailand | end-to-end(3) | payroll-workforce + direct-tax-reporting |
-| taiwan | end-to-end(3) | indirect-tax + payroll-workforce |
-| china | indirect-tax(3) | + direct-tax-reporting |
-| mexico | indirect-tax(4) | + payroll-workforce |
+| argentina | end-to-end(5) | indirect-tax + payroll-workforce |
+| indonesia | end-to-end(5) | indirect-tax + direct-tax-reporting |
+| israel | end-to-end(5) | payroll-workforce (+ direct-tax with follow-ups) |
+| korea | end-to-end(5) | indirect-tax + direct-tax-reporting |
+| netherlands | end-to-end(5) | indirect-tax + direct-tax-reporting |
+| norway | end-to-end(4) | direct-tax-reporting |
+| saudi-arabia | end-to-end(5) | indirect-tax + direct-tax-reporting |
+| south-africa | end-to-end(6) | payroll-workforce |
+| sweden | end-to-end(4) | indirect-tax |
+| switzerland | end-to-end(4) | indirect-tax |
+| taiwan | end-to-end(5) | indirect-tax + payroll-workforce |
+| thailand | end-to-end(5) | payroll-workforce + direct-tax-reporting |
+| **greece** | **no agent** | indirect-tax (first agent) |
+| **malaysia** | **no agent** | end-to-end → indirect-tax (first agent) |
 
 (After authoring the skills, agents regenerate automatically via
 `node build-agents.mjs`; no agent files are hand-edited.)
@@ -232,34 +296,37 @@ improvement to the agent catalogue:
 
 ## 7. Suggested sequencing
 
-1. **Wave 1 — thin-market unlock (highest ROI):** Singapore (CPF, IR8A, Form C-S),
-   Netherlands (ICP, VPB), Ireland (RTD, VIES, CT1). Three regions go from bare
-   end-to-end to full process agents.
-2. **Wave 2 — cross-cutting:** Transfer Pricing Local + Master File; ISO 20022
-   pain.002 + camt.054.
-3. **Wave 3 — remaining thin markets:** Israel, Sweden, Norway, Thailand, Taiwan,
-   Switzerland.
-4. **Wave 4 — mature-market gaps:** US 1120-S / 5500 / CTR, Germany Gewerbesteuer,
-   France DAS2, China CIT annual, Mexico IMSS SUA.
+1. **Wave 1 — cheapest unlocks (single skill each):** Sweden (Intrastat),
+   Switzerland (Passar import), South Africa (COIDA ROE), Israel (pension
+   clearing-house). Four regions leave `end-to-end` for one skill apiece.
+2. **Wave 2 — two-agent unlocks:** Indonesia, Korea, Netherlands, Saudi Arabia,
+   Taiwan, Thailand, Argentina — each adds two skills and gains two process agents.
+3. **Wave 3 — first agents & harder cases:** Greece, Malaysia (first agents);
+   Norway (+2 corporate-tax pair).
+4. **Wave 4 — mature-market deepening (Tier 3):** only after verifying absence.
 
 Each skill follows the required section order in `README.md` (H1 → metadata →
 procedure → field map → worked example → document structure → code tables →
 calculation rules → validation checklist), gets a new UUIDv4 entry in the region's
-`skills.json`, and is verified with the structural test suite (`npm test`) before the
-agents are regenerated.
+`skills.json`, and is verified with `npm test` before agents are regenerated.
 
 ---
 
 ## 8. Before authoring — verification checklist
 
-Each filing should be confirmed against the **current** official spec at authoring
-time (formats drift), specifically:
+Each filing must be confirmed against the **current** official spec at authoring
+time (formats drift):
 
 - [ ] Confirm the exact current target format/schema version and submission channel.
-- [ ] Confirm the skill is not already partially covered (e.g. swissdec ELM scope,
-      whether Israel's uniform file overlaps any existing export).
-- [ ] Confirm the correct `process`/domain mapping in `build-agents.mjs`
-      (`SLUG_DOMAIN` / `PROCESSES`) so the new skill lands in the intended agent.
+- [ ] Confirm the skill is not already partially covered (e.g. whether Switzerland's
+      swissdec ELM already includes the AHV wage declaration; whether Taiwan's WHT
+      statement already covers annual reconciliation).
+- [ ] Confirm the category folder maps to the intended domain in `build-agents.mjs`
+      (`SLUG_DOMAIN`) so the new skill lands in the process bundle that unlocks the
+      agent — the whole point of Tier 1. In particular: `customs`/`intrastat` →
+      indirect-tax; `financial-statements`/`reporting` → direct-tax-reporting;
+      `social-security`/`pensions` → payroll-workforce.
+- [ ] Re-run the bucket math after adding: the target bundle must reach ≥3.
 - [ ] Add a `*Last updated: YYYY-MM-DD — verify ...*` line per the style guide.
 
 ---
