@@ -199,6 +199,18 @@ function esc(str = "") {
     .replaceAll("'", "&#39;");
 }
 
+// Slugify an agent name into the same URL slug the web app uses for its
+// deep-linked agent view (see slugify()/agentSlug() in finchcontext.web's
+// agentShared.js). Keep in sync so the breadcrumb link resolves to the right
+// in-app agent.
+function slugify(text = "") {
+  return String(text)
+    .toLowerCase()
+    .trim()
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/^-+|-+$/g, "");
+}
+
 // Embed raw markdown as a JS string literal that is safe inside a <script> tag.
 function jsString(str) {
   return JSON.stringify(str)
@@ -426,7 +438,7 @@ ${siteHeader(region)}
         <a href="${BASE}/${esc(region)}/">${esc(regionName)}</a>
         <span aria-hidden="true">›</span>
         ${kind === "agent"
-          ? `<a href="${esc(canonical)}">${esc(title)}</a>
+          ? `<a href="${esc(`${SITE}${appPrefix(region)}/agents/${slugify(title)}`)}">${esc(title)}</a>
         <span aria-hidden="true">›</span>
         <span class="skill-breadcrumb__current">Details</span>`
           : `<span class="skill-breadcrumb__current">${esc(title)}</span>`}
