@@ -419,7 +419,9 @@ ${siteHeader(region)}
       <nav class="skill-breadcrumb" aria-label="Breadcrumb">
         <a href="${esc(appHome(region))}">Home</a>
         <span aria-hidden="true">›</span>
-        <a href="${BASE}/">Skills</a>
+        ${kind === "agent"
+          ? `<a href="${esc(`${SITE}${appPrefix(region)}/agents`)}">Agents</a>`
+          : `<a href="${BASE}/">Skills</a>`}
         <span aria-hidden="true">›</span>
         <a href="${BASE}/${esc(region)}/">${esc(regionName)}</a>
         <span aria-hidden="true">›</span>
