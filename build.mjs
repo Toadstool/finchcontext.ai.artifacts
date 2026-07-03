@@ -44,6 +44,96 @@ function appHome(region) {
   return `${SITE}${appPrefix(region)}/`;
 }
 
+// Language options for the footer switcher. Mirrors LANGUAGES in the web app's
+// LanguageSwitcher and LANG_CODE in its router: `code` is the URL language code
+// the SPA routes on, `label` is the native language name shown in the dropdown.
+// Keep in sync with finchcontext.web.
+const FOOTER_LANGUAGES = [
+  { code: "ar", label: "العربية" },
+  { code: "cs", label: "Čeština" },
+  { code: "de", label: "Deutsch" },
+  { code: "en", label: "English" },
+  { code: "es", label: "Español" },
+  { code: "fr", label: "Français" },
+  { code: "id", label: "Bahasa Indonesia" },
+  { code: "it", label: "Italiano" },
+  { code: "hu", label: "Magyar" },
+  { code: "nl", label: "Nederlands" },
+  { code: "nb", label: "Norsk" },
+  { code: "pl", label: "Polski" },
+  { code: "pt", label: "Português" },
+  { code: "ro", label: "Română" },
+  { code: "sk", label: "Slovenčina" },
+  { code: "sv", label: "Svenska" },
+  { code: "tr", label: "Türkçe" },
+  { code: "el", label: "Ελληνικά" },
+  { code: "he", label: "עברית" },
+  { code: "th", label: "ไทย" },
+  { code: "ko", label: "한국어" },
+  { code: "ja", label: "日本語" },
+  { code: "zh", label: "中文（简体）" },
+  { code: "zh-tw", label: "中文（繁體）" },
+];
+
+// URL into the web app's home in a given language, carrying the region market so
+// switching language keeps the selected market (mirrors the SPA footer, which
+// changes only the language dimension). English with no market is the bare root.
+function langHref(code, region) {
+  if (region && APP_MARKET_REGIONS.has(region)) return `${SITE}/${code}-${region}/`;
+  return code === "en" ? `${SITE}/` : `${SITE}/${code}/`;
+}
+
+// The site header — identical markup/styling to the web app's <Header> (logo +
+// primary nav). Rendered on every static skills page so the whole site shares
+// one header. Links carry the region prefix so navigating into the SPA keeps the
+// active market (e.g. /en-poland/agents).
+function siteHeader(region) {
+  const base = `${SITE}${appPrefix(region)}`;
+  return `    <header class="header">
+      <div class="header__inner">
+        <a class="header__logo" href="${esc(appHome(region))}">
+          <img src="${SITE}/finch-logo.png" alt="" height="52" class="header__logo-img" aria-hidden="true" />
+          <span class="header__logo-text">
+            <span class="header__logo-name">Finch</span>
+            <span class="header__logo-sub">context</span>
+          </span>
+        </a>
+        <nav class="header__nav" aria-label="Main navigation">
+          <a class="header__link" href="${esc(base)}/">Skills</a>
+          <a class="header__link" href="${esc(base)}/agents">Agents</a>
+          <a class="header__link" href="${esc(base)}/business">Contact</a>
+          <a class="header__link" href="${esc(base)}/blog">Blog</a>
+        </nav>
+      </div>
+    </header>`;
+}
+
+// The site footer — identical markup/styling to the web app's <LanguageSwitcher>
+// (language picker + legal links). The picker navigates into the SPA in the
+// chosen language (static pages can't drive the SPA's locale state), and the
+// legal links carry the region prefix like the header nav.
+function siteFooter(region) {
+  const base = `${SITE}${appPrefix(region)}`;
+  const options = FOOTER_LANGUAGES.map(
+    (l) =>
+      `          <option value="${langHref(l.code, region)}"${l.code === "en" ? " selected" : ""}>${l.label}</option>`
+  ).join("\n");
+  return `    <footer class="language-footer">
+      <div class="language-footer__inner">
+        <label class="language-footer__label" for="language-select">Language:</label>
+        <select id="language-select" class="language-select" aria-label="Select language" onchange="if(this.value){window.location.href=this.value;}">
+${options}
+        </select>
+        <nav class="language-footer__legal" aria-label="Legal">
+          <a class="language-footer__privacy" href="${esc(base)}/privacy">Privacy Policy</a>
+          <a class="language-footer__privacy" href="${esc(base)}/terms">Terms</a>
+          <a class="language-footer__privacy" href="${esc(base)}/refund">Refunds</a>
+          <a class="language-footer__privacy" href="${esc(base)}/imprint">Legal Notice</a>
+        </nav>
+      </div>
+    </footer>`;
+}
+
 // Human-readable region names, keyed by the folder / skills.json "region" value.
 const REGION_NAMES = {
   poland: "Poland",
@@ -288,8 +378,8 @@ ${JSON.stringify(jsonLd, null, 2)}
     </script>
   </head>
   <body>
-    <header class="skill-topbar">
-      <a class="skill-topbar__brand" href="${esc(appHome(region))}">FinchContext</a>
+${siteHeader(region)}
+    <main class="skill-main">
       <nav class="skill-breadcrumb" aria-label="Breadcrumb">
         <a href="${esc(appHome(region))}">Home</a>
         <span aria-hidden="true">›</span>
@@ -299,8 +389,6 @@ ${JSON.stringify(jsonLd, null, 2)}
         <span aria-hidden="true">›</span>
         <span class="skill-breadcrumb__current">${esc(title)}</span>
       </nav>
-    </header>
-    <main class="skill-main">
       <div class="skill-actions">
         <button type="button" class="skill-btn" id="copy-btn">${esc(copyLabel)}</button>
         <a class="skill-btn skill-btn--premium" id="premium-btn" href="${esc(premiumHref)}">Request premium version</a>
@@ -308,11 +396,8 @@ ${JSON.stringify(jsonLd, null, 2)}
       <article class="skill-content">
 ${bodyHtml}
       </article>
-      <footer class="skill-footer">
-        <a href="${BASE}/">← Browse all skills</a>
-        <span>© FinchContext</span>
-      </footer>
     </main>
+${siteFooter(region)}
     <script>
       window.__SKILL_SOURCE__ = ${source};
       (function () {
@@ -368,25 +453,20 @@ function indexTemplate(groups) {
     <meta property="og:image" content="${SITE}/finch-logo.png" />
   </head>
   <body>
-    <header class="skill-topbar">
-      <a class="skill-topbar__brand" href="${SITE}/">FinchContext</a>
+${siteHeader(null)}
+    <main class="skill-main">
       <nav class="skill-breadcrumb" aria-label="Breadcrumb">
         <a href="${SITE}/">Home</a>
         <span aria-hidden="true">›</span>
         <span class="skill-breadcrumb__current">Skills</span>
       </nav>
-    </header>
-    <main class="skill-main">
       <h1 class="index-title">AI Skills Library</h1>
       <p class="index-sub">${totalSkills} ready-to-use skills across ${groups.length} regions. Choose a region to browse its skills.</p>
       <ul class="index-list">
 ${items}
       </ul>
-      <footer class="skill-footer">
-        <a href="${SITE}/">← Back to FinchContext</a>
-        <span>© FinchContext</span>
-      </footer>
     </main>
+${siteFooter(null)}
   </body>
 </html>
 `;
@@ -446,8 +526,8 @@ ${agentItems}
     <meta property="og:image" content="${SITE}/finch-logo.png" />
   </head>
   <body>
-    <header class="skill-topbar">
-      <a class="skill-topbar__brand" href="${esc(appHome(region))}">FinchContext</a>
+${siteHeader(region)}
+    <main class="skill-main">
       <nav class="skill-breadcrumb" aria-label="Breadcrumb">
         <a href="${esc(appHome(region))}">Home</a>
         <span aria-hidden="true">›</span>
@@ -455,18 +535,13 @@ ${agentItems}
         <span aria-hidden="true">›</span>
         <span class="skill-breadcrumb__current">${esc(regionName)}</span>
       </nav>
-    </header>
-    <main class="skill-main">
       <h1 class="index-title">${esc(regionName)} skills</h1>
       <p class="index-sub">${count} ready-to-use skill${count === 1 ? "" : "s"} for ${esc(regionName)}. Open a skill to read it, copy it, or run it in Claude or ChatGPT.</p>
       <ul class="index-list">
 ${items}
       </ul>${agentsSection}
-      <footer class="skill-footer">
-        <a href="${BASE}/">← All regions</a>
-        <span>© FinchContext</span>
-      </footer>
     </main>
+${siteFooter(region)}
   </body>
 </html>
 `;
