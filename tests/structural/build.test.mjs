@@ -313,6 +313,26 @@ describe("per-page SEO payload", () => {
     expect(offenders).toEqual([]);
   });
 
+  it("labels the section breadcrumb per page type: 'Skills' on skills, 'Agents' on agents", () => {
+    const offenders = [];
+    // Skill pages point the section crumb at the /skills library home.
+    for (const s of allSkills()) {
+      const html = readFileSync(pageFor(s), "utf8");
+      if (!html.includes(`<a href="${BASE}/">Skills</a>`))
+        offenders.push(`${s.relPath}: expected 'Skills' breadcrumb`);
+    }
+    // Agent pages read "Home › Agents › <Region> › <agent>", with Agents linking
+    // into the app's agents page for that market.
+    for (const a of allAgents()) {
+      const html = readFileSync(join(out, a.htmlPath), "utf8");
+      if (!/<a href="https:\/\/finchcontext\.com(\/en-[a-z-]+)?\/agents">Agents<\/a>/.test(html))
+        offenders.push(`${a.htmlPath}: expected 'Agents' breadcrumb`);
+      if (html.includes(`<a href="${BASE}/">Skills</a>`))
+        offenders.push(`${a.htmlPath}: agent page should not carry the 'Skills' crumb`);
+    }
+    expect(offenders).toEqual([]);
+  });
+
   it("the region-aware app links open the English UI with the right market (/en-<region>)", () => {
     // e.g. a Slovak skill page must link Home to /en-slovakia so the web app
     // opens in English with the Slovakia market selected (not the dropped /sk-sk
