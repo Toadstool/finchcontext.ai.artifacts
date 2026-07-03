@@ -425,7 +425,11 @@ ${siteHeader(region)}
         <span aria-hidden="true">›</span>
         <a href="${BASE}/${esc(region)}/">${esc(regionName)}</a>
         <span aria-hidden="true">›</span>
-        <span class="skill-breadcrumb__current">${esc(title)}</span>
+        ${kind === "agent"
+          ? `<a href="${esc(canonical)}">${esc(title)}</a>
+        <span aria-hidden="true">›</span>
+        <span class="skill-breadcrumb__current">Details</span>`
+          : `<span class="skill-breadcrumb__current">${esc(title)}</span>`}
       </nav>
 ${introBlock(kind)}
       <div class="skill-actions">

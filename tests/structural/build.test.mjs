@@ -321,14 +321,22 @@ describe("per-page SEO payload", () => {
       if (!html.includes(`<a href="${BASE}/">Skills</a>`))
         offenders.push(`${s.relPath}: expected 'Skills' breadcrumb`);
     }
-    // Agent pages read "Home › Agents › <Region> › <agent>", with Agents linking
-    // into the app's agents page for that market.
+    // Agent pages read "Home › Agents › <Region> › <agent name> › Details":
+    // the Agents crumb links into the app's agents page, the agent name links to
+    // the page's own canonical URL, and the current crumb is "Details".
     for (const a of allAgents()) {
       const html = readFileSync(join(out, a.htmlPath), "utf8");
+      const canonical = `${BASE}/${a.htmlPath}`;
       if (!/<a href="https:\/\/finchcontext\.com(\/en-[a-z-]+)?\/agents">Agents<\/a>/.test(html))
         offenders.push(`${a.htmlPath}: expected 'Agents' breadcrumb`);
       if (html.includes(`<a href="${BASE}/">Skills</a>`))
         offenders.push(`${a.htmlPath}: agent page should not carry the 'Skills' crumb`);
+      // The agent name (in the breadcrumb) links to the page's own canonical URL…
+      if (!html.includes(`<a href="${canonical}">`))
+        offenders.push(`${a.htmlPath}: expected the agent name to link to its canonical URL`);
+      // …and the current crumb is "Details".
+      if (!html.includes(`<span class="skill-breadcrumb__current">Details</span>`))
+        offenders.push(`${a.htmlPath}: expected a trailing 'Details' crumb`);
     }
     expect(offenders).toEqual([]);
   });
