@@ -23,11 +23,14 @@
   padding: 0;
 }
 
+/* Base typography — matches the web app's global body (App.css) so the shared
+   header, footer and page chrome render identically to the main site. Inter is
+   loaded only for the logo wordmark (see .header__logo-name/-sub). */
 body {
-  font-family: "Inter", "Segoe UI", Arial, sans-serif;
+  font-family: 'Segoe UI', Arial, sans-serif;
   color: var(--text-dark);
-  background: var(--bg-light);
-  line-height: 1.65;
+  background: var(--white);
+  line-height: 1.6;
 }
 
 a {
