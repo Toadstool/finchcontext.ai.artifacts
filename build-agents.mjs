@@ -331,14 +331,18 @@ const REGION_OVERRIDES = {
         key: "risk-compliance",
         title: "Risk & Compliance",
         blurb:
-          "the financial-crime & regulatory watch — sanctions screening, BSA/FinCEN " +
-          "filings, FATCA information reporting and prudential call reports",
+          "the financial-crime & regulatory watch — sanctions screening, the BSA " +
+          "filing set (CTR, FBAR, beneficial ownership), FATCA information " +
+          "reporting, prudential call reports and the annual unclaimed-property " +
+          "(escheat) cycle",
         files: [
           "sanctions/screen-ofac-sdn.md",
+          "fincen/build-ctr-bsa-xml.md",
           "fincen/build-fbar-114-batch-xml.md",
           "fincen/build-boi-foreign-fincen.md",
           "fatca/build-fatca-8966-xml.md",
           "regulatory/build-ffiec-call-report.md",
+          "escheat/build-naupa2-unclaimed-property.md",
         ],
       },
       {

@@ -1373,6 +1373,158 @@
         "parse"
       ],
       "file": "healthcare-edi/build-278-prior-authorization-edi.md"
+    },
+    {
+      "uuid": "d510c634-7807-43d2-8a04-ffcbd22e29b2",
+      "name": "Build a FinCEN SAR Batch XML (Form 111)",
+      "description": "Convert a suspicious-activity case file into a FinCEN SAR (Form 111) batch XML — subjects, activity classification codes, recomputed cumulative amounts and the Part V narrative — for BSA E-Filing",
+      "tags": [
+        "sar",
+        "fincen",
+        "united-states",
+        "bsa",
+        "form-111",
+        "aml",
+        "xml",
+        "build"
+      ],
+      "file": "fincen/build-sar-bsa-xml.md"
+    },
+    {
+      "uuid": "f01c65d1-0bb0-4c49-a820-d4b1433055b3",
+      "name": "Build FinCEN Form 8300 E-File (Cash Payments over $10,000)",
+      "description": "Convert a large cash-receipt record into the Form 8300 BSA e-file — payer identity, treated-as-cash aggregation and payment breakdown — due 15 days after receipt",
+      "tags": [
+        "form-8300",
+        "fincen",
+        "united-states",
+        "bsa",
+        "cash-reporting",
+        "aml",
+        "xml",
+        "build"
+      ],
+      "file": "fincen/build-8300-bsa-efile.md"
+    },
+    {
+      "uuid": "46d30570-91b2-42d6-b696-2abafc50da94",
+      "name": "Build IRS Form 990 E-File (Exempt Org MeF XML)",
+      "description": "Convert a nonprofit's books into the Form 990 MeF XML — revenue, three-column functional expenses, balance sheet and Schedule A public-support test, all recomputed",
+      "tags": [
+        "form-990",
+        "exempt-organizations",
+        "united-states",
+        "irs-mef",
+        "nonprofit",
+        "xml",
+        "build"
+      ],
+      "file": "exempt-orgs/build-990-mef-xml.md"
+    },
+    {
+      "uuid": "4944854b-acd6-437c-9446-a93c248119c2",
+      "name": "Parse a BAI2 Bank Balance/Transaction Report",
+      "description": "Convert a raw BAI2 cash-management file into a reconciled statement dataset — balances, decoded type codes and transaction detail — with every 49/98/99 control total recomputed",
+      "tags": [
+        "bai2",
+        "banking",
+        "united-states",
+        "treasury",
+        "cash-management",
+        "parse"
+      ],
+      "file": "banking/parse-bai2-statement.md"
+    },
+    {
+      "uuid": "cd1d6109-9645-4b09-908a-eebef609ac02",
+      "name": "Build a Fedwire ISO 20022 Funds Transfer (pacs.008)",
+      "description": "Convert a wire instruction into a Fedwire pacs.008 customer credit transfer XML — USABA clearing members, UETR and remittance that sums to the settlement amount",
+      "tags": [
+        "fedwire",
+        "iso-20022",
+        "united-states",
+        "payments",
+        "pacs-008",
+        "wire-transfer",
+        "xml",
+        "build"
+      ],
+      "file": "payments/build-fedwire-pacs008.md"
+    },
+    {
+      "uuid": "49d6e9b0-bc5c-4440-8a2f-976dce28cffd",
+      "name": "Build a Positive Pay Check-Issue File",
+      "description": "Convert a check run into the bank positive-pay issue file — issued/void/stop records with zero-padded numbers and recomputed control totals — plus bank-variant layout mapping",
+      "tags": [
+        "positive-pay",
+        "banking",
+        "united-states",
+        "treasury",
+        "check-fraud",
+        "csv",
+        "build"
+      ],
+      "file": "banking/build-positive-pay-issue-file.md"
+    },
+    {
+      "uuid": "0fa11e18-6fa4-4abc-af31-f539100e3cb6",
+      "name": "Build an AES/EEI Export Filing (ACE AESDirect)",
+      "description": "Convert export shipment documents into the Electronic Export Information dataset for ACE AESDirect — parties, Schedule B lines, recomputed values and license codes — filed pre-departure for the ITN",
+      "tags": [
+        "aes",
+        "eei",
+        "united-states",
+        "customs",
+        "export",
+        "aesdirect",
+        "build"
+      ],
+      "file": "customs/build-aes-eei-filing.md"
+    },
+    {
+      "uuid": "c33bcd43-3dc0-4768-94b6-bd44afd4679e",
+      "name": "Build a CBP Entry Summary Dataset (Form 7501)",
+      "description": "Convert import invoice and arrival data into the CBP Form 7501 entry-summary dataset — HTS lines, entered values, and recomputed duty, MPF and HMF — organized by 7501 blocks for ABI filing",
+      "tags": [
+        "cbp",
+        "form-7501",
+        "united-states",
+        "customs",
+        "import",
+        "entry-summary",
+        "build"
+      ],
+      "file": "customs/build-cbp-entry-summary-7501.md"
+    },
+    {
+      "uuid": "0b931a58-3f7a-44eb-9da2-769653c14600",
+      "name": "Build an Importer Security Filing (ISF 10+2)",
+      "description": "Convert booking and supplier data into the ISF-10 dataset keyed to the lowest bill of lading — all ten elements plus the recomputed 24-hours-before-lading deadline",
+      "tags": [
+        "isf",
+        "10-plus-2",
+        "united-states",
+        "customs",
+        "ocean-freight",
+        "security-filing",
+        "build"
+      ],
+      "file": "customs/build-isf-10-2.md"
+    },
+    {
+      "uuid": "16e8b919-c1c6-494f-9dcd-63174f0b3d27",
+      "name": "Build Escheat Due-Diligence Letters & Dormancy Aging",
+      "description": "Convert dormant-property records into the pre-report escheat artifacts — dormancy aging schedule, due-diligence letter batch and a reconciliation that ties to the NAUPA II report totals",
+      "tags": [
+        "escheat",
+        "due-diligence",
+        "united-states",
+        "unclaimed-property",
+        "naupa",
+        "compliance",
+        "build"
+      ],
+      "file": "escheat/build-escheat-due-diligence-batch.md"
     }
   ]
 }
