@@ -5,14 +5,14 @@
   "region": "european-union",
   "process": "risk-compliance-legal",
   "name": "European Union Risk, Compliance & Legal Agent",
-  "description": "Complex, multi-step Risk, Compliance & Legal process for European Union: the risk & integrity workflow — AML/sanctions and regulatory reporting, beneficial-ownership and information-exchange filings, and legal / e-discovery production. Orchestrates 7 skills end to end with intake, cross-filing reconciliation and submission gates.",
-  "skillStepCount": 7,
+  "description": "Complex, multi-step Risk, Compliance & Legal process for European Union: the risk & integrity workflow — AML/sanctions and regulatory reporting, beneficial-ownership and information-exchange filings, and legal / e-discovery production. Orchestrates 8 skills end to end with intake, cross-filing reconciliation and submission gates.",
+  "skillStepCount": 8,
   "steps": [
     {
       "order": 1,
       "type": "custom",
       "title": "Intake & scope",
-      "instruction": "Collect the source data for the European Union Risk, Compliance & Legal cycle (PDFs, CSVs, ledger/payroll exports, JSON). Confirm the legal entity, identifiers (tax / registration numbers) and the period in scope, then confirm which of these outputs are required this cycle: Build a Personal Data Inventory / Data Map; Build a Data Protection Impact Assessment (DPIA); Build a GDPR Personal Data Breach Notification; Build a Records of Processing Activities (ROPA) Register; Build an EBA COREP / FINREP Return (DPM XBRL); Build an EMIR REFIT Derivative Report (ISO 20022); Build a MiFIR Transaction Report (ESMA ISO 20022)."
+      "instruction": "Collect the source data for the European Union Risk, Compliance & Legal cycle (PDFs, CSVs, ledger/payroll exports, JSON). Confirm the legal entity, identifiers (tax / registration numbers) and the period in scope, then confirm which of these outputs are required this cycle: Build a Personal Data Inventory / Data Map; Build a Data Protection Impact Assessment (DPIA); Build a GDPR Personal Data Breach Notification; Build a Records of Processing Activities (ROPA) Register; Build an EBA COREP / FINREP Return (DPM XBRL); Build the DORA Register of Information; Build an EMIR REFIT Derivative Report (ISO 20022); Build a MiFIR Transaction Report (ESMA ISO 20022)."
     },
     {
       "order": 2,
@@ -57,13 +57,21 @@
     {
       "order": 7,
       "type": "skill",
+      "name": "Build the DORA Register of Information",
+      "skillId": "048e4a7a-8f48-49c4-8ba2-b449fc21602f",
+      "region": "european-union",
+      "description": "Convert ICT third-party contract data into the DORA Register of Information xBRL-CSV package (templates B_01–B_99) — providers, arrangements, functions, criticality and subcontracting chains with resolving keys"
+    },
+    {
+      "order": 8,
+      "type": "skill",
       "name": "Build an EMIR REFIT Derivative Report (ISO 20022)",
       "skillId": "ed267d94-44a5-43fa-a32f-03c5570a55e3",
       "region": "european-union",
       "description": "Convert derivative-contract data into an EMIR REFIT ISO 20022 report (auth.030 XML) for a trade repository — UTI/UPI, counterparty tables, action/event types, notional and valuation, margins, T+1, and a worked example"
     },
     {
-      "order": 8,
+      "order": 9,
       "type": "skill",
       "name": "Build a MiFIR Transaction Report (ESMA ISO 20022)",
       "skillId": "9394e650-2b3e-4df8-b5f6-a1d8ad14508a",
@@ -71,13 +79,13 @@
       "description": "Convert executed-trade data into an ESMA MiFIR transaction report (auth.016 ISO 20022 XML) — executing/buyer/seller identification (LEI or national ID/CONCAT), instrument, price, venue MIC, short-sale and waiver flags, T+1, and a worked example"
     },
     {
-      "order": 9,
+      "order": 10,
       "type": "custom",
       "title": "Cross-filing reconciliation",
       "instruction": "Reconcile shared figures and identifiers across every output produced above so the Risk, Compliance & Legal filings agree with one another (e.g. invoice totals vs. the VAT return, gross pay vs. social-security bases, ledger vs. statutory accounts). Recompute every derived total — never trust a printed figure. Surface any discrepancy to the user before continuing."
     },
     {
-      "order": 10,
+      "order": 11,
       "type": "custom",
       "title": "Validate & submit",
       "instruction": "Run each output through its skill's own validation checklist. For each filing, state the submission channel and statutory deadline, list the pre-submission checks the user must perform in the official portal, and confirm with the user before they file."

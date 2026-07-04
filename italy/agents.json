@@ -15,11 +15,21 @@
       "uuid": "14abda8c-0564-5711-a2ad-bd29728d137d",
       "process": "direct-tax-reporting",
       "name": "Italy Corporate Tax & Statutory Reporting Agent",
-      "description": "Complex, multi-step Corporate Tax & Statutory Reporting process for Italy: the annual close — corporate/income-tax returns and withholding, plus statutory financial statements, disclosures and statistics filings. Orchestrates 4 skills end to end with intake, cross-filing reconciliation and submission gates.",
-      "skillStepCount": 4,
-      "stepCount": 7,
+      "description": "Complex, multi-step Corporate Tax & Statutory Reporting process for Italy: the annual close — corporate/income-tax returns and withholding, plus statutory financial statements, disclosures and statistics filings. Orchestrates 5 skills end to end with intake, cross-filing reconciliation and submission gates.",
+      "skillStepCount": 5,
+      "stepCount": 8,
       "file": "agents/direct-tax-reporting.agent.json",
       "doc": "agents/direct-tax-reporting.agent.md"
+    },
+    {
+      "uuid": "0719eb94-d353-5ddf-aae2-8bf15288a1aa",
+      "process": "annual-statutory-close",
+      "name": "Italy Annual Statutory Close Agent",
+      "description": "Complex, multi-step Annual Statutory Close process for Italy: the Italian year-end close — the Certificazione Unica certifications, the Modello 770 reconciliation of every ritenuta to its F24 payment, and the bilancio XBRL filed at the Registro delle Imprese, all tied to one set of payroll and ledger figures. Orchestrates 4 skills end to end with intake, cross-filing reconciliation and submission gates.",
+      "skillStepCount": 4,
+      "stepCount": 7,
+      "file": "agents/annual-statutory-close.agent.json",
+      "doc": "agents/annual-statutory-close.agent.md"
     }
   ]
 }

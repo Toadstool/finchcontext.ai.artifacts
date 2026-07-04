@@ -210,6 +210,36 @@
         "ley 35 2006"
       ],
       "file": "tax-optimization/build-spain-tax-optimization-plan.md"
+    },
+    {
+      "uuid": "d3ff0f71-7bec-48c0-8a5a-3b37667ed55b",
+      "name": "Build the Modelo 111 Quarterly Withholding Return",
+      "description": "Convert quarterly payroll and professional-fee withholding into the AEAT Modelo 111 casilla dataset — trabajo and actividades blocks recomputed from the per-person ledger",
+      "tags": [
+        "tax",
+        "modelo-111",
+        "spain",
+        "aeat",
+        "irpf",
+        "withholding",
+        "build"
+      ],
+      "file": "tax/build-modelo-111.md"
+    },
+    {
+      "uuid": "764b0d28-e1ab-421c-b6af-606fa7dbd475",
+      "name": "Build the Modelo 190 Annual Withholding Summary",
+      "description": "Convert the year's per-perceptor withholding ledger into the AEAT Modelo 190 fixed-width file — clave/subclave records reconciled to the four Modelo 111 quarters",
+      "tags": [
+        "tax",
+        "modelo-190",
+        "spain",
+        "aeat",
+        "irpf",
+        "annual-summary",
+        "build"
+      ],
+      "file": "tax/build-modelo-190.md"
     }
   ]
 }

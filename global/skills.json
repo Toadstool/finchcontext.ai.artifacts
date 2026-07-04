@@ -265,6 +265,52 @@
         "parse"
       ],
       "file": "banking/parse-camt054-notification.md"
+    },
+    {
+      "uuid": "938a5ae3-6d30-41ec-be8a-885763220efe",
+      "name": "Build an OECD Country-by-Country Report XML",
+      "description": "Convert group per-jurisdiction data into the OECD CbC XML Schema v2.0 report — Table 1 summaries, Table 2 entities with activity codes, DocRefId discipline, and GloBE/Master File consistency",
+      "tags": [
+        "tax",
+        "cbc",
+        "country-by-country",
+        "beps",
+        "oecd",
+        "xml",
+        "transfer-pricing",
+        "build"
+      ],
+      "file": "tax/build-cbc-oecd-xml.md"
+    },
+    {
+      "uuid": "bb819117-2dae-443f-899b-46ddc32f303c",
+      "name": "Parse a CRS Status Message (CRS-STM)",
+      "description": "Convert an OECD CRS Status Message XML into a validation-error triage report — file vs record errors resolved to DocRefIds with an OECD2/OECD3 correction plan",
+      "tags": [
+        "tax",
+        "crs",
+        "aeoi",
+        "status-message",
+        "oecd",
+        "xml",
+        "parse"
+      ],
+      "file": "tax/parse-crs-status-message.md"
+    },
+    {
+      "uuid": "758456d8-c507-4377-ab8f-77c073608bed",
+      "name": "Parse a camt.052 Intraday Account Report",
+      "description": "Convert an ISO 20022 camt.052 intraday report into a cash-position dataset — sequence handling, OPBD/ITBD balance checks, booked vs pending entries matched to pain.001 payments",
+      "tags": [
+        "banking",
+        "camt.052",
+        "iso-20022",
+        "intraday",
+        "treasury",
+        "cash-position",
+        "parse"
+      ],
+      "file": "banking/parse-camt052-intraday.md"
     }
   ]
 }

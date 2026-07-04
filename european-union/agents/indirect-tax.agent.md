@@ -1,10 +1,10 @@
 # Agent: European Union Indirect Tax & E-Invoicing Agent
 
-Complex, multi-step Indirect Tax & E-Invoicing process for European Union: the recurring indirect-tax cycle — issue/convert structured e-invoices, build the VAT/sales-tax return and control statements, and file the related customs / trade-statistics declarations. Orchestrates 3 skills end to end with intake, cross-filing reconciliation and submission gates.
+Complex, multi-step Indirect Tax & E-Invoicing process for European Union: the recurring indirect-tax cycle — issue/convert structured e-invoices, build the VAT/sales-tax return and control statements, and file the related customs / trade-statistics declarations. Orchestrates 5 skills end to end with intake, cross-filing reconciliation and submission gates.
 
 **Region:** European Union  
 **Process:** Indirect Tax & E-Invoicing  
-**Skill steps:** 3  
+**Skill steps:** 5  
 **Agent ID:** `3b2a4cc5-9b99-52ce-98c8-ef473f1d31aa`
 
 ---
@@ -15,7 +15,7 @@ Complex, multi-step Indirect Tax & E-Invoicing process for European Union: the r
 
 **Type:** Custom
 
-Collect the source data for the European Union Indirect Tax & E-Invoicing cycle (PDFs, CSVs, ledger/payroll exports, JSON). Confirm the legal entity, identifiers (tax / registration numbers) and the period in scope, then confirm which of these outputs are required this cycle: Build CBAM Quarterly Report (Transitional Registry XML); Build EN 16931 / Peppol BIS Billing 3.0 e-Invoice (UBL); Build VAT One Stop Shop (Union scheme) Return.
+Collect the source data for the European Union Indirect Tax & E-Invoicing cycle (PDFs, CSVs, ledger/payroll exports, JSON). Confirm the legal entity, identifiers (tax / registration numbers) and the period in scope, then confirm which of these outputs are required this cycle: Build CBAM Quarterly Report (Transitional Registry XML); Build an EUDR Due Diligence Statement; Build EN 16931 / Peppol BIS Billing 3.0 e-Invoice (UBL); Build the VAT IOSS Monthly Return; Build VAT One Stop Shop (Union scheme) Return.
 
 > **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
 
@@ -33,7 +33,19 @@ Convert data on imports of CBAM-covered goods (steel, aluminium, cement, fertili
 
 ---
 
-### Step 3: Build EN 16931 / Peppol BIS Billing 3.0 e-Invoice (UBL)
+### Step 3: Build an EUDR Due Diligence Statement
+
+**Type:** Skill  
+**Region:** european-union  
+**Skill ID:** `38b49b2d-8e81-402c-bc89-16c63445bd6b`
+
+Convert supply-chain and plot-geolocation data into the EUDR Due Diligence Statement payload for the EU Information System (TRACES) — Annex I HS scoping, GeoJSON points/polygons, and upstream DDS references
+
+> **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
+
+---
+
+### Step 4: Build EN 16931 / Peppol BIS Billing 3.0 e-Invoice (UBL)
 
 **Type:** Skill  
 **Region:** european-union  
@@ -45,7 +57,19 @@ Convert ordinary invoice data into an EN 16931-compliant UBL 2.1 Invoice in the 
 
 ---
 
-### Step 4: Build VAT One Stop Shop (Union scheme) Return
+### Step 5: Build the VAT IOSS Monthly Return
+
+**Type:** Skill  
+**Region:** european-union  
+**Skill ID:** `2546db39-230f-486b-bb43-2dcd0d9bb767`
+
+Convert marketplace/order exports for imported low-value consignments into the monthly IOSS VAT return — per-Member-State rates, ECB month-end FX, and prior-period correction deltas
+
+> **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
+
+---
+
+### Step 6: Build VAT One Stop Shop (Union scheme) Return
 
 **Type:** Skill  
 **Region:** european-union  
@@ -57,7 +81,7 @@ Convert intra-EU B2C distance sales of goods and services into the VAT One Stop 
 
 ---
 
-### Step 5: Cross-filing reconciliation
+### Step 7: Cross-filing reconciliation
 
 **Type:** Custom
 
@@ -67,7 +91,7 @@ Reconcile shared figures and identifiers across every output produced above so t
 
 ---
 
-### Step 6: Validate & submit
+### Step 8: Validate & submit
 
 **Type:** Custom
 

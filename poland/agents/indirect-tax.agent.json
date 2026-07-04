@@ -5,14 +5,14 @@
   "region": "poland",
   "process": "indirect-tax",
   "name": "Poland Indirect Tax & E-Invoicing Agent",
-  "description": "Complex, multi-step Indirect Tax & E-Invoicing process for Poland: the recurring indirect-tax cycle — issue/convert structured e-invoices, build the VAT/sales-tax return and control statements, and file the related customs / trade-statistics declarations. Orchestrates 6 skills end to end with intake, cross-filing reconciliation and submission gates.",
-  "skillStepCount": 6,
+  "description": "Complex, multi-step Indirect Tax & E-Invoicing process for Poland: the recurring indirect-tax cycle — issue/convert structured e-invoices, build the VAT/sales-tax return and control statements, and file the related customs / trade-statistics declarations. Orchestrates 7 skills end to end with intake, cross-filing reconciliation and submission gates.",
+  "skillStepCount": 7,
   "steps": [
     {
       "order": 1,
       "type": "custom",
       "title": "Intake & scope",
-      "instruction": "Collect the source data for the Poland Indirect Tax & E-Invoicing cycle (PDFs, CSVs, ledger/payroll exports, JSON). Confirm the legal entity, identifiers (tax / registration numbers) and the period in scope, then confirm which of these outputs are required this cycle: Budowa deklaracji Intrastat (XML) dla PUESC; Budowa pliku XML JPK_KR_PD (księgi rachunkowe CIT); Budowa pliku XML JPK_ST_KR (ewidencja środków trwałych CIT); Budowa pliku XML JPK_V7M (JPK_VAT z deklaracją); Konwersja faktury do formatu XML KSeF FA(2); Budowa pliku XML VAT-UE (informacja podsumowująca)."
+      "instruction": "Collect the source data for the Poland Indirect Tax & E-Invoicing cycle (PDFs, CSVs, ledger/payroll exports, JSON). Confirm the legal entity, identifiers (tax / registration numbers) and the period in scope, then confirm which of these outputs are required this cycle: Budowa deklaracji Intrastat (XML) dla PUESC; Budowa pliku XML JPK_KR_PD (księgi rachunkowe CIT); Budowa pliku XML JPK_ST_KR (ewidencja środków trwałych CIT); Budowa pliku XML JPK_V7M (JPK_VAT z deklaracją); Konwersja faktury do formatu XML KSeF FA(2); Generate KSeF FA(3) Invoice XML (KSeF 2.0); Budowa pliku XML VAT-UE (informacja podsumowująca)."
     },
     {
       "order": 2,
@@ -57,19 +57,27 @@
     {
       "order": 7,
       "type": "skill",
+      "name": "Generate KSeF FA(3) Invoice XML (KSeF 2.0)",
+      "skillId": "42f35042-840c-4ee9-90e7-53fd2f4a7702",
+      "region": "poland",
+      "description": "Convert a source invoice into upload-ready KSeF 2.0 FA(3) XML — the schema of the 2026 mandatory phase-in, with the Zalacznik attachment block, VAT-group roles, and recomputed per-rate totals"
+    },
+    {
+      "order": 8,
+      "type": "skill",
       "name": "Budowa pliku XML VAT-UE (informacja podsumowująca)",
       "skillId": "0e9c1b84-2f57-4a6d-b3e8-7c4a0d9f6512",
       "region": "poland",
       "description": "Przekształć transakcje wewnątrzwspólnotowe w informację podsumowującą VAT-UE w formacie XML dla KAS (e-Deklaracje) — część C (WDT), część D (WNT) i część E (usługi), jeden wiersz na kontrahenta z numerem VAT UE (walidacja VIES), kwoty netto w pełnych złotych, uzgodnienie z JPK_V7M, korekta VAT-UEK i przykład"
     },
     {
-      "order": 8,
+      "order": 9,
       "type": "custom",
       "title": "Cross-filing reconciliation",
       "instruction": "Reconcile shared figures and identifiers across every output produced above so the Indirect Tax & E-Invoicing filings agree with one another (e.g. invoice totals vs. the VAT return, gross pay vs. social-security bases, ledger vs. statutory accounts). Recompute every derived total — never trust a printed figure. Surface any discrepancy to the user before continuing."
     },
     {
-      "order": 9,
+      "order": 10,
       "type": "custom",
       "title": "Validate & submit",
       "instruction": "Run each output through its skill's own validation checklist. For each filing, state the submission channel and statutory deadline, list the pre-submission checks the user must perform in the official portal, and confirm with the user before they file."

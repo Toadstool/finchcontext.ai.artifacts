@@ -1,10 +1,10 @@
 # Agent: Italy Corporate Tax & Statutory Reporting Agent
 
-Complex, multi-step Corporate Tax & Statutory Reporting process for Italy: the annual close — corporate/income-tax returns and withholding, plus statutory financial statements, disclosures and statistics filings. Orchestrates 4 skills end to end with intake, cross-filing reconciliation and submission gates.
+Complex, multi-step Corporate Tax & Statutory Reporting process for Italy: the annual close — corporate/income-tax returns and withholding, plus statutory financial statements, disclosures and statistics filings. Orchestrates 5 skills end to end with intake, cross-filing reconciliation and submission gates.
 
 **Region:** Italy  
 **Process:** Corporate Tax & Statutory Reporting  
-**Skill steps:** 4  
+**Skill steps:** 5  
 **Agent ID:** `14abda8c-0564-5711-a2ad-bd29728d137d`
 
 ---
@@ -15,7 +15,7 @@ Complex, multi-step Corporate Tax & Statutory Reporting process for Italy: the a
 
 **Type:** Custom
 
-Collect the source data for the Italy Corporate Tax & Statutory Reporting cycle (PDFs, CSVs, ledger/payroll exports, JSON). Confirm the legal entity, identifiers (tax / registration numbers) and the period in scope, then confirm which of these outputs are required this cycle: Build Bilancio d'Esercizio XBRL (Registro delle Imprese); Build the Italian FTT (Tobin Tax) Declaration; Build an Italy Personal Tax-Optimization Plan (JSON); Build F24 Delega di Pagamento (Telematico).
+Collect the source data for the Italy Corporate Tax & Statutory Reporting cycle (PDFs, CSVs, ledger/payroll exports, JSON). Confirm the legal entity, identifiers (tax / registration numbers) and the period in scope, then confirm which of these outputs are required this cycle: Build Bilancio d'Esercizio XBRL (Registro delle Imprese); Build the Italian FTT (Tobin Tax) Declaration; Build an Italy Personal Tax-Optimization Plan (JSON); Build F24 Delega di Pagamento (Telematico); Build the Modello 770 Withholding Return.
 
 > **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
 
@@ -69,7 +69,19 @@ Convert tax and contribution amounts due into the F24 delega di pagamento (model
 
 ---
 
-### Step 6: Cross-filing reconciliation
+### Step 6: Build the Modello 770 Withholding Return
+
+**Type:** Skill  
+**Region:** italy  
+**Skill ID:** `96c8549f-a9a8-43df-99d2-3a25ca98ff5a`
+
+Convert the year's withholding ledger and F24 payments into the Modello 770 quadri (ST, SV, SX) — every period × codice tributo row balanced and reconciled to the CU certifications
+
+> **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
+
+---
+
+### Step 7: Cross-filing reconciliation
 
 **Type:** Custom
 
@@ -79,7 +91,7 @@ Reconcile shared figures and identifiers across every output produced above so t
 
 ---
 
-### Step 7: Validate & submit
+### Step 8: Validate & submit
 
 **Type:** Custom
 

@@ -12,6 +12,22 @@
 > entry in the region's `skills.json`, verified with the structural test suite,
 > and picked up by `node build-agents.mjs`.
 
+> **Status — implemented.** All 29 proposed skills were authored and registered
+> (library: **425 → 454 skills**), and the agent layer regenerated (**81 → 89
+> agents, 0 regions skipped**): Greece and Malaysia gained their first agents
+> (`indirect-tax`, `payroll-workforce`), Italy, Spain and **Belgium** gained
+> Annual Statutory Close workflow agents (Belgium via a new override — its three
+> legs span domains that no default bundle reaches), Brazil gained
+> `direct-tax-reporting` over the SPED set, and Global gained the
+> **Information Exchange (AEOI)** agent (CRS + OECD CbC + status-message triage),
+> closing the orphan documented in `AGENTS-PROPOSALS.md` §3.2. `SLUG_DOMAIN`
+> gained `escheat → compliance`. Two placement deviations from the proposal:
+> Brazil ECD lives in `accounting/` and ECF in `tax/` (instead of `sped/`, which
+> maps to the e-invoicing domain) so the books→return chain lands in the
+> audit/direct-tax agents; Malaysia SST-02 lives in `vat/` (instead of `tax/`)
+> so it joins the indirect-tax bundle. All 4166 structural tests and 295
+> example-validation tests pass after regeneration.
+
 ---
 
 ## 1. What was reviewed

@@ -1,0 +1,54 @@
+{
+  "schemaVersion": 1,
+  "generatedBy": "FinchContext Regional Agent Builder",
+  "uuid": "3d1592ed-b232-553c-af0b-ee9625a41b8a",
+  "region": "malaysia",
+  "process": "payroll-workforce",
+  "name": "Malaysia Payroll & Workforce Compliance Agent",
+  "description": "Complex, multi-step Payroll & Workforce Compliance process for Malaysia: the pay-cycle close — payroll tax returns, social-security / pension contributions and year-end wage statements. Orchestrates 3 skills end to end with intake, cross-filing reconciliation and submission gates.",
+  "skillStepCount": 3,
+  "steps": [
+    {
+      "order": 1,
+      "type": "custom",
+      "title": "Intake & scope",
+      "instruction": "Collect the source data for the Malaysia Payroll & Workforce Compliance cycle (PDFs, CSVs, ledger/payroll exports, JSON). Confirm the legal entity, identifiers (tax / registration numbers) and the period in scope, then confirm which of these outputs are required this cycle: Build the CP39 Monthly Tax Deduction File (PCB); Build the EPF Form A Contribution File; Build the SOCSO/EIS Contribution File."
+    },
+    {
+      "order": 2,
+      "type": "skill",
+      "name": "Build the CP39 Monthly Tax Deduction File (PCB)",
+      "skillId": "ffd93512-8809-4b7d-887c-dde487586dc9",
+      "region": "malaysia",
+      "description": "Convert monthly payroll into the LHDN e-Data PCB/CP39 submission — per-employee PCB and CP38 amounts with validated identifiers and the remittance total"
+    },
+    {
+      "order": 3,
+      "type": "skill",
+      "name": "Build the EPF Form A Contribution File",
+      "skillId": "2a628cb0-1b99-47be-8be6-2264bbf77645",
+      "region": "malaysia",
+      "description": "Convert monthly payroll into the KWSP/EPF Form A CSV — EPF-liable wages and Third Schedule banded employee/employer shares per member, with the remittance total"
+    },
+    {
+      "order": 4,
+      "type": "skill",
+      "name": "Build the SOCSO/EIS Contribution File",
+      "skillId": "ed02ff6c-7f8f-4da4-b161-48103143cd31",
+      "region": "malaysia",
+      "description": "Convert monthly payroll into the PERKESO ASSIST submission — SOCSO and EIS schedule amounts per employee with categories, wage ceiling, and the remittance total"
+    },
+    {
+      "order": 5,
+      "type": "custom",
+      "title": "Cross-filing reconciliation",
+      "instruction": "Reconcile shared figures and identifiers across every output produced above so the Payroll & Workforce Compliance filings agree with one another (e.g. invoice totals vs. the VAT return, gross pay vs. social-security bases, ledger vs. statutory accounts). Recompute every derived total — never trust a printed figure. Surface any discrepancy to the user before continuing."
+    },
+    {
+      "order": 6,
+      "type": "custom",
+      "title": "Validate & submit",
+      "instruction": "Run each output through its skill's own validation checklist. For each filing, state the submission channel and statutory deadline, list the pre-submission checks the user must perform in the official portal, and confirm with the user before they file."
+    }
+  ]
+}

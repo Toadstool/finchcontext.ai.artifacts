@@ -10,6 +10,16 @@
       "stepCount": 6,
       "file": "agents/indirect-tax.agent.json",
       "doc": "agents/indirect-tax.agent.md"
+    },
+    {
+      "uuid": "bfff0354-0eb9-57d8-8b80-c49e146fa41c",
+      "process": "annual-statutory-close",
+      "name": "Belgium Annual Statutory Close Agent",
+      "description": "Complex, multi-step Annual Statutory Close process for Belgium: the Belgian employer year-end — four DmfA quarters, the Belcotax 281.10/281.50 fiches reconciled to them and to the précompte payments, and the NBB/CBSO annual accounts whose personnel costs tie to the same wage base. Orchestrates 3 skills end to end with intake, cross-filing reconciliation and submission gates.",
+      "skillStepCount": 3,
+      "stepCount": 6,
+      "file": "agents/annual-statutory-close.agent.json",
+      "doc": "agents/annual-statutory-close.agent.md"
     }
   ]
 }

@@ -5,14 +5,14 @@
   "region": "european-union",
   "process": "indirect-tax",
   "name": "European Union Indirect Tax & E-Invoicing Agent",
-  "description": "Complex, multi-step Indirect Tax & E-Invoicing process for European Union: the recurring indirect-tax cycle — issue/convert structured e-invoices, build the VAT/sales-tax return and control statements, and file the related customs / trade-statistics declarations. Orchestrates 3 skills end to end with intake, cross-filing reconciliation and submission gates.",
-  "skillStepCount": 3,
+  "description": "Complex, multi-step Indirect Tax & E-Invoicing process for European Union: the recurring indirect-tax cycle — issue/convert structured e-invoices, build the VAT/sales-tax return and control statements, and file the related customs / trade-statistics declarations. Orchestrates 5 skills end to end with intake, cross-filing reconciliation and submission gates.",
+  "skillStepCount": 5,
   "steps": [
     {
       "order": 1,
       "type": "custom",
       "title": "Intake & scope",
-      "instruction": "Collect the source data for the European Union Indirect Tax & E-Invoicing cycle (PDFs, CSVs, ledger/payroll exports, JSON). Confirm the legal entity, identifiers (tax / registration numbers) and the period in scope, then confirm which of these outputs are required this cycle: Build CBAM Quarterly Report (Transitional Registry XML); Build EN 16931 / Peppol BIS Billing 3.0 e-Invoice (UBL); Build VAT One Stop Shop (Union scheme) Return."
+      "instruction": "Collect the source data for the European Union Indirect Tax & E-Invoicing cycle (PDFs, CSVs, ledger/payroll exports, JSON). Confirm the legal entity, identifiers (tax / registration numbers) and the period in scope, then confirm which of these outputs are required this cycle: Build CBAM Quarterly Report (Transitional Registry XML); Build an EUDR Due Diligence Statement; Build EN 16931 / Peppol BIS Billing 3.0 e-Invoice (UBL); Build the VAT IOSS Monthly Return; Build VAT One Stop Shop (Union scheme) Return."
     },
     {
       "order": 2,
@@ -25,13 +25,29 @@
     {
       "order": 3,
       "type": "skill",
+      "name": "Build an EUDR Due Diligence Statement",
+      "skillId": "38b49b2d-8e81-402c-bc89-16c63445bd6b",
+      "region": "european-union",
+      "description": "Convert supply-chain and plot-geolocation data into the EUDR Due Diligence Statement payload for the EU Information System (TRACES) — Annex I HS scoping, GeoJSON points/polygons, and upstream DDS references"
+    },
+    {
+      "order": 4,
+      "type": "skill",
       "name": "Build EN 16931 / Peppol BIS Billing 3.0 e-Invoice (UBL)",
       "skillId": "495bc2ae-4125-4b13-8870-5c8be0552df9",
       "region": "european-union",
       "description": "Convert ordinary invoice data into an EN 16931-compliant UBL 2.1 Invoice in the Peppol BIS Billing 3.0 profile — CustomizationID/ProfileID, seller/buyer Peppol endpoints, per-category VAT breakdown and document totals — the EU core invoice standard (Directive 2014/55/EU) routed over the Peppol network and basis for ViDA digital reporting"
     },
     {
-      "order": 4,
+      "order": 5,
+      "type": "skill",
+      "name": "Build the VAT IOSS Monthly Return",
+      "skillId": "2546db39-230f-486b-bb43-2dcd0d9bb767",
+      "region": "european-union",
+      "description": "Convert marketplace/order exports for imported low-value consignments into the monthly IOSS VAT return — per-Member-State rates, ECB month-end FX, and prior-period correction deltas"
+    },
+    {
+      "order": 6,
       "type": "skill",
       "name": "Build VAT One Stop Shop (Union scheme) Return",
       "skillId": "190421f3-5c26-4fda-8e45-539e144ae2de",
@@ -39,13 +55,13 @@
       "description": "Convert intra-EU B2C distance sales of goods and services into the VAT One Stop Shop (Union scheme) quarterly return — VAT due per Member State of consumption and per rate type in EUR, with prior-period corrections — filed through the Member State of Identification under the EU VAT e-commerce package"
     },
     {
-      "order": 5,
+      "order": 7,
       "type": "custom",
       "title": "Cross-filing reconciliation",
       "instruction": "Reconcile shared figures and identifiers across every output produced above so the Indirect Tax & E-Invoicing filings agree with one another (e.g. invoice totals vs. the VAT return, gross pay vs. social-security bases, ledger vs. statutory accounts). Recompute every derived total — never trust a printed figure. Surface any discrepancy to the user before continuing."
     },
     {
-      "order": 6,
+      "order": 8,
       "type": "custom",
       "title": "Validate & submit",
       "instruction": "Run each output through its skill's own validation checklist. For each filing, state the submission channel and statutory deadline, list the pre-submission checks the user must perform in the official portal, and confirm with the user before they file."

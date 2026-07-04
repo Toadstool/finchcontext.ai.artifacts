@@ -5,49 +5,135 @@
       "uuid": "3663e86b-e2f2-4508-9191-504a838102aa",
       "name": "Generate NF-e (Nota Fiscal Eletrônica, modelo 55) XML",
       "description": "Convert ordinary goods-sale data into the SEFAZ NF-e (modelo 55) XML per leiaute 4.00 — emitente/destinatário, det/prod with NCM/CFOP/CST, ICMS/IPI/PIS/COFINS in imposto, the 44-digit chave de acesso, and the authorization protNFe returned by the SEFAZ autorizadora web service",
-      "tags": ["e-invoicing", "nf-e", "nfe", "brazil", "brasil", "sefaz", "modelo-55", "chave-de-acesso", "xml", "generate", "convert"],
+      "tags": [
+        "e-invoicing",
+        "nf-e",
+        "nfe",
+        "brazil",
+        "brasil",
+        "sefaz",
+        "modelo-55",
+        "chave-de-acesso",
+        "xml",
+        "generate",
+        "convert"
+      ],
       "file": "einvoicing/generate-nfe-xml.md"
     },
     {
       "uuid": "350aa3d7-ddf5-4a04-a45e-26b2c4feb818",
       "name": "Generate NFS-e Padrão Nacional (DPS → NFS-e) XML",
       "description": "Convert a service-invoice into the DPS (Declaração de Prestação de Serviços) XML in the national-standard NFS-e layout (ISSQN) submitted to the Ambiente de Dados Nacional (ADN), which returns the authorized NFS-e — prestador/tomador, serviço code, ISS rate and the município competente",
-      "tags": ["e-invoicing", "nfs-e", "nfse", "brazil", "brasil", "issqn", "dps", "padrao-nacional", "adn", "xml", "generate", "convert"],
+      "tags": [
+        "e-invoicing",
+        "nfs-e",
+        "nfse",
+        "brazil",
+        "brasil",
+        "issqn",
+        "dps",
+        "padrao-nacional",
+        "adn",
+        "xml",
+        "generate",
+        "convert"
+      ],
       "file": "einvoicing/generate-nfse-padrao-nacional-xml.md"
     },
     {
       "uuid": "65e3b905-8be2-4017-ba23-ee5101dd6965",
       "name": "Build SPED Fiscal — EFD ICMS/IPI text file",
       "description": "Convert a period's fiscal bookkeeping (notas de entrada/saída, apuração de ICMS/IPI, inventory, production) into the SPED Fiscal EFD ICMS/IPI pipe-delimited text file organised into blocos 0, C, D, E, G, H, K, 1, 9, validated and transmitted via the PVA through ReceitaNet",
-      "tags": ["sped", "efd-icms-ipi", "brazil", "brasil", "icms", "ipi", "fiscal", "receita", "pipe-delimited", "convert", "build"],
+      "tags": [
+        "sped",
+        "efd-icms-ipi",
+        "brazil",
+        "brasil",
+        "icms",
+        "ipi",
+        "fiscal",
+        "receita",
+        "pipe-delimited",
+        "convert",
+        "build"
+      ],
       "file": "sped/build-sped-efd-icms-ipi.md"
     },
     {
       "uuid": "2cb7862f-f380-4f9c-b4de-ef100fe2750e",
       "name": "Build SPED EFD-Contribuições (PIS/COFINS) text file",
       "description": "Convert revenue, acquisitions and credit data into the SPED EFD-Contribuições pipe-delimited text file (blocos 0, A, C, D, F, I, M, P, 1, 9), computing the PIS/Pasep and COFINS apuração (and CPRB when due), validated and transmitted via the PVA EFD-Contribuições through ReceitaNet",
-      "tags": ["sped", "efd-contribuicoes", "brazil", "brasil", "pis", "cofins", "cprb", "receita-federal", "pipe-delimited", "convert", "build"],
+      "tags": [
+        "sped",
+        "efd-contribuicoes",
+        "brazil",
+        "brasil",
+        "pis",
+        "cofins",
+        "cprb",
+        "receita-federal",
+        "pipe-delimited",
+        "convert",
+        "build"
+      ],
       "file": "sped/build-sped-efd-contribuicoes.md"
     },
     {
       "uuid": "49f4c3ef-e75a-49dd-8b96-ae015c32c4be",
       "name": "Build eSocial Event XML (S-1200 Remuneração)",
       "description": "Convert a worker's monthly payroll/labor data into an eSocial event XML — e.g. S-1200 (Remuneração de trabalhador RGPS) with companion S-1210 (Pagamentos) — per the leiaute do eSocial, signed with certificado ICP-Brasil and transmitted to the Ambiente Nacional do eSocial, returning a recibo de entrega",
-      "tags": ["esocial", "payroll", "brazil", "brasil", "s-1200", "remuneracao", "rgps", "icp-brasil", "xml", "convert", "build"],
+      "tags": [
+        "esocial",
+        "payroll",
+        "brazil",
+        "brasil",
+        "s-1200",
+        "remuneracao",
+        "rgps",
+        "icp-brasil",
+        "xml",
+        "convert",
+        "build"
+      ],
       "file": "payroll/build-esocial-event-xml.md"
     },
     {
       "uuid": "3a94e4f4-d177-4419-baa1-249b9f837b50",
       "name": "Build EFD-Reinf Event XML (R-2010 Retenção Previdenciária)",
       "description": "Convert service-taking / withholding data into an EFD-Reinf event XML — e.g. R-2010 (retenção de contribuição previdenciária 11% sobre serviços tomados / cessão de mão de obra) or R-4020 (IR/CSLL/PIS/COFINS) — per the leiaute do EFD-Reinf, signed with certificado ICP-Brasil and transmitted to the EFD-Reinf web service",
-      "tags": ["efd-reinf", "payroll", "tax", "brazil", "brasil", "r-2010", "retencao", "previdenciaria", "icp-brasil", "xml", "convert", "build"],
+      "tags": [
+        "efd-reinf",
+        "payroll",
+        "tax",
+        "brazil",
+        "brasil",
+        "r-2010",
+        "retencao",
+        "previdenciaria",
+        "icp-brasil",
+        "xml",
+        "convert",
+        "build"
+      ],
       "file": "payroll/build-efd-reinf-r2010-xml.md"
     },
     {
       "uuid": "96394665-07f0-4ead-a08a-fde3c52ab43e",
       "name": "Build DCTFWeb Declaration (eSocial + EFD-Reinf → DARF)",
       "description": "Convert débitos consolidated from eSocial (S-1299) and EFD-Reinf (R-2099 / R-4099) — reconciled with créditos, compensações and suspensões — into the DCTFWeb declaration for the período and generate the DARF for payment, processed via e-CAC / Portal DCTFWeb (SERPRO)",
-      "tags": ["dctfweb", "tax", "brazil", "brasil", "darf", "esocial", "efd-reinf", "e-cac", "serpro", "convert", "build"],
+      "tags": [
+        "dctfweb",
+        "tax",
+        "brazil",
+        "brasil",
+        "darf",
+        "esocial",
+        "efd-reinf",
+        "e-cac",
+        "serpro",
+        "convert",
+        "build"
+      ],
       "file": "tax/build-dctfweb.md"
     },
     {
@@ -64,6 +150,37 @@
         "convert"
       ],
       "file": "payments/build-cnab240-file.md"
+    },
+    {
+      "uuid": "91c27c54-66ef-475c-8e44-e52ad6188ac0",
+      "name": "Build the SPED ECD (Escrituração Contábil Digital)",
+      "description": "Convert the chart of accounts, balances and journal into the SPED ECD pipe-delimited file (blocks 0, I, J, 9) — entries balanced, balances rolled forward, statements tied out for the PVA",
+      "tags": [
+        "accounting",
+        "sped",
+        "ecd",
+        "brazil",
+        "receita-federal",
+        "bookkeeping",
+        "build"
+      ],
+      "file": "accounting/build-sped-ecd.md"
+    },
+    {
+      "uuid": "cd4efbf1-740c-481f-a3ed-98698ccf8437",
+      "name": "Build the SPED ECF (IRPJ/CSLL Annual Return)",
+      "description": "Convert the ECD accounting result and e-Lalur adjustments into the SPED ECF file — lucro real chain, 30% loss trava, IRPJ/CSLL recomputed and reconciled to DARF estimates",
+      "tags": [
+        "tax",
+        "sped",
+        "ecf",
+        "brazil",
+        "irpj",
+        "csll",
+        "lucro-real",
+        "build"
+      ],
+      "file": "tax/build-sped-ecf.md"
     }
   ]
 }

@@ -1,10 +1,10 @@
 # Agent: Poland Indirect Tax & E-Invoicing Agent
 
-Complex, multi-step Indirect Tax & E-Invoicing process for Poland: the recurring indirect-tax cycle — issue/convert structured e-invoices, build the VAT/sales-tax return and control statements, and file the related customs / trade-statistics declarations. Orchestrates 6 skills end to end with intake, cross-filing reconciliation and submission gates.
+Complex, multi-step Indirect Tax & E-Invoicing process for Poland: the recurring indirect-tax cycle — issue/convert structured e-invoices, build the VAT/sales-tax return and control statements, and file the related customs / trade-statistics declarations. Orchestrates 7 skills end to end with intake, cross-filing reconciliation and submission gates.
 
 **Region:** Poland  
 **Process:** Indirect Tax & E-Invoicing  
-**Skill steps:** 6  
+**Skill steps:** 7  
 **Agent ID:** `aac21c48-9c14-51af-93a4-afdbe0ad4a3c`
 
 ---
@@ -15,7 +15,7 @@ Complex, multi-step Indirect Tax & E-Invoicing process for Poland: the recurring
 
 **Type:** Custom
 
-Collect the source data for the Poland Indirect Tax & E-Invoicing cycle (PDFs, CSVs, ledger/payroll exports, JSON). Confirm the legal entity, identifiers (tax / registration numbers) and the period in scope, then confirm which of these outputs are required this cycle: Budowa deklaracji Intrastat (XML) dla PUESC; Budowa pliku XML JPK_KR_PD (księgi rachunkowe CIT); Budowa pliku XML JPK_ST_KR (ewidencja środków trwałych CIT); Budowa pliku XML JPK_V7M (JPK_VAT z deklaracją); Konwersja faktury do formatu XML KSeF FA(2); Budowa pliku XML VAT-UE (informacja podsumowująca).
+Collect the source data for the Poland Indirect Tax & E-Invoicing cycle (PDFs, CSVs, ledger/payroll exports, JSON). Confirm the legal entity, identifiers (tax / registration numbers) and the period in scope, then confirm which of these outputs are required this cycle: Budowa deklaracji Intrastat (XML) dla PUESC; Budowa pliku XML JPK_KR_PD (księgi rachunkowe CIT); Budowa pliku XML JPK_ST_KR (ewidencja środków trwałych CIT); Budowa pliku XML JPK_V7M (JPK_VAT z deklaracją); Konwersja faktury do formatu XML KSeF FA(2); Generate KSeF FA(3) Invoice XML (KSeF 2.0); Budowa pliku XML VAT-UE (informacja podsumowująca).
 
 > **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
 
@@ -81,7 +81,19 @@ Przekształć fakturę źródłową (PDF, CSV lub JSON) w gotowy do przesłania 
 
 ---
 
-### Step 7: Budowa pliku XML VAT-UE (informacja podsumowująca)
+### Step 7: Generate KSeF FA(3) Invoice XML (KSeF 2.0)
+
+**Type:** Skill  
+**Region:** poland  
+**Skill ID:** `42f35042-840c-4ee9-90e7-53fd2f4a7702`
+
+Convert a source invoice into upload-ready KSeF 2.0 FA(3) XML — the schema of the 2026 mandatory phase-in, with the Zalacznik attachment block, VAT-group roles, and recomputed per-rate totals
+
+> **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
+
+---
+
+### Step 8: Budowa pliku XML VAT-UE (informacja podsumowująca)
 
 **Type:** Skill  
 **Region:** poland  
@@ -93,7 +105,7 @@ Przekształć transakcje wewnątrzwspólnotowe w informację podsumowującą VAT
 
 ---
 
-### Step 8: Cross-filing reconciliation
+### Step 9: Cross-filing reconciliation
 
 **Type:** Custom
 
@@ -103,7 +115,7 @@ Reconcile shared figures and identifiers across every output produced above so t
 
 ---
 
-### Step 9: Validate & submit
+### Step 10: Validate & submit
 
 **Type:** Custom
 

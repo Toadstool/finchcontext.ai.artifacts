@@ -147,6 +147,21 @@
         "convert"
       ],
       "file": "legal-ediscovery/build-default-document-protocol-load-file.md"
+    },
+    {
+      "uuid": "c1637a53-20ea-4ea1-bc34-4737350104ff",
+      "name": "Build the FBT Return (Fringe Benefits Tax)",
+      "description": "Convert benefit registers into the ATO FBT return — statutory valuations, Type 1/Type 2 gross-up, tax payable, and per-employee RFBA amounts for Single Touch Payroll",
+      "tags": [
+        "tax",
+        "fbt",
+        "australia",
+        "ato",
+        "fringe-benefits",
+        "rfba",
+        "build"
+      ],
+      "file": "tax/build-fbt-return.md"
     }
   ]
 }

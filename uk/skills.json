@@ -436,6 +436,22 @@
         "build"
       ],
       "file": "data-protection/build-dsar-response-log.md"
+    },
+    {
+      "uuid": "142ddcad-3b2d-4d0c-8eea-c2bab01a88f2",
+      "name": "Build a UK CDS Customs Declaration",
+      "description": "Convert commercial shipment documents into a CDS declaration data-element set (groups 1–8) — EORIs, procedure and commodity codes, valuation, and recomputed duty and import VAT",
+      "tags": [
+        "customs",
+        "cds",
+        "uk",
+        "hmrc",
+        "import",
+        "export",
+        "declaration",
+        "build"
+      ],
+      "file": "customs/build-cds-declaration.md"
     }
   ]
 }

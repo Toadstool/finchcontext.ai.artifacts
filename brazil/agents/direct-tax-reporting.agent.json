@@ -1,0 +1,54 @@
+{
+  "schemaVersion": 1,
+  "generatedBy": "FinchContext Regional Agent Builder",
+  "uuid": "7d8d9fe6-7b18-5ac6-a5a7-791308ec3e09",
+  "region": "brazil",
+  "process": "direct-tax-reporting",
+  "name": "Brazil Corporate Tax & Statutory Reporting Agent",
+  "description": "Complex, multi-step Corporate Tax & Statutory Reporting process for Brazil: the annual close — corporate/income-tax returns and withholding, plus statutory financial statements, disclosures and statistics filings. Orchestrates 3 skills end to end with intake, cross-filing reconciliation and submission gates.",
+  "skillStepCount": 3,
+  "steps": [
+    {
+      "order": 1,
+      "type": "custom",
+      "title": "Intake & scope",
+      "instruction": "Collect the source data for the Brazil Corporate Tax & Statutory Reporting cycle (PDFs, CSVs, ledger/payroll exports, JSON). Confirm the legal entity, identifiers (tax / registration numbers) and the period in scope, then confirm which of these outputs are required this cycle: Build the SPED ECD (Escrituração Contábil Digital); Build DCTFWeb Declaration (eSocial + EFD-Reinf → DARF); Build the SPED ECF (IRPJ/CSLL Annual Return)."
+    },
+    {
+      "order": 2,
+      "type": "skill",
+      "name": "Build the SPED ECD (Escrituração Contábil Digital)",
+      "skillId": "91c27c54-66ef-475c-8e44-e52ad6188ac0",
+      "region": "brazil",
+      "description": "Convert the chart of accounts, balances and journal into the SPED ECD pipe-delimited file (blocks 0, I, J, 9) — entries balanced, balances rolled forward, statements tied out for the PVA"
+    },
+    {
+      "order": 3,
+      "type": "skill",
+      "name": "Build DCTFWeb Declaration (eSocial + EFD-Reinf → DARF)",
+      "skillId": "96394665-07f0-4ead-a08a-fde3c52ab43e",
+      "region": "brazil",
+      "description": "Convert débitos consolidated from eSocial (S-1299) and EFD-Reinf (R-2099 / R-4099) — reconciled with créditos, compensações and suspensões — into the DCTFWeb declaration for the período and generate the DARF for payment, processed via e-CAC / Portal DCTFWeb (SERPRO)"
+    },
+    {
+      "order": 4,
+      "type": "skill",
+      "name": "Build the SPED ECF (IRPJ/CSLL Annual Return)",
+      "skillId": "cd4efbf1-740c-481f-a3ed-98698ccf8437",
+      "region": "brazil",
+      "description": "Convert the ECD accounting result and e-Lalur adjustments into the SPED ECF file — lucro real chain, 30% loss trava, IRPJ/CSLL recomputed and reconciled to DARF estimates"
+    },
+    {
+      "order": 5,
+      "type": "custom",
+      "title": "Cross-filing reconciliation",
+      "instruction": "Reconcile shared figures and identifiers across every output produced above so the Corporate Tax & Statutory Reporting filings agree with one another (e.g. invoice totals vs. the VAT return, gross pay vs. social-security bases, ledger vs. statutory accounts). Recompute every derived total — never trust a printed figure. Surface any discrepancy to the user before continuing."
+    },
+    {
+      "order": 6,
+      "type": "custom",
+      "title": "Validate & submit",
+      "instruction": "Run each output through its skill's own validation checklist. For each filing, state the submission channel and statutory deadline, list the pre-submission checks the user must perform in the official portal, and confirm with the user before they file."
+    }
+  ]
+}
