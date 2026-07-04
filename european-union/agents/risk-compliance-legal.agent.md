@@ -1,10 +1,10 @@
 # Agent: European Union Risk, Compliance & Legal Agent
 
-Complex, multi-step Risk, Compliance & Legal process for European Union: the risk & integrity workflow — AML/sanctions and regulatory reporting, beneficial-ownership and information-exchange filings, and legal / e-discovery production. Orchestrates 7 skills end to end with intake, cross-filing reconciliation and submission gates.
+Complex, multi-step Risk, Compliance & Legal process for European Union: the risk & integrity workflow — AML/sanctions and regulatory reporting, beneficial-ownership and information-exchange filings, and legal / e-discovery production. Orchestrates 8 skills end to end with intake, cross-filing reconciliation and submission gates.
 
 **Region:** European Union  
 **Process:** Risk, Compliance & Legal  
-**Skill steps:** 7  
+**Skill steps:** 8  
 **Agent ID:** `1d9dbdad-c462-5cfa-80ad-ec835605e31d`
 
 ---
@@ -15,7 +15,7 @@ Complex, multi-step Risk, Compliance & Legal process for European Union: the ris
 
 **Type:** Custom
 
-Collect the source data for the European Union Risk, Compliance & Legal cycle (PDFs, CSVs, ledger/payroll exports, JSON). Confirm the legal entity, identifiers (tax / registration numbers) and the period in scope, then confirm which of these outputs are required this cycle: Build a Personal Data Inventory / Data Map; Build a Data Protection Impact Assessment (DPIA); Build a GDPR Personal Data Breach Notification; Build a Records of Processing Activities (ROPA) Register; Build an EBA COREP / FINREP Return (DPM XBRL); Build an EMIR REFIT Derivative Report (ISO 20022); Build a MiFIR Transaction Report (ESMA ISO 20022).
+Collect the source data for the European Union Risk, Compliance & Legal cycle (PDFs, CSVs, ledger/payroll exports, JSON). Confirm the legal entity, identifiers (tax / registration numbers) and the period in scope, then confirm which of these outputs are required this cycle: Build a Personal Data Inventory / Data Map; Build a Data Protection Impact Assessment (DPIA); Build a GDPR Personal Data Breach Notification; Build a Records of Processing Activities (ROPA) Register; Build an EBA COREP / FINREP Return (DPM XBRL); Build the DORA Register of Information; Build an EMIR REFIT Derivative Report (ISO 20022); Build a MiFIR Transaction Report (ESMA ISO 20022).
 
 > **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
 
@@ -81,7 +81,19 @@ Convert a bank's own-funds, capital-ratio and financial-statement figures into a
 
 ---
 
-### Step 7: Build an EMIR REFIT Derivative Report (ISO 20022)
+### Step 7: Build the DORA Register of Information
+
+**Type:** Skill  
+**Region:** european-union  
+**Skill ID:** `048e4a7a-8f48-49c4-8ba2-b449fc21602f`
+
+Convert ICT third-party contract data into the DORA Register of Information xBRL-CSV package (templates B_01–B_99) — providers, arrangements, functions, criticality and subcontracting chains with resolving keys
+
+> **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
+
+---
+
+### Step 8: Build an EMIR REFIT Derivative Report (ISO 20022)
 
 **Type:** Skill  
 **Region:** european-union  
@@ -93,7 +105,7 @@ Convert derivative-contract data into an EMIR REFIT ISO 20022 report (auth.030 X
 
 ---
 
-### Step 8: Build a MiFIR Transaction Report (ESMA ISO 20022)
+### Step 9: Build a MiFIR Transaction Report (ESMA ISO 20022)
 
 **Type:** Skill  
 **Region:** european-union  
@@ -105,7 +117,7 @@ Convert executed-trade data into an ESMA MiFIR transaction report (auth.016 ISO 
 
 ---
 
-### Step 9: Cross-filing reconciliation
+### Step 10: Cross-filing reconciliation
 
 **Type:** Custom
 
@@ -115,7 +127,7 @@ Reconcile shared figures and identifiers across every output produced above so t
 
 ---
 
-### Step 10: Validate & submit
+### Step 11: Validate & submit
 
 **Type:** Custom
 

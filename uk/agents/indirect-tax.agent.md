@@ -1,10 +1,10 @@
 # Agent: United Kingdom Indirect Tax & E-Invoicing Agent
 
-Complex, multi-step Indirect Tax & E-Invoicing process for United Kingdom: the recurring indirect-tax cycle — issue/convert structured e-invoices, build the VAT/sales-tax return and control statements, and file the related customs / trade-statistics declarations. Orchestrates 5 skills end to end with intake, cross-filing reconciliation and submission gates.
+Complex, multi-step Indirect Tax & E-Invoicing process for United Kingdom: the recurring indirect-tax cycle — issue/convert structured e-invoices, build the VAT/sales-tax return and control statements, and file the related customs / trade-statistics declarations. Orchestrates 6 skills end to end with intake, cross-filing reconciliation and submission gates.
 
 **Region:** United Kingdom  
 **Process:** Indirect Tax & E-Invoicing  
-**Skill steps:** 5  
+**Skill steps:** 6  
 **Agent ID:** `b76cf9e2-f9d0-5f4e-998b-3e75d0d390e7`
 
 ---
@@ -15,13 +15,25 @@ Complex, multi-step Indirect Tax & E-Invoicing process for United Kingdom: the r
 
 **Type:** Custom
 
-Collect the source data for the United Kingdom Indirect Tax & E-Invoicing cycle (PDFs, CSVs, ledger/payroll exports, JSON). Confirm the legal entity, identifiers (tax / registration numbers) and the period in scope, then confirm which of these outputs are required this cycle: Build Intrastat Declaration — Northern Ireland (INSTAT CSV/Online); Build MTD ITSA Final Declaration (JSON); Build MTD for Income Tax Quarterly Update (JSON); Build MTD VAT Return JSON (HMRC API); Build EC Sales List VAT101 — Northern Ireland (XML/Online).
+Collect the source data for the United Kingdom Indirect Tax & E-Invoicing cycle (PDFs, CSVs, ledger/payroll exports, JSON). Confirm the legal entity, identifiers (tax / registration numbers) and the period in scope, then confirm which of these outputs are required this cycle: Build a UK CDS Customs Declaration; Build Intrastat Declaration — Northern Ireland (INSTAT CSV/Online); Build MTD ITSA Final Declaration (JSON); Build MTD for Income Tax Quarterly Update (JSON); Build MTD VAT Return JSON (HMRC API); Build EC Sales List VAT101 — Northern Ireland (XML/Online).
 
 > **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
 
 ---
 
-### Step 2: Build Intrastat Declaration — Northern Ireland (INSTAT CSV/Online)
+### Step 2: Build a UK CDS Customs Declaration
+
+**Type:** Skill  
+**Region:** uk  
+**Skill ID:** `142ddcad-3b2d-4d0c-8eea-c2bab01a88f2`
+
+Convert commercial shipment documents into a CDS declaration data-element set (groups 1–8) — EORIs, procedure and commodity codes, valuation, and recomputed duty and import VAT
+
+> **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
+
+---
+
+### Step 3: Build Intrastat Declaration — Northern Ireland (INSTAT CSV/Online)
 
 **Type:** Skill  
 **Region:** uk  
@@ -33,7 +45,7 @@ Assemble a business's movements of goods between Northern Ireland and the EU int
 
 ---
 
-### Step 3: Build MTD ITSA Final Declaration (JSON)
+### Step 4: Build MTD ITSA Final Declaration (JSON)
 
 **Type:** Skill  
 **Region:** uk  
@@ -45,7 +57,7 @@ Assemble a taxpayer's finalised year-end figures, adjustments and other income i
 
 ---
 
-### Step 4: Build MTD for Income Tax Quarterly Update (JSON)
+### Step 5: Build MTD for Income Tax Quarterly Update (JSON)
 
 **Type:** Skill  
 **Region:** uk  
@@ -57,7 +69,7 @@ Convert a business's cumulative income and expenses into the JSON body for HMRC'
 
 ---
 
-### Step 5: Build MTD VAT Return JSON (HMRC API)
+### Step 6: Build MTD VAT Return JSON (HMRC API)
 
 **Type:** Skill  
 **Region:** uk  
@@ -69,7 +81,7 @@ Convert the nine VAT-return box figures into the JSON body for HMRC's Making Tax
 
 ---
 
-### Step 6: Build EC Sales List VAT101 — Northern Ireland (XML/Online)
+### Step 7: Build EC Sales List VAT101 — Northern Ireland (XML/Online)
 
 **Type:** Skill  
 **Region:** uk  
@@ -81,7 +93,7 @@ Assemble a business's B2B supplies of goods moved from Northern Ireland to VAT-r
 
 ---
 
-### Step 7: Cross-filing reconciliation
+### Step 8: Cross-filing reconciliation
 
 **Type:** Custom
 
@@ -91,7 +103,7 @@ Reconcile shared figures and identifiers across every output produced above so t
 
 ---
 
-### Step 8: Validate & submit
+### Step 9: Validate & submit
 
 **Type:** Custom
 

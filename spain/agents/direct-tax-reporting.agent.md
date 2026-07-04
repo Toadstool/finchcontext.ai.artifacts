@@ -1,10 +1,10 @@
 # Agent: Spain Corporate Tax & Statutory Reporting Agent
 
-Complex, multi-step Corporate Tax & Statutory Reporting process for Spain: the annual close — corporate/income-tax returns and withholding, plus statutory financial statements, disclosures and statistics filings. Orchestrates 3 skills end to end with intake, cross-filing reconciliation and submission gates.
+Complex, multi-step Corporate Tax & Statutory Reporting process for Spain: the annual close — corporate/income-tax returns and withholding, plus statutory financial statements, disclosures and statistics filings. Orchestrates 5 skills end to end with intake, cross-filing reconciliation and submission gates.
 
 **Region:** Spain  
 **Process:** Corporate Tax & Statutory Reporting  
-**Skill steps:** 3  
+**Skill steps:** 5  
 **Agent ID:** `98833621-fede-5c81-afbe-128ac2b900bf`
 
 ---
@@ -15,7 +15,7 @@ Complex, multi-step Corporate Tax & Statutory Reporting process for Spain: the a
 
 **Type:** Custom
 
-Collect the source data for the Spain Corporate Tax & Statutory Reporting cycle (PDFs, CSVs, ledger/payroll exports, JSON). Confirm the legal entity, identifiers (tax / registration numbers) and the period in scope, then confirm which of these outputs are required this cycle: Build the Modelo 200 Corporate Tax Return; Build Cuentas Anuales XBRL (Registro Mercantil); Build a Spain Personal Tax-Optimization Plan (JSON).
+Collect the source data for the Spain Corporate Tax & Statutory Reporting cycle (PDFs, CSVs, ledger/payroll exports, JSON). Confirm the legal entity, identifiers (tax / registration numbers) and the period in scope, then confirm which of these outputs are required this cycle: Build the Modelo 200 Corporate Tax Return; Build Cuentas Anuales XBRL (Registro Mercantil); Build a Spain Personal Tax-Optimization Plan (JSON); Build the Modelo 111 Quarterly Withholding Return; Build the Modelo 190 Annual Withholding Summary.
 
 > **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
 
@@ -57,7 +57,31 @@ Convert a Spanish taxpayer’s income and asset profile into a prioritized tax-o
 
 ---
 
-### Step 5: Cross-filing reconciliation
+### Step 5: Build the Modelo 111 Quarterly Withholding Return
+
+**Type:** Skill  
+**Region:** spain  
+**Skill ID:** `d3ff0f71-7bec-48c0-8a5a-3b37667ed55b`
+
+Convert quarterly payroll and professional-fee withholding into the AEAT Modelo 111 casilla dataset — trabajo and actividades blocks recomputed from the per-person ledger
+
+> **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
+
+---
+
+### Step 6: Build the Modelo 190 Annual Withholding Summary
+
+**Type:** Skill  
+**Region:** spain  
+**Skill ID:** `764b0d28-e1ab-421c-b6af-606fa7dbd475`
+
+Convert the year's per-perceptor withholding ledger into the AEAT Modelo 190 fixed-width file — clave/subclave records reconciled to the four Modelo 111 quarters
+
+> **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
+
+---
+
+### Step 7: Cross-filing reconciliation
 
 **Type:** Custom
 
@@ -67,7 +91,7 @@ Reconcile shared figures and identifiers across every output produced above so t
 
 ---
 
-### Step 6: Validate & submit
+### Step 8: Validate & submit
 
 **Type:** Custom
 

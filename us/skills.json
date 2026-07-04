@@ -1328,6 +1328,51 @@
         "build"
       ],
       "file": "fincen/build-ctr-bsa-xml.md"
+    },
+    {
+      "uuid": "78ef0e17-b291-43dc-8739-21b8afbc3152",
+      "name": "Build a NAUPA II Unclaimed Property Report",
+      "description": "Convert dormant-account and outstanding-check data into NAUPA II state escheat files — dormancy and priority-rule routing, due-diligence drops, and SUMINFO totals equal to the remittance",
+      "tags": [
+        "escheat",
+        "naupa",
+        "unclaimed-property",
+        "us",
+        "state-filing",
+        "build"
+      ],
+      "file": "escheat/build-naupa2-unclaimed-property.md"
+    },
+    {
+      "uuid": "ec02eb0e-9680-4f93-9d7c-375d0980ec84",
+      "name": "Build Claim Status Inquiry EDI (X12 276/277)",
+      "description": "Convert a claim follow-up worklist into an X12 276 status request (005010X212) and parse the 277's STC codes into a worked follow-up list — the step between the 837 and the 835",
+      "tags": [
+        "healthcare-edi",
+        "x12",
+        "276",
+        "277",
+        "claim-status",
+        "hipaa",
+        "build",
+        "parse"
+      ],
+      "file": "healthcare-edi/build-276-277-claim-status-edi.md"
+    },
+    {
+      "uuid": "17076c1a-4728-47ca-a02e-7ede39b53829",
+      "name": "Build Prior Authorization EDI (X12 278)",
+      "description": "Convert an authorization request into an X12 278 services review (005010X217) and parse the response's HCR action codes and certification number for the 837",
+      "tags": [
+        "healthcare-edi",
+        "x12",
+        "278",
+        "prior-authorization",
+        "hipaa",
+        "build",
+        "parse"
+      ],
+      "file": "healthcare-edi/build-278-prior-authorization-edi.md"
     }
   ]
 }

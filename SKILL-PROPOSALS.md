@@ -9,6 +9,13 @@
 > it can be authored to the standard in `README.md` and slotted into the existing
 > `skills.json` / `build-agents.mjs` pipeline.
 
+> **Status — implemented.** All four waves were authored: the library grew to
+> **425 skills across 40 regions**, the nine 3-skill regions gained proper
+> process agents, and the Tier 2/3 items (transfer pricing, pain.002/camt.054,
+> US 1120-S/5500/CTR, Germany Gewerbesteuer, France DAS2, China CIT annual,
+> Mexico IMSS SUA, …) all exist in the tree. The follow-up review and the next
+> round of proposals live in **`SKILL-PROPOSALS-2.md`**.
+
 ---
 
 ## 1. What was reviewed

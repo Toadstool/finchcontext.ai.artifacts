@@ -360,6 +360,22 @@
         "statystyka"
       ],
       "file": "statistics/build-gus-z06-report.md"
+    },
+    {
+      "uuid": "42f35042-840c-4ee9-90e7-53fd2f4a7702",
+      "name": "Generate KSeF FA(3) Invoice XML (KSeF 2.0)",
+      "description": "Convert a source invoice into upload-ready KSeF 2.0 FA(3) XML — the schema of the 2026 mandatory phase-in, with the Zalacznik attachment block, VAT-group roles, and recomputed per-rate totals",
+      "tags": [
+        "e-invoicing",
+        "ksef",
+        "fa3",
+        "poland",
+        "xml",
+        "vat",
+        "generate",
+        "convert"
+      ],
+      "file": "ksef/generate-ksef-fa3-xml.md"
     }
   ]
 }

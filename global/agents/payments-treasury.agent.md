@@ -1,10 +1,10 @@
 # Agent: Global Payments & Treasury Agent
 
-Complex, multi-step Payments & Treasury process for Global: treasury disbursement — building bank-ready payment and collection files in the market's clearing formats. Orchestrates 6 skills end to end with intake, cross-filing reconciliation and submission gates.
+Complex, multi-step Payments & Treasury process for Global: treasury disbursement — building bank-ready payment and collection files in the market's clearing formats. Orchestrates 7 skills end to end with intake, cross-filing reconciliation and submission gates.
 
 **Region:** Global  
 **Process:** Payments & Treasury  
-**Skill steps:** 6  
+**Skill steps:** 7  
 **Agent ID:** `a499c334-d5f2-52c1-a448-00732ac054b9`
 
 ---
@@ -15,13 +15,25 @@ Complex, multi-step Payments & Treasury process for Global: treasury disbursemen
 
 **Type:** Custom
 
-Collect the source data for the Global Payments & Treasury cycle (PDFs, CSVs, ledger/payroll exports, JSON). Confirm the legal entity, identifiers (tax / registration numbers) and the period in scope, then confirm which of these outputs are required this cycle: Parse a camt.053 Bank Statement into Reconciliation Data; Parse a camt.054 Debit/Credit Notification; Parse an MT940 Statement into Reconciliation Data; Build an ISO 20022 pain.001 Credit Transfer XML; Build a SEPA Direct Debit pain.008 XML; Parse a pain.002 Payment Status Report.
+Collect the source data for the Global Payments & Treasury cycle (PDFs, CSVs, ledger/payroll exports, JSON). Confirm the legal entity, identifiers (tax / registration numbers) and the period in scope, then confirm which of these outputs are required this cycle: Parse a camt.052 Intraday Account Report; Parse a camt.053 Bank Statement into Reconciliation Data; Parse a camt.054 Debit/Credit Notification; Parse an MT940 Statement into Reconciliation Data; Build an ISO 20022 pain.001 Credit Transfer XML; Build a SEPA Direct Debit pain.008 XML; Parse a pain.002 Payment Status Report.
 
 > **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
 
 ---
 
-### Step 2: Parse a camt.053 Bank Statement into Reconciliation Data
+### Step 2: Parse a camt.052 Intraday Account Report
+
+**Type:** Skill  
+**Region:** global  
+**Skill ID:** `758456d8-c507-4377-ab8f-77c073608bed`
+
+Convert an ISO 20022 camt.052 intraday report into a cash-position dataset — sequence handling, OPBD/ITBD balance checks, booked vs pending entries matched to pain.001 payments
+
+> **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
+
+---
+
+### Step 3: Parse a camt.053 Bank Statement into Reconciliation Data
 
 **Type:** Skill  
 **Region:** global  
@@ -33,7 +45,7 @@ Parse an ISO 20022 camt.053 end-of-day statement into postable cash-application 
 
 ---
 
-### Step 3: Parse a camt.054 Debit/Credit Notification
+### Step 4: Parse a camt.054 Debit/Credit Notification
 
 **Type:** Skill  
 **Region:** global  
@@ -45,7 +57,7 @@ Convert an ISO 20022 camt.054 into structured notification data — each debit/c
 
 ---
 
-### Step 4: Parse an MT940 Statement into Reconciliation Data
+### Step 5: Parse an MT940 Statement into Reconciliation Data
 
 **Type:** Skill  
 **Region:** global  
@@ -57,7 +69,7 @@ Parse a SWIFT MT940 customer statement into structured reconciliation data — :
 
 ---
 
-### Step 5: Build an ISO 20022 pain.001 Credit Transfer XML
+### Step 6: Build an ISO 20022 pain.001 Credit Transfer XML
 
 **Type:** Skill  
 **Region:** global  
@@ -69,7 +81,7 @@ Convert a payment batch into a pain.001.001.09 customer credit transfer initiati
 
 ---
 
-### Step 6: Build a SEPA Direct Debit pain.008 XML
+### Step 7: Build a SEPA Direct Debit pain.008 XML
 
 **Type:** Skill  
 **Region:** global  
@@ -81,7 +93,7 @@ Convert collection instructions into a pain.008 SEPA direct debit XML — credit
 
 ---
 
-### Step 7: Parse a pain.002 Payment Status Report
+### Step 8: Parse a pain.002 Payment Status Report
 
 **Type:** Skill  
 **Region:** global  
@@ -93,7 +105,7 @@ Convert an ISO 20022 pain.002 into structured payment-status data — group/paym
 
 ---
 
-### Step 8: Cross-filing reconciliation
+### Step 9: Cross-filing reconciliation
 
 **Type:** Custom
 
@@ -103,7 +115,7 @@ Reconcile shared figures and identifiers across every output produced above so t
 
 ---
 
-### Step 9: Validate & submit
+### Step 10: Validate & submit
 
 **Type:** Custom
 

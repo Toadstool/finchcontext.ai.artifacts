@@ -5,14 +5,14 @@
   "region": "spain",
   "process": "direct-tax-reporting",
   "name": "Spain Corporate Tax & Statutory Reporting Agent",
-  "description": "Complex, multi-step Corporate Tax & Statutory Reporting process for Spain: the annual close — corporate/income-tax returns and withholding, plus statutory financial statements, disclosures and statistics filings. Orchestrates 3 skills end to end with intake, cross-filing reconciliation and submission gates.",
-  "skillStepCount": 3,
+  "description": "Complex, multi-step Corporate Tax & Statutory Reporting process for Spain: the annual close — corporate/income-tax returns and withholding, plus statutory financial statements, disclosures and statistics filings. Orchestrates 5 skills end to end with intake, cross-filing reconciliation and submission gates.",
+  "skillStepCount": 5,
   "steps": [
     {
       "order": 1,
       "type": "custom",
       "title": "Intake & scope",
-      "instruction": "Collect the source data for the Spain Corporate Tax & Statutory Reporting cycle (PDFs, CSVs, ledger/payroll exports, JSON). Confirm the legal entity, identifiers (tax / registration numbers) and the period in scope, then confirm which of these outputs are required this cycle: Build the Modelo 200 Corporate Tax Return; Build Cuentas Anuales XBRL (Registro Mercantil); Build a Spain Personal Tax-Optimization Plan (JSON)."
+      "instruction": "Collect the source data for the Spain Corporate Tax & Statutory Reporting cycle (PDFs, CSVs, ledger/payroll exports, JSON). Confirm the legal entity, identifiers (tax / registration numbers) and the period in scope, then confirm which of these outputs are required this cycle: Build the Modelo 200 Corporate Tax Return; Build Cuentas Anuales XBRL (Registro Mercantil); Build a Spain Personal Tax-Optimization Plan (JSON); Build the Modelo 111 Quarterly Withholding Return; Build the Modelo 190 Annual Withholding Summary."
     },
     {
       "order": 2,
@@ -40,12 +40,28 @@
     },
     {
       "order": 5,
+      "type": "skill",
+      "name": "Build the Modelo 111 Quarterly Withholding Return",
+      "skillId": "d3ff0f71-7bec-48c0-8a5a-3b37667ed55b",
+      "region": "spain",
+      "description": "Convert quarterly payroll and professional-fee withholding into the AEAT Modelo 111 casilla dataset — trabajo and actividades blocks recomputed from the per-person ledger"
+    },
+    {
+      "order": 6,
+      "type": "skill",
+      "name": "Build the Modelo 190 Annual Withholding Summary",
+      "skillId": "764b0d28-e1ab-421c-b6af-606fa7dbd475",
+      "region": "spain",
+      "description": "Convert the year's per-perceptor withholding ledger into the AEAT Modelo 190 fixed-width file — clave/subclave records reconciled to the four Modelo 111 quarters"
+    },
+    {
+      "order": 7,
       "type": "custom",
       "title": "Cross-filing reconciliation",
       "instruction": "Reconcile shared figures and identifiers across every output produced above so the Corporate Tax & Statutory Reporting filings agree with one another (e.g. invoice totals vs. the VAT return, gross pay vs. social-security bases, ledger vs. statutory accounts). Recompute every derived total — never trust a printed figure. Surface any discrepancy to the user before continuing."
     },
     {
-      "order": 6,
+      "order": 8,
       "type": "custom",
       "title": "Validate & submit",
       "instruction": "Run each output through its skill's own validation checklist. For each filing, state the submission channel and statutory deadline, list the pre-submission checks the user must perform in the official portal, and confirm with the user before they file."

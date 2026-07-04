@@ -1,10 +1,10 @@
 # Agent: United States Healthcare Data Exchange Agent
 
-Complex, multi-step Healthcare Data Exchange process for United States: healthcare transaction processing — claims, eligibility, prescriptions and enrolment in the market's mandated formats. Orchestrates 6 skills end to end with intake, cross-filing reconciliation and submission gates.
+Complex, multi-step Healthcare Data Exchange process for United States: healthcare transaction processing — claims, eligibility, prescriptions and enrolment in the market's mandated formats. Orchestrates 8 skills end to end with intake, cross-filing reconciliation and submission gates.
 
 **Region:** United States  
 **Process:** Healthcare Data Exchange  
-**Skill steps:** 6  
+**Skill steps:** 8  
 **Agent ID:** `90290d78-e963-5b79-9d71-058ed3b03e08`
 
 ---
@@ -15,7 +15,7 @@ Complex, multi-step Healthcare Data Exchange process for United States: healthca
 
 **Type:** Custom
 
-Collect the source data for the United States Healthcare Data Exchange cycle (PDFs, CSVs, ledger/payroll exports, JSON). Confirm the legal entity, identifiers (tax / registration numbers) and the period in scope, then confirm which of these outputs are required this cycle: Build Eligibility Inquiry/Response EDI (X12 270/271); Build Benefit Enrollment EDI (X12 834); Build Health Care Claim EDI (X12 837); Build ACA 1094-C/1095-C E-File (IRS AIR XML); Build E-Prescribing Transaction (NCPDP SCRIPT); Parse Health Care Remittance EDI (X12 835).
+Collect the source data for the United States Healthcare Data Exchange cycle (PDFs, CSVs, ledger/payroll exports, JSON). Confirm the legal entity, identifiers (tax / registration numbers) and the period in scope, then confirm which of these outputs are required this cycle: Build Eligibility Inquiry/Response EDI (X12 270/271); Build Claim Status Inquiry EDI (X12 276/277); Build Prior Authorization EDI (X12 278); Build Benefit Enrollment EDI (X12 834); Build Health Care Claim EDI (X12 837); Build ACA 1094-C/1095-C E-File (IRS AIR XML); Build E-Prescribing Transaction (NCPDP SCRIPT); Parse Health Care Remittance EDI (X12 835).
 
 > **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
 
@@ -33,7 +33,31 @@ Build an ASC X12N 270 eligibility/benefit inquiry and parse the 271 response (00
 
 ---
 
-### Step 3: Build Benefit Enrollment EDI (X12 834)
+### Step 3: Build Claim Status Inquiry EDI (X12 276/277)
+
+**Type:** Skill  
+**Region:** us  
+**Skill ID:** `ec02eb0e-9680-4f93-9d7c-375d0980ec84`
+
+Convert a claim follow-up worklist into an X12 276 status request (005010X212) and parse the 277's STC codes into a worked follow-up list — the step between the 837 and the 835
+
+> **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
+
+---
+
+### Step 4: Build Prior Authorization EDI (X12 278)
+
+**Type:** Skill  
+**Region:** us  
+**Skill ID:** `17076c1a-4728-47ca-a02e-7ede39b53829`
+
+Convert an authorization request into an X12 278 services review (005010X217) and parse the response's HCR action codes and certification number for the 837
+
+> **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
+
+---
+
+### Step 5: Build Benefit Enrollment EDI (X12 834)
 
 **Type:** Skill  
 **Region:** us  
@@ -45,7 +69,7 @@ Convert member eligibility changes into an ASC X12N 834 Benefit Enrollment and M
 
 ---
 
-### Step 4: Build Health Care Claim EDI (X12 837)
+### Step 6: Build Health Care Claim EDI (X12 837)
 
 **Type:** Skill  
 **Region:** us  
@@ -57,7 +81,7 @@ Convert a patient encounter into an ASC X12N 837 health care claim (837P 005010X
 
 ---
 
-### Step 5: Build ACA 1094-C/1095-C E-File (IRS AIR XML)
+### Step 7: Build ACA 1094-C/1095-C E-File (IRS AIR XML)
 
 **Type:** Skill  
 **Region:** us  
@@ -69,7 +93,7 @@ Convert an ALE's health-coverage-offer data into the IRS AIR XML pair (Manifest 
 
 ---
 
-### Step 6: Build E-Prescribing Transaction (NCPDP SCRIPT)
+### Step 8: Build E-Prescribing Transaction (NCPDP SCRIPT)
 
 **Type:** Skill  
 **Region:** us  
@@ -81,7 +105,7 @@ Convert a prescription into an NCPDP SCRIPT XML transaction (NewRx, renewal, cha
 
 ---
 
-### Step 7: Parse Health Care Remittance EDI (X12 835)
+### Step 9: Parse Health Care Remittance EDI (X12 835)
 
 **Type:** Skill  
 **Region:** us  
@@ -93,7 +117,7 @@ Parse an ASC X12N 835 remittance advice (005010X221A1) into postable A/R data �
 
 ---
 
-### Step 8: Cross-filing reconciliation
+### Step 10: Cross-filing reconciliation
 
 **Type:** Custom
 
@@ -103,7 +127,7 @@ Reconcile shared figures and identifiers across every output produced above so t
 
 ---
 
-### Step 9: Validate & submit
+### Step 11: Validate & submit
 
 **Type:** Custom
 

@@ -5,17 +5,25 @@
   "region": "global",
   "process": "payments-treasury",
   "name": "Global Payments & Treasury Agent",
-  "description": "Complex, multi-step Payments & Treasury process for Global: treasury disbursement — building bank-ready payment and collection files in the market's clearing formats. Orchestrates 6 skills end to end with intake, cross-filing reconciliation and submission gates.",
-  "skillStepCount": 6,
+  "description": "Complex, multi-step Payments & Treasury process for Global: treasury disbursement — building bank-ready payment and collection files in the market's clearing formats. Orchestrates 7 skills end to end with intake, cross-filing reconciliation and submission gates.",
+  "skillStepCount": 7,
   "steps": [
     {
       "order": 1,
       "type": "custom",
       "title": "Intake & scope",
-      "instruction": "Collect the source data for the Global Payments & Treasury cycle (PDFs, CSVs, ledger/payroll exports, JSON). Confirm the legal entity, identifiers (tax / registration numbers) and the period in scope, then confirm which of these outputs are required this cycle: Parse a camt.053 Bank Statement into Reconciliation Data; Parse a camt.054 Debit/Credit Notification; Parse an MT940 Statement into Reconciliation Data; Build an ISO 20022 pain.001 Credit Transfer XML; Build a SEPA Direct Debit pain.008 XML; Parse a pain.002 Payment Status Report."
+      "instruction": "Collect the source data for the Global Payments & Treasury cycle (PDFs, CSVs, ledger/payroll exports, JSON). Confirm the legal entity, identifiers (tax / registration numbers) and the period in scope, then confirm which of these outputs are required this cycle: Parse a camt.052 Intraday Account Report; Parse a camt.053 Bank Statement into Reconciliation Data; Parse a camt.054 Debit/Credit Notification; Parse an MT940 Statement into Reconciliation Data; Build an ISO 20022 pain.001 Credit Transfer XML; Build a SEPA Direct Debit pain.008 XML; Parse a pain.002 Payment Status Report."
     },
     {
       "order": 2,
+      "type": "skill",
+      "name": "Parse a camt.052 Intraday Account Report",
+      "skillId": "758456d8-c507-4377-ab8f-77c073608bed",
+      "region": "global",
+      "description": "Convert an ISO 20022 camt.052 intraday report into a cash-position dataset — sequence handling, OPBD/ITBD balance checks, booked vs pending entries matched to pain.001 payments"
+    },
+    {
+      "order": 3,
       "type": "skill",
       "name": "Parse a camt.053 Bank Statement into Reconciliation Data",
       "skillId": "564cfd4b-9d74-494f-9d2a-53a8cdff961e",
@@ -23,7 +31,7 @@
       "description": "Parse an ISO 20022 camt.053 end-of-day statement into postable cash-application data — statement/entry/transaction-details hierarchy, bank-transaction-code domain/family/subfamily, references, balance types (OPBD/CLBD), and a worked example"
     },
     {
-      "order": 3,
+      "order": 4,
       "type": "skill",
       "name": "Parse a camt.054 Debit/Credit Notification",
       "skillId": "97a2a788-da21-4f00-89dd-ca01943f51de",
@@ -31,7 +39,7 @@
       "description": "Convert an ISO 20022 camt.054 into structured notification data — each debit/credit entry with amounts, dates, references and remittance — to break a batch booking into its transactions"
     },
     {
-      "order": 4,
+      "order": 5,
       "type": "skill",
       "name": "Parse an MT940 Statement into Reconciliation Data",
       "skillId": "8f5fd069-d1c3-4df8-8eba-5776deffb1f7",
@@ -39,7 +47,7 @@
       "description": "Parse a SWIFT MT940 customer statement into structured reconciliation data — :20:/:25:/:28C:/:60F:/:61:/:86: tags, transaction-type codes, balance continuity checks, and a worked example"
     },
     {
-      "order": 5,
+      "order": 6,
       "type": "skill",
       "name": "Build an ISO 20022 pain.001 Credit Transfer XML",
       "skillId": "cb932688-2bdc-4407-82b3-ba3eb69b3cd9",
@@ -47,7 +55,7 @@
       "description": "Convert a payment batch into a pain.001.001.09 customer credit transfer initiation XML — group header/payment info/transaction blocks, IBAN/BIC, SEPA vs cross-border usage, charge bearer, control-sum rules, and a worked SEPA example"
     },
     {
-      "order": 6,
+      "order": 7,
       "type": "skill",
       "name": "Build a SEPA Direct Debit pain.008 XML",
       "skillId": "c8961fb7-948a-4b0c-8ab1-514ca3b2cdaf",
@@ -55,7 +63,7 @@
       "description": "Convert collection instructions into a pain.008 SEPA direct debit XML — creditor identifier, mandate data, FRST/RCUR/OOFF/FNAL sequence types, pre-notification rules, and a worked example"
     },
     {
-      "order": 7,
+      "order": 8,
       "type": "skill",
       "name": "Parse a pain.002 Payment Status Report",
       "skillId": "2899c26a-8964-443b-9a71-b525dd399230",
@@ -63,13 +71,13 @@
       "description": "Convert an ISO 20022 pain.002 into structured payment-status data — group/payment/transaction status and ISO reason codes — to match accepted vs rejected items against the original pain.001/pain.008"
     },
     {
-      "order": 8,
+      "order": 9,
       "type": "custom",
       "title": "Cross-filing reconciliation",
       "instruction": "Reconcile shared figures and identifiers across every output produced above so the Payments & Treasury filings agree with one another (e.g. invoice totals vs. the VAT return, gross pay vs. social-security bases, ledger vs. statutory accounts). Recompute every derived total — never trust a printed figure. Surface any discrepancy to the user before continuing."
     },
     {
-      "order": 9,
+      "order": 10,
       "type": "custom",
       "title": "Validate & submit",
       "instruction": "Run each output through its skill's own validation checklist. For each filing, state the submission channel and statutory deadline, list the pre-submission checks the user must perform in the official portal, and confirm with the user before they file."

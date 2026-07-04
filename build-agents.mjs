@@ -72,6 +72,7 @@ const SLUG_DOMAIN = {
   disclosure: "reporting", sustainability: "reporting", insurance: "reporting",
   aml: "compliance", sanctions: "compliance", fincen: "compliance", fatca: "compliance",
   dac7: "compliance", ubo: "compliance", esr: "compliance", regulatory: "compliance",
+  escheat: "compliance",
   healthcare: "healthcare", "healthcare-edi": "healthcare",
   "legal-ediscovery": "legal", "legal-arbitration": "legal", foia: "legal",
   "legal-billing": "legal", "legal-corporate": "legal", "legal-disputes": "legal",
@@ -446,9 +447,10 @@ const REGION_OVERRIDES = {
   },
   // Global: the default tax+reporting bundle mixes two unrelated cycles —
   // international corporate income tax (transfer pricing + Pillar Two) and the
-  // CRS automatic exchange of financial-account information. Split out a dedicated
-  // BEPS documentation agent; CRS is left as a standalone skill until enough AEOI
-  // companions (FATCA 8966, DAC2) exist to stand up an information-exchange agent.
+  // AEOI automatic exchange of information. Split into a dedicated BEPS
+  // documentation agent and — now that the OECD CbC report and the CRS status-
+  // message parser exist — a Global Information Exchange (AEOI) agent that closes
+  // the CRS-orphan gap documented in AGENTS-PROPOSALS.md §3.2.
   global: {
     replaces: ["direct-tax-reporting"],
     agents: [
@@ -463,6 +465,19 @@ const REGION_OVERRIDES = {
           "transfer-pricing/build-tp-master-file.md",
           "transfer-pricing/build-tp-local-file.md",
           "tax/build-pillar2-globe-information-return.md",
+        ],
+      },
+      {
+        key: "information-exchange",
+        title: "Global Information Exchange (AEOI)",
+        blurb:
+          "the automatic-exchange reporting loop — the CRS report, the OECD " +
+          "country-by-country XML, and the status-message triage that turns " +
+          "authority feedback into OECD2/OECD3 corrections",
+        files: [
+          "tax/build-crs-oecd-xml.md",
+          "tax/build-cbc-oecd-xml.md",
+          "tax/parse-crs-status-message.md",
         ],
       },
     ],
@@ -509,6 +524,71 @@ const REGION_OVERRIDES = {
           "financial-statements/generate-e-bilanz-xbrl.md",
           "tax/build-gewerbesteuer-xml.md",
           "financial-statements/generate-bundesanzeiger-offenlegung-xbrl.md",
+        ],
+      },
+    ],
+  },
+  // Italy & Spain: same Annual Statutory Close workflow archetype as UK/Germany —
+  // possible now that each region has all three legs (payroll year-end ↔
+  // statutory accounts ↔ tax settlement). Added on top of the default partition
+  // agents (replaces nothing), per SKILL-PROPOSALS-2.md §4.
+  italy: {
+    replaces: [],
+    agents: [
+      {
+        key: "annual-statutory-close",
+        title: "Annual Statutory Close",
+        blurb:
+          "the Italian year-end close — the Certificazione Unica certifications, the " +
+          "Modello 770 reconciliation of every ritenuta to its F24 payment, and the " +
+          "bilancio XBRL filed at the Registro delle Imprese, all tied to one set of " +
+          "payroll and ledger figures",
+        files: [
+          "payroll/build-certificazione-unica-xml.md",
+          "tax/build-modello-770.md",
+          "tax/build-f24-delega-pagamento.md",
+          "financial-statements/build-bilancio-xbrl.md",
+        ],
+      },
+    ],
+  },
+  // Belgium: the employer year cycle — quarterly DmfA wage bases roll up into the
+  // annual 281.10 fiches and into the personnel costs of the CBSO accounts. The
+  // three legs sit in different domains (payroll ×2, reporting ×1), so no default
+  // bundle reaches the threshold; the workflow override is what makes them an agent.
+  belgium: {
+    replaces: [],
+    agents: [
+      {
+        key: "annual-statutory-close",
+        title: "Annual Statutory Close",
+        blurb:
+          "the Belgian employer year-end — four DmfA quarters, the Belcotax 281.10/" +
+          "281.50 fiches reconciled to them and to the précompte payments, and the " +
+          "NBB/CBSO annual accounts whose personnel costs tie to the same wage base",
+        files: [
+          "social-security/build-dmfa-declaration.md",
+          "payroll/build-belcotax-281-xml.md",
+          "financial-statements/build-nbb-cbso-annual-accounts.md",
+        ],
+      },
+    ],
+  },
+  spain: {
+    replaces: [],
+    agents: [
+      {
+        key: "annual-statutory-close",
+        title: "Annual Statutory Close",
+        blurb:
+          "the Spanish year-end close — the Modelo 190 annual withholding summary " +
+          "reconciled to the four Modelo 111 quarters, the cuentas anuales XBRL, and " +
+          "the Modelo 200 corporate-tax return built from the same accounts",
+        files: [
+          "tax/build-modelo-111.md",
+          "tax/build-modelo-190.md",
+          "financial-statements/build-cuentas-anuales-xbrl.md",
+          "corporate-tax/build-modelo-200.md",
         ],
       },
     ],

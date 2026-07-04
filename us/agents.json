@@ -25,9 +25,9 @@
       "uuid": "90290d78-e963-5b79-9d71-058ed3b03e08",
       "process": "healthcare",
       "name": "United States Healthcare Data Exchange Agent",
-      "description": "Complex, multi-step Healthcare Data Exchange process for United States: healthcare transaction processing — claims, eligibility, prescriptions and enrolment in the market's mandated formats. Orchestrates 6 skills end to end with intake, cross-filing reconciliation and submission gates.",
-      "skillStepCount": 6,
-      "stepCount": 9,
+      "description": "Complex, multi-step Healthcare Data Exchange process for United States: healthcare transaction processing — claims, eligibility, prescriptions and enrolment in the market's mandated formats. Orchestrates 8 skills end to end with intake, cross-filing reconciliation and submission gates.",
+      "skillStepCount": 8,
+      "stepCount": 11,
       "file": "agents/healthcare.agent.json",
       "doc": "agents/healthcare.agent.md"
     },

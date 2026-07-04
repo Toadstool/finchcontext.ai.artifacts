@@ -243,6 +243,21 @@
         "convert"
       ],
       "file": "legal-ediscovery/build-ledes-1998b-billing.md"
+    },
+    {
+      "uuid": "713a248b-6a25-491e-ad41-29fded6ab595",
+      "name": "Build the Form 3CD Tax Audit Report JSON",
+      "description": "Convert books, GST and TDS data into the clause-by-clause Form 3CA/3CB-3CD JSON for the e-filing portal — clause 20(b)/21/26/31/34/44 computed and cross-checked, with flags for the CA",
+      "tags": [
+        "tax-audit",
+        "form-3cd",
+        "india",
+        "44ab",
+        "json",
+        "e-filing",
+        "build"
+      ],
+      "file": "tax-audit/build-form-3cd-json.md"
     }
   ]
 }

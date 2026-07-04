@@ -35,6 +35,51 @@
         "law 4172 2013"
       ],
       "file": "tax-optimization/build-greece-tax-optimization-plan.md"
+    },
+    {
+      "uuid": "b96e85cb-c2a3-4609-a46e-d7b423b70321",
+      "name": "Build a myDATA Expenses Classification",
+      "description": "Convert received purchase invoices into the AADE ExpensesClassificationsDoc XML — E3 and VAT-deduction codes per line, keyed by MARK, reconciled to the F2 input-VAT boxes",
+      "tags": [
+        "e-invoicing",
+        "mydata",
+        "expenses-classification",
+        "greece",
+        "aade",
+        "xml",
+        "build"
+      ],
+      "file": "mydata/build-mydata-expenses-classification.md"
+    },
+    {
+      "uuid": "13cd9fcc-45c7-4744-b61d-8f4c1c5eafd6",
+      "name": "Build the Greek Periodic VAT Return (F2)",
+      "description": "Convert sales/purchase ledgers into the AADE F2 periodic VAT return — per-rate outputs, deductible input VAT, intra-EU boxes, and the settlement, reconciled to the myDATA ledger",
+      "tags": [
+        "vat",
+        "f2",
+        "greece",
+        "aade",
+        "mydata",
+        "return",
+        "build"
+      ],
+      "file": "vat/build-vat-return-f2.md"
+    },
+    {
+      "uuid": "364d993d-ff1a-4d1d-874a-15fcc31b37da",
+      "name": "Build the APD Social Security Declaration (e-EFKA)",
+      "description": "Convert monthly payroll into the e-EFKA APD file — per-employee coverage-package rows with insurance days and recomputed employee/employer contributions",
+      "tags": [
+        "payroll",
+        "apd",
+        "efka",
+        "greece",
+        "social-security",
+        "contributions",
+        "build"
+      ],
+      "file": "payroll/build-apd-efka-declaration.md"
     }
   ]
 }
