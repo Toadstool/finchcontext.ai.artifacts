@@ -17,12 +17,6 @@ const TODAY = new Date().toISOString().slice(0, 10);
 const CSS_VERSION = createHash("sha256").update(readFileSync("skill.css")).digest("hex").slice(0, 8);
 const CSS_HREF = `${BASE}/skill.css?v=${CSS_VERSION}`;
 
-// The "Request premium version" CTA on every skill page links to the web app's
-// localized "Pro Skill Upgrade" page — https://finchcontext.com/<lang>-<region>/validate
-// The skill identity is passed via query params (the static pages can't write
-// to the SPA's sessionStorage).
-const PREMIUM_PATH = "validate";
-
 // Regions that map to a selectable market in the web app. Mirrors ALL_REGIONS
 // (including the cross-border "global") in the finchcontext.web repo; keep in
 // sync. The market is the region slug itself.
@@ -388,17 +382,6 @@ function pageTemplate({ title, description, keywords, canonical, region, regionN
     "@graph": [techArticle, ...(howTo ? [howTo] : []), faq],
   };
 
-  // "Request premium version" CTA — links to the web app's localized Pro Skill
-  // Upgrade page, carrying the skill identity so that page can explain the
-  // request and attribute it to this exact skill.
-  const premiumParams = new URLSearchParams({
-    skill: h1 || title,
-    region,
-    uuid: uuid || "",
-  }).toString();
-  const premiumBase = `${SITE}${appPrefix(region)}/${PREMIUM_PATH}`;
-  const premiumHref = `${premiumBase}?${premiumParams}`;
-
   return `<!DOCTYPE html>
 <html lang="en">
   <head>
@@ -446,7 +429,6 @@ ${siteHeader(region)}
 ${introBlock(kind)}
       <div class="skill-actions">
         <button type="button" class="skill-btn" id="copy-btn">${esc(copyLabel)}</button>
-        <a class="skill-btn skill-btn--premium" id="premium-btn" href="${esc(premiumHref)}">Request premium version</a>
       </div>
       <article class="skill-content">
 ${bodyHtml}
