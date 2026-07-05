@@ -66,6 +66,34 @@
         "build"
       ],
       "file": "saf-t/build-saft-financial.md"
+    },
+    {
+      "uuid": "b71016b6-a2e4-48f7-8831-1e80f0bd76bf",
+      "name": "Build the Norwegian Company Tax Return (Skattemelding)",
+      "description": "Convert an AS's books into the new company skattemelding dataset — næringsspesifikasjon, saldo depreciation, temporary-difference roll and a recomputed taxable-income walk at 22%",
+      "tags": [
+        "skattemelding",
+        "norway",
+        "corporate-tax",
+        "skatteetaten",
+        "altinn",
+        "build"
+      ],
+      "file": "tax/build-skattemelding-company.md"
+    },
+    {
+      "uuid": "9e4c8683-a2b7-4f91-baed-e981d05d7933",
+      "name": "Build the Annual Accounts Filing (Regnskapsregisteret)",
+      "description": "Convert adopted Norwegian annual accounts into the Regnskapsregisteret filing dataset — register layouts, recomputed result chain and balance equality, adoption metadata — via Altinn",
+      "tags": [
+        "arsregnskap",
+        "norway",
+        "financial-statements",
+        "regnskapsregisteret",
+        "brreg",
+        "build"
+      ],
+      "file": "financial-statements/build-regnskapsregisteret-arsregnskap.md"
     }
   ]
 }

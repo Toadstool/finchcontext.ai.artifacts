@@ -5,9 +5,9 @@
       "uuid": "d9836ce1-a204-561a-a357-c62b20243f12",
       "process": "direct-tax-reporting",
       "name": "Canada Corporate Tax & Statutory Reporting Agent",
-      "description": "Complex, multi-step Corporate Tax & Statutory Reporting process for Canada: the annual close — corporate/income-tax returns and withholding, plus statutory financial statements, disclosures and statistics filings. Orchestrates 3 skills end to end with intake, cross-filing reconciliation and submission gates.",
-      "skillStepCount": 3,
-      "stepCount": 6,
+      "description": "Complex, multi-step Corporate Tax & Statutory Reporting process for Canada: the annual close — corporate/income-tax returns and withholding, plus statutory financial statements, disclosures and statistics filings. Orchestrates 4 skills end to end with intake, cross-filing reconciliation and submission gates.",
+      "skillStepCount": 4,
+      "stepCount": 7,
       "file": "agents/direct-tax-reporting.agent.json",
       "doc": "agents/direct-tax-reporting.agent.md"
     },

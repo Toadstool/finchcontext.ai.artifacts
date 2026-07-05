@@ -49,6 +49,7 @@ const REGION_NAMES = {
 // financial-tax). Unknown slugs default to "tax".
 const SLUG_DOMAIN = {
   tax: "tax", "corporate-tax": "tax", "corporation-tax": "tax", "business-tax": "tax",
+  "exempt-orgs": "tax",
   "local-tax": "tax", pit: "tax", "withholding-tax": "tax", wht: "tax", tds: "tax",
   cis: "tax", trusts: "tax", "information-returns": "tax", "tax-optimization": "tax",
   "financial-tax": "tax", "transfer-pricing": "tax",
@@ -288,23 +289,29 @@ const REGION_OVERRIDES = {
         key: "federal-business-income-tax",
         title: "Federal Business Income Tax",
         blurb:
-          "the annual entity-return cycle — partnership and corporate income-tax " +
-          "e-files (1065, 1120, 1120-S) built from the books and reconciled to the " +
-          "trial balance",
+          "the annual entity-return cycle — partnership, corporate and exempt-" +
+          "organization e-files (1065, 1120, 1120-S, 990) built from the books, " +
+          "K-1 data extraction on the investor side, and the Delaware franchise " +
+          "report that closes the entity's annual state duty",
         files: [
           "business-tax/build-1065-mef-xml.md",
+          "business-tax/parse-schedule-k1.md",
           "business-tax/build-1120-mef-xml.md",
           "business-tax/build-1120s-mef-xml.md",
+          "exempt-orgs/build-990-mef-xml.md",
+          "business-tax/build-delaware-franchise-report.md",
         ],
       },
       {
         key: "information-returns-withholding",
         title: "Information Returns & Withholding",
         blurb:
-          "the January information-return run — 1099 and 1042-S e-files, state CF/SF, " +
-          "corrections, bulk TIN matching and IRIS TCC onboarding, all reconciled to " +
-          "the ledger's vendor and payment totals",
+          "the January information-return run — W-9/W-8 payee validation up front, " +
+          "then 1099 and 1042-S e-files, state CF/SF, corrections, bulk TIN matching " +
+          "and IRIS TCC onboarding, all reconciled to the ledger's vendor and " +
+          "payment totals",
         files: [
+          "information-returns/validate-w8-w9-withholding.md",
           "information-returns/build-iris-tcc-application-worksheet.md",
           "information-returns/build-bulk-tin-matching-request.md",
           "information-returns/build-1099-iris-csv.md",
@@ -320,28 +327,37 @@ const REGION_OVERRIDES = {
         title: "Statutory & Securities Reporting",
         blurb:
           "the regulated-filer reporting cycle — NAIC statutory annual statement, " +
-          "ACORD P&C data message and SEC EDGAR inline XBRL",
+          "ACORD P&C data message, SEC EDGAR inline XBRL, and the high-frequency " +
+          "EDGAR XML filings: Section 16 ownership forms, 13F holdings and Form D " +
+          "offering notices",
         files: [
           "insurance/build-naic-annual-statement.md",
           "insurance/build-acord-xml.md",
           "sec/build-edgar-ixbrl.md",
+          "sec/build-section16-forms-345-xml.md",
+          "sec/build-13f-information-table-xml.md",
+          "sec/build-form-d-xml.md",
         ],
       },
       {
         key: "risk-compliance",
         title: "Risk & Compliance",
         blurb:
-          "the financial-crime & regulatory watch — sanctions screening, the BSA " +
-          "filing set (CTR, FBAR, beneficial ownership), FATCA information " +
-          "reporting, prudential call reports and the annual unclaimed-property " +
-          "(escheat) cycle",
+          "the financial-crime & regulatory watch — sanctions screening, the full " +
+          "BSA filing set (SAR, CTR, 8300, FBAR, beneficial ownership), FATCA " +
+          "information reporting, prudential call reports and the annual " +
+          "unclaimed-property (escheat) cycle from due diligence to the NAUPA II " +
+          "report",
         files: [
           "sanctions/screen-ofac-sdn.md",
+          "fincen/build-sar-bsa-xml.md",
           "fincen/build-ctr-bsa-xml.md",
+          "fincen/build-8300-bsa-efile.md",
           "fincen/build-fbar-114-batch-xml.md",
           "fincen/build-boi-foreign-fincen.md",
           "fatca/build-fatca-8966-xml.md",
           "regulatory/build-ffiec-call-report.md",
+          "escheat/build-escheat-due-diligence-batch.md",
           "escheat/build-naupa2-unclaimed-property.md",
         ],
       },

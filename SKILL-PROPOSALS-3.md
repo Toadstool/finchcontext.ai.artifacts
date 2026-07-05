@@ -14,6 +14,26 @@
 > given a UUIDv4 entry in the region's `skills.json`, verified with the
 > structural test suite, and picked up by `node build-agents.mjs`.
 
+> **Status — implemented.** All 30 proposed skills were authored and
+> registered (library: **454 → 484 skills**; US: **77 → 101**), and the agent
+> layer regenerated (**89 → 91 agents, 0 regions skipped**). The two missing
+> US process agents now exist — **Indirect Tax & E-Invoicing (4)** and
+> **Payments & Treasury (4)** — adopting the NACHA and sales-tax orphans; the
+> Wave 0 override fix put CTR and NAUPA II (plus the new SAR, 8300 and escheat
+> due-diligence skills) into the Risk & Compliance agent (5 → 10);
+> Statutory & Securities grew 3 → 6 (Section 16 / 13F / Form D), Federal
+> Business Income Tax 3 → 6 (990, K-1 parse, DE franchise), Information
+> Returns & Withholding 8 → 9 (W-8/W-9 intake first), Payroll & Workforce
+> 7 → 12, Healthcare 8 → 10, Audit 3 → 4. Sweden and Norway each gained a
+> `direct-tax-reporting` agent. The §7.4 orphan guard shipped as
+> `tests/structural/agents.test.mjs` with a 68-entry `UNBUNDLED_BACKLOG`
+> tracking the pre-existing below-threshold skills across other regions
+> (including the Sweden/Norway VAT+payroll skills released from their former
+> end-to-end agents). `SLUG_DOMAIN` gained `exempt-orgs → tax`. All 4438
+> structural tests and 342 example-validation tests pass after regeneration —
+> every new skill carries a machine-validatable worked example (no
+> prose-only-ledger additions).
+
 ---
 
 ## 1. What was reviewed

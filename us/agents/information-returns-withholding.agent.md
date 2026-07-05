@@ -1,10 +1,10 @@
 # Agent: United States Information Returns & Withholding Agent
 
-Complex, multi-step Information Returns & Withholding process for United States: the January information-return run — 1099 and 1042-S e-files, state CF/SF, corrections, bulk TIN matching and IRIS TCC onboarding, all reconciled to the ledger's vendor and payment totals. Orchestrates 8 skills end to end with intake, cross-filing reconciliation and submission gates.
+Complex, multi-step Information Returns & Withholding process for United States: the January information-return run — W-9/W-8 payee validation up front, then 1099 and 1042-S e-files, state CF/SF, corrections, bulk TIN matching and IRIS TCC onboarding, all reconciled to the ledger's vendor and payment totals. Orchestrates 9 skills end to end with intake, cross-filing reconciliation and submission gates.
 
 **Region:** United States  
 **Process:** Information Returns & Withholding  
-**Skill steps:** 8  
+**Skill steps:** 9  
 **Agent ID:** `cfd3246d-6243-542f-af0c-496a1cdf7174`
 
 ---
@@ -15,13 +15,25 @@ Complex, multi-step Information Returns & Withholding process for United States:
 
 **Type:** Custom
 
-Collect the source data for the United States Information Returns & Withholding cycle (PDFs, CSVs, ledger/payroll exports, JSON). Confirm the legal entity, identifiers (tax / registration numbers) and the period in scope, then confirm which of these outputs are required this cycle: Build IRIS Transmitter Control Code (TCC) Application Worksheet; Build IRS Bulk TIN Matching Request File; Build IRS 1099 E-File (IRIS CSV / A2A XML); Build Combined Federal/State Filing (CF/SF) 1099 CSV; Build IRS 1099 Correction (IRIS CSV); Migrate Publication 1220 (FIRE) File to IRIS CSV; Build IRS Form 1042-S E-File (IRIS); Build Form 1042-S E-File XML.
+Collect the source data for the United States Information Returns & Withholding cycle (PDFs, CSVs, ledger/payroll exports, JSON). Confirm the legal entity, identifiers (tax / registration numbers) and the period in scope, then confirm which of these outputs are required this cycle: Validate W-9/W-8 Forms & Determine Withholding; Build IRIS Transmitter Control Code (TCC) Application Worksheet; Build IRS Bulk TIN Matching Request File; Build IRS 1099 E-File (IRIS CSV / A2A XML); Build Combined Federal/State Filing (CF/SF) 1099 CSV; Build IRS 1099 Correction (IRIS CSV); Migrate Publication 1220 (FIRE) File to IRIS CSV; Build IRS Form 1042-S E-File (IRIS); Build Form 1042-S E-File XML.
 
 > **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
 
 ---
 
-### Step 2: Build IRIS Transmitter Control Code (TCC) Application Worksheet
+### Step 2: Validate W-9/W-8 Forms & Determine Withholding
+
+**Type:** Skill  
+**Region:** us  
+**Skill ID:** `140377ef-3d0b-49cd-9c45-c48edbb3de3c`
+
+Convert a payee W-9/W-8 form into a validated withholding determination — completeness checks, treaty-claim evaluation, the applied rate and the 1099-vs-1042-S routing with expiry date
+
+> **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
+
+---
+
+### Step 3: Build IRIS Transmitter Control Code (TCC) Application Worksheet
 
 **Type:** Skill  
 **Region:** us  
@@ -33,7 +45,7 @@ Convert a firm's organizational, official, and filing details into a complete IR
 
 ---
 
-### Step 3: Build IRS Bulk TIN Matching Request File
+### Step 4: Build IRS Bulk TIN Matching Request File
 
 **Type:** Skill  
 **Region:** us  
@@ -45,7 +57,7 @@ Convert a payee list into an IRS e-Services Bulk TIN Matching request — semico
 
 ---
 
-### Step 4: Build IRS 1099 E-File (IRIS CSV / A2A XML)
+### Step 5: Build IRS 1099 E-File (IRIS CSV / A2A XML)
 
 **Type:** Skill  
 **Region:** us  
@@ -57,7 +69,7 @@ Convert payee payment data into an IRIS-ready information-return file for the 10
 
 ---
 
-### Step 5: Build Combined Federal/State Filing (CF/SF) 1099 CSV
+### Step 6: Build Combined Federal/State Filing (CF/SF) 1099 CSV
 
 **Type:** Skill  
 **Region:** us  
@@ -69,7 +81,7 @@ Map 1099 state income and withholding onto the IRIS CSV state block for the Comb
 
 ---
 
-### Step 6: Build IRS 1099 Correction (IRIS CSV)
+### Step 7: Build IRS 1099 Correction (IRIS CSV)
 
 **Type:** Skill  
 **Region:** us  
@@ -81,7 +93,7 @@ Convert a previously filed 1099 and its error into an IRIS corrected-return CSV 
 
 ---
 
-### Step 7: Migrate Publication 1220 (FIRE) File to IRIS CSV
+### Step 8: Migrate Publication 1220 (FIRE) File to IRIS CSV
 
 **Type:** Skill  
 **Region:** us  
@@ -93,7 +105,7 @@ Convert an existing IRS Publication 1220 fixed-width FIRE file into IRIS Taxpaye
 
 ---
 
-### Step 8: Build IRS Form 1042-S E-File (IRIS)
+### Step 9: Build IRS Form 1042-S E-File (IRIS)
 
 **Type:** Skill  
 **Region:** us  
@@ -105,7 +117,7 @@ Convert US-source payments to foreign persons into a Form 1042-S IRIS CSV — in
 
 ---
 
-### Step 9: Build Form 1042-S E-File XML
+### Step 10: Build Form 1042-S E-File XML
 
 **Type:** Skill  
 **Region:** us  
@@ -117,7 +129,7 @@ Convert US-source FDAP payments to foreign persons into the IRS Form 1042-S elec
 
 ---
 
-### Step 10: Cross-filing reconciliation
+### Step 11: Cross-filing reconciliation
 
 **Type:** Custom
 
@@ -127,7 +139,7 @@ Reconcile shared figures and identifiers across every output produced above so t
 
 ---
 
-### Step 11: Validate & submit
+### Step 12: Validate & submit
 
 **Type:** Custom
 

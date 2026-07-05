@@ -5,14 +5,14 @@
   "region": "us",
   "process": "audit",
   "name": "United States Audit & Assurance Agent",
-  "description": "Complex, multi-step Audit & Assurance process for United States: the audit & assurance cycle — produce the tax authority's standard audit files (SAF-T / FEC / e-audit data exports) and the statutory-audit support artifacts (PBC request lists, lead schedules, external confirmations, sampling plans and journal-entry testing), each reconciled back to the books. Orchestrates 3 skills end to end with intake, cross-filing reconciliation and submission gates.",
-  "skillStepCount": 3,
+  "description": "Complex, multi-step Audit & Assurance process for United States: the audit & assurance cycle — produce the tax authority's standard audit files (SAF-T / FEC / e-audit data exports) and the statutory-audit support artifacts (PBC request lists, lead schedules, external confirmations, sampling plans and journal-entry testing), each reconciled back to the books. Orchestrates 4 skills end to end with intake, cross-filing reconciliation and submission gates.",
+  "skillStepCount": 4,
   "steps": [
     {
       "order": 1,
       "type": "custom",
       "title": "Intake & scope",
-      "instruction": "Collect the source data for the United States Audit & Assurance cycle (PDFs, CSVs, ledger/payroll exports, JSON). Confirm the legal entity, identifiers (tax / registration numbers) and the period in scope, then confirm which of these outputs are required this cycle: Build a Journal-Entry Testing Plan (AU-C 240); Build a SOX 404 ICFR Risk-Control Matrix (RCM); Build an IRS Information Document Request (IDR) Response Index."
+      "instruction": "Collect the source data for the United States Audit & Assurance cycle (PDFs, CSVs, ledger/payroll exports, JSON). Confirm the legal entity, identifiers (tax / registration numbers) and the period in scope, then confirm which of these outputs are required this cycle: Build a Journal-Entry Testing Plan (AU-C 240); Build the Single Audit SF-SAC Submission; Build a SOX 404 ICFR Risk-Control Matrix (RCM); Build an IRS Information Document Request (IDR) Response Index."
     },
     {
       "order": 2,
@@ -25,13 +25,21 @@
     {
       "order": 3,
       "type": "skill",
+      "name": "Build the Single Audit SF-SAC Submission",
+      "skillId": "1a52d0ec-253e-421c-a07a-0def760fe002",
+      "region": "us",
+      "description": "Convert single-audit results into the fac.gov SF-SAC dataset — SEFA award rows with clusters and major-program checks, findings keyed to awards, and totals recomputed from the SEFA"
+    },
+    {
+      "order": 4,
+      "type": "skill",
       "name": "Build a SOX 404 ICFR Risk-Control Matrix (RCM)",
       "skillId": "d19563d5-bdd0-4613-9fea-38bcbb014c3a",
       "region": "us",
       "description": "Convert process narratives, risks and control descriptions into a SOX 404 risk-control matrix (CSV + JSON) — each control mapped to assertions and risks, with key/non-key, preventive/detective, manual/automated, frequency, COSO component and the planned test of design and operating-effectiveness sample size; COSO 2013 aligned with a worked example"
     },
     {
-      "order": 4,
+      "order": 5,
       "type": "skill",
       "name": "Build an IRS Information Document Request (IDR) Response Index",
       "skillId": "67a0c2e2-9c6f-4b30-93f9-75e7eb36b7ec",
@@ -39,13 +47,13 @@
       "description": "Convert an IRS Form 4564 IDR and a document set into a structured response index (CSV + JSON) — each numbered IDR item mapped to responsive documents, Bates ranges, privilege/withheld status and page counts, plus a privilege log and a transmittal summary; LB&I / IRM 4.46 aligned with a worked example"
     },
     {
-      "order": 5,
+      "order": 6,
       "type": "custom",
       "title": "Cross-filing reconciliation",
       "instruction": "Reconcile shared figures and identifiers across every output produced above so the Audit & Assurance filings agree with one another (e.g. invoice totals vs. the VAT return, gross pay vs. social-security bases, ledger vs. statutory accounts). Recompute every derived total — never trust a printed figure. Surface any discrepancy to the user before continuing."
     },
     {
-      "order": 6,
+      "order": 7,
       "type": "custom",
       "title": "Validate & submit",
       "instruction": "Run each output through its skill's own validation checklist. For each filing, state the submission channel and statutory deadline, list the pre-submission checks the user must perform in the official portal, and confirm with the user before they file."

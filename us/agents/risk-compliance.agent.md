@@ -1,10 +1,10 @@
 # Agent: United States Risk & Compliance Agent
 
-Complex, multi-step Risk & Compliance process for United States: the financial-crime & regulatory watch — sanctions screening, BSA/FinCEN filings, FATCA information reporting and prudential call reports. Orchestrates 5 skills end to end with intake, cross-filing reconciliation and submission gates.
+Complex, multi-step Risk & Compliance process for United States: the financial-crime & regulatory watch — sanctions screening, the full BSA filing set (SAR, CTR, 8300, FBAR, beneficial ownership), FATCA information reporting, prudential call reports and the annual unclaimed-property (escheat) cycle from due diligence to the NAUPA II report. Orchestrates 10 skills end to end with intake, cross-filing reconciliation and submission gates.
 
 **Region:** United States  
 **Process:** Risk & Compliance  
-**Skill steps:** 5  
+**Skill steps:** 10  
 **Agent ID:** `d1c8d90f-c5d9-5cfe-9c82-83f2f5f63c01`
 
 ---
@@ -15,7 +15,7 @@ Complex, multi-step Risk & Compliance process for United States: the financial-c
 
 **Type:** Custom
 
-Collect the source data for the United States Risk & Compliance cycle (PDFs, CSVs, ledger/payroll exports, JSON). Confirm the legal entity, identifiers (tax / registration numbers) and the period in scope, then confirm which of these outputs are required this cycle: Screen Against OFAC SDN / Consolidated Sanctions List; Build FBAR Batch E-File (FinCEN 114 XML); File Beneficial Ownership Information Report (BOIR); Build the FATCA Form 8966 XML; Build an FFIEC Call Report (XBRL).
+Collect the source data for the United States Risk & Compliance cycle (PDFs, CSVs, ledger/payroll exports, JSON). Confirm the legal entity, identifiers (tax / registration numbers) and the period in scope, then confirm which of these outputs are required this cycle: Screen Against OFAC SDN / Consolidated Sanctions List; Build a FinCEN SAR Batch XML (Form 111); Build a FinCEN CTR Batch XML (Form 112); Build FinCEN Form 8300 E-File (Cash Payments over $10,000); Build FBAR Batch E-File (FinCEN 114 XML); File Beneficial Ownership Information Report (BOIR); Build the FATCA Form 8966 XML; Build an FFIEC Call Report (XBRL); Build Escheat Due-Diligence Letters & Dormancy Aging; Build a NAUPA II Unclaimed Property Report.
 
 > **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
 
@@ -33,7 +33,43 @@ Screen a party list against the OFAC SDN and Consolidated Sanctions lists — in
 
 ---
 
-### Step 3: Build FBAR Batch E-File (FinCEN 114 XML)
+### Step 3: Build a FinCEN SAR Batch XML (Form 111)
+
+**Type:** Skill  
+**Region:** us  
+**Skill ID:** `d510c634-7807-43d2-8a04-ffcbd22e29b2`
+
+Convert a suspicious-activity case file into a FinCEN SAR (Form 111) batch XML — subjects, activity classification codes, recomputed cumulative amounts and the Part V narrative — for BSA E-Filing
+
+> **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
+
+---
+
+### Step 4: Build a FinCEN CTR Batch XML (Form 112)
+
+**Type:** Skill  
+**Region:** us  
+**Skill ID:** `089e1843-7c05-4894-ab76-95b7ce279eef`
+
+Convert cash-transaction data into a FinCEN Currency Transaction Report (Form 112) batch XML — filing institution, persons and aggregated cash-in/out over $10,000 — for BSA E-Filing
+
+> **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
+
+---
+
+### Step 5: Build FinCEN Form 8300 E-File (Cash Payments over $10,000)
+
+**Type:** Skill  
+**Region:** us  
+**Skill ID:** `f01c65d1-0bb0-4c49-a820-d4b1433055b3`
+
+Convert a large cash-receipt record into the Form 8300 BSA e-file — payer identity, treated-as-cash aggregation and payment breakdown — due 15 days after receipt
+
+> **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
+
+---
+
+### Step 6: Build FBAR Batch E-File (FinCEN 114 XML)
 
 **Type:** Skill  
 **Region:** us  
@@ -45,7 +81,7 @@ Convert foreign financial account data into a FinCEN Report 114 (FBAR) batch XML
 
 ---
 
-### Step 4: File Beneficial Ownership Information Report (BOIR)
+### Step 7: File Beneficial Ownership Information Report (BOIR)
 
 **Type:** Skill  
 **Region:** us  
@@ -57,7 +93,7 @@ Convert beneficial-ownership data into a FinCEN Beneficial Ownership Information
 
 ---
 
-### Step 5: Build the FATCA Form 8966 XML
+### Step 8: Build the FATCA Form 8966 XML
 
 **Type:** Skill  
 **Region:** us  
@@ -69,7 +105,7 @@ Convert account-holder data into the FATCA Report (Form 8966) XML for IDES — M
 
 ---
 
-### Step 6: Build an FFIEC Call Report (XBRL)
+### Step 9: Build an FFIEC Call Report (XBRL)
 
 **Type:** Skill  
 **Region:** us  
@@ -81,7 +117,31 @@ Convert a US bank's balance-sheet and income figures into the FFIEC 031/041/051 
 
 ---
 
-### Step 7: Cross-filing reconciliation
+### Step 10: Build Escheat Due-Diligence Letters & Dormancy Aging
+
+**Type:** Skill  
+**Region:** us  
+**Skill ID:** `16e8b919-c1c6-494f-9dcd-63174f0b3d27`
+
+Convert dormant-property records into the pre-report escheat artifacts — dormancy aging schedule, due-diligence letter batch and a reconciliation that ties to the NAUPA II report totals
+
+> **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
+
+---
+
+### Step 11: Build a NAUPA II Unclaimed Property Report
+
+**Type:** Skill  
+**Region:** us  
+**Skill ID:** `78ef0e17-b291-43dc-8739-21b8afbc3152`
+
+Convert dormant-account and outstanding-check data into NAUPA II state escheat files — dormancy and priority-rule routing, due-diligence drops, and SUMINFO totals equal to the remittance
+
+> **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
+
+---
+
+### Step 12: Cross-filing reconciliation
 
 **Type:** Custom
 
@@ -91,7 +151,7 @@ Reconcile shared figures and identifiers across every output produced above so t
 
 ---
 
-### Step 8: Validate & submit
+### Step 13: Validate & submit
 
 **Type:** Custom
 

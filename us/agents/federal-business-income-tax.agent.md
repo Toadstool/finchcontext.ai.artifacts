@@ -1,10 +1,10 @@
 # Agent: United States Federal Business Income Tax Agent
 
-Complex, multi-step Federal Business Income Tax process for United States: the annual entity-return cycle — partnership and corporate income-tax e-files (1065, 1120, 1120-S) built from the books and reconciled to the trial balance. Orchestrates 3 skills end to end with intake, cross-filing reconciliation and submission gates.
+Complex, multi-step Federal Business Income Tax process for United States: the annual entity-return cycle — partnership, corporate and exempt-organization e-files (1065, 1120, 1120-S, 990) built from the books, K-1 data extraction on the investor side, and the Delaware franchise report that closes the entity's annual state duty. Orchestrates 6 skills end to end with intake, cross-filing reconciliation and submission gates.
 
 **Region:** United States  
 **Process:** Federal Business Income Tax  
-**Skill steps:** 3  
+**Skill steps:** 6  
 **Agent ID:** `d86a6c6d-ba81-507d-a720-753340effe35`
 
 ---
@@ -15,7 +15,7 @@ Complex, multi-step Federal Business Income Tax process for United States: the a
 
 **Type:** Custom
 
-Collect the source data for the United States Federal Business Income Tax cycle (PDFs, CSVs, ledger/payroll exports, JSON). Confirm the legal entity, identifiers (tax / registration numbers) and the period in scope, then confirm which of these outputs are required this cycle: Build IRS Form 1065 E-File (Partnership MeF XML); Build IRS Form 1120 E-File (Business MeF XML); Build IRS Form 1120-S E-File (Business MeF XML).
+Collect the source data for the United States Federal Business Income Tax cycle (PDFs, CSVs, ledger/payroll exports, JSON). Confirm the legal entity, identifiers (tax / registration numbers) and the period in scope, then confirm which of these outputs are required this cycle: Build IRS Form 1065 E-File (Partnership MeF XML); Parse a Schedule K-1 into a Structured Dataset; Build IRS Form 1120 E-File (Business MeF XML); Build IRS Form 1120-S E-File (Business MeF XML); Build IRS Form 990 E-File (Exempt Org MeF XML); Build the Delaware Annual Franchise Report.
 
 > **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
 
@@ -33,7 +33,19 @@ Convert partnership books and per-partner allocations into a Form 1065 (U.S. Ret
 
 ---
 
-### Step 3: Build IRS Form 1120 E-File (Business MeF XML)
+### Step 3: Parse a Schedule K-1 into a Structured Dataset
+
+**Type:** Skill  
+**Region:** us  
+**Skill ID:** `d8e00448-aac8-4d64-93e9-130bd360744c`
+
+Convert a Schedule K-1 (1065/1120-S) into structured JSON — every box and code pair, resolved STMT statements including 199A, and a recomputed capital-account roll-forward
+
+> **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
+
+---
+
+### Step 4: Build IRS Form 1120 E-File (Business MeF XML)
 
 **Type:** Skill  
 **Region:** us  
@@ -45,7 +57,7 @@ Convert C-corporation financials into a Form 1120 (U.S. Corporation Income Tax R
 
 ---
 
-### Step 4: Build IRS Form 1120-S E-File (Business MeF XML)
+### Step 5: Build IRS Form 1120-S E-File (Business MeF XML)
 
 **Type:** Skill  
 **Region:** us  
@@ -57,7 +69,31 @@ Convert an S-corporation's books into Form 1120-S MeF XML — ordinary business 
 
 ---
 
-### Step 5: Cross-filing reconciliation
+### Step 6: Build IRS Form 990 E-File (Exempt Org MeF XML)
+
+**Type:** Skill  
+**Region:** us  
+**Skill ID:** `46d30570-91b2-42d6-b696-2abafc50da94`
+
+Convert a nonprofit's books into the Form 990 MeF XML — revenue, three-column functional expenses, balance sheet and Schedule A public-support test, all recomputed
+
+> **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
+
+---
+
+### Step 7: Build the Delaware Annual Franchise Report
+
+**Type:** Skill  
+**Region:** us  
+**Skill ID:** `038ee6a0-a178-45db-8ef8-8fe737781aa4`
+
+Convert cap-table and balance-sheet data into the Delaware annual report dataset — franchise tax computed under both methods with the lower selected — due March 1
+
+> **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
+
+---
+
+### Step 8: Cross-filing reconciliation
 
 **Type:** Custom
 
@@ -67,7 +103,7 @@ Reconcile shared figures and identifiers across every output produced above so t
 
 ---
 
-### Step 6: Validate & submit
+### Step 9: Validate & submit
 
 **Type:** Custom
 
