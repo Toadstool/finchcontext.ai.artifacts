@@ -268,25 +268,11 @@ describe("per-page SEO payload", () => {
     expect(offenders).toEqual([]);
   });
 
-  it("every page carries a 'Request premium version' CTA linking to the upgrade page", () => {
-    const offenders = [];
-    for (const s of allSkills()) {
-      const html = readFileSync(pageFor(s), "utf8");
-      const hasButton =
-        /class="skill-btn skill-btn--premium"[^>]*href="https:\/\/finchcontext\.com(\/[a-z-]+)?\/validate\?[^"]*"[^>]*>Request premium version<\/a>/.test(
-          html
-        );
-      if (!hasButton) offenders.push(s.relPath);
-    }
-    expect(offenders).toEqual([]);
-  });
-
   it("the brand and breadcrumb 'Home' links carry the region into the app", () => {
     // The SPA picks the active market from the locale URL prefix, so the "Home"
     // links must carry it (e.g. /fr-be) — otherwise clicking Home from a regional
-    // skill page drops the region and shows the full library. The premium CTA on
-    // the same page already encodes the right prefix, so the Home links must use
-    // the exact same one (or none, for regions without a dedicated locale).
+    // skill page drops the region and shows the full library. The brand logo and
+    // the breadcrumb "Home" link must therefore encode the exact same prefix.
     const prefixOf = (re, html) => {
       const m = html.match(re);
       return m ? m[1] ?? "" : null;
@@ -294,10 +280,6 @@ describe("per-page SEO payload", () => {
     const offenders = [];
     for (const s of allSkills()) {
       const html = readFileSync(pageFor(s), "utf8");
-      const premium = prefixOf(
-        /href="https:\/\/finchcontext\.com(\/[a-z-]+)?\/validate\?/,
-        html
-      );
       const brand = prefixOf(
         /class="header__logo" href="https:\/\/finchcontext\.com(\/[a-z-]+)?\/"/,
         html
@@ -306,8 +288,8 @@ describe("per-page SEO payload", () => {
         /<a href="https:\/\/finchcontext\.com(\/[a-z-]+)?\/">Home<\/a>/,
         html
       );
-      if (brand !== premium || home !== premium) {
-        offenders.push(`${s.relPath}: home=${home} brand=${brand} premium=${premium}`);
+      if (brand !== home) {
+        offenders.push(`${s.relPath}: home=${home} brand=${brand}`);
       }
     }
     expect(offenders).toEqual([]);
@@ -358,7 +340,6 @@ describe("per-page SEO payload", () => {
     expect(html).toContain(
       'class="header__logo" href="https://finchcontext.com/en-slovakia/"'
     );
-    expect(html).toMatch(/href="https:\/\/finchcontext\.com\/en-slovakia\/validate\?/);
   });
 
   it("embeds the exact skill markdown as copy source, safely escaped", () => {

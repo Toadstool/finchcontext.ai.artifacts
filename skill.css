@@ -237,19 +237,6 @@ a {
   transform: translateY(1px);
 }
 
-/* Premium request CTA — rendered as a link styled to match the action buttons */
-.skill-btn--premium {
-  margin-left: auto;
-  text-decoration: none;
-  border-color: var(--teal-dark);
-  background: var(--teal-dark);
-  color: var(--white);
-}
-
-.skill-btn--premium:hover {
-  background: var(--teal-mid);
-}
-
 /* Rendered skill content */
 .skill-content {
   background: var(--white);

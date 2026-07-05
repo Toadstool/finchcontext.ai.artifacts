@@ -439,7 +439,6 @@ The web app (`finchcontext.web`) fetches `skills.json` at runtime and renders sk
 - **Copy** — fetches the `.md` file and copies the full markdown to the clipboard.
 - **Run in Claude** — opens `https://claude.ai/new?q=<url-encoded-markdown>`.
 - **Run in ChatGPT** — opens `https://chatgpt.com/?q=<url-encoded-markdown>`.
-- **Get the Pro skill** — links to the Pro Skill Upgrade flow (see `finchcontext.skill.pro`).
 
 The skill's raw markdown is what gets copied or URL-encoded. The user's source data is added by the user after the skill opens in the AI assistant.
 
