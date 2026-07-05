@@ -283,6 +283,89 @@ function htmlPathFor(region, file) {
   return `${region}/${file.replace(/\.md$/, ".html")}`;
 }
 
+// Folder slug → top-level category key, mirroring CATEGORY_BY_SLUG in
+// finchcontext.web/src/categories.js. Used only to name the category in each
+// page's visible "free AI <category> skill" tagline and its metadata; keep in
+// sync with the web app so the label a visitor sees on the SPA card matches the
+// static page it links to.
+const CATEGORY_BY_SLUG = {
+  tax: "tax", "corporate-tax": "tax", "corporation-tax": "tax", "business-tax": "tax",
+  "local-tax": "tax", pit: "tax", "withholding-tax": "tax", wht: "tax", tds: "tax",
+  cis: "tax", trusts: "tax", "information-returns": "tax", "tax-optimization": "tax",
+  "exempt-orgs": "tax", "financial-tax": "tax", "transfer-pricing": "tax",
+  vat: "vat", "sales-tax": "vat", gst: "vat", mtd: "vat",
+  einvoicing: "einvoicing", ksef: "einvoicing", jpk: "einvoicing", mydata: "einvoicing",
+  "online-szamla": "einvoicing", "qualified-invoice": "einvoicing", "saf-t": "einvoicing",
+  sped: "einvoicing",
+  payroll: "payroll", "employment-tax": "payroll", "social-security": "payroll",
+  "health-insurance": "payroll", super: "payroll", pensions: "payroll",
+  "paye-rti": "payroll", zus: "payroll",
+  customs: "customs", intrastat: "customs", eway: "customs", ekaer: "customs",
+  logistics: "customs",
+  "financial-statements": "reporting", "financial-reporting": "reporting", sec: "reporting",
+  accounting: "reporting", statistics: "reporting", "companies-house": "reporting",
+  disclosure: "reporting", sustainability: "reporting",
+  aml: "compliance", sanctions: "compliance", fincen: "compliance", fatca: "compliance",
+  dac7: "compliance", ubo: "compliance", esr: "compliance", regulatory: "compliance",
+  healthcare: "healthcare", "healthcare-edi": "healthcare",
+  "legal-ediscovery": "legal", "legal-arbitration": "legal", foia: "legal",
+  payments: "payments", banking: "payments",
+};
+
+// English category labels, mirroring the `en` bundle in the web app's
+// categories.js LABELS.
+const CATEGORY_LABELS = {
+  tax: "Income & Corporate Tax",
+  vat: "VAT & Sales Tax",
+  einvoicing: "E-Invoicing & Filing",
+  payroll: "Payroll & Social",
+  customs: "Customs & Trade",
+  reporting: "Financial Reporting",
+  compliance: "Compliance & AML",
+  healthcare: "Healthcare",
+  legal: "Legal & eDiscovery",
+  payments: "Payments",
+};
+
+// Prettify an unmapped folder slug ("qualified-invoice" → "Qualified Invoice"),
+// matching the web app's last-resort category label.
+function prettySlug(slug = "") {
+  return String(slug)
+    .split("-")
+    .filter(Boolean)
+    .map((w) => w.charAt(0).toUpperCase() + w.slice(1))
+    .join(" ");
+}
+
+// The human category label for a skill, derived from its file's folder slug
+// (e.g. "vat/generate-….md" → "VAT & Sales Tax").
+function skillCategoryLabel(file = "") {
+  const slug = String(file).split("/")[0];
+  const key = CATEGORY_BY_SLUG[slug];
+  return key ? CATEGORY_LABELS[key] : prettySlug(slug);
+}
+
+// The human category label for an agent. Agent names are built as
+// "<Region> <Category> Agent" (see build-agents.mjs), so stripping the region
+// prefix and the trailing " Agent" recovers the process category
+// (e.g. "Belgium Indirect Tax & E-Invoicing Agent" → "Indirect Tax & E-Invoicing").
+function agentCategoryLabel(name = "", regionName = "") {
+  let label = String(name).trim();
+  if (regionName && label.toLowerCase().startsWith(regionName.toLowerCase())) {
+    label = label.slice(regionName.length).trim();
+  }
+  label = label.replace(/\s*Agent$/i, "").trim();
+  return label || "Business Process Automation";
+}
+
+// The one-line, crawlable statement every page leads with: it names the skill or
+// agent, its category, and that it is free to use — the core SEO signal that this
+// site is a source of ready-to-use AI skills and agents.
+function freeTagline({ name, kind, categoryLabel }) {
+  const noun = kind === "agent" ? "agent" : "skill";
+  return `${name} is a free AI ${categoryLabel} ${noun}, ready to use — copy it into Claude or ChatGPT and run it, no sign-up and no cost.`;
+}
+
 // Short, generic "what is this / how to use it" blurb shown at the top of every
 // skill and agent page, so a first-time visitor understands the value and the
 // copy-and-run workflow before reading the detailed steps below.
@@ -301,15 +384,24 @@ const INTRO_COPY = {
   },
 };
 
-function introBlock(kind) {
+function introBlock(kind, { name, categoryLabel } = {}) {
   const c = INTRO_COPY[kind] || INTRO_COPY.skill;
+  const tagline =
+    name && categoryLabel
+      ? `        <p class="skill-intro__tagline">${esc(freeTagline({ name, kind, categoryLabel }))}</p>\n`
+      : "";
   return `      <aside class="skill-intro" aria-label="How to use this ${kind}">
-        <p class="skill-intro__value"><strong>${esc(c.heading)}</strong> ${esc(c.value)}</p>
+${tagline}        <p class="skill-intro__value"><strong>${esc(c.heading)}</strong> ${esc(c.value)}</p>
         <p class="skill-intro__how"><strong>How to use it:</strong> ${esc(c.how)}</p>
       </aside>`;
 }
 
-function pageTemplate({ title, description, keywords, canonical, region, regionName, bodyHtml, source, h1, steps, uuid, kind = "skill", copyLabel = "Copy & use skill" }) {
+function pageTemplate({ title, description, keywords, canonical, region, regionName, bodyHtml, source, h1, steps, uuid, kind = "skill", categoryLabel = "", copyLabel = "Copy & use skill" }) {
+  const noun = kind === "agent" ? "agent" : "skill";
+  // Use the manifest name (the card-facing title) for the visible tagline, the
+  // <title> and the FAQ — agent doc H1s carry an "Agent: " prefix we don't want
+  // there. `h1` still feeds the HowTo schema below.
+  const name = title;
   const techArticle = {
     "@type": "TechArticle",
     "@id": `${canonical}#article`,
@@ -323,6 +415,33 @@ function pageTemplate({ title, description, keywords, canonical, region, regionN
       name: "FinchContext",
       url: `${SITE}/`,
       logo: `${SITE}/finch-logo.png`,
+    },
+  };
+
+  // Expose the skill/agent itself as a free SoftwareApplication so search and
+  // answer engines index this page as a distributable, zero-cost AI tool — the
+  // structured-data counterpart of the visible "free AI <category>" tagline, and
+  // the signal that marks FinchContext as a source of ready-to-use skills/agents.
+  const softwareApp = {
+    "@type": "SoftwareApplication",
+    "@id": `${canonical}#app`,
+    name: title,
+    description,
+    applicationCategory: "BusinessApplication",
+    applicationSubCategory: categoryLabel || undefined,
+    operatingSystem: "Web (Claude, ChatGPT)",
+    url: canonical,
+    keywords,
+    isAccessibleForFree: true,
+    offers: {
+      "@type": "Offer",
+      price: "0",
+      priceCurrency: "USD",
+    },
+    provider: {
+      "@type": "Organization",
+      name: "FinchContext",
+      url: `${SITE}/`,
     },
   };
 
@@ -354,21 +473,29 @@ function pageTemplate({ title, description, keywords, canonical, region, regionN
     mainEntity: [
       {
         "@type": "Question",
-        name: `What does the ${h1 || title} skill do?`,
-        acceptedAnswer: { "@type": "Answer", text: description },
-      },
-      {
-        "@type": "Question",
-        name: `How do I run the ${h1 || title} skill?`,
+        name: `Is the ${name} ${noun} free?`,
         acceptedAnswer: {
           "@type": "Answer",
-          text:
-            "Copy the skill and paste it into your own Claude or ChatGPT, then provide your source data. FinchContext skills run inside your own AI assistant, so your financial data never leaves your control.",
+          text: `Yes. ${name} is a free AI ${categoryLabel || regionName} ${noun} — copy it into your own Claude or ChatGPT and run it. No sign-up, no subscription and no cost.`,
         },
       },
       {
         "@type": "Question",
-        name: `Which region does the ${h1 || title} skill cover?`,
+        name: `What does the ${name} ${noun} do?`,
+        acceptedAnswer: { "@type": "Answer", text: description },
+      },
+      {
+        "@type": "Question",
+        name: `How do I run the ${name} ${noun}?`,
+        acceptedAnswer: {
+          "@type": "Answer",
+          text:
+            `Copy the ${noun} and paste it into your own Claude or ChatGPT, then provide your source data. FinchContext ${noun}s run inside your own AI assistant, so your financial data never leaves your control.`,
+        },
+      },
+      {
+        "@type": "Question",
+        name: `Which region does the ${name} ${noun} cover?`,
         acceptedAnswer: {
           "@type": "Answer",
           text: `${regionName}. It targets the local tax authority / e-invoicing format described on this page.`,
@@ -379,7 +506,7 @@ function pageTemplate({ title, description, keywords, canonical, region, regionN
 
   const jsonLd = {
     "@context": "https://schema.org",
-    "@graph": [techArticle, ...(howTo ? [howTo] : []), faq],
+    "@graph": [techArticle, softwareApp, ...(howTo ? [howTo] : []), faq],
   };
 
   return `<!DOCTYPE html>
@@ -387,7 +514,7 @@ function pageTemplate({ title, description, keywords, canonical, region, regionN
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>${esc(title)} — FinchContext Skills</title>
+    <title>${esc(title)} — Free AI ${esc(kind === "agent" || !categoryLabel ? "" : `${categoryLabel} `)}${noun === "agent" ? "Agent" : "Skill"} — FinchContext</title>
     <meta name="description" content="${esc(description)}" />
     <meta name="keywords" content="${esc(keywords)}" />
     <meta name="robots" content="index, follow" />
@@ -426,7 +553,7 @@ ${siteHeader(region)}
         <span class="skill-breadcrumb__current">Details</span>`
           : `<span class="skill-breadcrumb__current">${esc(title)}</span>`}
       </nav>
-${introBlock(kind)}
+${introBlock(kind, { name, categoryLabel })}
       <div class="skill-actions">
         <button type="button" class="skill-btn" id="copy-btn">${esc(copyLabel)}</button>
       </div>
@@ -683,6 +810,7 @@ for (const region of regionDirs) {
       steps,
       uuid: skill.uuid,
       kind: "skill",
+      categoryLabel: skillCategoryLabel(skill.file),
     });
 
     const outFile = join(OUT, htmlPath);
@@ -737,6 +865,7 @@ for (const region of regionDirs) {
       h1,
       steps,
       kind: "agent",
+      categoryLabel: agentCategoryLabel(a.name, regionName),
       copyLabel: "Copy & use agent",
     });
 

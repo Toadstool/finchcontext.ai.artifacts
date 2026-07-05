@@ -380,7 +380,7 @@ describe("per-page SEO payload", () => {
     expect(offenders).toEqual([]);
   });
 
-  it("every page's HowTo carries ordered steps and the FAQ has its 3 questions", () => {
+  it("every page's HowTo carries ordered steps and the FAQ has its 4 questions", () => {
     const offenders = [];
     for (const s of allSkills()) {
       const ld = jsonLd(readFileSync(pageFor(s), "utf8"));
@@ -396,8 +396,8 @@ describe("per-page SEO payload", () => {
       } else if (howTo.step.some((st, i) => st.position !== i + 1 || !st.name)) {
         offenders.push(`${s.relPath}: HowTo steps mis-numbered or unnamed`);
       }
-      if (!faq || !Array.isArray(faq.mainEntity) || faq.mainEntity.length !== 3)
-        offenders.push(`${s.relPath}: FAQ does not have 3 questions`);
+      if (!faq || !Array.isArray(faq.mainEntity) || faq.mainEntity.length !== 4)
+        offenders.push(`${s.relPath}: FAQ does not have 4 questions`);
     }
     expect(offenders).toEqual([]);
   });
@@ -490,6 +490,7 @@ describe("template/JSON-LD shape regression (snapshot)", () => {
         "howToHasSteps": true,
         "types": [
           "TechArticle",
+          "SoftwareApplication",
           "HowTo",
           "FAQPage",
         ],
