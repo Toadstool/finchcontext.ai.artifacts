@@ -18,10 +18,10 @@ const CSS_VERSION = createHash("sha256").update(readFileSync("skill.css")).diges
 const CSS_HREF = `${BASE}/skill.css?v=${CSS_VERSION}`;
 
 // Regions that map to a selectable market in the web app. Mirrors ALL_REGIONS
-// (including the cross-border "global") in the finchcontext.web repo; keep in
+// (including the cross-border "universal") in the finchcontext.web repo; keep in
 // sync. The market is the region slug itself.
 const APP_MARKET_REGIONS = new Set([
-  "global",
+  "universal",
   "poland", "us", "uk", "germany", "france", "japan", "uae", "czech", "slovakia",
   "hungary", "india", "brazil", "mexico", "italy", "spain", "china", "korea",
   "indonesia", "saudi-arabia", "turkey", "australia", "canada", "argentina",
@@ -34,8 +34,8 @@ const APP_MARKET_REGIONS = new Set([
 // to no selectable market (an unknown slug). Skill pages link into the app in
 // English (the app reads the market from this prefix — see parseLocaleRegion /
 // resolveRegionOnLoad in finchcontext.web), so the user lands on the English UI
-// with the right market already selected. "global" is a selectable market too
-// (/en-global → the cross-border library), so global skill pages carry it.
+// with the right market already selected. "universal" is a selectable market too
+// (/en-universal → the cross-border library), so universal skill pages carry it.
 function appPrefix(region) {
   return APP_MARKET_REGIONS.has(region) ? `/en-${region}` : "";
 }
@@ -179,7 +179,7 @@ const REGION_NAMES = {
   thailand: "Thailand",
   norway: "Norway",
   israel: "Israel",
-  global: "Global",
+  universal: "Universal",
 };
 
 marked.setOptions({ gfm: true, breaks: false });

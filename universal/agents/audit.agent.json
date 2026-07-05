@@ -1,25 +1,25 @@
 {
   "schemaVersion": 1,
   "generatedBy": "FinchContext Regional Agent Builder",
-  "uuid": "0fcda8dd-9c15-594c-929a-3464b6f1ee94",
-  "region": "global",
+  "uuid": "41e04a1e-a851-553f-a7e1-5d448559f29e",
+  "region": "universal",
   "process": "audit",
-  "name": "Global Audit & Assurance Agent",
-  "description": "Complex, multi-step Audit & Assurance process for Global: the audit & assurance cycle — produce the tax authority's standard audit files (SAF-T / FEC / e-audit data exports) and the statutory-audit support artifacts (PBC request lists, lead schedules, external confirmations, sampling plans and journal-entry testing), each reconciled back to the books. Orchestrates 4 skills end to end with intake, cross-filing reconciliation and submission gates.",
+  "name": "Universal Audit & Assurance Agent",
+  "description": "Complex, multi-step Audit & Assurance process for Universal: the audit & assurance cycle — produce the tax authority's standard audit files (SAF-T / FEC / e-audit data exports) and the statutory-audit support artifacts (PBC request lists, lead schedules, external confirmations, sampling plans and journal-entry testing), each reconciled back to the books. Orchestrates 4 skills end to end with intake, cross-filing reconciliation and submission gates.",
   "skillStepCount": 4,
   "steps": [
     {
       "order": 1,
       "type": "custom",
       "title": "Intake & scope",
-      "instruction": "Collect the source data for the Global Audit & Assurance cycle (PDFs, CSVs, ledger/payroll exports, JSON). Confirm the legal entity, identifiers (tax / registration numbers) and the period in scope, then confirm which of these outputs are required this cycle: Build Audit Lead Schedules from a Trial Balance; Build an ISA 530 Audit Sampling Plan (MUS); Build an ISA 505 External Confirmation Request & Log; Build an Audit PBC (Prepared-by-Client) Request List."
+      "instruction": "Collect the source data for the Universal Audit & Assurance cycle (PDFs, CSVs, ledger/payroll exports, JSON). Confirm the legal entity, identifiers (tax / registration numbers) and the period in scope, then confirm which of these outputs are required this cycle: Build Audit Lead Schedules from a Trial Balance; Build an ISA 530 Audit Sampling Plan (MUS); Build an ISA 505 External Confirmation Request & Log; Build an Audit PBC (Prepared-by-Client) Request List."
     },
     {
       "order": 2,
       "type": "skill",
       "name": "Build Audit Lead Schedules from a Trial Balance",
       "skillId": "e29f1c8a-9234-4eb6-8da3-3df1c111c95d",
-      "region": "global",
+      "region": "universal",
       "description": "Convert current- and prior-year trial balances into audit lead schedules (CSV + JSON) — GL accounts grouped to FS captions with current vs. prior balances, absolute and percentage movements, a materiality focus flag and a tie-out to the TB; ISA 230/320 aligned with a worked example"
     },
     {
@@ -27,7 +27,7 @@
       "type": "skill",
       "name": "Build an ISA 530 Audit Sampling Plan (MUS)",
       "skillId": "c3c66440-5021-45b2-8e51-1cb13e7ff4ef",
-      "region": "global",
+      "region": "universal",
       "description": "Convert a population and risk parameters into a monetary-unit (MUS) audit sampling plan (JSON) — sample size, sampling interval, systematic monetary selections with the item each hits, and top-stratum certainty items, all recomputed with the arithmetic shown; ISA 530 / AU-C 530 aligned with a worked example"
     },
     {
@@ -35,7 +35,7 @@
       "type": "skill",
       "name": "Build an ISA 505 External Confirmation Request & Log",
       "skillId": "3bcf89d1-d251-4328-8b77-09052da66284",
-      "region": "global",
+      "region": "universal",
       "description": "Convert a confirmation population (bank, receivables, payables, loans, legal) into positive external-confirmation request letters plus a control log (CSV + JSON) that tracks each request from dispatch to reply and reconciles confirmed vs. recorded balances; ISA 505 / AU-C 505 aligned with a worked example"
     },
     {
@@ -43,7 +43,7 @@
       "type": "skill",
       "name": "Build an Audit PBC (Prepared-by-Client) Request List",
       "skillId": "752c576b-d4b2-4acf-aed2-22191af9b95e",
-      "region": "global",
+      "region": "universal",
       "description": "Convert engagement scope, a trial balance and the prior-year file into a structured PBC request list (CSV + JSON) — one row per requested item mapped to the FS area, assertion and client owner, with priorities, due dates and a status tracker; ISA 230/300 aligned with a worked example"
     },
     {
