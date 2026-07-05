@@ -203,6 +203,16 @@ a {
   margin-top: 0.4rem;
 }
 
+/* Lead line: "<name> is a free AI <category> skill, ready to use …". Slightly
+   larger and darker than the rest of the intro so the free/category/name
+   statement reads as the page's headline claim. */
+.skill-intro__tagline {
+  font-size: 1.05rem !important;
+  font-weight: 600;
+  color: var(--text-dark) !important;
+  margin-bottom: 0.6rem;
+}
+
 .skill-intro strong {
   color: var(--text-dark);
 }
