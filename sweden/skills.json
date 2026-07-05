@@ -65,6 +65,35 @@
         "build"
       ],
       "file": "vat/build-periodisk-sammanstallning.md"
+    },
+    {
+      "uuid": "2ffb1090-5f09-45a6-b06a-f42c33963fcc",
+      "name": "Build the INK2 Corporate Tax Return (SRU Files)",
+      "description": "Convert a Swedish AB's books into INK2 SRU files — INFO.SRU plus BLANKETTER.SRU with INK2R/INK2S field codes and a recomputed book-to-taxable-income walk — for Skatteverket file transfer",
+      "tags": [
+        "ink2",
+        "sru",
+        "sweden",
+        "corporate-tax",
+        "skatteverket",
+        "build"
+      ],
+      "file": "tax/build-ink2-sru.md"
+    },
+    {
+      "uuid": "19049030-cb37-45c1-898f-64abf793b1a3",
+      "name": "Build the Digital Annual Report (Bolagsverket iXBRL)",
+      "description": "Convert adopted Swedish annual accounts into the Bolagsverket digital arsredovisning — K2/K3 taxonomy iXBRL tagging, recomputed balance equality and the fastställelseintyg",
+      "tags": [
+        "arsredovisning",
+        "ixbrl",
+        "sweden",
+        "bolagsverket",
+        "financial-statements",
+        "k2-k3",
+        "build"
+      ],
+      "file": "financial-statements/build-bolagsverket-arsredovisning-ixbrl.md"
     }
   ]
 }

@@ -147,6 +147,21 @@
         "convert"
       ],
       "file": "aml/build-fintrac-str-batch.md"
+    },
+    {
+      "uuid": "450bc98f-e2ce-4cd6-b054-b57eb428c309",
+      "name": "Build the NR4 Non-Resident Withholding Return XML",
+      "description": "Convert non-resident payment records into the CRA NR4 return XML — slips with income/exemption codes, recomputed Part XIII withholding and summary totals tied to remittances",
+      "tags": [
+        "nr4",
+        "canada",
+        "withholding-tax",
+        "cra",
+        "non-resident",
+        "xml",
+        "build"
+      ],
+      "file": "tax/build-nr4-xml.md"
     }
   ]
 }

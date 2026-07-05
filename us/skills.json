@@ -1373,6 +1373,368 @@
         "parse"
       ],
       "file": "healthcare-edi/build-278-prior-authorization-edi.md"
+    },
+    {
+      "uuid": "d510c634-7807-43d2-8a04-ffcbd22e29b2",
+      "name": "Build a FinCEN SAR Batch XML (Form 111)",
+      "description": "Convert a suspicious-activity case file into a FinCEN SAR (Form 111) batch XML — subjects, activity classification codes, recomputed cumulative amounts and the Part V narrative — for BSA E-Filing",
+      "tags": [
+        "sar",
+        "fincen",
+        "united-states",
+        "bsa",
+        "form-111",
+        "aml",
+        "xml",
+        "build"
+      ],
+      "file": "fincen/build-sar-bsa-xml.md"
+    },
+    {
+      "uuid": "f01c65d1-0bb0-4c49-a820-d4b1433055b3",
+      "name": "Build FinCEN Form 8300 E-File (Cash Payments over $10,000)",
+      "description": "Convert a large cash-receipt record into the Form 8300 BSA e-file — payer identity, treated-as-cash aggregation and payment breakdown — due 15 days after receipt",
+      "tags": [
+        "form-8300",
+        "fincen",
+        "united-states",
+        "bsa",
+        "cash-reporting",
+        "aml",
+        "xml",
+        "build"
+      ],
+      "file": "fincen/build-8300-bsa-efile.md"
+    },
+    {
+      "uuid": "46d30570-91b2-42d6-b696-2abafc50da94",
+      "name": "Build IRS Form 990 E-File (Exempt Org MeF XML)",
+      "description": "Convert a nonprofit's books into the Form 990 MeF XML — revenue, three-column functional expenses, balance sheet and Schedule A public-support test, all recomputed",
+      "tags": [
+        "form-990",
+        "exempt-organizations",
+        "united-states",
+        "irs-mef",
+        "nonprofit",
+        "xml",
+        "build"
+      ],
+      "file": "exempt-orgs/build-990-mef-xml.md"
+    },
+    {
+      "uuid": "4944854b-acd6-437c-9446-a93c248119c2",
+      "name": "Parse a BAI2 Bank Balance/Transaction Report",
+      "description": "Convert a raw BAI2 cash-management file into a reconciled statement dataset — balances, decoded type codes and transaction detail — with every 49/98/99 control total recomputed",
+      "tags": [
+        "bai2",
+        "banking",
+        "united-states",
+        "treasury",
+        "cash-management",
+        "parse"
+      ],
+      "file": "banking/parse-bai2-statement.md"
+    },
+    {
+      "uuid": "cd1d6109-9645-4b09-908a-eebef609ac02",
+      "name": "Build a Fedwire ISO 20022 Funds Transfer (pacs.008)",
+      "description": "Convert a wire instruction into a Fedwire pacs.008 customer credit transfer XML — USABA clearing members, UETR and remittance that sums to the settlement amount",
+      "tags": [
+        "fedwire",
+        "iso-20022",
+        "united-states",
+        "payments",
+        "pacs-008",
+        "wire-transfer",
+        "xml",
+        "build"
+      ],
+      "file": "payments/build-fedwire-pacs008.md"
+    },
+    {
+      "uuid": "49d6e9b0-bc5c-4440-8a2f-976dce28cffd",
+      "name": "Build a Positive Pay Check-Issue File",
+      "description": "Convert a check run into the bank positive-pay issue file — issued/void/stop records with zero-padded numbers and recomputed control totals — plus bank-variant layout mapping",
+      "tags": [
+        "positive-pay",
+        "banking",
+        "united-states",
+        "treasury",
+        "check-fraud",
+        "csv",
+        "build"
+      ],
+      "file": "banking/build-positive-pay-issue-file.md"
+    },
+    {
+      "uuid": "0fa11e18-6fa4-4abc-af31-f539100e3cb6",
+      "name": "Build an AES/EEI Export Filing (ACE AESDirect)",
+      "description": "Convert export shipment documents into the Electronic Export Information dataset for ACE AESDirect — parties, Schedule B lines, recomputed values and license codes — filed pre-departure for the ITN",
+      "tags": [
+        "aes",
+        "eei",
+        "united-states",
+        "customs",
+        "export",
+        "aesdirect",
+        "build"
+      ],
+      "file": "customs/build-aes-eei-filing.md"
+    },
+    {
+      "uuid": "c33bcd43-3dc0-4768-94b6-bd44afd4679e",
+      "name": "Build a CBP Entry Summary Dataset (Form 7501)",
+      "description": "Convert import invoice and arrival data into the CBP Form 7501 entry-summary dataset — HTS lines, entered values, and recomputed duty, MPF and HMF — organized by 7501 blocks for ABI filing",
+      "tags": [
+        "cbp",
+        "form-7501",
+        "united-states",
+        "customs",
+        "import",
+        "entry-summary",
+        "build"
+      ],
+      "file": "customs/build-cbp-entry-summary-7501.md"
+    },
+    {
+      "uuid": "0b931a58-3f7a-44eb-9da2-769653c14600",
+      "name": "Build an Importer Security Filing (ISF 10+2)",
+      "description": "Convert booking and supplier data into the ISF-10 dataset keyed to the lowest bill of lading — all ten elements plus the recomputed 24-hours-before-lading deadline",
+      "tags": [
+        "isf",
+        "10-plus-2",
+        "united-states",
+        "customs",
+        "ocean-freight",
+        "security-filing",
+        "build"
+      ],
+      "file": "customs/build-isf-10-2.md"
+    },
+    {
+      "uuid": "16e8b919-c1c6-494f-9dcd-63174f0b3d27",
+      "name": "Build Escheat Due-Diligence Letters & Dormancy Aging",
+      "description": "Convert dormant-property records into the pre-report escheat artifacts — dormancy aging schedule, due-diligence letter batch and a reconciliation that ties to the NAUPA II report totals",
+      "tags": [
+        "escheat",
+        "due-diligence",
+        "united-states",
+        "unclaimed-property",
+        "naupa",
+        "compliance",
+        "build"
+      ],
+      "file": "escheat/build-escheat-due-diligence-batch.md"
+    },
+    {
+      "uuid": "2064dcde-5468-4f02-8282-0dad123165ff",
+      "name": "Build SEC Section 16 Ownership XML (Forms 3/4/5)",
+      "description": "Convert an insider transaction into EDGAR ownership XML for Forms 3/4/5 — transaction codes, 10b5-1 footnotes and a recomputed post-transaction balance — inside the 2-business-day clock",
+      "tags": [
+        "section-16",
+        "sec",
+        "united-states",
+        "edgar",
+        "form-4",
+        "insider-reporting",
+        "xml",
+        "build"
+      ],
+      "file": "sec/build-section16-forms-345-xml.md"
+    },
+    {
+      "uuid": "bf0284de-3d60-4872-a5fa-9ab34f32a943",
+      "name": "Build SEC Form 13F Information Table XML",
+      "description": "Convert quarter-end institutional holdings into the EDGAR 13F information table XML — aggregated entries, recomputed whole-dollar values and voting-authority splits that sum to shares",
+      "tags": [
+        "13f",
+        "sec",
+        "united-states",
+        "edgar",
+        "institutional-holdings",
+        "xml",
+        "build"
+      ],
+      "file": "sec/build-13f-information-table-xml.md"
+    },
+    {
+      "uuid": "f924c589-89aa-4daa-94cb-404bd39906cb",
+      "name": "Build SEC Form D XML (Reg D Exempt Offering)",
+      "description": "Convert an exempt-offering term sheet into EDGAR Form D XML — issuer, exemption items, related persons and amounts where remaining = total minus sold — due 15 days after first sale",
+      "tags": [
+        "form-d",
+        "sec",
+        "united-states",
+        "edgar",
+        "regulation-d",
+        "exempt-offering",
+        "xml",
+        "build"
+      ],
+      "file": "sec/build-form-d-xml.md"
+    },
+    {
+      "uuid": "59a1ef65-fc54-4602-8cc2-891d6eacfb37",
+      "name": "Build SSA W-2c Correction File (EFW2C)",
+      "description": "Convert original and corrected W-2 figures into the SSA EFW2C fixed-width file — previously-reported/correct pairs, recomputed RCT totals and the 941-X follow-on flags",
+      "tags": [
+        "w-2c",
+        "efw2c",
+        "united-states",
+        "payroll",
+        "ssa",
+        "corrections",
+        "build"
+      ],
+      "file": "payroll/build-w2c-efw2c.md"
+    },
+    {
+      "uuid": "0c025b6a-21a1-4695-b80f-5e1c0974c0c0",
+      "name": "Build the EEO-1 Component 1 Data File",
+      "description": "Convert an HR census into the EEOC EEO-1 Component 1 upload — establishment x job category x sex x race/ethnicity counts from the Q4 snapshot, with recomputed control totals",
+      "tags": [
+        "eeo-1",
+        "eeoc",
+        "united-states",
+        "payroll",
+        "workforce-reporting",
+        "csv",
+        "build"
+      ],
+      "file": "payroll/build-eeo1-component1-upload.md"
+    },
+    {
+      "uuid": "d928acbc-9d7f-4f59-b162-f1cd7d4c59f5",
+      "name": "Build the OSHA ITA Injury Submission (300A/300/301)",
+      "description": "Convert OSHA recordkeeping logs into the Injury Tracking Application submission — 300A counts recomputed from the Form 300 log, PII-stripped case detail where in scope — due March 2",
+      "tags": [
+        "osha",
+        "ita",
+        "united-states",
+        "payroll",
+        "injury-reporting",
+        "form-300a",
+        "csv",
+        "build"
+      ],
+      "file": "payroll/build-osha-ita-300a-csv.md"
+    },
+    {
+      "uuid": "6d440863-f923-4ed1-bba2-1107b7da6f68",
+      "name": "Build a Certified Payroll Report (WH-347)",
+      "description": "Convert a weekly register into the WH-347 certified payroll dataset — classifications checked against the wage determination, recomputed overtime and net, and the Statement of Compliance",
+      "tags": [
+        "wh-347",
+        "davis-bacon",
+        "united-states",
+        "payroll",
+        "certified-payroll",
+        "prevailing-wage",
+        "build"
+      ],
+      "file": "payroll/build-wh347-certified-payroll.md"
+    },
+    {
+      "uuid": "140377ef-3d0b-49cd-9c45-c48edbb3de3c",
+      "name": "Validate W-9/W-8 Forms & Determine Withholding",
+      "description": "Convert a payee W-9/W-8 form into a validated withholding determination — completeness checks, treaty-claim evaluation, the applied rate and the 1099-vs-1042-S routing with expiry date",
+      "tags": [
+        "w-8ben",
+        "w-9",
+        "united-states",
+        "withholding",
+        "information-returns",
+        "tax-treaty",
+        "validate"
+      ],
+      "file": "information-returns/validate-w8-w9-withholding.md"
+    },
+    {
+      "uuid": "9bda8a41-34de-4bb8-afe5-bcb995720cfb",
+      "name": "Parse X12 999/277CA Acknowledgments",
+      "description": "Convert 999 and 277CA acknowledgment EDI into a claim triage dataset — batch status, decoded category/status codes per claim and a fix-and-resubmit worklist reconciled to the 837",
+      "tags": [
+        "x12-999",
+        "277ca",
+        "united-states",
+        "healthcare-edi",
+        "acknowledgment",
+        "claims",
+        "parse"
+      ],
+      "file": "healthcare-edi/parse-999-277ca-acknowledgment.md"
+    },
+    {
+      "uuid": "1db3ce21-0713-4d72-a992-aeb4ee778ae5",
+      "name": "Build Premium Payment EDI (X12 820)",
+      "description": "Convert a group premium remittance into an X12 820 payment order — member RMR lines and signed retro adjustments that sum exactly to the BPR payment, with the reassociation trace",
+      "tags": [
+        "x12-820",
+        "premium-payment",
+        "united-states",
+        "healthcare-edi",
+        "edi",
+        "build"
+      ],
+      "file": "healthcare-edi/build-820-premium-payment-edi.md"
+    },
+    {
+      "uuid": "3dd7e015-e3b3-46b6-9313-25bde95eded0",
+      "name": "Build Form 8955-SSA (Separated Participants)",
+      "description": "Convert a retirement-plan census into the Form 8955-SSA dataset — code A additions, code D deletions for paid-out participants and recomputed vested benefits — filed with the 5500",
+      "tags": [
+        "form-8955-ssa",
+        "employee-benefits",
+        "united-states",
+        "retirement-plans",
+        "erisa",
+        "build"
+      ],
+      "file": "employee-benefits/build-8955-ssa.md"
+    },
+    {
+      "uuid": "1a52d0ec-253e-421c-a07a-0def760fe002",
+      "name": "Build the Single Audit SF-SAC Submission",
+      "description": "Convert single-audit results into the fac.gov SF-SAC dataset — SEFA award rows with clusters and major-program checks, findings keyed to awards, and totals recomputed from the SEFA",
+      "tags": [
+        "sf-sac",
+        "single-audit",
+        "united-states",
+        "audit",
+        "uniform-guidance",
+        "federal-awards",
+        "build"
+      ],
+      "file": "audit-support/build-sf-sac-single-audit.md"
+    },
+    {
+      "uuid": "d8e00448-aac8-4d64-93e9-130bd360744c",
+      "name": "Parse a Schedule K-1 into a Structured Dataset",
+      "description": "Convert a Schedule K-1 (1065/1120-S) into structured JSON — every box and code pair, resolved STMT statements including 199A, and a recomputed capital-account roll-forward",
+      "tags": [
+        "schedule-k-1",
+        "business-tax",
+        "united-states",
+        "1065",
+        "1120-s",
+        "data-extraction",
+        "parse"
+      ],
+      "file": "business-tax/parse-schedule-k1.md"
+    },
+    {
+      "uuid": "038ee6a0-a178-45db-8ef8-8fe737781aa4",
+      "name": "Build the Delaware Annual Franchise Report",
+      "description": "Convert cap-table and balance-sheet data into the Delaware annual report dataset — franchise tax computed under both methods with the lower selected — due March 1",
+      "tags": [
+        "delaware",
+        "franchise-tax",
+        "united-states",
+        "annual-report",
+        "business-tax",
+        "build"
+      ],
+      "file": "business-tax/build-delaware-franchise-report.md"
     }
   ]
 }

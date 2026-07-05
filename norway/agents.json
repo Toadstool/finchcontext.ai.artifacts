@@ -2,14 +2,14 @@
   "region": "norway",
   "agents": [
     {
-      "uuid": "cfc993d9-c078-530b-be0b-cb82851df518",
-      "process": "end-to-end",
-      "name": "Norway End-to-End Compliance Agent",
-      "description": "Complex, multi-step End-to-End Compliance process for Norway: the whole-of-entity compliance calendar — every mandated filing the market requires, run as one coordinated, cross-checked process. Orchestrates 4 skills end to end with intake, cross-filing reconciliation and submission gates.",
-      "skillStepCount": 4,
-      "stepCount": 7,
-      "file": "agents/end-to-end.agent.json",
-      "doc": "agents/end-to-end.agent.md"
+      "uuid": "29d9e980-3909-5f9f-aeeb-9e4ad902d2d8",
+      "process": "direct-tax-reporting",
+      "name": "Norway Corporate Tax & Statutory Reporting Agent",
+      "description": "Complex, multi-step Corporate Tax & Statutory Reporting process for Norway: the annual close — corporate/income-tax returns and withholding, plus statutory financial statements, disclosures and statistics filings. Orchestrates 3 skills end to end with intake, cross-filing reconciliation and submission gates.",
+      "skillStepCount": 3,
+      "stepCount": 6,
+      "file": "agents/direct-tax-reporting.agent.json",
+      "doc": "agents/direct-tax-reporting.agent.md"
     }
   ]
 }

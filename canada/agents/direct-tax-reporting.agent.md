@@ -1,10 +1,10 @@
 # Agent: Canada Corporate Tax & Statutory Reporting Agent
 
-Complex, multi-step Corporate Tax & Statutory Reporting process for Canada: the annual close — corporate/income-tax returns and withholding, plus statutory financial statements, disclosures and statistics filings. Orchestrates 3 skills end to end with intake, cross-filing reconciliation and submission gates.
+Complex, multi-step Corporate Tax & Statutory Reporting process for Canada: the annual close — corporate/income-tax returns and withholding, plus statutory financial statements, disclosures and statistics filings. Orchestrates 4 skills end to end with intake, cross-filing reconciliation and submission gates.
 
 **Region:** Canada  
 **Process:** Corporate Tax & Statutory Reporting  
-**Skill steps:** 3  
+**Skill steps:** 4  
 **Agent ID:** `d9836ce1-a204-561a-a357-c62b20243f12`
 
 ---
@@ -15,7 +15,7 @@ Complex, multi-step Corporate Tax & Statutory Reporting process for Canada: the 
 
 **Type:** Custom
 
-Collect the source data for the Canada Corporate Tax & Statutory Reporting cycle (PDFs, CSVs, ledger/payroll exports, JSON). Confirm the legal entity, identifiers (tax / registration numbers) and the period in scope, then confirm which of these outputs are required this cycle: Build the GST/HST Return (Form GST34) for CRA NETFILE; Build a T2 Corporation Income Tax Return (Corporation Internet Filing); Build a T5 Statement of Investment Income Return (XML).
+Collect the source data for the Canada Corporate Tax & Statutory Reporting cycle (PDFs, CSVs, ledger/payroll exports, JSON). Confirm the legal entity, identifiers (tax / registration numbers) and the period in scope, then confirm which of these outputs are required this cycle: Build the GST/HST Return (Form GST34) for CRA NETFILE; Build the NR4 Non-Resident Withholding Return XML; Build a T2 Corporation Income Tax Return (Corporation Internet Filing); Build a T5 Statement of Investment Income Return (XML).
 
 > **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
 
@@ -33,7 +33,19 @@ Convert sales/purchase data into the GST/HST return (form GST34) filed via CRA G
 
 ---
 
-### Step 3: Build a T2 Corporation Income Tax Return (Corporation Internet Filing)
+### Step 3: Build the NR4 Non-Resident Withholding Return XML
+
+**Type:** Skill  
+**Region:** canada  
+**Skill ID:** `450bc98f-e2ce-4cd6-b054-b57eb428c309`
+
+Convert non-resident payment records into the CRA NR4 return XML — slips with income/exemption codes, recomputed Part XIII withholding and summary totals tied to remittances
+
+> **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
+
+---
+
+### Step 4: Build a T2 Corporation Income Tax Return (Corporation Internet Filing)
 
 **Type:** Skill  
 **Region:** canada  
@@ -45,7 +57,7 @@ Convert corporate financial statements into the T2 return for CRA Corporation In
 
 ---
 
-### Step 4: Build a T5 Statement of Investment Income Return (XML)
+### Step 5: Build a T5 Statement of Investment Income Return (XML)
 
 **Type:** Skill  
 **Region:** canada  
@@ -57,7 +69,7 @@ Convert investment income into the T5 information return XML filed via CRA Inter
 
 ---
 
-### Step 5: Cross-filing reconciliation
+### Step 6: Cross-filing reconciliation
 
 **Type:** Custom
 
@@ -67,7 +79,7 @@ Reconcile shared figures and identifiers across every output produced above so t
 
 ---
 
-### Step 6: Validate & submit
+### Step 7: Validate & submit
 
 **Type:** Custom
 

@@ -1,10 +1,10 @@
 # Agent: United States Statutory & Securities Reporting Agent
 
-Complex, multi-step Statutory & Securities Reporting process for United States: the regulated-filer reporting cycle — NAIC statutory annual statement, ACORD P&C data message and SEC EDGAR inline XBRL. Orchestrates 3 skills end to end with intake, cross-filing reconciliation and submission gates.
+Complex, multi-step Statutory & Securities Reporting process for United States: the regulated-filer reporting cycle — NAIC statutory annual statement, ACORD P&C data message, SEC EDGAR inline XBRL, and the high-frequency EDGAR XML filings: Section 16 ownership forms, 13F holdings and Form D offering notices. Orchestrates 6 skills end to end with intake, cross-filing reconciliation and submission gates.
 
 **Region:** United States  
 **Process:** Statutory & Securities Reporting  
-**Skill steps:** 3  
+**Skill steps:** 6  
 **Agent ID:** `db6b75da-a104-5837-bac3-dccbee71a670`
 
 ---
@@ -15,7 +15,7 @@ Complex, multi-step Statutory & Securities Reporting process for United States: 
 
 **Type:** Custom
 
-Collect the source data for the United States Statutory & Securities Reporting cycle (PDFs, CSVs, ledger/payroll exports, JSON). Confirm the legal entity, identifiers (tax / registration numbers) and the period in scope, then confirm which of these outputs are required this cycle: Build a NAIC Statutory Annual Statement Dataset; Build an ACORD P&C Data Message (XML); Build SEC EDGAR Inline XBRL (iXBRL).
+Collect the source data for the United States Statutory & Securities Reporting cycle (PDFs, CSVs, ledger/payroll exports, JSON). Confirm the legal entity, identifiers (tax / registration numbers) and the period in scope, then confirm which of these outputs are required this cycle: Build a NAIC Statutory Annual Statement Dataset; Build an ACORD P&C Data Message (XML); Build SEC EDGAR Inline XBRL (iXBRL); Build SEC Section 16 Ownership XML (Forms 3/4/5); Build SEC Form 13F Information Table XML; Build SEC Form D XML (Reg D Exempt Offering).
 
 > **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
 
@@ -57,7 +57,43 @@ Convert financial statements into SEC EDGAR Inline XBRL — facts (nonFraction/n
 
 ---
 
-### Step 5: Cross-filing reconciliation
+### Step 5: Build SEC Section 16 Ownership XML (Forms 3/4/5)
+
+**Type:** Skill  
+**Region:** us  
+**Skill ID:** `2064dcde-5468-4f02-8282-0dad123165ff`
+
+Convert an insider transaction into EDGAR ownership XML for Forms 3/4/5 — transaction codes, 10b5-1 footnotes and a recomputed post-transaction balance — inside the 2-business-day clock
+
+> **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
+
+---
+
+### Step 6: Build SEC Form 13F Information Table XML
+
+**Type:** Skill  
+**Region:** us  
+**Skill ID:** `bf0284de-3d60-4872-a5fa-9ab34f32a943`
+
+Convert quarter-end institutional holdings into the EDGAR 13F information table XML — aggregated entries, recomputed whole-dollar values and voting-authority splits that sum to shares
+
+> **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
+
+---
+
+### Step 7: Build SEC Form D XML (Reg D Exempt Offering)
+
+**Type:** Skill  
+**Region:** us  
+**Skill ID:** `f924c589-89aa-4daa-94cb-404bd39906cb`
+
+Convert an exempt-offering term sheet into EDGAR Form D XML — issuer, exemption items, related persons and amounts where remaining = total minus sold — due 15 days after first sale
+
+> **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
+
+---
+
+### Step 8: Cross-filing reconciliation
 
 **Type:** Custom
 
@@ -67,7 +103,7 @@ Reconcile shared figures and identifiers across every output produced above so t
 
 ---
 
-### Step 6: Validate & submit
+### Step 9: Validate & submit
 
 **Type:** Custom
 

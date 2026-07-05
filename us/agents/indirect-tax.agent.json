@@ -1,0 +1,62 @@
+{
+  "schemaVersion": 1,
+  "generatedBy": "FinchContext Regional Agent Builder",
+  "uuid": "705ccaef-f26b-574e-9f7f-dba15ede9ffc",
+  "region": "us",
+  "process": "indirect-tax",
+  "name": "United States Indirect Tax & E-Invoicing Agent",
+  "description": "Complex, multi-step Indirect Tax & E-Invoicing process for United States: the recurring indirect-tax cycle — issue/convert structured e-invoices, build the VAT/sales-tax return and control statements, and file the related customs / trade-statistics declarations. Orchestrates 4 skills end to end with intake, cross-filing reconciliation and submission gates.",
+  "skillStepCount": 4,
+  "steps": [
+    {
+      "order": 1,
+      "type": "custom",
+      "title": "Intake & scope",
+      "instruction": "Collect the source data for the United States Indirect Tax & E-Invoicing cycle (PDFs, CSVs, ledger/payroll exports, JSON). Confirm the legal entity, identifiers (tax / registration numbers) and the period in scope, then confirm which of these outputs are required this cycle: Build an AES/EEI Export Filing (ACE AESDirect); Build a CBP Entry Summary Dataset (Form 7501); Build an Importer Security Filing (ISF 10+2); Build a State Sales & Use Tax Return Dataset."
+    },
+    {
+      "order": 2,
+      "type": "skill",
+      "name": "Build an AES/EEI Export Filing (ACE AESDirect)",
+      "skillId": "0fa11e18-6fa4-4abc-af31-f539100e3cb6",
+      "region": "us",
+      "description": "Convert export shipment documents into the Electronic Export Information dataset for ACE AESDirect — parties, Schedule B lines, recomputed values and license codes — filed pre-departure for the ITN"
+    },
+    {
+      "order": 3,
+      "type": "skill",
+      "name": "Build a CBP Entry Summary Dataset (Form 7501)",
+      "skillId": "c33bcd43-3dc0-4768-94b6-bd44afd4679e",
+      "region": "us",
+      "description": "Convert import invoice and arrival data into the CBP Form 7501 entry-summary dataset — HTS lines, entered values, and recomputed duty, MPF and HMF — organized by 7501 blocks for ABI filing"
+    },
+    {
+      "order": 4,
+      "type": "skill",
+      "name": "Build an Importer Security Filing (ISF 10+2)",
+      "skillId": "0b931a58-3f7a-44eb-9da2-769653c14600",
+      "region": "us",
+      "description": "Convert booking and supplier data into the ISF-10 dataset keyed to the lowest bill of lading — all ten elements plus the recomputed 24-hours-before-lading deadline"
+    },
+    {
+      "order": 5,
+      "type": "skill",
+      "name": "Build a State Sales & Use Tax Return Dataset",
+      "skillId": "4c59e703-1220-4d8f-b654-ebb278b78f8e",
+      "region": "us",
+      "description": "Convert sales data into a state sales/use tax return dataset (JSON) — economic-nexus determination, taxability, district/local rate stacking, marketplace-facilitator deductions, multi-jurisdiction tax, and self-assessed use tax"
+    },
+    {
+      "order": 6,
+      "type": "custom",
+      "title": "Cross-filing reconciliation",
+      "instruction": "Reconcile shared figures and identifiers across every output produced above so the Indirect Tax & E-Invoicing filings agree with one another (e.g. invoice totals vs. the VAT return, gross pay vs. social-security bases, ledger vs. statutory accounts). Recompute every derived total — never trust a printed figure. Surface any discrepancy to the user before continuing."
+    },
+    {
+      "order": 7,
+      "type": "custom",
+      "title": "Validate & submit",
+      "instruction": "Run each output through its skill's own validation checklist. For each filing, state the submission channel and statutory deadline, list the pre-submission checks the user must perform in the official portal, and confirm with the user before they file."
+    }
+  ]
+}

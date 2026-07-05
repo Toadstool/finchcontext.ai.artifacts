@@ -67,6 +67,20 @@
         "build"
       ],
       "file": "vat/build-vat-annual-reconciliation.md"
+    },
+    {
+      "uuid": "0a8fb4c5-43d4-4689-afb3-3ab74aecc223",
+      "name": "Build a Swiss QR-Bill Payment Part",
+      "description": "Convert invoice data into the Swiss QR Code data record — QR-IBAN/QRR pairing, a recomputed recursive mod-10 reference check digit and the exact line-order payload",
+      "tags": [
+        "qr-bill",
+        "switzerland",
+        "payments",
+        "qr-iban",
+        "swiss-payment-standards",
+        "build"
+      ],
+      "file": "payments/build-swiss-qr-bill.md"
     }
   ]
 }
