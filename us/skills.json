@@ -1735,6 +1735,51 @@
         "build"
       ],
       "file": "business-tax/build-delaware-franchise-report.md"
+    },
+    {
+      "uuid": "7b012f38-0381-48d7-bbd4-ffb57f4b1636",
+      "name": "Build a Structured Document Summary (Layered, Cited)",
+      "description": "Convert any business document into a layered, citation-anchored summary — one-line gist, abstract, key points with source refs, a facts register (parties, dates, amounts, obligations) and open questions",
+      "tags": [
+        "document-intelligence",
+        "summary",
+        "summarization",
+        "citations",
+        "usa",
+        "knowledge-work",
+        "build"
+      ],
+      "file": "document-intelligence/build-document-summary.md"
+    },
+    {
+      "uuid": "92ce2078-f274-4331-a872-998299cb0db7",
+      "name": "Build an Executive Summary (BLUF One-Pager)",
+      "description": "Convert a long report and its decision context into a one-page BLUF executive summary — bottom line, 3–5 findings with so-whats, recommendations with owners, dated decision asks, and risks — every figure recomputed",
+      "tags": [
+        "document-intelligence",
+        "executive-summary",
+        "bluf",
+        "board-pack",
+        "decision-memo",
+        "usa",
+        "build"
+      ],
+      "file": "document-intelligence/build-executive-summary.md"
+    },
+    {
+      "uuid": "d060c69b-4601-4e89-a0db-c85566c0f60d",
+      "name": "Build a Contextual Document Review (Audience & Purpose Fit)",
+      "description": "Convert a draft plus a review context — the intended reader, purpose, and a legal/compliance/financial/plain-language lens with its rule set — into a structured review report with severity-ranked findings and a send/hold verdict",
+      "tags": [
+        "document-intelligence",
+        "document-review",
+        "audience",
+        "legal-review",
+        "plain-language",
+        "usa",
+        "build"
+      ],
+      "file": "document-intelligence/build-contextual-document-review.md"
     }
   ]
 }

@@ -160,6 +160,16 @@
       "stepCount": 7,
       "file": "agents/legal-info-requests.agent.json",
       "doc": "agents/legal-info-requests.agent.md"
+    },
+    {
+      "uuid": "8ba5ec25-6c5a-540c-99c6-2c94c8162fcc",
+      "process": "document-intelligence",
+      "name": "United States Document Intelligence & Briefings Agent",
+      "description": "Complex, multi-step Document Intelligence & Briefings process for United States: the document-to-reader workflow — a layered, citation-anchored summary of the source document, a one-page BLUF executive summary built for the named decision-maker, and a contextual review of the draft against the intended audience, purpose and rule set before it goes out. Orchestrates 3 skills end to end with intake, cross-filing reconciliation and submission gates.",
+      "skillStepCount": 3,
+      "stepCount": 6,
+      "file": "agents/document-intelligence.agent.json",
+      "doc": "agents/document-intelligence.agent.md"
     }
   ]
 }

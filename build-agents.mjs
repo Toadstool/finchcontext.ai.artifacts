@@ -77,7 +77,7 @@ const SLUG_DOMAIN = {
   healthcare: "healthcare", "healthcare-edi": "healthcare",
   "legal-ediscovery": "legal", "legal-arbitration": "legal", foia: "legal",
   "legal-billing": "legal", "legal-corporate": "legal", "legal-disputes": "legal",
-  "legal-ops": "legal", "data-protection": "legal",
+  "legal-ops": "legal", "data-protection": "legal", "document-intelligence": "legal",
   payments: "payments", banking: "payments",
 };
 
@@ -461,6 +461,20 @@ const REGION_OVERRIDES = {
           "data-protection/build-consumer-rights-request-log.md",
           "legal-disputes/build-rfi-response-tracker.md",
           "legal-disputes/build-subpoena-response-index.md",
+        ],
+      },
+      {
+        key: "document-intelligence",
+        title: "Document Intelligence & Briefings",
+        blurb:
+          "the document-to-reader workflow — a layered, citation-anchored summary " +
+          "of the source document, a one-page BLUF executive summary built for the " +
+          "named decision-maker, and a contextual review of the draft against the " +
+          "intended audience, purpose and rule set before it goes out",
+        files: [
+          "document-intelligence/build-document-summary.md",
+          "document-intelligence/build-executive-summary.md",
+          "document-intelligence/build-contextual-document-review.md",
         ],
       },
     ],
