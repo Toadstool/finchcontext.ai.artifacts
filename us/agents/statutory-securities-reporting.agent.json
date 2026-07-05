@@ -5,14 +5,14 @@
   "region": "us",
   "process": "statutory-securities-reporting",
   "name": "United States Statutory & Securities Reporting Agent",
-  "description": "Complex, multi-step Statutory & Securities Reporting process for United States: the regulated-filer reporting cycle — NAIC statutory annual statement, ACORD P&C data message, SEC EDGAR inline XBRL, and the high-frequency EDGAR XML filings: Section 16 ownership forms, 13F holdings and Form D offering notices. Orchestrates 6 skills end to end with intake, cross-filing reconciliation and submission gates.",
-  "skillStepCount": 6,
+  "description": "Complex, multi-step Statutory & Securities Reporting process for United States: the regulated-filer reporting cycle — NAIC statutory annual statement, ACORD P&C data message, SEC EDGAR inline XBRL, the high-frequency EDGAR XML filings (Section 16 ownership forms, 13F holdings, Form D offering notices), and the item-keyed brief of the filing once made. Orchestrates 7 skills end to end with intake, cross-filing reconciliation and submission gates.",
+  "skillStepCount": 7,
   "steps": [
     {
       "order": 1,
       "type": "custom",
       "title": "Intake & scope",
-      "instruction": "Collect the source data for the United States Statutory & Securities Reporting cycle (PDFs, CSVs, ledger/payroll exports, JSON). Confirm the legal entity, identifiers (tax / registration numbers) and the period in scope, then confirm which of these outputs are required this cycle: Build a NAIC Statutory Annual Statement Dataset; Build an ACORD P&C Data Message (XML); Build SEC EDGAR Inline XBRL (iXBRL); Build SEC Section 16 Ownership XML (Forms 3/4/5); Build SEC Form 13F Information Table XML; Build SEC Form D XML (Reg D Exempt Offering)."
+      "instruction": "Collect the source data for the United States Statutory & Securities Reporting cycle (PDFs, CSVs, ledger/payroll exports, JSON). Confirm the legal entity, identifiers (tax / registration numbers) and the period in scope, then confirm which of these outputs are required this cycle: Build a NAIC Statutory Annual Statement Dataset; Build an ACORD P&C Data Message (XML); Build SEC EDGAR Inline XBRL (iXBRL); Build SEC Section 16 Ownership XML (Forms 3/4/5); Build SEC Form 13F Information Table XML; Build SEC Form D XML (Reg D Exempt Offering); Build an SEC Filing Brief (10-K / 10-Q / 8-K)."
     },
     {
       "order": 2,
@@ -64,12 +64,20 @@
     },
     {
       "order": 8,
+      "type": "skill",
+      "name": "Build an SEC Filing Brief (10-K / 10-Q / 8-K)",
+      "skillId": "e83a5947-eea7-494b-86cd-4248588a4669",
+      "region": "us",
+      "description": "Convert a filed 10-K, 10-Q or 8-K into an item-keyed brief — per-Item summaries, headline financials recomputed with arithmetic shown, risk-factor and MD&A deltas vs the prior filing, and 8-K trigger-item mapping"
+    },
+    {
+      "order": 9,
       "type": "custom",
       "title": "Cross-filing reconciliation",
       "instruction": "Reconcile shared figures and identifiers across every output produced above so the Statutory & Securities Reporting filings agree with one another (e.g. invoice totals vs. the VAT return, gross pay vs. social-security bases, ledger vs. statutory accounts). Recompute every derived total — never trust a printed figure. Surface any discrepancy to the user before continuing."
     },
     {
-      "order": 9,
+      "order": 10,
       "type": "custom",
       "title": "Validate & submit",
       "instruction": "Run each output through its skill's own validation checklist. For each filing, state the submission channel and statutory deadline, list the pre-submission checks the user must perform in the official portal, and confirm with the user before they file."

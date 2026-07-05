@@ -1735,6 +1735,54 @@
         "build"
       ],
       "file": "business-tax/build-delaware-franchise-report.md"
+    },
+    {
+      "uuid": "f2a291af-9cd9-4d81-94f6-1c3c5f41f537",
+      "name": "Summarize a Deposition Transcript (Page:Line-Cited)",
+      "description": "Convert a US deposition transcript into the standard litigation-support summary — topical entries with page:line cites, a candidate-admissions and contradictions index, exhibit index, and objection log",
+      "tags": [
+        "legal",
+        "deposition",
+        "transcript",
+        "litigation-support",
+        "page-line",
+        "usa",
+        "summarize"
+      ],
+      "file": "legal-disputes/summarize-deposition-transcript.md"
+    },
+    {
+      "uuid": "c42b92bd-05d7-43c2-9c58-70d4747e2cae",
+      "name": "Summarize a Court Filing or Opinion (US)",
+      "description": "Convert a US court filing or opinion into a structured summary — caption, posture, claims/holdings with pinpoint cites, relief, and a deadline register computed only from counsel-confirmed rule inputs",
+      "tags": [
+        "legal",
+        "court-filing",
+        "opinion",
+        "docket",
+        "deadlines",
+        "litigation-support",
+        "usa",
+        "summarize"
+      ],
+      "file": "legal-disputes/summarize-court-filing.md"
+    },
+    {
+      "uuid": "e83a5947-eea7-494b-86cd-4248588a4669",
+      "name": "Build an SEC Filing Brief (10-K / 10-Q / 8-K)",
+      "description": "Convert a filed 10-K, 10-Q or 8-K into an item-keyed brief — per-Item summaries, headline financials recomputed with arithmetic shown, risk-factor and MD&A deltas vs the prior filing, and 8-K trigger-item mapping",
+      "tags": [
+        "sec",
+        "10-k",
+        "10-q",
+        "8-k",
+        "edgar",
+        "filing-analysis",
+        "investor-relations",
+        "usa",
+        "build"
+      ],
+      "file": "sec/build-sec-filing-brief.md"
     }
   ]
 }
