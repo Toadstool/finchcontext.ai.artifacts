@@ -1,25 +1,25 @@
 {
   "schemaVersion": 1,
   "generatedBy": "FinchContext Regional Agent Builder",
-  "uuid": "1188e9d0-9d68-52a0-9ec0-f2af533ad7a4",
-  "region": "global",
+  "uuid": "933245ba-a5fb-55a0-874d-801b20682924",
+  "region": "universal",
   "process": "transfer-pricing",
-  "name": "Global Transfer Pricing & BEPS Documentation Agent",
-  "description": "Complex, multi-step Transfer Pricing & BEPS Documentation process for Global: the annual transfer-pricing file — the BEPS Action 13 Master File and Local File and the Pillar Two GloBE figures they feed, reconciled so the arm's-length results tie across all three tiers. Orchestrates 3 skills end to end with intake, cross-filing reconciliation and submission gates.",
+  "name": "Universal Transfer Pricing & BEPS Documentation Agent",
+  "description": "Complex, multi-step Transfer Pricing & BEPS Documentation process for Universal: the annual transfer-pricing file — the BEPS Action 13 Master File and Local File and the Pillar Two GloBE figures they feed, reconciled so the arm's-length results tie across all three tiers. Orchestrates 3 skills end to end with intake, cross-filing reconciliation and submission gates.",
   "skillStepCount": 3,
   "steps": [
     {
       "order": 1,
       "type": "custom",
       "title": "Intake & scope",
-      "instruction": "Collect the source data for the Global Transfer Pricing & BEPS Documentation cycle (PDFs, CSVs, ledger/payroll exports, JSON). Confirm the legal entity, identifiers (tax / registration numbers) and the period in scope, then confirm which of these outputs are required this cycle: Build a Transfer Pricing Master File (BEPS Action 13); Build a Transfer Pricing Local File (BEPS Action 13); Build the Pillar Two GloBE Information Return (GIR)."
+      "instruction": "Collect the source data for the Universal Transfer Pricing & BEPS Documentation cycle (PDFs, CSVs, ledger/payroll exports, JSON). Confirm the legal entity, identifiers (tax / registration numbers) and the period in scope, then confirm which of these outputs are required this cycle: Build a Transfer Pricing Master File (BEPS Action 13); Build a Transfer Pricing Local File (BEPS Action 13); Build the Pillar Two GloBE Information Return (GIR)."
     },
     {
       "order": 2,
       "type": "skill",
       "name": "Build a Transfer Pricing Master File (BEPS Action 13)",
       "skillId": "b1d2c5b2-d9a4-4b4e-9802-d8dfefe9b3b3",
-      "region": "global",
+      "region": "universal",
       "description": "Convert group data into a structured OECD Master File — organisational structure, value drivers, intangibles ownership, intercompany financing and the consolidated position (Annex I)"
     },
     {
@@ -27,7 +27,7 @@
       "type": "skill",
       "name": "Build a Transfer Pricing Local File (BEPS Action 13)",
       "skillId": "cf4c04b7-5abc-4439-a29d-ff03b015235b",
-      "region": "global",
+      "region": "universal",
       "description": "Convert intercompany and benchmarking data into a structured OECD Local File — controlled transactions, functional analysis, method selection and the arm's-length range (Annex II)"
     },
     {
@@ -35,7 +35,7 @@
       "type": "skill",
       "name": "Build the Pillar Two GloBE Information Return (GIR)",
       "skillId": "d1237584-e846-4d71-941c-420b266f8ff7",
-      "region": "global",
+      "region": "universal",
       "description": "Convert MNE constituent-entity data into the OECD GIR XML — jurisdictional ETR and top-up tax computation, safe-harbour elections, corporate-structure section, first filings due 30 June 2026, and a worked example"
     },
     {
