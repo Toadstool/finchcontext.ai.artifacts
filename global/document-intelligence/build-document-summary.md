@@ -2,7 +2,7 @@
 
 ## Skill: Convert a business document into a layered, citation-anchored summary
 
-**Region:** United States (the structure is jurisdiction-neutral)
+**Region:** Global (jurisdiction-neutral; worked example is US-flavoured)
 **Category:** Document Intelligence (summarisation)
 **Does:** Takes any business document (report, memo, contract, filing, policy) and produces a **layered summary** — a one-line gist, a short abstract, key points each anchored to the source, a facts register (parties, dates, amounts, obligations, defined terms), and an open-questions list — so a reader can absorb the document at the depth they need and verify every claim against the source.
 **Standard:** house schema `doc-summary v1` (JSON + markdown rendering)

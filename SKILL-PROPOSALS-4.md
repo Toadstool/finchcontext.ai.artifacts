@@ -53,11 +53,16 @@ A new category slug `document-intelligence`, mapped to the `legal` domain in
 knowledge-work roles the legal bundle serves, and the US legal library is already
 split into fine-grained override agents where a new one slots in cleanly.
 
-## 3. Tier 1 — authored this round (US)
+## 3. Tier 1 — authored (now in `global/`)
+
+> **Placement update:** skills that serve multiple regions live in `global/` — the
+> Tier-1 trio was moved from `us/document-intelligence/` to
+> `global/document-intelligence/` (same UUIDs, Region metadata updated), and the
+> "Document Intelligence & Briefings" agent is now a **global** override agent.
 
 Three skills — the request's three named use cases — live under
-`us/document-intelligence/`, registered in `us/skills.json`, and bundled into a new
-US override agent **“Document Intelligence & Briefings”** (source doc → summary →
+`global/document-intelligence/`, registered in `global/skills.json`, and bundled into
+the global override agent **“Document Intelligence & Briefings”** (source doc → summary →
 exec one-pager → audience/context review is a real, ordered workflow with a shared
 reconciliation surface: the same anchors and figures flow through all three outputs):
 
@@ -80,21 +85,24 @@ Design notes:
   the same precedent `build-contract-abstract.md` set — with US-specific worked examples
   (multi-state sales-tax nexus study; Cal. Civ. Code § 1798.82(d) breach-notice review).
 
-## 4. Tier 2 — proposed, not yet authored (US)
+## 4. Tier 2 — authored
 
-Ranked; each is a real recurring deliverable with an owner, a defined output, and a home
-in an existing agent bundle. Author top-down.
+All Tier-2 proposals are authored. Per the placement rule (*multi-region skills go in
+`global/`*), the audience-agnostic ones landed in `global/document-intelligence/` and
+only the genuinely US-bound ones in `us/`; the regulatory-change brief was generalised
+from a US Federal Register skill into one multi-jurisdiction skill (Federal Register /
+EUR-Lex / UK SI code tables), which supersedes the per-region family sketched in §5.
 
-| # | Proposed skill | Category | Owner / cycle | Output & notes |
-|---|---|---|---|---|
-| 4 | Summarize a Deposition / Hearing Transcript | `legal-disputes` | litigation team, per deposition | page:line-cited topical summary + admissions/exhibits index — the standard US litigation-support deliverable; joins the investigations agent |
-| 5 | Summarize a Court Filing or Opinion | `legal-disputes` | litigation team, per filing | caption, parties, posture, claims/holdings, relief, **deadlines triggered** (answer/appeal windows as user-confirmed rule inputs) |
-| 6 | Build an SEC Filing Brief (10-K / 10-Q / 8-K) | `sec` | IR / board secretariat, quarterly | item-by-item brief keyed to the form's Item numbers; MD&A and risk-factor deltas vs. prior period; joins the statutory-securities-reporting agent |
-| 7 | Build a Regulatory-Change Impact Brief | `regulatory` | compliance, per Federal Register rule | rule → applicability test, obligations table with effective/compliance dates, affected-policy map — the US instance of a per-region family (see §5) |
-| 8 | Build a Board Briefing Pack Pre-Read | `document-intelligence` | corp sec, per meeting | agenda-keyed pre-read built from N source docs, each item: decision vs. information, one-para summary, ask; reuses `exec-summary v1` per item |
-| 9 | Build a Document Delta Summary (two versions) | `document-intelligence` | any negotiation/redraft cycle | change log grouped by significance (substantive / clarifying / editorial), each with both texts + anchors — feeds skill 3 for "what changed" reviews |
-| 10 | Build a Plain-Language Rewrite Plan | `document-intelligence` | comms/legal-ops, per outbound doc | Plain Writing Act-style findings (jargon register, sentence-length stats, replacement text) — extracted from skill 3's `plain-language` lens when demand shows |
-| 11 | Build Meeting Minutes → Decisions & Actions Register | `document-intelligence` | any governance cadence | transcript/notes → decisions, owners, deadlines, dissents register with anchors |
+| # | Skill | Lives in | Agent |
+|---|---|---|---|
+| 4 | Summarize a Deposition Transcript (Page:Line-Cited) | `us/legal-disputes/` | US Litigation Support & Case Summaries (new) |
+| 5 | Summarize a Court Filing or Opinion (US) | `us/legal-disputes/` | US Litigation Support & Case Summaries (new) |
+| 6 | Build an SEC Filing Brief (10-K / 10-Q / 8-K) | `us/sec/` | US Statutory & Securities Reporting (added) |
+| 7 | Build a Regulatory-Change Impact Brief (multi-jurisdiction) | `global/document-intelligence/` | Global Document Intelligence & Briefings |
+| 8 | Build a Board Briefing Pack Pre-Read | `global/document-intelligence/` | Global Document Intelligence & Briefings |
+| 9 | Build a Document Delta Summary (Two Versions) | `global/document-intelligence/` | Global Document Intelligence & Briefings |
+| 10 | Build a Plain-Language Rewrite Plan | `global/document-intelligence/` | Global Document Intelligence & Briefings |
+| 11 | Build a Decisions & Actions Register from Meeting Minutes | `global/document-intelligence/` | Global Document Intelligence & Briefings |
 
 Rejected for now: "policy summary for employees" (covered by 1+3 composed), "RFP
 summary" (too format-diverse for one deterministic schema), per-document-type summary
@@ -131,12 +139,23 @@ files with no local substance — the anti-pattern Round 3 warned about). Instea
 
 ## 6. Wiring done this round
 
-- `us/document-intelligence/` — 3 new skills (see §3), registered in `us/skills.json`
-  with fresh UUIDs.
-- `build-agents.mjs` — `SLUG_DOMAIN["document-intelligence"] = "legal"`; new US override
-  agent `document-intelligence` ("Document Intelligence & Briefings", 3 skill steps).
-- Agents regenerated (`node build-agents.mjs` — now 92 agents / 40 regions); full
-  structural suite green (4,465 tests), no new orphans, no unbundled skills.
+- `global/document-intelligence/` — 8 skills (Tier-1 trio moved from `us/`, same UUIDs,
+  plus 5 new), registered in `global/skills.json`.
+- `us/legal-disputes/` + `us/sec/` — 3 US-bound skills, registered in `us/skills.json`.
+- `build-agents.mjs` — `SLUG_DOMAIN["document-intelligence"] = "legal"`; **global**
+  override now also replaces `risk-compliance-legal` and adds the
+  `document-intelligence` agent (8 skill steps); **US** override: `document-intelligence`
+  agent removed (skills moved), new `litigation-support` agent (deposition + court-filing
+  summaries + the chronology they feed), SEC filing brief added to
+  `statutory-securities-reporting`.
+- Agents regenerated (`node build-agents.mjs` — 93 agents / 40 regions); full structural
+  suite green (4,537 tests), no orphans, no unbundled skills.
 
-*Last updated: 2026-07-05 — delete this file once Tier 2 (§4) and Phase B (§5) are
-authored or explicitly rejected.*
+## 7. Remaining backlog
+
+- §5 Phase B language variants (bilingual summary rules for DE/FR/PL/ES) and Phase C
+  per-jurisdiction rule packs for the contextual-review lens — still open. The
+  multi-jurisdiction regulatory brief (§4 #7) already covers the EUR-Lex / UK SI cases
+  that Phase B listed as separate skills.
+
+*Last updated: 2026-07-05 — delete this file once §7 is authored or explicitly rejected.*

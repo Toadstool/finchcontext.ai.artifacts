@@ -2,7 +2,7 @@
 
 ## Skill: Convert a long document into a one-page, decision-oriented executive summary
 
-**Region:** United States (BLUF conventions; the structure is jurisdiction-neutral)
+**Region:** Global (jurisdiction-neutral; BLUF conventions US-origin, worked example US-flavoured)
 **Category:** Document Intelligence (executive communication)
 **Does:** Takes a long document (report, study, proposal, assessment) plus the decision context, and produces a **one-page executive summary** in BLUF (bottom line up front) form — the bottom line, the situation in two sentences, 3–5 findings each with a "so what", recommendations with owners, explicit decision asks with deadlines, and the key risks — so an executive can decide without reading the source.
 **Standard:** house schema `exec-summary v1` · US BLUF / one-page memo conventions

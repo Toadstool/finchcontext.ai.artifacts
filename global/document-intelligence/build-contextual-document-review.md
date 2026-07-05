@@ -2,7 +2,7 @@
 
 ## Skill: Convert a document plus a review context into a structured fit-for-reader review report
 
-**Region:** United States (worked example uses US law; the structure is jurisdiction-neutral)
+**Region:** Global (jurisdiction-neutral; worked example uses US law — supply your own jurisdiction's rule set)
 **Category:** Document Intelligence (contextual review)
 **Does:** Takes a draft document plus a **review context** — who the document is prepared for, what it must achieve, and the review lens (legal, financial, compliance, plain-language) with any checklist or rules to review against — and produces a structured **review report**: an audience-fit verdict, findings ranked by severity with location and a recommended edit each, a missing-content list, and a send/hold recommendation.
 **Standard:** house schema `context-review v1` (JSON + markdown rendering)

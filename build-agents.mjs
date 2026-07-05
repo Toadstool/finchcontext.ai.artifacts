@@ -327,9 +327,9 @@ const REGION_OVERRIDES = {
         title: "Statutory & Securities Reporting",
         blurb:
           "the regulated-filer reporting cycle — NAIC statutory annual statement, " +
-          "ACORD P&C data message, SEC EDGAR inline XBRL, and the high-frequency " +
-          "EDGAR XML filings: Section 16 ownership forms, 13F holdings and Form D " +
-          "offering notices",
+          "ACORD P&C data message, SEC EDGAR inline XBRL, the high-frequency " +
+          "EDGAR XML filings (Section 16 ownership forms, 13F holdings, Form D " +
+          "offering notices), and the item-keyed brief of the filing once made",
         files: [
           "insurance/build-naic-annual-statement.md",
           "insurance/build-acord-xml.md",
@@ -337,6 +337,7 @@ const REGION_OVERRIDES = {
           "sec/build-section16-forms-345-xml.md",
           "sec/build-13f-information-table-xml.md",
           "sec/build-form-d-xml.md",
+          "sec/build-sec-filing-brief.md",
         ],
       },
       {
@@ -464,17 +465,16 @@ const REGION_OVERRIDES = {
         ],
       },
       {
-        key: "document-intelligence",
-        title: "Document Intelligence & Briefings",
+        key: "litigation-support",
+        title: "Litigation Support & Case Summaries",
         blurb:
-          "the document-to-reader workflow — a layered, citation-anchored summary " +
-          "of the source document, a one-page BLUF executive summary built for the " +
-          "named decision-maker, and a contextual review of the draft against the " +
-          "intended audience, purpose and rule set before it goes out",
+          "the live-matter record workflow — page:line deposition summaries, " +
+          "structured court-filing and opinion summaries with counsel-confirmed " +
+          "deadline registers, and the master chronology they feed",
         files: [
-          "document-intelligence/build-document-summary.md",
-          "document-intelligence/build-executive-summary.md",
-          "document-intelligence/build-contextual-document-review.md",
+          "legal-disputes/summarize-deposition-transcript.md",
+          "legal-disputes/summarize-court-filing.md",
+          "legal-disputes/build-investigation-chronology.md",
         ],
       },
     ],
@@ -486,8 +486,33 @@ const REGION_OVERRIDES = {
   // message parser exist — a Global Information Exchange (AEOI) agent that closes
   // the CRS-orphan gap documented in AGENTS-PROPOSALS.md §3.2.
   global: {
-    replaces: ["direct-tax-reporting"],
+    // risk-compliance-legal is also replaced: global's only legal-domain skills
+    // are the document-intelligence library, which deserves its own named agent
+    // rather than the generic risk/compliance/legal label.
+    replaces: ["direct-tax-reporting", "risk-compliance-legal"],
     agents: [
+      {
+        key: "document-intelligence",
+        title: "Document Intelligence & Briefings",
+        blurb:
+          "the document-to-reader workflow — a layered, citation-anchored summary " +
+          "of the source document, the version delta against the prior draft, a " +
+          "one-page BLUF executive summary or agenda-keyed board pre-read for the " +
+          "named decision-maker, a contextual review of the draft against its " +
+          "intended audience, purpose and rule set, plain-language rewrites, the " +
+          "decisions-and-actions register the meeting produces, and the " +
+          "regulatory-change impact brief that starts the next cycle",
+        files: [
+          "document-intelligence/build-document-summary.md",
+          "document-intelligence/build-document-delta-summary.md",
+          "document-intelligence/build-executive-summary.md",
+          "document-intelligence/build-board-briefing-pack.md",
+          "document-intelligence/build-contextual-document-review.md",
+          "document-intelligence/build-plain-language-rewrite-plan.md",
+          "document-intelligence/build-minutes-decisions-actions-register.md",
+          "document-intelligence/build-regulatory-change-impact-brief.md",
+        ],
+      },
       {
         key: "transfer-pricing",
         title: "Transfer Pricing & BEPS Documentation",

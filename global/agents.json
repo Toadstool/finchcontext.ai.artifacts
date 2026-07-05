@@ -22,6 +22,16 @@
       "doc": "agents/payments-treasury.agent.md"
     },
     {
+      "uuid": "a5d5a472-d4a2-5cf5-8990-88419c9cd2c6",
+      "process": "document-intelligence",
+      "name": "Global Document Intelligence & Briefings Agent",
+      "description": "Complex, multi-step Document Intelligence & Briefings process for Global: the document-to-reader workflow — a layered, citation-anchored summary of the source document, the version delta against the prior draft, a one-page BLUF executive summary or agenda-keyed board pre-read for the named decision-maker, a contextual review of the draft against its intended audience, purpose and rule set, plain-language rewrites, the decisions-and-actions register the meeting produces, and the regulatory-change impact brief that starts the next cycle. Orchestrates 8 skills end to end with intake, cross-filing reconciliation and submission gates.",
+      "skillStepCount": 8,
+      "stepCount": 11,
+      "file": "agents/document-intelligence.agent.json",
+      "doc": "agents/document-intelligence.agent.md"
+    },
+    {
       "uuid": "1188e9d0-9d68-52a0-9ec0-f2af533ad7a4",
       "process": "transfer-pricing",
       "name": "Global Transfer Pricing & BEPS Documentation Agent",

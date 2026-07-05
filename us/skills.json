@@ -1737,49 +1737,52 @@
       "file": "business-tax/build-delaware-franchise-report.md"
     },
     {
-      "uuid": "7b012f38-0381-48d7-bbd4-ffb57f4b1636",
-      "name": "Build a Structured Document Summary (Layered, Cited)",
-      "description": "Convert any business document into a layered, citation-anchored summary — one-line gist, abstract, key points with source refs, a facts register (parties, dates, amounts, obligations) and open questions",
+      "uuid": "f2a291af-9cd9-4d81-94f6-1c3c5f41f537",
+      "name": "Summarize a Deposition Transcript (Page:Line-Cited)",
+      "description": "Convert a US deposition transcript into the standard litigation-support summary — topical entries with page:line cites, a candidate-admissions and contradictions index, exhibit index, and objection log",
       "tags": [
-        "document-intelligence",
-        "summary",
-        "summarization",
-        "citations",
+        "legal",
+        "deposition",
+        "transcript",
+        "litigation-support",
+        "page-line",
         "usa",
-        "knowledge-work",
-        "build"
+        "summarize"
       ],
-      "file": "document-intelligence/build-document-summary.md"
+      "file": "legal-disputes/summarize-deposition-transcript.md"
     },
     {
-      "uuid": "92ce2078-f274-4331-a872-998299cb0db7",
-      "name": "Build an Executive Summary (BLUF One-Pager)",
-      "description": "Convert a long report and its decision context into a one-page BLUF executive summary — bottom line, 3–5 findings with so-whats, recommendations with owners, dated decision asks, and risks — every figure recomputed",
+      "uuid": "c42b92bd-05d7-43c2-9c58-70d4747e2cae",
+      "name": "Summarize a Court Filing or Opinion (US)",
+      "description": "Convert a US court filing or opinion into a structured summary — caption, posture, claims/holdings with pinpoint cites, relief, and a deadline register computed only from counsel-confirmed rule inputs",
       "tags": [
-        "document-intelligence",
-        "executive-summary",
-        "bluf",
-        "board-pack",
-        "decision-memo",
+        "legal",
+        "court-filing",
+        "opinion",
+        "docket",
+        "deadlines",
+        "litigation-support",
         "usa",
-        "build"
+        "summarize"
       ],
-      "file": "document-intelligence/build-executive-summary.md"
+      "file": "legal-disputes/summarize-court-filing.md"
     },
     {
-      "uuid": "d060c69b-4601-4e89-a0db-c85566c0f60d",
-      "name": "Build a Contextual Document Review (Audience & Purpose Fit)",
-      "description": "Convert a draft plus a review context — the intended reader, purpose, and a legal/compliance/financial/plain-language lens with its rule set — into a structured review report with severity-ranked findings and a send/hold verdict",
+      "uuid": "e83a5947-eea7-494b-86cd-4248588a4669",
+      "name": "Build an SEC Filing Brief (10-K / 10-Q / 8-K)",
+      "description": "Convert a filed 10-K, 10-Q or 8-K into an item-keyed brief — per-Item summaries, headline financials recomputed with arithmetic shown, risk-factor and MD&A deltas vs the prior filing, and 8-K trigger-item mapping",
       "tags": [
-        "document-intelligence",
-        "document-review",
-        "audience",
-        "legal-review",
-        "plain-language",
+        "sec",
+        "10-k",
+        "10-q",
+        "8-k",
+        "edgar",
+        "filing-analysis",
+        "investor-relations",
         "usa",
         "build"
       ],
-      "file": "document-intelligence/build-contextual-document-review.md"
+      "file": "sec/build-sec-filing-brief.md"
     }
   ]
 }
