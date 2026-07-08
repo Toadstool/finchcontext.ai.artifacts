@@ -20,6 +20,7 @@
       "name": "Build a Matter Intake & Conflicts-Triage Record",
       "skillId": "c2f24e68-193b-4f8f-b6e9-99ad6b843a49",
       "region": "us",
+      "skillFile": "legal-ops/build-matter-intake-record.md",
       "description": "Convert an intake request into a structured matter record — matter metadata, requested scope, risk/value flags, conflicts-check party list and routing/approval, and a worked example"
     },
     {
@@ -28,6 +29,7 @@
       "name": "Build a Matter Status / Reporting Dataset",
       "skillId": "daf1b959-c319-4107-bd07-efcd1845c3c5",
       "region": "us",
+      "skillFile": "legal-ops/build-matter-status-report.md",
       "description": "Convert matter records into a status reporting dataset — status, phase, budget vs actual, next key dates and risk per matter, feeding a legal-ops dashboard, and a worked example"
     },
     {
@@ -36,6 +38,7 @@
       "name": "Build Legal E-Billing File (LEDES 1998B)",
       "skillId": "b02b9765-54af-40f9-b087-9e3778f0751d",
       "region": "us",
+      "skillFile": "legal-ediscovery/build-ledes-1998b-invoice.md",
       "description": "Convert law-firm time & expense records into a LEDES 1998B pipe-delimited e-billing file — the 24-field layout, UTBMS task/activity/expense codes, fee vs expense vs adjustment lines, line-total and invoice-total reconciliation, and a worked example for corporate e-billing intake (TyMetrix/Legal Tracker)"
     },
     {
@@ -44,6 +47,7 @@
       "name": "Build an Outside-Counsel-Guidelines Billing Exception Report",
       "skillId": "658ed181-dad7-4eaf-b3a7-d51f21e8447f",
       "region": "us",
+      "skillFile": "legal-billing/build-ocg-billing-exception-report.md",
       "description": "Convert a LEDES invoice and OCG ruleset into a billing exception report — block-billing, rate-cap and timekeeper violations, no-charge tasks and UTBMS misuse, with a proposed adjustment per line, and a worked example"
     },
     {
@@ -52,6 +56,7 @@
       "name": "Build a Phased Matter Budget (UTBMS)",
       "skillId": "95efe3e4-b708-4287-845c-5d1b275df06a",
       "region": "us",
+      "skillFile": "legal-billing/build-matter-budget.md",
       "description": "Convert a matter plan into a phased budget on the ABA/UTBMS code set — budgeted fees/hours by phase, actuals-to-date, estimate-at-completion and variance flags, and a worked example"
     },
     {
@@ -60,6 +65,7 @@
       "name": "Build a Legal Spend Analytics Summary",
       "skillId": "c8419860-65cc-49ae-8f1e-9662bfbebd3b",
       "region": "us",
+      "skillFile": "legal-billing/build-legal-spend-analytics.md",
       "description": "Convert e-billing data into a legal spend analytics summary — spend by matter/firm/practice/timekeeper, blended rates, AFA-vs-hourly mix and budget variance, and a worked example"
     },
     {

@@ -20,6 +20,7 @@
       "name": "Build the Uniform Format File (BKMVDATA)",
       "skillId": "64569c59-a2c3-43ee-b5b3-98a3607def2f",
       "region": "israel",
+      "skillFile": "audit/build-uniform-format-file.md",
       "description": "Convert accounting records into the Israel Tax Authority uniform-structure export (מבנה אחיד 1.31) — BKMVDATA records plus the INI index — produced on demand for a tax audit"
     },
     {
@@ -28,6 +29,7 @@
       "name": "Build the Israeli Employer Payroll Report (Form 102)",
       "skillId": "a1ddc055-fec8-4998-9daf-9b8aa86c5d0b",
       "region": "israel",
+      "skillFile": "payroll/build-form-102-employer-report.md",
       "description": "Convert monthly payroll into the Israeli Form 102 employer report — income tax withheld net of credit points and Bituach Leumi/health across the reduced and full bands, feeding the annual Form 126"
     },
     {
@@ -36,6 +38,7 @@
       "name": "Build the Form 126 Payroll Reconciliation",
       "skillId": "d69a3efd-e5d8-41b6-94a7-9ff9c986f656",
       "region": "israel",
+      "skillFile": "payroll/build-form-126.md",
       "description": "Convert a year's payroll into the Israeli Form 126 annual withholding reconciliation — per-employee income tax, National Insurance and health tax — reconciled to the monthly Form 102"
     },
     {
@@ -44,6 +47,7 @@
       "name": "Build an Israel Personal Tax-Optimization Plan (JSON)",
       "skillId": "de31ed94-25da-4478-b7c7-a436d7eff5f9",
       "region": "israel",
+      "skillFile": "tax-optimization/build-israel-tax-optimization-plan.md",
       "description": "Convert a Israel taxpayer's income and asset profile into a prioritized tax-optimization plan (JSON) — legal levers with their statutory basis, estimated saving, eligibility and deadline."
     },
     {
@@ -52,6 +56,7 @@
       "name": "Build the Israeli VAT Return & PCN874 File",
       "skillId": "feab7ce1-fdf9-4ec7-9f03-d8007048e1dd",
       "region": "israel",
+      "skillFile": "vat/build-vat-return-pcn874.md",
       "description": "Convert a VAT ledger into the Israeli periodic VAT return totals and the PCN874 detailed transaction file for Shaam — output tax, equipment vs other input tax, net VAT, and PCN874 control reconciliation at the period's rate"
     },
     {

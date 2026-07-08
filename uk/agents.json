@@ -9,7 +9,8 @@
       "skillStepCount": 6,
       "stepCount": 9,
       "file": "agents/indirect-tax.agent.json",
-      "doc": "agents/indirect-tax.agent.md"
+      "doc": "agents/indirect-tax.agent.md",
+      "fullDoc": "agents/indirect-tax.agent.full.md"
     },
     {
       "uuid": "dd92449a-ab36-53fd-8b8d-eefed86c24d4",
@@ -19,7 +20,8 @@
       "skillStepCount": 4,
       "stepCount": 7,
       "file": "agents/payroll-workforce.agent.json",
-      "doc": "agents/payroll-workforce.agent.md"
+      "doc": "agents/payroll-workforce.agent.md",
+      "fullDoc": "agents/payroll-workforce.agent.full.md"
     },
     {
       "uuid": "96521409-7e18-57bb-a15d-dad803eea378",
@@ -29,7 +31,8 @@
       "skillStepCount": 7,
       "stepCount": 10,
       "file": "agents/direct-tax-reporting.agent.json",
-      "doc": "agents/direct-tax-reporting.agent.md"
+      "doc": "agents/direct-tax-reporting.agent.md",
+      "fullDoc": "agents/direct-tax-reporting.agent.full.md"
     },
     {
       "uuid": "a8227b3d-d634-562b-a7c3-52b7c48dc908",
@@ -39,7 +42,8 @@
       "skillStepCount": 6,
       "stepCount": 9,
       "file": "agents/risk-compliance-legal.agent.json",
-      "doc": "agents/risk-compliance-legal.agent.md"
+      "doc": "agents/risk-compliance-legal.agent.md",
+      "fullDoc": "agents/risk-compliance-legal.agent.full.md"
     },
     {
       "uuid": "8fbadd14-bbc6-52b4-8b04-25a34d68ed30",
@@ -49,7 +53,8 @@
       "skillStepCount": 6,
       "stepCount": 9,
       "file": "agents/annual-statutory-close.agent.json",
-      "doc": "agents/annual-statutory-close.agent.md"
+      "doc": "agents/annual-statutory-close.agent.md",
+      "fullDoc": "agents/annual-statutory-close.agent.full.md"
     }
   ]
 }

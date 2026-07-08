@@ -29,6 +29,9 @@ Collect the source data for the Taiwan End-to-End Compliance cycle (PDFs, CSVs, 
 
 Convert invoice data into a Taiwan electronic Government Uniform Invoice (eGUI) MIG XML — C0401 B2B / B2C, seller-buyer 統一編號, MOF track numbers, line items, 5% business tax and totals for the e-Invoice platform
 
+
+[View skill details →](/skills/taiwan/einvoicing/build-egui-uniform-invoice.html)
+
 > **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
 
 ---
@@ -40,6 +43,9 @@ Convert invoice data into a Taiwan electronic Government Uniform Invoice (eGUI) 
 **Skill ID:** `a668b571-9b54-40f6-910f-7c78fed1708d`
 
 Convert payroll into the Taiwan labor insurance, labor pension (6%) and NHI contribution dataset — graded insured salary and the employee/employer/government shares
+
+
+[View skill details →](/skills/taiwan/payroll/build-labor-health-insurance.html)
 
 > **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
 
@@ -53,6 +59,9 @@ Convert payroll into the Taiwan labor insurance, labor pension (6%) and NHI cont
 
 Convert payroll/payment data into a Taiwan withholding tax statement (各類所得扣繳憑單) — income category codes, resident vs non-resident rates, salary withholding tables or 5% flat, and the monthly remittance
 
+
+[View skill details →](/skills/taiwan/payroll/build-withholding-tax-statement.html)
+
 > **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
 
 ---
@@ -65,6 +74,9 @@ Convert payroll/payment data into a Taiwan withholding tax statement (各類所�
 
 Convert a Taiwan taxpayer's income and asset profile into a prioritized tax-optimization plan (JSON) — legal levers with their statutory basis, estimated saving, eligibility and deadline.
 
+
+[View skill details →](/skills/taiwan/tax-optimization/build-taiwan-tax-optimization-plan.html)
+
 > **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
 
 ---
@@ -76,6 +88,9 @@ Convert a Taiwan taxpayer's income and asset profile into a prioritized tax-opti
 **Skill ID:** `6d256108-3011-4495-ab65-34f80f9db0e3`
 
 Convert sales and purchases into the Taiwan Form 401 business-tax return — taxable/zero-rated/exempt sales, 5% output tax, deductible input tax and tax payable — for MOF e-Filing
+
+
+[View skill details →](/skills/taiwan/vat/build-401-business-tax.html)
 
 > **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
 

@@ -29,6 +29,9 @@ Collect the source data for the Malaysia Payroll & Workforce Compliance cycle (P
 
 Convert monthly payroll into the LHDN e-Data PCB/CP39 submission — per-employee PCB and CP38 amounts with validated identifiers and the remittance total
 
+
+[View skill details →](/skills/malaysia/payroll/build-cp39-mtd-file.html)
+
 > **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
 
 ---
@@ -41,6 +44,9 @@ Convert monthly payroll into the LHDN e-Data PCB/CP39 submission — per-employe
 
 Convert monthly payroll into the KWSP/EPF Form A CSV — EPF-liable wages and Third Schedule banded employee/employer shares per member, with the remittance total
 
+
+[View skill details →](/skills/malaysia/payroll/build-epf-form-a.html)
+
 > **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
 
 ---
@@ -52,6 +58,9 @@ Convert monthly payroll into the KWSP/EPF Form A CSV — EPF-liable wages and Th
 **Skill ID:** `ed02ff6c-7f8f-4da4-b161-48103143cd31`
 
 Convert monthly payroll into the PERKESO ASSIST submission — SOCSO and EIS schedule amounts per employee with categories, wage ceiling, and the remittance total
+
+
+[View skill details →](/skills/malaysia/payroll/build-socso-eis-contribution.html)
 
 > **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
 

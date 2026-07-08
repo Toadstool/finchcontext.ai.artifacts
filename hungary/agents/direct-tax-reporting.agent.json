@@ -20,6 +20,7 @@
       "name": "ESEF éves pénzügyi beszámoló (Inline XBRL XHTML) létrehozása",
       "skillId": "356dc979-cead-4091-816d-4682d94df53f",
       "region": "hungary",
+      "skillFile": "financial-statements/build-mnb-esef-xhtml.md",
       "description": "Alakítsa át a kibocsátó konszolidált IFRS éves pénzügyi beszámolóját ESEF (European Single Electronic Format) jelentéssé Inline XBRL (iXBRL) formátumban, XHTML-be ágyazva, az MNB-hez (tőkepiaci kibocsátói felügyelet) történő benyújtáshoz és a BÉT csatornákon való közzétételhez — a fő kimutatások részletes (detail) címkézése és a kiegészítő mellékletek blokk-címkézése a 2025-ös IFRS taxonómia szerint, a kiterjesztések (extension) bekötésével (anchoring) és az ESEF beadási szabályok szerinti validálással, LEI-azonosítóval, kidolgozott példával"
     },
     {
@@ -28,6 +29,7 @@
       "name": "Éves beszámoló benyújtása (OBR e-beszámoló)",
       "skillId": "111d684e-82c6-4c21-acc5-85a0106cbd36",
       "region": "hungary",
+      "skillFile": "financial-statements/file-obr-ebeszamolo.md",
       "description": "Alakítsa át a társaság éves beszámolóját elektronikus e-beszámoló adattá — mérleg, eredménykimutatás és kiegészítő melléklet —, amelyet az Igazságügyi Minisztérium Online Beszámoló- és Űrlapkitöltő Rendszerén (OBR) keresztül, Cégkapun át nyújtanak be — cégadatok és üzleti év, a mérlegfőösszeg és az eredmény egyezősége, a beszámoló típusa, és egy kidolgozott példa"
     },
     {
@@ -36,6 +38,7 @@
       "name": "KSH OSAP statisztikai kérdőív létrehozása (KSH-ELEKTRA / iFORM)",
       "skillId": "dd7cf973-2791-41a6-9d49-32e64e89baea",
       "region": "hungary",
+      "skillFile": "statistics/build-ksh-elektra-osap.md",
       "description": "Alakítsa át a vállalkozás adatait (árbevétel, létszám, termelés, árak stb.) kötelező OSAP statisztikai kérdőívvé a KSH-hoz, a KSH-ELEKTRA / iFORM portálon, CSV vagy dataXML formátumban — az adatszolgáltató (statisztikai számjel / adószám), az OSAP-szám és a vonatkozási időszak, a kérdőív mezőkódjaihoz rendelt adatcellák a megadott mértékegységekkel, a beépített összefüggés-ellenőrzések, a nemleges adatszolgáltatás és a helyesbítés kezelésével, kidolgozott példával"
     },
     {

@@ -20,6 +20,7 @@
       "name": "Generate NF-e (Nota Fiscal Eletrônica, modelo 55) XML",
       "skillId": "3663e86b-e2f2-4508-9191-504a838102aa",
       "region": "brazil",
+      "skillFile": "einvoicing/generate-nfe-xml.md",
       "description": "Convert ordinary goods-sale data into the SEFAZ NF-e (modelo 55) XML per leiaute 4.00 — emitente/destinatário, det/prod with NCM/CFOP/CST, ICMS/IPI/PIS/COFINS in imposto, the 44-digit chave de acesso, and the authorization protNFe returned by the SEFAZ autorizadora web service"
     },
     {
@@ -28,6 +29,7 @@
       "name": "Generate NFS-e Padrão Nacional (DPS → NFS-e) XML",
       "skillId": "350aa3d7-ddf5-4a04-a45e-26b2c4feb818",
       "region": "brazil",
+      "skillFile": "einvoicing/generate-nfse-padrao-nacional-xml.md",
       "description": "Convert a service-invoice into the DPS (Declaração de Prestação de Serviços) XML in the national-standard NFS-e layout (ISSQN) submitted to the Ambiente de Dados Nacional (ADN), which returns the authorized NFS-e — prestador/tomador, serviço code, ISS rate and the município competente"
     },
     {
@@ -36,6 +38,7 @@
       "name": "Build SPED EFD-Contribuições (PIS/COFINS) text file",
       "skillId": "2cb7862f-f380-4f9c-b4de-ef100fe2750e",
       "region": "brazil",
+      "skillFile": "sped/build-sped-efd-contribuicoes.md",
       "description": "Convert revenue, acquisitions and credit data into the SPED EFD-Contribuições pipe-delimited text file (blocos 0, A, C, D, F, I, M, P, 1, 9), computing the PIS/Pasep and COFINS apuração (and CPRB when due), validated and transmitted via the PVA EFD-Contribuições through ReceitaNet"
     },
     {
@@ -44,6 +47,7 @@
       "name": "Build SPED Fiscal — EFD ICMS/IPI text file",
       "skillId": "65e3b905-8be2-4017-ba23-ee5101dd6965",
       "region": "brazil",
+      "skillFile": "sped/build-sped-efd-icms-ipi.md",
       "description": "Convert a period's fiscal bookkeeping (notas de entrada/saída, apuração de ICMS/IPI, inventory, production) into the SPED Fiscal EFD ICMS/IPI pipe-delimited text file organised into blocos 0, C, D, E, G, H, K, 1, 9, validated and transmitted via the PVA through ReceitaNet"
     },
     {

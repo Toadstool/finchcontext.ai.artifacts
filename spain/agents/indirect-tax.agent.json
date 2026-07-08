@@ -20,6 +20,7 @@
       "name": "Build TicketBAI Invoice XML (País Vasco)",
       "skillId": "ece5ca77-ce27-48cc-aeb7-5f47252d12d9",
       "region": "spain",
+      "skillFile": "einvoicing/build-ticketbai-xml.md",
       "description": "Convert an issued invoice into a TicketBAI XML for the Basque Country anti-fraud invoicing obligation (Haciendas Forales de Bizkaia, Gipuzkoa y Araba) — Cabecera/Sujetos, Factura with DesgloseIVA, HuellaTBai encadenamiento and Software block, ready for XAdES signature and the TBAI/QR identifier"
     },
     {
@@ -28,6 +29,7 @@
       "name": "Build VERI*FACTU Invoicing Record XML (RD 1007/2023)",
       "skillId": "46b46b3e-c66b-4b5f-89e1-e795a6b9770c",
       "region": "spain",
+      "skillFile": "einvoicing/build-verifactu-registro-alta-xml.md",
       "description": "Convert an issued invoice into a VERI*FACTU RegistroAlta XML for the AEAT anti-fraud invoicing system (SIF, RD 1007/2023 / Orden HAC/1177/2024) — IDFactura, Desglose with CalificacionOperacion and CuotaRepercutida, Encadenamiento hash chain, SistemaInformatico, and the SHA-256 Huella"
     },
     {
@@ -36,6 +38,7 @@
       "name": "Generate Facturae 3.2.2 e-Invoice XML (FACe)",
       "skillId": "7002e985-bc93-40bb-85ea-9670a2778d21",
       "region": "spain",
+      "skillFile": "einvoicing/generate-facturae-xml.md",
       "description": "Convert invoice data into the Spanish Facturae 3.2.2 electronic-invoice XML used for B2G submission through the FACe general entry point (and B2B) — FileHeader/Batch totals, SellerParty/BuyerParty TaxIdentification, DIR3 AdministrativeCentres, TaxesOutputs IVA and InvoiceTotals, ready for XAdES signature"
     },
     {
@@ -44,6 +47,7 @@
       "name": "Build the Modelo 303 VAT Return",
       "skillId": "2e17e516-0371-43f2-a648-6e5c179a1f68",
       "region": "spain",
+      "skillFile": "vat/build-modelo-303.md",
       "description": "Convert a VAT ledger into the AEAT Modelo 303 periodic VAT self-assessment box (casillas) dataset — IVA devengado by rate, intra-EU and reverse-charge boxes, deductible input VAT, resultado a ingresar/compensar/devolver, and SII reconciliation"
     },
     {
@@ -52,6 +56,7 @@
       "name": "Build the Modelo 349 EC Sales List",
       "skillId": "73e4b727-9055-46da-9919-4ceea0a835bf",
       "region": "spain",
+      "skillFile": "vat/build-modelo-349.md",
       "description": "Convert intra-EU transactions into the AEAT Modelo 349 recapitulative statement XML — clave de operación keys (E/A/T/S/I), per-counterparty NIF-IVA rows, periodo and rectificaciones, and Modelo 303 reconciliation"
     },
     {
@@ -60,6 +65,7 @@
       "name": "Build SII Libro Registro de Facturas Emitidas XML",
       "skillId": "75c81341-26ad-4fe3-a082-08ecc1f4b73b",
       "region": "spain",
+      "skillFile": "vat/build-sii-facturas-emitidas-xml.md",
       "description": "Convert issued-invoice records into the AEAT SII SuministroLRFacturasEmitidas XML — the near-real-time issued-invoice VAT ledger sent to the Agencia Tributaria within ~4 business days, with Cabecera/Titular, PeriodoLiquidacion, IDFactura, TipoFactura, ClaveRegimenEspecialOTrascendencia and DesgloseIVA CuotaRepercutida"
     },
     {
@@ -68,6 +74,7 @@
       "name": "Build SII Libro Registro de Facturas Recibidas XML",
       "skillId": "9c6b7127-f8aa-4f8a-8c1b-24614756478e",
       "region": "spain",
+      "skillFile": "vat/build-sii-facturas-recibidas-xml.md",
       "description": "Convert received-invoice (purchase) records into the AEAT SII SuministroLRFacturasRecibidas XML — the near-real-time purchases VAT ledger due within ~4 business days of the FechaRegContable, with PeriodoLiquidacion, supplier IDFactura, DesgloseIVA CuotaSoportada and the CuotaDeducible (which may differ under prorrata)"
     },
     {

@@ -29,6 +29,9 @@ Collect the source data for the United States Risk & Compliance cycle (PDFs, CSV
 
 Screen a party list against the OFAC SDN and Consolidated Sanctions lists — ingest the official OFAC XML/CSV/SDN-Advanced files, normalize and fuzzy-match names against primary names and aliases (AKA/FKA), disambiguate with DOB/nationality/ID/vessel-IMO, apply the 50% Rule, and emit scored potential matches with block/reject/clear decisions and a worked example
 
+
+[View skill details →](/skills/us/sanctions/screen-ofac-sdn.html)
+
 > **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
 
 ---
@@ -40,6 +43,9 @@ Screen a party list against the OFAC SDN and Consolidated Sanctions lists — in
 **Skill ID:** `d510c634-7807-43d2-8a04-ffcbd22e29b2`
 
 Convert a suspicious-activity case file into a FinCEN SAR (Form 111) batch XML — subjects, activity classification codes, recomputed cumulative amounts and the Part V narrative — for BSA E-Filing
+
+
+[View skill details →](/skills/us/fincen/build-sar-bsa-xml.html)
 
 > **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
 
@@ -53,6 +59,9 @@ Convert a suspicious-activity case file into a FinCEN SAR (Form 111) batch XML �
 
 Convert cash-transaction data into a FinCEN Currency Transaction Report (Form 112) batch XML — filing institution, persons and aggregated cash-in/out over $10,000 — for BSA E-Filing
 
+
+[View skill details →](/skills/us/fincen/build-ctr-bsa-xml.html)
+
 > **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
 
 ---
@@ -64,6 +73,9 @@ Convert cash-transaction data into a FinCEN Currency Transaction Report (Form 11
 **Skill ID:** `f01c65d1-0bb0-4c49-a820-d4b1433055b3`
 
 Convert a large cash-receipt record into the Form 8300 BSA e-file — payer identity, treated-as-cash aggregation and payment breakdown — due 15 days after receipt
+
+
+[View skill details →](/skills/us/fincen/build-8300-bsa-efile.html)
 
 > **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
 
@@ -77,6 +89,9 @@ Convert a large cash-receipt record into the Form 8300 BSA e-file — payer iden
 
 Convert foreign financial account data into a FinCEN Report 114 (FBAR) batch XML for the BSA E-Filing System — the $10,000 aggregate threshold, filer identity, financial-interest vs signature-authority accounts, max-value USD conversion, amended/late handling, deadlines (Apr 15 / auto Oct 15), and a worked example
 
+
+[View skill details →](/skills/us/fincen/build-fbar-114-batch-xml.html)
+
 > **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
 
 ---
@@ -88,6 +103,9 @@ Convert foreign financial account data into a FinCEN Report 114 (FBAR) batch XML
 **Skill ID:** `81402784-e1a8-409b-a897-edefa5aa00b9`
 
 Convert beneficial-ownership data into a FinCEN Beneficial Ownership Information Report filed through the BOI E-Filing System. LOW confidence: the March 2025 interim final rule exempts US-formed entities, leaving only foreign reporting companies obligated, and the rule remains subject to litigation — verify current status before any filing.
+
+
+[View skill details →](/skills/us/fincen/build-boi-foreign-fincen.html)
 
 > **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
 
@@ -101,6 +119,9 @@ Convert beneficial-ownership data into a FinCEN Beneficial Ownership Information
 
 Convert account-holder data into the FATCA Report (Form 8966) XML for IDES — MessageSpec, ReportingFI GIIN, AccountReport with US TIN and balance, pooled and nil reports, and DocSpec DocRefId/CorrDocRefId corrections
 
+
+[View skill details →](/skills/us/fatca/build-fatca-8966-xml.html)
+
 > **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
 
 ---
@@ -112,6 +133,9 @@ Convert account-holder data into the FATCA Report (Form 8966) XML for IDES — M
 **Skill ID:** `65faa982-c3c2-4734-9783-e3bfa3bf6c62`
 
 Convert a US bank's balance-sheet and income figures into the FFIEC 031/041/051 Call Report XBRL for the CDR — MDRM data points (RCFD/RCON/RIAD), Schedules RC/RI/RC-R, balance-sheet and ratio reconciliation, edits, and a worked example
+
+
+[View skill details →](/skills/us/regulatory/build-ffiec-call-report.html)
 
 > **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
 
@@ -125,6 +149,9 @@ Convert a US bank's balance-sheet and income figures into the FFIEC 031/041/051 
 
 Convert dormant-property records into the pre-report escheat artifacts — dormancy aging schedule, due-diligence letter batch and a reconciliation that ties to the NAUPA II report totals
 
+
+[View skill details →](/skills/us/escheat/build-escheat-due-diligence-batch.html)
+
 > **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
 
 ---
@@ -136,6 +163,9 @@ Convert dormant-property records into the pre-report escheat artifacts — dorma
 **Skill ID:** `78ef0e17-b291-43dc-8739-21b8afbc3152`
 
 Convert dormant-account and outstanding-check data into NAUPA II state escheat files — dormancy and priority-rule routing, due-diligence drops, and SUMINFO totals equal to the remittance
+
+
+[View skill details →](/skills/us/escheat/build-naupa2-unclaimed-property.html)
 
 > **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
 

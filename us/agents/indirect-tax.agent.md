@@ -29,6 +29,9 @@ Collect the source data for the United States Indirect Tax & E-Invoicing cycle (
 
 Convert export shipment documents into the Electronic Export Information dataset for ACE AESDirect — parties, Schedule B lines, recomputed values and license codes — filed pre-departure for the ITN
 
+
+[View skill details →](/skills/us/customs/build-aes-eei-filing.html)
+
 > **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
 
 ---
@@ -40,6 +43,9 @@ Convert export shipment documents into the Electronic Export Information dataset
 **Skill ID:** `c33bcd43-3dc0-4768-94b6-bd44afd4679e`
 
 Convert import invoice and arrival data into the CBP Form 7501 entry-summary dataset — HTS lines, entered values, and recomputed duty, MPF and HMF — organized by 7501 blocks for ABI filing
+
+
+[View skill details →](/skills/us/customs/build-cbp-entry-summary-7501.html)
 
 > **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
 
@@ -53,6 +59,9 @@ Convert import invoice and arrival data into the CBP Form 7501 entry-summary dat
 
 Convert booking and supplier data into the ISF-10 dataset keyed to the lowest bill of lading — all ten elements plus the recomputed 24-hours-before-lading deadline
 
+
+[View skill details →](/skills/us/customs/build-isf-10-2.html)
+
 > **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
 
 ---
@@ -64,6 +73,9 @@ Convert booking and supplier data into the ISF-10 dataset keyed to the lowest bi
 **Skill ID:** `4c59e703-1220-4d8f-b654-ebb278b78f8e`
 
 Convert sales data into a state sales/use tax return dataset (JSON) — economic-nexus determination, taxability, district/local rate stacking, marketplace-facilitator deductions, multi-jurisdiction tax, and self-assessed use tax
+
+
+[View skill details →](/skills/us/sales-tax/build-state-sales-tax-return.html)
 
 > **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
 

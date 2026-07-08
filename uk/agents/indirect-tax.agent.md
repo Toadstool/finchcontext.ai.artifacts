@@ -29,6 +29,9 @@ Collect the source data for the United Kingdom Indirect Tax & E-Invoicing cycle 
 
 Convert commercial shipment documents into a CDS declaration data-element set (groups 1–8) — EORIs, procedure and commodity codes, valuation, and recomputed duty and import VAT
 
+
+[View skill details →](/skills/uk/customs/build-cds-declaration.html)
+
 > **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
 
 ---
@@ -40,6 +43,9 @@ Convert commercial shipment documents into a CDS declaration data-element set (g
 **Skill ID:** `77f6114a-7d3e-45be-bfd5-5731765a678a`
 
 Assemble a business's movements of goods between Northern Ireland and the EU into the Intrastat supplementary declaration for HMRC's uktradeinfo service / CSV upload — 8-digit CN commodity codes, partner Member State, net mass and GBP values, NI-only scope and 2025 thresholds (Arrivals £500k / Dispatches £250k), with a worked example due by the 21st.
+
+
+[View skill details →](/skills/uk/intrastat/build-intrastat-ni-declaration.html)
 
 > **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
 
@@ -53,6 +59,9 @@ Assemble a business's movements of goods between Northern Ireland and the EU int
 
 Assemble a taxpayer's finalised year-end figures, adjustments and other income into the End of Period Statement / Final Declaration crystallisation submission for HMRC's Making Tax Digital for Income Tax REST API — annual adjustments, finalDeclaration-intent calculation and calculationId, GBP rounding, NINO/UTR identifiers, due by 31 January, with a worked example.
 
+
+[View skill details →](/skills/uk/mtd/build-mtd-itsa-final-declaration-json.html)
+
 > **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
 
 ---
@@ -64,6 +73,9 @@ Assemble a taxpayer's finalised year-end figures, adjustments and other income i
 **Skill ID:** `f39dd8d9-ef58-4d3c-a796-7d7d428201de`
 
 Convert a business's cumulative income and expenses into the JSON body for HMRC's Making Tax Digital for Income Tax (MTD ITSA) quarterly update API — per business source (self-employment / UK & foreign property), standard or calendar quarter periods, category breakdown or consolidated expenses, GBP 2-decimal rules, cumulative year-to-date basis, fraud-prevention headers, mandatory from 6 April 2026 for qualifying income over £50,000, with a worked example
+
+
+[View skill details →](/skills/uk/mtd/build-mtd-itsa-quarterly-update-json.html)
 
 > **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
 
@@ -77,6 +89,9 @@ Convert a business's cumulative income and expenses into the JSON body for HMRC'
 
 Convert the nine VAT-return box figures into the JSON body for HMRC's Making Tax Digital VAT API (POST /organisations/vat/{vrn}/returns) — field mapping, computed boxes (totalVatDue, netVatDue), decimal/whole-pound rules, periodKey and finalised handling, and a worked example
 
+
+[View skill details →](/skills/uk/mtd/build-mtd-vat-return-json.html)
+
 > **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
 
 ---
@@ -88,6 +103,9 @@ Convert the nine VAT-return box figures into the JSON body for HMRC's Making Tax
 **Skill ID:** `f1a47382-2e5a-47d2-9de0-d91957f56df4`
 
 Assemble a business's B2B supplies of goods moved from Northern Ireland to VAT-registered EU customers into the EC Sales List (form VAT101) for HMRC's online / CSV/XML submission — customer country code, XI/EU VAT number and value, NI-only scope under the Windsor Framework, with a worked example.
+
+
+[View skill details →](/skills/uk/vat/build-ec-sales-list-vat101-ni.html)
 
 > **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
 
