@@ -417,6 +417,68 @@ describe("per-page SEO payload", () => {
   });
 });
 
+describe("category hub links & breadcrumb structured data", () => {
+  const pageFor = (s) => join(out, s.region, s.file.replace(/\.md$/, ".html"));
+  const graphOf = (html) => jsonLd(html)?.["@graph"] || [];
+  const nodeOf = (html, type) => graphOf(html).find((n) => n["@type"] === type);
+
+  it("every skill page carries a BreadcrumbList ending at the skill name/canonical", () => {
+    const offenders = [];
+    for (const s of allSkills()) {
+      const canonical = `${BASE}/${s.region}/${s.file.replace(/\.md$/, ".html")}`;
+      const bc = nodeOf(readFileSync(pageFor(s), "utf8"), "BreadcrumbList");
+      if (!bc) { offenders.push(`${s.relPath}: no BreadcrumbList`); continue; }
+      const items = bc.itemListElement || [];
+      const last = items[items.length - 1];
+      if (last?.name !== s.name || last?.item !== canonical)
+        offenders.push(`${s.relPath}: last crumb ${JSON.stringify([last?.name, last?.item])}`);
+      if (items.some((el, i) => el.position !== i + 1))
+        offenders.push(`${s.relPath}: crumb positions not sequential`);
+    }
+    expect(offenders).toEqual([]);
+  });
+
+  it("a skill's category-hub link is consistent across the crumb, BreadcrumbList and isPartOf", () => {
+    const offenders = [];
+    let linked = 0;
+    for (const s of allSkills()) {
+      const html = readFileSync(pageFor(s), "utf8");
+      const m = html.match(/\/ai-agents-skills\/[a-z-]+/);
+      if (!m) continue; // unmapped folder slug → no hub, nothing to assert
+      linked += 1;
+      const hub = `${SITE}${m[0]}`;
+      // Visible breadcrumb crumb links to the hub…
+      if (!html.includes(`<a href="${hub}">`))
+        offenders.push(`${s.relPath}: visible crumb missing → ${hub}`);
+      // …the BreadcrumbList lists it…
+      const bc = nodeOf(html, "BreadcrumbList");
+      if (!bc?.itemListElement?.some((el) => el.item === hub))
+        offenders.push(`${s.relPath}: hub missing from BreadcrumbList`);
+      // …and the SoftwareApplication is part of it.
+      const app = nodeOf(html, "SoftwareApplication");
+      if (app?.isPartOf?.url !== hub)
+        offenders.push(`${s.relPath}: SoftwareApplication.isPartOf ≠ hub`);
+    }
+    expect(offenders).toEqual([]);
+    expect(linked).toBeGreaterThan(0); // the mapping actually links real skills
+  });
+
+  it("agent pages carry a BreadcrumbList (ending at the agent name) and no category-hub link", () => {
+    const offenders = [];
+    for (const a of allAgents()) {
+      const html = readFileSync(join(out, a.htmlPath), "utf8");
+      if (html.includes("/ai-agents-skills/"))
+        offenders.push(`${a.htmlPath}: unexpected category-hub link (agents span categories)`);
+      const bc = nodeOf(html, "BreadcrumbList");
+      if (!bc) { offenders.push(`${a.htmlPath}: no BreadcrumbList`); continue; }
+      const items = bc.itemListElement || [];
+      if (items[items.length - 1]?.name !== a.name)
+        offenders.push(`${a.htmlPath}: last crumb ≠ agent name`);
+    }
+    expect(offenders).toEqual([]);
+  });
+});
+
 describe("sitemap.xml", () => {
   const sitemap = () => readFileSync(join(out, "sitemap.xml"), "utf8");
 
@@ -491,6 +553,7 @@ describe("template/JSON-LD shape regression (snapshot)", () => {
         "types": [
           "TechArticle",
           "SoftwareApplication",
+          "BreadcrumbList",
           "HowTo",
           "FAQPage",
         ],
