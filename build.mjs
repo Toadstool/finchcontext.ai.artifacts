@@ -345,6 +345,35 @@ function skillCategoryLabel(file = "") {
   return key ? CATEGORY_LABELS[key] : prettySlug(slug);
 }
 
+// Category key → the web app's category landing-page URL slug. Mirrors
+// CATEGORY_KEY_TO_SLUG in finchcontext.web/src/categorySeo.js so every skill can
+// link to /ai-agents-skills/<slug> — the "AI agents & AI skills for <category>"
+// hub — tying each skill page to its category from an SEO/internal-link view.
+const CATEGORY_PAGE_SLUG = {
+  tax: "tax",
+  vat: "vat",
+  einvoicing: "e-invoicing",
+  payroll: "payroll",
+  customs: "customs",
+  reporting: "financial-reporting",
+  compliance: "compliance-aml",
+  healthcare: "healthcare",
+  legal: "legal-ediscovery",
+  payments: "payments",
+};
+
+// The category key for a skill's folder slug (or "" when the slug is unmapped).
+function skillCategoryKey(file = "") {
+  return CATEGORY_BY_SLUG[String(file).split("/")[0]] || "";
+}
+
+// Absolute URL of the category landing page for a category key, or "" when the
+// key has no dedicated hub page.
+function categoryHubUrl(key = "") {
+  const slug = CATEGORY_PAGE_SLUG[key];
+  return slug ? `${SITE}/ai-agents-skills/${slug}` : "";
+}
+
 // The human category label for an agent. Agent names are built as
 // "<Region> <Category> Agent" (see build-agents.mjs), so stripping the region
 // prefix and the trailing " Agent" recovers the process category
@@ -396,7 +425,7 @@ ${tagline}        <p class="skill-intro__value"><strong>${esc(c.heading)}</stron
       </aside>`;
 }
 
-function pageTemplate({ title, description, keywords, canonical, region, regionName, bodyHtml, source, h1, steps, uuid, kind = "skill", categoryLabel = "", copyLabel = "Copy & use skill" }) {
+function pageTemplate({ title, description, keywords, canonical, region, regionName, bodyHtml, source, h1, steps, uuid, kind = "skill", categoryLabel = "", categoryHref = "", copyLabel = "Copy & use skill" }) {
   const noun = kind === "agent" ? "agent" : "skill";
   // Use the manifest name (the card-facing title) for the visible tagline, the
   // <title> and the FAQ — agent doc H1s carry an "Agent: " prefix we don't want
@@ -429,6 +458,11 @@ function pageTemplate({ title, description, keywords, canonical, region, regionN
     description,
     applicationCategory: "BusinessApplication",
     applicationSubCategory: categoryLabel || undefined,
+    // Tie the skill to its category hub ("AI agents & AI skills for <category>")
+    // so search/answer engines see it as part of that collection.
+    isPartOf: categoryHref
+      ? { "@type": "CollectionPage", name: `AI Agents & AI Skills for ${categoryLabel}`, url: categoryHref }
+      : undefined,
     operatingSystem: "Web (Claude, ChatGPT)",
     url: canonical,
     keywords,
@@ -504,9 +538,35 @@ function pageTemplate({ title, description, keywords, canonical, region, regionN
     ],
   };
 
+  // Breadcrumb trail (mirrors the visible nav) → BreadcrumbList, so search
+  // engines get the page's place in the hierarchy, including its category and
+  // the skill/agent name as the final crumb. The category crumb links to the
+  // category landing page when the category has a hub (skills only).
+  const crumbTrail = [
+    { name: "Home", item: appHome(region) },
+    kind === "agent"
+      ? { name: "Agents", item: `${SITE}${appPrefix(region)}/agents` }
+      : { name: "Skills", item: `${BASE}/` },
+    ...(kind !== "agent" && categoryHref
+      ? [{ name: categoryLabel, item: categoryHref }]
+      : []),
+    { name: regionName, item: `${BASE}/${region}/` },
+    { name: title, item: canonical },
+  ];
+  const breadcrumbList = {
+    "@type": "BreadcrumbList",
+    "@id": `${canonical}#breadcrumb`,
+    itemListElement: crumbTrail.map((c, i) => ({
+      "@type": "ListItem",
+      position: i + 1,
+      name: c.name,
+      item: c.item,
+    })),
+  };
+
   const jsonLd = {
     "@context": "https://schema.org",
-    "@graph": [techArticle, softwareApp, ...(howTo ? [howTo] : []), faq],
+    "@graph": [techArticle, softwareApp, breadcrumbList, ...(howTo ? [howTo] : []), faq],
   };
 
   return `<!DOCTYPE html>
@@ -545,7 +605,11 @@ ${siteHeader(region)}
           ? `<a href="${esc(`${SITE}${appPrefix(region)}/agents`)}">Agents</a>`
           : `<a href="${BASE}/">Skills</a>`}
         <span aria-hidden="true">›</span>
-        <a href="${BASE}/${esc(region)}/">${esc(regionName)}</a>
+        ${kind !== "agent" && categoryHref
+          ? `<a href="${esc(categoryHref)}">${esc(categoryLabel)}</a>
+        <span aria-hidden="true">›</span>
+        `
+          : ""}<a href="${BASE}/${esc(region)}/">${esc(regionName)}</a>
         <span aria-hidden="true">›</span>
         ${kind === "agent"
           ? `<a href="${esc(`${SITE}${appPrefix(region)}/agents/${slugify(title)}`)}">${esc(title)}</a>
@@ -811,6 +875,7 @@ for (const region of regionDirs) {
       uuid: skill.uuid,
       kind: "skill",
       categoryLabel: skillCategoryLabel(skill.file),
+      categoryHref: categoryHubUrl(skillCategoryKey(skill.file)),
     });
 
     const outFile = join(OUT, htmlPath);
