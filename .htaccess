@@ -12,6 +12,11 @@ Options -MultiViews
   RewriteEngine On
   RewriteBase /skills/
 
+  # The cross-border "global" region was renamed to "universal"; permanently
+  # redirect its old pages (and any deep link under them) to the new slug so
+  # existing links and search-engine results keep resolving.
+  RewriteRule ^global/?(.*)$ /skills/universal/$1 [R=301,L]
+
   # Serve real files and directories as-is (skill pages, region landings,
   # skills.json / agents.json, skill.css, sitemap.xml, …).
   RewriteCond %{REQUEST_FILENAME} -f [OR]

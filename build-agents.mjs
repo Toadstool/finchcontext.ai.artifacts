@@ -46,7 +46,7 @@ const REGION_NAMES = {
   australia: "Australia", canada: "Canada", argentina: "Argentina",
   "south-africa": "South Africa", "european-union": "European Union", romania: "Romania",
   belgium: "Belgium", portugal: "Portugal", greece: "Greece", netherlands: "Netherlands",
-  malaysia: "Malaysia", singapore: "Singapore", global: "Global",
+  malaysia: "Malaysia", singapore: "Singapore", universal: "Universal",
 };
 
 // Folder slug → top-level domain (mirrors finchcontext.web/src/categories.js
@@ -550,14 +550,14 @@ const REGION_OVERRIDES = {
       },
     ],
   },
-  // Global: the default tax+reporting bundle mixes two unrelated cycles —
+  // Universal: the default tax+reporting bundle mixes two unrelated cycles —
   // international corporate income tax (transfer pricing + Pillar Two) and the
   // AEOI automatic exchange of information. Split into a dedicated BEPS
   // documentation agent and — now that the OECD CbC report and the CRS status-
   // message parser exist — a Global Information Exchange (AEOI) agent that closes
   // the CRS-orphan gap documented in AGENTS-PROPOSALS.md §3.2.
-  global: {
-    // risk-compliance-legal is also replaced: global's only legal-domain skills
+  universal: {
+    // risk-compliance-legal is also replaced: universal's only legal-domain skills
     // are the document-intelligence library, which deserves its own named agent
     // rather than the generic risk/compliance/legal label.
     replaces: ["direct-tax-reporting", "risk-compliance-legal"],

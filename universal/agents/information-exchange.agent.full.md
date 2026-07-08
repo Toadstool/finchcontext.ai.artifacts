@@ -1,11 +1,11 @@
-# Agent: Global Global Information Exchange (AEOI) Agent
+# Agent: Universal Global Information Exchange (AEOI) Agent
 
-Complex, multi-step Global Information Exchange (AEOI) process for Global: the automatic-exchange reporting loop — the CRS report, the OECD country-by-country XML, and the status-message triage that turns authority feedback into OECD2/OECD3 corrections. Orchestrates 3 skills end to end with intake, cross-filing reconciliation and submission gates.
+Complex, multi-step Global Information Exchange (AEOI) process for Universal: the automatic-exchange reporting loop — the CRS report, the OECD country-by-country XML, and the status-message triage that turns authority feedback into OECD2/OECD3 corrections. Orchestrates 3 skills end to end with intake, cross-filing reconciliation and submission gates.
 
-**Region:** Global  
+**Region:** Universal  
 **Process:** Global Information Exchange (AEOI)  
 **Skill steps:** 3  
-**Agent ID:** `b416bc87-4197-56d2-aa81-7156460ca89a`
+**Agent ID:** `dade690a-f9c6-57eb-a1ae-80a9a3887eb6`
 
 
 This is the complete, self-contained agent: every skill step below includes the skill's full instructions inline, so you can paste this whole document into Claude or ChatGPT, add your data, and run the process end to end.
@@ -18,7 +18,7 @@ This is the complete, self-contained agent: every skill step below includes the 
 
 **Type:** Custom
 
-Collect the source data for the Global Global Information Exchange (AEOI) cycle (PDFs, CSVs, ledger/payroll exports, JSON). Confirm the legal entity, identifiers (tax / registration numbers) and the period in scope, then confirm which of these outputs are required this cycle: Build a CRS Report XML (OECD Schema); Build an OECD Country-by-Country Report XML; Parse a CRS Status Message (CRS-STM).
+Collect the source data for the Universal Global Information Exchange (AEOI) cycle (PDFs, CSVs, ledger/payroll exports, JSON). Confirm the legal entity, identifiers (tax / registration numbers) and the period in scope, then confirm which of these outputs are required this cycle: Build a CRS Report XML (OECD Schema); Build an OECD Country-by-Country Report XML; Parse a CRS Status Message (CRS-STM).
 
 > **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
 
@@ -27,7 +27,7 @@ Collect the source data for the Global Global Information Exchange (AEOI) cycle 
 ### Step 2: Build a CRS Report XML (OECD Schema)
 
 **Type:** Skill  
-**Region:** global  
+**Region:** universal  
 **Skill ID:** `453ec50d-1b32-41c3-bad3-c18fc77640bc`
 
 Convert reportable-account data into the OECD CRS XML schema v3 — reporting FI/account-holder/controlling-person blocks, TIN rules per jurisdiction, nil reporting, and corrections (DocRefId/CorrDocRefId)
@@ -244,7 +244,7 @@ Holder: *Maria Schmidt*, resident **DE**, TIN `DE0123456789`, DOB 1980-05-12; ac
 ### Step 3: Build an OECD Country-by-Country Report XML
 
 **Type:** Skill  
-**Region:** global  
+**Region:** universal  
 **Skill ID:** `938a5ae3-6d30-41ec-be8a-885763220efe`
 
 Convert group per-jurisdiction data into the OECD CbC XML Schema v2.0 report — Table 1 summaries, Table 2 entities with activity codes, DocRefId discipline, and GloBE/Master File consistency
@@ -495,7 +495,7 @@ CBC_OECD (urn:oecd:ties:cbc:v2)
 ### Step 4: Parse a CRS Status Message (CRS-STM)
 
 **Type:** Skill  
-**Region:** global  
+**Region:** universal  
 **Skill ID:** `bb819117-2dae-443f-899b-46ddc32f303c`
 
 Convert an OECD CRS Status Message XML into a validation-error triage report — file vs record errors resolved to DocRefIds with an OECD2/OECD3 correction plan

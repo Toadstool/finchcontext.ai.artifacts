@@ -41,7 +41,7 @@ const UNBUNDLED_BACKLOG = new Set([
   "france/regulatory/generate-acpr-ruba-xbrl.md",
   "germany/healthcare/build-eau-anfrage.md",
   "germany/healthcare/build-erezept-fhir-bundle.md",
-  "global/customs/build-wco-sad-declaration.md",
+  "universal/customs/build-wco-sad-declaration.md",
   "greece/tax-optimization/build-greece-tax-optimization-plan.md",
   "greece/payroll/build-apd-efka-declaration.md",
   "hungary/social-security/build-nav-08-xml.md",
