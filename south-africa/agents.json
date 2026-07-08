@@ -9,7 +9,8 @@
       "skillStepCount": 6,
       "stepCount": 9,
       "file": "agents/end-to-end.agent.json",
-      "doc": "agents/end-to-end.agent.md"
+      "doc": "agents/end-to-end.agent.md",
+      "fullDoc": "agents/end-to-end.agent.full.md"
     }
   ]
 }

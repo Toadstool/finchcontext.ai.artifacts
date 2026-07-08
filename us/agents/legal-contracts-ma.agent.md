@@ -29,6 +29,9 @@ Collect the source data for the United States Contracts & M&A cycle (PDFs, CSVs,
 
 Convert a contract into a structured metadata abstract — parties, term/renewal/notice, value, and key clauses (assignment, change of control, indemnity, limitation of liability, IP, governing law) with clause references, and a worked example
 
+
+[View skill details →](/skills/us/legal-corporate/build-contract-abstract.html)
+
 > **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
 
 ---
@@ -40,6 +43,9 @@ Convert a contract into a structured metadata abstract — parties, term/renewal
 **Skill ID:** `7cf1c389-598e-4ab1-8360-7dea7ea286be`
 
 Convert a contract and a review playbook into a clause-by-clause issues list — deviation from standard, risk rating, preferred/fallback position and a redline-ready note per issue, and a worked example
+
+
+[View skill details →](/skills/us/legal-corporate/build-contract-review-issues-list.html)
 
 > **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
 
@@ -53,6 +59,9 @@ Convert a contract and a review playbook into a clause-by-clause issues list —
 
 Convert executed contracts into an obligations register — obligation, obligated party, clause reference, trigger/due date, deliverable, penalty/SLA and status, and a worked example
 
+
+[View skill details →](/skills/us/legal-corporate/build-obligation-register.html)
+
 > **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
 
 ---
@@ -65,6 +74,9 @@ Convert executed contracts into an obligations register — obligation, obligate
 
 Convert a data room into a due-diligence index and red-flag issues list — documents by workstream (corporate, commercial, IP, employment, data/privacy, litigation), severity, impact and follow-ups, and a worked example
 
+
+[View skill details →](/skills/us/legal-corporate/build-ma-due-diligence-index.html)
+
 > **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
 
 ---
@@ -76,6 +88,9 @@ Convert a data room into a due-diligence index and red-flag issues list — docu
 **Skill ID:** `8d1ac891-462e-48c7-ada0-da7aa5ad9afc`
 
 Convert diligence findings into disclosure schedules keyed to the reps & warranties — schedule per rep, exceptions with supporting-document references, explicit None entries and cross-references, and a worked example
+
+
+[View skill details →](/skills/us/legal-corporate/build-disclosure-schedules.html)
 
 > **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
 

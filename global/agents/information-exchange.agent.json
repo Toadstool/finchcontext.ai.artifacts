@@ -20,6 +20,7 @@
       "name": "Build a CRS Report XML (OECD Schema)",
       "skillId": "453ec50d-1b32-41c3-bad3-c18fc77640bc",
       "region": "global",
+      "skillFile": "tax/build-crs-oecd-xml.md",
       "description": "Convert reportable-account data into the OECD CRS XML schema v3 — reporting FI/account-holder/controlling-person blocks, TIN rules per jurisdiction, nil reporting, and corrections (DocRefId/CorrDocRefId)"
     },
     {
@@ -28,6 +29,7 @@
       "name": "Build an OECD Country-by-Country Report XML",
       "skillId": "938a5ae3-6d30-41ec-be8a-885763220efe",
       "region": "global",
+      "skillFile": "tax/build-cbc-oecd-xml.md",
       "description": "Convert group per-jurisdiction data into the OECD CbC XML Schema v2.0 report — Table 1 summaries, Table 2 entities with activity codes, DocRefId discipline, and GloBE/Master File consistency"
     },
     {
@@ -36,6 +38,7 @@
       "name": "Parse a CRS Status Message (CRS-STM)",
       "skillId": "bb819117-2dae-443f-899b-46ddc32f303c",
       "region": "global",
+      "skillFile": "tax/parse-crs-status-message.md",
       "description": "Convert an OECD CRS Status Message XML into a validation-error triage report — file vs record errors resolved to DocRefIds with an OECD2/OECD3 correction plan"
     },
     {

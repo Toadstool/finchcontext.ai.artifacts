@@ -29,6 +29,9 @@ Collect the source data for the France Healthcare Data Exchange cycle (PDFs, CSV
 
 Transformez une synthèse patient en Volet de Synthèse Médicale (VSM) au format HL7 CDA R2 conforme au CI-SIS, identifié par l'INS qualifiée (matricule INS + OID), pour alimenter le Dossier Médical Partagé (DMP) dans Mon espace santé via l'ANS — en-tête recordTarget/author/custodian (RPPS, FINESS/SIRET, Pro Santé Connect/CPS), sections antécédents, allergies, problèmes (CIM-10/SNOMED), traitements (CIP/ATC), validation schematron CI-SIS et versionnement setId/versionNumber
 
+
+[View skill details →](/skills/france/healthcare/build-dmp-vsm-cda.html)
+
 > **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
 
 ---
@@ -41,6 +44,9 @@ Transformez une synthèse patient en Volet de Synthèse Médicale (VSM) au forma
 
 Convertissez un acte de soins en feuille de soins électronique (FSE) au format norme B2 inter-régime pour la télétransmission SESAM-Vitale à l'Assurance Maladie — identification de l'assuré (NIR + rang, caisse de rattachement) via la Carte Vitale, identification du PS (RPPS/FINESS/numéro AM), codage des actes (CCAM/NGAP), taux de remboursement, part AMO/AMC, ticket modérateur, participation forfaitaire et franchises, tiers payant et pièces SCOR, avec un exemple prêt pour le retour NOEMIE
 
+
+[View skill details →](/skills/france/healthcare/build-fse-b2-sesam-vitale.html)
+
 > **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
 
 ---
@@ -52,6 +58,9 @@ Convertissez un acte de soins en feuille de soins électronique (FSE) au format 
 **Skill ID:** `af89e4df-c0ec-46a9-b05a-d1377d4735bb`
 
 Analysez un message de retour NOEMIE (norme NOEMIE 580 — retour signalement et paiement) reçu de l'Assurance Maladie pour produire des données de rapprochement (paiements, rejets/RSP, signalements) rapprochées des feuilles de soins électroniques (FSE) télétransmises en norme B2 — appariement par lot et numéro de facture (NIR, date de soins), décodage des codes rejet/RSP, rapprochement montant payé vs montant demandé, référence de virement pour le lettrage bancaire, et réémission des rejets
+
+
+[View skill details →](/skills/france/healthcare/parse-noemie-retour.html)
 
 > **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
 

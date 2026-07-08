@@ -29,6 +29,9 @@ Collect the source data for the United States Healthcare Data Exchange cycle (PD
 
 Build an ASC X12N 270 eligibility/benefit inquiry and parse the 271 response (005010X279A1) — source/receiver/subscriber/dependent hierarchy, NPI and member matching via DMG, EQ service-type codes, TRN trace round-trip, EB eligibility/benefit and AAA reject parsing, and a worked 270/271 example
 
+
+[View skill details →](/skills/us/healthcare-edi/build-270-271-eligibility-edi.html)
+
 > **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
 
 ---
@@ -40,6 +43,9 @@ Build an ASC X12N 270 eligibility/benefit inquiry and parse the 271 response (00
 **Skill ID:** `ec02eb0e-9680-4f93-9d7c-375d0980ec84`
 
 Convert a claim follow-up worklist into an X12 276 status request (005010X212) and parse the 277's STC codes into a worked follow-up list — the step between the 837 and the 835
+
+
+[View skill details →](/skills/us/healthcare-edi/build-276-277-claim-status-edi.html)
 
 > **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
 
@@ -53,6 +59,9 @@ Convert a claim follow-up worklist into an X12 276 status request (005010X212) a
 
 Convert an authorization request into an X12 278 services review (005010X217) and parse the response's HCR action codes and certification number for the 837
 
+
+[View skill details →](/skills/us/healthcare-edi/build-278-prior-authorization-edi.html)
+
 > **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
 
 ---
@@ -64,6 +73,9 @@ Convert an authorization request into an X12 278 services review (005010X217) an
 **Skill ID:** `1db3ce21-0713-4d72-a992-aeb4ee778ae5`
 
 Convert a group premium remittance into an X12 820 payment order — member RMR lines and signed retro adjustments that sum exactly to the BPR payment, with the reassociation trace
+
+
+[View skill details →](/skills/us/healthcare-edi/build-820-premium-payment-edi.html)
 
 > **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
 
@@ -77,6 +89,9 @@ Convert a group premium remittance into an X12 820 payment order — member RMR 
 
 Convert member eligibility changes into an ASC X12N 834 Benefit Enrollment and Maintenance transaction (005010X220A1) — sponsor/payer identification, INS maintenance types (add/change/terminate/reinstate) and relationship codes, HD coverage and effective dates, full-file vs change-file handling, and a worked example
 
+
+[View skill details →](/skills/us/healthcare-edi/build-834-enrollment-edi.html)
+
 > **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
 
 ---
@@ -88,6 +103,9 @@ Convert member eligibility changes into an ASC X12N 834 Benefit Enrollment and M
 **Skill ID:** `3f07631f-a7ba-4a60-9790-df22f863d0a6`
 
 Convert a patient encounter into an ASC X12N 837 health care claim (837P 005010X222A1 / 837I X223A2 / 837D X224A2) — ISA/GS/ST envelope, hierarchical billing/subscriber/claim/service loops, NPI/ICD-10-CM/CPT-HCPCS mapping, diagnosis pointers, charge reconciliation, COB, and a worked 837P example
+
+
+[View skill details →](/skills/us/healthcare-edi/build-837-claim-edi.html)
 
 > **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
 
@@ -101,6 +119,9 @@ Convert a patient encounter into an ASC X12N 837 health care claim (837P 005010X
 
 Convert an ALE's health-coverage-offer data into the IRS AIR XML pair (Manifest + Form Data) for Forms 1094-C and 1095-C — Authoritative Transmittal, monthly full-time counts, Line 14/15/16 offer/contribution/safe-harbor codes, self-insured Part III, manifest checksum/count matching, deadlines, and a worked example
 
+
+[View skill details →](/skills/us/healthcare-edi/build-aca-1095c-air-xml.html)
+
 > **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
 
 ---
@@ -112,6 +133,9 @@ Convert an ALE's health-coverage-offer data into the IRS AIR XML pair (Manifest 
 **Skill ID:** `e3fa51f7-1809-4145-b4ec-a8a8f87f8101`
 
 Convert a prescription into an NCPDP SCRIPT XML transaction (NewRx, renewal, change, cancel, RxFill, ePA, EPCS) — patient/prescriber/pharmacy identifiers (NPI/DEA/SPI/NCPDP ID), NDC/RxNorm drug coding, coded quantity units, structured Sig, EPCS two-factor signing for controlled substances, Surescripts routing, and a worked NewRx example
+
+
+[View skill details →](/skills/us/healthcare-edi/build-script-eprescribe.html)
 
 > **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
 
@@ -125,6 +149,9 @@ Convert a prescription into an NCPDP SCRIPT XML transaction (NewRx, renewal, cha
 
 Parse an ASC X12N 835 remittance advice (005010X221A1) into postable A/R data — BPR/TRN payment reassociation, CLP claim and SVC service-line payments, CAS adjustments by group code (CO/PR/OA/PI/CR) and CARC/RARC, PLB provider-level adjustments, reconciliation rules, and a worked posting example
 
+
+[View skill details →](/skills/us/healthcare-edi/parse-835-remittance-edi.html)
+
 > **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
 
 ---
@@ -136,6 +163,9 @@ Parse an ASC X12N 835 remittance advice (005010X221A1) into postable A/R data �
 **Skill ID:** `9bda8a41-34de-4bb8-afe5-bcb995720cfb`
 
 Convert 999 and 277CA acknowledgment EDI into a claim triage dataset — batch status, decoded category/status codes per claim and a fix-and-resubmit worklist reconciled to the 837
+
+
+[View skill details →](/skills/us/healthcare-edi/parse-999-277ca-acknowledgment.html)
 
 > **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
 

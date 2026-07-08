@@ -20,6 +20,7 @@
       "name": "Build the VPB Corporate Income Tax Return",
       "skillId": "ca952220-0fba-4dab-a91e-aa9a259fd871",
       "region": "netherlands",
+      "skillFile": "corporate-tax/build-vpb-return.md",
       "description": "Convert accounts and tax adjustments into the Dutch VPB (vennootschapsbelasting) return — taxable profit, participation exemption, loss relief and the two-bracket tax — for SBR filing"
     },
     {
@@ -28,6 +29,7 @@
       "name": "Build the Loonaangifte Payroll Declaration",
       "skillId": "bc763210-fae8-412a-93df-6421dc8079e7",
       "region": "netherlands",
+      "skillFile": "payroll/build-loonaangifte.md",
       "description": "Convert payroll into the Dutch loonaangifte XML for the Belastingdienst — collectieve totals plus nominatieve per-employee records keyed by BSN, loonheffingen, sector/premium codes, and correction records"
     },
     {
@@ -36,6 +38,7 @@
       "name": "Build a Netherlands Personal Tax-Optimization Plan (JSON)",
       "skillId": "1949a90c-7087-4e7e-99ed-b3221685b081",
       "region": "netherlands",
+      "skillFile": "tax-optimization/build-netherlands-tax-optimization-plan.md",
       "description": "Convert a Dutch taxpayer’s income and asset profile into a prioritized tax-optimization plan (JSON) — legal levers (30%/27% ruling, lijfrente, box-3 allocation, mortgage interest) with Wet IB 2001 basis, estimated saving and deadline."
     },
     {
@@ -44,6 +47,7 @@
       "name": "Build the Dutch VAT Return (BTW-aangifte)",
       "skillId": "09c29ec5-99b2-4d37-9936-0f17e39ed1b2",
       "region": "netherlands",
+      "skillFile": "vat/build-btw-aangifte.md",
       "description": "Convert a VAT ledger into the Dutch BTW-aangifte SBR/XBRL dataset for Digipoort — rubriek 1a-5g mapping, reverse-charge and intra-EU rubrieken, KOR small-business scheme, and ICP consistency"
     },
     {
@@ -52,6 +56,7 @@
       "name": "Build the ICP Declaration (EC Sales List)",
       "skillId": "687e3acb-e11f-442f-a563-873490f5f449",
       "region": "netherlands",
+      "skillFile": "vat/build-icp-opgaaf.md",
       "description": "Convert intra-EU supplies into the Dutch ICP declaration (Opgaaf ICP) — per-customer EU VAT number, value and goods/services/triangulation indicator — reconciled to rubriek 3b"
     },
     {

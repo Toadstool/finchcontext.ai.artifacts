@@ -20,6 +20,7 @@
       "name": "Build a FINTRAC STR / LCTR Batch Report",
       "skillId": "ccd479f7-c49c-48dc-a266-19f8e5ac276f",
       "region": "canada",
+      "skillFile": "aml/build-fintrac-str-batch.md",
       "description": "Convert a suspicion case or large-cash transactions into a FINTRAC STR/LCTR batch report — reporting entity, transactions with starting/completing actions, conductors, CAD amounts, reasons for suspicion, and a worked example"
     },
     {
@@ -28,6 +29,7 @@
       "name": "Build a LEDES 1998B Billing File — Canada",
       "skillId": "70cb1b5d-82f1-4d2e-aaed-e1817951bb7b",
       "region": "canada",
+      "skillFile": "legal-ediscovery/build-ledes-1998b-billing.md",
       "description": "Convert Canadian law-firm time and disbursement entries into a LEDES 1998B pipe-delimited e-billing file — CAD amounts, GST/HST/PST handling, UTBMS task/activity/expense codes, invoice-total reconciliation, and a worked example"
     },
     {
@@ -36,6 +38,7 @@
       "name": "Build a Sedona Canada Affidavit of Documents Schedule",
       "skillId": "f4f0a111-8629-44a0-8376-01852cd1bb7e",
       "region": "canada",
+      "skillFile": "legal-ediscovery/build-sedona-affidavit-of-documents.md",
       "description": "Convert a reviewed document set into an Affidavit of Documents schedule (Schedules A/B/C) aligned to the Sedona Canada Principles — producible vs privileged vs former-possession, privilege grounds, dispositions, and a worked example"
     },
     {

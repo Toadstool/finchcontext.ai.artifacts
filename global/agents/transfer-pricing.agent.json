@@ -20,6 +20,7 @@
       "name": "Build a Transfer Pricing Master File (BEPS Action 13)",
       "skillId": "b1d2c5b2-d9a4-4b4e-9802-d8dfefe9b3b3",
       "region": "global",
+      "skillFile": "transfer-pricing/build-tp-master-file.md",
       "description": "Convert group data into a structured OECD Master File — organisational structure, value drivers, intangibles ownership, intercompany financing and the consolidated position (Annex I)"
     },
     {
@@ -28,6 +29,7 @@
       "name": "Build a Transfer Pricing Local File (BEPS Action 13)",
       "skillId": "cf4c04b7-5abc-4439-a29d-ff03b015235b",
       "region": "global",
+      "skillFile": "transfer-pricing/build-tp-local-file.md",
       "description": "Convert intercompany and benchmarking data into a structured OECD Local File — controlled transactions, functional analysis, method selection and the arm's-length range (Annex II)"
     },
     {
@@ -36,6 +38,7 @@
       "name": "Build the Pillar Two GloBE Information Return (GIR)",
       "skillId": "d1237584-e846-4d71-941c-420b266f8ff7",
       "region": "global",
+      "skillFile": "tax/build-pillar2-globe-information-return.md",
       "description": "Convert MNE constituent-entity data into the OECD GIR XML — jurisdictional ETR and top-up tax computation, safe-harbour elections, corporate-structure section, first filings due 30 June 2026, and a worked example"
     },
     {

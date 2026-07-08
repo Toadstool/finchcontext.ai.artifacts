@@ -29,6 +29,9 @@ Collect the source data for the Global Document Intelligence & Briefings cycle (
 
 Convert any business document into a layered, citation-anchored summary — one-line gist, abstract, key points with source refs, a facts register (parties, dates, amounts, obligations) and open questions
 
+
+[View skill details →](/skills/global/document-intelligence/build-document-summary.html)
+
 > **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
 
 ---
@@ -40,6 +43,9 @@ Convert any business document into a layered, citation-anchored summary — one-
 **Skill ID:** `4b4036ea-65a6-4d6f-af4c-f03424b42ce0`
 
 Convert two versions of a document into a change log grouped by significance — substantive, clarifying, editorial — each change with both texts, anchors, and who it favours where stated
+
+
+[View skill details →](/skills/global/document-intelligence/build-document-delta-summary.html)
 
 > **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
 
@@ -53,6 +59,9 @@ Convert two versions of a document into a change log grouped by significance —
 
 Convert a long report and its decision context into a one-page BLUF executive summary — bottom line, 3–5 findings with so-whats, recommendations with owners, dated decision asks, and risks — every figure recomputed
 
+
+[View skill details →](/skills/global/document-intelligence/build-executive-summary.html)
+
 > **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
 
 ---
@@ -64,6 +73,9 @@ Convert a long report and its decision context into a one-page BLUF executive su
 **Skill ID:** `084a5ecc-402d-44e8-b8a9-852aad5707c0`
 
 Convert an agenda and its source documents into a board pre-read — one agenda-keyed brief per item marked decision vs information, each with a BLUF summary, the ask, and source anchors
+
+
+[View skill details →](/skills/global/document-intelligence/build-board-briefing-pack.html)
 
 > **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
 
@@ -77,6 +89,9 @@ Convert an agenda and its source documents into a board pre-read — one agenda-
 
 Convert a draft plus a review context — the intended reader, purpose, and a legal/compliance/financial/plain-language lens with its rule set — into a structured review report with severity-ranked findings and a send/hold verdict
 
+
+[View skill details →](/skills/global/document-intelligence/build-contextual-document-review.html)
+
 > **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
 
 ---
@@ -88,6 +103,9 @@ Convert a draft plus a review context — the intended reader, purpose, and a le
 **Skill ID:** `2147ae28-135b-42bb-8156-46bb15582bfb`
 
 Convert a document and its reader profile into a plain-language rewrite plan — jargon register with replacements, sentence and structure findings, readability metrics recomputed, and rewritten passages
+
+
+[View skill details →](/skills/global/document-intelligence/build-plain-language-rewrite-plan.html)
 
 > **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
 
@@ -101,6 +119,9 @@ Convert a document and its reader profile into a plain-language rewrite plan —
 
 Convert meeting minutes, notes or a transcript into a decisions-and-actions register — every decision with its mover and dissents, every action with owner, deadline and status, all anchored to the source
 
+
+[View skill details →](/skills/global/document-intelligence/build-minutes-decisions-actions-register.html)
+
 > **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
 
 ---
@@ -112,6 +133,9 @@ Convert meeting minutes, notes or a transcript into a decisions-and-actions regi
 **Skill ID:** `c46d6376-034d-40f1-bbe3-f573b211fcda`
 
 Convert a new rule, act or amendment (Federal Register, EUR-Lex, UK SI, or any gazette text) into an impact brief — applicability test, obligations table with effective and compliance dates, and an affected-policy map
+
+
+[View skill details →](/skills/global/document-intelligence/build-regulatory-change-impact-brief.html)
 
 > **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
 

@@ -29,6 +29,9 @@ Collect the source data for the Romania Indirect Tax & E-Invoicing cycle (PDFs, 
 
 Convert invoice data into a CIUS-RO UBL 2.1 Invoice XML for upload to the ANAF RO e-Factura system via SPV — EN 16931 + CIUS-RO business rules, CompanyID with RO VAT prefix, county CountrySubentityCode, TaxTotal/TaxSubtotal with TVA rates and LegalMonetaryTotal
 
+
+[View skill details →](/skills/romania/einvoicing/build-ro-efactura-ubl-xml.html)
+
 > **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
 
 ---
@@ -41,6 +44,9 @@ Convert invoice data into a CIUS-RO UBL 2.1 Invoice XML for upload to the ANAF R
 
 Convert a road shipment of high-fiscal-risk goods into the Romanian RO e-Transport declaration XML sent to ANAF SPV to obtain the UIT code — declaration type, CN/NC goods codes, sender/recipient, transport vehicle and transporter CUI, route, gross weight, value and validity window
 
+
+[View skill details →](/skills/romania/logistics/build-ro-etransport.html)
+
 > **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
 
 ---
@@ -52,6 +58,9 @@ Convert a road shipment of high-fiscal-risk goods into the Romanian RO e-Transpo
 **Skill ID:** `61a76704-d262-44ef-a1bc-7bd45c5a19a2`
 
 Convert a VAT ledger into the Romanian D300 (Decont de TVA) XML for ANAF — output and input TVA by rate, intra-EU acquisitions and reverse-charge rows, official rand numbering, sold TVA de plata / de recuperat, and consistency with e-Factura and SAF-T
+
+
+[View skill details →](/skills/romania/vat/build-d300-vat-return.html)
 
 > **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
 

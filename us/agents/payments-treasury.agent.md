@@ -29,6 +29,9 @@ Collect the source data for the United States Payments & Treasury cycle (PDFs, C
 
 Convert a check run into the bank positive-pay issue file — issued/void/stop records with zero-padded numbers and recomputed control totals — plus bank-variant layout mapping
 
+
+[View skill details →](/skills/us/banking/build-positive-pay-issue-file.html)
+
 > **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
 
 ---
@@ -40,6 +43,9 @@ Convert a check run into the bank positive-pay issue file — issued/void/stop r
 **Skill ID:** `4944854b-acd6-437c-9446-a93c248119c2`
 
 Convert a raw BAI2 cash-management file into a reconciled statement dataset — balances, decoded type codes and transaction detail — with every 49/98/99 control total recomputed
+
+
+[View skill details →](/skills/us/banking/parse-bai2-statement.html)
 
 > **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
 
@@ -53,6 +59,9 @@ Convert a raw BAI2 cash-management file into a reconciled statement dataset — 
 
 Convert a wire instruction into a Fedwire pacs.008 customer credit transfer XML — USABA clearing members, UETR and remittance that sums to the settlement amount
 
+
+[View skill details →](/skills/us/payments/build-fedwire-pacs008.html)
+
 > **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
 
 ---
@@ -64,6 +73,9 @@ Convert a wire instruction into a Fedwire pacs.008 customer credit transfer XML 
 **Skill ID:** `98972a22-d6f2-4681-9f71-599bf0e4ae04`
 
 Convert a payment batch into a NACHA-formatted ACH file — 94-character fixed records (1/5/6/7/8/9), PPD/CCD/WEB SEC codes, routing-number check digit, batch/file control totals, and balanced vs unbalanced files
+
+
+[View skill details →](/skills/us/payments/build-nacha-ach-file.html)
 
 > **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
 

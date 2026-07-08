@@ -20,6 +20,7 @@
       "name": "Build a NAIC Statutory Annual Statement Dataset",
       "skillId": "245d8758-e88b-4d8a-978f-820b5e930946",
       "region": "us",
+      "skillFile": "insurance/build-naic-annual-statement.md",
       "description": "Convert a US insurer's statutory-basis financials into the NAIC Annual/Quarterly Statement dataset — Assets/Liabilities-Surplus/Statement of Income pages, Schedule T premium allocation, P&C vs Life vs Health blank, balance-sheet and surplus reconciliation, and a worked example"
     },
     {
@@ -28,6 +29,7 @@
       "name": "Build an ACORD P&C Data Message (XML)",
       "skillId": "fa1f3e69-f420-44af-9247-b769ab46a6e2",
       "region": "us",
+      "skillFile": "insurance/build-acord-xml.md",
       "description": "Convert policy or claim (FNOL) data into an ACORD P&C/Surety XML message — SignonRq envelope, ClaimsNotificationAddRq / PolicyAddRq patterns, parties and coverages, ACORD code lists, and a worked example"
     },
     {
@@ -36,6 +38,7 @@
       "name": "Build SEC EDGAR Inline XBRL (iXBRL)",
       "skillId": "80c967e7-b1d5-4ab4-9991-dc2fae17708e",
       "region": "us",
+      "skillFile": "sec/build-edgar-ixbrl.md",
       "description": "Convert financial statements into SEC EDGAR Inline XBRL — facts (nonFraction/nonNumeric), contexts (period + entity CIK), units, dimensions (axis/member), scale/sign/decimals, custom-extension anchoring, calculation footing, and DEI cover data per the EDGAR Filer Manual and the current US-GAAP taxonomy, with a worked example"
     },
     {
@@ -44,6 +47,7 @@
       "name": "Build SEC Section 16 Ownership XML (Forms 3/4/5)",
       "skillId": "2064dcde-5468-4f02-8282-0dad123165ff",
       "region": "us",
+      "skillFile": "sec/build-section16-forms-345-xml.md",
       "description": "Convert an insider transaction into EDGAR ownership XML for Forms 3/4/5 — transaction codes, 10b5-1 footnotes and a recomputed post-transaction balance — inside the 2-business-day clock"
     },
     {
@@ -52,6 +56,7 @@
       "name": "Build SEC Form 13F Information Table XML",
       "skillId": "bf0284de-3d60-4872-a5fa-9ab34f32a943",
       "region": "us",
+      "skillFile": "sec/build-13f-information-table-xml.md",
       "description": "Convert quarter-end institutional holdings into the EDGAR 13F information table XML — aggregated entries, recomputed whole-dollar values and voting-authority splits that sum to shares"
     },
     {
@@ -60,6 +65,7 @@
       "name": "Build SEC Form D XML (Reg D Exempt Offering)",
       "skillId": "f924c589-89aa-4daa-94cb-404bd39906cb",
       "region": "us",
+      "skillFile": "sec/build-form-d-xml.md",
       "description": "Convert an exempt-offering term sheet into EDGAR Form D XML — issuer, exemption items, related persons and amounts where remaining = total minus sold — due 15 days after first sale"
     },
     {
@@ -68,6 +74,7 @@
       "name": "Build an SEC Filing Brief (10-K / 10-Q / 8-K)",
       "skillId": "e83a5947-eea7-494b-86cd-4248588a4669",
       "region": "us",
+      "skillFile": "sec/build-sec-filing-brief.md",
       "description": "Convert a filed 10-K, 10-Q or 8-K into an item-keyed brief — per-Item summaries, headline financials recomputed with arithmetic shown, risk-factor and MD&A deltas vs the prior filing, and 8-K trigger-item mapping"
     },
     {

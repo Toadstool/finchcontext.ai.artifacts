@@ -29,6 +29,9 @@ Collect the source data for the United Kingdom Payroll & Workforce Compliance cy
 
 Convert employee benefits data into HMRC P11D and P11D(b) submission XML — benefit cash equivalents (cars, fuel, loans, medical), Class 1A NIC, payrolling interaction, and the 6 July deadline
 
+
+[View skill details →](/skills/uk/paye-rti/build-p11d-expenses-benefits.html)
+
 > **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
 
 ---
@@ -40,6 +43,9 @@ Convert employee benefits data into HMRC P11D and P11D(b) submission XML — ben
 **Skill ID:** `238497ee-740e-4535-b36f-6be14193f0ba`
 
 Convert an employer's period-level adjustments into the Employer Payment Summary (EPS) — the GovTalk XML that reports amounts reducing the PAYE liability (statutory-pay recovery, CIS deductions suffered, apprenticeship levy) and signals nil payments — sent to HMRC alongside the per-payday FPS, with a worked example
+
+
+[View skill details →](/skills/uk/paye-rti/build-rti-eps-xml.html)
 
 > **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
 
@@ -53,6 +59,9 @@ Convert an employer's period-level adjustments into the Employer Payment Summary
 
 Convert a payroll run into the HMRC PAYE Real Time Information Full Payment Submission (FPS) GovTalk XML (HMRC-PAYE-RTI-FPS) — envelope with IRmark and EmpRefs, per-employee pay/tax/NIC reported this period and year-to-date, NI category and LEL/PT/UEL bands, tax code basis, student-loan and statutory payments, starter/leaver handling, and a worked example sent on or before payday
 
+
+[View skill details →](/skills/uk/paye-rti/build-rti-fps-xml.html)
+
 > **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
 
 ---
@@ -64,6 +73,9 @@ Convert a payroll run into the HMRC PAYE Real Time Information Full Payment Subm
 **Skill ID:** `02b1d8e2-4ef6-4884-9f79-5c8e8b6b479d`
 
 Assemble a payroll run's pension contribution and assessment data into a PAPDIS (Pensions and Payroll Data Interface Standard) CSV file for an auto-enrolment workplace pension provider (NEST, The People's Pension, Smart Pension) — employer/employee details, contributions and enrolment status per pay period under TPR duties, with a worked example.
+
+
+[View skill details →](/skills/uk/pensions/build-pension-ae-papdis-file.html)
 
 > **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
 

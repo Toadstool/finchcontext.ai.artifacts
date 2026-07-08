@@ -9,7 +9,8 @@
       "skillStepCount": 4,
       "stepCount": 7,
       "file": "agents/direct-tax-reporting.agent.json",
-      "doc": "agents/direct-tax-reporting.agent.md"
+      "doc": "agents/direct-tax-reporting.agent.md",
+      "fullDoc": "agents/direct-tax-reporting.agent.full.md"
     },
     {
       "uuid": "a4f249fb-7491-5cbe-aeee-01950160d3c1",
@@ -19,7 +20,8 @@
       "skillStepCount": 3,
       "stepCount": 6,
       "file": "agents/risk-compliance-legal.agent.json",
-      "doc": "agents/risk-compliance-legal.agent.md"
+      "doc": "agents/risk-compliance-legal.agent.md",
+      "fullDoc": "agents/risk-compliance-legal.agent.full.md"
     }
   ]
 }

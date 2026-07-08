@@ -20,6 +20,7 @@
       "name": "Build the Digital Annual Report (Bolagsverket iXBRL)",
       "skillId": "19049030-cb37-45c1-898f-64abf793b1a3",
       "region": "sweden",
+      "skillFile": "financial-statements/build-bolagsverket-arsredovisning-ixbrl.md",
       "description": "Convert adopted Swedish annual accounts into the Bolagsverket digital arsredovisning — K2/K3 taxonomy iXBRL tagging, recomputed balance equality and the fastställelseintyg"
     },
     {
@@ -28,6 +29,7 @@
       "name": "Build a Sweden Personal Tax-Optimization Plan (JSON)",
       "skillId": "8fc224ee-63d7-4800-a8b2-0d77fb5bad63",
       "region": "sweden",
+      "skillFile": "tax-optimization/build-sweden-tax-optimization-plan.md",
       "description": "Convert a Sweden taxpayer's income and asset profile into a prioritized tax-optimization plan (JSON) — legal levers with their statutory basis, estimated saving, eligibility and deadline."
     },
     {
@@ -36,6 +38,7 @@
       "name": "Build the INK2 Corporate Tax Return (SRU Files)",
       "skillId": "2ffb1090-5f09-45a6-b06a-f42c33963fcc",
       "region": "sweden",
+      "skillFile": "tax/build-ink2-sru.md",
       "description": "Convert a Swedish AB's books into INK2 SRU files — INFO.SRU plus BLANKETTER.SRU with INK2R/INK2S field codes and a recomputed book-to-taxable-income walk — for Skatteverket file transfer"
     },
     {

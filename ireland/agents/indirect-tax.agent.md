@@ -29,6 +29,9 @@ Collect the source data for the Ireland Indirect Tax & E-Invoicing cycle (PDFs, 
 
 Convert a year's sales and purchases into the Irish RTD — supplies and acquisitions/purchases by VAT rate — reconciled to the year's VAT3 returns, for ROS
 
+
+[View skill details →](/skills/ireland/vat/build-rtd-return.html)
+
 > **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
 
 ---
@@ -41,6 +44,9 @@ Convert a year's sales and purchases into the Irish RTD — supplies and acquisi
 
 Convert a VAT ledger into the Irish VAT3 dataset for Revenue Online Service — T1-T4 net VAT, E1/E2 and ES1/ES2 intra-EU boxes, PA1 postponed accounting, 23/13.5/9% rates, and VIES/RTD consistency
 
+
+[View skill details →](/skills/ireland/vat/build-vat3-return.html)
+
 > **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
 
 ---
@@ -52,6 +58,9 @@ Convert a VAT ledger into the Irish VAT3 dataset for Revenue Online Service — 
 **Skill ID:** `7d7d7a3f-69d5-4b5d-8cb2-60cbdde798eb`
 
 Convert intra-EU supplies into the Irish VIES statement — per-customer EU VAT number, value and goods/triangulation/services indicator — reconciled to the VAT3, for ROS
+
+
+[View skill details →](/skills/ireland/vat/build-vies-statement.html)
 
 > **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
 

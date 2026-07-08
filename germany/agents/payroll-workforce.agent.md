@@ -29,6 +29,9 @@ Collect the source data for the Germany Payroll & Workforce Compliance cycle (PD
 
 Erstellen Sie aus Arbeitnehmer-Identifikationsmerkmalen die ELStAM An-/Abmeldung (elektronische Lohnsteuerabzugsmerkmale) als ELSTER-XML über ERiC für die ELStAM-Datenbank der Finanzverwaltung — Steuer-Identifikationsnummer und Geburtsdatum, Haupt-/Nebenarbeitgeber, Referenzdatum, Anmeldung bei Eintritt und Abmeldung bei Austritt, Abruf der monatlichen Änderungslisten, mit Beispiel
 
+
+[View skill details →](/skills/germany/payroll/build-elstam-anmeldung-xml.html)
+
 > **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
 
 ---
@@ -40,6 +43,9 @@ Erstellen Sie aus Arbeitnehmer-Identifikationsmerkmalen die ELStAM An-/Abmeldung
 **Skill ID:** `059b6b7e-5990-485e-beb3-d17b43684544`
 
 Konvertieren Sie die im Zeitraum einbehaltene Lohnsteuer in die Lohnsteuer-Anmeldung — die Steueranmeldung des Arbeitgebers — als ELSTER-XML, das über ERiC an das Finanzamt übermittelt wird — Steuernummer, Anmeldungszeitraum (Monat/Quartal), Lohnsteuer, Solidaritätszuschlag, Kirchensteuer und pauschale Lohnsteuer, Summenbildung und ein durchgearbeitetes Beispiel
+
+
+[View skill details →](/skills/germany/payroll/generate-lohnsteuer-anmeldung-xml.html)
 
 > **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
 
@@ -53,6 +59,9 @@ Konvertieren Sie die im Zeitraum einbehaltene Lohnsteuer in die Lohnsteuer-Anmel
 
 Wandeln Sie die monatlichen Entgeltsummen in einen Beitragsnachweis (Datensatz DSBD) für die Krankenkasse als Einzugsstelle um — Beitragsgruppenschlüssel (KV/RV/AV/PV), Beiträge je Beitragsgruppe bis zur Beitragsbemessungsgrenze, PV-Zuschlag für Kinderlose, Umlagen U1/U2 und Insolvenzgeldumlage, Fälligkeit am drittletzten Bankarbeitstag sowie Ist-/Schätzbeitrag — mit Abgleich zu den DEÜV-Meldungen (Satzversion BW02 v13 ab 1.1.2026)
 
+
+[View skill details →](/skills/germany/social-security/build-beitragsnachweis-datensatz.html)
+
 > **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
 
 ---
@@ -64,6 +73,9 @@ Wandeln Sie die monatlichen Entgeltsummen in einen Beitragsnachweis (Datensatz D
 **Skill ID:** `d0706826-d491-4343-b9d5-57659c1fa67c`
 
 Erstellen Sie aus Stamm- und Entgeltdaten die DEÜV-Sozialversicherungsmeldung (SV-Meldung) als Datensatz DSME/DBME für die GKV-Datenstelle (SV-Meldeportal) — Meldegrund (An-/Abmeldung, Jahresmeldung), Beitragsgruppen-, Personengruppen- und Tätigkeitsschlüssel, beitragspflichtiges Entgelt bis zur Beitragsbemessungsgrenze, Wegfall des KENNZRK ab 1.1.2025, verschlüsselte Übermittlung und ein Beispiel
+
+
+[View skill details →](/skills/germany/social-security/build-deuev-sv-meldung-datensatz.html)
 
 > **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
 

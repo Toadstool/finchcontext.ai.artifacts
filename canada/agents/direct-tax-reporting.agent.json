@@ -20,6 +20,7 @@
       "name": "Build the GST/HST Return (Form GST34) for CRA NETFILE",
       "skillId": "771912a5-f7df-4d70-9945-3f26bb768a41",
       "region": "canada",
+      "skillFile": "tax/build-gst-hst-return.md",
       "description": "Convert sales/purchase data into the GST/HST return (form GST34) filed via CRA GST/HST NETFILE — line 101 sales, 103 tax collected, 106 input tax credits and 109 net tax — accounting for place-of-supply HST rates by province"
     },
     {
@@ -28,6 +29,7 @@
       "name": "Build the NR4 Non-Resident Withholding Return XML",
       "skillId": "450bc98f-e2ce-4cd6-b054-b57eb428c309",
       "region": "canada",
+      "skillFile": "tax/build-nr4-xml.md",
       "description": "Convert non-resident payment records into the CRA NR4 return XML — slips with income/exemption codes, recomputed Part XIII withholding and summary totals tied to remittances"
     },
     {
@@ -36,6 +38,7 @@
       "name": "Build a T2 Corporation Income Tax Return (Corporation Internet Filing)",
       "skillId": "ccf64486-3f6f-4360-863a-8fe9e6d4d5a3",
       "region": "canada",
+      "skillFile": "tax/build-t2-corporation-internet-filing.md",
       "description": "Convert corporate financial statements into the T2 return for CRA Corporation Internet Filing — GIFI-coded balance sheet and income statement (Schedules 100/125), Schedule 1 reconciliation, CCA and the small-business deduction — transmitted as certified-software output"
     },
     {
@@ -44,6 +47,7 @@
       "name": "Build a T5 Statement of Investment Income Return (XML)",
       "skillId": "16eee4da-90a3-4835-805d-fd6d2f6ad714",
       "region": "canada",
+      "skillFile": "tax/build-t5-investment-income-xml.md",
       "description": "Convert investment income into the T5 information return XML filed via CRA Internet File Transfer — eligible/other-than-eligible dividends with gross-up and dividend tax credit, Canadian-source interest, and the T5 Summary box totals"
     },
     {

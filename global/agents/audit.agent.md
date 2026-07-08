@@ -29,6 +29,9 @@ Collect the source data for the Global Audit & Assurance cycle (PDFs, CSVs, ledg
 
 Convert current- and prior-year trial balances into audit lead schedules (CSV + JSON) — GL accounts grouped to FS captions with current vs. prior balances, absolute and percentage movements, a materiality focus flag and a tie-out to the TB; ISA 230/320 aligned with a worked example
 
+
+[View skill details →](/skills/global/audit-support/build-audit-lead-schedule.html)
+
 > **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
 
 ---
@@ -40,6 +43,9 @@ Convert current- and prior-year trial balances into audit lead schedules (CSV + 
 **Skill ID:** `c3c66440-5021-45b2-8e51-1cb13e7ff4ef`
 
 Convert a population and risk parameters into a monetary-unit (MUS) audit sampling plan (JSON) — sample size, sampling interval, systematic monetary selections with the item each hits, and top-stratum certainty items, all recomputed with the arithmetic shown; ISA 530 / AU-C 530 aligned with a worked example
+
+
+[View skill details →](/skills/global/audit-support/build-audit-sampling-plan.html)
 
 > **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
 
@@ -53,6 +59,9 @@ Convert a population and risk parameters into a monetary-unit (MUS) audit sampli
 
 Convert a confirmation population (bank, receivables, payables, loans, legal) into positive external-confirmation request letters plus a control log (CSV + JSON) that tracks each request from dispatch to reply and reconciles confirmed vs. recorded balances; ISA 505 / AU-C 505 aligned with a worked example
 
+
+[View skill details →](/skills/global/audit-support/build-external-confirmation-request.html)
+
 > **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
 
 ---
@@ -64,6 +73,9 @@ Convert a confirmation population (bank, receivables, payables, loans, legal) in
 **Skill ID:** `752c576b-d4b2-4acf-aed2-22191af9b95e`
 
 Convert engagement scope, a trial balance and the prior-year file into a structured PBC request list (CSV + JSON) — one row per requested item mapped to the FS area, assertion and client owner, with priorities, due dates and a status tracker; ISA 230/300 aligned with a worked example
+
+
+[View skill details →](/skills/global/audit-support/build-pbc-request-list.html)
 
 > **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
 

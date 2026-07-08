@@ -9,7 +9,8 @@
       "skillStepCount": 6,
       "stepCount": 9,
       "file": "agents/indirect-tax.agent.json",
-      "doc": "agents/indirect-tax.agent.md"
+      "doc": "agents/indirect-tax.agent.md",
+      "fullDoc": "agents/indirect-tax.agent.full.md"
     },
     {
       "uuid": "a5ea6c92-8603-5906-bdaf-21eda491188e",
@@ -19,7 +20,8 @@
       "skillStepCount": 4,
       "stepCount": 7,
       "file": "agents/direct-tax-reporting.agent.json",
-      "doc": "agents/direct-tax-reporting.agent.md"
+      "doc": "agents/direct-tax-reporting.agent.md",
+      "fullDoc": "agents/direct-tax-reporting.agent.full.md"
     },
     {
       "uuid": "698e09a0-3638-5884-a15d-5956f957e3b6",
@@ -29,7 +31,8 @@
       "skillStepCount": 3,
       "stepCount": 6,
       "file": "agents/healthcare.agent.json",
-      "doc": "agents/healthcare.agent.md"
+      "doc": "agents/healthcare.agent.md",
+      "fullDoc": "agents/healthcare.agent.full.md"
     }
   ]
 }

@@ -29,6 +29,9 @@ Collect the source data for the Slovakia Payroll & Workforce Compliance cycle (P
 
 Preveďte udalosti vzniku, zániku a zmeny zdravotného poistenia zamestnancov na oznámenie zamestnávateľa o poistencoch vo formáte XML pre zdravotné poisťovne VšZP, Dôvera a Union cez ePobočku — identifikácia zamestnávateľa a poistenca (rodné číslo), kód udalosti a dátum udalosti, kategória platiteľa poistného, samostatné oznámenie pre každú poisťovňu, lehota (spravidla 8 dní) a nadväznosť na výkaz preddavkov (dávka 514), s vyriešeným príkladom
 
+
+[View skill details →](/skills/slovakia/health-insurance/build-zp-oznamenie-xml.html)
+
 > **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
 
 ---
@@ -40,6 +43,9 @@ Preveďte udalosti vzniku, zániku a zmeny zdravotného poistenia zamestnancov n
 **Skill ID:** `ad5db7f2-430d-4d4f-830f-845c0770356d`
 
 Preveďte mesačnú mzdovú agendu na výkaz preddavkov na poistné (dávka 514) vo formáte XML pre zdravotné poisťovne VšZP, Dôvera a Union cez ePobočku — identifikácia zamestnávateľa a poistenca (rodné číslo), vymeriavací základ a sadzba, preddavok zamestnanca a zamestnávateľa, znížená sadzba pre osoby so zdravotným postihnutím, samostatný výkaz pre každú poisťovňu a súčty splatné, s vyriešeným príkladom
+
+
+[View skill details →](/skills/slovakia/health-insurance/build-zp-vpp-vszp-xml.html)
 
 > **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
 
@@ -53,6 +59,9 @@ Preveďte mesačnú mzdovú agendu na výkaz preddavkov na poistné (dávka 514)
 
 Preveďte mesačné mzdové údaje na XML mesačný výkaz poistného a príspevkov (MVP) na elektronické podanie do Sociálnej poisťovne cez portál e-Služby — identifikácia zamestnávateľa (IČO, variabilný symbol), riadky zamestnancov s rodným číslom, vymeriavacie základy a sadzby jednotlivých fondov, podiel zamestnanca a zamestnávateľa, kontrola súčtov a vyriešený príklad
 
+
+[View skill details →](/skills/slovakia/social-security/build-socpoist-mvp-xml.html)
+
 > **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
 
 ---
@@ -65,6 +74,9 @@ Preveďte mesačné mzdové údaje na XML mesačný výkaz poistného a príspev
 
 Preveďte prihlášky, odhlášky a zmeny zamestnancov na registračný list fyzickej osoby (RLFO) vo formáte XML pre e-Služby Sociálnej poisťovne — identifikácia zamestnávateľa (IČO, odvodové číslo), identifikácia zamestnanca (rodné číslo/BIČ), druh poistenia a typ právneho vzťahu (vrátane dohôd DoVP/DoPČ/DoBPŠ), dátum vzniku/zániku poistenia, príznaky poistení (NP/DP/PvN/GP/UP) a vyriešený príklad pripravený na odoslanie (schéma v2026 platná od 1.11.2025)
 
+
+[View skill details →](/skills/slovakia/social-security/build-socpoist-rlfo-xml.html)
+
 > **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
 
 ---
@@ -76,6 +88,9 @@ Preveďte prihlášky, odhlášky a zmeny zamestnancov na registračný list fyz
 **Skill ID:** `79f1ebd6-5e36-439b-85e5-cdfdbd6a844c`
 
 Preveďte nepravidelné a obdobné príjmy na výkaz poistného a príspevkov (VPP) vo formáte XML pre e-Služby Sociálnej poisťovne — identifikácia zamestnávateľa (IČO, odvodové číslo) a poistenca (rodné číslo/BIČ), priznané obdobie, vymeriavací základ, príspevky podľa jednotlivých fondov (starobné, invalidné, nemocenské, poistenie v nezamestnanosti, garančné, úrazové, rezervný fond) s rozdelením na zamestnanca a zamestnávateľa, maximálny vymeriavací základ a súčty splatné, s vyriešeným príkladom (schéma v2026)
+
+
+[View skill details →](/skills/slovakia/social-security/build-socpoist-vpp-xml.html)
 
 > **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
 

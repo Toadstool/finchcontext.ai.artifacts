@@ -9,7 +9,8 @@
       "skillStepCount": 4,
       "stepCount": 7,
       "file": "agents/indirect-tax.agent.json",
-      "doc": "agents/indirect-tax.agent.md"
+      "doc": "agents/indirect-tax.agent.md",
+      "fullDoc": "agents/indirect-tax.agent.full.md"
     },
     {
       "uuid": "0135fb4b-6d41-5485-b385-04913962109a",
@@ -19,7 +20,8 @@
       "skillStepCount": 12,
       "stepCount": 15,
       "file": "agents/payroll-workforce.agent.json",
-      "doc": "agents/payroll-workforce.agent.md"
+      "doc": "agents/payroll-workforce.agent.md",
+      "fullDoc": "agents/payroll-workforce.agent.full.md"
     },
     {
       "uuid": "f532b410-2fe0-5ddb-85bb-1438e170ffed",
@@ -29,7 +31,8 @@
       "skillStepCount": 4,
       "stepCount": 7,
       "file": "agents/audit.agent.json",
-      "doc": "agents/audit.agent.md"
+      "doc": "agents/audit.agent.md",
+      "fullDoc": "agents/audit.agent.full.md"
     },
     {
       "uuid": "90290d78-e963-5b79-9d71-058ed3b03e08",
@@ -39,7 +42,8 @@
       "skillStepCount": 10,
       "stepCount": 13,
       "file": "agents/healthcare.agent.json",
-      "doc": "agents/healthcare.agent.md"
+      "doc": "agents/healthcare.agent.md",
+      "fullDoc": "agents/healthcare.agent.full.md"
     },
     {
       "uuid": "5534704b-61ce-5b02-b10d-85bc55141e10",
@@ -49,7 +53,8 @@
       "skillStepCount": 4,
       "stepCount": 7,
       "file": "agents/payments-treasury.agent.json",
-      "doc": "agents/payments-treasury.agent.md"
+      "doc": "agents/payments-treasury.agent.md",
+      "fullDoc": "agents/payments-treasury.agent.full.md"
     },
     {
       "uuid": "d86a6c6d-ba81-507d-a720-753340effe35",
@@ -59,7 +64,8 @@
       "skillStepCount": 6,
       "stepCount": 9,
       "file": "agents/federal-business-income-tax.agent.json",
-      "doc": "agents/federal-business-income-tax.agent.md"
+      "doc": "agents/federal-business-income-tax.agent.md",
+      "fullDoc": "agents/federal-business-income-tax.agent.full.md"
     },
     {
       "uuid": "cfd3246d-6243-542f-af0c-496a1cdf7174",
@@ -69,7 +75,8 @@
       "skillStepCount": 9,
       "stepCount": 12,
       "file": "agents/information-returns-withholding.agent.json",
-      "doc": "agents/information-returns-withholding.agent.md"
+      "doc": "agents/information-returns-withholding.agent.md",
+      "fullDoc": "agents/information-returns-withholding.agent.full.md"
     },
     {
       "uuid": "db6b75da-a104-5837-bac3-dccbee71a670",
@@ -79,7 +86,8 @@
       "skillStepCount": 7,
       "stepCount": 10,
       "file": "agents/statutory-securities-reporting.agent.json",
-      "doc": "agents/statutory-securities-reporting.agent.md"
+      "doc": "agents/statutory-securities-reporting.agent.md",
+      "fullDoc": "agents/statutory-securities-reporting.agent.full.md"
     },
     {
       "uuid": "d1c8d90f-c5d9-5cfe-9c82-83f2f5f63c01",
@@ -89,7 +97,8 @@
       "skillStepCount": 10,
       "stepCount": 13,
       "file": "agents/risk-compliance.agent.json",
-      "doc": "agents/risk-compliance.agent.md"
+      "doc": "agents/risk-compliance.agent.md",
+      "fullDoc": "agents/risk-compliance.agent.full.md"
     },
     {
       "uuid": "9b31badf-4354-5195-9e6f-8d9649c1e3b1",
@@ -99,7 +108,8 @@
       "skillStepCount": 6,
       "stepCount": 9,
       "file": "agents/legal-ediscovery-preservation.agent.json",
-      "doc": "agents/legal-ediscovery-preservation.agent.md"
+      "doc": "agents/legal-ediscovery-preservation.agent.md",
+      "fullDoc": "agents/legal-ediscovery-preservation.agent.full.md"
     },
     {
       "uuid": "ca665604-2ba2-5c7a-98ee-2027f8219307",
@@ -109,7 +119,8 @@
       "skillStepCount": 5,
       "stepCount": 8,
       "file": "agents/legal-review-privilege.agent.json",
-      "doc": "agents/legal-review-privilege.agent.md"
+      "doc": "agents/legal-review-privilege.agent.md",
+      "fullDoc": "agents/legal-review-privilege.agent.full.md"
     },
     {
       "uuid": "b7dfdad3-2d49-559b-8823-1107693a00ac",
@@ -119,7 +130,8 @@
       "skillStepCount": 6,
       "stepCount": 9,
       "file": "agents/legal-ediscovery-production.agent.json",
-      "doc": "agents/legal-ediscovery-production.agent.md"
+      "doc": "agents/legal-ediscovery-production.agent.md",
+      "fullDoc": "agents/legal-ediscovery-production.agent.full.md"
     },
     {
       "uuid": "70302475-7b2a-54a4-b786-11b3e73741f4",
@@ -129,7 +141,8 @@
       "skillStepCount": 5,
       "stepCount": 8,
       "file": "agents/legal-investigations.agent.json",
-      "doc": "agents/legal-investigations.agent.md"
+      "doc": "agents/legal-investigations.agent.md",
+      "fullDoc": "agents/legal-investigations.agent.full.md"
     },
     {
       "uuid": "9bfea8d4-f889-5732-96dd-9750daa6256f",
@@ -139,7 +152,8 @@
       "skillStepCount": 5,
       "stepCount": 8,
       "file": "agents/legal-contracts-ma.agent.json",
-      "doc": "agents/legal-contracts-ma.agent.md"
+      "doc": "agents/legal-contracts-ma.agent.md",
+      "fullDoc": "agents/legal-contracts-ma.agent.full.md"
     },
     {
       "uuid": "dc2e788f-bb83-5e7e-9cd0-393269db0d1c",
@@ -149,7 +163,8 @@
       "skillStepCount": 6,
       "stepCount": 9,
       "file": "agents/legal-operations.agent.json",
-      "doc": "agents/legal-operations.agent.md"
+      "doc": "agents/legal-operations.agent.md",
+      "fullDoc": "agents/legal-operations.agent.full.md"
     },
     {
       "uuid": "0443e086-d0d5-5eb0-9578-66214041f3b4",
@@ -159,7 +174,8 @@
       "skillStepCount": 4,
       "stepCount": 7,
       "file": "agents/legal-info-requests.agent.json",
-      "doc": "agents/legal-info-requests.agent.md"
+      "doc": "agents/legal-info-requests.agent.md",
+      "fullDoc": "agents/legal-info-requests.agent.full.md"
     },
     {
       "uuid": "6f61e583-9810-5ae3-a226-940d9f832fdc",
@@ -169,7 +185,8 @@
       "skillStepCount": 3,
       "stepCount": 6,
       "file": "agents/litigation-support.agent.json",
-      "doc": "agents/litigation-support.agent.md"
+      "doc": "agents/litigation-support.agent.md",
+      "fullDoc": "agents/litigation-support.agent.full.md"
     }
   ]
 }

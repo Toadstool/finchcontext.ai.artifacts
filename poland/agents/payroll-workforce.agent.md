@@ -29,6 +29,9 @@ Collect the source data for the Poland Payroll & Workforce Compliance cycle (PDF
 
 Przekształć miesięczne dane płacowe w deklarację rozliczeniową ZUS DRA oraz imienne raporty ZUS RCA w dokumencie XML KEDU — identyfikacja płatnika, kod tytułu ubezpieczenia, podstawy i składki na ubezpieczenia społeczne (emerytalne, rentowe, chorobowe, wypadkowe) oraz zdrowotne, podział na finansowane przez ubezpieczonego i płatnika, uzgodnienie sum DRA z raportami RCA i przykład gotowy do wysyłki przez Płatnik/ePłatnik do ZUS
 
+
+[View skill details →](/skills/poland/zus/build-zus-dra-rca-xml.html)
+
 > **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
 
 ---
@@ -40,6 +43,9 @@ Przekształć miesięczne dane płacowe w deklarację rozliczeniową ZUS DRA ora
 **Skill ID:** `eb4c488f-5292-43cb-a68c-1e0fbf8faa10`
 
 Złóż dokumenty ubezpieczeniowe wytworzone z danych płacowych (DRA, RCA, RSA) oraz zgłoszeniowe (ZUA, ZWUA, ZZA) w jeden plik XML KEDU — nadrzędną jednostkę przekazu, którą płatnik składek wysyła przez Płatnik/ePłatnik (PUE/eZUS) do ZUS; spójny blok płatnika dla całego pliku, kolejność i numeracja dokumentów, uzgodnienie sum DRA z RCA oraz przerw RSA z podstawami RCA; uzupełnia skille build-zus-dra-rca-xml i build-zus-rsa-zua-xml (szablony zmienione w maju 2025)
+
+
+[View skill details →](/skills/poland/zus/build-zus-kedu-xml.html)
 
 > **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
 
@@ -53,6 +59,9 @@ Złóż dokumenty ubezpieczeniowe wytworzone z danych płacowych (DRA, RCA, RSA)
 
 Przekształć zdarzenia kadrowe i dane o przerwach w opłacaniu składek w dokumenty ZUS ZUA (zgłoszenie do ubezpieczeń), ZWUA (wyrejestrowanie) i RSA (imienny raport o wypłaconych świadczeniach i przerwach) w pliku KEDU XML — identyfikacja ubezpieczonego (PESEL), kod tytułu ubezpieczenia, kody przyczyn wyrejestrowania, kody świadczeń/przerw, uzgodnienie z raportem RCA i przykład gotowy do wysyłki przez Płatnik/ePłatnik (PUE/eZUS)
 
+
+[View skill details →](/skills/poland/zus/build-zus-rsa-zua-xml.html)
+
 > **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
 
 ---
@@ -64,6 +73,9 @@ Przekształć zdarzenia kadrowe i dane o przerwach w opłacaniu składek w dokum
 **Skill ID:** `217e9607-3f29-4867-a93c-bdcee9e18be0`
 
 Przekształć ewidencję pracowników wykonujących pracę w szczególnych warunkach lub o szczególnym charakterze w roczne zgłoszenie ZUS ZSWA zasilające prawo do emerytur pomostowych, zapakowane w dokument XML KEDU i składane przez Płatnik/ePłatnik (PUE/eZUS) — blok na ubezpieczonego (PESEL), okresy od–do, punkt załącznika 1 lub 2 ustawy o emeryturach pomostowych i wymiar czasu pracy, uzgodnienie z ewidencją i składką FEP; termin 31 marca
+
+
+[View skill details →](/skills/poland/zus/build-zus-zswa-xml.html)
 
 > **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
 

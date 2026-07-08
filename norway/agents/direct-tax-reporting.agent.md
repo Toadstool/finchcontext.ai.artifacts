@@ -29,6 +29,9 @@ Collect the source data for the Norway Corporate Tax & Statutory Reporting cycle
 
 Convert adopted Norwegian annual accounts into the Regnskapsregisteret filing dataset — register layouts, recomputed result chain and balance equality, adoption metadata — via Altinn
 
+
+[View skill details →](/skills/norway/financial-statements/build-regnskapsregisteret-arsregnskap.html)
+
 > **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
 
 ---
@@ -41,6 +44,9 @@ Convert adopted Norwegian annual accounts into the Regnskapsregisteret filing da
 
 Convert a Norway taxpayer's income and asset profile into a prioritized tax-optimization plan (JSON) — legal levers with their statutory basis, estimated saving, eligibility and deadline.
 
+
+[View skill details →](/skills/norway/tax-optimization/build-norway-tax-optimization-plan.html)
+
 > **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
 
 ---
@@ -52,6 +58,9 @@ Convert a Norway taxpayer's income and asset profile into a prioritized tax-opti
 **Skill ID:** `b71016b6-a2e4-48f7-8831-1e80f0bd76bf`
 
 Convert an AS's books into the new company skattemelding dataset — næringsspesifikasjon, saldo depreciation, temporary-difference roll and a recomputed taxable-income walk at 22%
+
+
+[View skill details →](/skills/norway/tax/build-skattemelding-company.html)
 
 > **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
 

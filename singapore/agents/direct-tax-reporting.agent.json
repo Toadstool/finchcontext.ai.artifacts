@@ -20,6 +20,7 @@
       "name": "Build the Form C-S Corporate Income Tax Return",
       "skillId": "f800ea2d-8894-4824-bbfd-16b50a852b2c",
       "region": "singapore",
+      "skillFile": "corporate-tax/build-form-c-s.md",
       "description": "Convert accounts and tax adjustments into the IRAS Form C-S return — chargeable income, partial exemption and 17% tax payable — for myTax Portal e-Filing"
     },
     {
@@ -28,6 +29,7 @@
       "name": "Build ACRA Simplified XBRL Financial Statements",
       "skillId": "839a6b37-62ed-41d2-a467-fc13009a9b5f",
       "region": "singapore",
+      "skillFile": "financial-statements/build-acra-xbrl.md",
       "description": "Convert financial statements into the ACRA Simplified/Full XBRL format (BizFinx/Seamless Filing) for ACRA — minimum required elements, UEN context, balance-sheet reconciliation, validation, and a worked example"
     },
     {
@@ -36,6 +38,7 @@
       "name": "Build the GST F5 Return",
       "skillId": "728cf1b7-65f2-448f-abba-5b35b2200e84",
       "region": "singapore",
+      "skillFile": "tax/build-gst-f5-return.md",
       "description": "Convert sales and purchase data into the IRAS GST F5 return boxes (JSON) — standard/zero-rated/exempt supplies, taxable purchases, output and input tax, net GST, imports under schemes, and reverse charge"
     },
     {

@@ -20,6 +20,7 @@
       "name": "Build a Taiwan eGUI Uniform Invoice (MIG 4.0)",
       "skillId": "8a853d4a-1c44-45ce-bd4b-1692a7ab7664",
       "region": "taiwan",
+      "skillFile": "einvoicing/build-egui-uniform-invoice.md",
       "description": "Convert invoice data into a Taiwan electronic Government Uniform Invoice (eGUI) MIG XML — C0401 B2B / B2C, seller-buyer 統一編號, MOF track numbers, line items, 5% business tax and totals for the e-Invoice platform"
     },
     {
@@ -28,6 +29,7 @@
       "name": "Build the Labor & Health Insurance Contribution File",
       "skillId": "a668b571-9b54-40f6-910f-7c78fed1708d",
       "region": "taiwan",
+      "skillFile": "payroll/build-labor-health-insurance.md",
       "description": "Convert payroll into the Taiwan labor insurance, labor pension (6%) and NHI contribution dataset — graded insured salary and the employee/employer/government shares"
     },
     {
@@ -36,6 +38,7 @@
       "name": "Build a Taiwan Withholding Tax Statement",
       "skillId": "e15da176-644d-452d-ade4-785bb8f1b257",
       "region": "taiwan",
+      "skillFile": "payroll/build-withholding-tax-statement.md",
       "description": "Convert payroll/payment data into a Taiwan withholding tax statement (各類所得扣繳憑單) — income category codes, resident vs non-resident rates, salary withholding tables or 5% flat, and the monthly remittance"
     },
     {
@@ -44,6 +47,7 @@
       "name": "Build a Taiwan Personal Tax-Optimization Plan (JSON)",
       "skillId": "ea80fa57-7712-47c6-aca6-806c6ad0d159",
       "region": "taiwan",
+      "skillFile": "tax-optimization/build-taiwan-tax-optimization-plan.md",
       "description": "Convert a Taiwan taxpayer's income and asset profile into a prioritized tax-optimization plan (JSON) — legal levers with their statutory basis, estimated saving, eligibility and deadline."
     },
     {
@@ -52,6 +56,7 @@
       "name": "Build the Business Tax Return (Form 401)",
       "skillId": "6d256108-3011-4495-ab65-34f80f9db0e3",
       "region": "taiwan",
+      "skillFile": "vat/build-401-business-tax.md",
       "description": "Convert sales and purchases into the Taiwan Form 401 business-tax return — taxable/zero-rated/exempt sales, 5% output tax, deductible input tax and tax payable — for MOF e-Filing"
     },
     {

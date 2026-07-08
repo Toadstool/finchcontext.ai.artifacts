@@ -9,7 +9,8 @@
       "skillStepCount": 6,
       "stepCount": 9,
       "file": "agents/indirect-tax.agent.json",
-      "doc": "agents/indirect-tax.agent.md"
+      "doc": "agents/indirect-tax.agent.md",
+      "fullDoc": "agents/indirect-tax.agent.full.md"
     },
     {
       "uuid": "e5113039-88e0-5224-9460-f6a61f637b48",
@@ -19,7 +20,8 @@
       "skillStepCount": 3,
       "stepCount": 6,
       "file": "agents/direct-tax-reporting.agent.json",
-      "doc": "agents/direct-tax-reporting.agent.md"
+      "doc": "agents/direct-tax-reporting.agent.md",
+      "fullDoc": "agents/direct-tax-reporting.agent.full.md"
     }
   ]
 }

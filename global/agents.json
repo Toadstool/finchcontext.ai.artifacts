@@ -9,7 +9,8 @@
       "skillStepCount": 4,
       "stepCount": 7,
       "file": "agents/audit.agent.json",
-      "doc": "agents/audit.agent.md"
+      "doc": "agents/audit.agent.md",
+      "fullDoc": "agents/audit.agent.full.md"
     },
     {
       "uuid": "a499c334-d5f2-52c1-a448-00732ac054b9",
@@ -19,7 +20,8 @@
       "skillStepCount": 7,
       "stepCount": 10,
       "file": "agents/payments-treasury.agent.json",
-      "doc": "agents/payments-treasury.agent.md"
+      "doc": "agents/payments-treasury.agent.md",
+      "fullDoc": "agents/payments-treasury.agent.full.md"
     },
     {
       "uuid": "a5d5a472-d4a2-5cf5-8990-88419c9cd2c6",
@@ -29,7 +31,8 @@
       "skillStepCount": 8,
       "stepCount": 11,
       "file": "agents/document-intelligence.agent.json",
-      "doc": "agents/document-intelligence.agent.md"
+      "doc": "agents/document-intelligence.agent.md",
+      "fullDoc": "agents/document-intelligence.agent.full.md"
     },
     {
       "uuid": "1188e9d0-9d68-52a0-9ec0-f2af533ad7a4",
@@ -39,7 +42,8 @@
       "skillStepCount": 3,
       "stepCount": 6,
       "file": "agents/transfer-pricing.agent.json",
-      "doc": "agents/transfer-pricing.agent.md"
+      "doc": "agents/transfer-pricing.agent.md",
+      "fullDoc": "agents/transfer-pricing.agent.full.md"
     },
     {
       "uuid": "b416bc87-4197-56d2-aa81-7156460ca89a",
@@ -49,7 +53,8 @@
       "skillStepCount": 3,
       "stepCount": 6,
       "file": "agents/information-exchange.agent.json",
-      "doc": "agents/information-exchange.agent.md"
+      "doc": "agents/information-exchange.agent.md",
+      "fullDoc": "agents/information-exchange.agent.full.md"
     }
   ]
 }

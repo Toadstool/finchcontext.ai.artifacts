@@ -29,6 +29,9 @@ Collect the source data for the Poland Indirect Tax & E-Invoicing cycle (PDFs, C
 
 Przekształć przemieszczenia towarów wewnątrz UE w deklarację Intrastat w formacie XML (przywóz i wywóz) dla KAS przez PUESC — nagłówek z okresem i kierunkiem, pozycje z kodem CN8, krajem partnerskim i pochodzenia, kodem rodzaju transakcji, masą netto i jednostkami uzupełniającymi, wartością fakturową i statystyczną (próg szczegółowy), Incoterms i środkiem transportu, korekty i deklaracja zerowa, z przykładem
 
+
+[View skill details →](/skills/poland/intrastat/build-intrastat-pl-xml.html)
+
 > **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
 
 ---
@@ -40,6 +43,9 @@ Przekształć przemieszczenia towarów wewnątrz UE w deklarację Intrastat w fo
 **Skill ID:** `0a6bf83e-86d6-456c-be91-2326bb7cd84b`
 
 Przekształć księgi rachunkowe, plan kont, zapisy dziennika i uzgodnienie wyniku księgowego z podatkowym w plik SAF-T JPK_KR_PD — strukturę JPK_CIT przekazywaną do KAS; mapowanie zestawienia obrotów i sald, dziennika i zapisów na kontach, znaczniki podatkowe (koszty niestanowiące KUP, KSeF), reguła ΣWn = ΣMa oraz uzgodnienie z deklaracją CIT-8, z przykładem dla roku obrotowego rozpoczętego w 2025
+
+
+[View skill details →](/skills/poland/jpk/build-jpk-kr-pd-xml.html)
 
 > **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
 
@@ -53,6 +59,9 @@ Przekształć księgi rachunkowe, plan kont, zapisy dziennika i uzgodnienie wyni
 
 Przekształć ewidencję środków trwałych oraz wartości niematerialnych i prawnych w plik SAF-T JPK_ST_KR towarzyszący JPK_KR_PD w ramach obowiązku JPK_CIT przekazywanego do KAS — rekord na środek (numer inwentarzowy, klasyfikacja KŚT, wartość początkowa), metoda i stawka amortyzacji z rozróżnieniem amortyzacji bilansowej i podatkowej, zwiększenia/modernizacje/likwidacje oraz uzgodnienie z kontami JPK_KR_PD i wynikiem CIT-8
 
+
+[View skill details →](/skills/poland/jpk/build-jpk-st-kr-xml.html)
+
 > **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
 
 ---
@@ -64,6 +73,9 @@ Przekształć ewidencję środków trwałych oraz wartości niematerialnych i pr
 **Skill ID:** `a1d9f6c3-2b84-4e7a-9c15-7f0e3d8b2a46`
 
 Przekształć miesięczne rejestry sprzedaży i zakupów VAT oraz pozycje deklaracji w prawidłowy plik XML JPK_V7M — mapowanie nagłówka, podmiotu, deklaracji (pola P_*) i ewidencji (wiersze K_*, kody GTU i oznaczenia procedur), reguły zaokrągleń do pełnych złotych, sumy kontrolne oraz kompletny przykład sprzedaży i zakupu gotowy do wysyłki na bramkę KAS
+
+
+[View skill details →](/skills/poland/jpk/build-jpk-v7m-xml.html)
 
 > **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
 
@@ -77,6 +89,9 @@ Przekształć miesięczne rejestry sprzedaży i zakupów VAT oraz pozycje deklar
 
 Przekształć fakturę źródłową (PDF, CSV lub JSON) w gotowy do przesłania plik XML KSeF FA(2) — procedura krok po kroku, która wyodrębnia dane ze źródła (w tym tekst PDF/OCR), normalizuje je (NIP, daty, kwoty), mapuje pola źródłowe na elementy FA(2), przelicza sumy, generuje XML i waliduje go; z tabelami kodów oraz kompletnym przykładem od PDF na wejściu po XML na wyjściu
 
+
+[View skill details →](/skills/poland/ksef/generate-ksef-fa2-xml.html)
+
 > **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
 
 ---
@@ -89,6 +104,9 @@ Przekształć fakturę źródłową (PDF, CSV lub JSON) w gotowy do przesłania 
 
 Convert a source invoice into upload-ready KSeF 2.0 FA(3) XML — the schema of the 2026 mandatory phase-in, with the Zalacznik attachment block, VAT-group roles, and recomputed per-rate totals
 
+
+[View skill details →](/skills/poland/ksef/generate-ksef-fa3-xml.html)
+
 > **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
 
 ---
@@ -100,6 +118,9 @@ Convert a source invoice into upload-ready KSeF 2.0 FA(3) XML — the schema of 
 **Skill ID:** `0e9c1b84-2f57-4a6d-b3e8-7c4a0d9f6512`
 
 Przekształć transakcje wewnątrzwspólnotowe w informację podsumowującą VAT-UE w formacie XML dla KAS (e-Deklaracje) — część C (WDT), część D (WNT) i część E (usługi), jeden wiersz na kontrahenta z numerem VAT UE (walidacja VIES), kwoty netto w pełnych złotych, uzgodnienie z JPK_V7M, korekta VAT-UEK i przykład
+
+
+[View skill details →](/skills/poland/vat/build-vat-ue-xml.html)
 
 > **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
 

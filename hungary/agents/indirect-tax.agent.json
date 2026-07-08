@@ -20,6 +20,7 @@
       "name": "EKÁER közúti áruforgalom-bejelentés XML létrehozása",
       "skillId": "31fc63ae-1c5c-4245-847e-8e3e68f07105",
       "region": "hungary",
+      "skillFile": "ekaer/build-ekaer-xml.md",
       "description": "Alakítsa át a kockázatos termékek tervezett közúti szállítását EKÁER (Elektronikus Közúti Áruforgalom Ellenőrző Rendszer) bejelentés XML-jévé a NAV EKÁER rendszerébe — az adószám és az irány (Közösségen belüli beszerzés / értékesítés vagy első belföldi adóköteles értékesítés), a feladó és címzett, a fel- és lerakodási hely, a tételek VTSZ-kóddal, bruttó tömeggel és értékkel, a gépjármű rendszáma, valamint a 15 jegyű EKÁER szám kezelése, kidolgozott példával"
     },
     {
@@ -28,6 +29,7 @@
       "name": "Intrastat-jelentés létrehozása (KSH-ELEKTRA)",
       "skillId": "5b60adc1-069c-45c7-a02d-f51e4b636a7a",
       "region": "hungary",
+      "skillFile": "intrastat/build-ksh-intrastat-xml.md",
       "description": "Alakítsa át az EU-n belüli árumozgásokat magyar Intrastat-jelentéssé (beérkezés és kiszállítás) a KSH-ELEKTRA portálra, CSV vagy dataXML formátumban — fejléc az időszakkal és iránnyal, tételek CN8 árukóddal, partnertagállammal és származási országgal, ügylettípus-kóddal, nettó tömeggel és kiegészítő mértékegységgel, számla- és statisztikai értékkel (részletes adatkör), Incoterms és szállítási mód, javítások és nulljelentés, példával"
     },
     {
@@ -36,6 +38,7 @@
       "name": "NAV Online Számla invoiceData XML létrehozása (OSA 3.0)",
       "skillId": "3a9f96a7-e727-4d24-b1a3-7cce46acebf3",
       "region": "hungary",
+      "skillFile": "online-szamla/build-nav-online-invoice-xml.md",
       "description": "Alakítsa át a szokásos számlaadatokat a NAV Online Számla rendszerén keresztül a NAV-hoz beküldött NAV Online Invoice 3.0 invoiceData XML-lé — névterek, az adószám felbontása (taxpayerId/vatCode/countyCode), tétel- és összegzésleképezés, tizedes tört áfakulcsok, számítási szabályok és egy kidolgozott példa, amely készen áll a validálásra, base64-kódolásra és beküldésre"
     },
     {
@@ -44,6 +47,7 @@
       "name": "NAV áfabevallás (2565A) XML létrehozása",
       "skillId": "e88067a1-bab2-4ae7-98c4-d226956350e8",
       "region": "hungary",
+      "skillFile": "vat/build-nav-2565a-xml.md",
       "description": "Alakítsa át az időszak áfa-analitikáját a NAV 2565A áfabevallás XML-jévé (ÁNYK), illetve az eÁFA rendszerbe — adószám és időszak, fizetendő áfa kulcsonként (27% / 18% / 5%), levonható előzetes áfa, fordított adózás és Közösségen belüli ügyletek, elszámolás (befizetendő/visszaigényelhető), egyeztetés a 2565M melléklettel és az Online Számla adatokkal, kidolgozott példával"
     },
     {
@@ -52,6 +56,7 @@
       "name": "NAV belföldi összesítő (M-lap / 2565M) XML létrehozása",
       "skillId": "608c5ab5-82bd-40d5-8f8e-97d4896fe15d",
       "region": "hungary",
+      "skillFile": "vat/build-nav-2565m-xml.md",
       "description": "Alakítsa át a belföldi beszerzési számlákat — amelyeken előzetesen felszámított áfát von le — a 2565A áfabevalláshoz csatolt belföldi összesítő nyilatkozattá (M-lap / 2565M) az ÁNYK (→ eÁFA) beküldéshez — számlánként a partner adószáma, a számla sorszáma, az adóalap és az áthárított (levonható) adó, módosító számlák kezelése, egyeztetés a 2565A levonható áfa soraival és az Online Számla adataival, kidolgozott példával (értékhatár nélküli tételes adatszolgáltatás)"
     },
     {
@@ -60,6 +65,7 @@
       "name": "Összesítő nyilatkozat létrehozása (NAV A60 XML)",
       "skillId": "0bfcc20b-2b9e-4567-9822-ee333e61f2f1",
       "region": "hungary",
+      "skillFile": "vat/build-nav-a60-recap-xml.md",
       "description": "Alakítsa át a Közösségen belüli termékértékesítés, -beszerzés és szolgáltatás adatait a magyar összesítő nyilatkozat (A60 nyomtatvány, EU áfa-összesítő) XML-lé (ÁNYK) a NAV-hoz történő benyújtáshoz — közösségi adószámok, ügyletkód, partnerenkénti összesítés, időszak, az áfabevallással való egyezőség, és egy kidolgozott példa"
     },
     {
@@ -68,6 +74,7 @@
       "name": "NAV eÁFA gép-gép (M2M) áfabevallás XML létrehozása",
       "skillId": "cabcb800-5b49-45dc-8506-3375e0df190d",
       "region": "hungary",
+      "skillFile": "vat/build-nav-eafa-m2m-xml.md",
       "description": "Alakítsa át az időszak áfa-analitikáját az eÁFA gép-gép (M2M) interfészen a NAV-hoz beküldött áfabevallás XML-jévé — adószám és időszak, fizetendő áfa kulcsonként (27% / 18% / 5%), levonható előzetes áfa, fordított adózás és Közösségen belüli ügyletek, elszámolási egyenleg, a NAV által előtöltött tervezettel (Online Számla adatokból) való egyeztetés és felülírások, kidolgozott példával"
     },
     {

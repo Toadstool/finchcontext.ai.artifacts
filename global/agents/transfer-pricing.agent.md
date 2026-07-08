@@ -29,6 +29,9 @@ Collect the source data for the Global Transfer Pricing & BEPS Documentation cyc
 
 Convert group data into a structured OECD Master File — organisational structure, value drivers, intangibles ownership, intercompany financing and the consolidated position (Annex I)
 
+
+[View skill details →](/skills/global/transfer-pricing/build-tp-master-file.html)
+
 > **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
 
 ---
@@ -41,6 +44,9 @@ Convert group data into a structured OECD Master File — organisational structu
 
 Convert intercompany and benchmarking data into a structured OECD Local File — controlled transactions, functional analysis, method selection and the arm's-length range (Annex II)
 
+
+[View skill details →](/skills/global/transfer-pricing/build-tp-local-file.html)
+
 > **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
 
 ---
@@ -52,6 +58,9 @@ Convert intercompany and benchmarking data into a structured OECD Local File —
 **Skill ID:** `d1237584-e846-4d71-941c-420b266f8ff7`
 
 Convert MNE constituent-entity data into the OECD GIR XML — jurisdictional ETR and top-up tax computation, safe-harbour elections, corporate-structure section, first filings due 30 June 2026, and a worked example
+
+
+[View skill details →](/skills/global/tax/build-pillar2-globe-information-return.html)
 
 > **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
 

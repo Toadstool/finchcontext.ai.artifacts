@@ -29,6 +29,9 @@ Collect the source data for the Portugal Audit & Assurance cycle (PDFs, CSVs, le
 
 Convert a trial balance and engagement scope for a Portuguese statutory audit (Certificação Legal das Contas by a ROC/SROC) into a combined PBC request list and lead-schedule pack (CSV + JSON) — document requests mapped to SNC/IFRS captions and assertions, with current/prior balances, movements and a materiality focus flag; ISA/OROC aligned with a worked example
 
+
+[View skill details →](/skills/portugal/audit-support/build-roc-audit-pbc-pack.html)
+
 > **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
 
 ---
@@ -41,6 +44,9 @@ Convert a trial balance and engagement scope for a Portuguese statutory audit (C
 
 Convert a month's issued invoices into the SAF-T (PT) billing AuditFile XML communicated to the Portuguese tax authority (AT) — Header (TaxAccountingBasis F), MasterFiles (customers, products, IVA tax table) and SalesInvoices with ATCUD, document hash, special-regime flags and per-rate totals; schema v1.04_01, with a worked example
 
+
+[View skill details →](/skills/portugal/saf-t/build-saft-pt-billing.html)
+
 > **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
 
 ---
@@ -52,6 +58,9 @@ Convert a month's issued invoices into the SAF-T (PT) billing AuditFile XML comm
 **Skill ID:** `bd4effc2-1fe6-4895-918e-8dfed38bf15c`
 
 Convert invoicing and accounting data into the Portuguese SAF-T (PT) XML for the AT — Header, MasterFiles, GeneralLedgerEntries and SourceDocuments, ATCUD series codes, document hash chain, and taxonomy codes
+
+
+[View skill details →](/skills/portugal/saf-t/build-saft-pt.html)
 
 > **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
 

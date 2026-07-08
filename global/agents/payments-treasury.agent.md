@@ -29,6 +29,9 @@ Collect the source data for the Global Payments & Treasury cycle (PDFs, CSVs, le
 
 Convert an ISO 20022 camt.052 intraday report into a cash-position dataset — sequence handling, OPBD/ITBD balance checks, booked vs pending entries matched to pain.001 payments
 
+
+[View skill details →](/skills/global/banking/parse-camt052-intraday.html)
+
 > **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
 
 ---
@@ -40,6 +43,9 @@ Convert an ISO 20022 camt.052 intraday report into a cash-position dataset — s
 **Skill ID:** `564cfd4b-9d74-494f-9d2a-53a8cdff961e`
 
 Parse an ISO 20022 camt.053 end-of-day statement into postable cash-application data — statement/entry/transaction-details hierarchy, bank-transaction-code domain/family/subfamily, references, balance types (OPBD/CLBD), and a worked example
+
+
+[View skill details →](/skills/global/banking/parse-camt053-statement.html)
 
 > **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
 
@@ -53,6 +59,9 @@ Parse an ISO 20022 camt.053 end-of-day statement into postable cash-application 
 
 Convert an ISO 20022 camt.054 into structured notification data — each debit/credit entry with amounts, dates, references and remittance — to break a batch booking into its transactions
 
+
+[View skill details →](/skills/global/banking/parse-camt054-notification.html)
+
 > **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
 
 ---
@@ -64,6 +73,9 @@ Convert an ISO 20022 camt.054 into structured notification data — each debit/c
 **Skill ID:** `8f5fd069-d1c3-4df8-8eba-5776deffb1f7`
 
 Parse a SWIFT MT940 customer statement into structured reconciliation data — :20:/:25:/:28C:/:60F:/:61:/:86: tags, transaction-type codes, balance continuity checks, and a worked example
+
+
+[View skill details →](/skills/global/banking/parse-mt940-statement.html)
 
 > **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
 
@@ -77,6 +89,9 @@ Parse a SWIFT MT940 customer statement into structured reconciliation data — :
 
 Convert a payment batch into a pain.001.001.09 customer credit transfer initiation XML — group header/payment info/transaction blocks, IBAN/BIC, SEPA vs cross-border usage, charge bearer, control-sum rules, and a worked SEPA example
 
+
+[View skill details →](/skills/global/payments/build-iso20022-pain001.html)
+
 > **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
 
 ---
@@ -89,6 +104,9 @@ Convert a payment batch into a pain.001.001.09 customer credit transfer initiati
 
 Convert collection instructions into a pain.008 SEPA direct debit XML — creditor identifier, mandate data, FRST/RCUR/OOFF/FNAL sequence types, pre-notification rules, and a worked example
 
+
+[View skill details →](/skills/global/payments/build-sepa-direct-debit-pain008.html)
+
 > **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
 
 ---
@@ -100,6 +118,9 @@ Convert collection instructions into a pain.008 SEPA direct debit XML — credit
 **Skill ID:** `2899c26a-8964-443b-9a71-b525dd399230`
 
 Convert an ISO 20022 pain.002 into structured payment-status data — group/payment/transaction status and ISO reason codes — to match accepted vs rejected items against the original pain.001/pain.008
+
+
+[View skill details →](/skills/global/payments/parse-pain002-status.html)
 
 > **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
 

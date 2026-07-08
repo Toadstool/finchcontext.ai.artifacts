@@ -29,6 +29,9 @@ Collect the source data for the Israel End-to-End Compliance cycle (PDFs, CSVs, 
 
 Convert accounting records into the Israel Tax Authority uniform-structure export (מבנה אחיד 1.31) — BKMVDATA records plus the INI index — produced on demand for a tax audit
 
+
+[View skill details →](/skills/israel/audit/build-uniform-format-file.html)
+
 > **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
 
 ---
@@ -40,6 +43,9 @@ Convert accounting records into the Israel Tax Authority uniform-structure expor
 **Skill ID:** `a1ddc055-fec8-4998-9daf-9b8aa86c5d0b`
 
 Convert monthly payroll into the Israeli Form 102 employer report — income tax withheld net of credit points and Bituach Leumi/health across the reduced and full bands, feeding the annual Form 126
+
+
+[View skill details →](/skills/israel/payroll/build-form-102-employer-report.html)
 
 > **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
 
@@ -53,6 +59,9 @@ Convert monthly payroll into the Israeli Form 102 employer report — income tax
 
 Convert a year's payroll into the Israeli Form 126 annual withholding reconciliation — per-employee income tax, National Insurance and health tax — reconciled to the monthly Form 102
 
+
+[View skill details →](/skills/israel/payroll/build-form-126.html)
+
 > **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
 
 ---
@@ -65,6 +74,9 @@ Convert a year's payroll into the Israeli Form 126 annual withholding reconcilia
 
 Convert a Israel taxpayer's income and asset profile into a prioritized tax-optimization plan (JSON) — legal levers with their statutory basis, estimated saving, eligibility and deadline.
 
+
+[View skill details →](/skills/israel/tax-optimization/build-israel-tax-optimization-plan.html)
+
 > **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
 
 ---
@@ -76,6 +88,9 @@ Convert a Israel taxpayer's income and asset profile into a prioritized tax-opti
 **Skill ID:** `feab7ce1-fdf9-4ec7-9f03-d8007048e1dd`
 
 Convert a VAT ledger into the Israeli periodic VAT return totals and the PCN874 detailed transaction file for Shaam — output tax, equipment vs other input tax, net VAT, and PCN874 control reconciliation at the period's rate
+
+
+[View skill details →](/skills/israel/vat/build-vat-return-pcn874.html)
 
 > **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
 

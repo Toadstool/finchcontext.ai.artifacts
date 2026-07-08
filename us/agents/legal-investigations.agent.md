@@ -29,6 +29,9 @@ Collect the source data for the United States Internal Investigations & Regulato
 
 Convert allegation facts into a privileged internal investigation plan and scoping memo — issues, scope, custodians/data sources, interview list, Upjohn/privilege protocol, workstreams and timeline, and a worked example
 
+
+[View skill details →](/skills/us/legal-disputes/build-investigation-plan.html)
+
 > **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
 
 ---
@@ -40,6 +43,9 @@ Convert allegation facts into a privileged internal investigation plan and scopi
 **Skill ID:** `1a0c3753-1c99-4cd3-93cc-27a90835ca82`
 
 Convert reviewed facts and documents into a sourced investigation chronology — date, event, actors, Bates/source citation, issue tag, hot-doc and conflict flags, and a worked example
+
+
+[View skill details →](/skills/us/legal-disputes/build-investigation-chronology.html)
 
 > **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
 
@@ -53,6 +59,9 @@ Convert reviewed facts and documents into a sourced investigation chronology —
 
 Convert interview notes into a privileged witness interview memo — Upjohn warning record, topics, factual summary, credibility notes, follow-ups and privilege designation, and a worked example
 
+
+[View skill details →](/skills/us/legal-disputes/build-interview-memo.html)
+
 > **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
 
 ---
@@ -65,6 +74,9 @@ Convert interview notes into a privileged witness interview memo — Upjohn warn
 
 Convert an HSR Second Request into a compliance plan/tracker — specifications mapped to custodians/data sources/search terms, privilege workflow, rolling productions, substantial-compliance certification checklist, and a worked example
 
+
+[View skill details →](/skills/us/legal-disputes/build-second-request-compliance-tracker.html)
+
 > **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
 
 ---
@@ -76,6 +88,9 @@ Convert an HSR Second Request into a compliance plan/tracker — specifications 
 **Skill ID:** `1b3edcb7-1e24-4a8a-9de3-086c1f1ec1df`
 
 Convert a subpoena's document categories into a response index — category, scope/objection, search performed, responsive set, privilege withholds and production reference, and a worked example
+
+
+[View skill details →](/skills/us/legal-disputes/build-subpoena-response-index.html)
 
 > **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
 

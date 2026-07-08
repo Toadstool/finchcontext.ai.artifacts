@@ -29,6 +29,9 @@ Collect the source data for the Italy Annual Statutory Close cycle (PDFs, CSVs, 
 
 Convert payroll year-end and freelance-payment data into the Certificazione Unica dataset for Entratel — dipendente and autonomo punti, recomputed ritenute, and the F24/770 tie-outs
 
+
+[View skill details →](/skills/italy/payroll/build-certificazione-unica-xml.html)
+
 > **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
 
 ---
@@ -40,6 +43,9 @@ Convert payroll year-end and freelance-payment data into the Certificazione Unic
 **Skill ID:** `96c8549f-a9a8-43df-99d2-3a25ca98ff5a`
 
 Convert the year's withholding ledger and F24 payments into the Modello 770 quadri (ST, SV, SX) — every period × codice tributo row balanced and reconciled to the CU certifications
+
+
+[View skill details →](/skills/italy/tax/build-modello-770.html)
 
 > **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
 
@@ -53,6 +59,9 @@ Convert the year's withholding ledger and F24 payments into the Modello 770 quad
 
 Convert tax and contribution amounts due into the F24 delega di pagamento (modello F24 telematico) with the correct codici tributo / causali contributo, transmitted via Entratel/Fisconline for unified payment of imposte and contributi and the compensazione of crediti
 
+
+[View skill details →](/skills/italy/tax/build-f24-delega-pagamento.html)
+
 > **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
 
 ---
@@ -64,6 +73,9 @@ Convert tax and contribution amounts due into the F24 delega di pagamento (model
 **Skill ID:** `381ea8a8-53a6-4ee7-a8f9-2a7c0db8de96`
 
 Convert annual financial statements into the Bilancio d'esercizio XBRL instance (tassonomia XBRL Italia, itcc-ci — Stato Patrimoniale, Conto Economico, Nota Integrativa, Rendiconto Finanziario) for deposit at the Registro delle Imprese via InfoCamere (DIRE / Webtelemaco)
+
+
+[View skill details →](/skills/italy/financial-statements/build-bilancio-xbrl.html)
 
 > **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
 

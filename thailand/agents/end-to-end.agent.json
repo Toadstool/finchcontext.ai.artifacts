@@ -20,6 +20,7 @@
       "name": "Build the Thai Payroll Withholding Return (P.N.D.1)",
       "skillId": "e0416b00-082c-4df8-868b-5b29bbcc85f4",
       "region": "thailand",
+      "skillFile": "payroll/build-pnd1-withholding-return.md",
       "description": "Convert monthly payroll into the Thai P.N.D.1 withholding return — PIT withheld on the projected-annual method, Social Security 5%/5% to the ceiling, and the remittance total for Revenue Department e-Filing"
     },
     {
@@ -28,6 +29,7 @@
       "name": "Build the Social Security Fund (SSO) Contribution File",
       "skillId": "6ffbde6f-6a65-4431-9d7c-d8fdf0210286",
       "region": "thailand",
+      "skillFile": "payroll/build-sso-contribution.md",
       "description": "Convert payroll into the Thai SSO monthly contribution return (ส.ป.ส.1-10) — capped wages and the 5% employee/employer contributions — for the SSO e-Service"
     },
     {
@@ -36,6 +38,7 @@
       "name": "Build a Thailand Personal Tax-Optimization Plan (JSON)",
       "skillId": "6c8a8b0d-50af-4cd1-8a52-04d00984e481",
       "region": "thailand",
+      "skillFile": "tax-optimization/build-thailand-tax-optimization-plan.md",
       "description": "Convert a Thailand taxpayer's income and asset profile into a prioritized tax-optimization plan (JSON) — legal levers with their statutory basis, estimated saving, eligibility and deadline."
     },
     {
@@ -44,6 +47,7 @@
       "name": "Build the Withholding Returns P.N.D.3 / P.N.D.53",
       "skillId": "77debaa2-5795-4365-a428-33eea1770721",
       "region": "thailand",
+      "skillFile": "tax/build-pnd3-pnd53.md",
       "description": "Convert payments to suppliers into the Thai P.N.D.3 (individuals) and P.N.D.53 (juristic persons) withholding returns — payee, income type, rate and tax withheld — for RD e-Filing"
     },
     {
@@ -52,6 +56,7 @@
       "name": "Build the Thai VAT Return (P.P.30)",
       "skillId": "271bfa1e-11bc-44ec-bffc-2ba69bc177d2",
       "region": "thailand",
+      "skillFile": "vat/build-pp30-return.md",
       "description": "Convert the monthly sales and purchase tax reports into the Thai P.P.30 (ภ.พ.30) dataset for Revenue Department e-Filing — output vs input tax at 7%, zero-rated vs exempt, P.P.36 self-assessment and excess-credit carry-forward"
     },
     {

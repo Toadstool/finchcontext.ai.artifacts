@@ -712,6 +712,18 @@ for (const region of regionDirs) {
       continue;
     }
     const bodyHtml = marked.parse(md);
+    // The page renders the short workflow (skill references + links to each
+    // skill's detail page), but the copy button hands over the self-contained
+    // full doc — every skill's body inlined — so a paste runs without fetching
+    // anything. Fall back to the short doc if the full one is unavailable.
+    let copySource = md;
+    if (a.fullDoc) {
+      try {
+        copySource = readFileSync(join(region, a.fullDoc), "utf8");
+      } catch {
+        copySource = md;
+      }
+    }
     const htmlPath = `${region}/agents/${a.process}.html`;
     const canonical = `${BASE}/${htmlPath}`;
     const h1 = extractH1(md) || a.name;
@@ -733,7 +745,7 @@ for (const region of regionDirs) {
       region: manifest.region,
       regionName,
       bodyHtml,
-      source: jsString(md),
+      source: jsString(copySource),
       h1,
       steps,
       kind: "agent",

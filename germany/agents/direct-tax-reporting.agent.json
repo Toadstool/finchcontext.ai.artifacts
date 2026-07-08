@@ -20,6 +20,7 @@
       "name": "Offenlegung im Bundesanzeiger erzeugen (XBRL)",
       "skillId": "53d3cf30-f5ef-4af1-ab88-71bbbaaab224",
       "region": "germany",
+      "skillFile": "financial-statements/generate-bundesanzeiger-offenlegung-xbrl.md",
       "description": "Konvertieren Sie den Jahresabschluss eines Unternehmens in die Offenlegung als XBRL/XML nach der Taxonomie des Digitalen Finanzberichts (DiFin) — Bilanz, Gewinn- und Verlustrechnung und Anhang, Stammdaten und Geschäftsjahr, größenabhängige Erleichterungen — eingereicht zur Veröffentlichung über die Unternehmensregister-/Bundesanzeiger-Meldung (company-data filing seit 2022), mit durchgearbeitetem Beispiel"
     },
     {
@@ -28,6 +29,7 @@
       "name": "E-Bilanz (XBRL) nach § 5b EStG erzeugen",
       "skillId": "315eb26e-768f-4eff-8715-1c5c450f2af0",
       "region": "germany",
+      "skillFile": "financial-statements/generate-e-bilanz-xbrl.md",
       "description": "Wandeln Sie die steuerliche Bilanz und Gewinn- und Verlustrechnung in eine E-Bilanz im XBRL-Format nach der HGB-Kerntaxonomie um, übermittelt per ELSTER/ERiC — GCD-Stammdaten, Bilanz (Aktiva/Passiva), GuV, Überleitungsrechnung (bei Handelsbilanz), Befüllung aller Mussfelder (leere als NIL), geforderte Granularität und Davon-Positionen, Bilanzsumme-Abgleich und ERiC-Validierung, mit Beispiel"
     },
     {
@@ -36,6 +38,7 @@
       "name": "Build the German Insurance Tax Return (Versicherungsteuer-Anmeldung — ELSTER XML)",
       "skillId": "1f05c761-42d4-4747-8e5f-da89d606ba2e",
       "region": "germany",
+      "skillFile": "insurance/build-versicherungsteuer-anmeldung.md",
       "description": "Convert insurer premium data into the German Versicherungsteuer-Anmeldung as ELSTER XML (via ERiC to the BZSt) — 19% standard and reduced rates, exempt premiums, Feuerschutzsteuer interaction, self-assessed tax, and a worked example"
     },
     {
@@ -44,6 +47,7 @@
       "name": "Steueroptimierungsplan erstellen (JSON)",
       "skillId": "5f5bc7be-af63-4e63-a506-9d9157638be3",
       "region": "germany",
+      "skillFile": "tax-optimization/build-germany-tax-optimization-plan.md",
       "description": "Wandelt das Einkommens- und Vermögensprofil eines Steuerpflichtigen in einen priorisierten Steueroptimierungsplan (JSON) um — legale Hebel (Rürup, bAV, Spekulationsfrist, §35a) mit EStG-Fundstelle, geschätzter Ersparnis und Frist."
     },
     {
@@ -52,6 +56,7 @@
       "name": "Gewerbesteuererklärung als ELSTER-XML erzeugen",
       "skillId": "6983e98b-eb43-4b81-a86f-a70d4405dca0",
       "region": "germany",
+      "skillFile": "tax/build-gewerbesteuer-xml.md",
       "description": "Convert trade-income data into the German Gewerbesteuererklärung — §8 add-backs, §9 reductions, the 3.5% Messbetrag and trade tax at the municipal Hebesatz — for ELSTER"
     },
     {

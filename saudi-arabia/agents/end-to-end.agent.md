@@ -29,6 +29,9 @@ Collect the source data for the Saudi Arabia End-to-End Compliance cycle (PDFs, 
 
 Convert ordinary invoice data into a ZATCA FATOORAH Phase 2 (Integration) e-invoice — a UBL 2.1 / EN 16931-based XML (Standard or Simplified Tax Invoice) carrying the document UUID, ICV, previous-invoice hash (PIH), the cryptographic stamp and the TLV base64 QR code, with the 15-digit seller VAT number and 15% VAT, then cleared (B2B/B2G) or reported within 24 hours (B2C) through the ZATCA platform, with a worked example
 
+
+[View skill details →](/skills/saudi-arabia/einvoicing/build-zatca-fatoorah-xml.html)
+
 > **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
 
 ---
@@ -40,6 +43,9 @@ Convert ordinary invoice data into a ZATCA FATOORAH Phase 2 (Integration) e-invo
 **Skill ID:** `fe86606f-2aa7-4030-b122-0ca312fa06ac`
 
 Convert monthly payroll into the GOSI contribution figures (employee and employer rates on the contributory wage of basic plus housing within the floor/cap, including SANED unemployment insurance for Saudis and occupational hazards for non-Saudis) and the WPS wage file uploaded via Mudad with per-employee IBAN/bank records and a control total that matches the GOSI-registered wage, with a worked example
+
+
+[View skill details →](/skills/saudi-arabia/payroll/build-gosi-wps-mudad-file.html)
 
 > **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
 
@@ -53,6 +59,9 @@ Convert monthly payroll into the GOSI contribution figures (employee and employe
 
 Convert payments made by a Saudi-resident payer to non-resident beneficiaries into the withholding tax (WHT) return filed with ZATCA — classifying each payment by type and applying the statutory rate (royalties and related-party payments 15%, services/rent/dividends/loan charges 5%, management fees 20%), computing WHT on the gross amount with any double-tax-treaty reduction, and totalling the monthly tax to remit, with a worked example
 
+
+[View skill details →](/skills/saudi-arabia/tax/build-withholding-tax-return-zatca.html)
+
 > **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
 
 ---
@@ -65,6 +74,9 @@ Convert payments made by a Saudi-resident payer to non-resident beneficiaries in
 
 Convert audited financial-statement figures into the annual Zakat declaration filed with ZATCA for Saudi/GCC-owned entities — the net-worth (sources-of-funds) Zakat-base computation adding capital, reserves, retained earnings, long-term liabilities and adjusted profit, deducting qualifying fixed/long-term assets and investments, floored at adjusted net profit, charged at 2.5% (with the Gregorian-year uplift) and the foreign share split to 20% corporate income tax, with a worked example
 
+
+[View skill details →](/skills/saudi-arabia/tax/build-zakat-declaration.html)
+
 > **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
 
 ---
@@ -76,6 +88,9 @@ Convert audited financial-statement figures into the annual Zakat declaration fi
 **Skill ID:** `355c6499-8879-4578-b24a-4b5ed909d654`
 
 Convert a period's sales and purchase VAT figures into the ZATCA VAT return filed on the ZATCA portal (formerly GAZT) — standard-rated (15%), zero-rated domestic, exports, exempt and total boxes, imports and reverse charge on imported services, deductible input VAT with apportionment, adjustments and bad-debt relief, and the net VAT payable or refundable reconciled against pre-populated FATOORAH e-invoice and customs data, with a worked example
+
+
+[View skill details →](/skills/saudi-arabia/vat/build-zatca-vat-return.html)
 
 > **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
 

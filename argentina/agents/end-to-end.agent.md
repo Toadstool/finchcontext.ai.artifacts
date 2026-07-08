@@ -29,6 +29,9 @@ Collect the source data for the Argentina End-to-End Compliance cycle (PDFs, CSV
 
 Convert a sale into the factura electrónica via the ARCA (ex-AFIP) web service WSFEv1, obtaining the CAE (Código de Autorización Electrónico) — CUIT, tipo de comprobante A/B/C, punto de venta, IVA 21%/10.5%, and the CAE plus vencimiento returned
 
+
+[View skill details →](/skills/argentina/einvoicing/build-factura-electronica-cae.html)
+
 > **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
 
 ---
@@ -40,6 +43,9 @@ Convert a sale into the factura electrónica via the ARCA (ex-AFIP) web service 
 **Skill ID:** `fd2761b6-66b7-4429-80bb-3a24d21da4a1`
 
 Convert payroll into the Libro de Sueldos Digital import file submitted to ARCA — conceptos remunerativos and no remunerativos producing the F.1357 — the digital payroll book
+
+
+[View skill details →](/skills/argentina/payroll/build-libro-sueldos-digital.html)
 
 > **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
 
@@ -53,6 +59,9 @@ Convert payroll into the Libro de Sueldos Digital import file submitted to ARCA 
 
 Convert payroll into the F.931 / SICOSS declaración jurada de aportes y contribuciones de seguridad social via the SICOSS / Declaración en Línea — aportes (jubilación, obra social) and contribuciones patronales
 
+
+[View skill details →](/skills/argentina/social-security/build-f931-sicoss.html)
+
 > **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
 
 ---
@@ -65,6 +74,9 @@ Convert payroll into the F.931 / SICOSS declaración jurada de aportes y contrib
 
 Convert withholding data into the SIRE (Sistema Integral de Retenciones Electrónicas) file for ARCA — retenciones and percepciones of IVA and Ganancias and the resulting certificados
 
+
+[View skill details →](/skills/argentina/tax/build-sire-retenciones.html)
+
 > **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
 
 ---
@@ -76,6 +88,9 @@ Convert withholding data into the SIRE (Sistema Integral de Retenciones Electró
 **Skill ID:** `57b97b74-9928-4f13-82a8-e98750179539`
 
 Convert sales and purchase ledgers into the Libro IVA Digital import files for the ARCA portal — comprobantes emitidos and recibidos with alícuotas de IVA — the digital VAT books that replace the manual libros
+
+
+[View skill details →](/skills/argentina/vat/build-libro-iva-digital.html)
 
 > **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
 

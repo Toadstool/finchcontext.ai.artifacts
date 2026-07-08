@@ -20,6 +20,7 @@
       "name": "Build the DmfA Quarterly Social Security Declaration",
       "skillId": "1b9ee593-a76c-401b-aa41-12f93324cd17",
       "region": "belgium",
+      "skillFile": "social-security/build-dmfa-declaration.md",
       "description": "Convert quarterly payroll into the ONSS/RSZ DmfA XML — worker lines with remuneration and working-time codes, recomputed contributions and reductions, totals matching the ONSS invoice"
     },
     {
@@ -28,6 +29,7 @@
       "name": "Build Belcotax-on-Web 281 Fiches (281.10/281.50)",
       "skillId": "2ff2f21c-e172-4ccd-8b26-d7982f928640",
       "region": "belgium",
+      "skillFile": "payroll/build-belcotax-281-xml.md",
       "description": "Convert annual pay and fee data into the Belcotax-on-Web XML — 281.10 wage fiches reconciled to DmfA and précompte, 281.50 fee fiches per beneficiary with control totals"
     },
     {
@@ -36,6 +38,7 @@
       "name": "Build the NBB/CBSO Annual Accounts Filing",
       "skillId": "3c297636-0319-4e44-9a5f-6e12d655b0de",
       "region": "belgium",
+      "skillFile": "financial-statements/build-nbb-cbso-annual-accounts.md",
       "description": "Convert a trial balance into the NBB Central Balance Sheet Office annual accounts XBRL — rubriek mapping, balance and result controls, social balance tied to payroll"
     },
     {

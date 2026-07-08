@@ -9,7 +9,8 @@
       "skillStepCount": 4,
       "stepCount": 7,
       "file": "agents/indirect-tax.agent.json",
-      "doc": "agents/indirect-tax.agent.md"
+      "doc": "agents/indirect-tax.agent.md",
+      "fullDoc": "agents/indirect-tax.agent.full.md"
     }
   ]
 }

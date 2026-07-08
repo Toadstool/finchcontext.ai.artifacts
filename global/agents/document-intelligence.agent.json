@@ -20,6 +20,7 @@
       "name": "Build a Structured Document Summary (Layered, Cited)",
       "skillId": "7b012f38-0381-48d7-bbd4-ffb57f4b1636",
       "region": "global",
+      "skillFile": "document-intelligence/build-document-summary.md",
       "description": "Convert any business document into a layered, citation-anchored summary — one-line gist, abstract, key points with source refs, a facts register (parties, dates, amounts, obligations) and open questions"
     },
     {
@@ -28,6 +29,7 @@
       "name": "Build a Document Delta Summary (Two Versions)",
       "skillId": "4b4036ea-65a6-4d6f-af4c-f03424b42ce0",
       "region": "global",
+      "skillFile": "document-intelligence/build-document-delta-summary.md",
       "description": "Convert two versions of a document into a change log grouped by significance — substantive, clarifying, editorial — each change with both texts, anchors, and who it favours where stated"
     },
     {
@@ -36,6 +38,7 @@
       "name": "Build an Executive Summary (BLUF One-Pager)",
       "skillId": "92ce2078-f274-4331-a872-998299cb0db7",
       "region": "global",
+      "skillFile": "document-intelligence/build-executive-summary.md",
       "description": "Convert a long report and its decision context into a one-page BLUF executive summary — bottom line, 3–5 findings with so-whats, recommendations with owners, dated decision asks, and risks — every figure recomputed"
     },
     {
@@ -44,6 +47,7 @@
       "name": "Build a Board Briefing Pack Pre-Read",
       "skillId": "084a5ecc-402d-44e8-b8a9-852aad5707c0",
       "region": "global",
+      "skillFile": "document-intelligence/build-board-briefing-pack.md",
       "description": "Convert an agenda and its source documents into a board pre-read — one agenda-keyed brief per item marked decision vs information, each with a BLUF summary, the ask, and source anchors"
     },
     {
@@ -52,6 +56,7 @@
       "name": "Build a Contextual Document Review (Audience & Purpose Fit)",
       "skillId": "d060c69b-4601-4e89-a0db-c85566c0f60d",
       "region": "global",
+      "skillFile": "document-intelligence/build-contextual-document-review.md",
       "description": "Convert a draft plus a review context — the intended reader, purpose, and a legal/compliance/financial/plain-language lens with its rule set — into a structured review report with severity-ranked findings and a send/hold verdict"
     },
     {
@@ -60,6 +65,7 @@
       "name": "Build a Plain-Language Rewrite Plan",
       "skillId": "2147ae28-135b-42bb-8156-46bb15582bfb",
       "region": "global",
+      "skillFile": "document-intelligence/build-plain-language-rewrite-plan.md",
       "description": "Convert a document and its reader profile into a plain-language rewrite plan — jargon register with replacements, sentence and structure findings, readability metrics recomputed, and rewritten passages"
     },
     {
@@ -68,6 +74,7 @@
       "name": "Build a Decisions & Actions Register from Meeting Minutes",
       "skillId": "8689c67d-3022-42a7-9cd7-b61ae51fd446",
       "region": "global",
+      "skillFile": "document-intelligence/build-minutes-decisions-actions-register.md",
       "description": "Convert meeting minutes, notes or a transcript into a decisions-and-actions register — every decision with its mover and dissents, every action with owner, deadline and status, all anchored to the source"
     },
     {
@@ -76,6 +83,7 @@
       "name": "Build a Regulatory-Change Impact Brief",
       "skillId": "c46d6376-034d-40f1-bbe3-f573b211fcda",
       "region": "global",
+      "skillFile": "document-intelligence/build-regulatory-change-impact-brief.md",
       "description": "Convert a new rule, act or amendment (Federal Register, EUR-Lex, UK SI, or any gazette text) into an impact brief — applicability test, obligations table with effective and compliance dates, and an affected-policy map"
     },
     {

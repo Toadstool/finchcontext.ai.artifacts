@@ -20,6 +20,7 @@
       "name": "FOIA Request Guide",
       "skillId": "de157ca7-1e77-42c1-a887-fa68d4b60b4d",
       "region": "us",
+      "skillFile": "foia/foia-request-guide.md",
       "description": "Filing and managing federal FOIA requests — agency identification, request drafting, fee waivers, exemptions, appeals, and litigation under 5 U.S.C. § 552"
     },
     {
@@ -28,6 +29,7 @@
       "name": "Build a US State-Privacy Consumer-Rights Request Log",
       "skillId": "8ca37221-1b40-43cb-8c4a-89db82ff606c",
       "region": "us",
+      "skillFile": "data-protection/build-consumer-rights-request-log.md",
       "description": "Convert consumer privacy requests into a multi-state rights-request log — request type (access/delete/correct/opt-out/appeal), governing statute and deadline, verification, exemptions and response, and a worked example"
     },
     {
@@ -36,6 +38,7 @@
       "name": "Build a Regulatory RFI / Request Response Tracker",
       "skillId": "edd9687f-e8b3-4aea-ab20-77ecebb04dd6",
       "region": "us",
+      "skillFile": "legal-disputes/build-rfi-response-tracker.md",
       "description": "Convert a regulator's information requests into a response tracker — request item, owner, due date, status, responsive documents, objections and production reference, and a worked example"
     },
     {
@@ -44,6 +47,7 @@
       "name": "Build a Subpoena / Third-Party Request Response Index",
       "skillId": "1b3edcb7-1e24-4a8a-9de3-086c1f1ec1df",
       "region": "us",
+      "skillFile": "legal-disputes/build-subpoena-response-index.md",
       "description": "Convert a subpoena's document categories into a response index — category, scope/objection, search performed, responsive set, privilege withholds and production reference, and a worked example"
     },
     {
