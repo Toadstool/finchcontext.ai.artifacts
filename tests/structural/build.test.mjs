@@ -443,7 +443,7 @@ describe("category hub links & breadcrumb structured data", () => {
     let linked = 0;
     for (const s of allSkills()) {
       const html = readFileSync(pageFor(s), "utf8");
-      const m = html.match(/\/ai-agents-skills\/[a-z-]+/);
+      const m = html.match(/\/ai-skills\/[a-z-]+/);
       if (!m) continue; // unmapped folder slug → no hub, nothing to assert
       linked += 1;
       const hub = `${SITE}${m[0]}`;
@@ -467,7 +467,9 @@ describe("category hub links & breadcrumb structured data", () => {
     const offenders = [];
     for (const a of allAgents()) {
       const html = readFileSync(join(out, a.htmlPath), "utf8");
-      if (html.includes("/ai-agents-skills/"))
+      // Category hubs are /ai-skills/<slug> and /ai-agents/<slug>; an agent page
+      // links to neither (an agent spans several categories).
+      if (html.includes("/ai-skills/") || html.includes("/ai-agents/"))
         offenders.push(`${a.htmlPath}: unexpected category-hub link (agents span categories)`);
       const bc = nodeOf(html, "BreadcrumbList");
       if (!bc) { offenders.push(`${a.htmlPath}: no BreadcrumbList`); continue; }
