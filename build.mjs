@@ -966,6 +966,44 @@ for (const group of groups) {
   sitemapUrls.push({ loc: `${BASE}/${group.region}/`, priority: "0.65" });
 }
 
+// Combined, all-regions index of every skill and every agent, each item tagged
+// with its region. The web app fetches these two files once to build the
+// category-first browser (a category page lists all skills/agents for a
+// category across every region, with region as an optional filter) instead of
+// fetching one manifest per region. Kept lean: only the fields the web UI reads.
+const allSkills = groups.flatMap((g) =>
+  g.skills.map((s) => ({
+    uuid: s.uuid,
+    name: s.name,
+    description: s.description,
+    tags: s.tags || [],
+    file: s.file,
+    region: g.region,
+  }))
+);
+const allAgents = groups.flatMap((g) =>
+  g.agents.map((a) => ({
+    uuid: a.uuid,
+    process: a.process,
+    name: a.name,
+    description: a.description,
+    skillStepCount: a.skillStepCount,
+    stepCount: a.stepCount,
+    categorySlugs: a.categorySlugs || [],
+    file: a.file,
+    doc: a.doc,
+    region: g.region,
+  }))
+);
+writeFileSync(
+  join(OUT, "skills.json"),
+  JSON.stringify({ count: allSkills.length, skills: allSkills }, null, 2) + "\n"
+);
+writeFileSync(
+  join(OUT, "agents.json"),
+  JSON.stringify({ count: allAgents.length, agents: allAgents }, null, 2) + "\n"
+);
+
 writeFileSync(join(OUT, "index.html"), indexTemplate(groups));
 writeFileSync(join(OUT, "sitemap.xml"), sitemapXml(sitemapUrls));
 writeFileSync(join(OUT, "llms.txt"), llmsTxt(groups));

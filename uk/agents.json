@@ -8,6 +8,12 @@
       "description": "Complex, multi-step Indirect Tax & E-Invoicing process for United Kingdom: the recurring indirect-tax cycle — issue/convert structured e-invoices, build the VAT/sales-tax return and control statements, and file the related customs / trade-statistics declarations. Orchestrates 6 skills end to end with intake, cross-filing reconciliation and submission gates.",
       "skillStepCount": 6,
       "stepCount": 9,
+      "categorySlugs": [
+        "customs",
+        "intrastat",
+        "mtd",
+        "vat"
+      ],
       "file": "agents/indirect-tax.agent.json",
       "doc": "agents/indirect-tax.agent.md",
       "fullDoc": "agents/indirect-tax.agent.full.md"
@@ -19,6 +25,10 @@
       "description": "Complex, multi-step Payroll & Workforce Compliance process for United Kingdom: the pay-cycle close — payroll tax returns, social-security / pension contributions and year-end wage statements. Orchestrates 4 skills end to end with intake, cross-filing reconciliation and submission gates.",
       "skillStepCount": 4,
       "stepCount": 7,
+      "categorySlugs": [
+        "paye-rti",
+        "pensions"
+      ],
       "file": "agents/payroll-workforce.agent.json",
       "doc": "agents/payroll-workforce.agent.md",
       "fullDoc": "agents/payroll-workforce.agent.full.md"
@@ -30,6 +40,13 @@
       "description": "Complex, multi-step Corporate Tax & Statutory Reporting process for United Kingdom: the annual close — corporate/income-tax returns and withholding, plus statutory financial statements, disclosures and statistics filings. Orchestrates 7 skills end to end with intake, cross-filing reconciliation and submission gates.",
       "skillStepCount": 7,
       "stepCount": 10,
+      "categorySlugs": [
+        "cis",
+        "companies-house",
+        "corporation-tax",
+        "insurance",
+        "trusts"
+      ],
       "file": "agents/direct-tax-reporting.agent.json",
       "doc": "agents/direct-tax-reporting.agent.md",
       "fullDoc": "agents/direct-tax-reporting.agent.full.md"
@@ -41,6 +58,11 @@
       "description": "Complex, multi-step Risk, Compliance & Legal process for United Kingdom: the risk & integrity workflow — AML/sanctions and regulatory reporting, beneficial-ownership and information-exchange filings, and legal / e-discovery production. Orchestrates 6 skills end to end with intake, cross-filing reconciliation and submission gates.",
       "skillStepCount": 6,
       "stepCount": 9,
+      "categorySlugs": [
+        "data-protection",
+        "legal-ediscovery",
+        "regulatory"
+      ],
       "file": "agents/risk-compliance-legal.agent.json",
       "doc": "agents/risk-compliance-legal.agent.md",
       "fullDoc": "agents/risk-compliance-legal.agent.full.md"
@@ -52,6 +74,11 @@
       "description": "Complex, multi-step Annual Statutory Close process for United Kingdom: the UK year-end close — PAYE year-end (final FPS, EPS) and P11D benefits, the iXBRL statutory accounts, the CT600 corporation-tax return built from those accounts, and the Companies House accounts and confirmation statement, all reconciled to one set of figures. Orchestrates 6 skills end to end with intake, cross-filing reconciliation and submission gates.",
       "skillStepCount": 6,
       "stepCount": 9,
+      "categorySlugs": [
+        "companies-house",
+        "corporation-tax",
+        "paye-rti"
+      ],
       "file": "agents/annual-statutory-close.agent.json",
       "doc": "agents/annual-statutory-close.agent.md",
       "fullDoc": "agents/annual-statutory-close.agent.full.md"

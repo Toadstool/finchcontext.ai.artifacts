@@ -803,6 +803,14 @@ for (const region of regions) {
     writeFileSync(join(ROOT, region, jsonFile), JSON.stringify(agent, null, 2) + "\n");
     writeFileSync(join(ROOT, region, mdFile), agentMarkdown(agent, proc) + "\n");
     writeFileSync(join(ROOT, region, fullMdFile), agentFullMarkdown(agent, proc, skillBodies) + "\n");
+    // The folder slugs of the agent's skill steps (first path segment of each
+    // skill's `file`, e.g. "vat/…md" → "vat"). The web app maps these to its
+    // top-level categories (categories.js) so a category page can list every
+    // agent that touches that category — an agent chains skills across several
+    // categories, so this is a multi-valued signal, not a single "process".
+    const categorySlugs = [
+      ...new Set(skills.map((s) => (s.file || "").split("/")[0]).filter(Boolean)),
+    ].sort();
     regionManifest.agents.push({
       uuid: agent.uuid,
       process: proc.key,
@@ -810,6 +818,7 @@ for (const region of regions) {
       description: agent.description,
       skillStepCount: agent.skillStepCount,
       stepCount: agent.steps.length,
+      categorySlugs,
       file: jsonFile,
       doc: mdFile,
       fullDoc: fullMdFile,

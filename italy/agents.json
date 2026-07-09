@@ -8,6 +8,10 @@
       "description": "Complex, multi-step Indirect Tax & E-Invoicing process for Italy: the recurring indirect-tax cycle — issue/convert structured e-invoices, build the VAT/sales-tax return and control statements, and file the related customs / trade-statistics declarations. Orchestrates 4 skills end to end with intake, cross-filing reconciliation and submission gates.",
       "skillStepCount": 4,
       "stepCount": 7,
+      "categorySlugs": [
+        "einvoicing",
+        "vat"
+      ],
       "file": "agents/indirect-tax.agent.json",
       "doc": "agents/indirect-tax.agent.md",
       "fullDoc": "agents/indirect-tax.agent.full.md"
@@ -19,6 +23,12 @@
       "description": "Complex, multi-step Corporate Tax & Statutory Reporting process for Italy: the annual close — corporate/income-tax returns and withholding, plus statutory financial statements, disclosures and statistics filings. Orchestrates 5 skills end to end with intake, cross-filing reconciliation and submission gates.",
       "skillStepCount": 5,
       "stepCount": 8,
+      "categorySlugs": [
+        "financial-statements",
+        "financial-tax",
+        "tax",
+        "tax-optimization"
+      ],
       "file": "agents/direct-tax-reporting.agent.json",
       "doc": "agents/direct-tax-reporting.agent.md",
       "fullDoc": "agents/direct-tax-reporting.agent.full.md"
@@ -30,6 +40,11 @@
       "description": "Complex, multi-step Annual Statutory Close process for Italy: the Italian year-end close — the Certificazione Unica certifications, the Modello 770 reconciliation of every ritenuta to its F24 payment, and the bilancio XBRL filed at the Registro delle Imprese, all tied to one set of payroll and ledger figures. Orchestrates 4 skills end to end with intake, cross-filing reconciliation and submission gates.",
       "skillStepCount": 4,
       "stepCount": 7,
+      "categorySlugs": [
+        "financial-statements",
+        "payroll",
+        "tax"
+      ],
       "file": "agents/annual-statutory-close.agent.json",
       "doc": "agents/annual-statutory-close.agent.md",
       "fullDoc": "agents/annual-statutory-close.agent.full.md"

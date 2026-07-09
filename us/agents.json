@@ -8,6 +8,10 @@
       "description": "Complex, multi-step Indirect Tax & E-Invoicing process for United States: the recurring indirect-tax cycle — issue/convert structured e-invoices, build the VAT/sales-tax return and control statements, and file the related customs / trade-statistics declarations. Orchestrates 4 skills end to end with intake, cross-filing reconciliation and submission gates.",
       "skillStepCount": 4,
       "stepCount": 7,
+      "categorySlugs": [
+        "customs",
+        "sales-tax"
+      ],
       "file": "agents/indirect-tax.agent.json",
       "doc": "agents/indirect-tax.agent.md",
       "fullDoc": "agents/indirect-tax.agent.full.md"
@@ -19,6 +23,11 @@
       "description": "Complex, multi-step Payroll & Workforce Compliance process for United States: the pay-cycle close — payroll tax returns, social-security / pension contributions and year-end wage statements. Orchestrates 12 skills end to end with intake, cross-filing reconciliation and submission gates.",
       "skillStepCount": 12,
       "stepCount": 15,
+      "categorySlugs": [
+        "employee-benefits",
+        "employment-tax",
+        "payroll"
+      ],
       "file": "agents/payroll-workforce.agent.json",
       "doc": "agents/payroll-workforce.agent.md",
       "fullDoc": "agents/payroll-workforce.agent.full.md"
@@ -30,6 +39,10 @@
       "description": "Complex, multi-step Audit & Assurance process for United States: the audit & assurance cycle — produce the tax authority's standard audit files (SAF-T / FEC / e-audit data exports) and the statutory-audit support artifacts (PBC request lists, lead schedules, external confirmations, sampling plans and journal-entry testing), each reconciled back to the books. Orchestrates 4 skills end to end with intake, cross-filing reconciliation and submission gates.",
       "skillStepCount": 4,
       "stepCount": 7,
+      "categorySlugs": [
+        "audit-support",
+        "tax-audit"
+      ],
       "file": "agents/audit.agent.json",
       "doc": "agents/audit.agent.md",
       "fullDoc": "agents/audit.agent.full.md"
@@ -41,6 +54,9 @@
       "description": "Complex, multi-step Healthcare Data Exchange process for United States: healthcare transaction processing — claims, eligibility, prescriptions and enrolment in the market's mandated formats. Orchestrates 10 skills end to end with intake, cross-filing reconciliation and submission gates.",
       "skillStepCount": 10,
       "stepCount": 13,
+      "categorySlugs": [
+        "healthcare-edi"
+      ],
       "file": "agents/healthcare.agent.json",
       "doc": "agents/healthcare.agent.md",
       "fullDoc": "agents/healthcare.agent.full.md"
@@ -52,6 +68,10 @@
       "description": "Complex, multi-step Payments & Treasury process for United States: treasury disbursement — building bank-ready payment and collection files in the market's clearing formats. Orchestrates 4 skills end to end with intake, cross-filing reconciliation and submission gates.",
       "skillStepCount": 4,
       "stepCount": 7,
+      "categorySlugs": [
+        "banking",
+        "payments"
+      ],
       "file": "agents/payments-treasury.agent.json",
       "doc": "agents/payments-treasury.agent.md",
       "fullDoc": "agents/payments-treasury.agent.full.md"
@@ -63,6 +83,10 @@
       "description": "Complex, multi-step Federal Business Income Tax process for United States: the annual entity-return cycle — partnership, corporate and exempt-organization e-files (1065, 1120, 1120-S, 990) built from the books, K-1 data extraction on the investor side, and the Delaware franchise report that closes the entity's annual state duty. Orchestrates 6 skills end to end with intake, cross-filing reconciliation and submission gates.",
       "skillStepCount": 6,
       "stepCount": 9,
+      "categorySlugs": [
+        "business-tax",
+        "exempt-orgs"
+      ],
       "file": "agents/federal-business-income-tax.agent.json",
       "doc": "agents/federal-business-income-tax.agent.md",
       "fullDoc": "agents/federal-business-income-tax.agent.full.md"
@@ -74,6 +98,9 @@
       "description": "Complex, multi-step Information Returns & Withholding process for United States: the January information-return run — W-9/W-8 payee validation up front, then 1099 and 1042-S e-files, state CF/SF, corrections, bulk TIN matching and IRIS TCC onboarding, all reconciled to the ledger's vendor and payment totals. Orchestrates 9 skills end to end with intake, cross-filing reconciliation and submission gates.",
       "skillStepCount": 9,
       "stepCount": 12,
+      "categorySlugs": [
+        "information-returns"
+      ],
       "file": "agents/information-returns-withholding.agent.json",
       "doc": "agents/information-returns-withholding.agent.md",
       "fullDoc": "agents/information-returns-withholding.agent.full.md"
@@ -85,6 +112,10 @@
       "description": "Complex, multi-step Statutory & Securities Reporting process for United States: the regulated-filer reporting cycle — NAIC statutory annual statement, ACORD P&C data message, SEC EDGAR inline XBRL, the high-frequency EDGAR XML filings (Section 16 ownership forms, 13F holdings, Form D offering notices), and the item-keyed brief of the filing once made. Orchestrates 7 skills end to end with intake, cross-filing reconciliation and submission gates.",
       "skillStepCount": 7,
       "stepCount": 10,
+      "categorySlugs": [
+        "insurance",
+        "sec"
+      ],
       "file": "agents/statutory-securities-reporting.agent.json",
       "doc": "agents/statutory-securities-reporting.agent.md",
       "fullDoc": "agents/statutory-securities-reporting.agent.full.md"
@@ -96,6 +127,13 @@
       "description": "Complex, multi-step Risk & Compliance process for United States: the financial-crime & regulatory watch — sanctions screening, the full BSA filing set (SAR, CTR, 8300, FBAR, beneficial ownership), FATCA information reporting, prudential call reports and the annual unclaimed-property (escheat) cycle from due diligence to the NAUPA II report. Orchestrates 10 skills end to end with intake, cross-filing reconciliation and submission gates.",
       "skillStepCount": 10,
       "stepCount": 13,
+      "categorySlugs": [
+        "escheat",
+        "fatca",
+        "fincen",
+        "regulatory",
+        "sanctions"
+      ],
       "file": "agents/risk-compliance.agent.json",
       "doc": "agents/risk-compliance.agent.md",
       "fullDoc": "agents/risk-compliance.agent.full.md"
@@ -107,6 +145,10 @@
       "description": "Complex, multi-step Legal E-Discovery — Preservation & Collection process for United States: the duty-to-preserve phase — issue and track the litigation hold, map custodian ESI sources, set the FRCP 26(f) protocol and run early data assessment before collection. Orchestrates 6 skills end to end with intake, cross-filing reconciliation and submission gates.",
       "skillStepCount": 6,
       "stepCount": 9,
+      "categorySlugs": [
+        "legal-disputes",
+        "legal-ediscovery"
+      ],
       "file": "agents/legal-ediscovery-preservation.agent.json",
       "doc": "agents/legal-ediscovery-preservation.agent.md",
       "fullDoc": "agents/legal-ediscovery-preservation.agent.full.md"
@@ -118,6 +160,9 @@
       "description": "Complex, multi-step Legal Document Review & Privilege process for United States: the review phase — coding protocol, PII/PHI and cross-border privacy screening, redaction instructions and the privilege log. Orchestrates 5 skills end to end with intake, cross-filing reconciliation and submission gates.",
       "skillStepCount": 5,
       "stepCount": 8,
+      "categorySlugs": [
+        "legal-ediscovery"
+      ],
       "file": "agents/legal-review-privilege.agent.json",
       "doc": "agents/legal-review-privilege.agent.md",
       "fullDoc": "agents/legal-review-privilege.agent.full.md"
@@ -129,6 +174,9 @@
       "description": "Complex, multi-step Legal E-Discovery — Production & Delivery process for United States: the production phase — Bates numbering, TAR validation, production QC, the transmittal letter and the EDRM / Concordance-Relativity load files. Orchestrates 6 skills end to end with intake, cross-filing reconciliation and submission gates.",
       "skillStepCount": 6,
       "stepCount": 9,
+      "categorySlugs": [
+        "legal-ediscovery"
+      ],
       "file": "agents/legal-ediscovery-production.agent.json",
       "doc": "agents/legal-ediscovery-production.agent.md",
       "fullDoc": "agents/legal-ediscovery-production.agent.full.md"
@@ -140,6 +188,9 @@
       "description": "Complex, multi-step Internal Investigations & Regulatory Response process for United States: the investigation workflow — scoping memo, chronology, Upjohn interview memos, and second-request / subpoena response tracking. Orchestrates 5 skills end to end with intake, cross-filing reconciliation and submission gates.",
       "skillStepCount": 5,
       "stepCount": 8,
+      "categorySlugs": [
+        "legal-disputes"
+      ],
       "file": "agents/legal-investigations.agent.json",
       "doc": "agents/legal-investigations.agent.md",
       "fullDoc": "agents/legal-investigations.agent.full.md"
@@ -151,6 +202,9 @@
       "description": "Complex, multi-step Contracts & M&A process for United States: the transactional workflow — contract abstraction and playbook review, obligation tracking, and M&A due-diligence index and disclosure schedules. Orchestrates 5 skills end to end with intake, cross-filing reconciliation and submission gates.",
       "skillStepCount": 5,
       "stepCount": 8,
+      "categorySlugs": [
+        "legal-corporate"
+      ],
       "file": "agents/legal-contracts-ma.agent.json",
       "doc": "agents/legal-contracts-ma.agent.md",
       "fullDoc": "agents/legal-contracts-ma.agent.full.md"
@@ -162,6 +216,11 @@
       "description": "Complex, multi-step Legal Operations, Billing & Spend process for United States: the legal-ops workflow — matter intake and conflicts triage, status reporting, LEDES e-billing, OCG exception review, UTBMS budgeting and spend analytics. Orchestrates 6 skills end to end with intake, cross-filing reconciliation and submission gates.",
       "skillStepCount": 6,
       "stepCount": 9,
+      "categorySlugs": [
+        "legal-billing",
+        "legal-ediscovery",
+        "legal-ops"
+      ],
       "file": "agents/legal-operations.agent.json",
       "doc": "agents/legal-operations.agent.md",
       "fullDoc": "agents/legal-operations.agent.full.md"
@@ -173,6 +232,11 @@
       "description": "Complex, multi-step Information Requests & Disclosure process for United States: the records & privacy-request workflow — FOIA requests, state-privacy consumer-rights logging, and regulatory RFI / subpoena response tracking. Orchestrates 4 skills end to end with intake, cross-filing reconciliation and submission gates.",
       "skillStepCount": 4,
       "stepCount": 7,
+      "categorySlugs": [
+        "data-protection",
+        "foia",
+        "legal-disputes"
+      ],
       "file": "agents/legal-info-requests.agent.json",
       "doc": "agents/legal-info-requests.agent.md",
       "fullDoc": "agents/legal-info-requests.agent.full.md"
@@ -184,6 +248,9 @@
       "description": "Complex, multi-step Litigation Support & Case Summaries process for United States: the live-matter record workflow — page:line deposition summaries, structured court-filing and opinion summaries with counsel-confirmed deadline registers, and the master chronology they feed. Orchestrates 3 skills end to end with intake, cross-filing reconciliation and submission gates.",
       "skillStepCount": 3,
       "stepCount": 6,
+      "categorySlugs": [
+        "legal-disputes"
+      ],
       "file": "agents/litigation-support.agent.json",
       "doc": "agents/litigation-support.agent.md",
       "fullDoc": "agents/litigation-support.agent.full.md"

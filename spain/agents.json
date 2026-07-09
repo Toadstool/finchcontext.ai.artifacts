@@ -8,6 +8,10 @@
       "description": "Complex, multi-step Indirect Tax & E-Invoicing process for Spain: the recurring indirect-tax cycle — issue/convert structured e-invoices, build the VAT/sales-tax return and control statements, and file the related customs / trade-statistics declarations. Orchestrates 7 skills end to end with intake, cross-filing reconciliation and submission gates.",
       "skillStepCount": 7,
       "stepCount": 10,
+      "categorySlugs": [
+        "einvoicing",
+        "vat"
+      ],
       "file": "agents/indirect-tax.agent.json",
       "doc": "agents/indirect-tax.agent.md",
       "fullDoc": "agents/indirect-tax.agent.full.md"
@@ -19,6 +23,12 @@
       "description": "Complex, multi-step Corporate Tax & Statutory Reporting process for Spain: the annual close — corporate/income-tax returns and withholding, plus statutory financial statements, disclosures and statistics filings. Orchestrates 5 skills end to end with intake, cross-filing reconciliation and submission gates.",
       "skillStepCount": 5,
       "stepCount": 8,
+      "categorySlugs": [
+        "corporate-tax",
+        "financial-statements",
+        "tax",
+        "tax-optimization"
+      ],
       "file": "agents/direct-tax-reporting.agent.json",
       "doc": "agents/direct-tax-reporting.agent.md",
       "fullDoc": "agents/direct-tax-reporting.agent.full.md"
@@ -30,6 +40,11 @@
       "description": "Complex, multi-step Annual Statutory Close process for Spain: the Spanish year-end close — the Modelo 190 annual withholding summary reconciled to the four Modelo 111 quarters, the cuentas anuales XBRL, and the Modelo 200 corporate-tax return built from the same accounts. Orchestrates 4 skills end to end with intake, cross-filing reconciliation and submission gates.",
       "skillStepCount": 4,
       "stepCount": 7,
+      "categorySlugs": [
+        "corporate-tax",
+        "financial-statements",
+        "tax"
+      ],
       "file": "agents/annual-statutory-close.agent.json",
       "doc": "agents/annual-statutory-close.agent.md",
       "fullDoc": "agents/annual-statutory-close.agent.full.md"
