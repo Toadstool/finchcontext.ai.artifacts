@@ -1,0 +1,75 @@
+{
+  "schemaVersion": 1,
+  "generatedBy": "FinchContext Regional Agent Builder",
+  "uuid": "c8bd3a6c-79a0-5c8d-bbb0-2d5dcef38bb8",
+  "region": "universal",
+  "process": "document-drafting",
+  "name": "Universal Contract & Deal Documentation Agent",
+  "description": "Complex, multi-step Contract & Deal Documentation process for Universal: the commercial deal-papering set — the mutual NDA that opens discussions, the non-binding term sheet that records the agreed commercials, the master services agreement that binds the framework, the statement of work that orders the specific engagement, and the board resolution that authorizes the officers to execute them, all sharing one Deal Facts register so parties, dates, governing law and consideration tie out and every fee total is recomputed across the set. Orchestrates 5 skills end to end with intake, cross-filing reconciliation and submission gates.",
+  "skillStepCount": 5,
+  "steps": [
+    {
+      "order": 1,
+      "type": "custom",
+      "title": "Intake & scope",
+      "instruction": "Collect the source data for the Universal Contract & Deal Documentation cycle (PDFs, CSVs, ledger/payroll exports, JSON). Confirm the legal entity, identifiers (tax / registration numbers) and the period in scope, then confirm which of these outputs are required this cycle: Draft a Mutual Non-Disclosure Agreement (NDA); Draft a Term Sheet / Letter of Intent (LOI); Draft a Master Services Agreement (MSA); Draft a Statement of Work (SOW); Draft a Board Resolution / Written Consent."
+    },
+    {
+      "order": 2,
+      "type": "skill",
+      "name": "Draft a Mutual Non-Disclosure Agreement (NDA)",
+      "skillId": "7eb4d320-7f25-43e3-afb6-aa75f8657c8a",
+      "region": "universal",
+      "skillFile": "document-drafting/draft-nda.md",
+      "description": "Convert deal facts (parties, purpose, confidentiality terms) into a ready-to-review mutual NDA — recitals, confidentiality obligation, standard carve-outs, term and survival, and boilerplate, with ask-don't-guess on every party name, date and governing law"
+    },
+    {
+      "order": 3,
+      "type": "skill",
+      "name": "Draft a Term Sheet / Letter of Intent (LOI)",
+      "skillId": "3ff66572-ff2f-4e34-bc7d-2be2175b63aa",
+      "region": "universal",
+      "skillFile": "document-drafting/draft-term-sheet.md",
+      "description": "Convert agreed commercial terms into a ready-to-review non-binding term sheet — transaction structure, consideration build-up with the total recomputed, conditions, exclusivity, and an explicit binding-vs-non-binding section"
+    },
+    {
+      "order": 4,
+      "type": "skill",
+      "name": "Draft a Master Services Agreement (MSA)",
+      "skillId": "068ce5c8-8167-4c10-8c47-f4eefdf4b5e7",
+      "region": "universal",
+      "skillFile": "document-drafting/draft-services-agreement.md",
+      "description": "Convert services deal terms into a ready-to-review MSA framework — SOW mechanics, fees, IP ownership, warranties, a determinable liability cap with explicit carve-outs, indemnities, and term/termination, with risk terms asked-for never guessed"
+    },
+    {
+      "order": 5,
+      "type": "skill",
+      "name": "Draft a Statement of Work (SOW)",
+      "skillId": "ad8c9cb7-d78a-4857-bead-426685b103b9",
+      "region": "universal",
+      "skillFile": "document-drafting/draft-statement-of-work.md",
+      "description": "Convert a scope brief into a ready-to-review SOW under an MSA — deliverables with acceptance criteria, milestone schedule, and a fee schedule whose total is recomputed from its milestones, plus assumptions, dependencies and change control"
+    },
+    {
+      "order": 6,
+      "type": "skill",
+      "name": "Draft a Board Resolution / Written Consent",
+      "skillId": "28dcda6e-3446-40dc-97b8-28f3dc77a814",
+      "region": "universal",
+      "skillFile": "document-drafting/draft-board-resolution.md",
+      "description": "Convert a corporate-action request into a ready-to-review board resolution or unanimous written consent — recitals, resolved clauses approving the action and authorizing named officers to execute the documents, with figures and document titles matched to the transaction papers"
+    },
+    {
+      "order": 7,
+      "type": "custom",
+      "title": "Cross-filing reconciliation",
+      "instruction": "Reconcile shared figures and identifiers across every output produced above so the Contract & Deal Documentation filings agree with one another (e.g. invoice totals vs. the VAT return, gross pay vs. social-security bases, ledger vs. statutory accounts). Recompute every derived total — never trust a printed figure. Surface any discrepancy to the user before continuing."
+    },
+    {
+      "order": 8,
+      "type": "custom",
+      "title": "Validate & submit",
+      "instruction": "Run each output through its skill's own validation checklist. For each filing, state the submission channel and statutory deadline, list the pre-submission checks the user must perform in the official portal, and confirm with the user before they file."
+    }
+  ]
+}

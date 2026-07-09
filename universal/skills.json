@@ -432,6 +432,86 @@
         "build"
       ],
       "file": "document-intelligence/build-regulatory-change-impact-brief.md"
+    },
+    {
+      "uuid": "7eb4d320-7f25-43e3-afb6-aa75f8657c8a",
+      "name": "Draft a Mutual Non-Disclosure Agreement (NDA)",
+      "description": "Convert deal facts (parties, purpose, confidentiality terms) into a ready-to-review mutual NDA — recitals, confidentiality obligation, standard carve-outs, term and survival, and boilerplate, with ask-don't-guess on every party name, date and governing law",
+      "tags": [
+        "document-drafting",
+        "nda",
+        "non-disclosure",
+        "contract",
+        "confidentiality",
+        "legal",
+        "global",
+        "draft"
+      ],
+      "file": "document-drafting/draft-nda.md"
+    },
+    {
+      "uuid": "3ff66572-ff2f-4e34-bc7d-2be2175b63aa",
+      "name": "Draft a Term Sheet / Letter of Intent (LOI)",
+      "description": "Convert agreed commercial terms into a ready-to-review non-binding term sheet — transaction structure, consideration build-up with the total recomputed, conditions, exclusivity, and an explicit binding-vs-non-binding section",
+      "tags": [
+        "document-drafting",
+        "term-sheet",
+        "letter-of-intent",
+        "loi",
+        "contract",
+        "legal",
+        "global",
+        "draft"
+      ],
+      "file": "document-drafting/draft-term-sheet.md"
+    },
+    {
+      "uuid": "068ce5c8-8167-4c10-8c47-f4eefdf4b5e7",
+      "name": "Draft a Master Services Agreement (MSA)",
+      "description": "Convert services deal terms into a ready-to-review MSA framework — SOW mechanics, fees, IP ownership, warranties, a determinable liability cap with explicit carve-outs, indemnities, and term/termination, with risk terms asked-for never guessed",
+      "tags": [
+        "document-drafting",
+        "msa",
+        "services-agreement",
+        "contract",
+        "liability-cap",
+        "legal",
+        "global",
+        "draft"
+      ],
+      "file": "document-drafting/draft-services-agreement.md"
+    },
+    {
+      "uuid": "ad8c9cb7-d78a-4857-bead-426685b103b9",
+      "name": "Draft a Statement of Work (SOW)",
+      "description": "Convert a scope brief into a ready-to-review SOW under an MSA — deliverables with acceptance criteria, milestone schedule, and a fee schedule whose total is recomputed from its milestones, plus assumptions, dependencies and change control",
+      "tags": [
+        "document-drafting",
+        "sow",
+        "statement-of-work",
+        "scope",
+        "deliverables",
+        "legal",
+        "global",
+        "draft"
+      ],
+      "file": "document-drafting/draft-statement-of-work.md"
+    },
+    {
+      "uuid": "28dcda6e-3446-40dc-97b8-28f3dc77a814",
+      "name": "Draft a Board Resolution / Written Consent",
+      "description": "Convert a corporate-action request into a ready-to-review board resolution or unanimous written consent — recitals, resolved clauses approving the action and authorizing named officers to execute the documents, with figures and document titles matched to the transaction papers",
+      "tags": [
+        "document-drafting",
+        "board-resolution",
+        "written-consent",
+        "corporate-governance",
+        "authorization",
+        "legal",
+        "global",
+        "draft"
+      ],
+      "file": "document-drafting/draft-board-resolution.md"
     }
   ]
 }

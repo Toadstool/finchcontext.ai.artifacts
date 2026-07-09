@@ -83,6 +83,7 @@ const SLUG_DOMAIN = {
   "legal-ediscovery": "legal", "legal-arbitration": "legal", foia: "legal",
   "legal-billing": "legal", "legal-corporate": "legal", "legal-disputes": "legal",
   "legal-ops": "legal", "data-protection": "legal", "document-intelligence": "legal",
+  "document-drafting": "legal",
   payments: "payments", banking: "payments",
 };
 
@@ -582,6 +583,32 @@ const REGION_OVERRIDES = {
           "document-intelligence/build-plain-language-rewrite-plan.md",
           "document-intelligence/build-minutes-decisions-actions-register.md",
           "document-intelligence/build-regulatory-change-impact-brief.md",
+        ],
+      },
+      {
+        // Document *drafting* — the inverse of document-intelligence: the
+        // commercial-deal papering set a legal-ops / GC / founder produces in
+        // one sitting. Its reason to be an agent is the shared Deal Facts
+        // register (deal-doc v1): parties, effective date, governing law,
+        // consideration and document titles must tie out — character-for-
+        // character — across the NDA, term sheet, MSA, SOW and the board
+        // resolution that authorizes them, with every fee total recomputed.
+        key: "document-drafting",
+        title: "Contract & Deal Documentation",
+        blurb:
+          "the commercial deal-papering set — the mutual NDA that opens " +
+          "discussions, the non-binding term sheet that records the agreed " +
+          "commercials, the master services agreement that binds the framework, " +
+          "the statement of work that orders the specific engagement, and the " +
+          "board resolution that authorizes the officers to execute them, all " +
+          "sharing one Deal Facts register so parties, dates, governing law and " +
+          "consideration tie out and every fee total is recomputed across the set",
+        files: [
+          "document-drafting/draft-nda.md",
+          "document-drafting/draft-term-sheet.md",
+          "document-drafting/draft-services-agreement.md",
+          "document-drafting/draft-statement-of-work.md",
+          "document-drafting/draft-board-resolution.md",
         ],
       },
       {

@@ -35,6 +35,17 @@
       "fullDoc": "agents/document-intelligence.agent.full.md"
     },
     {
+      "uuid": "c8bd3a6c-79a0-5c8d-bbb0-2d5dcef38bb8",
+      "process": "document-drafting",
+      "name": "Universal Contract & Deal Documentation Agent",
+      "description": "Complex, multi-step Contract & Deal Documentation process for Universal: the commercial deal-papering set — the mutual NDA that opens discussions, the non-binding term sheet that records the agreed commercials, the master services agreement that binds the framework, the statement of work that orders the specific engagement, and the board resolution that authorizes the officers to execute them, all sharing one Deal Facts register so parties, dates, governing law and consideration tie out and every fee total is recomputed across the set. Orchestrates 5 skills end to end with intake, cross-filing reconciliation and submission gates.",
+      "skillStepCount": 5,
+      "stepCount": 8,
+      "file": "agents/document-drafting.agent.json",
+      "doc": "agents/document-drafting.agent.md",
+      "fullDoc": "agents/document-drafting.agent.full.md"
+    },
+    {
       "uuid": "933245ba-a5fb-55a0-874d-801b20682924",
       "process": "transfer-pricing",
       "name": "Universal Transfer Pricing & BEPS Documentation Agent",
