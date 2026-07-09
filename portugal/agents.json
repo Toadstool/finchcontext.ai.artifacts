@@ -8,6 +8,10 @@
       "description": "Complex, multi-step Audit & Assurance process for Portugal: the audit & assurance cycle — produce the tax authority's standard audit files (SAF-T / FEC / e-audit data exports) and the statutory-audit support artifacts (PBC request lists, lead schedules, external confirmations, sampling plans and journal-entry testing), each reconciled back to the books. Orchestrates 3 skills end to end with intake, cross-filing reconciliation and submission gates.",
       "skillStepCount": 3,
       "stepCount": 6,
+      "categorySlugs": [
+        "audit-support",
+        "saf-t"
+      ],
       "file": "agents/audit.agent.json",
       "doc": "agents/audit.agent.md",
       "fullDoc": "agents/audit.agent.full.md"

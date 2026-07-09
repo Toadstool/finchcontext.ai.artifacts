@@ -8,6 +8,9 @@
       "description": "Complex, multi-step Audit & Assurance process for Universal: the audit & assurance cycle — produce the tax authority's standard audit files (SAF-T / FEC / e-audit data exports) and the statutory-audit support artifacts (PBC request lists, lead schedules, external confirmations, sampling plans and journal-entry testing), each reconciled back to the books. Orchestrates 4 skills end to end with intake, cross-filing reconciliation and submission gates.",
       "skillStepCount": 4,
       "stepCount": 7,
+      "categorySlugs": [
+        "audit-support"
+      ],
       "file": "agents/audit.agent.json",
       "doc": "agents/audit.agent.md",
       "fullDoc": "agents/audit.agent.full.md"
@@ -19,6 +22,10 @@
       "description": "Complex, multi-step Payments & Treasury process for Universal: treasury disbursement — building bank-ready payment and collection files in the market's clearing formats. Orchestrates 7 skills end to end with intake, cross-filing reconciliation and submission gates.",
       "skillStepCount": 7,
       "stepCount": 10,
+      "categorySlugs": [
+        "banking",
+        "payments"
+      ],
       "file": "agents/payments-treasury.agent.json",
       "doc": "agents/payments-treasury.agent.md",
       "fullDoc": "agents/payments-treasury.agent.full.md"
@@ -30,6 +37,9 @@
       "description": "Complex, multi-step Document Intelligence & Briefings process for Universal: the document-to-reader workflow — a layered, citation-anchored summary of the source document, the version delta against the prior draft, a one-page BLUF executive summary or agenda-keyed board pre-read for the named decision-maker, a contextual review of the draft against its intended audience, purpose and rule set, plain-language rewrites, the decisions-and-actions register the meeting produces, and the regulatory-change impact brief that starts the next cycle. Orchestrates 8 skills end to end with intake, cross-filing reconciliation and submission gates.",
       "skillStepCount": 8,
       "stepCount": 11,
+      "categorySlugs": [
+        "document-intelligence"
+      ],
       "file": "agents/document-intelligence.agent.json",
       "doc": "agents/document-intelligence.agent.md",
       "fullDoc": "agents/document-intelligence.agent.full.md"
@@ -41,6 +51,10 @@
       "description": "Complex, multi-step Transfer Pricing & BEPS Documentation process for Universal: the annual transfer-pricing file — the BEPS Action 13 Master File and Local File and the Pillar Two GloBE figures they feed, reconciled so the arm's-length results tie across all three tiers. Orchestrates 3 skills end to end with intake, cross-filing reconciliation and submission gates.",
       "skillStepCount": 3,
       "stepCount": 6,
+      "categorySlugs": [
+        "tax",
+        "transfer-pricing"
+      ],
       "file": "agents/transfer-pricing.agent.json",
       "doc": "agents/transfer-pricing.agent.md",
       "fullDoc": "agents/transfer-pricing.agent.full.md"
@@ -52,6 +66,9 @@
       "description": "Complex, multi-step Global Information Exchange (AEOI) process for Universal: the automatic-exchange reporting loop — the CRS report, the OECD country-by-country XML, and the status-message triage that turns authority feedback into OECD2/OECD3 corrections. Orchestrates 3 skills end to end with intake, cross-filing reconciliation and submission gates.",
       "skillStepCount": 3,
       "stepCount": 6,
+      "categorySlugs": [
+        "tax"
+      ],
       "file": "agents/information-exchange.agent.json",
       "doc": "agents/information-exchange.agent.md",
       "fullDoc": "agents/information-exchange.agent.full.md"

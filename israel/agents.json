@@ -8,6 +8,12 @@
       "description": "Complex, multi-step End-to-End Compliance process for Israel: the whole-of-entity compliance calendar — every mandated filing the market requires, run as one coordinated, cross-checked process. Orchestrates 5 skills end to end with intake, cross-filing reconciliation and submission gates.",
       "skillStepCount": 5,
       "stepCount": 8,
+      "categorySlugs": [
+        "audit",
+        "payroll",
+        "tax-optimization",
+        "vat"
+      ],
       "file": "agents/end-to-end.agent.json",
       "doc": "agents/end-to-end.agent.md",
       "fullDoc": "agents/end-to-end.agent.full.md"
