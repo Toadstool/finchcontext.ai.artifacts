@@ -345,10 +345,11 @@ function skillCategoryLabel(file = "") {
   return key ? CATEGORY_LABELS[key] : prettySlug(slug);
 }
 
-// Category key → the web app's category landing-page URL slug. Mirrors
-// CATEGORY_KEY_TO_SLUG in finchcontext.web/src/categorySeo.js so every skill can
-// link to /ai-agents-skills/<slug> — the "AI agents & AI skills for <category>"
-// hub — tying each skill page to its category from an SEO/internal-link view.
+// Category key → the web app's category landing-page URL slug. Mirrors the
+// slugs in finchcontext.web/src/categorySeo.js so every skill can link to
+// /ai-skills/<slug> — the "AI Skills for <category>" hub — tying each skill page
+// to its category from an SEO/internal-link view. (The web app also has a
+// sibling /ai-agents/<slug> hub; a skill belongs to the skills one.)
 const CATEGORY_PAGE_SLUG = {
   tax: "tax",
   vat: "vat",
@@ -371,7 +372,7 @@ function skillCategoryKey(file = "") {
 // key has no dedicated hub page.
 function categoryHubUrl(key = "") {
   const slug = CATEGORY_PAGE_SLUG[key];
-  return slug ? `${SITE}/ai-agents-skills/${slug}` : "";
+  return slug ? `${SITE}/ai-skills/${slug}` : "";
 }
 
 // The human category label for an agent. Agent names are built as
@@ -458,10 +459,10 @@ function pageTemplate({ title, description, keywords, canonical, region, regionN
     description,
     applicationCategory: "BusinessApplication",
     applicationSubCategory: categoryLabel || undefined,
-    // Tie the skill to its category hub ("AI agents & AI skills for <category>")
-    // so search/answer engines see it as part of that collection.
+    // Tie the skill to its category hub ("AI Skills for <category>") so search/
+    // answer engines see it as part of that collection.
     isPartOf: categoryHref
-      ? { "@type": "CollectionPage", name: `AI Agents & AI Skills for ${categoryLabel}`, url: categoryHref }
+      ? { "@type": "CollectionPage", name: `AI Skills for ${categoryLabel}`, url: categoryHref }
       : undefined,
     operatingSystem: "Web (Claude, ChatGPT)",
     url: canonical,
