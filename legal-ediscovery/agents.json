@@ -1,0 +1,35 @@
+{
+  "category": "legal-ediscovery",
+  "agents": [
+    {
+      "uuid": "b7dfdad3-2d49-559b-8823-1107693a00ac",
+      "process": "legal-ediscovery-production",
+      "region": "us",
+      "name": "United States Legal E-Discovery — Production & Delivery Agent",
+      "description": "Complex, multi-step Legal E-Discovery — Production & Delivery process for United States: the production phase — Bates numbering, TAR validation, production QC, the transmittal letter and the EDRM / Concordance-Relativity load files. Orchestrates 6 skills end to end with intake, cross-filing reconciliation and submission gates.",
+      "skillStepCount": 6,
+      "stepCount": 9,
+      "categorySlugs": [
+        "legal-ediscovery"
+      ],
+      "file": "legal-ediscovery/agents/us-legal-ediscovery-production.agent.json",
+      "doc": "legal-ediscovery/agents/us-legal-ediscovery-production.agent.md",
+      "fullDoc": "legal-ediscovery/agents/us-legal-ediscovery-production.agent.full.md"
+    },
+    {
+      "uuid": "ca665604-2ba2-5c7a-98ee-2027f8219307",
+      "process": "legal-review-privilege",
+      "region": "us",
+      "name": "United States Legal Document Review & Privilege Agent",
+      "description": "Complex, multi-step Legal Document Review & Privilege process for United States: the review phase — coding protocol, PII/PHI and cross-border privacy screening, redaction instructions and the privilege log. Orchestrates 5 skills end to end with intake, cross-filing reconciliation and submission gates.",
+      "skillStepCount": 5,
+      "stepCount": 8,
+      "categorySlugs": [
+        "legal-ediscovery"
+      ],
+      "file": "legal-ediscovery/agents/us-legal-review-privilege.agent.json",
+      "doc": "legal-ediscovery/agents/us-legal-review-privilege.agent.md",
+      "fullDoc": "legal-ediscovery/agents/us-legal-review-privilege.agent.full.md"
+    }
+  ]
+}

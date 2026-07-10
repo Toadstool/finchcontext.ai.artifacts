@@ -1,0 +1,932 @@
+{
+  "category": "payroll",
+  "skills": [
+    {
+      "uuid": "1102be86-d16e-44ac-bb5b-76467441992b",
+      "name": "Build the Norwegian a-melding Payroll Report",
+      "description": "Convert monthly payroll into the Norwegian a-melding for Altinn — per-employee employment and income records, forskuddstrekk, and arbeidsgiveravgift by zone (sone) for the a-ordningen",
+      "tags": [
+        "payroll",
+        "norway",
+        "a-melding",
+        "a-ordningen",
+        "altinn",
+        "forskuddstrekk",
+        "arbeidsgiveravgift",
+        "build",
+        "convert"
+      ],
+      "region": "norway",
+      "file": "payroll/build-a-melding.md"
+    },
+    {
+      "uuid": "364d993d-ff1a-4d1d-874a-15fcc31b37da",
+      "name": "Build the APD Social Security Declaration (e-EFKA)",
+      "description": "Convert monthly payroll into the e-EFKA APD file — per-employee coverage-package rows with insurance days and recomputed employee/employer contributions",
+      "tags": [
+        "payroll",
+        "apd",
+        "efka",
+        "greece",
+        "social-security",
+        "contributions",
+        "build"
+      ],
+      "region": "greece",
+      "file": "payroll/build-apd-efka-declaration.md"
+    },
+    {
+      "uuid": "6d196a76-3b1d-4bb1-af1e-ea2e182e631f",
+      "name": "Build the Swedish Employer Declaration (Arbetsgivardeklaration / AGI)",
+      "description": "Convert payroll into the Swedish arbetsgivardeklaration på individnivå (AGI) — per-employee IU records, withheld preliminary tax, and arbetsgivaravgifter on the employer HU summary for Skatteverket",
+      "tags": [
+        "payroll",
+        "sweden",
+        "agi",
+        "arbetsgivardeklaration",
+        "skatteverket",
+        "arbetsgivaravgift",
+        "paye",
+        "build",
+        "convert"
+      ],
+      "region": "sweden",
+      "file": "payroll/build-arbetsgivardeklaration-agi.md"
+    },
+    {
+      "uuid": "2ff2f21c-e172-4ccd-8b26-d7982f928640",
+      "name": "Build Belcotax-on-Web 281 Fiches (281.10/281.50)",
+      "description": "Convert annual pay and fee data into the Belcotax-on-Web XML — 281.10 wage fiches reconciled to DmfA and précompte, 281.50 fee fiches per beneficiary with control totals",
+      "tags": [
+        "payroll",
+        "belcotax",
+        "281.10",
+        "281.50",
+        "belgium",
+        "fiches",
+        "build"
+      ],
+      "region": "belgium",
+      "file": "payroll/build-belcotax-281-xml.md"
+    },
+    {
+      "uuid": "06e404ac-7796-4260-94cb-228360983a86",
+      "name": "Build BPJS Contribution File (Ketenagakerjaan & Kesehatan)",
+      "description": "Convert monthly payroll into the BPJS contribution file for BPJS Ketenagakerjaan (JHT, JP, JKK, JKM) and BPJS Kesehatan submitted via SIPP Online and e-Dabu — reported upah with JP and Kesehatan wage ceilings, JKK risk-class rates, and the iuran split between tenaga kerja and pemberi kerja reconciled to the virtual-account total.",
+      "tags": [
+        "indonesia",
+        "bpjs",
+        "ketenagakerjaan",
+        "kesehatan",
+        "payroll",
+        "jht",
+        "iuran",
+        "convert",
+        "build"
+      ],
+      "region": "indonesia",
+      "file": "payroll/build-bpjs-contribution-file.md"
+    },
+    {
+      "uuid": "f96cb675-de2c-44a2-b09f-a1e51d4cfc36",
+      "name": "Build the Certificazione Unica (CU) Submission",
+      "description": "Convert payroll year-end and freelance-payment data into the Certificazione Unica dataset for Entratel — dipendente and autonomo punti, recomputed ritenute, and the F24/770 tie-outs",
+      "tags": [
+        "payroll",
+        "certificazione-unica",
+        "cu",
+        "italy",
+        "entratel",
+        "withholding",
+        "build"
+      ],
+      "region": "italy",
+      "file": "payroll/build-certificazione-unica-xml.md"
+    },
+    {
+      "uuid": "ffd93512-8809-4b7d-887c-dde487586dc9",
+      "name": "Build the CP39 Monthly Tax Deduction File (PCB)",
+      "description": "Convert monthly payroll into the LHDN e-Data PCB/CP39 submission — per-employee PCB and CP38 amounts with validated identifiers and the remittance total",
+      "tags": [
+        "payroll",
+        "pcb",
+        "cp39",
+        "mtd",
+        "malaysia",
+        "lhdn",
+        "build"
+      ],
+      "region": "malaysia",
+      "file": "payroll/build-cp39-mtd-file.md"
+    },
+    {
+      "uuid": "4e12dafa-a6cc-41a0-acff-fc08e69b7042",
+      "name": "Build the CPF Contribution Submission File",
+      "description": "Convert a month's payroll into the CPF monthly contribution dataset — OW/AW ceilings, employee/employer shares by age band and citizenship, and CDAC/MBMF/SINDA/ECF funds — for CPF EZPay",
+      "tags": [
+        "payroll",
+        "cpf",
+        "singapore",
+        "ezpay",
+        "social-security",
+        "contributions",
+        "build"
+      ],
+      "region": "singapore",
+      "file": "payroll/build-cpf-contribution-file.md"
+    },
+    {
+      "uuid": "8b9c4211-36d4-43ba-b185-5fe13be94231",
+      "name": "Build the DMR Monthly Remuneration Declaration",
+      "description": "Convert monthly payroll into the Declaração Mensal de Remunerações (DMR) XML for the AT — entity NIF, per-employee rendimento codes, IRS withholding and sobretaxa, location codes, and reconciliation",
+      "tags": [
+        "payroll",
+        "dmr",
+        "portugal",
+        "at",
+        "irs",
+        "remuneracoes",
+        "xml",
+        "build",
+        "convert"
+      ],
+      "region": "portugal",
+      "file": "payroll/build-dmr-declaration.md"
+    },
+    {
+      "uuid": "0c025b6a-21a1-4695-b80f-5e1c0974c0c0",
+      "name": "Build the EEO-1 Component 1 Data File",
+      "description": "Convert an HR census into the EEOC EEO-1 Component 1 upload — establishment x job category x sex x race/ethnicity counts from the Q4 snapshot, with recomputed control totals",
+      "tags": [
+        "eeo-1",
+        "eeoc",
+        "united-states",
+        "payroll",
+        "workforce-reporting",
+        "csv",
+        "build"
+      ],
+      "region": "us",
+      "file": "payroll/build-eeo1-component1-upload.md"
+    },
+    {
+      "uuid": "3a94e4f4-d177-4419-baa1-249b9f837b50",
+      "name": "Build EFD-Reinf Event XML (R-2010 Retenção Previdenciária)",
+      "description": "Convert service-taking / withholding data into an EFD-Reinf event XML — e.g. R-2010 (retenção de contribuição previdenciária 11% sobre serviços tomados / cessão de mão de obra) or R-4020 (IR/CSLL/PIS/COFINS) — per the leiaute do EFD-Reinf, signed with certificado ICP-Brasil and transmitted to the EFD-Reinf web service",
+      "tags": [
+        "efd-reinf",
+        "payroll",
+        "tax",
+        "brazil",
+        "brasil",
+        "r-2010",
+        "retencao",
+        "previdenciaria",
+        "icp-brasil",
+        "xml",
+        "convert",
+        "build"
+      ],
+      "region": "brazil",
+      "file": "payroll/build-efd-reinf-r2010-xml.md"
+    },
+    {
+      "uuid": "d149ccd2-eeef-422e-aa57-e81710af819b",
+      "name": "ELStAM An-/Abmeldung als ELSTER-XML erstellen",
+      "description": "Erstellen Sie aus Arbeitnehmer-Identifikationsmerkmalen die ELStAM An-/Abmeldung (elektronische Lohnsteuerabzugsmerkmale) als ELSTER-XML über ERiC für die ELStAM-Datenbank der Finanzverwaltung — Steuer-Identifikationsnummer und Geburtsdatum, Haupt-/Nebenarbeitgeber, Referenzdatum, Anmeldung bei Eintritt und Abmeldung bei Austritt, Abruf der monatlichen Änderungslisten, mit Beispiel",
+      "tags": [
+        "elstam",
+        "lohnsteuerabzugsmerkmale",
+        "anmeldung",
+        "abmeldung",
+        "lohnsteuer",
+        "elster",
+        "eric",
+        "steuer-id",
+        "deutschland",
+        "xml",
+        "build",
+        "finanzamt"
+      ],
+      "region": "germany",
+      "file": "payroll/build-elstam-anmeldung-xml.md"
+    },
+    {
+      "uuid": "d263a9f0-d640-4ad7-9d34-0e94ee311278",
+      "name": "Build the Monthly EMP201 Declaration (PAYE / UIF / SDL)",
+      "description": "Convert payroll into the monthly EMP201 declaration via SARS eFiling — PAYE, UIF (1%+1%) and SDL (1%) with the payment reference number (PRN)",
+      "tags": [
+        "payroll",
+        "south-africa",
+        "sars",
+        "efiling",
+        "emp201",
+        "paye",
+        "uif",
+        "sdl",
+        "convert",
+        "build"
+      ],
+      "region": "south-africa",
+      "file": "payroll/build-emp201-paye.md"
+    },
+    {
+      "uuid": "215743ca-c298-4e6b-b9b4-7ab79e5f155e",
+      "name": "Build the EMP501 Reconciliation with IRP5 / IT3(a) Certificates",
+      "description": "Convert annual/interim payroll into the EMP501 reconciliation with IRP5 / IT3(a) tax certificates generated or imported via e@syFile Employer — the structured import plus certificate source codes (e.g. 3601, 4102)",
+      "tags": [
+        "payroll",
+        "south-africa",
+        "sars",
+        "emp501",
+        "irp5",
+        "it3a",
+        "easyfile",
+        "convert",
+        "build"
+      ],
+      "region": "south-africa",
+      "file": "payroll/build-emp501-irp5-it3a.md"
+    },
+    {
+      "uuid": "c1a901d3-51a0-4b77-84ff-bce6afde0ad5",
+      "name": "Build EPFO ECR Text File (Electronic Challan cum Return)",
+      "description": "Convert a month's payroll into the EPFO ECR (Electronic Challan cum Return) #~# delimited text file uploaded to the EPFO Unified Portal — one line per member by UAN with EPF/EPS/EDLI wages, employee EPF at 12%, employer EPS at 8.33% on the ₹15,000 ceiling and the employer EPF difference, NCP days, the resulting challan heads (A/C 1/2/10/21/22), rupee rounding, and a worked example",
+      "tags": [
+        "india",
+        "payroll",
+        "epf",
+        "epfo",
+        "ecr",
+        "uan",
+        "provident fund",
+        "delimited",
+        "build",
+        "convert"
+      ],
+      "region": "india",
+      "file": "payroll/build-epf-ecr-text.md"
+    },
+    {
+      "uuid": "2a628cb0-1b99-47be-8be6-2264bbf77645",
+      "name": "Build the EPF Form A Contribution File",
+      "description": "Convert monthly payroll into the KWSP/EPF Form A CSV — EPF-liable wages and Third Schedule banded employee/employer shares per member, with the remittance total",
+      "tags": [
+        "payroll",
+        "epf",
+        "kwsp",
+        "form-a",
+        "malaysia",
+        "contributions",
+        "build"
+      ],
+      "region": "malaysia",
+      "file": "payroll/build-epf-form-a.md"
+    },
+    {
+      "uuid": "73c7c233-03e8-4050-b75c-475a31ddb1a2",
+      "name": "Build ESIC Monthly Contribution File (CSV)",
+      "description": "Convert a month's payroll into the ESIC monthly contribution file uploaded to the ESIC portal (esic.gov.in) — one row per insured person by IP number with number of days and total monthly wages, employee 0.75% and employer 3.25% contribution rounded up to the next rupee, the ₹21,000 wage threshold and contribution-period coverage rules, reason codes for low/zero days, and a worked example",
+      "tags": [
+        "india",
+        "payroll",
+        "esic",
+        "esi",
+        "insured person",
+        "contribution",
+        "csv",
+        "build",
+        "convert"
+      ],
+      "region": "india",
+      "file": "payroll/build-esic-return-csv.md"
+    },
+    {
+      "uuid": "49f4c3ef-e75a-49dd-8b96-ae015c32c4be",
+      "name": "Build eSocial Event XML (S-1200 Remuneração)",
+      "description": "Convert a worker's monthly payroll/labor data into an eSocial event XML — e.g. S-1200 (Remuneração de trabalhador RGPS) with companion S-1210 (Pagamentos) — per the leiaute do eSocial, signed with certificado ICP-Brasil and transmitted to the Ambiente Nacional do eSocial, returning a recibo de entrega",
+      "tags": [
+        "esocial",
+        "payroll",
+        "brazil",
+        "brasil",
+        "s-1200",
+        "remuneracao",
+        "rgps",
+        "icp-brasil",
+        "xml",
+        "convert",
+        "build"
+      ],
+      "region": "brazil",
+      "file": "payroll/build-esocial-event-xml.md"
+    },
+    {
+      "uuid": "a1ddc055-fec8-4998-9daf-9b8aa86c5d0b",
+      "name": "Build the Israeli Employer Payroll Report (Form 102)",
+      "description": "Convert monthly payroll into the Israeli Form 102 employer report — income tax withheld net of credit points and Bituach Leumi/health across the reduced and full bands, feeding the annual Form 126",
+      "tags": [
+        "payroll",
+        "israel",
+        "form-102",
+        "טופס-102",
+        "bituach-leumi",
+        "withholding",
+        "form-126",
+        "build",
+        "convert"
+      ],
+      "region": "israel",
+      "file": "payroll/build-form-102-employer-report.md"
+    },
+    {
+      "uuid": "d69a3efd-e5d8-41b6-94a7-9ff9c986f656",
+      "name": "Build the Form 126 Payroll Reconciliation",
+      "description": "Convert a year's payroll into the Israeli Form 126 annual withholding reconciliation — per-employee income tax, National Insurance and health tax — reconciled to the monthly Form 102",
+      "tags": [
+        "payroll",
+        "form-126",
+        "israel",
+        "withholding",
+        "reconciliation",
+        "build"
+      ],
+      "region": "israel",
+      "file": "payroll/build-form-126.md"
+    },
+    {
+      "uuid": "cb9e4198-5e11-4bc1-ae40-33b37410e11c",
+      "name": "Build Korean Four Major Social Insurances (4대 사회보험) Report",
+      "description": "Convert payroll and personnel data into the four major social insurances (4대 사회보험) report filed via the 4insure center — national pension (국민연금), health insurance (건강보험), employment insurance (고용보험) and industrial accident insurance (산재보험), covering acquisition (자격취득), loss (자격상실) and monthly remuneration/contributions, with a worked example.",
+      "tags": [
+        "korea",
+        "south-korea",
+        "payroll",
+        "social-insurance",
+        "4대-사회보험",
+        "국민연금",
+        "건강보험",
+        "고용보험",
+        "산재보험",
+        "4insure",
+        "convert",
+        "build"
+      ],
+      "region": "korea",
+      "file": "payroll/build-four-major-insurances-report.md"
+    },
+    {
+      "uuid": "fe86606f-2aa7-4030-b122-0ca312fa06ac",
+      "name": "Build the GOSI contribution & WPS wage file (Mudad)",
+      "description": "Convert monthly payroll into the GOSI contribution figures (employee and employer rates on the contributory wage of basic plus housing within the floor/cap, including SANED unemployment insurance for Saudis and occupational hazards for non-Saudis) and the WPS wage file uploaded via Mudad with per-employee IBAN/bank records and a control total that matches the GOSI-registered wage, with a worked example",
+      "tags": [
+        "payroll",
+        "saudi-arabia",
+        "ksa",
+        "zatca",
+        "gosi",
+        "wps",
+        "mudad",
+        "saned",
+        "convert",
+        "build",
+        "wage-protection"
+      ],
+      "region": "saudi-arabia",
+      "file": "payroll/build-gosi-wps-mudad-file.md"
+    },
+    {
+      "uuid": "67b6112c-7b13-4324-9bb9-1f54b2991143",
+      "name": "إنشاء ملف اشتراكات المعاشات لدى الهيئة العامة للمعاشات (GPSSA)",
+      "description": "حوّل رواتب المواطنين الإماراتيين ومواطني دول مجلس التعاون إلى ملف اشتراكات المعاشات والتأمينات الاجتماعية لدى الهيئة العامة للمعاشات والتأمينات الاجتماعية (GPSSA) — رأس المنشأة وسجلات المؤمَّن عليهم، والهوية الإماراتية ورقم التسجيل لدى الهيئة، وأجر الاشتراك ضمن السقف، وتقسيم الحصص بين الموظف وصاحب العمل والحكومة، ومطابقة الإجماليات والسداد عبر القناة المصرفية (مصرف الإمارات المركزي) شهرياً، مع مثال",
+      "tags": [
+        "الإمارات",
+        "uae",
+        "gpssa",
+        "الهيئة العامة للمعاشات",
+        "المعاشات",
+        "التامينات الاجتماعية",
+        "payroll",
+        "الرواتب",
+        "مواطنون",
+        "build",
+        "file"
+      ],
+      "region": "uae",
+      "file": "payroll/build-gpssa-pension-file.md"
+    },
+    {
+      "uuid": "34778965-d343-4a8d-9a9d-7db99f7fa555",
+      "name": "Construir el archivo de cuotas IMSS (SUA / IDSE)",
+      "description": "Convert payroll into the Mexican IMSS contribution dataset — integrated daily wage (SBC), employer/worker quotas by branch, plus bimonthly RCV and INFONAVIT — for SUA determination",
+      "tags": [
+        "mexico",
+        "imss",
+        "sua",
+        "idse",
+        "social-security",
+        "cuotas",
+        "build"
+      ],
+      "region": "mexico",
+      "file": "payroll/build-imss-sua-idse.md"
+    },
+    {
+      "uuid": "6c5c4808-9128-4da4-92ed-aeb7aef1291d",
+      "name": "Build IR8A / Auto-Inclusion Scheme (AIS) Income",
+      "description": "Convert annual payroll into the IRAS IR8A / Auto-Inclusion Scheme employment-income records — salary, bonus, director's fees, benefits-in-kind and CPF — for AIS submission",
+      "tags": [
+        "payroll",
+        "ir8a",
+        "ais",
+        "singapore",
+        "iras",
+        "employment-income",
+        "build"
+      ],
+      "region": "singapore",
+      "file": "payroll/build-ir8a-ais.md"
+    },
+    {
+      "uuid": "a668b571-9b54-40f6-910f-7c78fed1708d",
+      "name": "Build the Labor & Health Insurance Contribution File",
+      "description": "Convert payroll into the Taiwan labor insurance, labor pension (6%) and NHI contribution dataset — graded insured salary and the employee/employer/government shares",
+      "tags": [
+        "payroll",
+        "labor-insurance",
+        "taiwan",
+        "nhi",
+        "labor-pension",
+        "social-insurance",
+        "build"
+      ],
+      "region": "taiwan",
+      "file": "payroll/build-labor-health-insurance.md"
+    },
+    {
+      "uuid": "fd2761b6-66b7-4429-80bb-3a24d21da4a1",
+      "name": "Build Libro de Sueldos Digital (LSD) Import File",
+      "description": "Convert payroll into the Libro de Sueldos Digital import file submitted to ARCA — conceptos remunerativos and no remunerativos producing the F.1357 — the digital payroll book",
+      "tags": [
+        "payroll",
+        "argentina",
+        "arca",
+        "afip",
+        "libro-sueldos-digital",
+        "lsd",
+        "f1357",
+        "convert",
+        "build"
+      ],
+      "region": "argentina",
+      "file": "payroll/build-libro-sueldos-digital.md"
+    },
+    {
+      "uuid": "bc763210-fae8-412a-93df-6421dc8079e7",
+      "name": "Build the Loonaangifte Payroll Declaration",
+      "description": "Convert payroll into the Dutch loonaangifte XML for the Belastingdienst — collectieve totals plus nominatieve per-employee records keyed by BSN, loonheffingen, sector/premium codes, and correction records",
+      "tags": [
+        "payroll",
+        "loonaangifte",
+        "netherlands",
+        "belastingdienst",
+        "loonheffingen",
+        "bsn",
+        "xml",
+        "build",
+        "convert"
+      ],
+      "region": "netherlands",
+      "file": "payroll/build-loonaangifte.md"
+    },
+    {
+      "uuid": "16a4ad76-32d0-4e5f-aa09-e27f58aeaa08",
+      "name": "年末調整による源泉徴収票・給与支払報告書を生成",
+      "description": "年末調整の結果を、従業員ごとの給与所得の源泉徴収票（国税・e-Tax）と市区町村への給与支払報告書（地方税・eLTAX、個人別明細書＋総括表）に変換します — 提出者の法人番号、従業員のマイナンバー、1月1日時点の住所による市区町村への振り分け、各種所得控除、復興特別所得税（×102.1%）、課税所得の1,000円未満切り捨て、合計表・総括表と明細の整合、1月31日提出期限に対応した作成例を含みます",
+      "tags": [
+        "年末調整",
+        "源泉徴収票",
+        "給与支払報告書",
+        "法定調書合計表",
+        "e-tax",
+        "eltax",
+        "国税庁",
+        "住民税",
+        "マイナンバー",
+        "日本",
+        "xml",
+        "csv",
+        "build",
+        "payroll"
+      ],
+      "region": "japan",
+      "file": "payroll/build-nenmatsu-chosei.md"
+    },
+    {
+      "uuid": "d928acbc-9d7f-4f59-b162-f1cd7d4c59f5",
+      "name": "Build the OSHA ITA Injury Submission (300A/300/301)",
+      "description": "Convert OSHA recordkeeping logs into the Injury Tracking Application submission — 300A counts recomputed from the Form 300 log, PII-stripped case detail where in scope — due March 2",
+      "tags": [
+        "osha",
+        "ita",
+        "united-states",
+        "payroll",
+        "injury-reporting",
+        "form-300a",
+        "csv",
+        "build"
+      ],
+      "region": "us",
+      "file": "payroll/build-osha-ita-300a-csv.md"
+    },
+    {
+      "uuid": "fe712e07-b9e2-49c2-a191-ad138a508a28",
+      "name": "Build the Irish PAYE Payroll Submission (PSR)",
+      "description": "Convert a payroll run into the Irish PAYE Payroll Submission (PSR) for ROS real-time reporting — per-employee PAYE, USC and PRSI computed against each RPN, plus LPT and the monthly statement",
+      "tags": [
+        "payroll",
+        "ireland",
+        "paye",
+        "psr",
+        "ros",
+        "usc",
+        "prsi",
+        "rpn",
+        "build",
+        "convert"
+      ],
+      "region": "ireland",
+      "file": "payroll/build-paye-payroll-submission.md"
+    },
+    {
+      "uuid": "e0416b00-082c-4df8-868b-5b29bbcc85f4",
+      "name": "Build the Thai Payroll Withholding Return (P.N.D.1)",
+      "description": "Convert monthly payroll into the Thai P.N.D.1 withholding return — PIT withheld on the projected-annual method, Social Security 5%/5% to the ceiling, and the remittance total for Revenue Department e-Filing",
+      "tags": [
+        "payroll",
+        "thailand",
+        "pnd1",
+        "ภงด1",
+        "withholding",
+        "social-security",
+        "revenue-department",
+        "build",
+        "convert"
+      ],
+      "region": "thailand",
+      "file": "payroll/build-pnd1-withholding-return.md"
+    },
+    {
+      "uuid": "ee3120b5-27dd-4a6d-b5f2-dcd9cebb016f",
+      "name": "Build a Record of Employment (ROE) for ROE Web",
+      "description": "Convert an employment interruption into a Record of Employment via ROE Web / ROE SAT (Service Canada) — insurable hours and earnings by pay period, reason code and final pay period — used for EI claims",
+      "tags": [
+        "payroll",
+        "canada",
+        "cra",
+        "service-canada",
+        "roe",
+        "record-of-employment",
+        "ei",
+        "convert",
+        "build"
+      ],
+      "region": "canada",
+      "file": "payroll/build-roe-web.md"
+    },
+    {
+      "uuid": "297e2253-996c-48a6-b437-e708567c2b4c",
+      "name": "Build Sistema RED / SILTRA Contribution Files",
+      "description": "Convert monthly payroll into the Seguridad Social liquidation files exchanged via SILTRA under the Sistema de Liquidación Directa — CCC/NAF identification, bases de cotización, tramos, conceptos retributivos, and response-file reconciliation",
+      "tags": [
+        "payroll",
+        "social-security",
+        "sistema-red",
+        "siltra",
+        "spain",
+        "españa",
+        "seguridad-social",
+        "liquidacion-directa",
+        "build",
+        "convert"
+      ],
+      "region": "spain",
+      "file": "payroll/build-sistema-red-files.md"
+    },
+    {
+      "uuid": "6b979ea3-f4ba-4bbc-831d-884a43307cb4",
+      "name": "Build China social insurance + housing fund (五险一金) contribution data",
+      "description": "Convert payroll into the monthly social insurance (社会保险) and housing provident fund (住房公积金) contribution declaration — the five insurances plus the fund (五险一金) — split into employer and employee shares over the local contribution bases (缴费基数) within the 上限/下限 caps, submitted to the local 社保/税务局 and 公积金中心 systems",
+      "tags": [
+        "china",
+        "social-insurance",
+        "社会保险",
+        "住房公积金",
+        "五险一金",
+        "payroll",
+        "convert",
+        "build"
+      ],
+      "region": "china",
+      "file": "payroll/build-social-insurance-housing-fund.md"
+    },
+    {
+      "uuid": "ed02ff6c-7f8f-4da4-b161-48103143cd31",
+      "name": "Build the SOCSO/EIS Contribution File",
+      "description": "Convert monthly payroll into the PERKESO ASSIST submission — SOCSO and EIS schedule amounts per employee with categories, wage ceiling, and the remittance total",
+      "tags": [
+        "payroll",
+        "socso",
+        "eis",
+        "perkeso",
+        "malaysia",
+        "contributions",
+        "build"
+      ],
+      "region": "malaysia",
+      "file": "payroll/build-socso-eis-contribution.md"
+    },
+    {
+      "uuid": "6ffbde6f-6a65-4431-9d7c-d8fdf0210286",
+      "name": "Build the Social Security Fund (SSO) Contribution File",
+      "description": "Convert payroll into the Thai SSO monthly contribution return (ส.ป.ส.1-10) — capped wages and the 5% employee/employer contributions — for the SSO e-Service",
+      "tags": [
+        "payroll",
+        "sso",
+        "thailand",
+        "social-security",
+        "contributions",
+        "build"
+      ],
+      "region": "thailand",
+      "file": "payroll/build-sso-contribution.md"
+    },
+    {
+      "uuid": "247d75cf-f55c-446d-85b7-4723e96160a8",
+      "name": "Build Single Touch Payroll (STP) Phase 2 Pay Event",
+      "description": "Convert a pay run into a Single Touch Payroll Phase 2 pay event reported to the ATO via SBR2 — YTD gross with the STP2 disaggregation of gross, PAYG withholding and super, keyed by ABN/WPN, BMS ID and payee TFN",
+      "tags": [
+        "payroll",
+        "australia",
+        "ato",
+        "stp",
+        "single-touch-payroll",
+        "payg",
+        "sbr",
+        "convert",
+        "build"
+      ],
+      "region": "australia",
+      "file": "payroll/build-stp-pay-event.md"
+    },
+    {
+      "uuid": "b17ad3c3-a571-4148-ae54-632e342629c7",
+      "name": "Build State SUI/SUTA Wage File (ICESA Fixed-Width)",
+      "description": "Convert quarterly per-employee payroll into a state unemployment-insurance wage-detail file in the ICESA fixed-width layout — A/B/E/S/T/F record sequence, state account number, taxable-wage-base capping and excess wages, cents formatting, reconciliation, and a worked example (state-specific — confirm the target state's spec)",
+      "tags": [
+        "sui",
+        "suta",
+        "unemployment insurance",
+        "icesa",
+        "state",
+        "payroll",
+        "usa",
+        "e-file",
+        "fixed-width",
+        "wage detail",
+        "quarterly",
+        "convert"
+      ],
+      "region": "us",
+      "file": "payroll/build-suta-sui-wage-icesa.md"
+    },
+    {
+      "uuid": "99b57c89-da2e-4e51-8f8e-5c84c5695b03",
+      "name": "Build the Swiss Payroll Declaration (swissdec ELM / Lohnausweis)",
+      "description": "Convert a payroll register into the Swiss swissdec ELM salary declaration and per-employee Lohnausweis — AHV/IV/EO and ALV bases, BVG, Quellensteuer by cantonal tariff, and cross-recipient reconciliation",
+      "tags": [
+        "payroll",
+        "switzerland",
+        "swissdec",
+        "elm",
+        "lohnausweis",
+        "ahv",
+        "quellensteuer",
+        "bvg",
+        "build",
+        "convert"
+      ],
+      "region": "switzerland",
+      "file": "payroll/build-swissdec-elm-lohnmeldung.md"
+    },
+    {
+      "uuid": "0e8a5836-917b-44fa-a64d-e3532604b094",
+      "name": "Build the T4 / T4A Information Return XML for CRA",
+      "description": "Convert payroll into the T4/T4A information return XML filed via CRA Internet File Transfer — T4 slip boxes (14 employment income, 16/18 CPP/EI, 22 tax) plus the T4 Summary and box/footnote codes",
+      "tags": [
+        "payroll",
+        "canada",
+        "cra",
+        "t4",
+        "t4a",
+        "information-return",
+        "xml",
+        "convert",
+        "build"
+      ],
+      "region": "canada",
+      "file": "payroll/build-t4-t4a-xml.md"
+    },
+    {
+      "uuid": "108c754b-d3b6-42b7-a0f9-8da2fc3d8528",
+      "name": "Build the TFN Declaration Report",
+      "description": "Convert new-employee TFN declaration data into the ATO electronic TFN declaration report XML — payee TFN/exemption codes, residency status, tax-free threshold, STSL debt, and basis of payment, aligned with STP Phase 2",
+      "tags": [
+        "payroll",
+        "tfn-declaration",
+        "australia",
+        "ato",
+        "stp-phase-2",
+        "xml",
+        "build",
+        "convert"
+      ],
+      "region": "australia",
+      "file": "payroll/build-tfn-declaration.md"
+    },
+    {
+      "uuid": "5faaf978-bc93-49e5-9d43-63fffe873229",
+      "name": "Build UniEmens XML (Denuncia Individuale/Aziendale — INPS)",
+      "description": "Convert a monthly payroll run into the UniEmens XML (DenunciaIndividuale per worker inside the DenunciaAziendale) transmitted to INPS — imponibili, contributi, and worker-level data feeding the social-security ledger and pension accrual",
+      "tags": [
+        "payroll",
+        "uniemens",
+        "italy",
+        "italia",
+        "inps",
+        "contributi",
+        "previdenza",
+        "social-security",
+        "xml",
+        "convert",
+        "build"
+      ],
+      "region": "italy",
+      "file": "payroll/build-uniemens-xml.md"
+    },
+    {
+      "uuid": "a3e9b7c1-2d4f-4e6a-8b1c-9f0d3a5e7c28",
+      "name": "Build SSA W-2 EFW2 File (Publication 42-007)",
+      "description": "Convert annual payroll data into the EFW2 512-byte fixed-width file for SSA Business Services Online — record sequence (RA/RE/RW/RO/RS/RT/RU/RF), key W-2 box mapping, cents-formatting and reconciliation rules, deadlines, and a worked example",
+      "tags": [
+        "w-2",
+        "efw2",
+        "ssa",
+        "publication 42-007",
+        "payroll",
+        "usa",
+        "e-file",
+        "fixed-width",
+        "business services online",
+        "tax",
+        "convert",
+        "wage statement"
+      ],
+      "region": "us",
+      "file": "payroll/build-w2-efw2.md"
+    },
+    {
+      "uuid": "59a1ef65-fc54-4602-8cc2-891d6eacfb37",
+      "name": "Build SSA W-2c Correction File (EFW2C)",
+      "description": "Convert original and corrected W-2 figures into the SSA EFW2C fixed-width file — previously-reported/correct pairs, recomputed RCT totals and the 941-X follow-on flags",
+      "tags": [
+        "w-2c",
+        "efw2c",
+        "united-states",
+        "payroll",
+        "ssa",
+        "corrections",
+        "build"
+      ],
+      "region": "us",
+      "file": "payroll/build-w2c-efw2c.md"
+    },
+    {
+      "uuid": "6d440863-f923-4ed1-bba2-1107b7da6f68",
+      "name": "Build a Certified Payroll Report (WH-347)",
+      "description": "Convert a weekly register into the WH-347 certified payroll dataset — classifications checked against the wage determination, recomputed overtime and net, and the Statement of Compliance",
+      "tags": [
+        "wh-347",
+        "davis-bacon",
+        "united-states",
+        "payroll",
+        "certified-payroll",
+        "prevailing-wage",
+        "build"
+      ],
+      "region": "us",
+      "file": "payroll/build-wh347-certified-payroll.md"
+    },
+    {
+      "uuid": "e15da176-644d-452d-ade4-785bb8f1b257",
+      "name": "Build a Taiwan Withholding Tax Statement",
+      "description": "Convert payroll/payment data into a Taiwan withholding tax statement (各類所得扣繳憑單) — income category codes, resident vs non-resident rates, salary withholding tables or 5% flat, and the monthly remittance",
+      "tags": [
+        "payroll",
+        "withholding",
+        "taiwan",
+        "mof",
+        "扣繳憑單",
+        "salary",
+        "non-resident",
+        "build",
+        "convert"
+      ],
+      "region": "taiwan",
+      "file": "payroll/build-withholding-tax-statement.md"
+    },
+    {
+      "uuid": "be5b3a04-cb67-4c01-89e1-edd7c9cfc454",
+      "name": "إنشاء ملف معلومات الرواتب (SIF) لنظام حماية الأجور",
+      "description": "حوّل بيانات الرواتب الشهرية إلى ملف معلومات الرواتب (SIF) لنظام حماية الأجور في الإمارات — سجلات تفاصيل الموظفين (EDR) وسجل التحكم في الرواتب (SCR)، ومعرّف المنشأة ومعرّف الموظف لدى وزارة الموارد البشرية، ورموز التوجيه المصرفي ورقم الآيبان، والمكوّن الثابت والمتغيّر، ومطابقة إجمالي SCR مع مجموع سجلات EDR، والإرسال عبر الوكيل (البنك/الصرافة) إلى مصرف الإمارات المركزي ووزارة الموارد البشرية، مع مثال",
+      "tags": [
+        "wps",
+        "sif",
+        "نظام حماية الاجور",
+        "الرواتب",
+        "mohre",
+        "موهر",
+        "مصرف الامارات المركزي",
+        "uae",
+        "payroll",
+        "convert",
+        "edr scr"
+      ],
+      "region": "uae",
+      "file": "payroll/build-wps-sif.md"
+    },
+    {
+      "uuid": "7acf13f5-a6a9-4683-9078-00096a722197",
+      "name": "File New-Hire Report",
+      "description": "Convert a newly hired or rehired employee's W-4 dataset into a state new-hire report (CSV or fixed-width) submitted to the state workforce/new-hire reporting agency and forwarded to the National Directory of New Hires, satisfying the federal mandate to report within ~20 days of hire, with a worked example.",
+      "tags": [
+        "united states",
+        "usa",
+        "new hire report",
+        "new hire reporting",
+        "ndnh",
+        "payroll",
+        "social security",
+        "w-4",
+        "csv",
+        "fixed-width",
+        "child support",
+        "file"
+      ],
+      "region": "us",
+      "file": "payroll/file-new-hire-report.md"
+    },
+    {
+      "uuid": "c2a3bd63-2736-4c31-bca2-74161c15aa0d",
+      "name": "Generar CFDI de Nómina (complemento Nómina 1.2)",
+      "description": "Convierta una corrida de nómina en un CFDI 4.0 con TipoDeComprobante N y el complemento Nómina 1.2 (nomina12:Nomina) —TipoNomina O/E, Percepciones, Deducciones (ISR/IMSS), OtrosPagos con subsidio al empleo, y los catálogos del SAT junto con CURP y NSS del trabajador— timbrado por un PAC que devuelve el TimbreFiscalDigital con el UUID, con reglas de cálculo y un ejemplo trabajado",
+      "tags": [
+        "mexico",
+        "méxico",
+        "cfdi",
+        "nomina",
+        "payroll",
+        "sat",
+        "complemento",
+        "curp",
+        "nss",
+        "timbrado",
+        "xml",
+        "generate"
+      ],
+      "region": "mexico",
+      "file": "payroll/generate-cfdi-nomina-xml.md"
+    },
+    {
+      "uuid": "059b6b7e-5990-485e-beb3-d17b43684544",
+      "name": "Lohnsteuer-Anmeldung erzeugen (ELSTER XML)",
+      "description": "Konvertieren Sie die im Zeitraum einbehaltene Lohnsteuer in die Lohnsteuer-Anmeldung — die Steueranmeldung des Arbeitgebers — als ELSTER-XML, das über ERiC an das Finanzamt übermittelt wird — Steuernummer, Anmeldungszeitraum (Monat/Quartal), Lohnsteuer, Solidaritätszuschlag, Kirchensteuer und pauschale Lohnsteuer, Summenbildung und ein durchgearbeitetes Beispiel",
+      "tags": [
+        "payroll",
+        "lohnsteuer",
+        "lohnsteuer-anmeldung",
+        "elster",
+        "eric",
+        "germany",
+        "deutschland",
+        "finanzamt",
+        "steueranmeldung",
+        "generate",
+        "convert",
+        "xml"
+      ],
+      "region": "germany",
+      "file": "payroll/generate-lohnsteuer-anmeldung-xml.md"
+    }
+  ]
+}

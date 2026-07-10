@@ -1,0 +1,112 @@
+{
+  "category": "aml",
+  "skills": [
+    {
+      "uuid": "fe87d329-f565-47e2-a47d-c4d372060e01",
+      "name": "Build an AUSTRAC IFTI / SMR Report (XML)",
+      "description": "Convert reportable transactions or a suspicion case into AUSTRAC IFTI/SMR/TTR XML — reporting entity, transfer details, ordering customer and beneficiary parties, AUD amounts, grounds for suspicion, and a worked example",
+      "tags": [
+        "aml",
+        "austrac",
+        "ifti",
+        "smr",
+        "ttr",
+        "aml-ctf",
+        "australia",
+        "convert"
+      ],
+      "region": "australia",
+      "file": "aml/build-austrac-ifti-smr.md"
+    },
+    {
+      "uuid": "d26af674-587f-4589-bf91-e763c86d5dab",
+      "name": "Build a FIC Suspicious Transaction Report (goAML XML)",
+      "description": "Convert a suspicious-activity case into a South African FIC goAML STR/SAR XML — reporting entity (rentity_id), reporting person, transactions with t_from/t_to parties and accounts, ZAR amounts, indicators, narrative, and a worked example",
+      "tags": [
+        "aml",
+        "fic",
+        "goaml",
+        "str",
+        "sar",
+        "fic-act",
+        "south-africa",
+        "convert"
+      ],
+      "region": "south-africa",
+      "file": "aml/build-fic-goaml-str.md"
+    },
+    {
+      "uuid": "ccd479f7-c49c-48dc-a266-19f8e5ac276f",
+      "name": "Build a FINTRAC STR / LCTR Batch Report",
+      "description": "Convert a suspicion case or large-cash transactions into a FINTRAC STR/LCTR batch report — reporting entity, transactions with starting/completing actions, conductors, CAD amounts, reasons for suspicion, and a worked example",
+      "tags": [
+        "aml",
+        "fintrac",
+        "str",
+        "lctr",
+        "pcmltfa",
+        "canada",
+        "convert"
+      ],
+      "region": "canada",
+      "file": "aml/build-fintrac-str-batch.md"
+    },
+    {
+      "uuid": "70745bbb-d924-44bd-aa4a-6476307853da",
+      "name": "Build a FIU-IND STR / CTR (FINnet XML)",
+      "description": "Convert a flagged case into a FIU-IND report (STR/CTR/NTR) in the FINnet XML schema — reporting entity, accounts, transactions, individual/entity parties, grounds of suspicion, and a worked example",
+      "tags": [
+        "aml",
+        "fiu-ind",
+        "str",
+        "ctr",
+        "finnet",
+        "pmla",
+        "india",
+        "convert"
+      ],
+      "region": "india",
+      "file": "aml/build-fiu-ind-str-xml.md"
+    },
+    {
+      "uuid": "08e9fa43-3e4a-4153-8091-ec3327262aa4",
+      "name": "إنشاء بلاغ المعاملات المشبوهة (STR/SAR) بصيغة goAML",
+      "description": "حوّل بيانات حالة الاشتباه إلى بلاغ goAML بصيغة XML — بلاغ معاملة مشبوهة (STR) أو نشاط مشبوه (SAR) — يُقدَّم لوحدة المعلومات المالية (FIU) في مصرف الإمارات المركزي عبر منصة goAML — تحديد نوع البلاغ، وكتلة المعاملات بأطرافها ومبالغها بالدرهم أو كتلة النشاط، وتحديد الأشخاص والحسابات والكيانات بالكامل (الهوية الإماراتية/الجواز)، وصياغة أسباب الاشتباه، وعدم التنبيه، والتحقق من المخطط، مع مثال",
+      "tags": [
+        "goaml",
+        "str",
+        "sar",
+        "غسل الاموال",
+        "aml",
+        "fiu",
+        "مصرف الامارات المركزي",
+        "uae",
+        "xml",
+        "convert",
+        "بلاغ"
+      ],
+      "region": "uae",
+      "file": "aml/build-goaml-str-xml.md"
+    },
+    {
+      "uuid": "c80bbe16-e075-4291-a089-bc2cadb28ecb",
+      "name": "Verdachtsmeldung (STR) als goAML-XML einreichen",
+      "description": "Wandeln Sie einen Verdachtsfall in eine Verdachtsmeldung (Suspicious Transaction Report, STR) als goAML-XML für die deutsche FIU (Zentralstelle für Finanztransaktionsuntersuchungen) über das goAML-Portal um — meldende Stelle (rentity_id) und Geldwäschebeauftragter, Transaktionen mit Beträgen in Euro, beteiligte Personen (Geburtsdatum, Staatsangehörigkeit, Ausweis), Konten (IBAN/BIC), Verdachtsindikatoren und Sachverhalt, Ausführungsverbot und unverzügliche Meldung nach § 43 GwG, mit Beispiel",
+      "tags": [
+        "goaml",
+        "verdachtsmeldung",
+        "str",
+        "geldwaesche",
+        "gwg",
+        "fiu",
+        "aml",
+        "verpflichtete",
+        "deutschland",
+        "xml",
+        "build"
+      ],
+      "region": "germany",
+      "file": "aml/file-goaml-verdachtsmeldung-xml.md"
+    }
+  ]
+}

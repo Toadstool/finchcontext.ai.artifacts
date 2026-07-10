@@ -1,0 +1,23 @@
+{
+  "category": "intrastat",
+  "agents": [
+    {
+      "uuid": "aac21c48-9c14-51af-93a4-afdbe0ad4a3c",
+      "process": "indirect-tax",
+      "region": "poland",
+      "name": "Poland Indirect Tax & E-Invoicing Agent",
+      "description": "Complex, multi-step Indirect Tax & E-Invoicing process for Poland: the recurring indirect-tax cycle — issue/convert structured e-invoices, build the VAT/sales-tax return and control statements, and file the related customs / trade-statistics declarations. Orchestrates 7 skills end to end with intake, cross-filing reconciliation and submission gates.",
+      "skillStepCount": 7,
+      "stepCount": 10,
+      "categorySlugs": [
+        "intrastat",
+        "jpk",
+        "ksef",
+        "vat"
+      ],
+      "file": "intrastat/agents/poland-indirect-tax.agent.json",
+      "doc": "intrastat/agents/poland-indirect-tax.agent.md",
+      "fullDoc": "intrastat/agents/poland-indirect-tax.agent.full.md"
+    }
+  ]
+}

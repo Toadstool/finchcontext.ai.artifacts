@@ -279,8 +279,11 @@ function copyDirSync(src, dest) {
   }
 }
 
-function htmlPathFor(region, file) {
-  return `${region}/${file.replace(/\.md$/, ".html")}`;
+// The library is category-first: a skill's `file` is already the root-relative
+// "<category>/<skill>.md", so its page is that path with .md → .html (no region
+// segment). Region is metadata, not part of the URL.
+function htmlPathFor(file) {
+  return file.replace(/\.md$/, ".html");
 }
 
 // Folder slug → top-level category key, mirroring CATEGORY_BY_SLUG in
@@ -554,7 +557,6 @@ function pageTemplate({ title, description, keywords, canonical, region, regionN
     ...(kind !== "agent" && categoryHref
       ? [{ name: categoryLabel, item: categoryHref }]
       : []),
-    { name: regionName, item: `${BASE}/${region}/` },
     { name: title, item: canonical },
   ];
   const breadcrumbList = {
@@ -613,9 +615,7 @@ ${siteHeader(region)}
           ? `<a href="${esc(categoryHref)}">${esc(categoryLabel)}</a>
         <span aria-hidden="true">›</span>
         `
-          : ""}<a href="${BASE}/${esc(region)}/">${esc(regionName)}</a>
-        <span aria-hidden="true">›</span>
-        ${kind === "agent"
+          : ""}${kind === "agent"
           ? `<a href="${esc(`${SITE}${appPrefix(region)}/agents/${slugify(title)}`)}">${esc(title)}</a>
         <span aria-hidden="true">›</span>
         <span class="skill-breadcrumb__current">Details</span>`
@@ -649,8 +649,8 @@ ${siteFooter(region)}
 `;
 }
 
-// Main landing page: a plain list of regions, each linking to its own regional
-// page. Individual skills live on the regional pages, not here.
+// Main landing page: a plain list of categories, each linking to its own
+// category page. Individual skills live on the category pages, not here.
 function indexTemplate(groups) {
   const totalSkills = groups.reduce((n, g) => n + g.skills.length, 0);
   const items = groups
@@ -658,7 +658,7 @@ function indexTemplate(groups) {
       const count = g.skills.length;
       const label = `${count} skill${count === 1 ? "" : "s"}`;
       return `          <li class="index-item">
-            <a class="index-item__link" href="${BASE}/${esc(g.region)}/">${esc(g.regionName)}</a>
+            <a class="index-item__link" href="${BASE}/${esc(g.category)}/">${esc(g.categoryLabel)}</a>
             <p class="index-item__desc">${esc(label)}</p>
           </li>`;
     })
@@ -670,7 +670,7 @@ function indexTemplate(groups) {
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>AI Skills Library — FinchContext</title>
-    <meta name="description" content="Browse ${totalSkills} ready-to-use AI skills for regulatory, tax, and e-invoicing workflows across ${groups.length} regions. Pick a region to see its skills, then copy any skill or run it instantly in Claude or ChatGPT." />
+    <meta name="description" content="Browse ${totalSkills} ready-to-use AI skills for regulatory, tax, and e-invoicing workflows across ${groups.length} categories. Pick a category to see its skills, then copy any skill or run it instantly in Claude or ChatGPT." />
     <meta name="robots" content="index, follow" />
     <link rel="canonical" href="${BASE}/" />
     <link rel="icon" type="image/x-icon" href="${SITE}/favicon.ico" />
@@ -693,7 +693,7 @@ ${siteHeader(null)}
         <span class="skill-breadcrumb__current">Skills</span>
       </nav>
       <h1 class="index-title">AI Skills Library</h1>
-      <p class="index-sub">${totalSkills} ready-to-use skills across ${groups.length} regions. Choose a region to browse its skills.</p>
+      <p class="index-sub">${totalSkills} ready-to-use skills across ${groups.length} categories. Choose a category to browse its skills.</p>
       <ul class="index-list">
 ${items}
       </ul>
@@ -704,13 +704,13 @@ ${siteFooter(null)}
 `;
 }
 
-// Regional page: lists every skill for a single region, each linking to its
-// own skill page. One of these is emitted at dist/<region>/index.html.
-function regionTemplate(group) {
-  const { region, regionName, skills, agents = [] } = group;
-  const canonical = `${BASE}/${region}/`;
+// Category page: lists every skill in a single category (across all regions),
+// each linking to its own skill page. One is emitted at dist/<category>/index.html.
+function categoryTemplate(group) {
+  const { category, categoryLabel, skills, agents = [] } = group;
+  const canonical = `${BASE}/${category}/`;
   const count = skills.length;
-  const description = `Browse ${count} ready-to-use AI skill${count === 1 ? "" : "s"}${agents.length ? ` and ${agents.length} multi-step agent${agents.length === 1 ? "" : "s"}` : ""} for ${regionName} regulatory, tax, and e-invoicing workflows. Copy any skill or run it instantly in Claude or ChatGPT.`;
+  const description = `Browse ${count} ready-to-use AI skill${count === 1 ? "" : "s"}${agents.length ? ` and ${agents.length} multi-step agent${agents.length === 1 ? "" : "s"}` : ""} for ${categoryLabel} regulatory, tax, and e-invoicing workflows across every region. Copy any skill or run it instantly in Claude or ChatGPT.`;
   const items = skills
     .map(
       (s) => `          <li class="index-item">
@@ -730,7 +730,7 @@ function regionTemplate(group) {
     .join("\n");
   const agentsSection = agents.length
     ? `
-      <h2 class="index-title index-title--agents">${esc(regionName)} agents</h2>
+      <h2 class="index-title index-title--agents">${esc(categoryLabel)} agents</h2>
       <p class="index-sub">${agents.length} multi-step agent${agents.length === 1 ? "" : "s"} that chain these skills into complete compliance workflows.</p>
       <ul class="index-list">
 ${agentItems}
@@ -742,7 +742,7 @@ ${agentItems}
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>${esc(regionName)} AI Skills — FinchContext</title>
+    <title>${esc(categoryLabel)} AI Skills — FinchContext</title>
     <meta name="description" content="${esc(description)}" />
     <meta name="robots" content="index, follow" />
     <link rel="canonical" href="${esc(canonical)}" />
@@ -753,34 +753,35 @@ ${agentItems}
     <link rel="stylesheet" href="${CSS_HREF}" />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="FinchContext" />
-    <meta property="og:title" content="${esc(regionName)} AI Skills — FinchContext" />
+    <meta property="og:title" content="${esc(categoryLabel)} AI Skills — FinchContext" />
     <meta property="og:url" content="${esc(canonical)}" />
     <meta property="og:image" content="${SITE}/finch-logo.png" />
   </head>
   <body>
-${siteHeader(region)}
+${siteHeader(null)}
     <main class="skill-main">
       <nav class="skill-breadcrumb" aria-label="Breadcrumb">
-        <a href="${esc(appHome(region))}">Home</a>
+        <a href="${SITE}/">Home</a>
         <span aria-hidden="true">›</span>
         <a href="${BASE}/">Skills</a>
         <span aria-hidden="true">›</span>
-        <span class="skill-breadcrumb__current">${esc(regionName)}</span>
+        <span class="skill-breadcrumb__current">${esc(categoryLabel)}</span>
       </nav>
-      <h1 class="index-title">${esc(regionName)} skills</h1>
-      <p class="index-sub">${count} ready-to-use skill${count === 1 ? "" : "s"} for ${esc(regionName)}. Open a skill to read it, copy it, or run it in Claude or ChatGPT.</p>
+      <h1 class="index-title">${esc(categoryLabel)} skills</h1>
+      <p class="index-sub">${count} ready-to-use skill${count === 1 ? "" : "s"} for ${esc(categoryLabel)}. Open a skill to read it, copy it, or run it in Claude or ChatGPT.</p>
       <ul class="index-list">
 ${items}
       </ul>${agentsSection}
     </main>
-${siteFooter(region)}
+${siteFooter(null)}
   </body>
 </html>
 `;
 }
 
 // llms.txt — a plain-Markdown map of the skill library for LLMs / answer
-// engines (https://llmstxt.org). Auto-generated so it never drifts.
+// engines (https://llmstxt.org). Auto-generated so it never drifts. Organised
+// by category (the library's primary axis); each bullet notes the skill's region.
 function llmsTxt(groups) {
   const total = groups.reduce((n, g) => n + g.skills.length, 0);
   const totalAgents = groups.reduce((n, g) => n + (g.agents?.length || 0), 0);
@@ -792,13 +793,13 @@ function llmsTxt(groups) {
       const agentLines = (g.agents || [])
         .map((a) => `- [${a.h1 || a.name}](${BASE}/${a.htmlPath}): ${mdToText(a.description)}`)
         .join("\n");
-      return `## ${g.regionName}\n\n` + skillLines + (agentLines ? "\n" + agentLines : "");
+      return `## ${g.categoryLabel}\n\n` + skillLines + (agentLines ? "\n" + agentLines : "");
     })
     .join("\n\n");
 
   return `# FinchContext Skills
 
-> ${total} ready-to-use regulatory, tax and e-invoicing skills — plus ${totalAgents} multi-step agents that chain them into complete compliance workflows — across ${groups.length} regions. Each skill converts ordinary invoice, payroll or return data into the exact structured file (XML/JSON/EDI) a country's tax authority or e-invoicing system requires. Skills and agents run inside the user's own Claude or ChatGPT, so source data never leaves their control.
+> ${total} ready-to-use regulatory, tax and e-invoicing skills — plus ${totalAgents} multi-step agents that chain them into complete compliance workflows — across ${groups.length} categories and 40+ regions. Each skill converts ordinary invoice, payroll or return data into the exact structured file (XML/JSON/EDI) a country's tax authority or e-invoicing system requires. Skills and agents run inside the user's own Claude or ChatGPT, so source data never leaves their control.
 
 - [All skills (index)](${BASE}/)
 - [FinchContext home](${SITE}/)
@@ -826,13 +827,47 @@ ${entries}
 `;
 }
 
+// The human category label for a folder slug. The 76 category folders are
+// fine-grained; the canonical top-level slugs get their friendly web-app label,
+// the rest are prettified so every folder has a distinct, readable heading.
+function categoryLabelForSlug(slug) {
+  const key = CATEGORY_BY_SLUG[slug];
+  if (key && key === slug && CATEGORY_LABELS[key]) return CATEGORY_LABELS[key];
+  return prettySlug(slug);
+}
+
+// The old region-first URLs (/skills/<region>/…) are gone. Generate .htaccess
+// 301s so existing links and search results keep resolving to the new
+// category-first pages. Agents need explicit rules (their new path can't be
+// derived by stripping a segment); every other region-first skill URL just
+// drops its leading region segment.
+function htaccessRedirects(agents) {
+  const regionAlt = Object.keys(REGION_NAMES).sort().join("|");
+  const L = [];
+  L.push("  # ── Category-first migration redirects ─────────────────────────────────");
+  L.push("  # The library moved from region-first (/skills/<region>/<category>/<skill>.html)");
+  L.push("  # to category-first (/skills/<category>/<skill>.html); region is metadata now.");
+  L.push("  # Agents moved to <primary-category>/agents/<region>-<process>.html, so redirect");
+  L.push("  # each old per-region agent URL explicitly first.");
+  for (const a of agents) {
+    L.push(`  RewriteRule ^${a.region}/agents/${a.process}\\.html$ /skills/${a.htmlPath} [R=301,L]`);
+  }
+  L.push("  # Every other old region-first skill URL: drop the leading region segment.");
+  L.push(`  RewriteRule ^(${regionAlt})/(.+\\.html)$ /skills/$2 [R=301,L]`);
+  L.push("  # Old region landing pages now resolve to the library home.");
+  L.push(`  RewriteRule ^(${regionAlt})/?$ /skills/ [R=301,L]`);
+  return L.join("\n");
+}
+
 // --- main ---------------------------------------------------------------
 
 rmSync(OUT, { recursive: true, force: true });
 mkdirSync(OUT, { recursive: true });
 
-const regionDirs = readdirSync(".", { withFileTypes: true })
-  .filter((e) => e.isDirectory() && !e.name.startsWith(".") && e.name !== OUT && e.name !== "node_modules")
+// Every category directory (one holding a skills.json). The library is
+// category-first; region is a per-skill field inside each manifest.
+const categoryDirs = readdirSync(".", { withFileTypes: true })
+  .filter((e) => e.isDirectory() && !e.name.startsWith(".") && e.name !== OUT && e.name !== "node_modules" && e.name !== "tests")
   .map((e) => e.name)
   .filter((name) => {
     try {
@@ -847,20 +882,22 @@ const groups = [];
 const sitemapUrls = [{ loc: `${BASE}/`, priority: "0.7" }];
 let pageCount = 0;
 
-for (const region of regionDirs) {
-  const manifest = JSON.parse(readFileSync(join(region, "skills.json"), "utf8"));
-  const regionName = REGION_NAMES[manifest.region] || REGION_NAMES[region] || region;
+for (const category of categoryDirs) {
+  const manifest = JSON.parse(readFileSync(join(category, "skills.json"), "utf8"));
+  const categoryLabel = categoryLabelForSlug(category);
 
-  // Copy the region folder verbatim (skills.json + .md files are still fetched
-  // at runtime by the web app), then render an HTML page next to each .md.
-  copyDirSync(region, join(OUT, region));
+  // Copy the category folder verbatim (skills.json, agents.json + .md files are
+  // still fetched at runtime by the web app), then render an HTML page next to
+  // each .md.
+  copyDirSync(category, join(OUT, category));
 
   const groupSkills = [];
   for (const skill of manifest.skills) {
-    const mdPath = join(region, skill.file);
-    const md = readFileSync(mdPath, "utf8");
+    const region = skill.region;
+    const regionName = REGION_NAMES[region] || region;
+    const md = readFileSync(join(skill.file), "utf8");
     const bodyHtml = marked.parse(md);
-    const htmlPath = htmlPathFor(region, skill.file);
+    const htmlPath = htmlPathFor(skill.file);
     const canonical = `${BASE}/${htmlPath}`;
     const h1 = extractH1(md) || skill.name;
     const steps = extractSteps(md);
@@ -870,7 +907,7 @@ for (const region of regionDirs) {
       description: skill.description,
       keywords: (skill.tags || []).join(", "),
       canonical,
-      region: manifest.region,
+      region,
       regionName,
       bodyHtml,
       source: jsString(md),
@@ -891,20 +928,22 @@ for (const region of regionDirs) {
     sitemapUrls.push({ loc: canonical, priority: "0.6" });
   }
 
-  // Render an indexable HTML page for each pre-built agent (from agents.json),
-  // so search engines and answer engines can discover the regional agents the
-  // same way they discover skills.
+  // Render an indexable HTML page for each pre-built agent homed in this
+  // category (from its agents.json), so search / answer engines discover the
+  // agents the same way they discover skills.
   const groupAgents = [];
   let agentsManifest = null;
   try {
-    agentsManifest = JSON.parse(readFileSync(join(region, "agents.json"), "utf8"));
+    agentsManifest = JSON.parse(readFileSync(join(category, "agents.json"), "utf8"));
   } catch {
     agentsManifest = null;
   }
   for (const a of agentsManifest?.agents || []) {
+    const region = a.region;
+    const regionName = REGION_NAMES[region] || region;
     let md;
     try {
-      md = readFileSync(join(region, a.doc), "utf8");
+      md = readFileSync(join(a.doc), "utf8");
     } catch {
       continue;
     }
@@ -916,17 +955,18 @@ for (const region of regionDirs) {
     let copySource = md;
     if (a.fullDoc) {
       try {
-        copySource = readFileSync(join(region, a.fullDoc), "utf8");
+        copySource = readFileSync(join(a.fullDoc), "utf8");
       } catch {
         copySource = md;
       }
     }
-    const htmlPath = `${region}/agents/${a.process}.html`;
+    // Category-first agent page: <primary-category>/agents/<region>-<process>.html
+    const htmlPath = a.doc.replace(/\.agent\.md$/, ".html");
     const canonical = `${BASE}/${htmlPath}`;
     const h1 = extractH1(md) || a.name;
     const steps = extractAgentSteps(md);
     const keywords = [
-      manifest.region,
+      region,
       regionName.toLowerCase(),
       a.process.replace(/-/g, " "),
       "ai agent",
@@ -939,7 +979,7 @@ for (const region of regionDirs) {
       description: a.description,
       keywords,
       canonical,
-      region: manifest.region,
+      region,
       regionName,
       bodyHtml,
       source: jsString(copySource),
@@ -959,21 +999,22 @@ for (const region of regionDirs) {
     sitemapUrls.push({ loc: canonical, priority: "0.6" });
   }
 
-  groups.push({ region, regionName, skills: groupSkills, agents: groupAgents });
+  groups.push({ category, categoryLabel, skills: groupSkills, agents: groupAgents });
 }
 
-// One regional landing page per region (dist/<region>/index.html), plus the
-// main index that links out to them.
+// One landing page per category (dist/<category>/index.html), plus the main
+// index that links out to them.
 for (const group of groups) {
-  writeFileSync(join(OUT, group.region, "index.html"), regionTemplate(group));
-  sitemapUrls.push({ loc: `${BASE}/${group.region}/`, priority: "0.65" });
+  writeFileSync(join(OUT, group.category, "index.html"), categoryTemplate(group));
+  sitemapUrls.push({ loc: `${BASE}/${group.category}/`, priority: "0.65" });
 }
 
-// Combined, all-regions index of every skill and every agent, each item tagged
-// with its region. The web app fetches these two files once to build the
-// category-first browser (a category page lists all skills/agents for a
-// category across every region, with region as an optional filter) instead of
-// fetching one manifest per region. Kept lean: only the fields the web UI reads.
+// Combined, all-categories index of every skill and every agent, each item
+// tagged with its `region`. The web app fetches these two files once to build
+// the category-first browser (a category page lists all skills/agents for a
+// category across every region, with region as an optional filter). Kept lean:
+// only the fields the web UI reads. `file`/`doc` stay root-relative
+// "<category>/…" paths, so the web derives page + raw-markdown URLs directly.
 const allSkills = groups.flatMap((g) =>
   g.skills.map((s) => ({
     uuid: s.uuid,
@@ -981,7 +1022,7 @@ const allSkills = groups.flatMap((g) =>
     description: s.description,
     tags: s.tags || [],
     file: s.file,
-    region: g.region,
+    region: s.region,
   }))
 );
 const allAgents = groups.flatMap((g) =>
@@ -995,7 +1036,7 @@ const allAgents = groups.flatMap((g) =>
     categorySlugs: a.categorySlugs || [],
     file: a.file,
     doc: a.doc,
-    region: g.region,
+    region: a.region,
   }))
 );
 writeFileSync(
@@ -1011,9 +1052,16 @@ writeFileSync(join(OUT, "index.html"), indexTemplate(groups));
 writeFileSync(join(OUT, "sitemap.xml"), sitemapXml(sitemapUrls));
 writeFileSync(join(OUT, "llms.txt"), llmsTxt(groups));
 copyFileSync("skill.css", join(OUT, "skill.css"));
-// Apache rules that redirect non-existent /skills/ URLs to the library home.
-copyFileSync(".htaccess", join(OUT, ".htaccess"));
+// Apache rules for the static skill library. Inject the region→category 301
+// redirects (generated from the built agents) before the "serve real files"
+// block so old region-first URLs keep resolving.
+const htaccessSrc = readFileSync(".htaccess", "utf8");
+const htaccessOut = htaccessSrc.replace(
+  "\n  # Serve real files and directories as-is",
+  `\n${htaccessRedirects(allAgents.map((a) => ({ region: a.region, process: a.process, htmlPath: a.doc.replace(/\.agent\.md$/, ".html") })))}\n\n  # Serve real files and directories as-is`
+);
+writeFileSync(join(OUT, ".htaccess"), htaccessOut);
 
 const agentPageCount = groups.reduce((n, g) => n + (g.agents?.length || 0), 0);
-console.log(`Generated ${pageCount} page(s) (incl. ${agentPageCount} agent page(s)) across ${groups.length} region(s) into ${OUT}/`);
+console.log(`Generated ${pageCount} page(s) (incl. ${agentPageCount} agent page(s)) across ${groups.length} categor(y/ies) into ${OUT}/`);
 console.log(`Index: ${OUT}/index.html  Sitemap: ${OUT}/sitemap.xml (${sitemapUrls.length} URLs)`);

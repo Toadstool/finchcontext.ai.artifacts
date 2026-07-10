@@ -1,0 +1,51 @@
+{
+  "category": "legal-disputes",
+  "agents": [
+    {
+      "uuid": "9b31badf-4354-5195-9e6f-8d9649c1e3b1",
+      "process": "legal-ediscovery-preservation",
+      "region": "us",
+      "name": "United States Legal E-Discovery — Preservation & Collection Agent",
+      "description": "Complex, multi-step Legal E-Discovery — Preservation & Collection process for United States: the duty-to-preserve phase — issue and track the litigation hold, map custodian ESI sources, set the FRCP 26(f) protocol and run early data assessment before collection. Orchestrates 6 skills end to end with intake, cross-filing reconciliation and submission gates.",
+      "skillStepCount": 6,
+      "stepCount": 9,
+      "categorySlugs": [
+        "legal-disputes",
+        "legal-ediscovery"
+      ],
+      "file": "legal-disputes/agents/us-legal-ediscovery-preservation.agent.json",
+      "doc": "legal-disputes/agents/us-legal-ediscovery-preservation.agent.md",
+      "fullDoc": "legal-disputes/agents/us-legal-ediscovery-preservation.agent.full.md"
+    },
+    {
+      "uuid": "70302475-7b2a-54a4-b786-11b3e73741f4",
+      "process": "legal-investigations",
+      "region": "us",
+      "name": "United States Internal Investigations & Regulatory Response Agent",
+      "description": "Complex, multi-step Internal Investigations & Regulatory Response process for United States: the investigation workflow — scoping memo, chronology, Upjohn interview memos, and second-request / subpoena response tracking. Orchestrates 5 skills end to end with intake, cross-filing reconciliation and submission gates.",
+      "skillStepCount": 5,
+      "stepCount": 8,
+      "categorySlugs": [
+        "legal-disputes"
+      ],
+      "file": "legal-disputes/agents/us-legal-investigations.agent.json",
+      "doc": "legal-disputes/agents/us-legal-investigations.agent.md",
+      "fullDoc": "legal-disputes/agents/us-legal-investigations.agent.full.md"
+    },
+    {
+      "uuid": "6f61e583-9810-5ae3-a226-940d9f832fdc",
+      "process": "litigation-support",
+      "region": "us",
+      "name": "United States Litigation Support & Case Summaries Agent",
+      "description": "Complex, multi-step Litigation Support & Case Summaries process for United States: the live-matter record workflow — page:line deposition summaries, structured court-filing and opinion summaries with counsel-confirmed deadline registers, and the master chronology they feed. Orchestrates 3 skills end to end with intake, cross-filing reconciliation and submission gates.",
+      "skillStepCount": 3,
+      "stepCount": 6,
+      "categorySlugs": [
+        "legal-disputes"
+      ],
+      "file": "legal-disputes/agents/us-litigation-support.agent.json",
+      "doc": "legal-disputes/agents/us-litigation-support.agent.md",
+      "fullDoc": "legal-disputes/agents/us-litigation-support.agent.full.md"
+    }
+  ]
+}

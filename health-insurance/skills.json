@@ -1,0 +1,48 @@
+{
+  "category": "health-insurance",
+  "skills": [
+    {
+      "uuid": "68a96266-a367-4ee6-ab08-fdbda47bf51e",
+      "name": "Vytvorenie oznámenia zamestnávateľa o poistencoch (XML) pre zdravotnú poisťovňu",
+      "description": "Preveďte udalosti vzniku, zániku a zmeny zdravotného poistenia zamestnancov na oznámenie zamestnávateľa o poistencoch vo formáte XML pre zdravotné poisťovne VšZP, Dôvera a Union cez ePobočku — identifikácia zamestnávateľa a poistenca (rodné číslo), kód udalosti a dátum udalosti, kategória platiteľa poistného, samostatné oznámenie pre každú poisťovňu, lehota (spravidla 8 dní) a nadväznosť na výkaz preddavkov (dávka 514), s vyriešeným príkladom",
+      "tags": [
+        "zdravotna poistovna",
+        "oznamenie zamestnavatela",
+        "poistenec",
+        "vszp",
+        "dovera",
+        "union",
+        "epobocka",
+        "prihlaska",
+        "odhlaska",
+        "slovensko",
+        "xml",
+        "convert",
+        "build"
+      ],
+      "region": "slovakia",
+      "file": "health-insurance/build-zp-oznamenie-xml.md"
+    },
+    {
+      "uuid": "ad5db7f2-430d-4d4f-830f-845c0770356d",
+      "name": "Vytvorenie výkazu preddavkov na poistné (dávka 514 XML) pre zdravotnú poisťovňu",
+      "description": "Preveďte mesačnú mzdovú agendu na výkaz preddavkov na poistné (dávka 514) vo formáte XML pre zdravotné poisťovne VšZP, Dôvera a Union cez ePobočku — identifikácia zamestnávateľa a poistenca (rodné číslo), vymeriavací základ a sadzba, preddavok zamestnanca a zamestnávateľa, znížená sadzba pre osoby so zdravotným postihnutím, samostatný výkaz pre každú poisťovňu a súčty splatné, s vyriešeným príkladom",
+      "tags": [
+        "zdravotna poistovna",
+        "vykaz preddavkov",
+        "davka 514",
+        "vszp",
+        "dovera",
+        "union",
+        "epobocka",
+        "preddavky na poistne",
+        "slovensko",
+        "xml",
+        "convert",
+        "build"
+      ],
+      "region": "slovakia",
+      "file": "health-insurance/build-zp-vpp-vszp-xml.md"
+    }
+  ]
+}

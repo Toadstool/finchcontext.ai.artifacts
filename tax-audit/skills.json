@@ -1,0 +1,41 @@
+{
+  "category": "tax-audit",
+  "skills": [
+    {
+      "uuid": "713a248b-6a25-491e-ad41-29fded6ab595",
+      "name": "Build the Form 3CD Tax Audit Report JSON",
+      "description": "Convert books, GST and TDS data into the clause-by-clause Form 3CA/3CB-3CD JSON for the e-filing portal — clause 20(b)/21/26/31/34/44 computed and cross-checked, with flags for the CA",
+      "tags": [
+        "tax-audit",
+        "form-3cd",
+        "india",
+        "44ab",
+        "json",
+        "e-filing",
+        "build"
+      ],
+      "region": "india",
+      "file": "tax-audit/build-form-3cd-json.md"
+    },
+    {
+      "uuid": "67a0c2e2-9c6f-4b30-93f9-75e7eb36b7ec",
+      "name": "Build an IRS Information Document Request (IDR) Response Index",
+      "description": "Convert an IRS Form 4564 IDR and a document set into a structured response index (CSV + JSON) — each numbered IDR item mapped to responsive documents, Bates ranges, privilege/withheld status and page counts, plus a privilege log and a transmittal summary; LB&I / IRM 4.46 aligned with a worked example",
+      "tags": [
+        "tax-audit",
+        "irs",
+        "idr",
+        "form-4564",
+        "examination",
+        "lb&i",
+        "audit",
+        "us",
+        "bates",
+        "build",
+        "convert"
+      ],
+      "region": "us",
+      "file": "tax-audit/build-irs-idr-response-index.md"
+    }
+  ]
+}

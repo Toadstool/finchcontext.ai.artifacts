@@ -1,0 +1,25 @@
+{
+  "category": "disclosure",
+  "skills": [
+    {
+      "uuid": "f442b861-f241-4b5d-8cf4-b0d05ac984fa",
+      "name": "EDINET インラインXBRL（有価証券報告書）を生成",
+      "description": "財務諸表を金融庁EDINETのインラインXBRLに変換します — EDINETタクソノミ（日本基準/IFRS）に基づくタグ付け、ファクト・コンテキスト（期間＋EDINETコード）・単位（JPY）・ディメンション（連結／個別）、スケール／符号／小数、拡張要素のリンク、計算リレーションの整合、表紙項目（提出者・EDINETコード・会計期間）、有価証券報告書の作成例を含みます",
+      "tags": [
+        "edinet",
+        "xbrl",
+        "インラインxbrl",
+        "有価証券報告書",
+        "金融庁",
+        "開示",
+        "japan",
+        "jgaap",
+        "ifrs",
+        "convert",
+        "disclosure"
+      ],
+      "region": "japan",
+      "file": "disclosure/build-edinet-xbrl.md"
+    }
+  ]
+}

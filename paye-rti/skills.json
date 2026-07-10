@@ -1,0 +1,66 @@
+{
+  "category": "paye-rti",
+  "skills": [
+    {
+      "uuid": "e8d64bdd-0891-4b7a-b501-001f630f352b",
+      "name": "Build P11D and P11D(b) Benefits Returns",
+      "description": "Convert employee benefits data into HMRC P11D and P11D(b) submission XML — benefit cash equivalents (cars, fuel, loans, medical), Class 1A NIC, payrolling interaction, and the 6 July deadline",
+      "tags": [
+        "paye",
+        "p11d",
+        "uk",
+        "hmrc",
+        "benefits-in-kind",
+        "class-1a",
+        "xml",
+        "build",
+        "convert"
+      ],
+      "region": "uk",
+      "file": "paye-rti/build-p11d-expenses-benefits.md"
+    },
+    {
+      "uuid": "238497ee-740e-4535-b36f-6be14193f0ba",
+      "name": "Build PAYE RTI Employer Payment Summary (EPS XML)",
+      "description": "Convert an employer's period-level adjustments into the Employer Payment Summary (EPS) — the GovTalk XML that reports amounts reducing the PAYE liability (statutory-pay recovery, CIS deductions suffered, apprenticeship levy) and signals nil payments — sent to HMRC alongside the per-payday FPS, with a worked example",
+      "tags": [
+        "paye",
+        "rti",
+        "real time information",
+        "eps",
+        "employer payment summary",
+        "hmrc",
+        "united kingdom",
+        "uk",
+        "govtalk",
+        "payroll",
+        "build",
+        "xml"
+      ],
+      "region": "uk",
+      "file": "paye-rti/build-rti-eps-xml.md"
+    },
+    {
+      "uuid": "ee08e425-6514-432b-95b3-4a33b80a8f62",
+      "name": "Build PAYE RTI Full Payment Submission (FPS) XML",
+      "description": "Convert a payroll run into the HMRC PAYE Real Time Information Full Payment Submission (FPS) GovTalk XML (HMRC-PAYE-RTI-FPS) — envelope with IRmark and EmpRefs, per-employee pay/tax/NIC reported this period and year-to-date, NI category and LEL/PT/UEL bands, tax code basis, student-loan and statutory payments, starter/leaver handling, and a worked example sent on or before payday",
+      "tags": [
+        "paye",
+        "rti",
+        "fps",
+        "full payment submission",
+        "hmrc",
+        "govtalk",
+        "national insurance",
+        "united kingdom",
+        "uk",
+        "payroll",
+        "xml",
+        "build",
+        "convert"
+      ],
+      "region": "uk",
+      "file": "paye-rti/build-rti-fps-xml.md"
+    }
+  ]
+}

@@ -1,0 +1,67 @@
+{
+  "category": "mtd",
+  "skills": [
+    {
+      "uuid": "ca93f216-40d5-4e93-ac04-b286eaf1ca8a",
+      "name": "Build MTD ITSA Final Declaration (JSON)",
+      "description": "Assemble a taxpayer's finalised year-end figures, adjustments and other income into the End of Period Statement / Final Declaration crystallisation submission for HMRC's Making Tax Digital for Income Tax REST API — annual adjustments, finalDeclaration-intent calculation and calculationId, GBP rounding, NINO/UTR identifiers, due by 31 January, with a worked example.",
+      "tags": [
+        "united kingdom",
+        "uk",
+        "mtd",
+        "making tax digital",
+        "income tax",
+        "itsa",
+        "final declaration",
+        "crystallisation",
+        "hmrc",
+        "json",
+        "build"
+      ],
+      "region": "uk",
+      "file": "mtd/build-mtd-itsa-final-declaration-json.md"
+    },
+    {
+      "uuid": "f39dd8d9-ef58-4d3c-a796-7d7d428201de",
+      "name": "Build MTD for Income Tax Quarterly Update (JSON)",
+      "description": "Convert a business's cumulative income and expenses into the JSON body for HMRC's Making Tax Digital for Income Tax (MTD ITSA) quarterly update API — per business source (self-employment / UK & foreign property), standard or calendar quarter periods, category breakdown or consolidated expenses, GBP 2-decimal rules, cumulative year-to-date basis, fraud-prevention headers, mandatory from 6 April 2026 for qualifying income over £50,000, with a worked example",
+      "tags": [
+        "mtd",
+        "making tax digital",
+        "income tax",
+        "itsa",
+        "hmrc",
+        "quarterly update",
+        "self assessment",
+        "self-employment",
+        "property income",
+        "json",
+        "uk",
+        "convert"
+      ],
+      "region": "uk",
+      "file": "mtd/build-mtd-itsa-quarterly-update-json.md"
+    },
+    {
+      "uuid": "0af5ece9-8e36-4b2c-bfae-cc105debcbbe",
+      "name": "Build MTD VAT Return JSON (HMRC API)",
+      "description": "Convert the nine VAT-return box figures into the JSON body for HMRC's Making Tax Digital VAT API (POST /organisations/vat/{vrn}/returns) — field mapping, computed boxes (totalVatDue, netVatDue), decimal/whole-pound rules, periodKey and finalised handling, and a worked example",
+      "tags": [
+        "making tax digital",
+        "mtd",
+        "vat",
+        "hmrc",
+        "united kingdom",
+        "uk",
+        "vat return",
+        "api",
+        "json",
+        "build",
+        "convert",
+        "period key"
+      ],
+      "region": "uk",
+      "file": "mtd/build-mtd-vat-return-json.md"
+    }
+  ]
+}

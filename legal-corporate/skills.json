@@ -1,0 +1,85 @@
+{
+  "category": "legal-corporate",
+  "skills": [
+    {
+      "uuid": "0009b44d-131a-492d-b67b-f1a1151536b3",
+      "name": "Build a Contract Abstract (Metadata Summary)",
+      "description": "Convert a contract into a structured metadata abstract — parties, term/renewal/notice, value, and key clauses (assignment, change of control, indemnity, limitation of liability, IP, governing law) with clause references, and a worked example",
+      "tags": [
+        "legal-corporate",
+        "contract-abstraction",
+        "clm",
+        "contract-management",
+        "metadata",
+        "us",
+        "build"
+      ],
+      "region": "us",
+      "file": "legal-corporate/build-contract-abstract.md"
+    },
+    {
+      "uuid": "7cf1c389-598e-4ab1-8360-7dea7ea286be",
+      "name": "Build a Playbook-Based Contract Review Issues List",
+      "description": "Convert a contract and a review playbook into a clause-by-clause issues list — deviation from standard, risk rating, preferred/fallback position and a redline-ready note per issue, and a worked example",
+      "tags": [
+        "legal-corporate",
+        "contract-review",
+        "playbook",
+        "clm",
+        "risk",
+        "us",
+        "build"
+      ],
+      "region": "us",
+      "file": "legal-corporate/build-contract-review-issues-list.md"
+    },
+    {
+      "uuid": "8d1ac891-462e-48c7-ada0-da7aa5ad9afc",
+      "name": "Build M&A Disclosure Schedules",
+      "description": "Convert diligence findings into disclosure schedules keyed to the reps & warranties — schedule per rep, exceptions with supporting-document references, explicit None entries and cross-references, and a worked example",
+      "tags": [
+        "legal-corporate",
+        "m-and-a",
+        "disclosure-schedules",
+        "spa",
+        "reps-warranties",
+        "us",
+        "build"
+      ],
+      "region": "us",
+      "file": "legal-corporate/build-disclosure-schedules.md"
+    },
+    {
+      "uuid": "73bcb149-6882-4c4a-9cc1-bb56b5f48e56",
+      "name": "Build an M&A Due Diligence Index & Red-Flag List",
+      "description": "Convert a data room into a due-diligence index and red-flag issues list — documents by workstream (corporate, commercial, IP, employment, data/privacy, litigation), severity, impact and follow-ups, and a worked example",
+      "tags": [
+        "legal-corporate",
+        "m-and-a",
+        "due-diligence",
+        "data-room",
+        "red-flags",
+        "us",
+        "build"
+      ],
+      "region": "us",
+      "file": "legal-corporate/build-ma-due-diligence-index.md"
+    },
+    {
+      "uuid": "5629158c-8910-443b-abb6-61e2f73db046",
+      "name": "Build a Contract Obligation & Milestone Register",
+      "description": "Convert executed contracts into an obligations register — obligation, obligated party, clause reference, trigger/due date, deliverable, penalty/SLA and status, and a worked example",
+      "tags": [
+        "legal-corporate",
+        "obligation-management",
+        "clm",
+        "contract-management",
+        "milestones",
+        "us",
+        "build"
+      ],
+      "region": "us",
+      "file": "legal-corporate/build-obligation-register.md"
+    }
+  ]
+}

@@ -29,21 +29,24 @@ Examples of what a skill produces:
 
 ## Repository structure
 
+The library is **category-first**: skills are organised by category, and **region
+is a per-skill metadata field** (not a folder). All regions' skills of a category
+live together in one folder.
+
 ```
-<region>/
-  skills.json              ← manifest listing every skill in this region
-  <category>/
-    <skill-name>.md        ← the skill itself
-  agents.json              ← manifest of this region's agents (generated)
+<category>/
+  skills.json              ← manifest of every skill in this category (all regions)
+  <skill-name>.md          ← the skill itself
+  agents.json              ← manifest of the agents homed in this category (generated)
   agents/
-    <process>.agent.json   ← an agent: a multi-step process over ≥3 skills (generated)
-    <process>.agent.md     ← human-readable rendering of the agent (generated)
+    <region>-<process>.agent.json   ← an agent: a multi-step process over ≥3 skills (generated)
+    <region>-<process>.agent.md     ← human-readable rendering of the agent (generated)
 ```
 
-- **Region** folder names match the keys in `REGION_NAMES` in `build.mjs` (e.g. `us`, `poland`, `uk`).
-- **Category** folders group related skills (e.g. `ksef`, `employment-tax`, `healthcare-edi`).
-- **Skill file names** use lowercase kebab-case and describe the action: `generate-ksef-fa2-xml.md`, `build-941-mef-xml.md`.
-- **Agents** are not hand-authored — the `agents/` tree and `agents.json` are generated from the skills by `build-agents.mjs` (see [Agents](#agents)). The repo-root `AGENTS.md` indexes them all.
+- **Category** folders group related skills (e.g. `ksef`, `employment-tax`, `healthcare-edi`, `vat`). They are the library's primary axis and the URL segment for the published pages (`/skills/<category>/<skill>.html`).
+- **Region** is a `region` field on every skill (and agent), whose valid values match the keys in `REGION_NAMES` in `build.mjs` (e.g. `us`, `poland`, `uk`). It drives page labels, the web app's markets, and agent grouping — but is never a path segment.
+- **Skill file names** use lowercase kebab-case and describe the action: `generate-ksef-fa2-xml.md`, `build-941-mef-xml.md`. A skill's `file` in the manifest is the root-relative `<category>/<skill-name>.md`. Where the same file name would collide across regions, the region slug is appended (`build-ledes-1998b-billing-canada.md`).
+- **Agents** are not hand-authored — each category's `agents/` tree and `agents.json` are generated from the skills by `build-agents.mjs` (see [Agents](#agents)). An agent is homed under its **primary category** (the first, in sorted order, of the categories its skills touch) and named `<region>-<process>`. The repo-root `AGENTS.md` indexes them all.
 
 ---
 
@@ -195,17 +198,19 @@ Tailor the items to the skill's domain. The checklist is the last thing in the f
 
 ## The manifest (`skills.json`)
 
-Each region folder contains exactly one `skills.json`:
+Each category folder contains exactly one `skills.json`, listing that category's
+skills across every region:
 
 ```json
 {
-  "region": "<region-key>",
+  "category": "<category-slug>",
   "skills": [
     {
       "uuid": "<UUID v4>",
       "name": "<Display name — title case, ≤ 60 chars>",
       "description": "<One sentence: what input → what output, naming the target format>",
       "tags": ["<lowercase tag>", "..."],
+      "region": "<region-key>",
       "file": "<category>/<skill-name>.md"
     }
   ]
@@ -220,7 +225,8 @@ Each region folder contains exactly one `skills.json`:
 | `name` | Title case. Start with a strong verb (`Build`, `Convert`, `Generate`, `Parse`, `File`, `Screen`). Match the H1 closely. |
 | `description` | One sentence. Lead with the conversion: "Convert X into Y — describe key aspects". Under 200 chars. |
 | `tags` | Lowercase, hyphen-separated. Include: target format/standard, region ISO key, topic area, and at least one action verb. First tag is shown as the card's category label in the UI. |
-| `file` | Relative path from the region folder. Use kebab-case. |
+| `region` | The market the skill targets — a key from `REGION_NAMES` in `build.mjs` (e.g. `us`, `germany`, `universal`). |
+| `file` | Root-relative `<category>/<skill-name>.md` (the category matches the containing folder). Use kebab-case. |
 
 ---
 
@@ -374,17 +380,19 @@ agent for humans, with a **"Confirmation required"** gate between every step.
 
 ### Generation (don't hand-edit)
 
-The `agents/` tree and `agents.json` are **build artifacts** — never edit them by hand:
+Each category's `agents/` tree and `agents.json` are **build artifacts** — never edit them by hand:
 
 ```bash
-node build-agents.mjs        # regenerate every region's agents, agents.json, and AGENTS.md
+node build-agents.mjs        # regenerate every category's agents, agents.json, and AGENTS.md
 ```
 
-`build-agents.mjs` is deterministic and idempotent: agent `uuid`s are UUIDv5 from
-`region/process`, and a guard throws if any emitted agent has fewer than 3 skill steps. To
-change which skills an agent contains, **edit the skills** (or the `SLUG_DOMAIN` /
-`PROCESSES` maps in `build-agents.mjs`) and re-run it. The structural test suite excludes
-the `agents/` tree from skill orphan detection because agents are catalogued in
+`build-agents.mjs` reconstructs the per-region view from the category-first manifests, then
+is deterministic and idempotent: agent `uuid`s are UUIDv5 from `region/process`, and a guard
+throws if any emitted agent has fewer than 3 skill steps. Each agent is written under its
+**primary category** folder as `<category>/agents/<region>-<process>.agent.{json,md,full.md}`.
+To change which skills an agent contains, **edit the skills** (or the `SLUG_DOMAIN` /
+`PROCESSES` maps in `build-agents.mjs`) and re-run it. The structural test suite excludes the
+`agents/` trees from skill orphan detection because agents are catalogued in each category's
 `agents.json`, not `skills.json`.
 
 ---
@@ -422,13 +430,14 @@ The user gets a production-ready output, not a draft. The output must be directl
 
 The `build.mjs` script generates the static `/skills/` website from the skill files:
 
-1. Reads every region directory that contains a `skills.json`.
+1. Reads every category directory that contains a `skills.json`.
 2. For each skill, parses the `.md` file and renders HTML with `marked`.
 3. Embeds the raw markdown as a JavaScript string (`window.__SKILL_SOURCE__`) so the page's **Copy Skill**, **Run in Claude**, and **Run in ChatGPT** buttons work without a server.
 4. Extracts the H1 (for `HowTo` schema), H2 steps (for `HowToStep` schema), and the `description` from `skills.json` (for `TechArticle` schema).
-5. Emits `dist/<region>/<skill-name>.html`, `dist/<region>/index.html`, `dist/index.html`, `dist/sitemap.xml`, and `dist/llms.txt`.
+5. Emits `dist/<category>/<skill-name>.html`, `dist/<category>/index.html`, `dist/index.html`, `dist/sitemap.xml`, `dist/llms.txt`, and a combined `dist/skills.json` + `dist/agents.json` (each item tagged with its `region`).
+6. Emits `dist/.htaccess` with **301 redirects from the old region-first URLs** (`/skills/<region>/<category>/<skill>.html`) to the new category-first ones, so existing links and search results keep resolving.
 
-The static HTML pages are the canonical public URLs for each skill (`https://finchcontext.com/skills/<region>/<skill-name>.html`). The raw `.md` files are also served at `/skills/<region>/<file>` and fetched at runtime by the web app.
+The static HTML pages are the canonical public URLs for each skill (`https://finchcontext.com/skills/<category>/<skill-name>.html`). The raw `.md` files are also served at `/skills/<category>/<file>` and fetched at runtime by the web app.
 
 ---
 
@@ -442,7 +451,7 @@ The web app (`finchcontext.web`) fetches `skills.json` at runtime and renders sk
 
 The skill's raw markdown is what gets copied or URL-encoded. The user's source data is added by the user after the skill opens in the AI assistant.
 
-Each region's `agents.json` is served the same way (`/skills/<region>/agents.json`), so the Agent Designer (`/agent-design`) and the Agents gallery (`/agents`) can offer the pre-built regional agents as ready-made starting points.
+The web app fetches the combined, all-regions indexes once — `/skills/skills.json` and `/skills/agents.json` (each item tagged with its `region`) — and filters them client-side by category (and, optionally, by region). The Agent Designer (`/agent-design`) and the Agents gallery (`/agents`) read the same combined `agents.json` to offer the pre-built agents as ready-made starting points.
 
 ---
 

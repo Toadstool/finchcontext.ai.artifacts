@@ -1,0 +1,738 @@
+{
+  "category": "tax",
+  "skills": [
+    {
+      "uuid": "24a85680-7552-410b-baed-8a131636e846",
+      "name": "Build Business Activity Statement (BAS)",
+      "description": "Convert accounting data into the Business Activity Statement lodged with the ATO via SBR — GST (G1/1A/1B), PAYG withholding (W1/W2) and PAYG instalments (T7) labels and the net amount payable or refundable",
+      "tags": [
+        "tax",
+        "australia",
+        "ato",
+        "bas",
+        "gst",
+        "payg",
+        "activity-statement",
+        "convert",
+        "build"
+      ],
+      "region": "australia",
+      "file": "tax/build-bas-gst.md"
+    },
+    {
+      "uuid": "938a5ae3-6d30-41ec-be8a-885763220efe",
+      "name": "Build an OECD Country-by-Country Report XML",
+      "description": "Convert group per-jurisdiction data into the OECD CbC XML Schema v2.0 report — Table 1 summaries, Table 2 entities with activity codes, DocRefId discipline, and GloBE/Master File consistency",
+      "tags": [
+        "tax",
+        "cbc",
+        "country-by-country",
+        "beps",
+        "oecd",
+        "xml",
+        "transfer-pricing",
+        "build"
+      ],
+      "region": "universal",
+      "file": "tax/build-cbc-oecd-xml.md"
+    },
+    {
+      "uuid": "bda2016c-a04a-40d3-b107-4a17006959b5",
+      "name": "Build Country-by-Country Report (CbCR / DAC4, XML)",
+      "description": "Convert an MNE group's per-jurisdiction financials into the Country-by-Country Report as OECD CbC XML v2.0 — Table 1 revenues/profit/tax/employees per jurisdiction, Table 2 constituent entities and activities, Table 3 notes — filed by the ultimate parent under Council Directive (EU) 2016/881 for groups over €750m",
+      "tags": [
+        "tax",
+        "european-union",
+        "eu",
+        "cbcr",
+        "dac4",
+        "country-by-country",
+        "beps",
+        "transfer-pricing",
+        "xml",
+        "convert",
+        "build"
+      ],
+      "region": "european-union",
+      "file": "tax/build-cbcr-dac4-xml.md"
+    },
+    {
+      "uuid": "7fc530ad-102d-45b4-a284-484f84c7fba6",
+      "name": "Build China CIT Annual Reconciliation (Form A)",
+      "description": "Convert accounts and tax adjustments into the China corporate income tax annual reconciliation (企业所得税年度纳税申报表 A类) — taxable income, the 25% rate and tax net of prepayments",
+      "tags": [
+        "china",
+        "corporate-income-tax",
+        "cit",
+        "annual-reconciliation",
+        "huisuanqingjiao",
+        "build"
+      ],
+      "region": "china",
+      "file": "tax/build-cit-annual-reconciliation.md"
+    },
+    {
+      "uuid": "453ec50d-1b32-41c3-bad3-c18fc77640bc",
+      "name": "Build a CRS Report XML (OECD Schema)",
+      "description": "Convert reportable-account data into the OECD CRS XML schema v3 — reporting FI/account-holder/controlling-person blocks, TIN rules per jurisdiction, nil reporting, and corrections (DocRefId/CorrDocRefId)",
+      "tags": [
+        "crs",
+        "oecd",
+        "aeoi",
+        "automatic exchange",
+        "financial accounts",
+        "tax",
+        "global",
+        "xml",
+        "build",
+        "convert",
+        "docrefid"
+      ],
+      "region": "universal",
+      "file": "tax/build-crs-oecd-xml.md"
+    },
+    {
+      "uuid": "6b55522f-187d-4b60-929e-acd7b5dacbf6",
+      "name": "Build DAC6 / MDR Cross-Border Arrangement Disclosure (XML)",
+      "description": "Convert the facts of a reportable cross-border tax arrangement into the DAC6 disclosure as MDR XML — disclosing party capacity, relevant taxpayers, the triggering hallmarks (A–E) and main-benefit test, concerned Member States and value — filed within 30 days under Council Directive (EU) 2018/822",
+      "tags": [
+        "tax",
+        "european-union",
+        "eu",
+        "dac6",
+        "mdr",
+        "mandatory-disclosure",
+        "hallmarks",
+        "xml",
+        "convert",
+        "build"
+      ],
+      "region": "european-union",
+      "file": "tax/build-dac6-mdr-cross-border-arrangement-xml.md"
+    },
+    {
+      "uuid": "02f6c791-a70e-4016-ab03-1e816c34891f",
+      "name": "Build DAC7 / DPI Digital Platform Operator Report (XML)",
+      "description": "Convert a digital platform's reportable seller and consideration data into the DAC7 report as OECD DPI XML — platform operator and seller identity (TIN, VAT, financial identifier), and consideration/fees/taxes per quarter and Relevant Activity — filed with a Member State under Council Directive (EU) 2021/514",
+      "tags": [
+        "tax",
+        "european-union",
+        "eu",
+        "dac7",
+        "dpi",
+        "platform-reporting",
+        "oecd",
+        "xml",
+        "convert",
+        "build"
+      ],
+      "region": "european-union",
+      "file": "tax/build-dac7-dpi-platform-operator-xml.md"
+    },
+    {
+      "uuid": "bb1904f8-7d1a-4d1f-9d55-f22520a4d953",
+      "name": "Générer la déclaration DAS2 (honoraires)",
+      "description": "Convert fees and commissions paid to third parties into the French DAS2 declaration — per-beneficiary identity and amounts by nature — filed through the DSN / TD bilateral channel to the DGFiP",
+      "tags": [
+        "tax",
+        "das2",
+        "france",
+        "honoraires",
+        "dgfip",
+        "dsn",
+        "build"
+      ],
+      "region": "france",
+      "file": "tax/build-das2.md"
+    },
+    {
+      "uuid": "96394665-07f0-4ead-a08a-fde3c52ab43e",
+      "name": "Build DCTFWeb Declaration (eSocial + EFD-Reinf → DARF)",
+      "description": "Convert débitos consolidated from eSocial (S-1299) and EFD-Reinf (R-2099 / R-4099) — reconciled with créditos, compensações and suspensões — into the DCTFWeb declaration for the período and generate the DARF for payment, processed via e-CAC / Portal DCTFWeb (SERPRO)",
+      "tags": [
+        "dctfweb",
+        "tax",
+        "brazil",
+        "brasil",
+        "darf",
+        "esocial",
+        "efd-reinf",
+        "e-cac",
+        "serpro",
+        "convert",
+        "build"
+      ],
+      "region": "brazil",
+      "file": "tax/build-dctfweb.md"
+    },
+    {
+      "uuid": "51d1406e-c3d4-4b11-80f6-4eefbcf913d9",
+      "name": "Build e-Bupot Unifikasi (bukti potong) XML",
+      "description": "Convert withholding-tax data into e-Bupot Unifikasi electronic bukti potong for PPh Pasal 23, 26, 4 ayat (2) and 15 and roll them into the consolidated SPT Masa PPh Unifikasi filed via DJP / Coretax — kode objek pajak, penghasilan bruto, tarif, PPh dipotong, the higher non-NPWP rate, P3B treaty handling, and SKB/DTP facilities.",
+      "tags": [
+        "indonesia",
+        "e-bupot-unifikasi",
+        "bukti-potong",
+        "pph",
+        "withholding",
+        "coretax",
+        "npwp",
+        "xml",
+        "convert",
+        "build"
+      ],
+      "region": "indonesia",
+      "file": "tax/build-e-bupot-unifikasi-xml.md"
+    },
+    {
+      "uuid": "a586ece1-c72e-4385-a889-48b463680596",
+      "name": "Build F24 Delega di Pagamento (Telematico)",
+      "description": "Convert tax and contribution amounts due into the F24 delega di pagamento (modello F24 telematico) with the correct codici tributo / causali contributo, transmitted via Entratel/Fisconline for unified payment of imposte and contributi and the compensazione of crediti",
+      "tags": [
+        "tax",
+        "f24",
+        "italy",
+        "italia",
+        "agenzia-entrate",
+        "entratel",
+        "codici-tributo",
+        "versamento-unificato",
+        "convert",
+        "build"
+      ],
+      "region": "italy",
+      "file": "tax/build-f24-delega-pagamento.md"
+    },
+    {
+      "uuid": "c1637a53-20ea-4ea1-bc34-4737350104ff",
+      "name": "Build the FBT Return (Fringe Benefits Tax)",
+      "description": "Convert benefit registers into the ATO FBT return — statutory valuations, Type 1/Type 2 gross-up, tax payable, and per-employee RFBA amounts for Single Touch Payroll",
+      "tags": [
+        "tax",
+        "fbt",
+        "australia",
+        "ato",
+        "fringe-benefits",
+        "rfba",
+        "build"
+      ],
+      "region": "australia",
+      "file": "tax/build-fbt-return.md"
+    },
+    {
+      "uuid": "3bb936a7-f44a-49b6-bf95-5dbe618c9c9f",
+      "name": "Build Form 16 Part B From Payroll Data",
+      "description": "Convert annual payroll and investment-proof data into Form 16 Part B figures (JSON) — gross salary 17(1)/(2)/(3), section 10 exemptions, Chapter VI-A deductions, old vs new regime tax, and TDS reconciliation with Form 24Q",
+      "tags": [
+        "income-tax",
+        "form-16",
+        "india",
+        "tds",
+        "payroll",
+        "24q",
+        "json",
+        "build",
+        "convert"
+      ],
+      "region": "india",
+      "file": "tax/build-form16.md"
+    },
+    {
+      "uuid": "6983e98b-eb43-4b81-a86f-a70d4405dca0",
+      "name": "Gewerbesteuererklärung als ELSTER-XML erzeugen",
+      "description": "Convert trade-income data into the German Gewerbesteuererklärung — §8 add-backs, §9 reductions, the 3.5% Messbetrag and trade tax at the municipal Hebesatz — for ELSTER",
+      "tags": [
+        "tax",
+        "gewerbesteuer",
+        "germany",
+        "trade-tax",
+        "elster",
+        "messbetrag",
+        "build"
+      ],
+      "region": "germany",
+      "file": "tax/build-gewerbesteuer-xml.md"
+    },
+    {
+      "uuid": "728cf1b7-65f2-448f-abba-5b35b2200e84",
+      "name": "Build the GST F5 Return",
+      "description": "Convert sales and purchase data into the IRAS GST F5 return boxes (JSON) — standard/zero-rated/exempt supplies, taxable purchases, output and input tax, net GST, imports under schemes, and reverse charge",
+      "tags": [
+        "tax",
+        "gst",
+        "gst-f5",
+        "singapore",
+        "iras",
+        "json",
+        "build",
+        "convert"
+      ],
+      "region": "singapore",
+      "file": "tax/build-gst-f5-return.md"
+    },
+    {
+      "uuid": "771912a5-f7df-4d70-9945-3f26bb768a41",
+      "name": "Build the GST/HST Return (Form GST34) for CRA NETFILE",
+      "description": "Convert sales/purchase data into the GST/HST return (form GST34) filed via CRA GST/HST NETFILE — line 101 sales, 103 tax collected, 106 input tax credits and 109 net tax — accounting for place-of-supply HST rates by province",
+      "tags": [
+        "tax",
+        "canada",
+        "cra",
+        "gst",
+        "hst",
+        "gst34",
+        "netfile",
+        "convert",
+        "build"
+      ],
+      "region": "canada",
+      "file": "tax/build-gst-hst-return.md"
+    },
+    {
+      "uuid": "4a569b66-c141-4665-b9c2-60a1adaca414",
+      "name": "法人税確定申告XMLを作成（e-Tax）",
+      "description": "会社の財務数値と税務調整を法人税の確定申告（国税庁の e-Tax XML 形式）に対応付けます — 別表（各種付表）と本表、所得金額の計算、税率と税額、地方法人税、欠損金の繰越、納付税額、合計の整合、および電子申告に対応した実例を含みます",
+      "tags": [
+        "corporation tax",
+        "法人税",
+        "確定申告",
+        "e-tax",
+        "nta",
+        "別表",
+        "japan",
+        "tax",
+        "build",
+        "convert",
+        "xml"
+      ],
+      "region": "japan",
+      "file": "tax/build-houjinzei-etax-xml.md"
+    },
+    {
+      "uuid": "33b67d4b-c80a-41a9-b92d-89ed2babd497",
+      "name": "法定調書および合計表（e-Tax XML）を生成",
+      "description": "年間の支払・源泉徴収記録を国税庁e-Taxの法定調書XMLに変換します — 報酬・料金等の支払調書、不動産の使用料等の支払調書、配当等の支払調書などの各調書と、対応する法定調書合計表をまとめます。提出義務者の法人番号、受給者のマイナンバー（個人番号）／法人番号、支払区分ごとの提出基準、支払金額・源泉徴収税額（10.21%等）、円の小数なしルール、合計表と明細の整合、1月31日提出期限に対応した作成例を含みます",
+      "tags": [
+        "法定調書",
+        "法定調書合計表",
+        "支払調書",
+        "e-tax",
+        "国税庁",
+        "源泉徴収",
+        "マイナンバー",
+        "法人番号",
+        "日本",
+        "xml",
+        "build",
+        "tax"
+      ],
+      "region": "japan",
+      "file": "tax/build-houtei-chosho-xml.md"
+    },
+    {
+      "uuid": "8a3d93fb-0c2b-4169-b020-6cdcc8148c3b",
+      "name": "Build China IIT withholding declaration (个人所得税扣缴申报表) data",
+      "description": "Convert payroll into the individual income tax (个人所得税) withholding declaration (扣缴申报表) filed via the withholding client / natural-person electronic tax bureau (自然人电子税务局 / 扣缴客户端), applying the cumulative withholding method (累计预扣法) with 减除费用, 三险一金 专项扣除, 专项附加扣除 and the 预扣率表 to the State Taxation Administration (STA)",
+      "tags": [
+        "china",
+        "iit",
+        "个人所得税",
+        "扣缴客户端",
+        "withholding",
+        "专项附加扣除",
+        "convert",
+        "build"
+      ],
+      "region": "china",
+      "file": "tax/build-iit-withholding-filing.md"
+    },
+    {
+      "uuid": "2ffb1090-5f09-45a6-b06a-f42c33963fcc",
+      "name": "Build the INK2 Corporate Tax Return (SRU Files)",
+      "description": "Convert a Swedish AB's books into INK2 SRU files — INFO.SRU plus BLANKETTER.SRU with INK2R/INK2S field codes and a recomputed book-to-taxable-income walk — for Skatteverket file transfer",
+      "tags": [
+        "ink2",
+        "sru",
+        "sweden",
+        "corporate-tax",
+        "skatteverket",
+        "build"
+      ],
+      "region": "sweden",
+      "file": "tax/build-ink2-sru.md"
+    },
+    {
+      "uuid": "94abdcdd-4815-463e-8b47-be6539b7caca",
+      "name": "Build an ITR14 Company Income Tax Return (SARS eFiling)",
+      "description": "Convert company financial statements into the ITR14 corporate income tax return on SARS eFiling — company particulars, the tax computation reconciling accounting profit to taxable income (capital allowances, the 80% assessed-loss limitation) and normal tax",
+      "tags": [
+        "tax",
+        "south-africa",
+        "sars",
+        "efiling",
+        "itr14",
+        "corporate-income-tax",
+        "convert",
+        "build"
+      ],
+      "region": "south-africa",
+      "file": "tax/build-itr14-corporate.md"
+    },
+    {
+      "uuid": "96c8549f-a9a8-43df-99d2-3a25ca98ff5a",
+      "name": "Build the Modello 770 Withholding Return",
+      "description": "Convert the year's withholding ledger and F24 payments into the Modello 770 quadri (ST, SV, SX) — every period × codice tributo row balanced and reconciled to the CU certifications",
+      "tags": [
+        "tax",
+        "modello-770",
+        "italy",
+        "withholding",
+        "entratel",
+        "reconciliation",
+        "build"
+      ],
+      "region": "italy",
+      "file": "tax/build-modello-770.md"
+    },
+    {
+      "uuid": "d3ff0f71-7bec-48c0-8a5a-3b37667ed55b",
+      "name": "Build the Modelo 111 Quarterly Withholding Return",
+      "description": "Convert quarterly payroll and professional-fee withholding into the AEAT Modelo 111 casilla dataset — trabajo and actividades blocks recomputed from the per-person ledger",
+      "tags": [
+        "tax",
+        "modelo-111",
+        "spain",
+        "aeat",
+        "irpf",
+        "withholding",
+        "build"
+      ],
+      "region": "spain",
+      "file": "tax/build-modelo-111.md"
+    },
+    {
+      "uuid": "764b0d28-e1ab-421c-b6af-606fa7dbd475",
+      "name": "Build the Modelo 190 Annual Withholding Summary",
+      "description": "Convert the year's per-perceptor withholding ledger into the AEAT Modelo 190 fixed-width file — clave/subclave records reconciled to the four Modelo 111 quarters",
+      "tags": [
+        "tax",
+        "modelo-190",
+        "spain",
+        "aeat",
+        "irpf",
+        "annual-summary",
+        "build"
+      ],
+      "region": "spain",
+      "file": "tax/build-modelo-190.md"
+    },
+    {
+      "uuid": "22641293-1613-4b0f-ac34-cb891a54d0e1",
+      "name": "Muhtasar ve Prim Hizmet Beyannamesi hazırla ve e-Beyanname ile gönder",
+      "description": "Convert payroll withholding (gelir vergisi stopajı, damga vergisi) and SGK social-security data into the combined Muhtasar ve Prim Hizmet Beyannamesi prepared in the BDP and filed via e-Beyanname — withholding lines by ödeme türü/kod, per-employee TCKN with prim gün sayısı, prim matrahı within the taban/tavan, meslek kodu, premium shares and teşvik, reconciling to the ödenecek stopaj/damga and SGK premium totals.",
+      "tags": [
+        "turkey",
+        "turkiye",
+        "muhtasar-prim-hizmet",
+        "sgk",
+        "stopaj",
+        "payroll",
+        "bdp",
+        "e-beyanname",
+        "gib",
+        "build",
+        "convert"
+      ],
+      "region": "turkey",
+      "file": "tax/build-muhtasar-prim-hizmet-beyannamesi.md"
+    },
+    {
+      "uuid": "450bc98f-e2ce-4cd6-b054-b57eb428c309",
+      "name": "Build the NR4 Non-Resident Withholding Return XML",
+      "description": "Convert non-resident payment records into the CRA NR4 return XML — slips with income/exemption codes, recomputed Part XIII withholding and summary totals tied to remittances",
+      "tags": [
+        "nr4",
+        "canada",
+        "withholding-tax",
+        "cra",
+        "non-resident",
+        "xml",
+        "build"
+      ],
+      "region": "canada",
+      "file": "tax/build-nr4-xml.md"
+    },
+    {
+      "uuid": "d1237584-e846-4d71-941c-420b266f8ff7",
+      "name": "Build the Pillar Two GloBE Information Return (GIR)",
+      "description": "Convert MNE constituent-entity data into the OECD GIR XML — jurisdictional ETR and top-up tax computation, safe-harbour elections, corporate-structure section, first filings due 30 June 2026, and a worked example",
+      "tags": [
+        "pillar two",
+        "globe information return",
+        "gir",
+        "oecd",
+        "minimum tax",
+        "tax",
+        "global",
+        "xml",
+        "build",
+        "convert",
+        "top-up tax"
+      ],
+      "region": "universal",
+      "file": "tax/build-pillar2-globe-information-return.md"
+    },
+    {
+      "uuid": "77debaa2-5795-4365-a428-33eea1770721",
+      "name": "Build the Withholding Returns P.N.D.3 / P.N.D.53",
+      "description": "Convert payments to suppliers into the Thai P.N.D.3 (individuals) and P.N.D.53 (juristic persons) withholding returns — payee, income type, rate and tax withheld — for RD e-Filing",
+      "tags": [
+        "tax",
+        "pnd3",
+        "pnd53",
+        "thailand",
+        "withholding",
+        "revenue-department",
+        "build"
+      ],
+      "region": "thailand",
+      "file": "tax/build-pnd3-pnd53.md"
+    },
+    {
+      "uuid": "4a9d2f61-7c38-4e05-8b1a-9f3e6d0c7245",
+      "name": "消費税及び地方消費税の申告（e-Tax XML）を生成",
+      "description": "売上・仕入の元帳を消費税及び地方消費税の申告書（e-Tax XML）に変換します — 税率別（標準10%＝国税7.8%、軽減8%＝国税6.24%）の課税標準、適格請求書（インボイス）制度に対応した仕入税額控除（一般／簡易課税／2割特例）、地方消費税（国税×22/78）、中間納付控除、円未満の端数処理、計算例を含みます",
+      "tags": [
+        "消費税",
+        "consumption tax",
+        "e-tax",
+        "国税庁",
+        "インボイス制度",
+        "仕入税額控除",
+        "簡易課税",
+        "japan",
+        "convert",
+        "tax",
+        "地方消費税"
+      ],
+      "region": "japan",
+      "file": "tax/build-shohizei-etax-xml.md"
+    },
+    {
+      "uuid": "b51e6612-8192-477e-9066-59dcc012f002",
+      "name": "Build SIRE Retenciones/Percepciones File",
+      "description": "Convert withholding data into the SIRE (Sistema Integral de Retenciones Electrónicas) file for ARCA — retenciones and percepciones of IVA and Ganancias and the resulting certificados",
+      "tags": [
+        "tax",
+        "argentina",
+        "arca",
+        "afip",
+        "sire",
+        "retenciones",
+        "percepciones",
+        "convert",
+        "build"
+      ],
+      "region": "argentina",
+      "file": "tax/build-sire-retenciones.md"
+    },
+    {
+      "uuid": "b71016b6-a2e4-48f7-8831-1e80f0bd76bf",
+      "name": "Build the Norwegian Company Tax Return (Skattemelding)",
+      "description": "Convert an AS's books into the new company skattemelding dataset — næringsspesifikasjon, saldo depreciation, temporary-difference roll and a recomputed taxable-income walk at 22%",
+      "tags": [
+        "skattemelding",
+        "norway",
+        "corporate-tax",
+        "skatteetaten",
+        "altinn",
+        "build"
+      ],
+      "region": "norway",
+      "file": "tax/build-skattemelding-company.md"
+    },
+    {
+      "uuid": "cd4efbf1-740c-481f-a3ed-98698ccf8437",
+      "name": "Build the SPED ECF (IRPJ/CSLL Annual Return)",
+      "description": "Convert the ECD accounting result and e-Lalur adjustments into the SPED ECF file — lucro real chain, 30% loss trava, IRPJ/CSLL recomputed and reconciled to DARF estimates",
+      "tags": [
+        "tax",
+        "sped",
+        "ecf",
+        "brazil",
+        "irpj",
+        "csll",
+        "lucro-real",
+        "build"
+      ],
+      "region": "brazil",
+      "file": "tax/build-sped-ecf.md"
+    },
+    {
+      "uuid": "3e202405-62f0-4c7d-89a5-1d50d3400402",
+      "name": "Build SPT Tahunan PPh Badan (Formulir 1771)",
+      "description": "Convert a company's annual financials and koreksi fiskal into the SPT Tahunan PPh Badan formulir 1771 corporate return filed as e-SPT / e-Form via DJP / Coretax — penghasilan neto fiskal, kompensasi kerugian, penghasilan kena pajak, PPh terutang at the 22% rate or Pasal 31E / 0,5% facility, kredit pajak PPh 22/23/24/25, and the PPh Pasal 29 / 28A settlement.",
+      "tags": [
+        "indonesia",
+        "spt-tahunan",
+        "pph-badan",
+        "formulir-1771",
+        "corporate-tax",
+        "coretax",
+        "npwp",
+        "convert",
+        "build"
+      ],
+      "region": "indonesia",
+      "file": "tax/build-spt-tahunan-badan.md"
+    },
+    {
+      "uuid": "ccf64486-3f6f-4360-863a-8fe9e6d4d5a3",
+      "name": "Build a T2 Corporation Income Tax Return (Corporation Internet Filing)",
+      "description": "Convert corporate financial statements into the T2 return for CRA Corporation Internet Filing — GIFI-coded balance sheet and income statement (Schedules 100/125), Schedule 1 reconciliation, CCA and the small-business deduction — transmitted as certified-software output",
+      "tags": [
+        "tax",
+        "canada",
+        "cra",
+        "t2",
+        "corporation",
+        "gifi",
+        "corporate-income-tax",
+        "convert",
+        "build"
+      ],
+      "region": "canada",
+      "file": "tax/build-t2-corporation-internet-filing.md"
+    },
+    {
+      "uuid": "16eee4da-90a3-4835-805d-fd6d2f6ad714",
+      "name": "Build a T5 Statement of Investment Income Return (XML)",
+      "description": "Convert investment income into the T5 information return XML filed via CRA Internet File Transfer — eligible/other-than-eligible dividends with gross-up and dividend tax credit, Canadian-source interest, and the T5 Summary box totals",
+      "tags": [
+        "tax",
+        "canada",
+        "cra",
+        "t5",
+        "investment-income",
+        "dividends",
+        "information-return",
+        "xml",
+        "convert",
+        "build"
+      ],
+      "region": "canada",
+      "file": "tax/build-t5-investment-income-xml.md"
+    },
+    {
+      "uuid": "b1bff7c0-48a2-46af-a122-ee718c607cbd",
+      "name": "Build a Taxable Payments Annual Report (TPAR)",
+      "description": "Convert contractor payment data into the Taxable Payments Annual Report lodged with the ATO — one payee record per contractor with ABN, gross amount paid (incl. GST), GST component and any no-ABN tax withheld — for TPRS-covered industries by 28 August",
+      "tags": [
+        "tax",
+        "australia",
+        "ato",
+        "tpar",
+        "tprs",
+        "contractors",
+        "convert",
+        "build"
+      ],
+      "region": "australia",
+      "file": "tax/build-taxable-payments-annual-report.md"
+    },
+    {
+      "uuid": "e81b49b8-fbc7-4a17-a129-35f7da24fa96",
+      "name": "Build Korean Withholding Tax Return (원천징수이행상황신고서)",
+      "description": "Convert payroll and payment data into the withholding tax return (원천징수이행상황신고서) filed via HomeTax (홈택스) — withheld income tax on wage/salary income (근로소득), business/freelance income (사업소득) and other income, NTS income codes, the accompanying local income tax (지방소득세), and a worked example.",
+      "tags": [
+        "korea",
+        "south-korea",
+        "withholding-tax",
+        "원천징수이행상황신고서",
+        "원천징수",
+        "근로소득",
+        "사업소득",
+        "hometax",
+        "convert",
+        "build"
+      ],
+      "region": "korea",
+      "file": "tax/build-withholding-tax-filing.md"
+    },
+    {
+      "uuid": "4d2fdc2e-527b-40ad-8567-7791fada9763",
+      "name": "Build the withholding tax (WHT) return — ZATCA",
+      "description": "Convert payments made by a Saudi-resident payer to non-resident beneficiaries into the withholding tax (WHT) return filed with ZATCA — classifying each payment by type and applying the statutory rate (royalties and related-party payments 15%, services/rent/dividends/loan charges 5%, management fees 20%), computing WHT on the gross amount with any double-tax-treaty reduction, and totalling the monthly tax to remit, with a worked example",
+      "tags": [
+        "withholding-tax",
+        "wht",
+        "saudi-arabia",
+        "ksa",
+        "zatca",
+        "non-resident",
+        "royalties",
+        "treaty",
+        "convert",
+        "build",
+        "tax"
+      ],
+      "region": "saudi-arabia",
+      "file": "tax/build-withholding-tax-return-zatca.md"
+    },
+    {
+      "uuid": "0528ba09-09dd-46d9-810c-50012e35ef10",
+      "name": "Build Korean Year-End Tax Settlement (연말정산) Dataset",
+      "description": "Convert annual wage/salary income (근로소득) and deduction data into the year-end tax settlement (연말정산) dataset filed via HomeTax (홈택스) — reconciling withheld income tax against the final liability using income deductions (소득공제) and tax credits (세액공제) seeded from the simplified data service (간소화자료), with a worked example.",
+      "tags": [
+        "korea",
+        "south-korea",
+        "tax",
+        "year-end-settlement",
+        "연말정산",
+        "소득공제",
+        "세액공제",
+        "간소화자료",
+        "hometax",
+        "convert",
+        "build"
+      ],
+      "region": "korea",
+      "file": "tax/build-yearend-tax-settlement.md"
+    },
+    {
+      "uuid": "5d360d76-254b-456f-a901-3104e8e60bc6",
+      "name": "Build the ZATCA Zakat declaration",
+      "description": "Convert audited financial-statement figures into the annual Zakat declaration filed with ZATCA for Saudi/GCC-owned entities — the net-worth (sources-of-funds) Zakat-base computation adding capital, reserves, retained earnings, long-term liabilities and adjusted profit, deducting qualifying fixed/long-term assets and investments, floored at adjusted net profit, charged at 2.5% (with the Gregorian-year uplift) and the foreign share split to 20% corporate income tax, with a worked example",
+      "tags": [
+        "zakat",
+        "saudi-arabia",
+        "ksa",
+        "zatca",
+        "zakat-base",
+        "financial-statements",
+        "corporate-tax",
+        "convert",
+        "build",
+        "tax"
+      ],
+      "region": "saudi-arabia",
+      "file": "tax/build-zakat-declaration.md"
+    },
+    {
+      "uuid": "bb819117-2dae-443f-899b-46ddc32f303c",
+      "name": "Parse a CRS Status Message (CRS-STM)",
+      "description": "Convert an OECD CRS Status Message XML into a validation-error triage report — file vs record errors resolved to DocRefIds with an OECD2/OECD3 correction plan",
+      "tags": [
+        "tax",
+        "crs",
+        "aeoi",
+        "status-message",
+        "oecd",
+        "xml",
+        "parse"
+      ],
+      "region": "universal",
+      "file": "tax/parse-crs-status-message.md"
+    }
+  ]
+}

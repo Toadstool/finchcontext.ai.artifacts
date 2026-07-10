@@ -215,8 +215,8 @@ european-union/insurance/build-ifrs17-esef-tagging.md
 india/payments/build-nach-mandate-file.md
 australia/payments/build-becs-aba-file.md
 brazil/payments/build-cnab240-file.md
-canada/legal-ediscovery/build-ledes-1998b-billing.md
-india/legal-ediscovery/build-ledes-1998b-billing.md
+canada/legal-ediscovery/build-ledes-1998b-billing-canada.md
+india/legal-ediscovery/build-ledes-1998b-billing-india.md
 us/legal-disputes/build-investigation-plan.md
 us/legal-disputes/build-interview-memo.md
 us/legal-corporate/build-disclosure-schedules.md

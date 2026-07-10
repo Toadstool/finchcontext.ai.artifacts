@@ -1,0 +1,70 @@
+{
+  "category": "jpk",
+  "skills": [
+    {
+      "uuid": "0a6bf83e-86d6-456c-be91-2326bb7cd84b",
+      "name": "Budowa pliku XML JPK_KR_PD (księgi rachunkowe CIT)",
+      "description": "Przekształć księgi rachunkowe, plan kont, zapisy dziennika i uzgodnienie wyniku księgowego z podatkowym w plik SAF-T JPK_KR_PD — strukturę JPK_CIT przekazywaną do KAS; mapowanie zestawienia obrotów i sald, dziennika i zapisów na kontach, znaczniki podatkowe (koszty niestanowiące KUP, KSeF), reguła ΣWn = ΣMa oraz uzgodnienie z deklaracją CIT-8, z przykładem dla roku obrotowego rozpoczętego w 2025",
+      "tags": [
+        "jpk",
+        "jpk_kr_pd",
+        "jpk_cit",
+        "saf-t",
+        "polska",
+        "cit",
+        "ksiegi rachunkowe",
+        "xml",
+        "build",
+        "convert",
+        "ministerstwo finansow",
+        "kas"
+      ],
+      "region": "poland",
+      "file": "jpk/build-jpk-kr-pd-xml.md"
+    },
+    {
+      "uuid": "954d9491-6a0b-4e9a-95cb-1dd92c4077d9",
+      "name": "Budowa pliku XML JPK_ST_KR (ewidencja środków trwałych CIT)",
+      "description": "Przekształć ewidencję środków trwałych oraz wartości niematerialnych i prawnych w plik SAF-T JPK_ST_KR towarzyszący JPK_KR_PD w ramach obowiązku JPK_CIT przekazywanego do KAS — rekord na środek (numer inwentarzowy, klasyfikacja KŚT, wartość początkowa), metoda i stawka amortyzacji z rozróżnieniem amortyzacji bilansowej i podatkowej, zwiększenia/modernizacje/likwidacje oraz uzgodnienie z kontami JPK_KR_PD i wynikiem CIT-8",
+      "tags": [
+        "jpk",
+        "jpk_st_kr",
+        "jpk_cit",
+        "saf-t",
+        "polska",
+        "cit",
+        "srodki trwale",
+        "kst",
+        "amortyzacja",
+        "xml",
+        "build",
+        "convert",
+        "ministerstwo finansow",
+        "kas"
+      ],
+      "region": "poland",
+      "file": "jpk/build-jpk-st-kr-xml.md"
+    },
+    {
+      "uuid": "a1d9f6c3-2b84-4e7a-9c15-7f0e3d8b2a46",
+      "name": "Budowa pliku XML JPK_V7M (JPK_VAT z deklaracją)",
+      "description": "Przekształć miesięczne rejestry sprzedaży i zakupów VAT oraz pozycje deklaracji w prawidłowy plik XML JPK_V7M — mapowanie nagłówka, podmiotu, deklaracji (pola P_*) i ewidencji (wiersze K_*, kody GTU i oznaczenia procedur), reguły zaokrągleń do pełnych złotych, sumy kontrolne oraz kompletny przykład sprzedaży i zakupu gotowy do wysyłki na bramkę KAS",
+      "tags": [
+        "jpk",
+        "jpk_v7m",
+        "jpk_vat",
+        "saf-t",
+        "polska",
+        "vat",
+        "deklaracja vat",
+        "xml",
+        "build",
+        "convert",
+        "ministerstwo finansow",
+        "kas"
+      ],
+      "region": "poland",
+      "file": "jpk/build-jpk-v7m-xml.md"
+    }
+  ]
+}

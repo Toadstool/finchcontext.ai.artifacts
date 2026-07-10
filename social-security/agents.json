@@ -1,0 +1,20 @@
+{
+  "category": "social-security",
+  "agents": [
+    {
+      "uuid": "292ba647-45ea-53f0-8558-d42e3bc7fb58",
+      "process": "payroll-workforce",
+      "region": "czech",
+      "name": "Czech Republic Payroll & Workforce Compliance Agent",
+      "description": "Complex, multi-step Payroll & Workforce Compliance process for Czech Republic: the pay-cycle close — payroll tax returns, social-security / pension contributions and year-end wage statements. Orchestrates 5 skills end to end with intake, cross-filing reconciliation and submission gates.",
+      "skillStepCount": 5,
+      "stepCount": 8,
+      "categorySlugs": [
+        "social-security"
+      ],
+      "file": "social-security/agents/czech-payroll-workforce.agent.json",
+      "doc": "social-security/agents/czech-payroll-workforce.agent.md",
+      "fullDoc": "social-security/agents/czech-payroll-workforce.agent.full.md"
+    }
+  ]
+}

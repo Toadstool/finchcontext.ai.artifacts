@@ -1,17 +1,22 @@
 // Layer 1 — build output. The site is built up front by global-setup.mjs
 // (Vitest globalSetup), so these tests assert against the already-generated
 // dist/: the emitted artifacts, the per-page SEO/JSON-LD payload, and the
-// llms.txt map.
+// llms.txt map. The library is category-first: a skill's page lives at
+// /skills/<category>/<skill>.html (region is metadata), an agent's at
+// /skills/<primary-category>/agents/<region>-<process>.html.
 import { describe, it, expect, beforeAll } from "vitest";
 import { existsSync, readFileSync } from "node:fs";
 import { join } from "node:path";
-import { ROOT, allSkills, allAgents, regionDirs } from "../lib/skills.mjs";
+import { ROOT, allSkills, allAgents, categoryDirs } from "../lib/skills.mjs";
 
 const out = join(ROOT, "dist");
 
 // Must mirror build.mjs (SITE + "/skills"). Used to assert canonical URLs.
 const SITE = "https://finchcontext.com";
 const BASE = `${SITE}/skills`;
+
+// The root-relative HTML path for a skill (its `file` with .md → .html).
+const htmlOf = (s) => s.file.replace(/\.md$/, ".html");
 
 // Same HTML-attribute escaping build.mjs applies (esc()), so tests can compare
 // meta content against the raw manifest values.
@@ -65,9 +70,22 @@ describe("static site build", () => {
     expect(htaccess).toMatch(/ErrorDocument\s+404\s+\/skills\/index\.html/);
   });
 
+  it("injects the region→category 301 redirects for old region-first URLs", () => {
+    const htaccess = readFileSync(join(out, ".htaccess"), "utf8");
+    // The generic region-strip rule (drops the leading region segment), and the
+    // region alternation includes a known region.
+    expect(htaccess).toContain("/(.+\\.html)$ /skills/$2 [R=301,L]");
+    expect(htaccess).toMatch(/RewriteRule \^\(argentina\|[a-z|-]*us\)/);
+    // One explicit rule per agent (its new path can't be derived by stripping).
+    for (const a of allAgents()) {
+      const rule = `RewriteRule ^${a.region}/agents/${a.process}\\.html$ /skills/${a.htmlPath} [R=301,L]`;
+      expect(htaccess, `${a.region}/${a.process}`).toContain(rule);
+    }
+  });
+
   it("emits an HTML page for every skill", () => {
     const missing = allSkills()
-      .map((s) => join(s.region, s.file.replace(/\.md$/, ".html")))
+      .map((s) => htmlOf(s))
       .filter((p) => !existsSync(join(out, p)));
     expect(missing).toEqual([]);
   });
@@ -82,20 +100,20 @@ describe("static site build", () => {
   it("lists every skill in the sitemap", () => {
     const sitemap = readFileSync(join(out, "sitemap.xml"), "utf8");
     const missing = allSkills()
-      .map((s) => `${s.region}/${s.file.replace(/\.md$/, ".html")}`)
+      .map((s) => htmlOf(s))
       .filter((p) => !sitemap.includes(p));
     expect(missing).toEqual([]);
   });
 
-  it("copies each region's raw skills.json + .md alongside the HTML (web app fetches them at runtime)", () => {
-    // build.mjs copies the region folder verbatim before rendering; if that ever
-    // regresses the live site can render a page but fail to load the source.
+  it("copies each category's raw skills.json + .md alongside the HTML (web app fetches them at runtime)", () => {
+    // build.mjs copies the category folder verbatim before rendering; if that
+    // ever regresses the live site can render a page but fail to load the source.
     const missing = [];
-    for (const region of regionDirs()) {
-      if (!existsSync(join(out, region, "skills.json"))) missing.push(`${region}/skills.json`);
+    for (const category of categoryDirs()) {
+      if (!existsSync(join(out, category, "skills.json"))) missing.push(`${category}/skills.json`);
     }
     for (const s of allSkills()) {
-      if (!existsSync(join(out, s.region, s.file))) missing.push(s.relPath);
+      if (!existsSync(join(out, s.file))) missing.push(s.relPath);
     }
     expect(missing).toEqual([]);
   });
@@ -104,18 +122,18 @@ describe("static site build", () => {
 describe("index page", () => {
   const html = () => readFileSync(join(out, "index.html"), "utf8");
 
-  it("links to every region's page", () => {
+  it("links to every category's page", () => {
     const idx = html();
-    const missing = regionDirs().filter(
-      (region) => !idx.includes(`href="${BASE}/${region}/"`)
+    const missing = categoryDirs().filter(
+      (category) => !idx.includes(`href="${BASE}/${category}/"`)
     );
     expect(missing).toEqual([]);
   });
 
-  it("does not link to individual skill pages (those live on the regional pages)", () => {
+  it("does not link to individual skill pages (those live on the category pages)", () => {
     const idx = html();
     const leaked = allSkills()
-      .filter((s) => idx.includes(`${BASE}/${s.region}/${s.file.replace(/\.md$/, ".html")}`))
+      .filter((s) => idx.includes(`${BASE}/${htmlOf(s)}`))
       .map((s) => s.relPath);
     expect(leaked).toEqual([]);
   });
@@ -126,59 +144,44 @@ describe("index page", () => {
     expect(/<title>[^<]+<\/title>/.test(idx)).toBe(true);
     expect(/<meta name="description" content="[^"]+"/.test(idx)).toBe(true);
   });
-
-  it("shows a humanized name (not the raw folder slug) for every region", () => {
-    // A region link labelled with its lowercase folder slug means build.mjs fell
-    // back because REGION_NAMES is missing an entry — an SEO/UX regression.
-    const idx = html();
-    const offenders = [];
-    for (const region of regionDirs()) {
-      const m = idx.match(
-        new RegExp(`href="${BASE}/${region}/">([^<]+)</a>`)
-      );
-      if (!m) offenders.push(`${region}: no link`);
-      else if (m[1] === region) offenders.push(`${region}: raw slug label`);
-    }
-    expect(offenders).toEqual([]);
-  });
 });
 
-describe("regional pages", () => {
-  const pageFor = (region) => join(out, region, "index.html");
+describe("category pages", () => {
+  const pageFor = (category) => join(out, category, "index.html");
 
-  it("emits an index page for every region", () => {
-    const missing = regionDirs().filter((region) => !existsSync(pageFor(region)));
+  it("emits an index page for every category", () => {
+    const missing = categoryDirs().filter((category) => !existsSync(pageFor(category)));
     expect(missing).toEqual([]);
   });
 
-  it("each region page links to every one of its skills", () => {
+  it("each category page links to every one of its skills", () => {
     const offenders = [];
-    for (const region of regionDirs()) {
-      const html = readFileSync(pageFor(region), "utf8");
-      for (const s of allSkills().filter((s) => s.region === region)) {
-        const href = `href="${BASE}/${s.region}/${s.file.replace(/\.md$/, ".html")}"`;
+    for (const category of categoryDirs()) {
+      const html = readFileSync(pageFor(category), "utf8");
+      for (const s of allSkills().filter((s) => s.category === category)) {
+        const href = `href="${BASE}/${htmlOf(s)}"`;
         if (!html.includes(href)) offenders.push(s.relPath);
       }
     }
     expect(offenders).toEqual([]);
   });
 
-  it("carries canonical/title/description meta with canonical pointing at the region URL", () => {
+  it("carries canonical/title/description meta with canonical pointing at the category URL", () => {
     const offenders = [];
-    for (const region of regionDirs()) {
-      const html = readFileSync(pageFor(region), "utf8");
-      if (!html.includes(`<link rel="canonical" href="${BASE}/${region}/" />`))
-        offenders.push(`${region}: canonical`);
-      if (!/<title>[^<]+<\/title>/.test(html)) offenders.push(`${region}: title`);
+    for (const category of categoryDirs()) {
+      const html = readFileSync(pageFor(category), "utf8");
+      if (!html.includes(`<link rel="canonical" href="${BASE}/${category}/" />`))
+        offenders.push(`${category}: canonical`);
+      if (!/<title>[^<]+<\/title>/.test(html)) offenders.push(`${category}: title`);
       if (!/<meta name="description" content="[^"]+"/.test(html))
-        offenders.push(`${region}: description`);
+        offenders.push(`${category}: description`);
     }
     expect(offenders).toEqual([]);
   });
 });
 
 describe("per-page SEO payload", () => {
-  const pageFor = (s) => join(out, s.region, s.file.replace(/\.md$/, ".html"));
+  const pageFor = (s) => join(out, htmlOf(s));
 
   it("every page carries canonical, title, description and the copy source", () => {
     const offenders = [];
@@ -198,7 +201,7 @@ describe("per-page SEO payload", () => {
     const offenders = [];
     for (const s of allSkills()) {
       const html = readFileSync(pageFor(s), "utf8");
-      const want = `${BASE}/${s.region}/${s.file.replace(/\.md$/, ".html")}`;
+      const want = `${BASE}/${htmlOf(s)}`;
       if (!html.includes(`<link rel="canonical" href="${want}" />`))
         offenders.push(`${s.relPath}: canonical`);
       if (!html.includes(`<meta property="og:url" content="${want}" />`))
@@ -270,9 +273,9 @@ describe("per-page SEO payload", () => {
 
   it("the brand and breadcrumb 'Home' links carry the region into the app", () => {
     // The SPA picks the active market from the locale URL prefix, so the "Home"
-    // links must carry it (e.g. /fr-be) — otherwise clicking Home from a regional
-    // skill page drops the region and shows the full library. The brand logo and
-    // the breadcrumb "Home" link must therefore encode the exact same prefix.
+    // links must carry it (e.g. /en-be) — region is still metadata, driving the
+    // market a skill page links into. The brand logo and the breadcrumb "Home"
+    // link must therefore encode the exact same prefix.
     const prefixOf = (re, html) => {
       const m = html.match(re);
       return m ? m[1] ?? "" : null;
@@ -306,10 +309,10 @@ describe("per-page SEO payload", () => {
     // Must match slugify() in build.mjs (and the web app's agentShared.js).
     const slugify = (t = "") =>
       String(t).toLowerCase().trim().replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "");
-    // Agent pages read "Home › Agents › <Region> › <agent name> › Details":
-    // the Agents crumb links into the app's agents page, the agent name links to
-    // the web app's in-app agent view (…/agents/<slug>), and the current crumb
-    // is "Details".
+    // Agent pages read "Home › Agents › <agent name> › Details": the Agents
+    // crumb links into the app's agents page, the agent name links to the web
+    // app's in-app agent view (…/agents/<slug>), and the current crumb is
+    // "Details".
     for (const a of allAgents()) {
       const html = readFileSync(join(out, a.htmlPath), "utf8");
       if (!/<a href="https:\/\/finchcontext\.com(\/en-[a-z-]+)?\/agents">Agents<\/a>/.test(html))
@@ -405,7 +408,7 @@ describe("per-page SEO payload", () => {
   it("JSON-LD node @ids are anchored to the page's canonical URL", () => {
     const offenders = [];
     for (const s of allSkills()) {
-      const canonical = `${BASE}/${s.region}/${s.file.replace(/\.md$/, ".html")}`;
+      const canonical = `${BASE}/${htmlOf(s)}`;
       const ld = jsonLd(readFileSync(pageFor(s), "utf8"));
       const graph = Array.isArray(ld?.["@graph"]) ? ld["@graph"] : [];
       for (const node of graph) {
@@ -418,14 +421,14 @@ describe("per-page SEO payload", () => {
 });
 
 describe("category hub links & breadcrumb structured data", () => {
-  const pageFor = (s) => join(out, s.region, s.file.replace(/\.md$/, ".html"));
+  const pageFor = (s) => join(out, htmlOf(s));
   const graphOf = (html) => jsonLd(html)?.["@graph"] || [];
   const nodeOf = (html, type) => graphOf(html).find((n) => n["@type"] === type);
 
   it("every skill page carries a BreadcrumbList ending at the skill name/canonical", () => {
     const offenders = [];
     for (const s of allSkills()) {
-      const canonical = `${BASE}/${s.region}/${s.file.replace(/\.md$/, ".html")}`;
+      const canonical = `${BASE}/${htmlOf(s)}`;
       const bc = nodeOf(readFileSync(pageFor(s), "utf8"), "BreadcrumbList");
       if (!bc) { offenders.push(`${s.relPath}: no BreadcrumbList`); continue; }
       const items = bc.itemListElement || [];
@@ -497,13 +500,13 @@ describe("sitemap.xml", () => {
     expect(open).toBe(close);
   });
 
-  it("includes the skills index, one entry per region, one per skill, and one per agent, each with lastmod & priority", () => {
+  it("includes the skills index, one entry per category, one per skill, and one per agent, each with lastmod & priority", () => {
     const xml = sitemap();
-    // index (1) + one regional page per region + one page per skill + one per agent.
-    const total = 1 + regionDirs().length + allSkills().length + allAgents().length;
+    // index (1) + one category page per category + one page per skill + one per agent.
+    const total = 1 + categoryDirs().length + allSkills().length + allAgents().length;
     expect(xml).toContain(`<loc>${BASE}/</loc>`);
-    for (const region of regionDirs()) {
-      expect(xml).toContain(`<loc>${BASE}/${region}/</loc>`);
+    for (const category of categoryDirs()) {
+      expect(xml).toContain(`<loc>${BASE}/${category}/</loc>`);
     }
     for (const a of allAgents()) {
       expect(xml).toContain(`<loc>${BASE}/${a.htmlPath}</loc>`);
@@ -515,15 +518,15 @@ describe("sitemap.xml", () => {
 });
 
 describe("llms.txt map", () => {
-  it("has the header, a section per region, and a bullet per skill and per agent", () => {
+  it("has the header, a section per category, and a bullet per skill and per agent", () => {
     const txt = readFileSync(join(out, "llms.txt"), "utf8");
     expect(txt.startsWith("# FinchContext Skills")).toBe(true);
 
-    // one "## <Region>" heading per region; one "- [name](url): desc" bullet
+    // one "## <Category>" heading per category; one "- [name](url): desc" bullet
     // per skill and per agent (the header nav bullets have no ": description").
     const headings = (txt.match(/^## .+$/gm) || []).length;
     const bullets = (txt.match(/^- \[.+\]\([^)]*\): .+$/gm) || []).length;
-    expect(headings).toBe(regionDirs().length);
+    expect(headings).toBe(categoryDirs().length);
     expect(bullets).toBe(allSkills().length + allAgents().length);
   });
 
@@ -539,7 +542,7 @@ describe("llms.txt map", () => {
 describe("template/JSON-LD shape regression (snapshot)", () => {
   it("the MTD VAT page exposes the expected graph shape", () => {
     const html = readFileSync(
-      join(out, "uk", "mtd", "build-mtd-vat-return-json.html"),
+      join(out, "mtd", "build-mtd-vat-return-json.html"),
       "utf8"
     );
     const ld = jsonLd(html);

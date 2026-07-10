@@ -1,0 +1,24 @@
+{
+  "category": "cis",
+  "agents": [
+    {
+      "uuid": "96521409-7e18-57bb-a15d-dad803eea378",
+      "process": "direct-tax-reporting",
+      "region": "uk",
+      "name": "United Kingdom Corporate Tax & Statutory Reporting Agent",
+      "description": "Complex, multi-step Corporate Tax & Statutory Reporting process for United Kingdom: the annual close — corporate/income-tax returns and withholding, plus statutory financial statements, disclosures and statistics filings. Orchestrates 7 skills end to end with intake, cross-filing reconciliation and submission gates.",
+      "skillStepCount": 7,
+      "stepCount": 10,
+      "categorySlugs": [
+        "cis",
+        "companies-house",
+        "corporation-tax",
+        "insurance",
+        "trusts"
+      ],
+      "file": "cis/agents/uk-direct-tax-reporting.agent.json",
+      "doc": "cis/agents/uk-direct-tax-reporting.agent.md",
+      "fullDoc": "cis/agents/uk-direct-tax-reporting.agent.full.md"
+    }
+  ]
+}

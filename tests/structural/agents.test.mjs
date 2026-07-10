@@ -11,9 +11,9 @@
 // build-agents.mjs or register it here with a reviewed justification), and a
 // listed skill that gains an agent must be removed to lock in the coverage.
 import { describe, it, expect } from "vitest";
-import { existsSync, readFileSync, readdirSync } from "node:fs";
+import { readFileSync } from "node:fs";
 import { join } from "node:path";
-import { ROOT, regionDirs, readManifest } from "../lib/skills.mjs";
+import { ROOT, allSkills, allAgents } from "../lib/skills.mjs";
 
 // Skills currently in no agent because their region's domain bundle sits below
 // the 3-skill threshold (build-agents.mjs emits no agent for it and another
@@ -51,7 +51,7 @@ const UNBUNDLED_BACKLOG = new Set([
   "india/payroll/build-esic-return-csv.md",
   "india/payments/build-nach-mandate-file.md",
   "india/aml/build-fiu-ind-str-xml.md",
-  "india/legal-ediscovery/build-ledes-1998b-billing.md",
+  "india/legal-ediscovery/build-ledes-1998b-billing-india.md",
   "india/tax-audit/build-form-3cd-json.md",
   "ireland/payroll/build-paye-payroll-submission.md",
   "ireland/tax-optimization/build-ireland-tax-optimization-plan.md",
@@ -90,30 +90,42 @@ const UNBUNDLED_BACKLOG = new Set([
   "uk/payments/build-bacs-standard18-file.md",
 ]);
 
-function agentRegions() {
-  return regionDirs().filter((r) => existsSync(join(ROOT, r, "agents.json")));
-}
-
-function agentSkillIds(region) {
-  const ids = new Set();
-  const dir = join(ROOT, region, "agents");
-  if (!existsSync(dir)) return ids;
-  for (const f of readdirSync(dir)) {
-    if (!f.endsWith(".agent.json")) continue;
-    const agent = JSON.parse(readFileSync(join(dir, f), "utf8"));
+// region -> Set(skillId referenced by any of that region's agents). Agents are
+// stored under their primary category folder now, so gather them across every
+// category from the combined agent catalogue.
+function agentSkillIdsByRegion() {
+  const map = new Map();
+  for (const a of allAgents()) {
+    const agent = JSON.parse(readFileSync(join(ROOT, a.file), "utf8"));
+    if (!map.has(a.region)) map.set(a.region, new Set());
+    const ids = map.get(a.region);
     for (const step of agent.steps || []) {
       if (step.type === "skill") ids.add(step.skillId);
     }
   }
-  return ids;
+  return map;
+}
+
+// region -> [skill] from the (category-first) skill manifests.
+function skillsByRegion() {
+  const map = new Map();
+  for (const s of allSkills()) {
+    if (!map.has(s.region)) map.set(s.region, []);
+    map.get(s.region).push(s);
+  }
+  return map;
 }
 
 describe("agent catalogue integrity", () => {
-  it("every agent skill step references a skill in its region manifest", () => {
+  const agentIds = agentSkillIdsByRegion();
+  const regionSkills = skillsByRegion();
+  const agentRegions = [...agentIds.keys()];
+
+  it("every agent skill step references a skill in its region", () => {
     const dangling = [];
-    for (const region of agentRegions()) {
-      const known = new Set(readManifest(region).skills.map((s) => s.uuid));
-      for (const id of agentSkillIds(region)) {
+    for (const region of agentRegions) {
+      const known = new Set((regionSkills.get(region) || []).map((s) => s.uuid));
+      for (const id of agentIds.get(region)) {
         if (!known.has(id)) dangling.push(`${region}: ${id}`);
       }
     }
@@ -122,9 +134,9 @@ describe("agent catalogue integrity", () => {
 
   it("every skill in a region with agents is bundled, or tracked in UNBUNDLED_BACKLOG", () => {
     const unbundled = new Set();
-    for (const region of agentRegions()) {
-      const inAgents = agentSkillIds(region);
-      for (const s of readManifest(region).skills) {
+    for (const region of agentRegions) {
+      const inAgents = agentIds.get(region);
+      for (const s of regionSkills.get(region) || []) {
         if (!inAgents.has(s.uuid)) unbundled.add(`${region}/${s.file}`);
       }
     }

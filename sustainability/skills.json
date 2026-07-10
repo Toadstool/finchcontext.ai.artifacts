@@ -1,0 +1,25 @@
+{
+  "category": "sustainability",
+  "skills": [
+    {
+      "uuid": "2740dfe9-6ab3-4767-817a-02f4cf0c369c",
+      "name": "Build CSRD / ESRS Sustainability Statement (Digital XBRL Tagging)",
+      "description": "Convert double-materiality sustainability data (ESRS E1 climate/GHG Scope 1-2-3, social, governance, EU Taxonomy KPIs) into the CSRD sustainability statement digitally tagged in Inline XBRL with the ESRS taxonomy and embedded in the ESEF management report, under Directive (EU) 2022/2464 and the ESRS",
+      "tags": [
+        "sustainability",
+        "european-union",
+        "eu",
+        "csrd",
+        "esrs",
+        "esg",
+        "ghg",
+        "xbrl",
+        "eu-taxonomy",
+        "convert",
+        "build"
+      ],
+      "region": "european-union",
+      "file": "sustainability/build-csrd-esrs-digital-tagging-xbrl.md"
+    }
+  ]
+}

@@ -1,0 +1,101 @@
+{
+  "category": "data-protection",
+  "skills": [
+    {
+      "uuid": "8ca37221-1b40-43cb-8c4a-89db82ff606c",
+      "name": "Build a US State-Privacy Consumer-Rights Request Log",
+      "description": "Convert consumer privacy requests into a multi-state rights-request log — request type (access/delete/correct/opt-out/appeal), governing statute and deadline, verification, exemptions and response, and a worked example",
+      "tags": [
+        "data-protection",
+        "ccpa",
+        "cpra",
+        "consumer-rights",
+        "privacy",
+        "us",
+        "build"
+      ],
+      "region": "us",
+      "file": "data-protection/build-consumer-rights-request-log.md"
+    },
+    {
+      "uuid": "57e021bb-74e0-4075-8144-c56c43d1fd36",
+      "name": "Build a Personal Data Inventory / Data Map",
+      "description": "Convert system and process inputs into a personal data inventory — per system: data categories, lawful basis, flows (sources and recipients), third-country transfers and retention, and a worked example",
+      "tags": [
+        "data-protection",
+        "data-mapping",
+        "data-inventory",
+        "gdpr",
+        "privacy",
+        "european-union",
+        "build"
+      ],
+      "region": "european-union",
+      "file": "data-protection/build-data-map-inventory.md"
+    },
+    {
+      "uuid": "40f493e1-310e-4b5d-b3fa-8b098f8a91b6",
+      "name": "Build a Data Protection Impact Assessment (DPIA)",
+      "description": "Convert a processing description into a GDPR DPIA — necessity and proportionality, risks to data subjects (likelihood x severity), mitigations, residual risk and the Article 36 prior-consultation trigger, and a worked example",
+      "tags": [
+        "data-protection",
+        "dpia",
+        "gdpr",
+        "article-35",
+        "privacy",
+        "european-union",
+        "build"
+      ],
+      "region": "european-union",
+      "file": "data-protection/build-dpia.md"
+    },
+    {
+      "uuid": "4b09592d-3983-44a6-990e-bfa031a1f406",
+      "name": "Build a DSAR Response & Disclosure Log",
+      "description": "Convert a subject access request into a response workflow and disclosure log — identity verification, search scope, per-document disclose/redact/withhold decisions, exemptions applied and the one-month deadline, and a worked example",
+      "tags": [
+        "data-protection",
+        "dsar",
+        "subject-access-request",
+        "uk-gdpr",
+        "exemptions",
+        "uk",
+        "build"
+      ],
+      "region": "uk",
+      "file": "data-protection/build-dsar-response-log.md"
+    },
+    {
+      "uuid": "941cb8d9-70fc-4356-92dc-d19ed3380d24",
+      "name": "Build a GDPR Personal Data Breach Notification",
+      "description": "Convert breach facts into the GDPR Article 33 supervisory-authority notification and Article 34 data-subject notice — nature, categories and approximate numbers, consequences, measures, DPO contact and the 72-hour clock, and a worked example",
+      "tags": [
+        "data-protection",
+        "gdpr",
+        "breach-notification",
+        "article-33",
+        "article-34",
+        "european-union",
+        "build"
+      ],
+      "region": "european-union",
+      "file": "data-protection/build-gdpr-breach-notification.md"
+    },
+    {
+      "uuid": "b71ef75f-2f39-4a3f-9365-53eb455a0e6a",
+      "name": "Build a Records of Processing Activities (ROPA) Register",
+      "description": "Convert processing data into a GDPR Article 30 ROPA register — controller/processor role, purposes, lawful basis, data-subject and data categories, recipients, third-country transfers and safeguards, retention and TOMs, and a worked example",
+      "tags": [
+        "data-protection",
+        "ropa",
+        "gdpr",
+        "article-30",
+        "privacy",
+        "european-union",
+        "build"
+      ],
+      "region": "european-union",
+      "file": "data-protection/build-ropa-register.md"
+    }
+  ]
+}

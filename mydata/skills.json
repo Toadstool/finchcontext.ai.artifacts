@@ -1,0 +1,39 @@
+{
+  "category": "mydata",
+  "skills": [
+    {
+      "uuid": "b96e85cb-c2a3-4609-a46e-d7b423b70321",
+      "name": "Build a myDATA Expenses Classification",
+      "description": "Convert received purchase invoices into the AADE ExpensesClassificationsDoc XML — E3 and VAT-deduction codes per line, keyed by MARK, reconciled to the F2 input-VAT boxes",
+      "tags": [
+        "e-invoicing",
+        "mydata",
+        "expenses-classification",
+        "greece",
+        "aade",
+        "xml",
+        "build"
+      ],
+      "region": "greece",
+      "file": "mydata/build-mydata-expenses-classification.md"
+    },
+    {
+      "uuid": "c09c9867-34d9-4c91-9602-8d7957951fe6",
+      "name": "Build a myDATA Invoice Document",
+      "description": "Convert invoice data into an AADE myDATA InvoicesDoc XML — invoice type codes, issuer/counterpart VAT (afm), invoice lines with vatCategory, income classification (E3) categories, summary totals, and MARK/UID handling",
+      "tags": [
+        "e-invoicing",
+        "mydata",
+        "greece",
+        "aade",
+        "vat",
+        "invoice",
+        "xml",
+        "build",
+        "convert"
+      ],
+      "region": "greece",
+      "file": "mydata/build-mydata-invoice.md"
+    }
+  ]
+}

@@ -1,0 +1,75 @@
+{
+  "category": "aml",
+  "agents": [
+    {
+      "uuid": "a4f249fb-7491-5cbe-aeee-01950160d3c1",
+      "process": "risk-compliance-legal",
+      "region": "canada",
+      "name": "Canada Risk, Compliance & Legal Agent",
+      "description": "Complex, multi-step Risk, Compliance & Legal process for Canada: the risk & integrity workflow — AML/sanctions and regulatory reporting, beneficial-ownership and information-exchange filings, and legal / e-discovery production. Orchestrates 3 skills end to end with intake, cross-filing reconciliation and submission gates.",
+      "skillStepCount": 3,
+      "stepCount": 6,
+      "categorySlugs": [
+        "aml",
+        "legal-ediscovery"
+      ],
+      "file": "aml/agents/canada-risk-compliance-legal.agent.json",
+      "doc": "aml/agents/canada-risk-compliance-legal.agent.md",
+      "fullDoc": "aml/agents/canada-risk-compliance-legal.agent.full.md"
+    },
+    {
+      "uuid": "84b9f49a-105e-5f95-9c7b-fb46423fca68",
+      "process": "risk-compliance-legal",
+      "region": "germany",
+      "name": "Germany Risk, Compliance & Legal Agent",
+      "description": "Complex, multi-step Risk, Compliance & Legal process for Germany: the risk & integrity workflow — AML/sanctions and regulatory reporting, beneficial-ownership and information-exchange filings, and legal / e-discovery production. Orchestrates 4 skills end to end with intake, cross-filing reconciliation and submission gates.",
+      "skillStepCount": 4,
+      "stepCount": 7,
+      "categorySlugs": [
+        "aml",
+        "dac7",
+        "legal-ediscovery"
+      ],
+      "file": "aml/agents/germany-risk-compliance-legal.agent.json",
+      "doc": "aml/agents/germany-risk-compliance-legal.agent.md",
+      "fullDoc": "aml/agents/germany-risk-compliance-legal.agent.full.md"
+    },
+    {
+      "uuid": "98fdcc9c-caa7-5632-84b3-e9102597c6e1",
+      "process": "end-to-end",
+      "region": "south-africa",
+      "name": "South Africa End-to-End Compliance Agent",
+      "description": "Complex, multi-step End-to-End Compliance process for South Africa: the whole-of-entity compliance calendar — every mandated filing the market requires, run as one coordinated, cross-checked process. Orchestrates 6 skills end to end with intake, cross-filing reconciliation and submission gates.",
+      "skillStepCount": 6,
+      "stepCount": 9,
+      "categorySlugs": [
+        "aml",
+        "customs",
+        "payroll",
+        "tax",
+        "vat"
+      ],
+      "file": "aml/agents/south-africa-end-to-end.agent.json",
+      "doc": "aml/agents/south-africa-end-to-end.agent.md",
+      "fullDoc": "aml/agents/south-africa-end-to-end.agent.full.md"
+    },
+    {
+      "uuid": "4101c62b-70b3-55e7-8f8b-4802aba0c928",
+      "process": "risk-compliance-legal",
+      "region": "uae",
+      "name": "United Arab Emirates Risk, Compliance & Legal Agent",
+      "description": "Complex, multi-step Risk, Compliance & Legal process for United Arab Emirates: the risk & integrity workflow — AML/sanctions and regulatory reporting, beneficial-ownership and information-exchange filings, and legal / e-discovery production. Orchestrates 5 skills end to end with intake, cross-filing reconciliation and submission gates.",
+      "skillStepCount": 5,
+      "stepCount": 8,
+      "categorySlugs": [
+        "aml",
+        "esr",
+        "legal-arbitration",
+        "ubo"
+      ],
+      "file": "aml/agents/uae-risk-compliance-legal.agent.json",
+      "doc": "aml/agents/uae-risk-compliance-legal.agent.md",
+      "fullDoc": "aml/agents/uae-risk-compliance-legal.agent.full.md"
+    }
+  ]
+}

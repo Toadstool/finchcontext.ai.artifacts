@@ -1,0 +1,37 @@
+{
+  "category": "employee-benefits",
+  "skills": [
+    {
+      "uuid": "b034364d-1480-4ff1-8a5a-deaf87046256",
+      "name": "Build Form 5500 / 5500-SF E-File (EFAST2 XML)",
+      "description": "Convert employee-benefit-plan data into a Form 5500 / 5500-SF EFAST2 filing — plan and sponsor identity, participant counts and the financial schedules — for EFAST2 submission",
+      "tags": [
+        "form-5500",
+        "employee-benefits",
+        "united-states",
+        "efast2",
+        "dol",
+        "erisa",
+        "xml",
+        "build"
+      ],
+      "region": "us",
+      "file": "employee-benefits/build-5500-efast2-xml.md"
+    },
+    {
+      "uuid": "3dd7e015-e3b3-46b6-9313-25bde95eded0",
+      "name": "Build Form 8955-SSA (Separated Participants)",
+      "description": "Convert a retirement-plan census into the Form 8955-SSA dataset — code A additions, code D deletions for paid-out participants and recomputed vested benefits — filed with the 5500",
+      "tags": [
+        "form-8955-ssa",
+        "employee-benefits",
+        "united-states",
+        "retirement-plans",
+        "erisa",
+        "build"
+      ],
+      "region": "us",
+      "file": "employee-benefits/build-8955-ssa.md"
+    }
+  ]
+}
