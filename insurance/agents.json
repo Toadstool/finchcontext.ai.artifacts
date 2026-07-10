@@ -1,0 +1,21 @@
+{
+  "category": "insurance",
+  "agents": [
+    {
+      "uuid": "db6b75da-a104-5837-bac3-dccbee71a670",
+      "process": "statutory-securities-reporting",
+      "region": "us",
+      "name": "United States Statutory & Securities Reporting Agent",
+      "description": "Complex, multi-step Statutory & Securities Reporting process for United States: the regulated-filer reporting cycle — NAIC statutory annual statement, ACORD P&C data message, SEC EDGAR inline XBRL, the high-frequency EDGAR XML filings (Section 16 ownership forms, 13F holdings, Form D offering notices), and the item-keyed brief of the filing once made. Orchestrates 7 skills end to end with intake, cross-filing reconciliation and submission gates.",
+      "skillStepCount": 7,
+      "stepCount": 10,
+      "categorySlugs": [
+        "insurance",
+        "sec"
+      ],
+      "file": "insurance/agents/us-statutory-securities-reporting.agent.json",
+      "doc": "insurance/agents/us-statutory-securities-reporting.agent.md",
+      "fullDoc": "insurance/agents/us-statutory-securities-reporting.agent.full.md"
+    }
+  ]
+}

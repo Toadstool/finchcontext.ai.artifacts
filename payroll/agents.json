@@ -1,0 +1,86 @@
+{
+  "category": "payroll",
+  "agents": [
+    {
+      "uuid": "ca2b2692-c6e9-5c72-8792-99bffa936a80",
+      "process": "payroll-workforce",
+      "region": "australia",
+      "name": "Australia Payroll & Workforce Compliance Agent",
+      "description": "Complex, multi-step Payroll & Workforce Compliance process for Australia: the pay-cycle close — payroll tax returns, social-security / pension contributions and year-end wage statements. Orchestrates 3 skills end to end with intake, cross-filing reconciliation and submission gates.",
+      "skillStepCount": 3,
+      "stepCount": 6,
+      "categorySlugs": [
+        "payroll",
+        "super"
+      ],
+      "file": "payroll/agents/australia-payroll-workforce.agent.json",
+      "doc": "payroll/agents/australia-payroll-workforce.agent.md",
+      "fullDoc": "payroll/agents/australia-payroll-workforce.agent.full.md"
+    },
+    {
+      "uuid": "900a1ea4-1958-5ffb-9c80-0e2814425a95",
+      "process": "payroll-workforce",
+      "region": "germany",
+      "name": "Germany Payroll & Workforce Compliance Agent",
+      "description": "Complex, multi-step Payroll & Workforce Compliance process for Germany: the pay-cycle close — payroll tax returns, social-security / pension contributions and year-end wage statements. Orchestrates 4 skills end to end with intake, cross-filing reconciliation and submission gates.",
+      "skillStepCount": 4,
+      "stepCount": 7,
+      "categorySlugs": [
+        "payroll",
+        "social-security"
+      ],
+      "file": "payroll/agents/germany-payroll-workforce.agent.json",
+      "doc": "payroll/agents/germany-payroll-workforce.agent.md",
+      "fullDoc": "payroll/agents/germany-payroll-workforce.agent.full.md"
+    },
+    {
+      "uuid": "7cfcac03-49bd-5e77-9640-94da79800221",
+      "process": "payroll-workforce",
+      "region": "japan",
+      "name": "Japan Payroll & Workforce Compliance Agent",
+      "description": "Complex, multi-step Payroll & Workforce Compliance process for Japan: the pay-cycle close — payroll tax returns, social-security / pension contributions and year-end wage statements. Orchestrates 3 skills end to end with intake, cross-filing reconciliation and submission gates.",
+      "skillStepCount": 3,
+      "stepCount": 6,
+      "categorySlugs": [
+        "payroll",
+        "social-security"
+      ],
+      "file": "payroll/agents/japan-payroll-workforce.agent.json",
+      "doc": "payroll/agents/japan-payroll-workforce.agent.md",
+      "fullDoc": "payroll/agents/japan-payroll-workforce.agent.full.md"
+    },
+    {
+      "uuid": "3d1592ed-b232-553c-af0b-ee9625a41b8a",
+      "process": "payroll-workforce",
+      "region": "malaysia",
+      "name": "Malaysia Payroll & Workforce Compliance Agent",
+      "description": "Complex, multi-step Payroll & Workforce Compliance process for Malaysia: the pay-cycle close — payroll tax returns, social-security / pension contributions and year-end wage statements. Orchestrates 3 skills end to end with intake, cross-filing reconciliation and submission gates.",
+      "skillStepCount": 3,
+      "stepCount": 6,
+      "categorySlugs": [
+        "payroll"
+      ],
+      "file": "payroll/agents/malaysia-payroll-workforce.agent.json",
+      "doc": "payroll/agents/malaysia-payroll-workforce.agent.md",
+      "fullDoc": "payroll/agents/malaysia-payroll-workforce.agent.full.md"
+    },
+    {
+      "uuid": "3543555b-d104-58df-a6ce-ddccf4b5e584",
+      "process": "end-to-end",
+      "region": "thailand",
+      "name": "Thailand End-to-End Compliance Agent",
+      "description": "Complex, multi-step End-to-End Compliance process for Thailand: the whole-of-entity compliance calendar — every mandated filing the market requires, run as one coordinated, cross-checked process. Orchestrates 5 skills end to end with intake, cross-filing reconciliation and submission gates.",
+      "skillStepCount": 5,
+      "stepCount": 8,
+      "categorySlugs": [
+        "payroll",
+        "tax",
+        "tax-optimization",
+        "vat"
+      ],
+      "file": "payroll/agents/thailand-end-to-end.agent.json",
+      "doc": "payroll/agents/thailand-end-to-end.agent.md",
+      "fullDoc": "payroll/agents/thailand-end-to-end.agent.full.md"
+    }
+  ]
+}

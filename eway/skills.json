@@ -1,0 +1,25 @@
+{
+  "category": "eway",
+  "skills": [
+    {
+      "uuid": "9dfa03bc-0fa1-444f-8fbe-6980917ee27f",
+      "name": "Build E-Way Bill (EWB) JSON",
+      "description": "Convert consignment and transport data into the NIC E-Way Bill JSON for the e-Way Bill portal (ewaybillgst.gov.in) — Part A supplier/recipient, document, HSN, taxable value and IGST vs CGST+SGST, Part B transporter ID, transport mode, distance and vehicle, the consignment-value > ₹50,000 threshold, validity at roughly one day per 200 km, and a worked request/response example returning the EWB number and validity",
+      "tags": [
+        "india",
+        "gst",
+        "e-way bill",
+        "ewb",
+        "logistics",
+        "transporter",
+        "hsn",
+        "json",
+        "build",
+        "convert",
+        "nic"
+      ],
+      "region": "india",
+      "file": "eway/build-eway-bill-json.md"
+    }
+  ]
+}

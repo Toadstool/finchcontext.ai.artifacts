@@ -1,0 +1,311 @@
+{
+  "category": "healthcare",
+  "skills": [
+    {
+      "uuid": "0ea72abf-c8b0-4561-909d-ce2c9041881a",
+      "name": "إنشاء مطالبة صحية لدبي (eClaimLink) بصيغة XML",
+      "description": "حوّل زيارة سريرية وبيانات الفوترة إلى ملف مطالبة DHA eClaim بصيغة XML — المطالبة الصحية الإلكترونية التي يقدّمها مزوّدو دبي عبر منصة eClaimLink التابعة لهيئة الصحة بدبي (DHA) — معرّفات المرسِل والمستلِم، وبيانات المنتفع والهوية الإماراتية، وتشخيصات ICD-10-CM، وأنشطة بأكواد CPT/HCPCS والأدوية، والموافقة المسبقة، ومطابقتها مع إشعار الدفع، مع مثال",
+      "tags": [
+        "الإمارات",
+        "uae",
+        "dha",
+        "هيئة الصحة بدبي",
+        "eclaim",
+        "eclaimlink",
+        "مطالبة",
+        "التامين الصحي",
+        "icd-10",
+        "xml",
+        "build"
+      ],
+      "region": "uae",
+      "file": "healthcare/build-dha-eclaim-xml.md"
+    },
+    {
+      "uuid": "bee71cff-9a66-4d6c-a260-4887d1a9e0ce",
+      "name": "Générer le Volet de Synthèse Médicale (VSM — CDA R2 / CI-SIS) pour le DMP",
+      "description": "Transformez une synthèse patient en Volet de Synthèse Médicale (VSM) au format HL7 CDA R2 conforme au CI-SIS, identifié par l'INS qualifiée (matricule INS + OID), pour alimenter le Dossier Médical Partagé (DMP) dans Mon espace santé via l'ANS — en-tête recordTarget/author/custodian (RPPS, FINESS/SIRET, Pro Santé Connect/CPS), sections antécédents, allergies, problèmes (CIM-10/SNOMED), traitements (CIP/ATC), validation schematron CI-SIS et versionnement setId/versionNumber",
+      "tags": [
+        "vsm",
+        "volet de synthese medicale",
+        "dmp",
+        "mon espace sante",
+        "cda",
+        "ci-sis",
+        "ans",
+        "ins",
+        "rpps",
+        "france",
+        "build",
+        "xml"
+      ],
+      "region": "france",
+      "file": "healthcare/build-dmp-vsm-cda.md"
+    },
+    {
+      "uuid": "8768ca6b-b72c-428f-bcf1-02322a1ffac9",
+      "name": "إنشاء مطالبة صحية لأبوظبي (شفافية / دائرة الصحة) بصيغة XML",
+      "description": "حوّل زيارة سريرية إلى ملف Claim.Submission بصيغة XML وفق قاموس بيانات شفافية التابع لدائرة الصحة بأبوظبي للإرسال عبر منصة شفافية/رعاية — معرّفات المرسِل والمستلِم (ترخيص المزوّد، الدافع)، بيانات المطالبة (المنتفع، رقم الهوية الإماراتية، الإجمالي/حصة المريض/الصافي)، تشخيصات ICD-10-CM، أنشطة بأكواد CPT/HCPCS وأكواد الأدوية والخدمات، الموافقة المسبقة، مع مثال جاهز ومطابقته مع إشعار الدفع (Remittance.Advice)",
+      "tags": [
+        "شفافية",
+        "دائرة الصحة",
+        "ابوظبي",
+        "مطالبة",
+        "eclaim",
+        "icd-10",
+        "cpt",
+        "التامين الصحي",
+        "الامارات",
+        "xml",
+        "convert",
+        "رعاية"
+      ],
+      "region": "uae",
+      "file": "healthcare/build-doh-shafafiya-xml.md"
+    },
+    {
+      "uuid": "81011797-16fd-4475-8381-6d2119639299",
+      "name": "eAU-Arbeitgeberabruf erstellen",
+      "description": "Erstellen Sie aus einem Fehlzeit-Ereignis den eAU-Arbeitgeberabruf — eine strukturierte Abrufanfrage, die der Arbeitgeber über das Entgeltabrechnungs-/DEÜV-Verfahren via KIM/TI an die Krankenkasse sendet, um den Datensatz der elektronischen Arbeitsunfähigkeitsbescheinigung (eAU) abzurufen — Versichertennummer, Betriebsnummer, Beginn/Ende der Arbeitsunfähigkeit, Erstbescheinigung/Folgebescheinigung, Abruf pro Fehlzeit, mit Beispiel",
+      "tags": [
+        "eau",
+        "arbeitsunfaehigkeitsbescheinigung",
+        "arbeitgeberabruf",
+        "krankenkasse",
+        "kim",
+        "ti",
+        "gkv",
+        "deutschland",
+        "datensatz",
+        "build"
+      ],
+      "region": "germany",
+      "file": "healthcare/build-eau-anfrage.md"
+    },
+    {
+      "uuid": "077744f3-f180-43c0-a38b-18105eff8989",
+      "name": "EESZT eRecept (eVény) felírási esemény létrehozása",
+      "description": "Alakítsa át az orvosi gyógyszerrendelést EESZT (Elektronikus Egészségügyi Szolgáltatási Tér) eRecept / eVény felírási eseménnyé — a felíró orvos (pecsétszám) és intézmény, a beteg TAJ szerinti azonosítása, a rendelt készítmény (pl. TTT-kód), adagolás és támogatási jogcím, valamint a kiváltáskor használt EESZT eseményazonosító, a módosítás/visszavonás kezelésével és az érzékeny egészségügyi adatok védelmi szabályaival, kidolgozott példával",
+      "tags": [
+        "eeszt",
+        "erecept",
+        "eveny",
+        "elektronikus recept",
+        "egeszsegugy",
+        "taj",
+        "pecsetszam",
+        "ttt",
+        "magyarorszag",
+        "build",
+        "egeszsegugyi esemeny"
+      ],
+      "region": "hungary",
+      "file": "healthcare/build-eeszt-erecept-record.md"
+    },
+    {
+      "uuid": "b070506e-9435-4d8e-8acd-26efd5b4888a",
+      "name": "EESZT egészségügyi esemény (EHR) rekord létrehozása",
+      "description": "Alakítsa át a klinikai ellátási eseményt (vizsgálat, ellátás, felvétel, elbocsátás, dokumentum) EESZT-be jelentendő egészségügyi eseménnyé — a szolgáltató és szolgáltatási pont, a beteg TAJ szerinti azonosítása, az esemény típusa és időpontja, a BNO diagnózis- és beavatkozáskódok, a kezelőorvos (pecsétszám) és a csatolt egészségügyi dokumentumok (pl. zárójelentés), az önrendelkezési / hozzáférési és adatvédelmi szabályok betartásával, kidolgozott példával",
+      "tags": [
+        "eeszt",
+        "egeszsegugyi esemeny",
+        "ehr",
+        "egeszsegugy",
+        "bno",
+        "taj",
+        "pecsetszam",
+        "zarojelentes",
+        "magyarorszag",
+        "build"
+      ],
+      "region": "hungary",
+      "file": "healthcare/build-eeszt-event-record.md"
+    },
+    {
+      "uuid": "20cf4095-e60f-4774-aea1-36fb62bc86de",
+      "name": "إنشاء الوصفة الطبية الإلكترونية لدبي (eClaimLink) بصيغة XML",
+      "description": "حوّل وصفة طبية سريرية إلى ملف الوصفة الطبية الإلكترونية بصيغة XML ضمن منظومة eClaimLink التابعة لهيئة الصحة بدبي (DHA) — رأس الوصفة وتوجيهها، وبيانات المنتفع والدافع والهوية الإماراتية، والطبيب الواصف برقم ترخيص DHA، والتشخيصات بترميز ICD-10-CM، وأسطر الأدوية بكود دواء دبي (DDC) مع الجرعة والتكرار والمدة والكمية، وعدد السجلات، مع مثال يُربط لاحقاً بمطالبة الصيدلية",
+      "tags": [
+        "الإمارات",
+        "uae",
+        "eprescription",
+        "الوصفة الطبية",
+        "eclaimlink",
+        "dha",
+        "هيئة الصحة بدبي",
+        "كود دواء دبي",
+        "ddc",
+        "icd-10",
+        "xml",
+        "build"
+      ],
+      "region": "uae",
+      "file": "healthcare/build-eprescription-eclaim.md"
+    },
+    {
+      "uuid": "aa01ac82-4b03-4ed6-a0bc-6e59117aad0d",
+      "name": "eRezept-FHIR-Bundle (gematik-Profile) erzeugen",
+      "description": "Wandeln Sie eine Verordnung in ein HL7-FHIR-Bundle nach den gematik/KBV-eRezept-Profilen um, das über die Telematikinfrastruktur (TI) an den E-Rezept-Fachdienst übermittelt wird — Composition, MedicationRequest, Medication (PZN), Patient (KVNR), Practitioner (LANR), Organization (BSNR) und Coverage (IK), Aut-idem-Kennzeichen, qualifizierte elektronische Signatur (QES), Workflow 160 (GKV), mit Beispiel",
+      "tags": [
+        "erezept",
+        "e-rezept",
+        "fhir",
+        "gematik",
+        "kbv",
+        "telematikinfrastruktur",
+        "ti",
+        "pzn",
+        "kvnr",
+        "deutschland",
+        "convert",
+        "build"
+      ],
+      "region": "germany",
+      "file": "healthcare/build-erezept-fhir-bundle.md"
+    },
+    {
+      "uuid": "cb422609-2617-43b5-beeb-ded3f27328a3",
+      "name": "Générer une feuille de soins électronique (FSE — norme B2 / SESAM-Vitale)",
+      "description": "Convertissez un acte de soins en feuille de soins électronique (FSE) au format norme B2 inter-régime pour la télétransmission SESAM-Vitale à l'Assurance Maladie — identification de l'assuré (NIR + rang, caisse de rattachement) via la Carte Vitale, identification du PS (RPPS/FINESS/numéro AM), codage des actes (CCAM/NGAP), taux de remboursement, part AMO/AMC, ticket modérateur, participation forfaitaire et franchises, tiers payant et pièces SCOR, avec un exemple prêt pour le retour NOEMIE",
+      "tags": [
+        "fse",
+        "feuille de soins electronique",
+        "norme b2",
+        "sesam-vitale",
+        "assurance maladie",
+        "cnam",
+        "carte vitale",
+        "ccam",
+        "ngap",
+        "noemie",
+        "scor",
+        "france",
+        "convert"
+      ],
+      "region": "france",
+      "file": "healthcare/build-fse-b2-sesam-vitale.md"
+    },
+    {
+      "uuid": "8f57fd1d-b61d-4838-b125-e9f7e6b3b528",
+      "name": "電子レセプト（RECEIPT .UKE）をオンライン請求向けに生成",
+      "description": "月次の診療内容を電子レセプト（診療報酬明細書）の .UKE CSV形式に変換し、社会保険診療報酬支払基金・国保連へのオンライン請求に対応 — RECEIPTC（医科）/D（歯科）/S（調剤）の記録条件仕様、IR/RE/HO/KO/SI/IY/TO/CO/SY 各レコード、保険者番号・記号番号、点数×回数（1点＝10円）、給付割合と一部負担金、診療行為・医薬品・傷病名マスターコード、提出例（毎月10日まで）",
+      "tags": [
+        "レセプト",
+        "電子レセプト",
+        "uke",
+        "オンライン請求",
+        "診療報酬明細書",
+        "支払基金",
+        "国保連",
+        "点数",
+        "記録条件仕様",
+        "日本",
+        "convert",
+        "健康保険"
+      ],
+      "region": "japan",
+      "file": "healthcare/build-iryo-receipt-uke.md"
+    },
+    {
+      "uuid": "4fa27fb5-75fc-46f5-9d13-ac59ded60662",
+      "name": "NEAK támogatási / finanszírozási elszámolás létrehozása",
+      "description": "Alakítsa át a gyógyszerkiadási vagy ellátási adatokat NEAK (Nemzeti Egészségbiztosítási Alapkezelő) támogatási / finanszírozási elszámolássá — a patika/szolgáltató NEAK-kódja és finanszírozási szerződése, tételenként a termék-/szolgáltatáskód (TTT / OENO), az EESZT kiadási hivatkozás, a támogatási jogcím, a térítési díj és az igényelt TB-támogatás (bruttó − térítési díj), időszaki összesítéssel és helyesbítéssel; a riportformátum portál- és verziófüggő (használat előtt egyeztetendő), kidolgozott példával",
+      "tags": [
+        "neak",
+        "tb-tamogatas",
+        "finanszirozasi elszamolas",
+        "tamogatasi elszamolas",
+        "egeszsegugy",
+        "eeszt",
+        "pupha",
+        "teritesi dij",
+        "magyarorszag",
+        "build"
+      ],
+      "region": "hungary",
+      "file": "healthcare/build-neak-reimbursement-claim.md"
+    },
+    {
+      "uuid": "2e4808dc-7a66-4aac-95d5-ae2711bbdd85",
+      "name": "Budowa dokumentu zdarzenia medycznego (HL7 CDA dla platformy P1)",
+      "description": "Przekształć zdarzenie kliniczne (porada, hospitalizacja, procedura) w ustrukturyzowany rekord zdarzenia medycznego i powiązaną elektroniczną dokumentację medyczną (EDM) w formacie HL7 CDA raportowaną przez świadczeniodawcę do platformy P1 prowadzonej przez CeZ i udostępnianą NFZ — identyfikacja pacjenta (PESEL), lekarza (PWZ) i podmiotu (RPWDL/REGON), kody ICD-10 i ICD-9 PL, powiązanie zdarzenia z dokumentem EDM oraz walidacja wg krajowej implementacji PIK HL7 CDA",
+      "tags": [
+        "zdarzenie medyczne",
+        "edm",
+        "hl7 cda",
+        "p1",
+        "cez",
+        "nfz",
+        "e-zdrowie",
+        "polska",
+        "icd-10",
+        "pwz",
+        "build",
+        "convert"
+      ],
+      "region": "poland",
+      "file": "healthcare/build-nfz-medical-event-cda.md"
+    },
+    {
+      "uuid": "2bbd28a0-702b-40ea-8751-f4c252ce7cee",
+      "name": "Budowa elektronicznego zwolnienia lekarskiego (eZLA)",
+      "description": "Przekształć ocenę lekarza o czasowej niezdolności do pracy w ustrukturyzowany rekord eZLA wystawiany na PUE ZUS i automatycznie kierowany do ZUS, płatnika (pracodawcy) i NFZ — identyfikacja ubezpieczonego (PESEL) i lekarza (PWZ), okres niezdolności od–do, kod statystyczny ICD-10 i kody literowe A–E, opieka nad członkiem rodziny, wskazanie reżimu (chory może chodzić / powinien leżeć) i miejsce pobytu; jedno eZLA na płatnika/tytuł, uzgodnienie z RSA/RCA",
+      "tags": [
+        "ezla",
+        "zla",
+        "zwolnienie lekarskie",
+        "pue zus",
+        "zus",
+        "nfz",
+        "e-zdrowie",
+        "polska",
+        "icd-10",
+        "pwz",
+        "build",
+        "convert"
+      ],
+      "region": "poland",
+      "file": "healthcare/build-nfz-zla-record.md"
+    },
+    {
+      "uuid": "aa953634-13b2-4dc9-87f6-52a592495d78",
+      "name": "Build NHS EPS Prescription Message (HL7/FHIR)",
+      "description": "Assemble a prescriber's medication order into an Electronic Prescription Service (EPS) message for submission to the NHS Spine — dm+d medicine coding, prescriber/patient/dispenser routing, HL7 V3 / FHIR R4 resources under SCCI0052, with a worked example.",
+      "tags": [
+        "united kingdom",
+        "uk",
+        "nhs",
+        "eps",
+        "electronic prescription service",
+        "spine",
+        "fhir",
+        "hl7",
+        "healthcare",
+        "build"
+      ],
+      "region": "uk",
+      "file": "healthcare/build-nhs-eps-prescription-message.md"
+    },
+    {
+      "uuid": "af89e4df-c0ec-46a9-b05a-d1377d4735bb",
+      "name": "Analyser le retour NOEMIE (norme NOEMIE 580 — RSP)",
+      "description": "Analysez un message de retour NOEMIE (norme NOEMIE 580 — retour signalement et paiement) reçu de l'Assurance Maladie pour produire des données de rapprochement (paiements, rejets/RSP, signalements) rapprochées des feuilles de soins électroniques (FSE) télétransmises en norme B2 — appariement par lot et numéro de facture (NIR, date de soins), décodage des codes rejet/RSP, rapprochement montant payé vs montant demandé, référence de virement pour le lettrage bancaire, et réémission des rejets",
+      "tags": [
+        "noemie",
+        "noemie 580",
+        "rsp",
+        "retour",
+        "assurance maladie",
+        "cnam",
+        "fse",
+        "norme b2",
+        "sesam-vitale",
+        "rapprochement",
+        "france",
+        "parse"
+      ],
+      "region": "france",
+      "file": "healthcare/parse-noemie-retour.md"
+    }
+  ]
+}

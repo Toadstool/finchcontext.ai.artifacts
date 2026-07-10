@@ -1,0 +1,21 @@
+{
+  "category": "accounting",
+  "agents": [
+    {
+      "uuid": "7d8d9fe6-7b18-5ac6-a5a7-791308ec3e09",
+      "process": "direct-tax-reporting",
+      "region": "brazil",
+      "name": "Brazil Corporate Tax & Statutory Reporting Agent",
+      "description": "Complex, multi-step Corporate Tax & Statutory Reporting process for Brazil: the annual close — corporate/income-tax returns and withholding, plus statutory financial statements, disclosures and statistics filings. Orchestrates 3 skills end to end with intake, cross-filing reconciliation and submission gates.",
+      "skillStepCount": 3,
+      "stepCount": 6,
+      "categorySlugs": [
+        "accounting",
+        "tax"
+      ],
+      "file": "accounting/agents/brazil-direct-tax-reporting.agent.json",
+      "doc": "accounting/agents/brazil-direct-tax-reporting.agent.md",
+      "fullDoc": "accounting/agents/brazil-direct-tax-reporting.agent.full.md"
+    }
+  ]
+}

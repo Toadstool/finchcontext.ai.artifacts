@@ -1,0 +1,24 @@
+{
+  "category": "pensions",
+  "skills": [
+    {
+      "uuid": "02b1d8e2-4ef6-4884-9f79-5c8e8b6b479d",
+      "name": "Build Auto-Enrolment Pension PAPDIS File (CSV)",
+      "description": "Assemble a payroll run's pension contribution and assessment data into a PAPDIS (Pensions and Payroll Data Interface Standard) CSV file for an auto-enrolment workplace pension provider (NEST, The People's Pension, Smart Pension) — employer/employee details, contributions and enrolment status per pay period under TPR duties, with a worked example.",
+      "tags": [
+        "united kingdom",
+        "uk",
+        "pensions",
+        "auto-enrolment",
+        "papdis",
+        "workplace pension",
+        "tpr",
+        "payroll",
+        "csv",
+        "build"
+      ],
+      "region": "uk",
+      "file": "pensions/build-pension-ae-papdis-file.md"
+    }
+  ]
+}

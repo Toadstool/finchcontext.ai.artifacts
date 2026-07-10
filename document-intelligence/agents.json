@@ -1,0 +1,20 @@
+{
+  "category": "document-intelligence",
+  "agents": [
+    {
+      "uuid": "71c82956-1ad4-54eb-9990-249e1c693006",
+      "process": "document-intelligence",
+      "region": "universal",
+      "name": "Universal Document Intelligence & Briefings Agent",
+      "description": "Complex, multi-step Document Intelligence & Briefings process for Universal: the document-to-reader workflow — a layered, citation-anchored summary of the source document, the version delta against the prior draft, a one-page BLUF executive summary or agenda-keyed board pre-read for the named decision-maker, a contextual review of the draft against its intended audience, purpose and rule set, plain-language rewrites, the decisions-and-actions register the meeting produces, and the regulatory-change impact brief that starts the next cycle. Orchestrates 8 skills end to end with intake, cross-filing reconciliation and submission gates.",
+      "skillStepCount": 8,
+      "stepCount": 11,
+      "categorySlugs": [
+        "document-intelligence"
+      ],
+      "file": "document-intelligence/agents/universal-document-intelligence.agent.json",
+      "doc": "document-intelligence/agents/universal-document-intelligence.agent.md",
+      "fullDoc": "document-intelligence/agents/universal-document-intelligence.agent.full.md"
+    }
+  ]
+}

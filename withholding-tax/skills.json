@@ -1,0 +1,25 @@
+{
+  "category": "withholding-tax",
+  "skills": [
+    {
+      "uuid": "4dc89f4a-6026-4463-a035-3d2750b3f9cc",
+      "name": "Vytvoření vyúčtování daně (VYUCTSD) ve formátu XML",
+      "description": "Převeďte roční data o sražené a zálohové dani na vyúčtování daně z příjmů ze závislé činnosti / vybírané srážkou (VYUCTSD) ve formátu XML pro EPO / MOJE daně — měsíční přehled sražené a odvedené daně, daňový bonus, roční doplatek/přeplatek, přílohy s rozpisem na poplatníky a sazby u nerezidentů, s příkladem připraveným k podání datovou schránkou (schéma vyuctsd_epo2.xsd)",
+      "tags": [
+        "vyuctsd",
+        "vyuctovani dane",
+        "zalohova dan",
+        "srazkova dan",
+        "epo",
+        "financni sprava",
+        "ceska republika",
+        "xml",
+        "build",
+        "platce dane",
+        "mzdy"
+      ],
+      "region": "czech",
+      "file": "withholding-tax/build-vyuctsd-xml.md"
+    }
+  ]
+}

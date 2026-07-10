@@ -1,0 +1,117 @@
+# Agent: United States Contracts & M&A Agent
+
+Complex, multi-step Contracts & M&A process for United States: the transactional workflow — contract abstraction and playbook review, obligation tracking, and M&A due-diligence index and disclosure schedules. Orchestrates 5 skills end to end with intake, cross-filing reconciliation and submission gates.
+
+**Region:** United States  
+**Process:** Contracts & M&A  
+**Skill steps:** 5  
+**Agent ID:** `9bfea8d4-f889-5732-96dd-9750daa6256f`
+
+---
+
+## Steps
+
+### Step 1: Intake & scope
+
+**Type:** Custom
+
+Collect the source data for the United States Contracts & M&A cycle (PDFs, CSVs, ledger/payroll exports, JSON). Confirm the legal entity, identifiers (tax / registration numbers) and the period in scope, then confirm which of these outputs are required this cycle: Build a Contract Abstract (Metadata Summary); Build a Playbook-Based Contract Review Issues List; Build a Contract Obligation & Milestone Register; Build an M&A Due Diligence Index & Red-Flag List; Build M&A Disclosure Schedules.
+
+> **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
+
+---
+
+### Step 2: Build a Contract Abstract (Metadata Summary)
+
+**Type:** Skill  
+**Region:** us  
+**Skill ID:** `0009b44d-131a-492d-b67b-f1a1151536b3`
+
+Convert a contract into a structured metadata abstract — parties, term/renewal/notice, value, and key clauses (assignment, change of control, indemnity, limitation of liability, IP, governing law) with clause references, and a worked example
+
+
+[View skill details →](/skills/legal-corporate/build-contract-abstract.html)
+
+> **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
+
+---
+
+### Step 3: Build a Playbook-Based Contract Review Issues List
+
+**Type:** Skill  
+**Region:** us  
+**Skill ID:** `7cf1c389-598e-4ab1-8360-7dea7ea286be`
+
+Convert a contract and a review playbook into a clause-by-clause issues list — deviation from standard, risk rating, preferred/fallback position and a redline-ready note per issue, and a worked example
+
+
+[View skill details →](/skills/legal-corporate/build-contract-review-issues-list.html)
+
+> **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
+
+---
+
+### Step 4: Build a Contract Obligation & Milestone Register
+
+**Type:** Skill  
+**Region:** us  
+**Skill ID:** `5629158c-8910-443b-abb6-61e2f73db046`
+
+Convert executed contracts into an obligations register — obligation, obligated party, clause reference, trigger/due date, deliverable, penalty/SLA and status, and a worked example
+
+
+[View skill details →](/skills/legal-corporate/build-obligation-register.html)
+
+> **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
+
+---
+
+### Step 5: Build an M&A Due Diligence Index & Red-Flag List
+
+**Type:** Skill  
+**Region:** us  
+**Skill ID:** `73bcb149-6882-4c4a-9cc1-bb56b5f48e56`
+
+Convert a data room into a due-diligence index and red-flag issues list — documents by workstream (corporate, commercial, IP, employment, data/privacy, litigation), severity, impact and follow-ups, and a worked example
+
+
+[View skill details →](/skills/legal-corporate/build-ma-due-diligence-index.html)
+
+> **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
+
+---
+
+### Step 6: Build M&A Disclosure Schedules
+
+**Type:** Skill  
+**Region:** us  
+**Skill ID:** `8d1ac891-462e-48c7-ada0-da7aa5ad9afc`
+
+Convert diligence findings into disclosure schedules keyed to the reps & warranties — schedule per rep, exceptions with supporting-document references, explicit None entries and cross-references, and a worked example
+
+
+[View skill details →](/skills/legal-corporate/build-disclosure-schedules.html)
+
+> **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
+
+---
+
+### Step 7: Cross-filing reconciliation
+
+**Type:** Custom
+
+Reconcile shared figures and identifiers across every output produced above so the Contracts & M&A filings agree with one another (e.g. invoice totals vs. the VAT return, gross pay vs. social-security bases, ledger vs. statutory accounts). Recompute every derived total — never trust a printed figure. Surface any discrepancy to the user before continuing.
+
+> **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
+
+---
+
+### Step 8: Validate & submit
+
+**Type:** Custom
+
+Run each output through its skill's own validation checklist. For each filing, state the submission channel and statutory deadline, list the pre-submission checks the user must perform in the official portal, and confirm with the user before they file.
+
+---
+
+*Generated by FinchContext Regional Agent Builder · Schema version 1*

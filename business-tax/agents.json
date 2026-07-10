@@ -1,0 +1,21 @@
+{
+  "category": "business-tax",
+  "agents": [
+    {
+      "uuid": "d86a6c6d-ba81-507d-a720-753340effe35",
+      "process": "federal-business-income-tax",
+      "region": "us",
+      "name": "United States Federal Business Income Tax Agent",
+      "description": "Complex, multi-step Federal Business Income Tax process for United States: the annual entity-return cycle — partnership, corporate and exempt-organization e-files (1065, 1120, 1120-S, 990) built from the books, K-1 data extraction on the investor side, and the Delaware franchise report that closes the entity's annual state duty. Orchestrates 6 skills end to end with intake, cross-filing reconciliation and submission gates.",
+      "skillStepCount": 6,
+      "stepCount": 9,
+      "categorySlugs": [
+        "business-tax",
+        "exempt-orgs"
+      ],
+      "file": "business-tax/agents/us-federal-business-income-tax.agent.json",
+      "doc": "business-tax/agents/us-federal-business-income-tax.agent.md",
+      "fullDoc": "business-tax/agents/us-federal-business-income-tax.agent.full.md"
+    }
+  ]
+}

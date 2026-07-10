@@ -1,0 +1,20 @@
+{
+  "category": "information-returns",
+  "agents": [
+    {
+      "uuid": "cfd3246d-6243-542f-af0c-496a1cdf7174",
+      "process": "information-returns-withholding",
+      "region": "us",
+      "name": "United States Information Returns & Withholding Agent",
+      "description": "Complex, multi-step Information Returns & Withholding process for United States: the January information-return run — W-9/W-8 payee validation up front, then 1099 and 1042-S e-files, state CF/SF, corrections, bulk TIN matching and IRIS TCC onboarding, all reconciled to the ledger's vendor and payment totals. Orchestrates 9 skills end to end with intake, cross-filing reconciliation and submission gates.",
+      "skillStepCount": 9,
+      "stepCount": 12,
+      "categorySlugs": [
+        "information-returns"
+      ],
+      "file": "information-returns/agents/us-information-returns-withholding.agent.json",
+      "doc": "information-returns/agents/us-information-returns-withholding.agent.md",
+      "fullDoc": "information-returns/agents/us-information-returns-withholding.agent.full.md"
+    }
+  ]
+}

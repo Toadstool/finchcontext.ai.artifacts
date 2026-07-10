@@ -1,0 +1,301 @@
+{
+  "category": "tax-optimization",
+  "skills": [
+    {
+      "uuid": "6c6d47a7-abab-4f03-b0f2-e02817dd4877",
+      "name": "Build a Belgium Personal Tax-Optimization Plan (JSON)",
+      "description": "Convert a Belgian taxpayer’s income and asset profile into a prioritized tax-optimization plan (JSON) — legal levers (pension saving, VVPRbis, liquidation reserve, service vouchers) with CIR 92 basis, estimated saving and deadline.",
+      "tags": [
+        "belgium",
+        "be",
+        "tax optimization",
+        "personenbelasting",
+        "pension saving",
+        "vvprbis",
+        "liquidation reserve",
+        "planning",
+        "json",
+        "build",
+        "cir 92"
+      ],
+      "region": "belgium",
+      "file": "tax-optimization/build-belgium-tax-optimization-plan.md"
+    },
+    {
+      "uuid": "04c483de-be6c-4bc5-b235-2ddc45eafde3",
+      "name": "Élaborer un plan d’optimisation fiscale (JSON)",
+      "description": "Convertit le profil de revenus et de patrimoine d’un contribuable français en un plan d’optimisation fiscale priorisé (JSON) — leviers légaux (PER, assurance-vie, déficit foncier, crédits d’impôt) avec base CGI, économie estimée et échéance.",
+      "tags": [
+        "france",
+        "fr",
+        "optimisation fiscale",
+        "impot sur le revenu",
+        "per",
+        "credit impot",
+        "tax optimization",
+        "planning",
+        "json",
+        "build",
+        "cgi"
+      ],
+      "region": "france",
+      "file": "tax-optimization/build-france-tax-optimization-plan.md"
+    },
+    {
+      "uuid": "5f5bc7be-af63-4e63-a506-9d9157638be3",
+      "name": "Steueroptimierungsplan erstellen (JSON)",
+      "description": "Wandelt das Einkommens- und Vermögensprofil eines Steuerpflichtigen in einen priorisierten Steueroptimierungsplan (JSON) um — legale Hebel (Rürup, bAV, Spekulationsfrist, §35a) mit EStG-Fundstelle, geschätzter Ersparnis und Frist.",
+      "tags": [
+        "germany",
+        "de",
+        "steueroptimierung",
+        "einkommensteuer",
+        "ruerup",
+        "spekulationsfrist",
+        "tax optimization",
+        "planning",
+        "json",
+        "build",
+        "estg"
+      ],
+      "region": "germany",
+      "file": "tax-optimization/build-germany-tax-optimization-plan.md"
+    },
+    {
+      "uuid": "41acdcc5-cb60-44e1-b30f-af4509deff98",
+      "name": "Build a Greece Personal Tax-Optimization Plan (JSON)",
+      "description": "Convert a Greek taxpayer’s income and asset profile into a prioritized tax-optimization plan (JSON) — legal levers (non-dom 5A/5B, inbound 5C, e-payment coverage, donations) with Law 4172/2013 basis, estimated saving and deadline.",
+      "tags": [
+        "greece",
+        "gr",
+        "tax optimization",
+        "income tax",
+        "non-dom",
+        "5c",
+        "planning",
+        "json",
+        "build",
+        "law 4172 2013"
+      ],
+      "region": "greece",
+      "file": "tax-optimization/build-greece-tax-optimization-plan.md"
+    },
+    {
+      "uuid": "35c08ea3-0219-4c92-bb83-9f2fac4deb52",
+      "name": "Build an Ireland Personal Tax-Optimization Plan (JSON)",
+      "description": "Convert a Ireland taxpayer's income and asset profile into a prioritized tax-optimization plan (JSON) — legal levers with their statutory basis, estimated saving, eligibility and deadline.",
+      "tags": [
+        "ireland",
+        "ie",
+        "tax optimization",
+        "income tax",
+        "planning",
+        "json",
+        "build",
+        "personal"
+      ],
+      "region": "ireland",
+      "file": "tax-optimization/build-ireland-tax-optimization-plan.md"
+    },
+    {
+      "uuid": "de31ed94-25da-4478-b7c7-a436d7eff5f9",
+      "name": "Build an Israel Personal Tax-Optimization Plan (JSON)",
+      "description": "Convert a Israel taxpayer's income and asset profile into a prioritized tax-optimization plan (JSON) — legal levers with their statutory basis, estimated saving, eligibility and deadline.",
+      "tags": [
+        "israel",
+        "il",
+        "tax optimization",
+        "income tax",
+        "planning",
+        "json",
+        "build",
+        "personal"
+      ],
+      "region": "israel",
+      "file": "tax-optimization/build-israel-tax-optimization-plan.md"
+    },
+    {
+      "uuid": "d84c2df2-bd2e-4235-9852-696caf53a1b4",
+      "name": "Build an Italy Personal Tax-Optimization Plan (JSON)",
+      "description": "Convert an Italian taxpayer’s income and asset profile into a prioritized tax-optimization plan (JSON) — legal levers (regime forfettario, cedolare secca, previdenza, impatriati) with TUIR basis, estimated saving and deadline.",
+      "tags": [
+        "italy",
+        "it",
+        "tax optimization",
+        "irpef",
+        "regime forfettario",
+        "cedolare secca",
+        "impatriati",
+        "planning",
+        "json",
+        "build",
+        "tuir"
+      ],
+      "region": "italy",
+      "file": "tax-optimization/build-italy-tax-optimization-plan.md"
+    },
+    {
+      "uuid": "5bea5be6-04a9-4e32-867e-0d2c5ccd60ca",
+      "name": "節税プラン（JSON）を作成",
+      "description": "納税者の所得・資産プロファイルを優先順位付けした節税プラン（JSON）に変換 — NISA・iDeCo・ふるさと納税・住宅ローン控除などの合法的手段を、根拠条文・概算節税額・期限とともに提示。",
+      "tags": [
+        "japan",
+        "jp",
+        "tax optimization",
+        "節税",
+        "nisa",
+        "ideco",
+        "furusato nozei",
+        "planning",
+        "json",
+        "build"
+      ],
+      "region": "japan",
+      "file": "tax-optimization/build-japan-tax-optimization-plan.md"
+    },
+    {
+      "uuid": "1949a90c-7087-4e7e-99ed-b3221685b081",
+      "name": "Build a Netherlands Personal Tax-Optimization Plan (JSON)",
+      "description": "Convert a Dutch taxpayer’s income and asset profile into a prioritized tax-optimization plan (JSON) — legal levers (30%/27% ruling, lijfrente, box-3 allocation, mortgage interest) with Wet IB 2001 basis, estimated saving and deadline.",
+      "tags": [
+        "netherlands",
+        "nl",
+        "tax optimization",
+        "inkomstenbelasting",
+        "30 ruling",
+        "lijfrente",
+        "box 3",
+        "planning",
+        "json",
+        "build",
+        "wet ib 2001"
+      ],
+      "region": "netherlands",
+      "file": "tax-optimization/build-netherlands-tax-optimization-plan.md"
+    },
+    {
+      "uuid": "23925329-a757-4ec9-a7f4-0c70402ee031",
+      "name": "Build a Norway Personal Tax-Optimization Plan (JSON)",
+      "description": "Convert a Norway taxpayer's income and asset profile into a prioritized tax-optimization plan (JSON) — legal levers with their statutory basis, estimated saving, eligibility and deadline.",
+      "tags": [
+        "norway",
+        "no",
+        "tax optimization",
+        "income tax",
+        "planning",
+        "json",
+        "build",
+        "personal"
+      ],
+      "region": "norway",
+      "file": "tax-optimization/build-norway-tax-optimization-plan.md"
+    },
+    {
+      "uuid": "ebabbde7-fe74-4ae7-9a76-1445d89b0776",
+      "name": "Build a Portugal Personal Tax-Optimization Plan (JSON)",
+      "description": "Convert a Portuguese taxpayer’s income and asset profile into a prioritized tax-optimization plan (JSON) — legal levers (regime simplificado, PPR, IFICI, deduções à coleta) with CIRS basis, estimated saving and deadline.",
+      "tags": [
+        "portugal",
+        "pt",
+        "tax optimization",
+        "irs",
+        "regime simplificado",
+        "ppr",
+        "ifici",
+        "planning",
+        "json",
+        "build",
+        "cirs"
+      ],
+      "region": "portugal",
+      "file": "tax-optimization/build-portugal-tax-optimization-plan.md"
+    },
+    {
+      "uuid": "ef113ca3-ef60-4441-bd86-0ae8ff0bae0b",
+      "name": "Build a Spain Personal Tax-Optimization Plan (JSON)",
+      "description": "Convert a Spanish taxpayer’s income and asset profile into a prioritized tax-optimization plan (JSON) — legal levers (pension plans, Beckham regime, donations, reinvestment) with Ley 35/2006 basis, estimated saving and deadline.",
+      "tags": [
+        "spain",
+        "es",
+        "tax optimization",
+        "irpf",
+        "plan de pensiones",
+        "beckham",
+        "planning",
+        "json",
+        "build",
+        "ley 35 2006"
+      ],
+      "region": "spain",
+      "file": "tax-optimization/build-spain-tax-optimization-plan.md"
+    },
+    {
+      "uuid": "8fc224ee-63d7-4800-a8b2-0d77fb5bad63",
+      "name": "Build a Sweden Personal Tax-Optimization Plan (JSON)",
+      "description": "Convert a Sweden taxpayer's income and asset profile into a prioritized tax-optimization plan (JSON) — legal levers with their statutory basis, estimated saving, eligibility and deadline.",
+      "tags": [
+        "sweden",
+        "se",
+        "tax optimization",
+        "income tax",
+        "planning",
+        "json",
+        "build",
+        "personal"
+      ],
+      "region": "sweden",
+      "file": "tax-optimization/build-sweden-tax-optimization-plan.md"
+    },
+    {
+      "uuid": "6ed94f05-9a6c-4277-ba2c-79957df0cb7c",
+      "name": "Build a Switzerland Personal Tax-Optimization Plan (JSON)",
+      "description": "Convert a Switzerland taxpayer's income and asset profile into a prioritized tax-optimization plan (JSON) — legal levers with their statutory basis, estimated saving, eligibility and deadline.",
+      "tags": [
+        "switzerland",
+        "ch",
+        "tax optimization",
+        "income tax",
+        "planning",
+        "json",
+        "build",
+        "personal"
+      ],
+      "region": "switzerland",
+      "file": "tax-optimization/build-switzerland-tax-optimization-plan.md"
+    },
+    {
+      "uuid": "ea80fa57-7712-47c6-aca6-806c6ad0d159",
+      "name": "Build a Taiwan Personal Tax-Optimization Plan (JSON)",
+      "description": "Convert a Taiwan taxpayer's income and asset profile into a prioritized tax-optimization plan (JSON) — legal levers with their statutory basis, estimated saving, eligibility and deadline.",
+      "tags": [
+        "taiwan",
+        "tw",
+        "tax optimization",
+        "income tax",
+        "planning",
+        "json",
+        "build",
+        "personal"
+      ],
+      "region": "taiwan",
+      "file": "tax-optimization/build-taiwan-tax-optimization-plan.md"
+    },
+    {
+      "uuid": "6c8a8b0d-50af-4cd1-8a52-04d00984e481",
+      "name": "Build a Thailand Personal Tax-Optimization Plan (JSON)",
+      "description": "Convert a Thailand taxpayer's income and asset profile into a prioritized tax-optimization plan (JSON) — legal levers with their statutory basis, estimated saving, eligibility and deadline.",
+      "tags": [
+        "thailand",
+        "th",
+        "tax optimization",
+        "income tax",
+        "planning",
+        "json",
+        "build",
+        "personal"
+      ],
+      "region": "thailand",
+      "file": "tax-optimization/build-thailand-tax-optimization-plan.md"
+    }
+  ]
+}

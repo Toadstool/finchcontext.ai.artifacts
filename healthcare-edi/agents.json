@@ -1,0 +1,20 @@
+{
+  "category": "healthcare-edi",
+  "agents": [
+    {
+      "uuid": "90290d78-e963-5b79-9d71-058ed3b03e08",
+      "process": "healthcare",
+      "region": "us",
+      "name": "United States Healthcare Data Exchange Agent",
+      "description": "Complex, multi-step Healthcare Data Exchange process for United States: healthcare transaction processing — claims, eligibility, prescriptions and enrolment in the market's mandated formats. Orchestrates 10 skills end to end with intake, cross-filing reconciliation and submission gates.",
+      "skillStepCount": 10,
+      "stepCount": 13,
+      "categorySlugs": [
+        "healthcare-edi"
+      ],
+      "file": "healthcare-edi/agents/us-healthcare.agent.json",
+      "doc": "healthcare-edi/agents/us-healthcare.agent.md",
+      "fullDoc": "healthcare-edi/agents/us-healthcare.agent.full.md"
+    }
+  ]
+}

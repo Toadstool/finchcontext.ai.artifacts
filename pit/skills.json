@@ -1,0 +1,28 @@
+{
+  "category": "pit",
+  "skills": [
+    {
+      "uuid": "3dacbfeb-e9d3-49eb-a020-bcc4434bbf09",
+      "name": "Budowa rocznych informacji płatnika PIT (PIT-11 / PIT-4R / PIT-8AR / IFT-1R XML)",
+      "description": "Przekształć roczne dane płacowo-zaliczkowe w informacje płatnika w formacie XML — PIT-11 (przychody i zaliczki per podatnik), PIT-4R (roczne zestawienie zaliczek wg skali), PIT-8AR (zryczałtowany podatek) i IFT-1R (przychody nierezydentów) — składane do KAS przez e-Deklaracje; jedna PIT-11 na podatnika z podziałem na źródła i koszty, uzgodnienie PIT-11 z PIT-4R, zaokrąglenie do pełnych złotych oraz terminy (31 stycznia / koniec lutego)",
+      "tags": [
+        "pit-11",
+        "pit-4r",
+        "pit-8ar",
+        "ift-1r",
+        "pit platnika",
+        "polska",
+        "zaliczki",
+        "koszty uzyskania",
+        "xml",
+        "build",
+        "convert",
+        "e-deklaracje",
+        "ministerstwo finansow",
+        "kas"
+      ],
+      "region": "poland",
+      "file": "pit/build-pit-11-pit-4r-xml.md"
+    }
+  ]
+}

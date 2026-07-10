@@ -1,0 +1,110 @@
+{
+  "category": "corporate-tax",
+  "agents": [
+    {
+      "uuid": "110907ab-8fb8-5bdb-9d16-605a623faf21",
+      "process": "direct-tax-reporting",
+      "region": "czech",
+      "name": "Czech Republic Corporate Tax & Statutory Reporting Agent",
+      "description": "Complex, multi-step Corporate Tax & Statutory Reporting process for Czech Republic: the annual close — corporate/income-tax returns and withholding, plus statutory financial statements, disclosures and statistics filings. Orchestrates 5 skills end to end with intake, cross-filing reconciliation and submission gates.",
+      "skillStepCount": 5,
+      "stepCount": 8,
+      "categorySlugs": [
+        "corporate-tax",
+        "financial-statements",
+        "statistics",
+        "withholding-tax"
+      ],
+      "file": "corporate-tax/agents/czech-direct-tax-reporting.agent.json",
+      "doc": "corporate-tax/agents/czech-direct-tax-reporting.agent.md",
+      "fullDoc": "corporate-tax/agents/czech-direct-tax-reporting.agent.full.md"
+    },
+    {
+      "uuid": "a2bbf662-564b-5d26-b9ba-042ad8ca39c3",
+      "process": "end-to-end",
+      "region": "netherlands",
+      "name": "Netherlands End-to-End Compliance Agent",
+      "description": "Complex, multi-step End-to-End Compliance process for Netherlands: the whole-of-entity compliance calendar — every mandated filing the market requires, run as one coordinated, cross-checked process. Orchestrates 5 skills end to end with intake, cross-filing reconciliation and submission gates.",
+      "skillStepCount": 5,
+      "stepCount": 8,
+      "categorySlugs": [
+        "corporate-tax",
+        "payroll",
+        "tax-optimization",
+        "vat"
+      ],
+      "file": "corporate-tax/agents/netherlands-end-to-end.agent.json",
+      "doc": "corporate-tax/agents/netherlands-end-to-end.agent.md",
+      "fullDoc": "corporate-tax/agents/netherlands-end-to-end.agent.full.md"
+    },
+    {
+      "uuid": "80c347a1-5441-5c73-a975-2da83ef67dd9",
+      "process": "direct-tax-reporting",
+      "region": "singapore",
+      "name": "Singapore Corporate Tax & Statutory Reporting Agent",
+      "description": "Complex, multi-step Corporate Tax & Statutory Reporting process for Singapore: the annual close — corporate/income-tax returns and withholding, plus statutory financial statements, disclosures and statistics filings. Orchestrates 3 skills end to end with intake, cross-filing reconciliation and submission gates.",
+      "skillStepCount": 3,
+      "stepCount": 6,
+      "categorySlugs": [
+        "corporate-tax",
+        "financial-statements",
+        "tax"
+      ],
+      "file": "corporate-tax/agents/singapore-direct-tax-reporting.agent.json",
+      "doc": "corporate-tax/agents/singapore-direct-tax-reporting.agent.md",
+      "fullDoc": "corporate-tax/agents/singapore-direct-tax-reporting.agent.full.md"
+    },
+    {
+      "uuid": "767e84dc-5e7e-545f-bef8-766f4748bfe2",
+      "process": "direct-tax-reporting",
+      "region": "slovakia",
+      "name": "Slovakia Corporate Tax & Statutory Reporting Agent",
+      "description": "Complex, multi-step Corporate Tax & Statutory Reporting process for Slovakia: the annual close — corporate/income-tax returns and withholding, plus statutory financial statements, disclosures and statistics filings. Orchestrates 4 skills end to end with intake, cross-filing reconciliation and submission gates.",
+      "skillStepCount": 4,
+      "stepCount": 7,
+      "categorySlugs": [
+        "corporate-tax",
+        "financial-statements",
+        "statistics"
+      ],
+      "file": "corporate-tax/agents/slovakia-direct-tax-reporting.agent.json",
+      "doc": "corporate-tax/agents/slovakia-direct-tax-reporting.agent.md",
+      "fullDoc": "corporate-tax/agents/slovakia-direct-tax-reporting.agent.full.md"
+    },
+    {
+      "uuid": "40f63abb-967a-59e3-9560-af016183455a",
+      "process": "annual-statutory-close",
+      "region": "spain",
+      "name": "Spain Annual Statutory Close Agent",
+      "description": "Complex, multi-step Annual Statutory Close process for Spain: the Spanish year-end close — the Modelo 190 annual withholding summary reconciled to the four Modelo 111 quarters, the cuentas anuales XBRL, and the Modelo 200 corporate-tax return built from the same accounts. Orchestrates 4 skills end to end with intake, cross-filing reconciliation and submission gates.",
+      "skillStepCount": 4,
+      "stepCount": 7,
+      "categorySlugs": [
+        "corporate-tax",
+        "financial-statements",
+        "tax"
+      ],
+      "file": "corporate-tax/agents/spain-annual-statutory-close.agent.json",
+      "doc": "corporate-tax/agents/spain-annual-statutory-close.agent.md",
+      "fullDoc": "corporate-tax/agents/spain-annual-statutory-close.agent.full.md"
+    },
+    {
+      "uuid": "98833621-fede-5c81-afbe-128ac2b900bf",
+      "process": "direct-tax-reporting",
+      "region": "spain",
+      "name": "Spain Corporate Tax & Statutory Reporting Agent",
+      "description": "Complex, multi-step Corporate Tax & Statutory Reporting process for Spain: the annual close — corporate/income-tax returns and withholding, plus statutory financial statements, disclosures and statistics filings. Orchestrates 5 skills end to end with intake, cross-filing reconciliation and submission gates.",
+      "skillStepCount": 5,
+      "stepCount": 8,
+      "categorySlugs": [
+        "corporate-tax",
+        "financial-statements",
+        "tax",
+        "tax-optimization"
+      ],
+      "file": "corporate-tax/agents/spain-direct-tax-reporting.agent.json",
+      "doc": "corporate-tax/agents/spain-direct-tax-reporting.agent.md",
+      "fullDoc": "corporate-tax/agents/spain-direct-tax-reporting.agent.full.md"
+    }
+  ]
+}

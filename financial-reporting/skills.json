@@ -1,0 +1,24 @@
+{
+  "category": "financial-reporting",
+  "skills": [
+    {
+      "uuid": "2316ab57-e6ff-42e3-9249-1bcd821b4514",
+      "name": "Build ESEF Annual Financial Report (Inline XBRL)",
+      "description": "Convert IFRS consolidated financial statements into the ESEF Annual Financial Report — a single XHTML document with primary statements (and notes via block tagging) marked up in Inline XBRL using the ESEF taxonomy plus an anchored issuer extension — filed with the national OAM under Delegated Regulation (EU) 2019/815",
+      "tags": [
+        "financial-reporting",
+        "european-union",
+        "eu",
+        "esef",
+        "ixbrl",
+        "inline-xbrl",
+        "ifrs",
+        "transparency-directive",
+        "convert",
+        "build"
+      ],
+      "region": "european-union",
+      "file": "financial-reporting/build-esef-annual-report-ixbrl.md"
+    }
+  ]
+}

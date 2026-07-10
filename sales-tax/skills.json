@@ -1,0 +1,23 @@
+{
+  "category": "sales-tax",
+  "skills": [
+    {
+      "uuid": "4c59e703-1220-4d8f-b654-ebb278b78f8e",
+      "name": "Build a State Sales & Use Tax Return Dataset",
+      "description": "Convert sales data into a state sales/use tax return dataset (JSON) — economic-nexus determination, taxability, district/local rate stacking, marketplace-facilitator deductions, multi-jurisdiction tax, and self-assessed use tax",
+      "tags": [
+        "sales-tax",
+        "use-tax",
+        "us",
+        "state-tax",
+        "wayfair",
+        "nexus",
+        "json",
+        "build",
+        "convert"
+      ],
+      "region": "us",
+      "file": "sales-tax/build-state-sales-tax-return.md"
+    }
+  ]
+}

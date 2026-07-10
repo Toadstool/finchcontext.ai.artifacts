@@ -151,17 +151,20 @@ def strip_jsonc(s: str) -> str:
 
 def all_skills() -> list[Skill]:
     skills: list[Skill] = []
+    # The library is category-first: each <category>/skills.json lists skills
+    # that carry their own `region` field, with `file` the root-relative
+    # "<category>/<skill>.md". rel_path keeps the historical
+    # "<region>/<category>/<skill>.md" shape (schema maps are keyed by it).
     for manifest in sorted(ROOT.glob("*/skills.json")):
         data = json.loads(manifest.read_text(encoding="utf-8"))
-        region_dir = manifest.parent
         for s in data["skills"]:
             skills.append(
                 Skill(
-                    region=data["region"],
+                    region=s["region"],
                     uuid=s["uuid"],
                     name=s["name"],
-                    rel_path=f"{region_dir.name}/{s['file']}",
-                    abs_path=region_dir / s["file"],
+                    rel_path=f"{s['region']}/{s['file']}",
+                    abs_path=ROOT / s["file"],
                 )
             )
     return skills

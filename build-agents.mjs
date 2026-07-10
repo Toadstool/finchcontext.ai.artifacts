@@ -241,11 +241,12 @@ function buildAgent(region, proc, skills) {
 }
 
 // Root-relative URL of a skill's dedicated, statically-rendered page — mirrors
-// htmlPathFor() in build.mjs (skills.json `file` with .md → .html). Kept as an
-// absolute /skills/ path so the link resolves both from the agent's static page
-// and from the web app's in-app detail view.
-function skillPageHref(region, skillFile) {
-  return `/skills/${region}/${skillFile.replace(/\.md$/, ".html")}`;
+// htmlPathFor() in build.mjs (skills.json `file` with .md → .html). The library
+// is category-first (region is metadata, not a path segment), so the page lives
+// at /skills/<category>/<skill>.html. Kept as an absolute /skills/ path so the
+// link resolves both from the agent's static page and the in-app detail view.
+function skillPageHref(skillFile) {
+  return `/skills/${skillFile.replace(/\.md$/, ".html")}`;
 }
 
 // Short, human-readable workflow: skill steps carry a one-line description plus a
@@ -269,7 +270,7 @@ function agentMarkdown(agent, proc) {
       L.push(`**Skill ID:** \`${step.skillId}\``, "");
       if (step.description) L.push(step.description, "");
       if (step.skillFile) {
-        L.push("", `[View skill details →](${skillPageHref(step.region, step.skillFile)})`, "");
+        L.push("", `[View skill details →](${skillPageHref(step.skillFile)})`, "");
       }
     } else {
       L.push(`### Step ${step.order}: ${step.title}`, "");
@@ -725,20 +726,53 @@ const REGION_OVERRIDES = {
   },
 };
 
-// ── Drive over all regions ──────────────────────────────────────────────────
-const regions = readdirSync(ROOT)
-  .filter((d) => !d.startsWith(".") && statSync(join(ROOT, d)).isDirectory() && existsSync(join(ROOT, d, "skills.json")))
-  .sort();
+// ── Reconstruct a per-region skill view from the category-first source ───────
+// The library is organised by category now: each <category>/skills.json lists
+// skills that carry their own `region` field, and `file` is the root-relative
+// "<category>/<skill>.md". The generator still reasons per region, so rebuild the
+// region→skills grouping it has always worked from.
+function categoryDirs() {
+  return readdirSync(ROOT)
+    .filter(
+      (d) =>
+        !d.startsWith(".") &&
+        d !== "node_modules" &&
+        d !== "dist" &&
+        d !== "tests" &&
+        statSync(join(ROOT, d)).isDirectory() &&
+        existsSync(join(ROOT, d, "skills.json"))
+    )
+    .sort();
+}
+
+const categories = categoryDirs();
+const regionSkills = new Map(); // region -> [skill]
+for (const cat of categories) {
+  const manifest = JSON.parse(readFileSync(join(ROOT, cat, "skills.json"), "utf8"));
+  for (const s of manifest.skills) {
+    if (!regionSkills.has(s.region)) regionSkills.set(s.region, []);
+    regionSkills.get(s.region).push(s);
+  }
+}
+const regions = [...regionSkills.keys()].sort();
+
+// Agents are homed under their PRIMARY category folder — the first, in sorted
+// order, of the categories their skills touch — so a category's agents/ tree
+// holds every region's agents whose primary category is that one, kept distinct
+// by a "<region>-<process>" filename. Clear stale agents/ trees up front so the
+// build is idempotent.
+for (const cat of categories) rmSync(join(ROOT, cat, "agents"), { recursive: true, force: true });
+const catAgents = new Map(); // category -> [agent manifest entry]
 
 const indexRows = [];
 const skipped = [];
 let agentCount = 0;
 
 for (const region of regions) {
-  const manifest = JSON.parse(readFileSync(join(ROOT, region, "skills.json"), "utf8"));
+  const regionSkillList = regionSkills.get(region);
   // group skills by domain
   const byDomain = new Map();
-  for (const s of manifest.skills) {
+  for (const s of regionSkillList) {
     const slug = s.file.split("/")[0];
     const dom = SLUG_DOMAIN[slug] || "tax";
     if (!byDomain.has(dom)) byDomain.set(dom, []);
@@ -757,7 +791,7 @@ for (const region of regions) {
   // Fallback: no themed agent but >= MIN_SKILL_STEPS skills overall → one
   // region-wide End-to-End Compliance agent over every skill.
   if (built.length === 0) {
-    const all = manifest.skills.slice().sort((a, b) => a.file.localeCompare(b.file));
+    const all = regionSkillList.slice().sort((a, b) => a.file.localeCompare(b.file));
     if (all.length >= MIN_SKILL_STEPS) built.push({ proc: ENDTOEND, skills: all });
   }
 
@@ -765,7 +799,7 @@ for (const region of regions) {
   // the hand-curated agents in their place.
   const override = REGION_OVERRIDES[region];
   if (override) {
-    const byFile = new Map(manifest.skills.map((s) => [s.file, s]));
+    const byFile = new Map(regionSkillList.map((s) => [s.file, s]));
     const replaced = new Set(override.replaces);
     for (let i = built.length - 1; i >= 0; i--) {
       if (replaced.has(built[i].proc.key)) built.splice(i, 1);
@@ -781,39 +815,40 @@ for (const region of regions) {
   }
 
   if (built.length === 0) {
-    skipped.push({ region, skills: manifest.skills.length });
+    skipped.push({ region, skills: regionSkillList.length });
     continue;
   }
-
-  const agentsDir = join(ROOT, region, "agents");
-  rmSync(agentsDir, { recursive: true, force: true });
-  mkdirSync(agentsDir, { recursive: true });
-  const regionManifest = { region, agents: [] };
 
   for (const { proc, skills } of built) {
     const agent = buildAgent(region, proc, skills);
     if (agent.skillStepCount < MIN_SKILL_STEPS) throw new Error(`agent ${region}/${proc.key} has < ${MIN_SKILL_STEPS} skill steps`);
     // Load each skill's full body once so the self-contained copy can inline it.
     const skillBodies = new Map(
-      skills.map((s) => [s.uuid, readFileSync(join(ROOT, region, s.file), "utf8")])
+      skills.map((s) => [s.uuid, readFileSync(join(ROOT, s.file), "utf8")])
     );
-    const jsonFile = `agents/${proc.key}.agent.json`;
-    const mdFile = `agents/${proc.key}.agent.md`;
-    const fullMdFile = `agents/${proc.key}.agent.full.md`;
-    writeFileSync(join(ROOT, region, jsonFile), JSON.stringify(agent, null, 2) + "\n");
-    writeFileSync(join(ROOT, region, mdFile), agentMarkdown(agent, proc) + "\n");
-    writeFileSync(join(ROOT, region, fullMdFile), agentFullMarkdown(agent, proc, skillBodies) + "\n");
     // The folder slugs of the agent's skill steps (first path segment of each
     // skill's `file`, e.g. "vat/…md" → "vat"). The web app maps these to its
     // top-level categories (categories.js) so a category page can list every
     // agent that touches that category — an agent chains skills across several
-    // categories, so this is a multi-valued signal, not a single "process".
+    // categories, so this is a multi-valued signal, not a single "process". The
+    // first slug (sorted) is the agent's home/primary category folder.
     const categorySlugs = [
       ...new Set(skills.map((s) => (s.file || "").split("/")[0]).filter(Boolean)),
     ].sort();
-    regionManifest.agents.push({
+    const primaryCat = categorySlugs[0];
+    const base = `${primaryCat}/agents/${region}-${proc.key}`;
+    const jsonFile = `${base}.agent.json`;
+    const mdFile = `${base}.agent.md`;
+    const fullMdFile = `${base}.agent.full.md`;
+    mkdirSync(join(ROOT, primaryCat, "agents"), { recursive: true });
+    writeFileSync(join(ROOT, jsonFile), JSON.stringify(agent, null, 2) + "\n");
+    writeFileSync(join(ROOT, mdFile), agentMarkdown(agent, proc) + "\n");
+    writeFileSync(join(ROOT, fullMdFile), agentFullMarkdown(agent, proc, skillBodies) + "\n");
+    if (!catAgents.has(primaryCat)) catAgents.set(primaryCat, []);
+    catAgents.get(primaryCat).push({
       uuid: agent.uuid,
       process: proc.key,
+      region,
       name: agent.name,
       description: agent.description,
       skillStepCount: agent.skillStepCount,
@@ -823,17 +858,23 @@ for (const region of regions) {
       doc: mdFile,
       fullDoc: fullMdFile,
     });
-    indexRows.push({ region, regionName: REGION_NAMES[region] || region, proc: proc.title, key: proc.key, name: agent.name, skillSteps: agent.skillStepCount });
+    indexRows.push({ region, regionName: REGION_NAMES[region] || region, proc: proc.title, key: proc.key, name: agent.name, skillSteps: agent.skillStepCount, jsonFile });
     agentCount++;
   }
-  writeFileSync(join(ROOT, region, "agents.json"), JSON.stringify(regionManifest, null, 2) + "\n");
+}
+
+// Write one agents.json per category (the source manifest build.mjs reads),
+// sorted for stable, deterministic output.
+for (const [cat, agents] of [...catAgents].sort((a, b) => a[0].localeCompare(b[0]))) {
+  agents.sort((a, b) => a.region.localeCompare(b.region) || a.process.localeCompare(b.process));
+  writeFileSync(join(ROOT, cat, "agents.json"), JSON.stringify({ category: cat, agents }, null, 2) + "\n");
 }
 
 // ── Root AGENTS.md index ────────────────────────────────────────────────────
 const idx = [];
 idx.push("# Regional Agents Index", "");
 idx.push(`Auto-generated by \`build-agents.mjs\`. **${agentCount} agents** across **${new Set(indexRows.map((r) => r.region)).size} regions** — each a complex, multi-step process with **at least ${MIN_SKILL_STEPS} skill steps**.`, "");
-idx.push("Skills are grouped into process bundles (a partition of the ten top-level domains in the web app's `categories.js`); an agent is emitted only when a bundle has ≥3 skills. Regions where no bundle reaches 3 but that have ≥3 skills get one region-wide *End-to-End Compliance* agent. See [AGENTS-PLAN.md](AGENTS-PLAN.md).", "");
+idx.push("Skills are grouped into process bundles (a partition of the ten top-level domains in the web app's `categories.js`); an agent is emitted only when a bundle has ≥3 skills. Regions where no bundle reaches 3 but that have ≥3 skills get one region-wide *End-to-End Compliance* agent. The library is category-first, so each agent is stored under its primary category folder (`<category>/agents/<region>-<process>.agent.json`). See [AGENTS-PLAN.md](AGENTS-PLAN.md).", "");
 let cur = null;
 for (const r of indexRows) {
   if (r.region !== cur) {
@@ -841,7 +882,7 @@ for (const r of indexRows) {
     idx.push("", `## ${r.regionName} (\`${r.region}\`)`, "");
     idx.push("| Agent | Process | Skill steps | Definition |", "|---|---|---|---|");
   }
-  idx.push(`| ${r.name} | ${r.proc} | ${r.skillSteps} | [\`${r.region}/agents/${r.key}.agent.json\`](${r.region}/agents/${r.key}.agent.json) |`);
+  idx.push(`| ${r.name} | ${r.proc} | ${r.skillSteps} | [\`${r.jsonFile}\`](${r.jsonFile}) |`);
 }
 if (skipped.length) {
   idx.push("", "## Regions without an agent (insufficient skills)", "");

@@ -1,0 +1,21 @@
+{
+  "category": "audit",
+  "skills": [
+    {
+      "uuid": "64569c59-a2c3-43ee-b5b3-98a3607def2f",
+      "name": "Build the Uniform Format File (BKMVDATA)",
+      "description": "Convert accounting records into the Israel Tax Authority uniform-structure export (מבנה אחיד 1.31) — BKMVDATA records plus the INI index — produced on demand for a tax audit",
+      "tags": [
+        "audit",
+        "uniform-format",
+        "israel",
+        "bkmvdata",
+        "saf-t",
+        "mvne-ahid",
+        "build"
+      ],
+      "region": "israel",
+      "file": "audit/build-uniform-format-file.md"
+    }
+  ]
+}

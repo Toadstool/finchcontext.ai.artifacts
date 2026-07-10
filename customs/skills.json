@@ -1,0 +1,162 @@
+{
+  "category": "customs",
+  "skills": [
+    {
+      "uuid": "0fa11e18-6fa4-4abc-af31-f539100e3cb6",
+      "name": "Build an AES/EEI Export Filing (ACE AESDirect)",
+      "description": "Convert export shipment documents into the Electronic Export Information dataset for ACE AESDirect — parties, Schedule B lines, recomputed values and license codes — filed pre-departure for the ITN",
+      "tags": [
+        "aes",
+        "eei",
+        "united-states",
+        "customs",
+        "export",
+        "aesdirect",
+        "build"
+      ],
+      "region": "us",
+      "file": "customs/build-aes-eei-filing.md"
+    },
+    {
+      "uuid": "03d9fe31-7d1c-4a0e-846f-8c35807a9bb4",
+      "name": "Build CBAM Quarterly Report (Transitional Registry XML)",
+      "description": "Convert data on imports of CBAM-covered goods (steel, aluminium, cement, fertilisers, hydrogen, electricity) and their embedded direct/indirect emissions into the CBAM quarterly report XML uploaded to the Transitional Registry — CN code, country of origin, quantity, installation, emissions and carbon price — under Regulation (EU) 2023/956",
+      "tags": [
+        "customs",
+        "environment",
+        "european-union",
+        "eu",
+        "cbam",
+        "carbon",
+        "embedded-emissions",
+        "transitional-registry",
+        "xml",
+        "convert",
+        "build"
+      ],
+      "region": "european-union",
+      "file": "customs/build-cbam-quarterly-report-xml.md"
+    },
+    {
+      "uuid": "c33bcd43-3dc0-4768-94b6-bd44afd4679e",
+      "name": "Build a CBP Entry Summary Dataset (Form 7501)",
+      "description": "Convert import invoice and arrival data into the CBP Form 7501 entry-summary dataset — HTS lines, entered values, and recomputed duty, MPF and HMF — organized by 7501 blocks for ABI filing",
+      "tags": [
+        "cbp",
+        "form-7501",
+        "united-states",
+        "customs",
+        "import",
+        "entry-summary",
+        "build"
+      ],
+      "region": "us",
+      "file": "customs/build-cbp-entry-summary-7501.md"
+    },
+    {
+      "uuid": "142ddcad-3b2d-4d0c-8eea-c2bab01a88f2",
+      "name": "Build a UK CDS Customs Declaration",
+      "description": "Convert commercial shipment documents into a CDS declaration data-element set (groups 1–8) — EORIs, procedure and commodity codes, valuation, and recomputed duty and import VAT",
+      "tags": [
+        "customs",
+        "cds",
+        "uk",
+        "hmrc",
+        "import",
+        "export",
+        "declaration",
+        "build"
+      ],
+      "region": "uk",
+      "file": "customs/build-cds-declaration.md"
+    },
+    {
+      "uuid": "f6da3ad2-d9da-44e3-b8e2-7b7908b8abb5",
+      "name": "Build China customs declaration (报关单) data via the Single Window",
+      "description": "Convert shipment data into the China customs declaration (报关单 / 进出口货物报关单) dataset lodged through the China International Trade Single Window (中国国际贸易单一窗口) to the General Administration of Customs (海关总署 / GACC), mapping header parties (统一社会信用代码), 监管方式, 成交方式 (FOB/CIF/CFR), freight/insurance and commodity items with 10-digit HS codes (商品编号)",
+      "tags": [
+        "china",
+        "customs",
+        "报关单",
+        "single-window",
+        "单一窗口",
+        "gacc",
+        "hs-code",
+        "convert",
+        "build"
+      ],
+      "region": "china",
+      "file": "customs/build-customs-declaration-single-window.md"
+    },
+    {
+      "uuid": "38b49b2d-8e81-402c-bc89-16c63445bd6b",
+      "name": "Build an EUDR Due Diligence Statement",
+      "description": "Convert supply-chain and plot-geolocation data into the EUDR Due Diligence Statement payload for the EU Information System (TRACES) — Annex I HS scoping, GeoJSON points/polygons, and upstream DDS references",
+      "tags": [
+        "customs",
+        "eudr",
+        "deforestation",
+        "eu",
+        "traces",
+        "geojson",
+        "due-diligence",
+        "build"
+      ],
+      "region": "european-union",
+      "file": "customs/build-eudr-dds.md"
+    },
+    {
+      "uuid": "0b931a58-3f7a-44eb-9da2-769653c14600",
+      "name": "Build an Importer Security Filing (ISF 10+2)",
+      "description": "Convert booking and supplier data into the ISF-10 dataset keyed to the lowest bill of lading — all ten elements plus the recomputed 24-hours-before-lading deadline",
+      "tags": [
+        "isf",
+        "10-plus-2",
+        "united-states",
+        "customs",
+        "ocean-freight",
+        "security-filing",
+        "build"
+      ],
+      "region": "us",
+      "file": "customs/build-isf-10-2.md"
+    },
+    {
+      "uuid": "e2182dde-469f-4440-8235-763bb2f6407b",
+      "name": "Build a SARS Customs Declaration (SAD500 / CCD)",
+      "description": "Convert import/export shipment data into the SARS Customs Clearance Declaration (SAD500 and continuation sheets) submitted via SARS EDI — Customs Procedure Code, tariff (HS) classification, customs value, duties and import VAT (15% on the ATV)",
+      "tags": [
+        "customs",
+        "south-africa",
+        "sars",
+        "sad500",
+        "ccd",
+        "customs-declaration",
+        "import-vat",
+        "convert",
+        "build"
+      ],
+      "region": "south-africa",
+      "file": "customs/build-sars-customs-declaration.md"
+    },
+    {
+      "uuid": "8119e7be-a8b9-4234-9775-66389747257f",
+      "name": "Build a Customs SAD / Single-Window Declaration Dataset",
+      "description": "Convert shipment data into a Single Administrative Document dataset — HS classification, customs-value build-up (incoterm adjustments), origin/preference, procedure codes, and a worked import example",
+      "tags": [
+        "sad",
+        "wco data model",
+        "customs declaration",
+        "single window",
+        "import",
+        "customs",
+        "global",
+        "build",
+        "convert",
+        "hs code"
+      ],
+      "region": "universal",
+      "file": "customs/build-wco-sad-declaration.md"
+    }
+  ]
+}

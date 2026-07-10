@@ -1,0 +1,80 @@
+{
+  "category": "gst",
+  "skills": [
+    {
+      "uuid": "a8cabff5-fa9c-42a1-86f1-7a16edaa1a80",
+      "name": "Build GSTR-1 JSON (Outward Supplies Return)",
+      "description": "Convert a period's sales data into the GSTR-1 offline-utility JSON for the GST portal (gst.gov.in) — sectioned into b2b, b2cl, b2cs, cdnr, exp, hsn, nil and doc_issue, with gstin and fp (MMYYYY), recipient-wise invoices, inter/intra-state tax split (iamt vs camt+samt), B2CL vs B2CS classification, HSN-wise summary, e-invoice auto-population reconciliation, and a worked example filed monthly or quarterly under QRMP",
+      "tags": [
+        "india",
+        "gst",
+        "gstr-1",
+        "outward supplies",
+        "hsn",
+        "qrmp",
+        "gstin",
+        "json",
+        "build",
+        "convert",
+        "gstn"
+      ],
+      "region": "india",
+      "file": "gst/build-gstr1-json.md"
+    },
+    {
+      "uuid": "0e9bba77-e57f-41de-b7a5-ae9191f698e3",
+      "name": "Build GSTR-3B JSON (Summary Return)",
+      "description": "Convert summary GST figures into the GSTR-3B offline-utility JSON for the GST portal — Table 3.1 outward and inward reverse-charge supplies, Table 3.2 inter-state to unregistered/composition/UIN, Table 4 eligible ITC reconciled to GSTR-2B, Table 5 exempt/non-GST inward, and Table 6.1 tax payment with IGST-first set-off, net cash per head, interest and late fee, and a worked example filed monthly or quarterly under QRMP",
+      "tags": [
+        "india",
+        "gst",
+        "gstr-3b",
+        "itc",
+        "gstr-2b",
+        "summary return",
+        "gstin",
+        "json",
+        "build",
+        "convert",
+        "gstn"
+      ],
+      "region": "india",
+      "file": "gst/build-gstr3b-json.md"
+    },
+    {
+      "uuid": "dd234855-057c-4794-882f-0f58b7d3f800",
+      "name": "Build the GSTR-9 Annual Return JSON",
+      "description": "Convert the year's GST data into the GSTR-9 offline-utility JSON — table-wise mapping from GSTR-1/3B, ITC tables 6-8, prior-year amendments tables 10-13, late-fee, and the gstin/fp/gt fields",
+      "tags": [
+        "gst",
+        "gstr-9",
+        "india",
+        "annual-return",
+        "itc",
+        "json",
+        "build",
+        "convert"
+      ],
+      "region": "india",
+      "file": "gst/build-gstr9-json.md"
+    },
+    {
+      "uuid": "d51a23bf-5183-449e-8169-8749cf2a2af6",
+      "name": "Reconcile GSTR-2B Against the Purchase Register",
+      "description": "Convert a GSTR-2B JSON and purchase register into an ITC reconciliation report (JSON) — invoice-level matching, mismatch categories, ineligible ITC under section 17(5), vendor follow-up list, and GSTR-3B Table 4 figures",
+      "tags": [
+        "gst",
+        "gstr-2b",
+        "india",
+        "itc",
+        "reconciliation",
+        "input-tax-credit",
+        "json",
+        "reconcile",
+        "convert"
+      ],
+      "region": "india",
+      "file": "gst/reconcile-gstr2b-itc.md"
+    }
+  ]
+}

@@ -1,0 +1,46 @@
+{
+  "category": "corporation-tax",
+  "skills": [
+    {
+      "uuid": "fff5297b-cfca-4dd4-ad23-def72c2eec7b",
+      "name": "Générer la liasse fiscale (EDI-TDFC)",
+      "description": "Convertissez les comptes annuels et les retraitements fiscaux d'une société en liasse fiscale — la déclaration annuelle de résultats (formulaires fiscaux et tableaux comptables) — transmise à la DGFiP via le canal EDI-TDFC (EDIFACT) par un partenaire EDI — régime réel (BIC/IS), tableaux 2050 et suivants, identifiants SIREN/SIRET, millésime, et un exemple complet prêt à télédéclarer",
+      "tags": [
+        "tax",
+        "impot sur les societes",
+        "liasse fiscale",
+        "edi-tdfc",
+        "edifact",
+        "tdfc",
+        "france",
+        "dgfip",
+        "siren",
+        "build",
+        "convert",
+        "edi"
+      ],
+      "region": "france",
+      "file": "corporation-tax/build-liasse-fiscale-edi-tdfc.md"
+    },
+    {
+      "uuid": "7e2c5a90-4b16-4f8d-93a7-6c0e1d8b5f23",
+      "name": "Build Company Tax Return (CT600 + iXBRL Accounts)",
+      "description": "Convert statutory accounts and tax computations into the HMRC Company Tax Return package — the CT600 form plus iXBRL accounts (FRC taxonomy) and iXBRL computations (CT computational taxonomy) — covering PCTCT from accounting profit, capital allowances and losses, the main/small-profits rate and marginal relief across financial-year boundaries, R&D and supplementary pages, CT600↔computations↔accounts reconciliation, and a worked example",
+      "tags": [
+        "corporation tax",
+        "ct600",
+        "ixbrl",
+        "hmrc",
+        "company tax return",
+        "frc taxonomy",
+        "united kingdom",
+        "uk",
+        "tax",
+        "build",
+        "convert"
+      ],
+      "region": "uk",
+      "file": "corporation-tax/generate-ct600-and-ixbrl-accounts.md"
+    }
+  ]
+}

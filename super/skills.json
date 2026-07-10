@@ -1,0 +1,23 @@
+{
+  "category": "super",
+  "skills": [
+    {
+      "uuid": "a46c691b-c6b3-4d68-9509-a1f58376f9e6",
+      "name": "Build a SuperStream Contribution Message",
+      "description": "Convert employer superannuation-guarantee and other contributions into the SuperStream contribution data message (SBR/ISO 20022-based MIG) sent with the matching payment to APRA funds (USI) and SMSFs (ABN+ESA) via a clearing house, linked by the Payment Reference Number",
+      "tags": [
+        "superannuation",
+        "australia",
+        "ato",
+        "superstream",
+        "super-guarantee",
+        "iso20022",
+        "payroll",
+        "convert",
+        "build"
+      ],
+      "region": "australia",
+      "file": "super/build-superstream-contribution.md"
+    }
+  ]
+}

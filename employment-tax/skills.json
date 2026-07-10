@@ -1,0 +1,69 @@
+{
+  "category": "employment-tax",
+  "skills": [
+    {
+      "uuid": "f2e058b9-ba2a-41a0-8d4c-5530a048cc12",
+      "name": "Build IRS Form 940 E-File (94x MeF XML)",
+      "description": "Convert annual FUTA wage data into a Form 940 (Employer's Annual Federal Unemployment Tax Return) 94x MeF XML — $7,000 wage base, 6.0% rate with 5.4% credit (net 0.6%), Schedule A multi-state and credit-reduction states, deposit threshold, deadlines, and a worked example",
+      "tags": [
+        "940",
+        "futa",
+        "94x mef",
+        "employment tax",
+        "unemployment",
+        "irs",
+        "usa",
+        "e-file",
+        "xml",
+        "schedule a",
+        "credit reduction",
+        "convert"
+      ],
+      "region": "us",
+      "file": "employment-tax/build-940-mef-xml.md"
+    },
+    {
+      "uuid": "092cd98d-20fe-49ff-9385-6962990075d6",
+      "name": "Build IRS Form 941 E-File (94x MeF XML)",
+      "description": "Convert a quarter's payroll figures into a Form 941 (Employer's Quarterly Federal Tax Return) 94x MeF XML — line mapping, Social Security 12.4% / Medicare 2.9% / Additional Medicare 0.9%, deposit reconciliation, Schedule B vs Line 16, signature options, deadlines, and a worked example",
+      "tags": [
+        "941",
+        "94x mef",
+        "employment tax",
+        "payroll tax",
+        "irs",
+        "usa",
+        "e-file",
+        "xml",
+        "quarterly",
+        "fica",
+        "social security",
+        "medicare",
+        "convert"
+      ],
+      "region": "us",
+      "file": "employment-tax/build-941-mef-xml.md"
+    },
+    {
+      "uuid": "5c2168d5-478c-469d-8a0d-bf3467dbc644",
+      "name": "Build IRS Form 943/944/945 E-File (94x MeF XML)",
+      "description": "Convert annual payroll or nonpayroll-withholding figures into a Form 943 (agricultural), 944 (small-employer annual), or 945 (nonpayroll/backup withholding) 94x MeF XML — form selection, SS/Medicare for 943/944, income-tax + backup withholding for 945, deposit reconciliation, 943-A/945-A liability schedules, deadlines, and a worked 945 example",
+      "tags": [
+        "943",
+        "944",
+        "945",
+        "94x mef",
+        "employment tax",
+        "backup withholding",
+        "agricultural",
+        "irs",
+        "usa",
+        "e-file",
+        "xml",
+        "convert"
+      ],
+      "region": "us",
+      "file": "employment-tax/build-943-944-945-mef-xml.md"
+    }
+  ]
+}

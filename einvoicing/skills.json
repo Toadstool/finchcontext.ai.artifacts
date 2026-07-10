@@ -1,0 +1,657 @@
+{
+  "category": "einvoicing",
+  "skills": [
+    {
+      "uuid": "8333a564-8ccd-4cc8-8dd3-577a84ee348a",
+      "name": "e-Arşiv Fatura (UBL-TR) faturası XML oluştur",
+      "description": "Convert a B2C or non-registered-recipient invoice into the Turkish e-Arşiv Fatura XML on the UBL-TR 1.2 EARSIVFATURA profile — ETTN UUID, buyer TCKN/VKN (including the GİB unidentified-consumer convention), delivery channel (ELEKTRONIK/KAGIT), internet-sale fields, per-rate KDV subtotals, and the obligation to include the document in the daily e-Arşiv report sent to GİB rather than route it to the buyer.",
+      "tags": [
+        "turkey",
+        "turkiye",
+        "e-arsiv-fatura",
+        "e-invoicing",
+        "ubl-tr",
+        "gib",
+        "kdv",
+        "tckn",
+        "b2c",
+        "xml",
+        "build",
+        "convert"
+      ],
+      "region": "turkey",
+      "file": "einvoicing/build-e-arsiv-fatura-xml.md"
+    },
+    {
+      "uuid": "2e80580b-b41c-40cf-944e-5e8c3b0428f3",
+      "name": "Build e-Faktur (Faktur Pajak elektronik) XML",
+      "description": "Convert a PKP's taxable sale into the Faktur Pajak elektronik (e-Faktur) record uploaded via DJP e-Faktur / Coretax DJP — seller/buyer NPWP and NITKU, kode dan nomor seri faktur pajak, DPP and PPN under the current 12% statutory / 11-12 DPP-base rate mechanism, PPnBM, header reconciliation, and the approval code and QR returned on validation.",
+      "tags": [
+        "indonesia",
+        "e-faktur",
+        "faktur-pajak",
+        "ppn",
+        "coretax",
+        "npwp",
+        "xml",
+        "convert",
+        "build"
+      ],
+      "region": "indonesia",
+      "file": "einvoicing/build-e-faktur-pajak-xml.md"
+    },
+    {
+      "uuid": "c409e4c1-8aaf-45e0-ad2a-dd52a2c1cb4e",
+      "name": "e-Fatura (UBL-TR 1.2) faturası XML oluştur",
+      "description": "Convert ordinary B2B invoice data into the Turkish e-Fatura XML in the UBL-TR 1.2 customization of OASIS UBL 2.1 — ETTN UUID, sender/receiver VKN/TCKN with schemeID, TEMELFATURA/TICARIFATURA profiles, KDV per-rate subtotals (20%/10%/1%, TaxTypeCode 0015), tevkifat/istisna handling, monetary totals, and a worked example signed with Mali Mühür and routed through GİB merkez or özel entegratör.",
+      "tags": [
+        "turkey",
+        "turkiye",
+        "e-fatura",
+        "e-invoicing",
+        "ubl-tr",
+        "gib",
+        "kdv",
+        "vkn",
+        "ettn",
+        "xml",
+        "build",
+        "convert"
+      ],
+      "region": "turkey",
+      "file": "einvoicing/build-e-fatura-ubl-tr-xml.md"
+    },
+    {
+      "uuid": "8a853d4a-1c44-45ce-bd4b-1692a7ab7664",
+      "name": "Build a Taiwan eGUI Uniform Invoice (MIG 4.0)",
+      "description": "Convert invoice data into a Taiwan electronic Government Uniform Invoice (eGUI) MIG XML — C0401 B2B / B2C, seller-buyer 統一編號, MOF track numbers, line items, 5% business tax and totals for the e-Invoice platform",
+      "tags": [
+        "e-invoicing",
+        "egui",
+        "uniform-invoice",
+        "taiwan",
+        "mof",
+        "mig",
+        "business-tax",
+        "統一發票",
+        "xml",
+        "build"
+      ],
+      "region": "taiwan",
+      "file": "einvoicing/build-egui-uniform-invoice.md"
+    },
+    {
+      "uuid": "495bc2ae-4125-4b13-8870-5c8be0552df9",
+      "name": "Build EN 16931 / Peppol BIS Billing 3.0 e-Invoice (UBL)",
+      "description": "Convert ordinary invoice data into an EN 16931-compliant UBL 2.1 Invoice in the Peppol BIS Billing 3.0 profile — CustomizationID/ProfileID, seller/buyer Peppol endpoints, per-category VAT breakdown and document totals — the EU core invoice standard (Directive 2014/55/EU) routed over the Peppol network and basis for ViDA digital reporting",
+      "tags": [
+        "e-invoicing",
+        "european-union",
+        "eu",
+        "en16931",
+        "peppol",
+        "bis-billing",
+        "ubl",
+        "vida",
+        "xml",
+        "generate",
+        "convert"
+      ],
+      "region": "european-union",
+      "file": "einvoicing/build-en16931-peppol-bis-invoice-xml.md"
+    },
+    {
+      "uuid": "428e9113-cc3b-40bf-9908-8b90ef27dbac",
+      "name": "Build Korean Electronic Tax Invoice (전자세금계산서) XML",
+      "description": "Convert ordinary sale data into the mandatory NTS electronic tax invoice (전자세금계산서) XML issued through e-세로 / HomeTax (홈택스) — supplier and buyer business registration numbers (사업자등록번호), line items, supply value (공급가액), 10% VAT (부가가치세), the NTS-assigned approval number (승인번호), and a worked example.",
+      "tags": [
+        "korea",
+        "south-korea",
+        "e-invoicing",
+        "전자세금계산서",
+        "etax-invoice",
+        "hometax",
+        "nts",
+        "xml",
+        "vat",
+        "build"
+      ],
+      "region": "korea",
+      "file": "einvoicing/build-etax-invoice-xml.md"
+    },
+    {
+      "uuid": "e0b99cb1-6788-4078-8283-991482263b22",
+      "name": "Build Factura Electrónica with CAE (ARCA WSFEv1)",
+      "description": "Convert a sale into the factura electrónica via the ARCA (ex-AFIP) web service WSFEv1, obtaining the CAE (Código de Autorización Electrónico) — CUIT, tipo de comprobante A/B/C, punto de venta, IVA 21%/10.5%, and the CAE plus vencimiento returned",
+      "tags": [
+        "e-invoicing",
+        "argentina",
+        "arca",
+        "afip",
+        "factura-electronica",
+        "cae",
+        "wsfev1",
+        "iva",
+        "generate",
+        "convert"
+      ],
+      "region": "argentina",
+      "file": "einvoicing/build-factura-electronica-cae.md"
+    },
+    {
+      "uuid": "2dfdb870-5e46-41a7-bcce-d98045571be1",
+      "name": "Générer une facture électronique pour routage via PDP (UBL 2.1 / CII — EN 16931)",
+      "description": "Transformez des données de facture en facture électronique structurée dans un des formats socle (UBL 2.1, UN/CEFACT CII ou Factur-X hybride) conforme à la norme EN 16931 et aux extensions françaises (données CTC), pour routage via une Plateforme de Dématérialisation Partenaire (PDP) certifiée dans le modèle en Y de la réforme de la facturation électronique — identification SIREN/SIRET et routage par l'annuaire, taux et codes catégorie de TVA, totaux HT/TVA/TTC selon les règles EN 16931, statuts de cycle de vie ; complément du module Factur-X",
+      "tags": [
+        "facturation electronique",
+        "e-invoicing",
+        "ubl",
+        "cii",
+        "en16931",
+        "pdp",
+        "modele en y",
+        "annuaire",
+        "dgfip",
+        "france",
+        "generer",
+        "xml"
+      ],
+      "region": "france",
+      "file": "einvoicing/build-france-einvoice-ubl-for-pdp.md"
+    },
+    {
+      "uuid": "2a56ab1e-f6d5-45ab-912e-c47d588d0bea",
+      "name": "Générer les données d'e-reporting de transaction et de paiement (DGFiP via PDP)",
+      "description": "Transformez les transactions hors champ de la facturation électronique obligatoire (ventes B2C, opérations B2B internationales/intracommunautaires et exportations) ainsi que les encaissements en jeu de données d'e-reporting transmis à la DGFiP via une Plateforme de Dématérialisation Partenaire (PDP) certifiée, dans le modèle en Y — identification SIREN/SIRET et TVA intracommunautaire, bases par taux et TVA, données de paiement pour l'exigibilité sur les services, rapprochement et pré-remplissage de la CA3 (réforme 2026–2027)",
+      "tags": [
+        "e-reporting",
+        "facturation electronique",
+        "dgfip",
+        "pdp",
+        "modele en y",
+        "b2c",
+        "encaissements",
+        "tva",
+        "france",
+        "generer",
+        "xml",
+        "ctc"
+      ],
+      "region": "france",
+      "file": "einvoicing/build-france-ereporting-transaction-data.md"
+    },
+    {
+      "uuid": "6f93c62b-729a-48d6-90a5-86d27a62bcf1",
+      "name": "Build fully digitalized e-fapiao (全电发票) issuance data",
+      "description": "Convert ordinary sale data into the fully digitalized e-fapiao (全电发票 / 数电发票) issuance dataset submitted through the national e-invoice service platform (电子发票服务平台) under Golden Tax IV (金税四期) — special vs general VAT e-fapiao (增值税专用/普通发票), seller/buyer 统一社会信用代码, line items with tax-classification code, VAT rate (13%/9%/6%), per-line 税额 and the platform-assigned 20-digit 发票号码, for the State Taxation Administration (STA)",
+      "tags": [
+        "china",
+        "e-fapiao",
+        "全电发票",
+        "fapiao",
+        "e-invoicing",
+        "golden-tax-iv",
+        "vat",
+        "build"
+      ],
+      "region": "china",
+      "file": "einvoicing/build-fully-digitalized-e-fapiao-data.md"
+    },
+    {
+      "uuid": "b9b77411-e17b-4689-bdad-6be5b78be7fa",
+      "name": "Build an InvoiceNow (Peppol SG) E-Invoice",
+      "description": "Convert invoice data into a Peppol PINT SG UBL Invoice for Singapore's InvoiceNow network — UEN-based Peppol participant ID, GST category codes, 9% GST breakdown, and IRAS GST InvoiceNow transmission",
+      "tags": [
+        "e-invoicing",
+        "invoicenow",
+        "peppol",
+        "singapore",
+        "pint-sg",
+        "iras",
+        "gst",
+        "ubl",
+        "xml",
+        "build",
+        "convert"
+      ],
+      "region": "singapore",
+      "file": "einvoicing/build-invoicenow-peppol-invoice.md"
+    },
+    {
+      "uuid": "97c50254-a89c-439d-834a-4839ec1ae267",
+      "name": "Build a MyInvois E-Invoice (UBL JSON)",
+      "description": "Convert invoice data into an LHDN MyInvois e-invoice in UBL 2.1 JSON — TIN/BRN identification, classification and tax-type codes, consolidated B2C e-invoice, the 72-hour validation/cancellation window, and the QR validation link",
+      "tags": [
+        "e-invoicing",
+        "myinvois",
+        "malaysia",
+        "lhdn",
+        "ubl",
+        "json",
+        "tin",
+        "build",
+        "convert"
+      ],
+      "region": "malaysia",
+      "file": "einvoicing/build-myinvois-einvoice.md"
+    },
+    {
+      "uuid": "0c9efe43-d9e9-4496-adf3-f68e32291291",
+      "name": "Build a Peppol A-NZ e-Invoice (BIS Billing 3.0, UBL)",
+      "description": "Convert invoice data into a UBL 2.1 Invoice in the Australia/New Zealand Peppol BIS Billing 3.0 profile — ABN endpoints (scheme 0151), GST 10% category breakdown and totals — routed over the Peppol network for which the ATO is the Australian Peppol Authority",
+      "tags": [
+        "e-invoicing",
+        "australia",
+        "ato",
+        "peppol",
+        "a-nz",
+        "bis-billing",
+        "ubl",
+        "gst",
+        "generate",
+        "convert"
+      ],
+      "region": "australia",
+      "file": "einvoicing/build-peppol-a-nz-einvoice.md"
+    },
+    {
+      "uuid": "d493d2b4-4c5e-46a2-8c11-a645631309f3",
+      "name": "Build a Belgian Peppol BIS B2B E-Invoice",
+      "description": "Convert invoice data into a Peppol BIS Billing 3.0 (EN 16931) UBL Invoice for Belgium's mandatory 2026 B2B regime — CBE/KBO 0208 endpoint, BE VAT category codes, +++/+++ structured communication, Hermes fallback",
+      "tags": [
+        "e-invoicing",
+        "peppol",
+        "belgium",
+        "belgie",
+        "belgique",
+        "ubl",
+        "en16931",
+        "bis-billing-3.0",
+        "cbe-kbo",
+        "hermes",
+        "b2b-mandate",
+        "xml",
+        "build",
+        "convert"
+      ],
+      "region": "belgium",
+      "file": "einvoicing/build-peppol-be-invoice.md"
+    },
+    {
+      "uuid": "acf0e419-f6a2-441c-bf1d-de745001e677",
+      "name": "Build a RO e-Factura UBL 2.1 Invoice XML (ANAF)",
+      "description": "Convert invoice data into a CIUS-RO UBL 2.1 Invoice XML for upload to the ANAF RO e-Factura system via SPV — EN 16931 + CIUS-RO business rules, CompanyID with RO VAT prefix, county CountrySubentityCode, TaxTotal/TaxSubtotal with TVA rates and LegalMonetaryTotal",
+      "tags": [
+        "e-invoicing",
+        "e-factura",
+        "cius-ro",
+        "ubl",
+        "romania",
+        "anaf",
+        "spv",
+        "en-16931",
+        "tva",
+        "xml",
+        "build",
+        "convert"
+      ],
+      "region": "romania",
+      "file": "einvoicing/build-ro-efactura-ubl-xml.md"
+    },
+    {
+      "uuid": "ece5ca77-ce27-48cc-aeb7-5f47252d12d9",
+      "name": "Build TicketBAI Invoice XML (País Vasco)",
+      "description": "Convert an issued invoice into a TicketBAI XML for the Basque Country anti-fraud invoicing obligation (Haciendas Forales de Bizkaia, Gipuzkoa y Araba) — Cabecera/Sujetos, Factura with DesgloseIVA, HuellaTBai encadenamiento and Software block, ready for XAdES signature and the TBAI/QR identifier",
+      "tags": [
+        "e-invoicing",
+        "ticketbai",
+        "spain",
+        "españa",
+        "pais-vasco",
+        "bizkaia",
+        "gipuzkoa",
+        "araba",
+        "hacienda-foral",
+        "iva",
+        "xml",
+        "build",
+        "convert"
+      ],
+      "region": "spain",
+      "file": "einvoicing/build-ticketbai-xml.md"
+    },
+    {
+      "uuid": "9cc22413-6775-4cbe-b0f8-5ca039c84efa",
+      "name": "توجيه فاتورة PINT AE عبر نموذج الزوايا الخمس (مزوّد خدمة معتمد)",
+      "description": "وجّه فاتورة PINT AE عبر مزوّد خدمة معتمد (ASP) ضمن نموذج الزوايا الخمس للرقابة المستمرة على المعاملات (CTC) في الإمارات — تصل الوثيقة إلى مزوّد المشتري وإلى الهيئة الاتحادية للضرائب (FTA) بوصفها الزاوية الخامسة، وفق برنامج الفوترة الإلكترونية والقرارين الوزاريين رقم 243 و244 لسنة 2025 (مرحلة تجريبية في يوليو 2026 ومراحل إلزامية من يناير 2027)، مع معرّفات Peppol والمبالغ بالدرهم والتسوية مع إشعار FTA",
+      "tags": [
+        "الإمارات",
+        "uae",
+        "einvoicing",
+        "peppol",
+        "pint ae",
+        "5-corner",
+        "ctc",
+        "asp",
+        "fta",
+        "الهيئة الاتحادية للضرائب",
+        "xml",
+        "build"
+      ],
+      "region": "uae",
+      "file": "einvoicing/build-uae-einvoice-pint-ae-5corner.md"
+    },
+    {
+      "uuid": "46b46b3e-c66b-4b5f-89e1-e795a6b9770c",
+      "name": "Build VERI*FACTU Invoicing Record XML (RD 1007/2023)",
+      "description": "Convert an issued invoice into a VERI*FACTU RegistroAlta XML for the AEAT anti-fraud invoicing system (SIF, RD 1007/2023 / Orden HAC/1177/2024) — IDFactura, Desglose with CalificacionOperacion and CuotaRepercutida, Encadenamiento hash chain, SistemaInformatico, and the SHA-256 Huella",
+      "tags": [
+        "e-invoicing",
+        "verifactu",
+        "spain",
+        "españa",
+        "aeat",
+        "sif",
+        "rd-1007-2023",
+        "registro-alta",
+        "huella",
+        "xml",
+        "build",
+        "convert"
+      ],
+      "region": "spain",
+      "file": "einvoicing/build-verifactu-registro-alta-xml.md"
+    },
+    {
+      "uuid": "abea1197-c3bb-432f-848c-6e09a8581827",
+      "name": "Build ZATCA FATOORAH (فاتورة) Phase 2 e-invoice XML",
+      "description": "Convert ordinary invoice data into a ZATCA FATOORAH Phase 2 (Integration) e-invoice — a UBL 2.1 / EN 16931-based XML (Standard or Simplified Tax Invoice) carrying the document UUID, ICV, previous-invoice hash (PIH), the cryptographic stamp and the TLV base64 QR code, with the 15-digit seller VAT number and 15% VAT, then cleared (B2B/B2G) or reported within 24 hours (B2C) through the ZATCA platform, with a worked example",
+      "tags": [
+        "e-invoicing",
+        "saudi-arabia",
+        "ksa",
+        "zatca",
+        "fatoorah",
+        "ubl",
+        "en16931",
+        "qr",
+        "vat",
+        "build",
+        "convert",
+        "xml"
+      ],
+      "region": "saudi-arabia",
+      "file": "einvoicing/build-zatca-fatoorah-xml.md"
+    },
+    {
+      "uuid": "73826844-cf28-464c-98a5-1b915bcff387",
+      "name": "Generar CFDI 4.0 (Comprobante) timbrado por un PAC",
+      "description": "Convierta los datos de una venta en el XML del CFDI 4.0 cfdi:Comprobante (SAT Anexo 20) con Emisor, Receptor, Conceptos e Impuestos —RFC, RegimenFiscal, UsoCFDI, ClaveProdServ, ClaveUnidad, ObjetoImp, IVA 16%—, sellado con el CSD, timbrado por un PAC que devuelve el TimbreFiscalDigital con el UUID (folio fiscal), con reglas de cálculo y un ejemplo trabajado listo para validación contra el XSD del Anexo 20",
+      "tags": [
+        "mexico",
+        "méxico",
+        "cfdi",
+        "e-invoicing",
+        "sat",
+        "comprobante",
+        "anexo20",
+        "timbrado",
+        "pac",
+        "iva",
+        "xml",
+        "generate"
+      ],
+      "region": "mexico",
+      "file": "einvoicing/generate-cfdi-40-xml.md"
+    },
+    {
+      "uuid": "5a44189b-6f98-40e8-8e85-fa54e2247db1",
+      "name": "Generar CFDI de Retenciones e información de pagos XML",
+      "description": "Convierta las retenciones en el XML del CFDI de Retenciones e Información de Pagos (retenciones:Retenciones, esquema retencionpago 2.0, distinto del cfdi:Comprobante) —Emisor, Receptor nacional o extranjero, Periodo, Totales e ImpRetenidos (ISR/IVA) por CveRetenc, p. ej. pagos a residentes en el extranjero, dividendos o intereses— timbrado por un PAC que devuelve el TimbreFiscalDigital con el UUID, con un ejemplo trabajado",
+      "tags": [
+        "mexico",
+        "méxico",
+        "cfdi",
+        "retenciones",
+        "e-invoicing",
+        "sat",
+        "isr",
+        "iva",
+        "timbrado",
+        "pac",
+        "xml",
+        "generate"
+      ],
+      "region": "mexico",
+      "file": "einvoicing/generate-cfdi-retenciones-xml.md"
+    },
+    {
+      "uuid": "48154920-bba4-4cb2-b718-d0500406ce8d",
+      "name": "Generate Cross-Border SdI XML (TD17 / TD18 / TD19)",
+      "description": "Convert estero (cross-border) purchases/sales with non-established counterparties into a FatturaPA XML using TipoDocumento TD17/TD18/TD19 (integrazione/autofattura) transmitted through the SdI — the reverse-charge reporting obligation that replaced the esterometro, with the correct Natura and esigibilità handling",
+      "tags": [
+        "e-invoicing",
+        "esterometro",
+        "italy",
+        "italia",
+        "sdi",
+        "td17",
+        "td18",
+        "td19",
+        "reverse-charge",
+        "xml",
+        "generate",
+        "convert"
+      ],
+      "region": "italy",
+      "file": "einvoicing/generate-cross-border-td-sdi-xml.md"
+    },
+    {
+      "uuid": "1a950c8c-7be3-4419-8187-b7dd49cadf2f",
+      "name": "Generovať faktúru EN 16931 UBL vo formáte XML (Peppol / IS EFA)",
+      "description": "Preveďte bežné fakturačné údaje na platnú faktúru EN 16931 UBL 2.1 (Peppol BIS Billing 3.0) pre slovenské B2G podanie do IS EFA a B2B výmenu cez Peppol — identifikátory customization/profile, mapovanie strán/riadkov/daní, kódy kategórií DPH, pravidlá výpočtu a vyriešený príklad pripravený na schematronovú validáciu",
+      "tags": [
+        "e-invoicing",
+        "slovakia",
+        "peppol",
+        "ubl",
+        "en16931",
+        "is efa",
+        "vat",
+        "dph",
+        "generate",
+        "convert",
+        "xml",
+        "financna sprava"
+      ],
+      "region": "slovakia",
+      "file": "einvoicing/generate-en16931-ubl-xml.md"
+    },
+    {
+      "uuid": "7002e985-bc93-40bb-85ea-9670a2778d21",
+      "name": "Generate Facturae 3.2.2 e-Invoice XML (FACe)",
+      "description": "Convert invoice data into the Spanish Facturae 3.2.2 electronic-invoice XML used for B2G submission through the FACe general entry point (and B2B) — FileHeader/Batch totals, SellerParty/BuyerParty TaxIdentification, DIR3 AdministrativeCentres, TaxesOutputs IVA and InvoiceTotals, ready for XAdES signature",
+      "tags": [
+        "e-invoicing",
+        "facturae",
+        "spain",
+        "españa",
+        "face",
+        "dir3",
+        "iva",
+        "xades",
+        "xml",
+        "generate",
+        "convert"
+      ],
+      "region": "spain",
+      "file": "einvoicing/generate-facturae-xml.md"
+    },
+    {
+      "uuid": "4eaac6af-d523-4c96-9090-7579a3af758a",
+      "name": "Générer le XML de facture Factur-X (EN 16931)",
+      "description": "Convertissez des données de facture ordinaires en charge utile XML UN/CEFACT CII intégrée sous le nom factur-x.xml dans un PDF/A-3 Factur-X — identifiants de profil/spécification, correspondance SIREN/SIRET et TVA, codes de catégorie de TVA, règles de calcul des totaux et un exemple complet prêt pour la validation EN 16931 et le routage via une PDP",
+      "tags": [
+        "e-invoicing",
+        "facturation electronique",
+        "france",
+        "factur-x",
+        "cii",
+        "en16931",
+        "pdp",
+        "tva",
+        "generate",
+        "convert",
+        "xml",
+        "dgfip"
+      ],
+      "region": "france",
+      "file": "einvoicing/generate-facturx-xml.md"
+    },
+    {
+      "uuid": "dcdd61e3-e7be-4e58-873e-d51acee6c929",
+      "name": "Generate FatturaPA Electronic Invoice XML (SdI)",
+      "description": "Convert ordinary invoice data into the FatturaPA FatturaElettronica XML (tracciato 1.2.x) transmitted through the Sistema di Interscambio (SdI) for B2B/B2C (FPR12) and B2G (FPA12) — CedentePrestatore/CessionarioCommittente, CodiceDestinatario or PEC, DettaglioLinee, DatiRiepilogo with aliquota IVA and Natura codes, TipoDocumento TD01",
+      "tags": [
+        "e-invoicing",
+        "fatturapa",
+        "fattura-elettronica",
+        "italy",
+        "italia",
+        "sdi",
+        "agenzia-entrate",
+        "en16931",
+        "xml",
+        "generate",
+        "convert"
+      ],
+      "region": "italy",
+      "file": "einvoicing/generate-fatturapa-xml.md"
+    },
+    {
+      "uuid": "c3cda8a3-75ee-46c5-9ba2-685307257ce6",
+      "name": "Generate GST E-Invoice IRN JSON (NIC INV-01)",
+      "description": "Convert ordinary B2B/SEZ/export invoice data into the NIC e-invoice JSON (GST INV-01 schema) submitted to the Invoice Registration Portal (IRP) to obtain a 64-character IRN and signed QR code — GSTIN and state codes, document details, item list with HSN/SAC and UQC, CGST/SGST vs IGST by supply type, value details, intra/inter-state tax rules, and a worked request/response example with the returned IRN and signed QR",
+      "tags": [
+        "e-invoicing",
+        "india",
+        "gst",
+        "irn",
+        "irp",
+        "inv-01",
+        "hsn",
+        "gstin",
+        "json",
+        "generate",
+        "convert",
+        "nic"
+      ],
+      "region": "india",
+      "file": "einvoicing/generate-gst-einvoice-irn-json.md"
+    },
+    {
+      "uuid": "94874fa6-e7b9-4156-8cce-d61cdc16bc14",
+      "name": "Vygenerovat fakturu ISDOC ve formátu XML",
+      "description": "Převeďte běžná fakturační data na platnou českou XML fakturu ISDOC 6.0.1 — jmenný prostor a struktura dokumentu, mapování polí stran/řádků/daní, zpracování IČO a DIČ, pravidla výpočtu částek a vyřešený příklad připravený k validaci proti ISDOC XSD a tuzemské výměně",
+      "tags": [
+        "e-invoicing",
+        "czech republic",
+        "isdoc",
+        "dph",
+        "vat",
+        "generate",
+        "convert",
+        "xml",
+        "structured invoice",
+        "financni sprava",
+        "ico",
+        "dic"
+      ],
+      "region": "czech",
+      "file": "einvoicing/generate-isdoc-xml.md"
+    },
+    {
+      "uuid": "3663e86b-e2f2-4508-9191-504a838102aa",
+      "name": "Generate NF-e (Nota Fiscal Eletrônica, modelo 55) XML",
+      "description": "Convert ordinary goods-sale data into the SEFAZ NF-e (modelo 55) XML per leiaute 4.00 — emitente/destinatário, det/prod with NCM/CFOP/CST, ICMS/IPI/PIS/COFINS in imposto, the 44-digit chave de acesso, and the authorization protNFe returned by the SEFAZ autorizadora web service",
+      "tags": [
+        "e-invoicing",
+        "nf-e",
+        "nfe",
+        "brazil",
+        "brasil",
+        "sefaz",
+        "modelo-55",
+        "chave-de-acesso",
+        "xml",
+        "generate",
+        "convert"
+      ],
+      "region": "brazil",
+      "file": "einvoicing/generate-nfe-xml.md"
+    },
+    {
+      "uuid": "350aa3d7-ddf5-4a04-a45e-26b2c4feb818",
+      "name": "Generate NFS-e Padrão Nacional (DPS → NFS-e) XML",
+      "description": "Convert a service-invoice into the DPS (Declaração de Prestação de Serviços) XML in the national-standard NFS-e layout (ISSQN) submitted to the Ambiente de Dados Nacional (ADN), which returns the authorized NFS-e — prestador/tomador, serviço code, ISS rate and the município competente",
+      "tags": [
+        "e-invoicing",
+        "nfs-e",
+        "nfse",
+        "brazil",
+        "brasil",
+        "issqn",
+        "dps",
+        "padrao-nacional",
+        "adn",
+        "xml",
+        "generate",
+        "convert"
+      ],
+      "region": "brazil",
+      "file": "einvoicing/generate-nfse-padrao-nacional-xml.md"
+    },
+    {
+      "uuid": "25aedaee-2bb4-4cb6-b7b1-a49cb18df0b8",
+      "name": "إنشاء ملف XML لفاتورة PINT AE (نموذج الزوايا الخمس)",
+      "description": "حوّل بيانات الفاتورة العادية إلى ملف XML لفاتورة PINT AE (Peppol، UBL 2.1) وفق نموذج الزوايا الخمس (DCTCE) في الإمارات — معرّف التخصيص، ومعالجة رقم التسجيل الضريبي (TRN)، ورموز فئات ضريبة القيمة المضافة، وقواعد الحساب، ومثال متكامل جاهز للتحقّق عبر Schematron والتوجيه إلى الهيئة الاتحادية للضرائب (FTA) عبر مزوّد خدمة معتمد",
+      "tags": [
+        "e-invoicing",
+        "uae",
+        "united arab emirates",
+        "peppol",
+        "pint ae",
+        "dctce",
+        "fta",
+        "vat",
+        "ubl",
+        "generate",
+        "convert",
+        "xml"
+      ],
+      "region": "uae",
+      "file": "einvoicing/generate-pint-ae-invoice-xml.md"
+    },
+    {
+      "uuid": "e2589a4f-ce85-4714-9943-ad419c48b52e",
+      "name": "XRechnung-Rechnungs-XML (EN 16931) erzeugen",
+      "description": "Konvertieren Sie gewöhnliche Rechnungsdaten in eine EN-16931-konforme XRechnung im UN/CEFACT-CII-Format (CrossIndustryInvoice) — Namensräume, BT-zugeordnete Feldpfade, Umsatzsteuer-Kategoriecodes, Regeln zur Summenberechnung und ein durchgearbeitetes Beispiel, bereit für die KoSIT-Validierung und die B2G-/B2B-Übermittlung",
+      "tags": [
+        "e-invoicing",
+        "e-rechnung",
+        "germany",
+        "deutschland",
+        "xrechnung",
+        "cii",
+        "en16931",
+        "vat",
+        "generate",
+        "convert",
+        "xml",
+        "kosit"
+      ],
+      "region": "germany",
+      "file": "einvoicing/generate-xrechnung-xml.md"
+    }
+  ]
+}

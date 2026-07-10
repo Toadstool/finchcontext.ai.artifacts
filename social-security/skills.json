@@ -1,0 +1,364 @@
+{
+  "category": "social-security",
+  "skills": [
+    {
+      "uuid": "7604320d-9eae-4b5d-9cdf-08c595c7d621",
+      "name": "Beitragsnachweis-Datensatz (DSBD) an die Einzugsstelle erstellen",
+      "description": "Wandeln Sie die monatlichen Entgeltsummen in einen Beitragsnachweis (Datensatz DSBD) für die Krankenkasse als Einzugsstelle um — Beitragsgruppenschlüssel (KV/RV/AV/PV), Beiträge je Beitragsgruppe bis zur Beitragsbemessungsgrenze, PV-Zuschlag für Kinderlose, Umlagen U1/U2 und Insolvenzgeldumlage, Fälligkeit am drittletzten Bankarbeitstag sowie Ist-/Schätzbeitrag — mit Abgleich zu den DEÜV-Meldungen (Satzversion BW02 v13 ab 1.1.2026)",
+      "tags": [
+        "beitragsnachweis",
+        "dsbd",
+        "sozialversicherung",
+        "krankenkasse",
+        "einzugsstelle",
+        "beitragsgruppe",
+        "gkv",
+        "umlage u1 u2",
+        "sv-meldeportal",
+        "deutschland",
+        "datensatz",
+        "convert"
+      ],
+      "region": "germany",
+      "file": "social-security/build-beitragsnachweis-datensatz.md"
+    },
+    {
+      "uuid": "905621c3-f4d2-4f59-af88-227358cc957e",
+      "name": "Vytvoření evidenčního listu důchodového pojištění (ELDP XML) pro ČSSZ",
+      "description": "Převeďte roční údaje o důchodovém pojištění zaměstnance na evidenční list důchodového pojištění (ELDP) ve formátu XML pro e-Podání ČSSZ (VREP/APEP) nebo ePortál — identifikace zaměstnavatele (IČO, variabilní symbol) a zaměstnance (rodné číslo), doby pojištění, vyměřovací základ, vyloučené doby, zosúladenie s PVPOJ, s příkladem připraveným k podání do 30. dubna",
+      "tags": [
+        "cssz",
+        "eldp",
+        "evidencni list duchodoveho pojisteni",
+        "duchodove pojisteni",
+        "e-podani",
+        "vrep",
+        "zamestnavatel",
+        "ceska republika",
+        "xml",
+        "build",
+        "vylucene doby"
+      ],
+      "region": "czech",
+      "file": "social-security/build-cssz-eldp-xml.md"
+    },
+    {
+      "uuid": "ac1db4e4-a1dc-4572-ae85-61f1f2b0c739",
+      "name": "Vytvoření oznámení o nástupu/skončení zaměstnání (ONZ XML) pro ČSSZ",
+      "description": "Převeďte nástupy a výstupy zaměstnanců na oznámení ONZ ve formátu XML pro e-Podání ČSSZ — identifikace zaměstnavatele (IČO, variabilní symbol), identifikace zaměstnance (rodné číslo nebo cizinecký identifikátor), druh činnosti, datum nástupu/skončení, účast na nemocenském pojištění, akce přihláška/odhláška/oprava, s příkladem připraveným k odeslání přes VREP/APEP nebo ePortál (lhůta 8 dní)",
+      "tags": [
+        "cssz",
+        "onz",
+        "oznameni o nastupu",
+        "e-podani",
+        "vrep",
+        "prihlaska",
+        "odhlaska",
+        "nemocenske pojisteni",
+        "zamestnavatel",
+        "ceska republika",
+        "xml",
+        "convert"
+      ],
+      "region": "czech",
+      "file": "social-security/build-cssz-onz-xml.md"
+    },
+    {
+      "uuid": "da88d605-0124-4505-9362-6ee310fd8125",
+      "name": "Vytvoření XML PVPOJ pro ČSSZ (přehled o platbě pojistného)",
+      "description": "Převeďte měsíční mzdová data na souhrn sociálního pojištění PVPOJ ve formátu XML pro e-Podání ČSSZ — identifikace zaměstnavatele (IČO, variabilní symbol), vyměřovací základ, výpočet pojistného (zaměstnavatel i zaměstnanci), maximální vyměřovací základ, opravy a odečty nemocenských dávek, s příkladem připraveným k odeslání přes ePortál ČSSZ (schéma PVPOJ25)",
+      "tags": [
+        "cssz",
+        "pvpoj",
+        "socialni pojisteni",
+        "prehled o platbe pojistneho",
+        "e-podani",
+        "zamestnavatel",
+        "ceska republika",
+        "xml",
+        "convert",
+        "mzdy"
+      ],
+      "region": "czech",
+      "file": "social-security/build-cssz-pvpoj-xml.md"
+    },
+    {
+      "uuid": "d0706826-d491-4343-b9d5-57659c1fa67c",
+      "name": "DEÜV-SV-Meldung (Datensatz DSME/DBME) erstellen",
+      "description": "Erstellen Sie aus Stamm- und Entgeltdaten die DEÜV-Sozialversicherungsmeldung (SV-Meldung) als Datensatz DSME/DBME für die GKV-Datenstelle (SV-Meldeportal) — Meldegrund (An-/Abmeldung, Jahresmeldung), Beitragsgruppen-, Personengruppen- und Tätigkeitsschlüssel, beitragspflichtiges Entgelt bis zur Beitragsbemessungsgrenze, Wegfall des KENNZRK ab 1.1.2025, verschlüsselte Übermittlung und ein Beispiel",
+      "tags": [
+        "deuev",
+        "sv-meldung",
+        "sozialversicherung",
+        "dsme",
+        "dbme",
+        "beitragsgruppen",
+        "sv-meldeportal",
+        "deutschland",
+        "datensatz",
+        "convert",
+        "gkv"
+      ],
+      "region": "germany",
+      "file": "social-security/build-deuev-sv-meldung-datensatz.md"
+    },
+    {
+      "uuid": "1b9ee593-a76c-401b-aa41-12f93324cd17",
+      "name": "Build the DmfA Quarterly Social Security Declaration",
+      "description": "Convert quarterly payroll into the ONSS/RSZ DmfA XML — worker lines with remuneration and working-time codes, recomputed contributions and reductions, totals matching the ONSS invoice",
+      "tags": [
+        "social-security",
+        "dmfa",
+        "belgium",
+        "onss",
+        "rsz",
+        "quarterly",
+        "build"
+      ],
+      "region": "belgium",
+      "file": "social-security/build-dmfa-declaration.md"
+    },
+    {
+      "uuid": "2c687b5e-70e7-4f25-9f8d-b2175374f40a",
+      "name": "Générer la DSN mensuelle (fichier NEODeS)",
+      "description": "Transformez la paie mensuelle en Déclaration Sociale Nominative (DSN) au format NEODeS pour net-entreprises.fr — blocs S10/S20/S21 (entreprise, établissement, individu, contrat, rémunération), identification par NIR/NTT, bases assujetties et cotisations, Prélèvement à la source (PAS), Montant Net Social, bloc de versement aux organismes (URSSAF, retraite, prévoyance) et un exemple complet",
+      "tags": [
+        "dsn",
+        "neodes",
+        "declaration sociale nominative",
+        "urssaf",
+        "net-entreprises",
+        "pas",
+        "montant net social",
+        "france",
+        "paie",
+        "convert",
+        "cotisations"
+      ],
+      "region": "france",
+      "file": "social-security/build-dsn-mensuelle-neodes.md"
+    },
+    {
+      "uuid": "335260ff-88d9-479b-ad1e-7d616449e03f",
+      "name": "Build F.931 / SICOSS Social Security Declaration",
+      "description": "Convert payroll into the F.931 / SICOSS declaración jurada de aportes y contribuciones de seguridad social via the SICOSS / Declaración en Línea — aportes (jubilación, obra social) and contribuciones patronales",
+      "tags": [
+        "social-security",
+        "argentina",
+        "arca",
+        "afip",
+        "f931",
+        "sicoss",
+        "seguridad-social",
+        "convert",
+        "build"
+      ],
+      "region": "argentina",
+      "file": "social-security/build-f931-sicoss.md"
+    },
+    {
+      "uuid": "3d7a9e21-6c84-4b0f-95a2-8d1c4f7e3b06",
+      "name": "NAV havi járulékbevallás (08) XML létrehozása",
+      "description": "Alakítsa át a havi bért a NAV 08-as (évszámmal kódolt, pl. 2508) bevallás XML-jévé (ÁNYK) — a levont SZJA-előleg, a munkavállalói társadalombiztosítási járulék (TB) és a munkáltatói szociális hozzájárulási adó (szocho) munkavállalónkénti (névre szóló) részletezése adóazonosító jel és TAJ szerint, kedvezmények, a részletek és a főlap egyezősége, kidolgozott példával",
+      "tags": [
+        "08",
+        "2508",
+        "jarulekbevallas",
+        "szja",
+        "tb jarulek",
+        "szocho",
+        "nav",
+        "anyk",
+        "magyarorszag",
+        "convert",
+        "ber"
+      ],
+      "region": "hungary",
+      "file": "social-security/build-nav-08-xml.md"
+    },
+    {
+      "uuid": "bc10fd72-2b83-4e7d-b22d-b9d7bf24296e",
+      "name": "NAV biztosítotti bejelentés (T1041) XML létrehozása",
+      "description": "Alakítsa át a munkavállalói biztosítási jogviszony-eseményeket a NAV T1041 biztosítotti bejelentés XML-jévé (ÁNYK / Ügyfélkapu) — biztosítottanként a jogviszony kezdete, módosítása vagy megszűnése, a jogviszony jogcímkódja és FEOR, az adóazonosító jel és TAJ, valamint a vonatkozó dátumok, a belépés napjáig történő bejelentés szabályaival, kidolgozott példával",
+      "tags": [
+        "t1041",
+        "biztosizotti bejelentes",
+        "biztositasi jogviszony",
+        "nav",
+        "anyk",
+        "ugyfelkapu",
+        "taj",
+        "adoazonosito jel",
+        "magyarorszag",
+        "xml",
+        "convert"
+      ],
+      "region": "hungary",
+      "file": "social-security/build-nav-t1041-xml.md"
+    },
+    {
+      "uuid": "bc291da4-fcb6-480c-bf31-d3b19a22c021",
+      "name": "Générer une déclaration PASRAU (prélèvement à la source — revenus autres)",
+      "description": "Convertissez le prélèvement à la source sur des revenus hors champ DSN (pensions, revenus de remplacement, rémunérations non salariales) en déclaration PASRAU mensuelle pour net-entreprises (DGFiP) — structure NEODeS S10/S20/S21, identification des bénéficiaires par NIR (ou NTT temporaire), taux appliqué (personnalisé via compte-rendu métier, grille par défaut ou forfaitaire), assiette et montant prélevé, bloc de versement à la DGFiP égal à la somme des prélèvements, avec récupération du CRM",
+      "tags": [
+        "pasrau",
+        "prelevement a la source",
+        "pas",
+        "revenus autres",
+        "neodes",
+        "net-entreprises",
+        "dgfip",
+        "crm",
+        "nir",
+        "france",
+        "convert",
+        "paie"
+      ],
+      "region": "france",
+      "file": "social-security/build-pasrau-declaration.md"
+    },
+    {
+      "uuid": "7c429424-3876-494c-bd5a-d3644d2cdc41",
+      "name": "労働保険 年度更新（e-Gov）を生成",
+      "description": "年間の賃金総額を労働保険の年度更新申告書（確定保険料・概算保険料）に変換し、GビズID認証によりe-Gov電子申請（API XML／CSV）として厚生労働省・労働局へ提出する形式を組み立てます — 労災保険（業種別料率）と雇用保険（一般／農林水産・建設）の賃金区分、労働保険番号（14桁）・法人番号、一般拠出金、概算と確定の差額精算、延納（最大3分割）、円の端数切り捨て、6月1日〜7月10日の申告・納付に対応した作成例を含みます",
+      "tags": [
+        "労働保険",
+        "年度更新",
+        "労災保険",
+        "雇用保険",
+        "e-gov",
+        "gビズid",
+        "厚生労働省",
+        "一般拠出金",
+        "日本",
+        "xml",
+        "csv",
+        "build",
+        "payroll"
+      ],
+      "region": "japan",
+      "file": "social-security/build-roudou-hoken-egov.md"
+    },
+    {
+      "uuid": "33b8bc3b-dc05-41c3-b26e-6346f95dfee8",
+      "name": "社会保険の届出（e-Gov）を生成",
+      "description": "従業員データを社会保険（健康保険・厚生年金保険）の届出（資格取得届・資格喪失届・算定基礎届・月額変更届・賞与支払届）に変換し、e-Gov電子申請（GビズID）または届書作成プログラムのCSV/XMLで日本年金機構へ提出します — 事業所整理記号、基礎年金番号/マイナンバーによる従業員特定、報酬の等級表からの標準報酬月額の決定、資格取得は5日以内、被扶養者、計算例を含みます",
+      "tags": [
+        "社会保険",
+        "健康保険",
+        "厚生年金",
+        "e-gov",
+        "gビズid",
+        "日本年金機構",
+        "資格取得届",
+        "標準報酬月額",
+        "japan",
+        "convert",
+        "社会保険料"
+      ],
+      "region": "japan",
+      "file": "social-security/build-shakai-hoken-egov.md"
+    },
+    {
+      "uuid": "de64be03-1c7c-4d90-8cdb-1a12e59f1961",
+      "name": "Vytvoriť mesačný výkaz poistného (Sociálna poisťovňa MVP XML)",
+      "description": "Preveďte mesačné mzdové údaje na XML mesačný výkaz poistného a príspevkov (MVP) na elektronické podanie do Sociálnej poisťovne cez portál e-Služby — identifikácia zamestnávateľa (IČO, variabilný symbol), riadky zamestnancov s rodným číslom, vymeriavacie základy a sadzby jednotlivých fondov, podiel zamestnanca a zamestnávateľa, kontrola súčtov a vyriešený príklad",
+      "tags": [
+        "social security",
+        "socialne poistenie",
+        "mvp",
+        "mesacny vykaz poistneho",
+        "slovakia",
+        "slovensko",
+        "socialna poistovna",
+        "payroll",
+        "build",
+        "convert",
+        "xml"
+      ],
+      "region": "slovakia",
+      "file": "social-security/build-socpoist-mvp-xml.md"
+    },
+    {
+      "uuid": "af90439f-ac28-4008-a2ce-1eb41f41975e",
+      "name": "Vytvorenie registračného listu fyzickej osoby (RLFO XML) pre Sociálnu poisťovňu",
+      "description": "Preveďte prihlášky, odhlášky a zmeny zamestnancov na registračný list fyzickej osoby (RLFO) vo formáte XML pre e-Služby Sociálnej poisťovne — identifikácia zamestnávateľa (IČO, odvodové číslo), identifikácia zamestnanca (rodné číslo/BIČ), druh poistenia a typ právneho vzťahu (vrátane dohôd DoVP/DoPČ/DoBPŠ), dátum vzniku/zániku poistenia, príznaky poistení (NP/DP/PvN/GP/UP) a vyriešený príklad pripravený na odoslanie (schéma v2026 platná od 1.11.2025)",
+      "tags": [
+        "socialna poistovna",
+        "rlfo",
+        "registracny list fyzickej osoby",
+        "prihlaska",
+        "odhlaska",
+        "e-sluzby",
+        "dohoda",
+        "poistenie",
+        "slovensko",
+        "xml",
+        "convert"
+      ],
+      "region": "slovakia",
+      "file": "social-security/build-socpoist-rlfo-xml.md"
+    },
+    {
+      "uuid": "79f1ebd6-5e36-439b-85e5-cdfdbd6a844c",
+      "name": "Vytvorenie výkazu poistného a príspevkov (VPP XML) pre Sociálnu poisťovňu",
+      "description": "Preveďte nepravidelné a obdobné príjmy na výkaz poistného a príspevkov (VPP) vo formáte XML pre e-Služby Sociálnej poisťovne — identifikácia zamestnávateľa (IČO, odvodové číslo) a poistenca (rodné číslo/BIČ), priznané obdobie, vymeriavací základ, príspevky podľa jednotlivých fondov (starobné, invalidné, nemocenské, poistenie v nezamestnanosti, garančné, úrazové, rezervný fond) s rozdelením na zamestnanca a zamestnávateľa, maximálny vymeriavací základ a súčty splatné, s vyriešeným príkladom (schéma v2026)",
+      "tags": [
+        "socialna poistovna",
+        "vpp",
+        "vykaz poistneho a prispevkov",
+        "nepravidelny prijem",
+        "e-sluzby",
+        "poistenie",
+        "odvody",
+        "slovensko",
+        "xml",
+        "convert",
+        "build"
+      ],
+      "region": "slovakia",
+      "file": "social-security/build-socpoist-vpp-xml.md"
+    },
+    {
+      "uuid": "d3961603-4046-479c-b8bc-dd94db9e07c0",
+      "name": "Vytvoření hromadného oznámení zaměstnavatele (HOZ XML) pro zdravotní pojišťovny",
+      "description": "Převeďte nástupy a výstupy zaměstnanců na hromadné oznámení zaměstnavatele (HOZ) ve formátu XML + XSD pro zdravotní pojišťovny (VZP, ČPZP, OZP…) — identifikace zaměstnavatele (IČO, číslo plátce) a zaměstnance (rodné číslo), kódy P/K (přihláška/odhláška) a změny, kategorie/důvody (státní pojištěnec, výjimky z minimálního vyměřovacího základu), jedno oznámení na pojišťovnu, elektronicky od roku 2026, s příkladem (lhůta 8 dní)",
+      "tags": [
+        "zdravotni pojisteni",
+        "hoz",
+        "hromadne oznameni zamestnavatele",
+        "zdravotni pojistovna",
+        "vzp",
+        "prihlaska",
+        "odhlaska",
+        "zamestnavatel",
+        "ceska republika",
+        "xml",
+        "build"
+      ],
+      "region": "czech",
+      "file": "social-security/build-zp-hoz-xml.md"
+    },
+    {
+      "uuid": "820a83b1-0d36-4983-ae6b-38d0c0af6737",
+      "name": "Vytvořit přehled o platbě pojistného zaměstnavatele (PPPZ XML)",
+      "description": "Převeďte měsíční mzdová data na XML přehled o platbě pojistného zaměstnavatele (PPPZ) podávaný jednotlivým zdravotním pojišťovnám (VZP, ČPZP, OZP a dalším) — identifikace zaměstnavatele (IČO, číslo pojišťovny), počet zaměstnanců, úhrn vyměřovacích základů, sazba 13,5 %, výše pojistného a doplatky či přeplatky, a vyřešený příklad připravený k elektronickému podání",
+      "tags": [
+        "health insurance",
+        "zdravotni pojisteni",
+        "pppz",
+        "prehled o platbe pojistneho",
+        "czech republic",
+        "ceska republika",
+        "vzp",
+        "payroll",
+        "build",
+        "convert",
+        "xml",
+        "ico"
+      ],
+      "region": "czech",
+      "file": "social-security/build-zp-pppz-xml.md"
+    }
+  ]
+}

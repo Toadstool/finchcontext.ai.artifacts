@@ -1,0 +1,62 @@
+{
+  "category": "accounting",
+  "skills": [
+    {
+      "uuid": "0c087cf3-4247-4360-abfa-159e56030cef",
+      "name": "Construir la Contabilidad Electrónica (Catálogo + Balanza) XML",
+      "description": "Convierta el catálogo de cuentas y la balanza en los entregables XML de Contabilidad Electrónica del SAT (Anexo 24) —el Catálogo de Cuentas (catalogocuentas:Catalogo) con código agrupador y el Balanza de Comprobación mensual (BCE:Balanza) con saldos inicial, debe, haber y final—, firmados con la e.firma (FIEL) y enviados por el Buzón Tributario, con reglas de cálculo y un ejemplo trabajado",
+      "tags": [
+        "mexico",
+        "méxico",
+        "contabilidad electronica",
+        "accounting",
+        "sat",
+        "anexo24",
+        "balanza",
+        "catalogo de cuentas",
+        "buzon tributario",
+        "xml",
+        "build",
+        "convert"
+      ],
+      "region": "mexico",
+      "file": "accounting/build-contabilidad-electronica-xml.md"
+    },
+    {
+      "uuid": "66f95d46-a674-48b5-b3f6-1675871d06c9",
+      "name": "e-Defter (XBRL-GL) yevmiye/büyük defter ve berat oluştur",
+      "description": "Convert the posted general ledger into Turkish e-Defter electronic books — yevmiye defteri (journal) and büyük defter (general ledger) — in XBRL-GL format with Tek Düzen Hesap Planı account codes, debit/credit (borç/alacak) balancing per entry, parça splitting, and the matching berat certificate files signed with Mali Mühür and uploaded for GİB approval (onay) within the e-Defter calendar.",
+      "tags": [
+        "turkey",
+        "turkiye",
+        "e-defter",
+        "xbrl-gl",
+        "berat",
+        "gib",
+        "yevmiye",
+        "buyuk-defter",
+        "accounting",
+        "build",
+        "convert"
+      ],
+      "region": "turkey",
+      "file": "accounting/build-e-defter-gib.md"
+    },
+    {
+      "uuid": "91c27c54-66ef-475c-8e44-e52ad6188ac0",
+      "name": "Build the SPED ECD (Escrituração Contábil Digital)",
+      "description": "Convert the chart of accounts, balances and journal into the SPED ECD pipe-delimited file (blocks 0, I, J, 9) — entries balanced, balances rolled forward, statements tied out for the PVA",
+      "tags": [
+        "accounting",
+        "sped",
+        "ecd",
+        "brazil",
+        "receita-federal",
+        "bookkeeping",
+        "build"
+      ],
+      "region": "brazil",
+      "file": "accounting/build-sped-ecd.md"
+    }
+  ]
+}

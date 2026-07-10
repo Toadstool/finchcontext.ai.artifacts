@@ -1,0 +1,128 @@
+{
+  "category": "corporate-tax",
+  "skills": [
+    {
+      "uuid": "575fa6b1-ae96-4796-a9c1-57bc32bd9eda",
+      "name": "Build the CT1 Corporation Tax Return",
+      "description": "Convert accounts and adjustments into the Irish Form CT1 — trading income at 12.5%, passive income at 25%, reliefs and tax payable — for ROS e-Filing",
+      "tags": [
+        "corporate-tax",
+        "ct1",
+        "ireland",
+        "ros",
+        "corporation-tax",
+        "build"
+      ],
+      "region": "ireland",
+      "file": "corporate-tax/build-ct1-return.md"
+    },
+    {
+      "uuid": "b15ca843-d4a8-4989-9d1d-ea7491912a92",
+      "name": "Vytvoření přiznání k dani z příjmů právnických osob (DPPDP) ve formátu XML",
+      "description": "Převeďte daňový výpočet na české přiznání k dani z příjmů právnických osob (DPPDP) ve formátu XML pro EPO / MOJE daně a DIS+ — sestavení základu daně z výsledku hospodaření přes položky zvyšující a snižující, daňové odpisy, odpočet daňové ztráty, slevy na dani, daň aktuální sazbou (21 %), zápočet záloh, zaokrouhlení a vyřešený příklad pro elektronické podání datovou schránkou (schéma dppdp_epo2.xsd)",
+      "tags": [
+        "dppdp",
+        "dan z prijmu pravnickych osob",
+        "cit",
+        "epo",
+        "dis+",
+        "financni sprava",
+        "ceska republika",
+        "xml",
+        "build",
+        "datova schranka",
+        "ico"
+      ],
+      "region": "czech",
+      "file": "corporate-tax/build-dppdp-xml.md"
+    },
+    {
+      "uuid": "36d98405-8562-459d-9d42-1682071e0d37",
+      "name": "Vytvorenie daňového priznania k dani z príjmov právnickej osoby (DPPO XML)",
+      "description": "Preveďte ročnú daňovú kalkuláciu spoločnosti na daňové priznanie k dani z príjmov právnickej osoby (DPPO) vo formáte XML pre Finančnú správu (eDane) — DIČ, IČO, zdaňovacie obdobie a SK NACE, výsledok hospodárenia, pripočítateľné a odpočítateľné položky, odpočet daňovej straty, základ dane a daň podľa platnej sadzby za rok 2025, úľavy a zápočet dane, preddavky a vysporiadanie na úhradu/preplatok a zosúladenie s účtovnou závierkou v RÚZ, s vyriešeným príkladom",
+      "tags": [
+        "dppo",
+        "danove priznanie",
+        "dan z prijmov pravnickej osoby",
+        "financna sprava",
+        "edane",
+        "ruz",
+        "slovensko",
+        "xml",
+        "convert",
+        "build",
+        "dan"
+      ],
+      "region": "slovakia",
+      "file": "corporate-tax/build-dppo-xml.md"
+    },
+    {
+      "uuid": "f800ea2d-8894-4824-bbfd-16b50a852b2c",
+      "name": "Build the Form C-S Corporate Income Tax Return",
+      "description": "Convert accounts and tax adjustments into the IRAS Form C-S return — chargeable income, partial exemption and 17% tax payable — for myTax Portal e-Filing",
+      "tags": [
+        "corporate-tax",
+        "form-c-s",
+        "singapore",
+        "iras",
+        "corporate-income-tax",
+        "build"
+      ],
+      "region": "singapore",
+      "file": "corporate-tax/build-form-c-s.md"
+    },
+    {
+      "uuid": "e944e230-5987-44b3-8ded-39a025ec1760",
+      "name": "Build the Modelo 200 Corporate Tax Return",
+      "description": "Convert annual accounts and tax adjustments into the AEAT Modelo 200 (Impuesto sobre Sociedades) return dataset — resultado contable to base imponible bridge, ajustes extracontables, tipo de gravamen, deducciones, retenciones y pagos fraccionados",
+      "tags": [
+        "corporate-tax",
+        "impuesto-sociedades",
+        "modelo-200",
+        "spain",
+        "españa",
+        "aeat",
+        "json",
+        "build",
+        "convert"
+      ],
+      "region": "spain",
+      "file": "corporate-tax/build-modelo-200.md"
+    },
+    {
+      "uuid": "ca952220-0fba-4dab-a91e-aa9a259fd871",
+      "name": "Build the VPB Corporate Income Tax Return",
+      "description": "Convert accounts and tax adjustments into the Dutch VPB (vennootschapsbelasting) return — taxable profit, participation exemption, loss relief and the two-bracket tax — for SBR filing",
+      "tags": [
+        "corporate-tax",
+        "vpb",
+        "netherlands",
+        "vennootschapsbelasting",
+        "sbr",
+        "build"
+      ],
+      "region": "netherlands",
+      "file": "corporate-tax/build-vpb-return.md"
+    },
+    {
+      "uuid": "742fb4d2-9795-4d3d-acd1-b64f0f1f6128",
+      "name": "تقديم إقرار ضريبة الشركات عبر إمارات تاكس",
+      "description": "حوّل أرقام القوائم المالية والتعديلات الضريبية للخاضع للضريبة إلى إقرار ضريبة الشركات عبر بوابة الهيئة الاتحادية للضرائب (إمارات تاكس) — الدخل المحاسبي والتعديلات الضريبية للوصول إلى الدخل الخاضع للضريبة، والإعفاء البالغ 375,000 درهم، ونسبة 9%، والخسائر المرحّلة، وصافي الضريبة المستحقة، مع مثال",
+      "tags": [
+        "الإمارات",
+        "uae",
+        "corporate tax",
+        "ضريبة الشركات",
+        "emaratax",
+        "امارات تاكس",
+        "fta",
+        "الهيئة الاتحادية للضرائب",
+        "tax",
+        "file",
+        "convert"
+      ],
+      "region": "uae",
+      "file": "corporate-tax/file-corporate-tax-emaratax.md"
+    }
+  ]
+}

@@ -1,0 +1,25 @@
+{
+  "category": "local-tax",
+  "skills": [
+    {
+      "uuid": "85f06599-b26f-4b77-a660-2109b6789249",
+      "name": "地方税申告データを作成（eLTAX）",
+      "description": "法人または給与の数値を地方税の申告データに変換します — 法人住民税、法人事業税、および個人住民税の特別徴収 — eLTAX のデータ形式で、PCdesk を通じて地方公共団体へ提出します。事業所・税目・課税標準・税率・税額の対応付け、均等割と法人税割、納期、合計の整合、および実例を含みます",
+      "tags": [
+        "local tax",
+        "地方税",
+        "eltax",
+        "pcdesk",
+        "法人住民税",
+        "法人事業税",
+        "特別徴収",
+        "japan",
+        "build",
+        "convert",
+        "住民税"
+      ],
+      "region": "japan",
+      "file": "local-tax/build-eltax-local-tax.md"
+    }
+  ]
+}

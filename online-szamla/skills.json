@@ -1,0 +1,26 @@
+{
+  "category": "online-szamla",
+  "skills": [
+    {
+      "uuid": "3a9f96a7-e727-4d24-b1a3-7cce46acebf3",
+      "name": "NAV Online Számla invoiceData XML létrehozása (OSA 3.0)",
+      "description": "Alakítsa át a szokásos számlaadatokat a NAV Online Számla rendszerén keresztül a NAV-hoz beküldött NAV Online Invoice 3.0 invoiceData XML-lé — névterek, az adószám felbontása (taxpayerId/vatCode/countyCode), tétel- és összegzésleképezés, tizedes tört áfakulcsok, számítási szabályok és egy kidolgozott példa, amely készen áll a validálásra, base64-kódolásra és beküldésre",
+      "tags": [
+        "online szamla",
+        "real-time invoice reporting",
+        "rtir",
+        "hungary",
+        "magyarorszag",
+        "nav",
+        "vat",
+        "afa",
+        "xml",
+        "invoicedata",
+        "build",
+        "osa 3.0"
+      ],
+      "region": "hungary",
+      "file": "online-szamla/build-nav-online-invoice-xml.md"
+    }
+  ]
+}

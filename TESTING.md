@@ -29,11 +29,12 @@ cost of snapshots and DX.)
 Location: `tests/structural/*.test.mjs`, shared loader in `tests/lib/skills.mjs`.
 
 - **`manifest.test.mjs`** — every skill has a well-formed UUID, name,
-  description, ≥1 tag, and a `file` that exists; UUIDs are globally unique;
-  `manifest.region` matches the folder; each file is referenced exactly once;
-  no orphan `.md` files beyond a documented backlog. Plus **hygiene**: no
-  unexpected manifest keys, kebab-case `category/name.md` paths, tags that are
-  lowercase / trimmed / de-duplicated, and region-unique skill names.
+  description, ≥1 tag, a `region`, and a `file` that exists; UUIDs are globally
+  unique; `manifest.category` matches the folder (and the `file` prefix); each
+  file is referenced exactly once; no orphan `.md` files beyond a documented
+  backlog. Plus **hygiene**: no unexpected manifest keys, kebab-case
+  `category/name.md` paths, tags that are lowercase / trimmed / de-duplicated,
+  and region-unique skill names.
 - **`content.test.mjs`** — each skill starts with an H1, has a `## Skill:`
   restatement (the build extracts HowTo steps from headings), a fenced code
   block, a worked-example section, a validation checklist, and a `Last updated`
@@ -44,10 +45,10 @@ Location: `tests/structural/*.test.mjs`, shared loader in `tests/lib/skills.mjs`
   (Vitest `globalSetup` runs `build.mjs` once, before any test), and this file
   asserts against that `dist/`: it emits
   `index.html`, `sitemap.xml`, `llms.txt`, `skill.css`, an HTML page + sitemap
-  entry for every skill, and copies each region's raw `skills.json` + `.md`
-  (the web app fetches them at runtime). The **index** links every skill, has a
-  section per region, and shows a humanized region name (never the raw folder
-  slug — a missing `REGION_NAMES` entry fails). **Every page** carries
+  entry for every skill, and copies each category's raw `skills.json` + `.md`
+  (the web app fetches them at runtime). It also injects the region→category 301
+  redirects into `.htaccess`. The **index** links every category page, and each
+  category page lists its skills. **Every page** carries
   canonical/title/description meta with the canonical **and** `og:url` pointing
   at the page's own correct URL, the `description`/`keywords`/`og:title` meta
   matching the manifest description, tags and name, the copy-to-clipboard source
@@ -56,10 +57,10 @@ Location: `tests/structural/*.test.mjs`, shared loader in `tests/lib/skills.mjs`
   JSON-LD graph (`TechArticle` + `HowTo` with ordered steps + `FAQPage` with its
   three questions, all node `@id`s anchored to the page's canonical). `sitemap.xml`
   is a well-formed `urlset` (XML declaration, balanced `<url>`s, the skills index
-  plus one `loc`/`lastmod`/`priority` per skill); `llms.txt` has the intro
-  blockquote, the three nav links, one section per region and one bullet per
-  skill; and an inline **snapshot** locks the JSON-LD graph shape against
-  template regressions.
+  plus one `loc`/`lastmod`/`priority` per category, skill and agent); `llms.txt`
+  has the intro blockquote, the three nav links, one section per category and one
+  bullet per skill and agent; and an inline **snapshot** locks the JSON-LD graph
+  shape against template regressions.
 
 Run: `npm test` (or `npm run test:watch`).
 
@@ -71,7 +72,7 @@ These are real findings the suite tracks so they can't grow silently:
   published) are tracked against the `KNOWN_ORPHANS` backlog in
   `tests/lib/skills.mjs`. The test fails if a *new* orphan appears **or** a
   listed one is resolved, forcing the list to stay accurate. The 16 orphans
-  originally surfaced have all been registered in their region manifests and
+  originally surfaced have all been registered in their category manifests and
   published, so the backlog is now **empty**.
 - **Content-template exceptions are cleared.** Previously three skills were
   exempted from `content.test.mjs` checks; all have been brought into line so
