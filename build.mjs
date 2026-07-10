@@ -347,9 +347,10 @@ function skillCategoryLabel(file = "") {
 
 // Category key → the web app's category landing-page URL slug. Mirrors the
 // slugs in finchcontext.web/src/categorySeo.js so every skill can link to
-// /ai-skills/<slug> — the "AI Skills for <category>" hub — tying each skill page
-// to its category from an SEO/internal-link view. (The web app also has a
-// sibling /ai-agents/<slug> hub; a skill belongs to the skills one.)
+// /<slug> — the category page, which presents that category's skills and agents
+// together — tying each skill page to its category from an SEO/internal-link
+// view. (These slugs are the clean root-level category URLs; the old
+// /ai-skills/<slug> and /ai-agents/<slug> URLs now redirect to them.)
 const CATEGORY_PAGE_SLUG = {
   tax: "tax",
   vat: "vat",
@@ -369,10 +370,12 @@ function skillCategoryKey(file = "") {
 }
 
 // Absolute URL of the category landing page for a category key, or "" when the
-// key has no dedicated hub page.
+// key has no dedicated hub page. The web app serves these at the clean root path
+// /<slug> (e.g. /vat), so link straight there rather than through the old
+// /ai-skills/<slug> redirect.
 function categoryHubUrl(key = "") {
   const slug = CATEGORY_PAGE_SLUG[key];
-  return slug ? `${SITE}/ai-skills/${slug}` : "";
+  return slug ? `${SITE}/${slug}` : "";
 }
 
 // The human category label for an agent. Agent names are built as
