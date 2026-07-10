@@ -434,7 +434,7 @@ The `build.mjs` script generates the static `/skills/` website from the skill fi
 2. For each skill, parses the `.md` file and renders HTML with `marked`.
 3. Embeds the raw markdown as a JavaScript string (`window.__SKILL_SOURCE__`) so the page's **Copy Skill**, **Run in Claude**, and **Run in ChatGPT** buttons work without a server.
 4. Extracts the H1 (for `HowTo` schema), H2 steps (for `HowToStep` schema), and the `description` from `skills.json` (for `TechArticle` schema).
-5. Emits `dist/<category>/<skill-name>.html`, `dist/<category>/index.html`, `dist/index.html`, `dist/sitemap.xml`, `dist/llms.txt`, and a combined `dist/skills.json` + `dist/agents.json` (each item tagged with its `region`).
+5. Emits `dist/<category>/<skill-name>.html`, `dist/<category>/index.html`, `dist/index.html`, `dist/sitemap.xml`, `dist/llms.txt`, and a single combined `dist/catalog.json` — every skill and agent (each tagged with its `region`), lean-fielded and minified — which the web app fetches once.
 6. Emits `dist/.htaccess` with **301 redirects from the old region-first URLs** (`/skills/<region>/<category>/<skill>.html`) to the new category-first ones, so existing links and search results keep resolving.
 
 The static HTML pages are the canonical public URLs for each skill (`https://finchcontext.com/skills/<category>/<skill-name>.html`). The raw `.md` files are also served at `/skills/<category>/<file>` and fetched at runtime by the web app.
@@ -451,7 +451,7 @@ The web app (`finchcontext.web`) fetches `skills.json` at runtime and renders sk
 
 The skill's raw markdown is what gets copied or URL-encoded. The user's source data is added by the user after the skill opens in the AI assistant.
 
-The web app fetches the combined, all-regions indexes once — `/skills/skills.json` and `/skills/agents.json` (each item tagged with its `region`) — and filters them client-side by category (and, optionally, by region). The Agent Designer (`/agent-design`) and the Agents gallery (`/agents`) read the same combined `agents.json` to offer the pre-built agents as ready-made starting points.
+The web app fetches a single combined catalogue once — `/skills/catalog.json` (every skill and agent, each tagged with its `region`) — and filters it client-side by category (and, optionally, by region). The home page, category pages, the Agent Designer (`/agent-design`) and the Agents gallery (`/agents`) all share that one fetch.
 
 ---
 

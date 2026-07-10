@@ -1009,44 +1009,43 @@ for (const group of groups) {
   sitemapUrls.push({ loc: `${BASE}/${group.category}/`, priority: "0.65" });
 }
 
-// Combined, all-categories index of every skill and every agent, each item
-// tagged with its `region`. The web app fetches these two files once to build
-// the category-first browser (a category page lists all skills/agents for a
-// category across every region, with region as an optional filter). Kept lean:
-// only the fields the web UI reads. `file`/`doc` stay root-relative
-// "<category>/…" paths, so the web derives page + raw-markdown URLs directly.
-const allSkills = groups.flatMap((g) =>
-  g.skills.map((s) => ({
-    uuid: s.uuid,
-    name: s.name,
-    description: s.description,
-    tags: s.tags || [],
-    file: s.file,
-    region: s.region,
-  }))
-);
-const allAgents = groups.flatMap((g) =>
-  g.agents.map((a) => ({
-    uuid: a.uuid,
-    process: a.process,
-    name: a.name,
-    description: a.description,
-    skillStepCount: a.skillStepCount,
-    stepCount: a.stepCount,
-    categorySlugs: a.categorySlugs || [],
-    file: a.file,
-    doc: a.doc,
-    region: a.region,
-  }))
-);
-writeFileSync(
-  join(OUT, "skills.json"),
-  JSON.stringify({ count: allSkills.length, skills: allSkills }, null, 2) + "\n"
-);
-writeFileSync(
-  join(OUT, "agents.json"),
-  JSON.stringify({ count: allAgents.length, agents: allAgents }, null, 2) + "\n"
-);
+// One combined, all-categories catalogue of every skill and every agent, each
+// item tagged with its `region`. The web app fetches this SINGLE file once to
+// build the whole category-first browser (home, category pages and the agent
+// designer), instead of two separate indexes. Kept lean and minified: only the
+// exact fields the web UI reads, so it's the smallest possible payload.
+//   - skills: uuid, name, description, tags, file, region
+//   - agents: uuid, name, description, region, process, categorySlugs, doc,
+//             skillStepCount   (agent `file`/`stepCount` are unused by the web)
+// `file`/`doc` stay root-relative "<category>/…" paths, so the web derives page
+// + raw-markdown URLs directly.
+const catalog = {
+  skills: groups.flatMap((g) =>
+    g.skills.map((s) => ({
+      uuid: s.uuid,
+      name: s.name,
+      description: s.description,
+      tags: s.tags || [],
+      file: s.file,
+      region: s.region,
+    }))
+  ),
+  agents: groups.flatMap((g) =>
+    g.agents.map((a) => ({
+      uuid: a.uuid,
+      name: a.name,
+      description: a.description,
+      region: a.region,
+      process: a.process,
+      categorySlugs: a.categorySlugs || [],
+      doc: a.doc,
+      skillStepCount: a.skillStepCount,
+    }))
+  ),
+};
+// Minified (no pretty-print) — this file is machine-read, and every byte counts
+// on the client's initial catalogue fetch.
+writeFileSync(join(OUT, "catalog.json"), JSON.stringify(catalog) + "\n");
 
 writeFileSync(join(OUT, "index.html"), indexTemplate(groups));
 writeFileSync(join(OUT, "sitemap.xml"), sitemapXml(sitemapUrls));
@@ -1058,7 +1057,7 @@ copyFileSync("skill.css", join(OUT, "skill.css"));
 const htaccessSrc = readFileSync(".htaccess", "utf8");
 const htaccessOut = htaccessSrc.replace(
   "\n  # Serve real files and directories as-is",
-  `\n${htaccessRedirects(allAgents.map((a) => ({ region: a.region, process: a.process, htmlPath: a.doc.replace(/\.agent\.md$/, ".html") })))}\n\n  # Serve real files and directories as-is`
+  `\n${htaccessRedirects(catalog.agents.map((a) => ({ region: a.region, process: a.process, htmlPath: a.doc.replace(/\.agent\.md$/, ".html") })))}\n\n  # Serve real files and directories as-is`
 );
 writeFileSync(join(OUT, ".htaccess"), htaccessOut);
 
