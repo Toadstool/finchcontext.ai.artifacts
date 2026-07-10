@@ -55,9 +55,26 @@ beforeAll(() => {
 
 describe("static site build", () => {
   it("emits the top-level artifacts", () => {
-    for (const f of ["index.html", "sitemap.xml", "llms.txt", "skill.css", ".htaccess"]) {
+    for (const f of ["index.html", "sitemap.xml", "llms.txt", "skill.css", ".htaccess", "catalog.json"]) {
       expect(existsSync(join(out, f)), f).toBe(true);
     }
+  });
+
+  it("emits a single combined catalog.json with lean skill + agent records", () => {
+    const catalog = JSON.parse(readFileSync(join(out, "catalog.json"), "utf8"));
+    // One file holds every skill and every agent (what the web app fetches once).
+    expect(catalog.skills.length).toBe(allSkills().length);
+    expect(catalog.agents.length).toBe(allAgents().length);
+    // Only the fields the web UI reads — nothing heavier.
+    const skillKeys = new Set(["uuid", "name", "description", "tags", "file", "region"]);
+    const agentKeys = new Set(["uuid", "name", "description", "region", "process", "categorySlugs", "doc", "skillStepCount"]);
+    for (const s of catalog.skills)
+      expect(Object.keys(s).every((k) => skillKeys.has(k)), `skill ${s.uuid} keys`).toBe(true);
+    for (const a of catalog.agents)
+      expect(Object.keys(a).every((k) => agentKeys.has(k)), `agent ${a.uuid} keys`).toBe(true);
+    // Minified (no pretty-print) to keep the initial fetch small.
+    const raw = readFileSync(join(out, "catalog.json"), "utf8");
+    expect(raw.includes('\n  "')).toBe(false);
   });
 
   it("ships .htaccess rules that redirect unknown URLs to the library home", () => {
