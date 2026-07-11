@@ -50,8 +50,11 @@ function appHome(region) {
 
 // The site header — identical markup/styling to the web app's <Header> (logo +
 // primary nav). Rendered on every static skills page so the whole site shares
-// one header. Links carry the region prefix so navigating into the SPA keeps the
-// active market (e.g. /en-poland/agents).
+// one header. Mirrors the web app's category-first nav: there is no longer a
+// standalone "Agents" destination (agents live on their category page), so the
+// primary link is "Skills" → this library's own category index (/ai-artifacts/,
+// the list of categories), and the rest carry the region prefix into the SPA so
+// navigating in keeps the active market (e.g. /en-poland/agent-design).
 function siteHeader(region) {
   const base = `${SITE}${appPrefix(region)}`;
   return `    <header class="header">
@@ -64,8 +67,8 @@ function siteHeader(region) {
           </span>
         </a>
         <nav class="header__nav" aria-label="Main navigation">
-          <a class="header__link" href="${esc(base)}/">Skills</a>
-          <a class="header__link" href="${esc(base)}/agents">Agents</a>
+          <a class="header__link" href="${BASE}/">Skills</a>
+          <a class="header__link" href="${esc(base)}/agent-design">Agent Designer</a>
           <a class="header__link" href="${esc(base)}/business">Contact</a>
           <a class="header__link" href="${esc(base)}/blog">Blog</a>
         </nav>
@@ -143,18 +146,6 @@ function esc(str = "") {
     .replaceAll(">", "&gt;")
     .replaceAll('"', "&quot;")
     .replaceAll("'", "&#39;");
-}
-
-// Slugify an agent name into the same URL slug the web app uses for its
-// deep-linked agent view (see slugify()/agentSlug() in finchcontext.web's
-// agentShared.js). Keep in sync so the breadcrumb link resolves to the right
-// in-app agent.
-function slugify(text = "") {
-  return String(text)
-    .toLowerCase()
-    .trim()
-    .replace(/[^a-z0-9]+/g, "-")
-    .replace(/^-+|-+$/g, "");
 }
 
 // Embed raw markdown as a JS string literal that is safe inside a <script> tag.
@@ -499,17 +490,18 @@ function pageTemplate({ title, description, keywords, canonical, region, regionN
 
   // Breadcrumb trail (mirrors the visible nav) → BreadcrumbList, so search
   // engines get the page's place in the hierarchy, including its category and
-  // the skill/agent name as the final crumb. The category crumb links back to
-  // this library's own category page (/ai-artifacts/<category>/) — the page that
-  // lists the skill's siblings — which is always generated, so every skill page
-  // has a working "back to category" step. (The SPA marketing hub, /<slug>, is
-  // still exposed separately as the SoftwareApplication's isPartOf collection.)
+  // the skill/agent name as the final crumb. Skills and agents are both
+  // category-first now: the section crumb is always "Skills" → this library's
+  // category index (/ai-artifacts/), then the category crumb links to the page
+  // that lists this item's siblings (/ai-artifacts/<category>/, which also lists
+  // the category's agents), then the item name. Every skill and agent page is
+  // homed under a generated category page, so every "back to category" step
+  // resolves. (The SPA marketing hub, /<slug>, is still exposed separately as the
+  // SoftwareApplication's isPartOf collection.)
   const crumbTrail = [
     { name: "Home", item: appHome(region) },
-    kind === "agent"
-      ? { name: "Agents", item: `${SITE}${appPrefix(region)}/agents` }
-      : { name: "Skills", item: `${BASE}/` },
-    ...(kind !== "agent" && categoryPageHref
+    { name: "Skills", item: `${BASE}/` },
+    ...(categoryPageHref
       ? [{ name: categoryPageLabel, item: categoryPageHref }]
       : []),
     { name: title, item: canonical },
@@ -562,19 +554,13 @@ ${siteHeader(region)}
       <nav class="skill-breadcrumb" aria-label="Breadcrumb">
         <a href="${esc(appHome(region))}">Home</a>
         <span aria-hidden="true">›</span>
-        ${kind === "agent"
-          ? `<a href="${esc(`${SITE}${appPrefix(region)}/agents`)}">Agents</a>`
-          : `<a href="${BASE}/">Skills</a>`}
+        <a href="${BASE}/">Skills</a>
         <span aria-hidden="true">›</span>
-        ${kind !== "agent" && categoryPageHref
+        ${categoryPageHref
           ? `<a href="${esc(categoryPageHref)}">${esc(categoryPageLabel)}</a>
         <span aria-hidden="true">›</span>
         `
-          : ""}${kind === "agent"
-          ? `<a href="${esc(`${SITE}${appPrefix(region)}/agents/${slugify(title)}`)}">${esc(title)}</a>
-        <span aria-hidden="true">›</span>
-        <span class="skill-breadcrumb__current">Details</span>`
-          : `<span class="skill-breadcrumb__current">${esc(title)}</span>`}
+          : ""}<span class="skill-breadcrumb__current">${esc(title)}</span>
       </nav>
 ${introBlock(kind, { name, categoryLabel })}
       <div class="skill-actions">
@@ -955,6 +941,11 @@ for (const category of categoryDirs) {
       steps,
       kind: "agent",
       categoryLabel: agentCategoryLabel(a.name, regionName),
+      // The agent is homed under this category folder, so its breadcrumb links
+      // back to the same /ai-artifacts/<category>/ page that lists it (the page
+      // presents the category's skills and agents together).
+      categoryPageLabel: categoryLabelForSlug(category),
+      categoryPageHref: `${BASE}/${category}/`,
       copyLabel: "Copy & use agent",
     });
 
