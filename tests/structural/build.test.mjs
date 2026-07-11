@@ -273,12 +273,12 @@ describe("per-page SEO payload", () => {
       const a = html.indexOf('class="skill-actions"');
       return i !== -1 && a !== -1 && i < a;
     };
-    // The three parts must appear in order: category title → name → how.
+    // The parts must appear in order: category title → name → how.
     const partsInOrder = (html) => {
       const cat = html.indexOf('class="skill-hero__title"');
-      const about = html.indexOf('class="skill-hero__about"');
+      const name = html.indexOf('class="skill-hero__name"');
       const how = html.indexOf('class="skill-hero__how"');
-      return cat !== -1 && about !== -1 && how !== -1 && cat < about && about < how;
+      return cat !== -1 && name !== -1 && how !== -1 && cat < name && name < how;
     };
     for (const s of allSkills()) {
       const html = readFileSync(pageFor(s), "utf8");

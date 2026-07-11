@@ -371,14 +371,21 @@ function introBlock(kind, { name, categoryLabel, description, regionName } = {})
     : "";
   const titleText = category ? `${kindLabel} for ${esc(category)}` : `Free ${kindLabel}`;
   const titleLine = `        <h2 class="skill-hero__title">${titleText}</h2>\n`;
+
+  // 2. Name — a second line of the main title, only a little smaller, so the
+  //    specific skill/agent is highly visible alongside the category header.
+  const nameLine = name
+    ? `        <p class="skill-hero__name">${esc(name)}</p>\n`
+    : "";
+
   const leadText = category
     ? `Free and ready to use — one of FinchContext's AI ${noun}s for ${esc(category)} workflows, built to run in Claude or ChatGPT.`
     : `Free and ready to use — copy it into Claude or ChatGPT and run it.`;
   const leadLine = `        <p class="skill-hero__lead">${leadText}</p>\n`;
 
-  // 2. Name — the specific skill/agent, kept secondary to the header.
-  const nameLine = name
-    ? `        <p class="skill-hero__about"><strong>${esc(name)}.</strong>${description ? ` ${esc(description)}` : ""}</p>\n`
+  // Supporting detail — what this specific skill/agent does.
+  const aboutLine = description
+    ? `        <p class="skill-hero__about">${esc(description)}</p>\n`
     : "";
 
   // 3. How to use it — the smallest, labelled section.
@@ -388,7 +395,7 @@ function introBlock(kind, { name, categoryLabel, description, regionName } = {})
         </div>`;
 
   return `      <header class="skill-hero" aria-label="About this ${kind} and how to use it">
-${eyebrow}${titleLine}${leadLine}${nameLine}${howLine}
+${eyebrow}${titleLine}${nameLine}${leadLine}${aboutLine}${howLine}
       </header>`;
 }
 

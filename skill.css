@@ -226,15 +226,26 @@ a {
   font-weight: 700;
   letter-spacing: -0.015em;
   color: var(--text-dark);
-  margin-bottom: 0.5rem;
+  margin-bottom: 0.25rem;
 }
 
-/* Lead — a small supporting line under the header. */
+/* The skill/agent name — a second line of the main title, only a little smaller
+   than the category line, so it reads as part of the page title. */
+.skill-hero__name {
+  font-size: 1.75rem;
+  line-height: 1.2;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  color: var(--teal-dark);
+  margin-bottom: 0.7rem;
+}
+
+/* Lead — a small supporting line under the title. */
 .skill-hero__lead {
   font-size: 0.92rem;
   line-height: 1.5;
   color: var(--text-mid);
-  margin-bottom: 1rem;
+  margin-bottom: 0.75rem;
 }
 
 /* 2. The named skill/agent and what it does — secondary detail, smaller. */
@@ -277,6 +288,9 @@ a {
   }
   .skill-hero__title {
     font-size: 1.7rem;
+  }
+  .skill-hero__name {
+    font-size: 1.4rem;
   }
 }
 
