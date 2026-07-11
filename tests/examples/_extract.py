@@ -153,17 +153,20 @@ def all_skills() -> list[Skill]:
     skills: list[Skill] = []
     # The library is category-first: each <category>/skills.json lists skills
     # that carry their own `region` field, with `file` the root-relative
-    # "<category>/<skill>.md". rel_path keeps the historical
-    # "<region>/<category>/<skill>.md" shape (schema maps are keyed by it).
+    # "<category>/skills/<skill>.md". rel_path keeps the historical
+    # "<region>/<category>/<skill>.md" shape (schema maps are keyed by it), so
+    # the intermediate "skills/" path segment is dropped when composing it.
     for manifest in sorted(ROOT.glob("*/skills.json")):
         data = json.loads(manifest.read_text(encoding="utf-8"))
         for s in data["skills"]:
+            parts = s["file"].split("/")          # ["<category>", "skills", "<skill>.md"]
+            hist = f"{parts[0]}/{parts[-1]}"       # "<category>/<skill>.md"
             skills.append(
                 Skill(
                     region=s["region"],
                     uuid=s["uuid"],
                     name=s["name"],
-                    rel_path=f"{s['region']}/{s['file']}",
+                    rel_path=f"{s['region']}/{hist}",
                     abs_path=ROOT / s["file"],
                 )
             )
