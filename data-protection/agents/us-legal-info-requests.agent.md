@@ -30,7 +30,7 @@ Collect the source data for the United States Information Requests & Disclosure 
 Filing and managing federal FOIA requests — agency identification, request drafting, fee waivers, exemptions, appeals, and litigation under 5 U.S.C. § 552
 
 
-[View skill details →](/skills/foia/foia-request-guide.html)
+[View skill details →](/ai-artifacts/foia/foia-request-guide.html)
 
 > **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
 
@@ -45,7 +45,7 @@ Filing and managing federal FOIA requests — agency identification, request dra
 Convert consumer privacy requests into a multi-state rights-request log — request type (access/delete/correct/opt-out/appeal), governing statute and deadline, verification, exemptions and response, and a worked example
 
 
-[View skill details →](/skills/data-protection/build-consumer-rights-request-log.html)
+[View skill details →](/ai-artifacts/data-protection/build-consumer-rights-request-log.html)
 
 > **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
 
@@ -60,7 +60,7 @@ Convert consumer privacy requests into a multi-state rights-request log — requ
 Convert a regulator's information requests into a response tracker — request item, owner, due date, status, responsive documents, objections and production reference, and a worked example
 
 
-[View skill details →](/skills/legal-disputes/build-rfi-response-tracker.html)
+[View skill details →](/ai-artifacts/legal-disputes/build-rfi-response-tracker.html)
 
 > **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
 
@@ -75,7 +75,7 @@ Convert a regulator's information requests into a response tracker — request i
 Convert a subpoena's document categories into a response index — category, scope/objection, search performed, responsive set, privilege withholds and production reference, and a worked example
 
 
-[View skill details →](/skills/legal-disputes/build-subpoena-response-index.html)
+[View skill details →](/ai-artifacts/legal-disputes/build-subpoena-response-index.html)
 
 > **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
 

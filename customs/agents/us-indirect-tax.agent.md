@@ -30,7 +30,7 @@ Collect the source data for the United States Indirect Tax & E-Invoicing cycle (
 Convert export shipment documents into the Electronic Export Information dataset for ACE AESDirect — parties, Schedule B lines, recomputed values and license codes — filed pre-departure for the ITN
 
 
-[View skill details →](/skills/customs/build-aes-eei-filing.html)
+[View skill details →](/ai-artifacts/customs/build-aes-eei-filing.html)
 
 > **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
 
@@ -45,7 +45,7 @@ Convert export shipment documents into the Electronic Export Information dataset
 Convert import invoice and arrival data into the CBP Form 7501 entry-summary dataset — HTS lines, entered values, and recomputed duty, MPF and HMF — organized by 7501 blocks for ABI filing
 
 
-[View skill details →](/skills/customs/build-cbp-entry-summary-7501.html)
+[View skill details →](/ai-artifacts/customs/build-cbp-entry-summary-7501.html)
 
 > **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
 
@@ -60,7 +60,7 @@ Convert import invoice and arrival data into the CBP Form 7501 entry-summary dat
 Convert booking and supplier data into the ISF-10 dataset keyed to the lowest bill of lading — all ten elements plus the recomputed 24-hours-before-lading deadline
 
 
-[View skill details →](/skills/customs/build-isf-10-2.html)
+[View skill details →](/ai-artifacts/customs/build-isf-10-2.html)
 
 > **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
 
@@ -75,7 +75,7 @@ Convert booking and supplier data into the ISF-10 dataset keyed to the lowest bi
 Convert sales data into a state sales/use tax return dataset (JSON) — economic-nexus determination, taxability, district/local rate stacking, marketplace-facilitator deductions, multi-jurisdiction tax, and self-assessed use tax
 
 
-[View skill details →](/skills/sales-tax/build-state-sales-tax-return.html)
+[View skill details →](/ai-artifacts/sales-tax/build-state-sales-tax-return.html)
 
 > **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
 

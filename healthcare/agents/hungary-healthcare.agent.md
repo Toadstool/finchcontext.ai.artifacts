@@ -30,7 +30,7 @@ Collect the source data for the Hungary Healthcare Data Exchange cycle (PDFs, CS
 Alakítsa át az orvosi gyógyszerrendelést EESZT (Elektronikus Egészségügyi Szolgáltatási Tér) eRecept / eVény felírási eseménnyé — a felíró orvos (pecsétszám) és intézmény, a beteg TAJ szerinti azonosítása, a rendelt készítmény (pl. TTT-kód), adagolás és támogatási jogcím, valamint a kiváltáskor használt EESZT eseményazonosító, a módosítás/visszavonás kezelésével és az érzékeny egészségügyi adatok védelmi szabályaival, kidolgozott példával
 
 
-[View skill details →](/skills/healthcare/build-eeszt-erecept-record.html)
+[View skill details →](/ai-artifacts/healthcare/build-eeszt-erecept-record.html)
 
 > **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
 
@@ -45,7 +45,7 @@ Alakítsa át az orvosi gyógyszerrendelést EESZT (Elektronikus Egészségügyi
 Alakítsa át a klinikai ellátási eseményt (vizsgálat, ellátás, felvétel, elbocsátás, dokumentum) EESZT-be jelentendő egészségügyi eseménnyé — a szolgáltató és szolgáltatási pont, a beteg TAJ szerinti azonosítása, az esemény típusa és időpontja, a BNO diagnózis- és beavatkozáskódok, a kezelőorvos (pecsétszám) és a csatolt egészségügyi dokumentumok (pl. zárójelentés), az önrendelkezési / hozzáférési és adatvédelmi szabályok betartásával, kidolgozott példával
 
 
-[View skill details →](/skills/healthcare/build-eeszt-event-record.html)
+[View skill details →](/ai-artifacts/healthcare/build-eeszt-event-record.html)
 
 > **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
 
@@ -60,7 +60,7 @@ Alakítsa át a klinikai ellátási eseményt (vizsgálat, ellátás, felvétel,
 Alakítsa át a gyógyszerkiadási vagy ellátási adatokat NEAK (Nemzeti Egészségbiztosítási Alapkezelő) támogatási / finanszírozási elszámolássá — a patika/szolgáltató NEAK-kódja és finanszírozási szerződése, tételenként a termék-/szolgáltatáskód (TTT / OENO), az EESZT kiadási hivatkozás, a támogatási jogcím, a térítési díj és az igényelt TB-támogatás (bruttó − térítési díj), időszaki összesítéssel és helyesbítéssel; a riportformátum portál- és verziófüggő (használat előtt egyeztetendő), kidolgozott példával
 
 
-[View skill details →](/skills/healthcare/build-neak-reimbursement-claim.html)
+[View skill details →](/ai-artifacts/healthcare/build-neak-reimbursement-claim.html)
 
 > **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
 

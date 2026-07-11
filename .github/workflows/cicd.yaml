@@ -74,10 +74,11 @@ jobs:
           username: ${{ secrets.FTP_USERNAME }}
           password: ${{ secrets.FTP_PASSWORD }}
           local-dir: ./dist/
-          # The skills site is served at https://finchcontext.com/skills (BASE in
-          # build.mjs). Since finchcontext.com's document root moved to the
-          # /public_html/finchcontext/ subfolder, /skills now resolves there too
-          # (was /public_html/skills/ when the site sat at the account root). The
-          # public URL is unchanged — only the on-disk path moves with the domain.
+          # The library is served at https://finchcontext.com/ai-artifacts (BASE in
+          # build.mjs), under finchcontext.com's document root at
+          # /public_html/finchcontext/. It previously lived at /skills; the public
+          # URL path was renamed to /ai-artifacts, so the on-disk subfolder moves
+          # with it. The web app protects this subfolder name in its clean-redeploy
+          # workflow — keep the two in sync.
           # See Toadstool/infrastructure docs/migrations/2026-06-finchcontext-to-subfolder.md
-          server-dir: /public_html/finchcontext/skills/
+          server-dir: /public_html/finchcontext/ai-artifacts/

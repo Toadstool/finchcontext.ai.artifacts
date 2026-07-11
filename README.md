@@ -43,7 +43,7 @@ live together in one folder.
     <region>-<process>.agent.md     ← human-readable rendering of the agent (generated)
 ```
 
-- **Category** folders group related skills (e.g. `ksef`, `employment-tax`, `healthcare-edi`, `vat`). They are the library's primary axis and the URL segment for the published pages (`/skills/<category>/<skill>.html`).
+- **Category** folders group related skills (e.g. `ksef`, `employment-tax`, `healthcare-edi`, `vat`). They are the library's primary axis and the URL segment for the published pages (`/ai-artifacts/<category>/<skill>.html`).
 - **Region** is a `region` field on every skill (and agent), whose valid values match the keys in `REGION_NAMES` in `build.mjs` (e.g. `us`, `poland`, `uk`). It drives page labels, the web app's markets, and agent grouping — but is never a path segment.
 - **Skill file names** use lowercase kebab-case and describe the action: `generate-ksef-fa2-xml.md`, `build-941-mef-xml.md`. A skill's `file` in the manifest is the root-relative `<category>/<skill-name>.md`. Where the same file name would collide across regions, the region slug is appended (`build-ledes-1998b-billing-canada.md`).
 - **Agents** are not hand-authored — each category's `agents/` tree and `agents.json` are generated from the skills by `build-agents.mjs` (see [Agents](#agents)). An agent is homed under its **primary category** (the first, in sorted order, of the categories its skills touch) and named `<region>-<process>`. The repo-root `AGENTS.md` indexes them all.
@@ -428,16 +428,16 @@ The user gets a production-ready output, not a draft. The output must be directl
 
 ## Build pipeline
 
-The `build.mjs` script generates the static `/skills/` website from the skill files:
+The `build.mjs` script generates the static `/ai-artifacts/` website from the skill files:
 
 1. Reads every category directory that contains a `skills.json`.
 2. For each skill, parses the `.md` file and renders HTML with `marked`.
 3. Embeds the raw markdown as a JavaScript string (`window.__SKILL_SOURCE__`) so the page's **Copy Skill**, **Run in Claude**, and **Run in ChatGPT** buttons work without a server.
 4. Extracts the H1 (for `HowTo` schema), H2 steps (for `HowToStep` schema), and the `description` from `skills.json` (for `TechArticle` schema).
 5. Emits `dist/<category>/<skill-name>.html`, `dist/<category>/index.html`, `dist/index.html`, `dist/sitemap.xml`, `dist/llms.txt`, and a single combined `dist/catalog.json` — every skill and agent (each tagged with its `region`), lean-fielded and minified — which the web app fetches once.
-6. Emits `dist/.htaccess` with **301 redirects from the old region-first URLs** (`/skills/<region>/<category>/<skill>.html`) to the new category-first ones, so existing links and search results keep resolving.
+6. Emits `dist/.htaccess` with **301 redirects from the old region-first URLs** (`/ai-artifacts/<region>/<category>/<skill>.html`) to the new category-first ones, so existing links and search results keep resolving.
 
-The static HTML pages are the canonical public URLs for each skill (`https://finchcontext.com/skills/<category>/<skill-name>.html`). The raw `.md` files are also served at `/skills/<category>/<file>` and fetched at runtime by the web app.
+The static HTML pages are the canonical public URLs for each skill (`https://finchcontext.com/ai-artifacts/<category>/<skill-name>.html`). The raw `.md` files are also served at `/ai-artifacts/<category>/<file>` and fetched at runtime by the web app.
 
 ---
 
@@ -451,7 +451,7 @@ The web app (`finchcontext.web`) fetches `skills.json` at runtime and renders sk
 
 The skill's raw markdown is what gets copied or URL-encoded. The user's source data is added by the user after the skill opens in the AI assistant.
 
-The web app fetches a single combined catalogue once — `/skills/catalog.json` (every skill and agent, each tagged with its `region`) — and filters it client-side by category (and, optionally, by region). The home page, category pages, the Agent Designer (`/agent-design`) and the Agents gallery (`/agents`) all share that one fetch.
+The web app fetches a single combined catalogue once — `/ai-artifacts/catalog.json` (every skill and agent, each tagged with its `region`) — and filters it client-side by category (and, optionally, by region). The home page, category pages, the Agent Designer (`/agent-design`) and the Agents gallery (`/agents`) all share that one fetch.
 
 ---
 

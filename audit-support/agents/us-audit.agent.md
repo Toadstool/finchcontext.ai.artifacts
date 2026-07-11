@@ -30,7 +30,7 @@ Collect the source data for the United States Audit & Assurance cycle (PDFs, CSV
 Convert a general-ledger journal export into a risk-scored journal-entry testing plan (CSV + JSON) — every entry scored against fraud-risk characteristics (manual, period-end, round, after-hours, seldom-used accounts, unusual pairings, backdating) with a transparent score, the selected entries and the rationale; AU-C 240 / ISA 240 aligned with a worked example
 
 
-[View skill details →](/skills/audit-support/build-journal-entry-testing-plan.html)
+[View skill details →](/ai-artifacts/audit-support/build-journal-entry-testing-plan.html)
 
 > **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
 
@@ -45,7 +45,7 @@ Convert a general-ledger journal export into a risk-scored journal-entry testing
 Convert single-audit results into the fac.gov SF-SAC dataset — SEFA award rows with clusters and major-program checks, findings keyed to awards, and totals recomputed from the SEFA
 
 
-[View skill details →](/skills/audit-support/build-sf-sac-single-audit.html)
+[View skill details →](/ai-artifacts/audit-support/build-sf-sac-single-audit.html)
 
 > **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
 
@@ -60,7 +60,7 @@ Convert single-audit results into the fac.gov SF-SAC dataset — SEFA award rows
 Convert process narratives, risks and control descriptions into a SOX 404 risk-control matrix (CSV + JSON) — each control mapped to assertions and risks, with key/non-key, preventive/detective, manual/automated, frequency, COSO component and the planned test of design and operating-effectiveness sample size; COSO 2013 aligned with a worked example
 
 
-[View skill details →](/skills/audit-support/build-sox-icfr-control-matrix.html)
+[View skill details →](/ai-artifacts/audit-support/build-sox-icfr-control-matrix.html)
 
 > **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
 
@@ -75,7 +75,7 @@ Convert process narratives, risks and control descriptions into a SOX 404 risk-c
 Convert an IRS Form 4564 IDR and a document set into a structured response index (CSV + JSON) — each numbered IDR item mapped to responsive documents, Bates ranges, privilege/withheld status and page counts, plus a privilege log and a transmittal summary; LB&I / IRM 4.46 aligned with a worked example
 
 
-[View skill details →](/skills/tax-audit/build-irs-idr-response-index.html)
+[View skill details →](/ai-artifacts/tax-audit/build-irs-idr-response-index.html)
 
 > **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
 

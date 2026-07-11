@@ -2,8 +2,8 @@
 // (Vitest globalSetup), so these tests assert against the already-generated
 // dist/: the emitted artifacts, the per-page SEO/JSON-LD payload, and the
 // llms.txt map. The library is category-first: a skill's page lives at
-// /skills/<category>/<skill>.html (region is metadata), an agent's at
-// /skills/<primary-category>/agents/<region>-<process>.html.
+// /ai-artifacts/<category>/<skill>.html (region is metadata), an agent's at
+// /ai-artifacts/<primary-category>/agents/<region>-<process>.html.
 import { describe, it, expect, beforeAll } from "vitest";
 import { existsSync, readFileSync } from "node:fs";
 import { join } from "node:path";
@@ -11,9 +11,9 @@ import { ROOT, allSkills, allAgents, categoryDirs } from "../lib/skills.mjs";
 
 const out = join(ROOT, "dist");
 
-// Must mirror build.mjs (SITE + "/skills"). Used to assert canonical URLs.
+// Must mirror build.mjs (SITE + "/ai-artifacts"). Used to assert canonical URLs.
 const SITE = "https://finchcontext.com";
-const BASE = `${SITE}/skills`;
+const BASE = `${SITE}/ai-artifacts`;
 
 // The root-relative HTML path for a skill (its `file` with .md → .html).
 const htmlOf = (s) => s.file.replace(/\.md$/, ".html");
@@ -82,20 +82,20 @@ describe("static site build", () => {
     // Real files/directories are served as-is…
     expect(htaccess).toMatch(/RewriteCond\s+%\{REQUEST_FILENAME\}\s+-f/);
     expect(htaccess).toMatch(/RewriteCond\s+%\{REQUEST_FILENAME\}\s+-d/);
-    // …and everything else is redirected to the /skills/ home.
-    expect(htaccess).toMatch(/RewriteRule\s+\^\s+\/skills\/\s+\[R=302,L\]/);
-    expect(htaccess).toMatch(/ErrorDocument\s+404\s+\/skills\/index\.html/);
+    // …and everything else is redirected to the /ai-artifacts/ home.
+    expect(htaccess).toMatch(/RewriteRule\s+\^\s+\/ai-artifacts\/\s+\[R=302,L\]/);
+    expect(htaccess).toMatch(/ErrorDocument\s+404\s+\/ai-artifacts\/index\.html/);
   });
 
   it("injects the region→category 301 redirects for old region-first URLs", () => {
     const htaccess = readFileSync(join(out, ".htaccess"), "utf8");
     // The generic region-strip rule (drops the leading region segment), and the
     // region alternation includes a known region.
-    expect(htaccess).toContain("/(.+\\.html)$ /skills/$2 [R=301,L]");
+    expect(htaccess).toContain("/(.+\\.html)$ /ai-artifacts/$2 [R=301,L]");
     expect(htaccess).toMatch(/RewriteRule \^\(argentina\|[a-z|-]*us\)/);
     // One explicit rule per agent (its new path can't be derived by stripping).
     for (const a of allAgents()) {
-      const rule = `RewriteRule ^${a.region}/agents/${a.process}\\.html$ /skills/${a.htmlPath} [R=301,L]`;
+      const rule = `RewriteRule ^${a.region}/agents/${a.process}\\.html$ /ai-artifacts/${a.htmlPath} [R=301,L]`;
       expect(htaccess, `${a.region}/${a.process}`).toContain(rule);
     }
   });
@@ -317,7 +317,7 @@ describe("per-page SEO payload", () => {
 
   it("labels the section breadcrumb per page type: 'Skills' on skills, 'Agents' on agents", () => {
     const offenders = [];
-    // Skill pages point the section crumb at the /skills library home.
+    // Skill pages point the section crumb at the /ai-artifacts library home.
     for (const s of allSkills()) {
       const html = readFileSync(pageFor(s), "utf8");
       if (!html.includes(`<a href="${BASE}/">Skills</a>`))
@@ -463,7 +463,7 @@ describe("category hub links & breadcrumb structured data", () => {
     for (const s of allSkills()) {
       const html = readFileSync(pageFor(s), "utf8");
       // The library's own category page — where this skill's siblings live — is
-      // always generated at /skills/<category>/, so every skill page must offer
+      // always generated at /ai-artifacts/<category>/, so every skill page must offer
       // a "back to category" step to it.
       const catPage = `${BASE}/${s.category}/`;
       // Visible breadcrumb crumb links to the category page…
@@ -487,7 +487,7 @@ describe("category hub links & breadcrumb structured data", () => {
       // The hub is the SoftwareApplication's isPartOf.url — the clean, root-level
       // SPA category page URL (/<slug>), e.g. https://finchcontext.com/vat. This
       // is an SEO "collection this belongs to" signal, separate from the
-      // breadcrumb's parent (the library's own /skills/<category>/ page).
+      // breadcrumb's parent (the library's own /ai-artifacts/<category>/ page).
       const app = nodeOf(html, "SoftwareApplication");
       const hub = app?.isPartOf?.url;
       if (!hub) continue; // unmapped folder slug → no hub, nothing to assert

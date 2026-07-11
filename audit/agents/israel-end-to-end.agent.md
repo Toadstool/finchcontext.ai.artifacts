@@ -30,7 +30,7 @@ Collect the source data for the Israel End-to-End Compliance cycle (PDFs, CSVs, 
 Convert accounting records into the Israel Tax Authority uniform-structure export (מבנה אחיד 1.31) — BKMVDATA records plus the INI index — produced on demand for a tax audit
 
 
-[View skill details →](/skills/audit/build-uniform-format-file.html)
+[View skill details →](/ai-artifacts/audit/build-uniform-format-file.html)
 
 > **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
 
@@ -45,7 +45,7 @@ Convert accounting records into the Israel Tax Authority uniform-structure expor
 Convert monthly payroll into the Israeli Form 102 employer report — income tax withheld net of credit points and Bituach Leumi/health across the reduced and full bands, feeding the annual Form 126
 
 
-[View skill details →](/skills/payroll/build-form-102-employer-report.html)
+[View skill details →](/ai-artifacts/payroll/build-form-102-employer-report.html)
 
 > **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
 
@@ -60,7 +60,7 @@ Convert monthly payroll into the Israeli Form 102 employer report — income tax
 Convert a year's payroll into the Israeli Form 126 annual withholding reconciliation — per-employee income tax, National Insurance and health tax — reconciled to the monthly Form 102
 
 
-[View skill details →](/skills/payroll/build-form-126.html)
+[View skill details →](/ai-artifacts/payroll/build-form-126.html)
 
 > **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
 
@@ -75,7 +75,7 @@ Convert a year's payroll into the Israeli Form 126 annual withholding reconcilia
 Convert a Israel taxpayer's income and asset profile into a prioritized tax-optimization plan (JSON) — legal levers with their statutory basis, estimated saving, eligibility and deadline.
 
 
-[View skill details →](/skills/tax-optimization/build-israel-tax-optimization-plan.html)
+[View skill details →](/ai-artifacts/tax-optimization/build-israel-tax-optimization-plan.html)
 
 > **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
 
@@ -90,7 +90,7 @@ Convert a Israel taxpayer's income and asset profile into a prioritized tax-opti
 Convert a VAT ledger into the Israeli periodic VAT return totals and the PCN874 detailed transaction file for Shaam — output tax, equipment vs other input tax, net VAT, and PCN874 control reconciliation at the period's rate
 
 
-[View skill details →](/skills/vat/build-vat-return-pcn874.html)
+[View skill details →](/ai-artifacts/vat/build-vat-return-pcn874.html)
 
 > **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
 

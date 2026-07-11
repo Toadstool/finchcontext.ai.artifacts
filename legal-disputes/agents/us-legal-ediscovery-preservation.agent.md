@@ -30,7 +30,7 @@ Collect the source data for the United States Legal E-Discovery — Preservation
 Convert matter trigger facts and a custodian roster into a court-defensible litigation hold notice — scope (data types, date range, topics), affirmative preservation duties, modern/BYOD sources, central IT/system holds, acknowledgment tracking and reminders, meeting the FRCP 37(e) spoliation-avoidance standard
 
 
-[View skill details →](/skills/legal-ediscovery/generate-legal-hold-notice.html)
+[View skill details →](/ai-artifacts/legal-ediscovery/generate-legal-hold-notice.html)
 
 > **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
 
@@ -45,7 +45,7 @@ Convert matter trigger facts and a custodian roster into a court-defensible liti
 Convert a custodian list and matter data into a structured litigation-hold record (Microsoft Purview eDiscovery hold JSON or EDRM custodian XML) with delivery-confirmation and acknowledgment audit trail for ingestion by hold-management platforms; the platform-interchange variant of the court-defensible prose notice (see generate-legal-hold-notice). Medium confidence.
 
 
-[View skill details →](/skills/legal-ediscovery/build-legal-hold-notice-schema.html)
+[View skill details →](/ai-artifacts/legal-ediscovery/build-legal-hold-notice-schema.html)
 
 > **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
 
@@ -60,7 +60,7 @@ Convert a custodian list and matter data into a structured litigation-hold recor
 Convert legal-hold system data into a custodian compliance and escalation report — acknowledgment aging, overdue and escalation queues, system-hold-vs-acknowledgment tracking, departed-employee at-risk flags, and a timestamped audit trail supporting an FRCP 37(e) reasonable-steps showing, with a worked example
 
 
-[View skill details →](/skills/legal-ediscovery/build-hold-compliance-report.html)
+[View skill details →](/ai-artifacts/legal-ediscovery/build-hold-compliance-report.html)
 
 > **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
 
@@ -75,7 +75,7 @@ Convert legal-hold system data into a custodian compliance and escalation report
 Convert custodian-interview responses into a structured ESI source inventory (custodian × data-source × data-type × volume × retention × accessibility × priority) for the FRCP 26(f) meet-and-confer, collection scoping, and preservation certification — including not-reasonably-accessible flags and a worked example
 
 
-[View skill details →](/skills/legal-ediscovery/build-custodian-esi-source-map.html)
+[View skill details →](/ai-artifacts/legal-ediscovery/build-custodian-esi-source-map.html)
 
 > **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
 
@@ -90,7 +90,7 @@ Convert custodian-interview responses into a structured ESI source inventory (cu
 Convert a case data-source inventory and agreed parameters into an FRCP Rule 26(f) ESI protocol — scope, preservation, sources/custodians (incl. not-reasonably-accessible), search methodology and validation (terms/TAR), de-duplication, form of production with metadata field list, FRE 502(d) clawback and privilege-log format, phasing, cost, and dispute resolution, with a worked example
 
 
-[View skill details →](/skills/legal-ediscovery/build-frcp-26f-esi-protocol.html)
+[View skill details →](/ai-artifacts/legal-ediscovery/build-frcp-26f-esi-protocol.html)
 
 > **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
 
@@ -105,7 +105,7 @@ Convert a case data-source inventory and agreed parameters into an FRCP Rule 26(
 Convert collection statistics into an Early Data Assessment report — volume by custodian/source/date-range/file-type, de-dup/NIST/keyword cull funnel, projected review population and cost model, and a worked example
 
 
-[View skill details →](/skills/legal-disputes/build-early-data-assessment-report.html)
+[View skill details →](/ai-artifacts/legal-disputes/build-early-data-assessment-report.html)
 
 > **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
 

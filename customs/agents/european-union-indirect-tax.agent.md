@@ -30,7 +30,7 @@ Collect the source data for the European Union Indirect Tax & E-Invoicing cycle 
 Convert data on imports of CBAM-covered goods (steel, aluminium, cement, fertilisers, hydrogen, electricity) and their embedded direct/indirect emissions into the CBAM quarterly report XML uploaded to the Transitional Registry — CN code, country of origin, quantity, installation, emissions and carbon price — under Regulation (EU) 2023/956
 
 
-[View skill details →](/skills/customs/build-cbam-quarterly-report-xml.html)
+[View skill details →](/ai-artifacts/customs/build-cbam-quarterly-report-xml.html)
 
 > **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
 
@@ -45,7 +45,7 @@ Convert data on imports of CBAM-covered goods (steel, aluminium, cement, fertili
 Convert supply-chain and plot-geolocation data into the EUDR Due Diligence Statement payload for the EU Information System (TRACES) — Annex I HS scoping, GeoJSON points/polygons, and upstream DDS references
 
 
-[View skill details →](/skills/customs/build-eudr-dds.html)
+[View skill details →](/ai-artifacts/customs/build-eudr-dds.html)
 
 > **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
 
@@ -60,7 +60,7 @@ Convert supply-chain and plot-geolocation data into the EUDR Due Diligence State
 Convert ordinary invoice data into an EN 16931-compliant UBL 2.1 Invoice in the Peppol BIS Billing 3.0 profile — CustomizationID/ProfileID, seller/buyer Peppol endpoints, per-category VAT breakdown and document totals — the EU core invoice standard (Directive 2014/55/EU) routed over the Peppol network and basis for ViDA digital reporting
 
 
-[View skill details →](/skills/einvoicing/build-en16931-peppol-bis-invoice-xml.html)
+[View skill details →](/ai-artifacts/einvoicing/build-en16931-peppol-bis-invoice-xml.html)
 
 > **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
 
@@ -75,7 +75,7 @@ Convert ordinary invoice data into an EN 16931-compliant UBL 2.1 Invoice in the 
 Convert marketplace/order exports for imported low-value consignments into the monthly IOSS VAT return — per-Member-State rates, ECB month-end FX, and prior-period correction deltas
 
 
-[View skill details →](/skills/vat/build-vat-ioss-return-xml.html)
+[View skill details →](/ai-artifacts/vat/build-vat-ioss-return-xml.html)
 
 > **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
 
@@ -90,7 +90,7 @@ Convert marketplace/order exports for imported low-value consignments into the m
 Convert intra-EU B2C distance sales of goods and services into the VAT One Stop Shop (Union scheme) quarterly return — VAT due per Member State of consumption and per rate type in EUR, with prior-period corrections — filed through the Member State of Identification under the EU VAT e-commerce package
 
 
-[View skill details →](/skills/vat/build-vat-oss-union-return-xml.html)
+[View skill details →](/ai-artifacts/vat/build-vat-oss-union-return-xml.html)
 
 > **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
 

@@ -4,7 +4,7 @@ import { createHash } from "node:crypto";
 import { marked } from "marked";
 
 const SITE = "https://finchcontext.com";
-const BASE = `${SITE}/skills`;
+const BASE = `${SITE}/ai-artifacts`;
 const OUT = "dist";
 const TODAY = new Date().toISOString().slice(0, 10);
 
@@ -500,7 +500,7 @@ function pageTemplate({ title, description, keywords, canonical, region, regionN
   // Breadcrumb trail (mirrors the visible nav) → BreadcrumbList, so search
   // engines get the page's place in the hierarchy, including its category and
   // the skill/agent name as the final crumb. The category crumb links back to
-  // this library's own category page (/skills/<category>/) — the page that
+  // this library's own category page (/ai-artifacts/<category>/) — the page that
   // lists the skill's siblings — which is always generated, so every skill page
   // has a working "back to category" step. (The SPA marketing hub, /<slug>, is
   // still exposed separately as the SoftwareApplication's isPartOf collection.)
@@ -791,8 +791,8 @@ function categoryLabelForSlug(slug) {
   return prettySlug(slug);
 }
 
-// The old region-first URLs (/skills/<region>/…) are gone. Generate .htaccess
-// 301s so existing links and search results keep resolving to the new
+// The old region-first URLs (/ai-artifacts/<region>/…) are gone. Generate
+// .htaccess 301s so existing links and search results keep resolving to the new
 // category-first pages. Agents need explicit rules (their new path can't be
 // derived by stripping a segment); every other region-first skill URL just
 // drops its leading region segment.
@@ -800,17 +800,17 @@ function htaccessRedirects(agents) {
   const regionAlt = Object.keys(REGION_NAMES).sort().join("|");
   const L = [];
   L.push("  # ── Category-first migration redirects ─────────────────────────────────");
-  L.push("  # The library moved from region-first (/skills/<region>/<category>/<skill>.html)");
-  L.push("  # to category-first (/skills/<category>/<skill>.html); region is metadata now.");
+  L.push("  # The library moved from region-first (/ai-artifacts/<region>/<category>/<skill>.html)");
+  L.push("  # to category-first (/ai-artifacts/<category>/<skill>.html); region is metadata now.");
   L.push("  # Agents moved to <primary-category>/agents/<region>-<process>.html, so redirect");
   L.push("  # each old per-region agent URL explicitly first.");
   for (const a of agents) {
-    L.push(`  RewriteRule ^${a.region}/agents/${a.process}\\.html$ /skills/${a.htmlPath} [R=301,L]`);
+    L.push(`  RewriteRule ^${a.region}/agents/${a.process}\\.html$ /ai-artifacts/${a.htmlPath} [R=301,L]`);
   }
   L.push("  # Every other old region-first skill URL: drop the leading region segment.");
-  L.push(`  RewriteRule ^(${regionAlt})/(.+\\.html)$ /skills/$2 [R=301,L]`);
+  L.push(`  RewriteRule ^(${regionAlt})/(.+\\.html)$ /ai-artifacts/$2 [R=301,L]`);
   L.push("  # Old region landing pages now resolve to the library home.");
-  L.push(`  RewriteRule ^(${regionAlt})/?$ /skills/ [R=301,L]`);
+  L.push(`  RewriteRule ^(${regionAlt})/?$ /ai-artifacts/ [R=301,L]`);
   return L.join("\n");
 }
 

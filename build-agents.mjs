@@ -200,7 +200,7 @@ function buildAgent(region, proc, skills) {
       region,
       // Relative path of the skill's source markdown (from skills.json). The web
       // app and the doc builders turn this into the skill's dedicated page URL
-      // (/skills/<region>/<file>.html) so every skill step deep-links to detail.
+      // (/ai-artifacts/<category>/<file>.html) so every skill step deep-links to detail.
       skillFile: s.file,
       description: s.description,
     });
@@ -243,10 +243,11 @@ function buildAgent(region, proc, skills) {
 // Root-relative URL of a skill's dedicated, statically-rendered page — mirrors
 // htmlPathFor() in build.mjs (skills.json `file` with .md → .html). The library
 // is category-first (region is metadata, not a path segment), so the page lives
-// at /skills/<category>/<skill>.html. Kept as an absolute /skills/ path so the
-// link resolves both from the agent's static page and the in-app detail view.
+// at /ai-artifacts/<category>/<skill>.html. Kept as an absolute /ai-artifacts/
+// path so the link resolves both from the agent's static page and the in-app
+// detail view.
 function skillPageHref(skillFile) {
-  return `/skills/${skillFile.replace(/\.md$/, ".html")}`;
+  return `/ai-artifacts/${skillFile.replace(/\.md$/, ".html")}`;
 }
 
 // Short, human-readable workflow: skill steps carry a one-line description plus a

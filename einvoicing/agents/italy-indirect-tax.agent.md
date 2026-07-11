@@ -30,7 +30,7 @@ Collect the source data for the Italy Indirect Tax & E-Invoicing cycle (PDFs, CS
 Convert estero (cross-border) purchases/sales with non-established counterparties into a FatturaPA XML using TipoDocumento TD17/TD18/TD19 (integrazione/autofattura) transmitted through the SdI — the reverse-charge reporting obligation that replaced the esterometro, with the correct Natura and esigibilità handling
 
 
-[View skill details →](/skills/einvoicing/generate-cross-border-td-sdi-xml.html)
+[View skill details →](/ai-artifacts/einvoicing/generate-cross-border-td-sdi-xml.html)
 
 > **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
 
@@ -45,7 +45,7 @@ Convert estero (cross-border) purchases/sales with non-established counterpartie
 Convert ordinary invoice data into the FatturaPA FatturaElettronica XML (tracciato 1.2.x) transmitted through the Sistema di Interscambio (SdI) for B2B/B2C (FPR12) and B2G (FPA12) — CedentePrestatore/CessionarioCommittente, CodiceDestinatario or PEC, DettaglioLinee, DatiRiepilogo with aliquota IVA and Natura codes, TipoDocumento TD01
 
 
-[View skill details →](/skills/einvoicing/generate-fatturapa-xml.html)
+[View skill details →](/ai-artifacts/einvoicing/generate-fatturapa-xml.html)
 
 > **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
 
@@ -60,7 +60,7 @@ Convert ordinary invoice data into the FatturaPA FatturaElettronica XML (traccia
 Convert intra-EU movements of goods and services into the elenchi riepilogativi INTRASTAT (modelli INTRA-1 for cessioni/services rendered, INTRA-2 for acquisti/services received) submitted telematically to the Agenzia delle Dogane e dei Monopoli for fiscal and statistical reporting
 
 
-[View skill details →](/skills/vat/build-intrastat-elenchi.html)
+[View skill details →](/ai-artifacts/vat/build-intrastat-elenchi.html)
 
 > **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
 
@@ -75,7 +75,7 @@ Convert intra-EU movements of goods and services into the elenchi riepilogativi 
 Convert a period's VAT settlement figures into the Comunicazione delle Liquidazioni Periodiche IVA (LIPE) XML per the Agenzia delle Entrate IVP tracciato, transmitted telematically to report each periodic liquidazione (IVA a debito / a credito) by quarter
 
 
-[View skill details →](/skills/vat/build-lipe-comunicazione-liquidazioni-iva-xml.html)
+[View skill details →](/ai-artifacts/vat/build-lipe-comunicazione-liquidazioni-iva-xml.html)
 
 > **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
 

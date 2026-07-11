@@ -30,7 +30,7 @@ Collect the source data for the India Corporate Tax & Statutory Reporting cycle 
 Convert annual accounts into the MCA AOC-4 XBRL instance (C&I or Ind-AS taxonomy) for the Indian Registrar of Companies — balance sheet/P&L/notes tagging, CIN context, balance-sheet reconciliation, MCA21 validation, and a worked example
 
 
-[View skill details →](/skills/financial-statements/build-mca-aoc4-xbrl.html)
+[View skill details →](/ai-artifacts/financial-statements/build-mca-aoc4-xbrl.html)
 
 > **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
 
@@ -45,7 +45,7 @@ Convert annual accounts into the MCA AOC-4 XBRL instance (C&I or Ind-AS taxonomy
 Convert annual payroll and investment-proof data into Form 16 Part B figures (JSON) — gross salary 17(1)/(2)/(3), section 10 exemptions, Chapter VI-A deductions, old vs new regime tax, and TDS reconciliation with Form 24Q
 
 
-[View skill details →](/skills/tax/build-form16.html)
+[View skill details →](/ai-artifacts/tax/build-form16.html)
 
 > **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
 
@@ -60,7 +60,7 @@ Convert annual payroll and investment-proof data into Form 16 Part B figures (JS
 Convert a quarter's TDS deduction data into the quarterly TDS return (Form 24Q salaries / 26Q non-salary) prepared in the RPU and validated through the FVU to produce the uploadable .fvu file filed at Protean/TIN — TAN and deductor details, challan (CD) records with BSR code and deposit date, deductee (DD) records with PAN, section codes and TDS, Section 206AA higher rate for missing PAN, challan-to-deductee reconciliation, and a worked example
 
 
-[View skill details →](/skills/tds/build-tds-return-26q-24q-fvu.html)
+[View skill details →](/ai-artifacts/tds/build-tds-return-26q-24q-fvu.html)
 
 > **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
 

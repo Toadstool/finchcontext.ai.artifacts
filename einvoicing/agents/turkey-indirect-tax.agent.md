@@ -30,7 +30,7 @@ Collect the source data for the Türkiye Indirect Tax & E-Invoicing cycle (PDFs,
 Convert a B2C or non-registered-recipient invoice into the Turkish e-Arşiv Fatura XML on the UBL-TR 1.2 EARSIVFATURA profile — ETTN UUID, buyer TCKN/VKN (including the GİB unidentified-consumer convention), delivery channel (ELEKTRONIK/KAGIT), internet-sale fields, per-rate KDV subtotals, and the obligation to include the document in the daily e-Arşiv report sent to GİB rather than route it to the buyer.
 
 
-[View skill details →](/skills/einvoicing/build-e-arsiv-fatura-xml.html)
+[View skill details →](/ai-artifacts/einvoicing/build-e-arsiv-fatura-xml.html)
 
 > **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
 
@@ -45,7 +45,7 @@ Convert a B2C or non-registered-recipient invoice into the Turkish e-Arşiv Fatu
 Convert ordinary B2B invoice data into the Turkish e-Fatura XML in the UBL-TR 1.2 customization of OASIS UBL 2.1 — ETTN UUID, sender/receiver VKN/TCKN with schemeID, TEMELFATURA/TICARIFATURA profiles, KDV per-rate subtotals (20%/10%/1%, TaxTypeCode 0015), tevkifat/istisna handling, monetary totals, and a worked example signed with Mali Mühür and routed through GİB merkez or özel entegratör.
 
 
-[View skill details →](/skills/einvoicing/build-e-fatura-ubl-tr-xml.html)
+[View skill details →](/ai-artifacts/einvoicing/build-e-fatura-ubl-tr-xml.html)
 
 > **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
 
@@ -60,7 +60,7 @@ Convert ordinary B2B invoice data into the Turkish e-Fatura XML in the UBL-TR 1.
 Convert a period's sales and purchase data into the Turkish KDV1 VAT return prepared in the Beyanname Düzenleme Programı (BDP) and filed via e-Beyanname — matrah per rate (20%/10%/1%) with hesaplanan KDV, indirilecek KDV plus önceki dönemden devreden KDV, istisna/ihracat/tevkifat sections, and the ödenecek KDV versus sonraki döneme devreden KDV settlement with a worked example.
 
 
-[View skill details →](/skills/vat/build-kdv-beyannamesi.html)
+[View skill details →](/ai-artifacts/vat/build-kdv-beyannamesi.html)
 
 > **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
 
