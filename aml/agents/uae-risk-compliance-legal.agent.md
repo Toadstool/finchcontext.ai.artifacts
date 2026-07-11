@@ -30,7 +30,7 @@ Collect the source data for the United Arab Emirates Risk, Compliance & Legal cy
 حوّل بيانات حالة الاشتباه إلى بلاغ goAML بصيغة XML — بلاغ معاملة مشبوهة (STR) أو نشاط مشبوه (SAR) — يُقدَّم لوحدة المعلومات المالية (FIU) في مصرف الإمارات المركزي عبر منصة goAML — تحديد نوع البلاغ، وكتلة المعاملات بأطرافها ومبالغها بالدرهم أو كتلة النشاط، وتحديد الأشخاص والحسابات والكيانات بالكامل (الهوية الإماراتية/الجواز)، وصياغة أسباب الاشتباه، وعدم التنبيه، والتحقق من المخطط، مع مثال
 
 
-[View skill details →](/skills/aml/build-goaml-str-xml.html)
+[View skill details →](/ai-artifacts/aml/build-goaml-str-xml.html)
 
 > **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
 
@@ -45,7 +45,7 @@ Collect the source data for the United Arab Emirates Risk, Compliance & Legal cy
 حوّل بيانات الأنشطة ذات الصلة والدخل إلى إخطار وتقرير قواعد الجوهر الاقتصادي (ESR) عبر بوابة وزارة المالية — تفاصيل المرخَّص له والسنة المالية والنشاط ذي الصلة، ودخل النشاط، وأنشطة توليد الدخل الأساسية (CIGAs)، ومؤشرات الجوهر من الموظفين والمقار والنفقات في الإمارات، والإدارة والتوجيه عبر اجتماعات مجلس الإدارة، والإعفاءات، مع مثال ومراعاة المهل والقرار الوزاري رقم 100 لسنة 2020
 
 
-[View skill details →](/skills/esr/file-esr-notification-report.html)
+[View skill details →](/ai-artifacts/esr/file-esr-notification-report.html)
 
 > **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
 
@@ -60,7 +60,7 @@ Collect the source data for the United Arab Emirates Risk, Compliance & Legal cy
 حوّل مجموعة من المستندات إلى فهرس إفصاح للتحكيم في مركز دبي المالي العالمي (DIFC-LCIA) أو مركز دبي للتحكيم الدولي (DIAC) — مستندات بصيغة PDF/A للأرشفة مع ملف CSV للبيانات الوصفية وفق قواعد IBA لأخذ الأدلة لعام 2020 (المادة 3): معرّف المستند والتاريخ والمؤلف والمستلم والوصف الدقيق والصلة والأهمية والحيازة والسيطرة، وسجل الامتياز/السرية (المادة 9)، واللغة والترجمة وقيمة التجزئة، مع مثال
 
 
-[View skill details →](/skills/legal-arbitration/build-difc-diac-disclosure-index.html)
+[View skill details →](/ai-artifacts/legal-arbitration/build-difc-diac-disclosure-index.html)
 
 > **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
 
@@ -75,7 +75,7 @@ Collect the source data for the United Arab Emirates Risk, Compliance & Legal cy
 حوّل ساعات العمل والمصروفات القانونية في الإمارات إلى فاتورة LEDES 1998B — ملف نصي مفصول بالشرطة العمودية بترتيب حقول ثابت ولجنة LEDES، مع أكواد UTBMS للمهام والأنشطة والمصروفات، وأسطر الأتعاب والمصروفات وحسابها، وإجمالي الفاتورة، وثبات العملة (دولار أمريكي أو درهم)، وبيانات القائم بالعمل ومعرّفات العميل والقضية، لاستخدام الإدارات القانونية للشركات ومكاتب المحاماة، مع مثال
 
 
-[View skill details →](/skills/legal-arbitration/build-ledes-billing-uae.html)
+[View skill details →](/ai-artifacts/legal-arbitration/build-ledes-billing-uae.html)
 
 > **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
 
@@ -90,7 +90,7 @@ Collect the source data for the United Arab Emirates Risk, Compliance & Legal cy
 حوّل هيكل الملكية والسيطرة إلى إقرار المالك المستفيد الحقيقي (UBO) لدى السجل التجاري أو سلطة المنطقة الحرة وفق قرار مجلس الوزراء رقم 109 لسنة 2023 — سجل المستفيدين الحقيقيين، وسجل الشركاء والمساهمين، وسجل المديرين بالوكالة، وتتبّع الشخص الطبيعي الذي يملك أو يسيطر على 25% أو أكثر، والهوية الإماراتية أو الجواز، وأساس وتواريخ الانتفاع، مع مثال ومراعاة مهلة الإخطار بالتغييرات
 
 
-[View skill details →](/skills/ubo/file-ubo-declaration.html)
+[View skill details →](/ai-artifacts/ubo/file-ubo-declaration.html)
 
 > **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
 

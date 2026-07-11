@@ -4,13 +4,13 @@ import { createHash } from "node:crypto";
 import { marked } from "marked";
 
 const SITE = "https://finchcontext.com";
-const BASE = `${SITE}/skills`;
+const BASE = `${SITE}/ai-artifacts`;
 const OUT = "dist";
 const TODAY = new Date().toISOString().slice(0, 10);
 
 // Cache-busting version for the stylesheet. The file name (skill.css) is stable,
 // so without a version query a browser/CDN keeps serving a cached copy after a
-// deploy — which leaves the new HTML (e.g. the .header / .language-footer markup)
+// deploy — which leaves the new HTML (e.g. the .header / .site-footer markup)
 // styled by an old stylesheet that lacks those rules. A short content hash makes
 // the URL change whenever the CSS changes, forcing a fresh fetch. Mirrors the web
 // app's asset versioning (favicon.ico?v=3).
@@ -48,45 +48,6 @@ function appHome(region) {
   return `${SITE}${appPrefix(region)}/`;
 }
 
-// Language options for the footer switcher. Mirrors LANGUAGES in the web app's
-// LanguageSwitcher and LANG_CODE in its router: `code` is the URL language code
-// the SPA routes on, `label` is the native language name shown in the dropdown.
-// Keep in sync with finchcontext.web.
-const FOOTER_LANGUAGES = [
-  { code: "ar", label: "العربية" },
-  { code: "cs", label: "Čeština" },
-  { code: "de", label: "Deutsch" },
-  { code: "en", label: "English" },
-  { code: "es", label: "Español" },
-  { code: "fr", label: "Français" },
-  { code: "id", label: "Bahasa Indonesia" },
-  { code: "it", label: "Italiano" },
-  { code: "hu", label: "Magyar" },
-  { code: "nl", label: "Nederlands" },
-  { code: "nb", label: "Norsk" },
-  { code: "pl", label: "Polski" },
-  { code: "pt", label: "Português" },
-  { code: "ro", label: "Română" },
-  { code: "sk", label: "Slovenčina" },
-  { code: "sv", label: "Svenska" },
-  { code: "tr", label: "Türkçe" },
-  { code: "el", label: "Ελληνικά" },
-  { code: "he", label: "עברית" },
-  { code: "th", label: "ไทย" },
-  { code: "ko", label: "한국어" },
-  { code: "ja", label: "日本語" },
-  { code: "zh", label: "中文（简体）" },
-  { code: "zh-tw", label: "中文（繁體）" },
-];
-
-// URL into the web app's home in a given language, carrying the region market so
-// switching language keeps the selected market (mirrors the SPA footer, which
-// changes only the language dimension). English with no market is the bare root.
-function langHref(code, region) {
-  if (region && APP_MARKET_REGIONS.has(region)) return `${SITE}/${code}-${region}/`;
-  return code === "en" ? `${SITE}/` : `${SITE}/${code}/`;
-}
-
 // The site header — identical markup/styling to the web app's <Header> (logo +
 // primary nav). Rendered on every static skills page so the whole site shares
 // one header. Links carry the region prefix so navigating into the SPA keeps the
@@ -112,27 +73,18 @@ function siteHeader(region) {
     </header>`;
 }
 
-// The site footer — identical markup/styling to the web app's <LanguageSwitcher>
-// (language picker + legal links). The picker navigates into the SPA in the
-// chosen language (static pages can't drive the SPA's locale state), and the
-// legal links carry the region prefix like the header nav.
+// The site footer — legal links, shared across every static page. The language
+// picker that used to live here was removed when the web app deprecated its
+// language switcher; the legal links carry the region prefix like the header nav.
 function siteFooter(region) {
   const base = `${SITE}${appPrefix(region)}`;
-  const options = FOOTER_LANGUAGES.map(
-    (l) =>
-      `          <option value="${langHref(l.code, region)}"${l.code === "en" ? " selected" : ""}>${l.label}</option>`
-  ).join("\n");
-  return `    <footer class="language-footer">
-      <div class="language-footer__inner">
-        <label class="language-footer__label" for="language-select">Language:</label>
-        <select id="language-select" class="language-select" aria-label="Select language" onchange="if(this.value){window.location.href=this.value;}">
-${options}
-        </select>
-        <nav class="language-footer__legal" aria-label="Legal">
-          <a class="language-footer__privacy" href="${esc(base)}/privacy">Privacy Policy</a>
-          <a class="language-footer__privacy" href="${esc(base)}/terms">Terms</a>
-          <a class="language-footer__privacy" href="${esc(base)}/refund">Refunds</a>
-          <a class="language-footer__privacy" href="${esc(base)}/imprint">Legal Notice</a>
+  return `    <footer class="site-footer">
+      <div class="site-footer__inner">
+        <nav class="site-footer__legal" aria-label="Legal">
+          <a class="site-footer__link" href="${esc(base)}/privacy">Privacy Policy</a>
+          <a class="site-footer__link" href="${esc(base)}/terms">Terms</a>
+          <a class="site-footer__link" href="${esc(base)}/refund">Refunds</a>
+          <a class="site-footer__link" href="${esc(base)}/imprint">Legal Notice</a>
         </nav>
       </div>
     </footer>`;
@@ -432,7 +384,7 @@ ${tagline}        <p class="skill-intro__value"><strong>${esc(c.heading)}</stron
       </aside>`;
 }
 
-function pageTemplate({ title, description, keywords, canonical, region, regionName, bodyHtml, source, h1, steps, uuid, kind = "skill", categoryLabel = "", categoryHref = "", copyLabel = "Copy & use skill" }) {
+function pageTemplate({ title, description, keywords, canonical, region, regionName, bodyHtml, source, h1, steps, uuid, kind = "skill", categoryLabel = "", categoryHref = "", categoryPageLabel = "", categoryPageHref = "", copyLabel = "Copy & use skill" }) {
   const noun = kind === "agent" ? "agent" : "skill";
   // Use the manifest name (the card-facing title) for the visible tagline, the
   // <title> and the FAQ — agent doc H1s carry an "Agent: " prefix we don't want
@@ -547,15 +499,18 @@ function pageTemplate({ title, description, keywords, canonical, region, regionN
 
   // Breadcrumb trail (mirrors the visible nav) → BreadcrumbList, so search
   // engines get the page's place in the hierarchy, including its category and
-  // the skill/agent name as the final crumb. The category crumb links to the
-  // category landing page when the category has a hub (skills only).
+  // the skill/agent name as the final crumb. The category crumb links back to
+  // this library's own category page (/ai-artifacts/<category>/) — the page that
+  // lists the skill's siblings — which is always generated, so every skill page
+  // has a working "back to category" step. (The SPA marketing hub, /<slug>, is
+  // still exposed separately as the SoftwareApplication's isPartOf collection.)
   const crumbTrail = [
     { name: "Home", item: appHome(region) },
     kind === "agent"
       ? { name: "Agents", item: `${SITE}${appPrefix(region)}/agents` }
       : { name: "Skills", item: `${BASE}/` },
-    ...(kind !== "agent" && categoryHref
-      ? [{ name: categoryLabel, item: categoryHref }]
+    ...(kind !== "agent" && categoryPageHref
+      ? [{ name: categoryPageLabel, item: categoryPageHref }]
       : []),
     { name: title, item: canonical },
   ];
@@ -611,8 +566,8 @@ ${siteHeader(region)}
           ? `<a href="${esc(`${SITE}${appPrefix(region)}/agents`)}">Agents</a>`
           : `<a href="${BASE}/">Skills</a>`}
         <span aria-hidden="true">›</span>
-        ${kind !== "agent" && categoryHref
-          ? `<a href="${esc(categoryHref)}">${esc(categoryLabel)}</a>
+        ${kind !== "agent" && categoryPageHref
+          ? `<a href="${esc(categoryPageHref)}">${esc(categoryPageLabel)}</a>
         <span aria-hidden="true">›</span>
         `
           : ""}${kind === "agent"
@@ -836,8 +791,8 @@ function categoryLabelForSlug(slug) {
   return prettySlug(slug);
 }
 
-// The old region-first URLs (/skills/<region>/…) are gone. Generate .htaccess
-// 301s so existing links and search results keep resolving to the new
+// The old region-first URLs (/ai-artifacts/<region>/…) are gone. Generate
+// .htaccess 301s so existing links and search results keep resolving to the new
 // category-first pages. Agents need explicit rules (their new path can't be
 // derived by stripping a segment); every other region-first skill URL just
 // drops its leading region segment.
@@ -845,17 +800,17 @@ function htaccessRedirects(agents) {
   const regionAlt = Object.keys(REGION_NAMES).sort().join("|");
   const L = [];
   L.push("  # ── Category-first migration redirects ─────────────────────────────────");
-  L.push("  # The library moved from region-first (/skills/<region>/<category>/<skill>.html)");
-  L.push("  # to category-first (/skills/<category>/<skill>.html); region is metadata now.");
+  L.push("  # The library moved from region-first (/ai-artifacts/<region>/<category>/<skill>.html)");
+  L.push("  # to category-first (/ai-artifacts/<category>/<skill>.html); region is metadata now.");
   L.push("  # Agents moved to <primary-category>/agents/<region>-<process>.html, so redirect");
   L.push("  # each old per-region agent URL explicitly first.");
   for (const a of agents) {
-    L.push(`  RewriteRule ^${a.region}/agents/${a.process}\\.html$ /skills/${a.htmlPath} [R=301,L]`);
+    L.push(`  RewriteRule ^${a.region}/agents/${a.process}\\.html$ /ai-artifacts/${a.htmlPath} [R=301,L]`);
   }
   L.push("  # Every other old region-first skill URL: drop the leading region segment.");
-  L.push(`  RewriteRule ^(${regionAlt})/(.+\\.html)$ /skills/$2 [R=301,L]`);
+  L.push(`  RewriteRule ^(${regionAlt})/(.+\\.html)$ /ai-artifacts/$2 [R=301,L]`);
   L.push("  # Old region landing pages now resolve to the library home.");
-  L.push(`  RewriteRule ^(${regionAlt})/?$ /skills/ [R=301,L]`);
+  L.push(`  RewriteRule ^(${regionAlt})/?$ /ai-artifacts/ [R=301,L]`);
   return L.join("\n");
 }
 
@@ -917,6 +872,10 @@ for (const category of categoryDirs) {
       kind: "skill",
       categoryLabel: skillCategoryLabel(skill.file),
       categoryHref: categoryHubUrl(skillCategoryKey(skill.file)),
+      // The library's own category page — where this skill's siblings live —
+      // so the breadcrumb can navigate back to it (always generated).
+      categoryPageLabel: categoryLabelForSlug(category),
+      categoryPageHref: `${BASE}/${category}/`,
     });
 
     const outFile = join(OUT, htmlPath);

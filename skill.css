@@ -355,15 +355,15 @@ a {
   word-break: break-word;
 }
 
-/* Site footer — mirrors the web app's <LanguageSwitcher> so every static page
-   shares the same footer (language picker + legal links) as the main site. */
-.language-footer {
+/* Site footer — legal links shared across every static page. (The language
+   picker was removed when the web app deprecated its language switcher.) */
+.site-footer {
   border-top: 1px solid var(--teal-pale);
   background: #f9fefe;
   padding: 1.25rem 1.5rem;
 }
 
-.language-footer__inner {
+.site-footer__inner {
   max-width: 1100px;
   margin: 0 auto;
   display: flex;
@@ -372,48 +372,13 @@ a {
   flex-wrap: wrap;
 }
 
-.language-footer__label {
-  font-size: 0.8rem;
-  font-weight: 600;
-  color: var(--teal-dark);
-  text-transform: uppercase;
-  letter-spacing: 0.06em;
-  white-space: nowrap;
-}
-
-.language-select {
-  padding: 0.35rem 2rem 0.35rem 0.75rem;
-  border: 1.5px solid var(--teal-pale);
-  border-radius: 999px;
-  background: #fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M0 0l5 6 5-6z' fill='%232ecac4'/%3E%3C/svg%3E") no-repeat right 0.75rem center;
-  appearance: none;
-  font-family: inherit;
-  font-size: 0.82rem;
-  font-weight: 600;
-  color: var(--teal-dark);
-  cursor: pointer;
-  transition: border-color 0.15s, box-shadow 0.15s;
-  max-width: 260px;
-}
-
-.language-select:hover {
-  border-color: var(--teal-mid);
-}
-
-.language-select:focus {
-  outline: none;
-  border-color: var(--teal-mid);
-  box-shadow: 0 0 0 2px rgba(46, 202, 196, 0.2);
-}
-
-.language-footer__legal {
-  margin-left: auto;
+.site-footer__legal {
   display: flex;
   flex-wrap: wrap;
   gap: 0.4rem 1rem;
 }
 
-.language-footer__privacy {
+.site-footer__link {
   background: none;
   border: none;
   padding: 0;
@@ -426,17 +391,14 @@ a {
   text-decoration: none;
 }
 
-.language-footer__privacy:hover {
+.site-footer__link:hover {
   text-decoration: underline;
 }
 
 @media (max-width: 480px) {
-  .language-footer__inner {
+  .site-footer__inner {
     flex-direction: column;
     align-items: flex-start;
-  }
-  .language-footer__legal {
-    margin-left: 0;
   }
 }
 

@@ -30,7 +30,7 @@ Collect the source data for the Switzerland End-to-End Compliance cycle (PDFs, C
 Convert invoice data into the Swiss QR Code data record — QR-IBAN/QRR pairing, a recomputed recursive mod-10 reference check digit and the exact line-order payload
 
 
-[View skill details →](/skills/payments/build-swiss-qr-bill.html)
+[View skill details →](/ai-artifacts/payments/build-swiss-qr-bill.html)
 
 > **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
 
@@ -45,7 +45,7 @@ Convert invoice data into the Swiss QR Code data record — QR-IBAN/QRR pairing,
 Convert a payroll register into the Swiss swissdec ELM salary declaration and per-employee Lohnausweis — AHV/IV/EO and ALV bases, BVG, Quellensteuer by cantonal tariff, and cross-recipient reconciliation
 
 
-[View skill details →](/skills/payroll/build-swissdec-elm-lohnmeldung.html)
+[View skill details →](/ai-artifacts/payroll/build-swissdec-elm-lohnmeldung.html)
 
 > **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
 
@@ -60,7 +60,7 @@ Convert a payroll register into the Swiss swissdec ELM salary declaration and pe
 Convert a Switzerland taxpayer's income and asset profile into a prioritized tax-optimization plan (JSON) — legal levers with their statutory basis, estimated saving, eligibility and deadline.
 
 
-[View skill details →](/skills/tax-optimization/build-switzerland-tax-optimization-plan.html)
+[View skill details →](/ai-artifacts/tax-optimization/build-switzerland-tax-optimization-plan.html)
 
 > **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
 
@@ -75,7 +75,7 @@ Convert a Switzerland taxpayer's income and asset profile into a prioritized tax
 Convert a VAT ledger into the Swiss MWST-Abrechnung figure set for ESTV SuisseTax — Ziffer 200-900 mapping, effective vs Saldosteuersatz method, post-2024 rates (8.1/2.6/3.8%), Bezugsteuer and input-tax reconciliation
 
 
-[View skill details →](/skills/vat/build-mwst-abrechnung.html)
+[View skill details →](/ai-artifacts/vat/build-mwst-abrechnung.html)
 
 > **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
 
@@ -90,7 +90,7 @@ Convert a VAT ledger into the Swiss MWST-Abrechnung figure set for ESTV SuisseTa
 Convert the year's VAT returns and accounts into the Swiss annual reconciliation (Umsatz- und Bezugsteuerabstimmung / Finalisierung) — turnover and input-tax differences and the net correction — for ESTV
 
 
-[View skill details →](/skills/vat/build-vat-annual-reconciliation.html)
+[View skill details →](/ai-artifacts/vat/build-vat-annual-reconciliation.html)
 
 > **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
 

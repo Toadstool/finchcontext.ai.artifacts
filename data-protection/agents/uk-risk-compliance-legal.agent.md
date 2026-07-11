@@ -30,7 +30,7 @@ Collect the source data for the United Kingdom Risk, Compliance & Legal cycle (P
 Convert a subject access request into a response workflow and disclosure log — identity verification, search scope, per-document disclose/redact/withhold decisions, exemptions applied and the one-month deadline, and a worked example
 
 
-[View skill details →](/skills/data-protection/build-dsar-response-log.html)
+[View skill details →](/ai-artifacts/data-protection/build-dsar-response-log.html)
 
 > **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
 
@@ -45,7 +45,7 @@ Convert a subject access request into a response workflow and disclosure log —
 Assemble the agreed Issues for Disclosure and proposed search parameters into a draft Extended Disclosure order under CPR PD57AD — assigning a Disclosure Model (A–E) per issue, recording custodians, sources, date ranges and search terms in the Disclosure Review Document, with proportionality and costs, and a worked example for the CMC.
 
 
-[View skill details →](/skills/legal-ediscovery/build-extended-disclosure-models-draft.html)
+[View skill details →](/ai-artifacts/legal-ediscovery/build-extended-disclosure-models-draft.html)
 
 > **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
 
@@ -60,7 +60,7 @@ Assemble the agreed Issues for Disclosure and proposed search parameters into a 
 Assemble a UK law firm's recorded time and disbursement entries into a LEDES 1998B pipe-delimited electronic billing file for a client's e-billing system — UTBMS task/activity/expense codes, F/E line types, GBP 2-decimal amounts and INVOICE_TOTAL reconciliation, with a worked example.
 
 
-[View skill details →](/skills/legal-ediscovery/build-ledes-1998b-uk-invoice.html)
+[View skill details →](/ai-artifacts/legal-ediscovery/build-ledes-1998b-uk-invoice.html)
 
 > **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
 
@@ -75,7 +75,7 @@ Assemble a UK law firm's recorded time and disbursement entries into a LEDES 199
 Assemble a party's inventory of electronically stored information into a completed Electronic Documents Questionnaire in the form annexed to CPR Practice Direction 31B — data sources, custodians, preservation, proposed search scope and exchange format, with a statement of truth, served ahead of the CMC, with a worked example.
 
 
-[View skill details →](/skills/legal-ediscovery/build-pd31b-edq-form.html)
+[View skill details →](/ai-artifacts/legal-ediscovery/build-pd31b-edq-form.html)
 
 > **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
 
@@ -90,7 +90,7 @@ Assemble a party's inventory of electronically stored information into a complet
 Assemble the matter facts and custodian list into a structured litigation hold (preservation) notice directing custodians and IT to preserve relevant documents and suspend auto-deletion, aligned with the document-preservation duties under CPR PD57AD (Business & Property Courts) and PD31A, with acknowledgment tracking and a worked example.
 
 
-[View skill details →](/skills/legal-ediscovery/generate-litigation-hold-uk.html)
+[View skill details →](/ai-artifacts/legal-ediscovery/generate-litigation-hold-uk.html)
 
 > **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
 
@@ -105,7 +105,7 @@ Assemble the matter facts and custodian list into a structured litigation hold (
 Assemble a firm's prudential and financial data into a regulatory return as XBRL for the FCA RegData platform or Bank of England BEEDS portal — COREP/FINREP/PRA templates against the EBA Taxonomy 3.x DPM, LEI context, GBP facts, filing indicators and EBA validation rules, with a worked example.
 
 
-[View skill details →](/skills/regulatory/generate-fca-regdata-xbrl.html)
+[View skill details →](/ai-artifacts/regulatory/generate-fca-regdata-xbrl.html)
 
 > **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
 

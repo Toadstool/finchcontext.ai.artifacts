@@ -30,7 +30,7 @@ Collect the source data for the Germany Risk, Compliance & Legal cycle (PDFs, CS
 Wandeln Sie einen Verdachtsfall in eine Verdachtsmeldung (Suspicious Transaction Report, STR) als goAML-XML für die deutsche FIU (Zentralstelle für Finanztransaktionsuntersuchungen) über das goAML-Portal um — meldende Stelle (rentity_id) und Geldwäschebeauftragter, Transaktionen mit Beträgen in Euro, beteiligte Personen (Geburtsdatum, Staatsangehörigkeit, Ausweis), Konten (IBAN/BIC), Verdachtsindikatoren und Sachverhalt, Ausführungsverbot und unverzügliche Meldung nach § 43 GwG, mit Beispiel
 
 
-[View skill details →](/skills/aml/file-goaml-verdachtsmeldung-xml.html)
+[View skill details →](/ai-artifacts/aml/file-goaml-verdachtsmeldung-xml.html)
 
 > **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
 
@@ -45,7 +45,7 @@ Wandeln Sie einen Verdachtsfall in eine Verdachtsmeldung (Suspicious Transaction
 Wandeln Sie Verkäufer- und Transaktionsdaten einer digitalen Plattform in die DAC7-Plattformbetreibermeldung (Plattformen-Steuertransparenzgesetz, PStTG) als DIP-XML für das Bundeszentralamt für Steuern (BZSt) um — Plattformbetreiber und meldepflichtige Verkäufer mit TIN/USt-IdNr. und IBAN, relevante Tätigkeiten (Waren, Dienstleistungen, Vermietung, Verkehrsmittel), quartalsweise Vergütung, DocTypeIndic/DocRefId, Due Diligence, Frist 31. Januar, mit Beispiel (Signatur-Update ab 1.1.2026)
 
 
-[View skill details →](/skills/dac7/build-dac7-dip-xml.html)
+[View skill details →](/ai-artifacts/dac7/build-dac7-dip-xml.html)
 
 > **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
 
@@ -60,7 +60,7 @@ Wandeln Sie Verkäufer- und Transaktionsdaten einer digitalen Plattform in die D
 Wandeln Sie ein US-/UK-Discovery-Ersuchen samt deutschem Datenbestand in eine strukturierte DSGVO-Rechtmäßigkeitsbewertung (JSON/PDF) um — Rechtsgrundlage nach Art. 6 mit Abwägung, Übermittlungsmechanismus nach Kapitel V einschließlich der Ausnahmen nach Art. 49 (insb. 49(1)(e) Rechtsansprüche), Datenminimierung, Custodian-Umfang, Betroffenenrechte und Löschkonzept (BDSG 2018). Mittlere Zuverlässigkeit; ersetzt keine Rechtsberatung
 
 
-[View skill details →](/skills/legal-ediscovery/build-dsgvo-ediscovery-impact-assessment.html)
+[View skill details →](/ai-artifacts/legal-ediscovery/build-dsgvo-ediscovery-impact-assessment.html)
 
 > **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
 
@@ -75,7 +75,7 @@ Wandeln Sie ein US-/UK-Discovery-Ersuchen samt deutschem Datenbestand in eine st
 Erstellen Sie aus Buchhaltungsdaten ein GoBD-Exportpaket (index.xml plus Originaldateien als ZIP) im IDEA-kompatiblen Beschreibungsstandard für den Z3-Datenzugriff (Datenträgerüberlassung) im Rahmen einer Betriebsprüfung und für die Litigation-Hold-Bereitschaft — exakte Tabellen-/Spaltenbeschreibung, Datentypen, Dezimalzeichen und Datumsformat, unveränderte Beträge in Euro, Abstimmbarkeit mit Bilanz/GuV und Umsatzsteuer, mit Beispiel (BMF-Schreiben 28.11.2019)
 
 
-[View skill details →](/skills/legal-ediscovery/build-gobd-index-xml.html)
+[View skill details →](/ai-artifacts/legal-ediscovery/build-gobd-index-xml.html)
 
 > **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
 

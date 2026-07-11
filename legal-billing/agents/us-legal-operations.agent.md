@@ -30,7 +30,7 @@ Collect the source data for the United States Legal Operations, Billing & Spend 
 Convert an intake request into a structured matter record — matter metadata, requested scope, risk/value flags, conflicts-check party list and routing/approval, and a worked example
 
 
-[View skill details →](/skills/legal-ops/build-matter-intake-record.html)
+[View skill details →](/ai-artifacts/legal-ops/build-matter-intake-record.html)
 
 > **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
 
@@ -45,7 +45,7 @@ Convert an intake request into a structured matter record — matter metadata, r
 Convert matter records into a status reporting dataset — status, phase, budget vs actual, next key dates and risk per matter, feeding a legal-ops dashboard, and a worked example
 
 
-[View skill details →](/skills/legal-ops/build-matter-status-report.html)
+[View skill details →](/ai-artifacts/legal-ops/build-matter-status-report.html)
 
 > **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
 
@@ -60,7 +60,7 @@ Convert matter records into a status reporting dataset — status, phase, budget
 Convert law-firm time & expense records into a LEDES 1998B pipe-delimited e-billing file — the 24-field layout, UTBMS task/activity/expense codes, fee vs expense vs adjustment lines, line-total and invoice-total reconciliation, and a worked example for corporate e-billing intake (TyMetrix/Legal Tracker)
 
 
-[View skill details →](/skills/legal-ediscovery/build-ledes-1998b-invoice.html)
+[View skill details →](/ai-artifacts/legal-ediscovery/build-ledes-1998b-invoice.html)
 
 > **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
 
@@ -75,7 +75,7 @@ Convert law-firm time & expense records into a LEDES 1998B pipe-delimited e-bill
 Convert a LEDES invoice and OCG ruleset into a billing exception report — block-billing, rate-cap and timekeeper violations, no-charge tasks and UTBMS misuse, with a proposed adjustment per line, and a worked example
 
 
-[View skill details →](/skills/legal-billing/build-ocg-billing-exception-report.html)
+[View skill details →](/ai-artifacts/legal-billing/build-ocg-billing-exception-report.html)
 
 > **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
 
@@ -90,7 +90,7 @@ Convert a LEDES invoice and OCG ruleset into a billing exception report — bloc
 Convert a matter plan into a phased budget on the ABA/UTBMS code set — budgeted fees/hours by phase, actuals-to-date, estimate-at-completion and variance flags, and a worked example
 
 
-[View skill details →](/skills/legal-billing/build-matter-budget.html)
+[View skill details →](/ai-artifacts/legal-billing/build-matter-budget.html)
 
 > **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
 
@@ -105,7 +105,7 @@ Convert a matter plan into a phased budget on the ABA/UTBMS code set — budgete
 Convert e-billing data into a legal spend analytics summary — spend by matter/firm/practice/timekeeper, blended rates, AFA-vs-hourly mix and budget variance, and a worked example
 
 
-[View skill details →](/skills/legal-billing/build-legal-spend-analytics.html)
+[View skill details →](/ai-artifacts/legal-billing/build-legal-spend-analytics.html)
 
 > **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
 

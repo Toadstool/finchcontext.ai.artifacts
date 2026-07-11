@@ -30,7 +30,7 @@ Collect the source data for the Spain Annual Statutory Close cycle (PDFs, CSVs, 
 Convert quarterly payroll and professional-fee withholding into the AEAT Modelo 111 casilla dataset — trabajo and actividades blocks recomputed from the per-person ledger
 
 
-[View skill details →](/skills/tax/build-modelo-111.html)
+[View skill details →](/ai-artifacts/tax/build-modelo-111.html)
 
 > **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
 
@@ -45,7 +45,7 @@ Convert quarterly payroll and professional-fee withholding into the AEAT Modelo 
 Convert the year's per-perceptor withholding ledger into the AEAT Modelo 190 fixed-width file — clave/subclave records reconciled to the four Modelo 111 quarters
 
 
-[View skill details →](/skills/tax/build-modelo-190.html)
+[View skill details →](/ai-artifacts/tax/build-modelo-190.html)
 
 > **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
 
@@ -60,7 +60,7 @@ Convert the year's per-perceptor withholding ledger into the AEAT Modelo 190 fix
 Convert annual accounts into the Cuentas Anuales XBRL instance (taxonomía PGC) for the depósito digital de cuentas at the Registro Mercantil — schemaRef, period/entity contexts, EUR unit and Balance / Pérdidas y Ganancias facts with the Activo = Patrimonio Neto + Pasivo balance check and prior-year comparatives
 
 
-[View skill details →](/skills/financial-statements/build-cuentas-anuales-xbrl.html)
+[View skill details →](/ai-artifacts/financial-statements/build-cuentas-anuales-xbrl.html)
 
 > **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
 
@@ -75,7 +75,7 @@ Convert annual accounts into the Cuentas Anuales XBRL instance (taxonomía PGC) 
 Convert annual accounts and tax adjustments into the AEAT Modelo 200 (Impuesto sobre Sociedades) return dataset — resultado contable to base imponible bridge, ajustes extracontables, tipo de gravamen, deducciones, retenciones y pagos fraccionados
 
 
-[View skill details →](/skills/corporate-tax/build-modelo-200.html)
+[View skill details →](/ai-artifacts/corporate-tax/build-modelo-200.html)
 
 > **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
 
