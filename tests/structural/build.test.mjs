@@ -265,7 +265,7 @@ describe("per-page SEO payload", () => {
     expect(offenders).toEqual([]);
   });
 
-  it("opens every page with a short 'what is this / how to use it' intro, typed per page", () => {
+  it("opens every page with a three-part SEO intro: category, name, then how to use it", () => {
     const offenders = [];
     // The intro must appear before the copy action so the page starts with it.
     const introBeforeActions = (html) => {
@@ -273,17 +273,30 @@ describe("per-page SEO payload", () => {
       const a = html.indexOf('class="skill-actions"');
       return i !== -1 && a !== -1 && i < a;
     };
+    // The three parts must appear in order: category → name → how to use it.
+    const partsInOrder = (html) => {
+      const cat = html.indexOf('class="skill-intro__category"');
+      const about = html.indexOf('class="skill-intro__about"');
+      const how = html.indexOf('class="skill-intro__how"');
+      return cat !== -1 && about !== -1 && how !== -1 && cat < about && about < how;
+    };
     for (const s of allSkills()) {
       const html = readFileSync(pageFor(s), "utf8");
       if (!introBeforeActions(html)) offenders.push(`${s.relPath}: intro missing/misplaced`);
-      if (!html.includes("What is a skill?") || !html.includes("How to use it:"))
-        offenders.push(`${s.relPath}: expected skill intro copy`);
+      if (!partsInOrder(html)) offenders.push(`${s.relPath}: intro parts out of order`);
+      if (!html.includes("This is a free AI ") || !html.includes(" skill</strong>"))
+        offenders.push(`${s.relPath}: expected category-first skill lead`);
+      if (!html.includes("How to use it:"))
+        offenders.push(`${s.relPath}: expected 'How to use it:'`);
     }
     for (const a of allAgents()) {
       const html = readFileSync(join(out, a.htmlPath), "utf8");
       if (!introBeforeActions(html)) offenders.push(`${a.htmlPath}: intro missing/misplaced`);
-      if (!html.includes("What is an agent?") || !html.includes("How to use it:"))
-        offenders.push(`${a.htmlPath}: expected agent intro copy`);
+      if (!partsInOrder(html)) offenders.push(`${a.htmlPath}: intro parts out of order`);
+      if (!html.includes("This is a free AI ") || !html.includes(" agent</strong>"))
+        offenders.push(`${a.htmlPath}: expected category-first agent lead`);
+      if (!html.includes("How to use it:"))
+        offenders.push(`${a.htmlPath}: expected 'How to use it:'`);
     }
     expect(offenders).toEqual([]);
   });
