@@ -1,10 +1,10 @@
 # Agent: United States Legal E-Discovery — Preservation & Collection Agent
 
-Complex, multi-step Legal E-Discovery — Preservation & Collection process for United States: the duty-to-preserve phase — issue and track the litigation hold, map custodian ESI sources, set the FRCP 26(f) protocol and run early data assessment before collection. Orchestrates 6 skills end to end with intake, cross-filing reconciliation and submission gates.
+Complex, multi-step Legal E-Discovery — Preservation & Collection process for United States: the duty-to-preserve phase — issue and track the litigation hold, map custodian ESI sources, set the FRCP 26(f) protocol, run early data assessment and close collection with a hash-verified chain-of-custody manifest. Orchestrates 7 skills end to end with intake, cross-filing reconciliation and submission gates.
 
 **Region:** United States  
 **Process:** Legal E-Discovery — Preservation & Collection  
-**Skill steps:** 6  
+**Skill steps:** 7  
 **Agent ID:** `9b31badf-4354-5195-9e6f-8d9649c1e3b1`
 
 ---
@@ -15,7 +15,7 @@ Complex, multi-step Legal E-Discovery — Preservation & Collection process for 
 
 **Type:** Custom
 
-Collect the source data for the United States Legal E-Discovery — Preservation & Collection cycle (PDFs, CSVs, ledger/payroll exports, JSON). Confirm the legal entity, identifiers (tax / registration numbers) and the period in scope, then confirm which of these outputs are required this cycle: Generate Litigation Hold Notice; Build Legal Hold Notice Schema; Build Legal Hold Compliance Report; Build Custodian ESI Source Map; Build FRCP 26(f) ESI Protocol; Build an Early Data Assessment (EDA) Report.
+Collect the source data for the United States Legal E-Discovery — Preservation & Collection cycle (PDFs, CSVs, ledger/payroll exports, JSON). Confirm the legal entity, identifiers (tax / registration numbers) and the period in scope, then confirm which of these outputs are required this cycle: Generate Litigation Hold Notice; Build Legal Hold Notice Schema; Build Legal Hold Compliance Report; Build Custodian ESI Source Map; Build FRCP 26(f) ESI Protocol; Build an Early Data Assessment (EDA) Report; Build ESI Collection Manifest & Chain-of-Custody Log.
 
 > **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
 
@@ -111,7 +111,22 @@ Convert collection statistics into an Early Data Assessment report — volume by
 
 ---
 
-### Step 8: Cross-filing reconciliation
+### Step 8: Build ESI Collection Manifest & Chain-of-Custody Log
+
+**Type:** Skill  
+**Region:** us  
+**Skill ID:** `37820f28-96eb-45b1-a659-3bbef2317b4e`
+
+Convert collection-tool exports and transfer logs into a hash-verified ESI collection manifest and chain-of-custody log — per-custodian source acquisitions, SHA-256 verification, transfer events, exceptions with dispositions, and recomputed totals, with a worked example
+
+
+[View skill details →](/ai-artifacts/legal/skills/build-collection-chain-of-custody-log.html)
+
+> **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
+
+---
+
+### Step 9: Cross-filing reconciliation
 
 **Type:** Custom
 
@@ -121,7 +136,7 @@ Reconcile shared figures and identifiers across every output produced above so t
 
 ---
 
-### Step 9: Validate & submit
+### Step 10: Validate & submit
 
 **Type:** Custom
 

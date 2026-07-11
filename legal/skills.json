@@ -2,6 +2,22 @@
   "category": "legal",
   "skills": [
     {
+      "uuid": "37820f28-96eb-45b1-a659-3bbef2317b4e",
+      "name": "Build ESI Collection Manifest & Chain-of-Custody Log",
+      "description": "Convert collection-tool exports and transfer logs into a hash-verified ESI collection manifest and chain-of-custody log — per-custodian source acquisitions, SHA-256 verification, transfer events, exceptions with dispositions, and recomputed totals, with a worked example",
+      "tags": [
+        "ediscovery",
+        "collection",
+        "chain-of-custody",
+        "legal",
+        "hash-verification",
+        "us",
+        "build"
+      ],
+      "region": "us",
+      "file": "legal/skills/build-collection-chain-of-custody-log.md"
+    },
+    {
       "uuid": "97de9710-7f45-4641-8ce6-59ebc29ab7ec",
       "name": "Build Concordance/Relativity Load File (DAT + OPT)",
       "description": "Convert a processed document set into Concordance DAT (delimited metadata) + Opticon OPT (image cross-reference) load files — default delimiters (¶/þ/®), Bates and family fields, DocBreak page boundaries, native/text paths, date-format rules, and a worked example for review-platform import",
@@ -670,6 +686,39 @@
       ],
       "region": "us",
       "file": "legal/skills/build-rfi-response-tracker.md"
+    },
+    {
+      "uuid": "96c84c5e-e44a-430a-86f4-30c0ffb75f8a",
+      "name": "Build an RFP Response & Production Log (FRCP 34)",
+      "description": "Convert served document requests, responses/objections and production volumes into a request-by-request FRCP 34 response and production log — positions, objections, produced Bates ranges with recomputed counts, coverage flags and completion status, with a worked example",
+      "tags": [
+        "ediscovery",
+        "frcp-34",
+        "production",
+        "legal",
+        "bates",
+        "rfp",
+        "us",
+        "build"
+      ],
+      "region": "us",
+      "file": "legal/skills/build-rfp-response-production-log.md"
+    },
+    {
+      "uuid": "1f278961-48bc-4737-b9e8-f25bfa52e1b7",
+      "name": "Build a Search Term Hit Report (STR)",
+      "description": "Convert a review platform's per-term search results into a negotiation-ready Search Term Hit Report — hits, unique hits, family-inclusive counts, over-broad flags with factual narrowing notes, consistency invariants and the resulting review population, with a worked example",
+      "tags": [
+        "ediscovery",
+        "search-terms",
+        "culling",
+        "legal",
+        "keyword-negotiation",
+        "us",
+        "build"
+      ],
+      "region": "us",
+      "file": "legal/skills/build-search-term-hit-report.md"
     },
     {
       "uuid": "e4511fc7-d2a4-4304-8e3f-200cc2f2feee",
