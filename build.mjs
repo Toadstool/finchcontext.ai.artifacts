@@ -50,11 +50,9 @@ function appHome(region) {
 
 // The site header — identical markup/styling to the web app's <Header> (logo +
 // primary nav). Rendered on every static skills page so the whole site shares
-// one header. Mirrors the web app's category-first nav: there is no longer a
-// standalone "Agents" destination (agents live on their category page), so the
-// primary link is "Skills" → this library's own category index (/ai-artifacts/,
-// the list of categories), and the rest carry the region prefix into the SPA so
-// navigating in keeps the active market (e.g. /en-poland/agent-design).
+// one header. Mirrors the web app's <Header> nav exactly (Home / Contact /
+// Blog): the links carry the region prefix into the SPA so navigating in keeps
+// the active market (e.g. /en-poland/blog).
 function siteHeader(region) {
   const base = `${SITE}${appPrefix(region)}`;
   return `    <header class="header">
@@ -67,8 +65,7 @@ function siteHeader(region) {
           </span>
         </a>
         <nav class="header__nav" aria-label="Main navigation">
-          <a class="header__link" href="${BASE}/">Skills</a>
-          <a class="header__link" href="${esc(base)}/agent-design">Agent Designer</a>
+          <a class="header__link" href="${esc(appHome(region))}">Home</a>
           <a class="header__link" href="${esc(base)}/business">Contact</a>
           <a class="header__link" href="${esc(base)}/blog">Blog</a>
         </nav>
@@ -631,7 +628,7 @@ function indexTemplate(groups) {
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>AI Skills Library — FinchContext</title>
+    <title>AI Library — FinchContext</title>
     <meta name="description" content="Browse ${totalSkills} ready-to-use AI skills for regulatory, tax, and e-invoicing workflows across ${groups.length} categories. Pick a category to see its skills, then copy any skill or run it instantly in Claude or ChatGPT." />
     <meta name="robots" content="index, follow" />
     <link rel="canonical" href="${BASE}/" />
@@ -642,7 +639,7 @@ function indexTemplate(groups) {
     <link rel="stylesheet" href="${CSS_HREF}" />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="FinchContext" />
-    <meta property="og:title" content="AI Skills Library — FinchContext" />
+    <meta property="og:title" content="AI Library — FinchContext" />
     <meta property="og:url" content="${BASE}/" />
     <meta property="og:image" content="${SITE}/finch-logo.png" />
   </head>
@@ -654,7 +651,7 @@ ${siteHeader(null)}
         <span aria-hidden="true">›</span>
         <span class="skill-breadcrumb__current">Skills</span>
       </nav>
-      <h1 class="index-title">AI Skills Library</h1>
+      <h1 class="index-title">AI Library</h1>
       <p class="index-sub">${totalSkills} ready-to-use skills across ${groups.length} categories. Choose a category to browse its skills.</p>
       <ul class="index-list">
 ${items}
