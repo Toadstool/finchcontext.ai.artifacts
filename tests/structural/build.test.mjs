@@ -328,16 +328,17 @@ describe("per-page SEO payload", () => {
     expect(offenders).toEqual([]);
   });
 
-  it("gives skills and agents the same category-first section breadcrumb: Home › Skills › <category> › <name>", () => {
+  it("gives skills and agents the same category-first breadcrumb: Home › <category> › <name>", () => {
     const offenders = [];
-    // Both page types point the section crumb at the /ai-artifacts library index
-    // (the list of categories), then link into their own category page — where
+    // Both page types go straight from Home into their own category page — where
     // the category's skills and agents are listed together — before the item
-    // name. The retired standalone SPA agents gallery (…/agents, …/agents/<slug>)
-    // must no longer be linked from anywhere.
+    // name. There is no intermediate "Skills" library-index crumb (the full
+    // category index lives at /ai-artifacts/ and is reached from the header nav,
+    // not the breadcrumb). The retired standalone SPA agents gallery
+    // (…/agents, …/agents/<slug>) must no longer be linked from anywhere.
     const checkCategoryFirst = (html, id) => {
-      if (!html.includes(`<a href="${BASE}/">Skills</a>`))
-        offenders.push(`${id}: expected 'Skills' breadcrumb linking to the library index`);
+      if (html.includes(`<a href="${BASE}/">Skills</a>`))
+        offenders.push(`${id}: breadcrumb must not carry the 'Skills' library-index crumb`);
       // The category crumb links to /ai-artifacts/<category>/ (its own listing).
       if (!/<a href="https:\/\/finchcontext\.com\/ai-artifacts\/[a-z0-9-]+\/">/.test(html))
         offenders.push(`${id}: expected a category-page breadcrumb link`);
