@@ -29,6 +29,15 @@ function esc(str = "") {
     .replaceAll("'", "&#39;");
 }
 
+// Same SERP-length clamp build.mjs applies to the <meta name="description"> and
+// og:description tags (metaDescription()), so tests compare against the trimmed
+// value rather than the full manifest description.
+function metaDescription(text, max = 160) {
+  const clean = String(text ?? "").replace(/\s+/g, " ").trim();
+  if (clean.length <= max) return clean;
+  return clean.slice(0, max - 1).replace(/\s+\S*$/, "").trim() + "…";
+}
+
 // Pull the JSON-LD graph out of a built page.
 function jsonLd(html) {
   const m = html.match(/<script type="application\/ld\+json">\s*([\s\S]*?)\s*<\/script>/);
@@ -231,7 +240,7 @@ describe("per-page SEO payload", () => {
     const offenders = [];
     for (const s of allSkills()) {
       const html = readFileSync(pageFor(s), "utf8");
-      if (!html.includes(`<meta name="description" content="${esc(s.description)}" />`))
+      if (!html.includes(`<meta name="description" content="${esc(metaDescription(s.description))}" />`))
         offenders.push(`${s.relPath}: description`);
       const keywords = esc((s.tags || []).join(", "));
       if (!html.includes(`<meta name="keywords" content="${keywords}" />`))
