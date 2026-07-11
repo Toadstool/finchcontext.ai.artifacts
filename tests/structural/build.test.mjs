@@ -458,13 +458,36 @@ describe("category hub links & breadcrumb structured data", () => {
     expect(offenders).toEqual([]);
   });
 
-  it("a skill's category-hub link is consistent across the crumb, BreadcrumbList and isPartOf", () => {
+  it("every skill page links back to its own category page in the crumb and BreadcrumbList", () => {
+    const offenders = [];
+    for (const s of allSkills()) {
+      const html = readFileSync(pageFor(s), "utf8");
+      // The library's own category page — where this skill's siblings live — is
+      // always generated at /skills/<category>/, so every skill page must offer
+      // a "back to category" step to it.
+      const catPage = `${BASE}/${s.category}/`;
+      // Visible breadcrumb crumb links to the category page…
+      if (!html.includes(`<a href="${catPage}">`))
+        offenders.push(`${s.relPath}: visible category crumb missing → ${catPage}`);
+      // …and the BreadcrumbList lists it, right before the final skill crumb.
+      const bc = nodeOf(html, "BreadcrumbList");
+      const items = bc?.itemListElement || [];
+      const secondToLast = items[items.length - 2];
+      if (secondToLast?.item !== catPage)
+        offenders.push(`${s.relPath}: category page not the parent crumb → ${secondToLast?.item}`);
+    }
+    expect(offenders).toEqual([]);
+  });
+
+  it("mapped skills still expose the SPA category hub as the SoftwareApplication isPartOf collection", () => {
     const offenders = [];
     let linked = 0;
     for (const s of allSkills()) {
       const html = readFileSync(pageFor(s), "utf8");
       // The hub is the SoftwareApplication's isPartOf.url — the clean, root-level
-      // category page URL (/<slug>), e.g. https://finchcontext.com/vat.
+      // SPA category page URL (/<slug>), e.g. https://finchcontext.com/vat. This
+      // is an SEO "collection this belongs to" signal, separate from the
+      // breadcrumb's parent (the library's own /skills/<category>/ page).
       const app = nodeOf(html, "SoftwareApplication");
       const hub = app?.isPartOf?.url;
       if (!hub) continue; // unmapped folder slug → no hub, nothing to assert
@@ -472,13 +495,6 @@ describe("category hub links & breadcrumb structured data", () => {
       // The hub is a clean root-level /<slug> URL, not the old /ai-skills/ path.
       if (!/^https:\/\/finchcontext\.com\/[a-z-]+$/.test(hub))
         offenders.push(`${s.relPath}: hub not a clean /<slug> URL → ${hub}`);
-      // Visible breadcrumb crumb links to the hub…
-      if (!html.includes(`<a href="${hub}">`))
-        offenders.push(`${s.relPath}: visible crumb missing → ${hub}`);
-      // …and the BreadcrumbList lists it.
-      const bc = nodeOf(html, "BreadcrumbList");
-      if (!bc?.itemListElement?.some((el) => el.item === hub))
-        offenders.push(`${s.relPath}: hub missing from BreadcrumbList`);
     }
     expect(offenders).toEqual([]);
     expect(linked).toBeGreaterThan(0); // the mapping actually links real skills

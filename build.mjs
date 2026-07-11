@@ -432,7 +432,7 @@ ${tagline}        <p class="skill-intro__value"><strong>${esc(c.heading)}</stron
       </aside>`;
 }
 
-function pageTemplate({ title, description, keywords, canonical, region, regionName, bodyHtml, source, h1, steps, uuid, kind = "skill", categoryLabel = "", categoryHref = "", copyLabel = "Copy & use skill" }) {
+function pageTemplate({ title, description, keywords, canonical, region, regionName, bodyHtml, source, h1, steps, uuid, kind = "skill", categoryLabel = "", categoryHref = "", categoryPageLabel = "", categoryPageHref = "", copyLabel = "Copy & use skill" }) {
   const noun = kind === "agent" ? "agent" : "skill";
   // Use the manifest name (the card-facing title) for the visible tagline, the
   // <title> and the FAQ — agent doc H1s carry an "Agent: " prefix we don't want
@@ -547,15 +547,18 @@ function pageTemplate({ title, description, keywords, canonical, region, regionN
 
   // Breadcrumb trail (mirrors the visible nav) → BreadcrumbList, so search
   // engines get the page's place in the hierarchy, including its category and
-  // the skill/agent name as the final crumb. The category crumb links to the
-  // category landing page when the category has a hub (skills only).
+  // the skill/agent name as the final crumb. The category crumb links back to
+  // this library's own category page (/skills/<category>/) — the page that
+  // lists the skill's siblings — which is always generated, so every skill page
+  // has a working "back to category" step. (The SPA marketing hub, /<slug>, is
+  // still exposed separately as the SoftwareApplication's isPartOf collection.)
   const crumbTrail = [
     { name: "Home", item: appHome(region) },
     kind === "agent"
       ? { name: "Agents", item: `${SITE}${appPrefix(region)}/agents` }
       : { name: "Skills", item: `${BASE}/` },
-    ...(kind !== "agent" && categoryHref
-      ? [{ name: categoryLabel, item: categoryHref }]
+    ...(kind !== "agent" && categoryPageHref
+      ? [{ name: categoryPageLabel, item: categoryPageHref }]
       : []),
     { name: title, item: canonical },
   ];
@@ -611,8 +614,8 @@ ${siteHeader(region)}
           ? `<a href="${esc(`${SITE}${appPrefix(region)}/agents`)}">Agents</a>`
           : `<a href="${BASE}/">Skills</a>`}
         <span aria-hidden="true">›</span>
-        ${kind !== "agent" && categoryHref
-          ? `<a href="${esc(categoryHref)}">${esc(categoryLabel)}</a>
+        ${kind !== "agent" && categoryPageHref
+          ? `<a href="${esc(categoryPageHref)}">${esc(categoryPageLabel)}</a>
         <span aria-hidden="true">›</span>
         `
           : ""}${kind === "agent"
@@ -917,6 +920,10 @@ for (const category of categoryDirs) {
       kind: "skill",
       categoryLabel: skillCategoryLabel(skill.file),
       categoryHref: categoryHubUrl(skillCategoryKey(skill.file)),
+      // The library's own category page — where this skill's siblings live —
+      // so the breadcrumb can navigate back to it (always generated).
+      categoryPageLabel: categoryLabelForSlug(category),
+      categoryPageHref: `${BASE}/${category}/`,
     });
 
     const outFile = join(OUT, htmlPath);
