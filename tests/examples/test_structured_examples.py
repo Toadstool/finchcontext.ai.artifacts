@@ -158,7 +158,7 @@ _VALIDATORS = {
 # --- registry: skill rel-path -> (format, spec) ------------------------------
 
 SPECS = {
-    "us/information-returns/build-1099-iris-csv.md": (
+    "us/income-corporate-tax/build-1099-iris-csv.md": (
         "iris_csv",
         {"required_columns": ["IssuerTIN", "RecipientTIN", "RecipientName"]},
     ),
@@ -170,12 +170,12 @@ SPECS = {
         "record_sequence",
         {"marker": "StateAcct", "order": ["A", "B", "E", "S", "T", "F"]},
     ),
-    "us/legal-ediscovery/build-ledes-1998b-invoice.md": ("ledes_1998b", {}),
-    "us/healthcare-edi/build-837-claim-edi.md": ("x12", {}),
-    "us/healthcare-edi/build-834-enrollment-edi.md": (
+    "us/legal/build-ledes-1998b-invoice.md": ("ledes_1998b", {}),
+    "us/industry-solutions/build-837-claim-edi.md": ("x12", {}),
+    "us/industry-solutions/build-834-enrollment-edi.md": (
         "x12_transaction_set", {"marker": "ST*834*"},
     ),
-    "us/healthcare-edi/build-270-271-eligibility-edi.md": (
+    "us/industry-solutions/build-270-271-eligibility-edi.md": (
         "x12_transaction_set", {"marker": "ST*270*"},
     ),
 }

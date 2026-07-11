@@ -24,13 +24,13 @@ SCHEMAS = HERE / "schemas"
 # Map a skill rel-path -> JSON Schema file validating its (plain-JSON) worked
 # example. Grow this one filing format at a time.
 SCHEMA_MAP = {
-    "uk/mtd/build-mtd-vat-return-json.md": SCHEMAS / "uk" / "mtd-vat-return.schema.json",
-    "us/sanctions/screen-ofac-sdn.md": SCHEMAS / "us" / "ofac-sdn-screening.schema.json",
-    "us/legal-ediscovery/build-production-qc-report.md":
+    "uk/indirect-tax-trade/build-mtd-vat-return-json.md": SCHEMAS / "uk" / "mtd-vat-return.schema.json",
+    "us/risk-compliance-privacy/screen-ofac-sdn.md": SCHEMAS / "us" / "ofac-sdn-screening.schema.json",
+    "us/legal/build-production-qc-report.md":
         SCHEMAS / "us" / "production-qc-report.schema.json",
-    "us/legal-ediscovery/detect-pii-phi-in-document.md":
+    "us/legal/detect-pii-phi-in-document.md":
         SCHEMAS / "us" / "pii-phi-detection.schema.json",
-    "us/legal-ediscovery/generate-review-coding-protocol.md":
+    "us/legal/generate-review-coding-protocol.md":
         SCHEMAS / "us" / "review-coding-protocol.schema.json",
 }
 
@@ -38,7 +38,7 @@ SCHEMA_MAP = {
 # JSONC (``//`` field comments). Comments are stripped before validation. These
 # are deliberately separate from SCHEMA_MAP, whose blocks must be literal JSON.
 JSONC_SCHEMA_MAP = {
-    "us/legal-ediscovery/build-redaction-instruction-set.md":
+    "us/legal/build-redaction-instruction-set.md":
         SCHEMAS / "us" / "redaction-instruction.schema.json",
 }
 
