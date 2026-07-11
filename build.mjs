@@ -50,9 +50,9 @@ function appHome(region) {
 
 // The site header — identical markup/styling to the web app's <Header> (logo +
 // primary nav). Rendered on every static skills page so the whole site shares
-// one header. Mirrors the web app's <Header> nav exactly (Home / Contact /
-// Blog): the links carry the region prefix into the SPA so navigating in keeps
-// the active market (e.g. /en-poland/blog).
+// one header. Mirrors the web app's <Header> nav exactly (Home / Case Studies /
+// Contact / Blog): the links carry the region prefix into the SPA so navigating
+// in keeps the active market (e.g. /en-poland/blog).
 function siteHeader(region) {
   const base = `${SITE}${appPrefix(region)}`;
   return `    <header class="header">
@@ -66,6 +66,7 @@ function siteHeader(region) {
         </a>
         <nav class="header__nav" aria-label="Main navigation">
           <a class="header__link" href="${esc(appHome(region))}">Home</a>
+          <a class="header__link" href="${esc(base)}/case-studies">Case Studies</a>
           <a class="header__link" href="${esc(base)}/business">Contact</a>
           <a class="header__link" href="${esc(base)}/blog">Blog</a>
         </nav>
