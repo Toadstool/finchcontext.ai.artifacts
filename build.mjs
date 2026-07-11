@@ -244,42 +244,29 @@ function htmlPathFor(file) {
 // sync with the web app so the label a visitor sees on the SPA card matches the
 // static page it links to.
 const CATEGORY_BY_SLUG = {
-  tax: "tax", "corporate-tax": "tax", "corporation-tax": "tax", "business-tax": "tax",
-  "local-tax": "tax", pit: "tax", "withholding-tax": "tax", wht: "tax", tds: "tax",
-  cis: "tax", trusts: "tax", "information-returns": "tax", "tax-optimization": "tax",
-  "exempt-orgs": "tax", "financial-tax": "tax", "transfer-pricing": "tax",
-  vat: "vat", "sales-tax": "vat", gst: "vat", mtd: "vat",
-  einvoicing: "einvoicing", ksef: "einvoicing", jpk: "einvoicing", mydata: "einvoicing",
-  "online-szamla": "einvoicing", "qualified-invoice": "einvoicing", "saf-t": "einvoicing",
-  sped: "einvoicing",
-  payroll: "payroll", "employment-tax": "payroll", "social-security": "payroll",
-  "health-insurance": "payroll", super: "payroll", pensions: "payroll",
-  "paye-rti": "payroll", zus: "payroll",
-  customs: "customs", intrastat: "customs", eway: "customs", ekaer: "customs",
-  logistics: "customs",
-  "financial-statements": "reporting", "financial-reporting": "reporting", sec: "reporting",
-  accounting: "reporting", statistics: "reporting", "companies-house": "reporting",
-  disclosure: "reporting", sustainability: "reporting",
-  aml: "compliance", sanctions: "compliance", fincen: "compliance", fatca: "compliance",
-  dac7: "compliance", ubo: "compliance", esr: "compliance", regulatory: "compliance",
-  healthcare: "healthcare", "healthcare-edi": "healthcare",
-  "legal-ediscovery": "legal", "legal-arbitration": "legal", foia: "legal",
-  payments: "payments", banking: "payments",
+  "income-corporate-tax": "tax",
+  "indirect-tax-trade": "vat",
+  einvoicing: "einvoicing",
+  payroll: "payroll",
+  "reporting-audit": "reporting",
+  "risk-compliance-privacy": "compliance",
+  legal: "legal",
+  "industry-solutions": "healthcare",
+  "payments-banking": "payments",
 };
 
 // English category labels, mirroring the `en` bundle in the web app's
 // categories.js LABELS.
 const CATEGORY_LABELS = {
   tax: "Income & Corporate Tax",
-  vat: "VAT & Sales Tax",
-  einvoicing: "E-Invoicing & Filing",
+  vat: "Indirect Tax & Trade",
+  einvoicing: "E-Invoicing & Digital Filing",
   payroll: "Payroll & Social",
-  customs: "Customs & Trade",
-  reporting: "Financial Reporting",
-  compliance: "Compliance & AML",
-  healthcare: "Healthcare",
+  reporting: "Reporting & Audit",
+  compliance: "Risk, Compliance & Privacy",
+  healthcare: "Industry Solutions",
   legal: "Legal & eDiscovery",
-  payments: "Payments",
+  payments: "Payments & Banking",
 };
 
 // Prettify an unmapped folder slug ("qualified-invoice" → "Qualified Invoice"),

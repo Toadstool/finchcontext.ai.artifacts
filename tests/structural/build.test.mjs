@@ -591,7 +591,7 @@ describe("llms.txt map", () => {
 describe("template/JSON-LD shape regression (snapshot)", () => {
   it("the MTD VAT page exposes the expected graph shape", () => {
     const html = readFileSync(
-      join(out, "mtd", "skills", "build-mtd-vat-return-json.html"),
+      join(out, "indirect-tax-trade", "skills", "build-mtd-vat-return-json.html"),
       "utf8"
     );
     const ld = jsonLd(html);

@@ -49,7 +49,7 @@ Each category folder holds its skills and agents in two sibling subfolders —
 `skills.json` and `agents.json` manifests at the category root. A category
 without a generated agent has no `agents/` folder.
 
-- **Category** folders group related skills (e.g. `ksef`, `employment-tax`, `healthcare-edi`, `vat`). They are the library's primary axis and the URL segment for the published pages (`/ai-artifacts/<category>/skills/<skill>.html`).
+- **Category** folders are the nine top-level categories (`income-corporate-tax`, `indirect-tax-trade`, `einvoicing`, `payroll`, `reporting-audit`, `risk-compliance-privacy`, `legal`, `industry-solutions`, `payments-banking`), mirroring the nine categories in `finchcontext.web/src/categories.js`. They are the library's primary axis and the URL segment for the published pages (`/ai-artifacts/<category>/skills/<skill>.html`).
 - **Region** is a `region` field on every skill (and agent), whose valid values match the keys in `REGION_NAMES` in `build.mjs` (e.g. `us`, `poland`, `uk`). It drives page labels, the web app's markets, and agent grouping — but is never a path segment.
 - **Skill file names** use lowercase kebab-case and describe the action: `generate-ksef-fa2-xml.md`, `build-941-mef-xml.md`. A skill's `file` in the manifest is the root-relative `<category>/skills/<skill-name>.md`. Where the same file name would collide across regions, the region slug is appended (`build-ledes-1998b-billing-canada.md`).
 - **Agents** are not hand-authored — each category's `agents/` tree and `agents.json` are generated from the skills by `build-agents.mjs` (see [Agents](#agents)). An agent is homed under its **primary category** (the first, in sorted order, of the categories its skills touch) and named `<region>-<process>`. The repo-root `AGENTS.md` indexes them all.
@@ -317,17 +317,18 @@ bundle, and whether a new agent earns its place. They are also the rubric the
 
 ### Process grouping
 
-Skills are grouped by the ten top-level **domains** the web app defines in
-`finchcontext.web/src/categories.js` (tax, vat, einvoicing, payroll, customs, reporting,
-compliance, healthcare, legal, payments). Those domains are partitioned into six
-**processes** — each skill belongs to exactly one:
+Each category folder maps to one agent-generation **domain** (`SLUG_DOMAIN` in
+`build-agents.mjs`): tax, vat, einvoicing, payroll, reporting, compliance, legal,
+healthcare, payments. The nine-category grouping folded audit into reporting and
+customs into vat, so those two areas are chained inside the reporting and
+indirect-tax agents rather than as standalone domains. The domains are
+partitioned into six **processes** — each skill belongs to exactly one:
 
 | Process (`key`) | Domains bundled | The cycle it runs |
 |---|---|---|
-| Indirect Tax & E-Invoicing (`indirect-tax`) | einvoicing + vat + customs | e-invoices → VAT/sales-tax return & control statements → customs / trade-statistics filings |
+| Indirect Tax & E-Invoicing (`indirect-tax`) | einvoicing + vat | e-invoices → VAT/sales-tax return & control statements → customs / trade-statistics filings |
 | Payroll & Workforce Compliance (`payroll-workforce`) | payroll | payroll-tax returns → social-security / pension contributions → year-end wage statements |
-| Corporate Tax & Statutory Reporting (`direct-tax-reporting`) | tax + reporting | corporate/income-tax & withholding → statutory accounts, disclosures, statistics |
-| Audit & Assurance (`audit`) | audit | tax-authority audit files (SAF-T / FEC / e-audit exports) → statutory-audit support (PBC lists, lead schedules, confirmations, sampling, JE testing) reconciled to the books |
+| Corporate Tax & Statutory Reporting (`direct-tax-reporting`) | tax + reporting | corporate/income-tax & withholding → statutory accounts, disclosures, statistics, and audit-support files (SAF-T / FEC / e-audit exports, PBC lists, confirmations) |
 | Risk, Compliance & Legal (`risk-compliance-legal`) | compliance + legal | AML/sanctions & regulatory → UBO / information-exchange → legal & e-discovery |
 | Healthcare Data Exchange (`healthcare`) | healthcare | claims, eligibility, prescriptions, enrolment |
 | Payments & Treasury (`payments-treasury`) | payments | bank-ready payment / collection files |

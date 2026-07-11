@@ -1,0 +1,673 @@
+{
+  "category": "risk-compliance-privacy",
+  "skills": [
+    {
+      "uuid": "f01c65d1-0bb0-4c49-a820-d4b1433055b3",
+      "name": "Build FinCEN Form 8300 E-File (Cash Payments over $10,000)",
+      "description": "Convert a large cash-receipt record into the Form 8300 BSA e-file — payer identity, treated-as-cash aggregation and payment breakdown — due 15 days after receipt",
+      "tags": [
+        "form-8300",
+        "fincen",
+        "united-states",
+        "bsa",
+        "cash-reporting",
+        "aml",
+        "xml",
+        "build"
+      ],
+      "region": "us",
+      "file": "risk-compliance-privacy/skills/build-8300-bsa-efile.md"
+    },
+    {
+      "uuid": "fe87d329-f565-47e2-a47d-c4d372060e01",
+      "name": "Build an AUSTRAC IFTI / SMR Report (XML)",
+      "description": "Convert reportable transactions or a suspicion case into AUSTRAC IFTI/SMR/TTR XML — reporting entity, transfer details, ordering customer and beneficiary parties, AUD amounts, grounds for suspicion, and a worked example",
+      "tags": [
+        "aml",
+        "austrac",
+        "ifti",
+        "smr",
+        "ttr",
+        "aml-ctf",
+        "australia",
+        "convert"
+      ],
+      "region": "australia",
+      "file": "risk-compliance-privacy/skills/build-austrac-ifti-smr.md"
+    },
+    {
+      "uuid": "81402784-e1a8-409b-a897-edefa5aa00b9",
+      "name": "File Beneficial Ownership Information Report (BOIR)",
+      "description": "Convert beneficial-ownership data into a FinCEN Beneficial Ownership Information Report filed through the BOI E-Filing System. LOW confidence: the March 2025 interim final rule exempts US-formed entities, leaving only foreign reporting companies obligated, and the rule remains subject to litigation — verify current status before any filing.",
+      "tags": [
+        "united states",
+        "usa",
+        "fincen",
+        "boi",
+        "boir",
+        "beneficial ownership",
+        "corporate transparency act",
+        "foreign reporting company",
+        "bsa",
+        "file"
+      ],
+      "region": "us",
+      "file": "risk-compliance-privacy/skills/build-boi-foreign-fincen.md"
+    },
+    {
+      "uuid": "a1bf4aeb-aa57-400f-9955-70599ac5c182",
+      "name": "Vytvoření dohledového výkazu pro ČNB (SDAT XML)",
+      "description": "Převeďte obezřetnostní a statistická data dohlížené osoby na výkaz ve formátu XML pro systém SDAT České národní banky podle technické dokumentace SDAT — obálka s identifikací subjektu, kódem výkazu, verzí datové sady a referenčním obdobím, indikátory a hodnoty členěné podle dimenzí a číselníků, kontroly výkazu, jednotky a zaokrouhlení (Kč v tisících), zosúladenie s účetnictvím a souvisejícími výkazy, s příkladem a lhůtami",
+      "tags": [
+        "cnb",
+        "sdat",
+        "dohledovy vykaz",
+        "obezretnostni vykaznictvi",
+        "datova sada",
+        "ciselniky",
+        "ceska republika",
+        "xml",
+        "build",
+        "regulace",
+        "dohlizena osoba"
+      ],
+      "region": "czech",
+      "file": "risk-compliance-privacy/skills/build-cnb-sdat-report.md"
+    },
+    {
+      "uuid": "8ca37221-1b40-43cb-8c4a-89db82ff606c",
+      "name": "Build a US State-Privacy Consumer-Rights Request Log",
+      "description": "Convert consumer privacy requests into a multi-state rights-request log — request type (access/delete/correct/opt-out/appeal), governing statute and deadline, verification, exemptions and response, and a worked example",
+      "tags": [
+        "data-protection",
+        "ccpa",
+        "cpra",
+        "consumer-rights",
+        "privacy",
+        "us",
+        "build"
+      ],
+      "region": "us",
+      "file": "risk-compliance-privacy/skills/build-consumer-rights-request-log.md"
+    },
+    {
+      "uuid": "f5280915-9105-4a7b-9839-0b767b81eddf",
+      "name": "Build an EBA COREP / FINREP Return (DPM XBRL)",
+      "description": "Convert a bank's own-funds, capital-ratio and financial-statement figures into an EBA COREP/FINREP XBRL instance (DPM taxonomy) — C 01.00/C 03.00 own funds & ratios, FINREP F 01.01/F 02.00, filing indicators, dimensional contexts, and a worked example",
+      "tags": [
+        "regulatory",
+        "corep",
+        "finrep",
+        "eba",
+        "xbrl",
+        "banking",
+        "prudential-reporting",
+        "european-union",
+        "convert"
+      ],
+      "region": "european-union",
+      "file": "risk-compliance-privacy/skills/build-corep-finrep-xbrl.md"
+    },
+    {
+      "uuid": "089e1843-7c05-4894-ab76-95b7ce279eef",
+      "name": "Build a FinCEN CTR Batch XML (Form 112)",
+      "description": "Convert cash-transaction data into a FinCEN Currency Transaction Report (Form 112) batch XML — filing institution, persons and aggregated cash-in/out over $10,000 — for BSA E-Filing",
+      "tags": [
+        "ctr",
+        "fincen",
+        "united-states",
+        "bsa",
+        "form-112",
+        "aml",
+        "xml",
+        "build"
+      ],
+      "region": "us",
+      "file": "risk-compliance-privacy/skills/build-ctr-bsa-xml.md"
+    },
+    {
+      "uuid": "0135c4d4-40cc-4a09-8f33-a855e8051275",
+      "name": "DAC7-Plattformmeldung (PStTG) als DIP-XML erzeugen",
+      "description": "Wandeln Sie Verkäufer- und Transaktionsdaten einer digitalen Plattform in die DAC7-Plattformbetreibermeldung (Plattformen-Steuertransparenzgesetz, PStTG) als DIP-XML für das Bundeszentralamt für Steuern (BZSt) um — Plattformbetreiber und meldepflichtige Verkäufer mit TIN/USt-IdNr. und IBAN, relevante Tätigkeiten (Waren, Dienstleistungen, Vermietung, Verkehrsmittel), quartalsweise Vergütung, DocTypeIndic/DocRefId, Due Diligence, Frist 31. Januar, mit Beispiel (Signatur-Update ab 1.1.2026)",
+      "tags": [
+        "dac7",
+        "psttg",
+        "plattformen-steuertransparenzgesetz",
+        "dpi",
+        "dip-xml",
+        "bzst",
+        "plattformbetreiber",
+        "ust-idnr",
+        "deutschland",
+        "xml",
+        "build"
+      ],
+      "region": "germany",
+      "file": "risk-compliance-privacy/skills/build-dac7-dip-xml.md"
+    },
+    {
+      "uuid": "57e021bb-74e0-4075-8144-c56c43d1fd36",
+      "name": "Build a Personal Data Inventory / Data Map",
+      "description": "Convert system and process inputs into a personal data inventory — per system: data categories, lawful basis, flows (sources and recipients), third-country transfers and retention, and a worked example",
+      "tags": [
+        "data-protection",
+        "data-mapping",
+        "data-inventory",
+        "gdpr",
+        "privacy",
+        "european-union",
+        "build"
+      ],
+      "region": "european-union",
+      "file": "risk-compliance-privacy/skills/build-data-map-inventory.md"
+    },
+    {
+      "uuid": "048e4a7a-8f48-49c4-8ba2-b449fc21602f",
+      "name": "Build the DORA Register of Information",
+      "description": "Convert ICT third-party contract data into the DORA Register of Information xBRL-CSV package (templates B_01–B_99) — providers, arrangements, functions, criticality and subcontracting chains with resolving keys",
+      "tags": [
+        "regulatory",
+        "dora",
+        "register-of-information",
+        "eu",
+        "xbrl-csv",
+        "ict",
+        "build"
+      ],
+      "region": "european-union",
+      "file": "risk-compliance-privacy/skills/build-dora-register-of-information.md"
+    },
+    {
+      "uuid": "40f493e1-310e-4b5d-b3fa-8b098f8a91b6",
+      "name": "Build a Data Protection Impact Assessment (DPIA)",
+      "description": "Convert a processing description into a GDPR DPIA — necessity and proportionality, risks to data subjects (likelihood x severity), mitigations, residual risk and the Article 36 prior-consultation trigger, and a worked example",
+      "tags": [
+        "data-protection",
+        "dpia",
+        "gdpr",
+        "article-35",
+        "privacy",
+        "european-union",
+        "build"
+      ],
+      "region": "european-union",
+      "file": "risk-compliance-privacy/skills/build-dpia.md"
+    },
+    {
+      "uuid": "4b09592d-3983-44a6-990e-bfa031a1f406",
+      "name": "Build a DSAR Response & Disclosure Log",
+      "description": "Convert a subject access request into a response workflow and disclosure log — identity verification, search scope, per-document disclose/redact/withhold decisions, exemptions applied and the one-month deadline, and a worked example",
+      "tags": [
+        "data-protection",
+        "dsar",
+        "subject-access-request",
+        "uk-gdpr",
+        "exemptions",
+        "uk",
+        "build"
+      ],
+      "region": "uk",
+      "file": "risk-compliance-privacy/skills/build-dsar-response-log.md"
+    },
+    {
+      "uuid": "ed267d94-44a5-43fa-a32f-03c5570a55e3",
+      "name": "Build an EMIR REFIT Derivative Report (ISO 20022)",
+      "description": "Convert derivative-contract data into an EMIR REFIT ISO 20022 report (auth.030 XML) for a trade repository — UTI/UPI, counterparty tables, action/event types, notional and valuation, margins, T+1, and a worked example",
+      "tags": [
+        "regulatory",
+        "emir",
+        "derivatives",
+        "esma",
+        "iso-20022",
+        "trade-reporting",
+        "european-union",
+        "convert"
+      ],
+      "region": "european-union",
+      "file": "risk-compliance-privacy/skills/build-emir-refit-report.md"
+    },
+    {
+      "uuid": "16e8b919-c1c6-494f-9dcd-63174f0b3d27",
+      "name": "Build Escheat Due-Diligence Letters & Dormancy Aging",
+      "description": "Convert dormant-property records into the pre-report escheat artifacts — dormancy aging schedule, due-diligence letter batch and a reconciliation that ties to the NAUPA II report totals",
+      "tags": [
+        "escheat",
+        "due-diligence",
+        "united-states",
+        "unclaimed-property",
+        "naupa",
+        "compliance",
+        "build"
+      ],
+      "region": "us",
+      "file": "risk-compliance-privacy/skills/build-escheat-due-diligence-batch.md"
+    },
+    {
+      "uuid": "16b6872f-90df-4e7a-a711-52d9cb90fa67",
+      "name": "Build the FATCA Form 8966 XML",
+      "description": "Convert account-holder data into the FATCA Report (Form 8966) XML for IDES — MessageSpec, ReportingFI GIIN, AccountReport with US TIN and balance, pooled and nil reports, and DocSpec DocRefId/CorrDocRefId corrections",
+      "tags": [
+        "fatca",
+        "form-8966",
+        "us",
+        "irs",
+        "ides",
+        "giin",
+        "aeoi",
+        "xml",
+        "build",
+        "convert"
+      ],
+      "region": "us",
+      "file": "risk-compliance-privacy/skills/build-fatca-8966-xml.md"
+    },
+    {
+      "uuid": "c9d2c460-1ed1-4a79-961b-439bc4a8bc92",
+      "name": "Build FBAR Batch E-File (FinCEN 114 XML)",
+      "description": "Convert foreign financial account data into a FinCEN Report 114 (FBAR) batch XML for the BSA E-Filing System — the $10,000 aggregate threshold, filer identity, financial-interest vs signature-authority accounts, max-value USD conversion, amended/late handling, deadlines (Apr 15 / auto Oct 15), and a worked example",
+      "tags": [
+        "fbar",
+        "fincen 114",
+        "bsa e-filing",
+        "foreign accounts",
+        "fincen",
+        "treasury",
+        "usa",
+        "e-file",
+        "xml",
+        "batch",
+        "compliance",
+        "convert"
+      ],
+      "region": "us",
+      "file": "risk-compliance-privacy/skills/build-fbar-114-batch-xml.md"
+    },
+    {
+      "uuid": "65faa982-c3c2-4734-9783-e3bfa3bf6c62",
+      "name": "Build an FFIEC Call Report (XBRL)",
+      "description": "Convert a US bank's balance-sheet and income figures into the FFIEC 031/041/051 Call Report XBRL for the CDR — MDRM data points (RCFD/RCON/RIAD), Schedules RC/RI/RC-R, balance-sheet and ratio reconciliation, edits, and a worked example",
+      "tags": [
+        "regulatory",
+        "ffiec",
+        "call-report",
+        "mdrm",
+        "xbrl",
+        "banking",
+        "us",
+        "convert"
+      ],
+      "region": "us",
+      "file": "risk-compliance-privacy/skills/build-ffiec-call-report.md"
+    },
+    {
+      "uuid": "d26af674-587f-4589-bf91-e763c86d5dab",
+      "name": "Build a FIC Suspicious Transaction Report (goAML XML)",
+      "description": "Convert a suspicious-activity case into a South African FIC goAML STR/SAR XML — reporting entity (rentity_id), reporting person, transactions with t_from/t_to parties and accounts, ZAR amounts, indicators, narrative, and a worked example",
+      "tags": [
+        "aml",
+        "fic",
+        "goaml",
+        "str",
+        "sar",
+        "fic-act",
+        "south-africa",
+        "convert"
+      ],
+      "region": "south-africa",
+      "file": "risk-compliance-privacy/skills/build-fic-goaml-str.md"
+    },
+    {
+      "uuid": "ccd479f7-c49c-48dc-a266-19f8e5ac276f",
+      "name": "Build a FINTRAC STR / LCTR Batch Report",
+      "description": "Convert a suspicion case or large-cash transactions into a FINTRAC STR/LCTR batch report — reporting entity, transactions with starting/completing actions, conductors, CAD amounts, reasons for suspicion, and a worked example",
+      "tags": [
+        "aml",
+        "fintrac",
+        "str",
+        "lctr",
+        "pcmltfa",
+        "canada",
+        "convert"
+      ],
+      "region": "canada",
+      "file": "risk-compliance-privacy/skills/build-fintrac-str-batch.md"
+    },
+    {
+      "uuid": "70745bbb-d924-44bd-aa4a-6476307853da",
+      "name": "Build a FIU-IND STR / CTR (FINnet XML)",
+      "description": "Convert a flagged case into a FIU-IND report (STR/CTR/NTR) in the FINnet XML schema — reporting entity, accounts, transactions, individual/entity parties, grounds of suspicion, and a worked example",
+      "tags": [
+        "aml",
+        "fiu-ind",
+        "str",
+        "ctr",
+        "finnet",
+        "pmla",
+        "india",
+        "convert"
+      ],
+      "region": "india",
+      "file": "risk-compliance-privacy/skills/build-fiu-ind-str-xml.md"
+    },
+    {
+      "uuid": "941cb8d9-70fc-4356-92dc-d19ed3380d24",
+      "name": "Build a GDPR Personal Data Breach Notification",
+      "description": "Convert breach facts into the GDPR Article 33 supervisory-authority notification and Article 34 data-subject notice — nature, categories and approximate numbers, consequences, measures, DPO contact and the 72-hour clock, and a worked example",
+      "tags": [
+        "data-protection",
+        "gdpr",
+        "breach-notification",
+        "article-33",
+        "article-34",
+        "european-union",
+        "build"
+      ],
+      "region": "european-union",
+      "file": "risk-compliance-privacy/skills/build-gdpr-breach-notification.md"
+    },
+    {
+      "uuid": "08e9fa43-3e4a-4153-8091-ec3327262aa4",
+      "name": "إنشاء بلاغ المعاملات المشبوهة (STR/SAR) بصيغة goAML",
+      "description": "حوّل بيانات حالة الاشتباه إلى بلاغ goAML بصيغة XML — بلاغ معاملة مشبوهة (STR) أو نشاط مشبوه (SAR) — يُقدَّم لوحدة المعلومات المالية (FIU) في مصرف الإمارات المركزي عبر منصة goAML — تحديد نوع البلاغ، وكتلة المعاملات بأطرافها ومبالغها بالدرهم أو كتلة النشاط، وتحديد الأشخاص والحسابات والكيانات بالكامل (الهوية الإماراتية/الجواز)، وصياغة أسباب الاشتباه، وعدم التنبيه، والتحقق من المخطط، مع مثال",
+      "tags": [
+        "goaml",
+        "str",
+        "sar",
+        "غسل الاموال",
+        "aml",
+        "fiu",
+        "مصرف الامارات المركزي",
+        "uae",
+        "xml",
+        "convert",
+        "بلاغ"
+      ],
+      "region": "uae",
+      "file": "risk-compliance-privacy/skills/build-goaml-str-xml.md"
+    },
+    {
+      "uuid": "9394e650-2b3e-4df8-b5f6-a1d8ad14508a",
+      "name": "Build a MiFIR Transaction Report (ESMA ISO 20022)",
+      "description": "Convert executed-trade data into an ESMA MiFIR transaction report (auth.016 ISO 20022 XML) — executing/buyer/seller identification (LEI or national ID/CONCAT), instrument, price, venue MIC, short-sale and waiver flags, T+1, and a worked example",
+      "tags": [
+        "regulatory",
+        "mifir",
+        "transaction-reporting",
+        "esma",
+        "iso-20022",
+        "securities",
+        "european-union",
+        "convert"
+      ],
+      "region": "european-union",
+      "file": "risk-compliance-privacy/skills/build-mifir-transaction-report.md"
+    },
+    {
+      "uuid": "c4332ff7-86d6-4be9-844d-525b64aeca7d",
+      "name": "MNB felügyeleti adatszolgáltatás (XML / XBRL) létrehozása",
+      "description": "Alakítsa át a felügyelt intézmény prudenciális/működési adatait MNB (Magyar Nemzeti Bank) felügyeleti adatszolgáltatássá strukturált XML vagy XBRL formátumban, az elektronikus adatszolgáltatási rendszeren keresztül — az intézményi azonosító (törzsszám), a vonatkozási időszak és a tábla (statement) kódja, a sor-/oszlopkódokhoz (XML) vagy taxonómiai fogalmakhoz (XBRL kontextusok/dimenziók) rendelt adatcellák, a táblán belüli és táblák közötti ellenőrzések és előjelszabályok betartásával, kidolgozott példával",
+      "tags": [
+        "mnb",
+        "felugyeleti adatszolgaltatas",
+        "xbrl",
+        "tabla",
+        "torzsszam",
+        "corep",
+        "finrep",
+        "magyarorszag",
+        "build",
+        "xml"
+      ],
+      "region": "hungary",
+      "file": "risk-compliance-privacy/skills/build-mnb-supervisory-report.md"
+    },
+    {
+      "uuid": "78ef0e17-b291-43dc-8739-21b8afbc3152",
+      "name": "Build a NAUPA II Unclaimed Property Report",
+      "description": "Convert dormant-account and outstanding-check data into NAUPA II state escheat files — dormancy and priority-rule routing, due-diligence drops, and SUMINFO totals equal to the remittance",
+      "tags": [
+        "escheat",
+        "naupa",
+        "unclaimed-property",
+        "us",
+        "state-filing",
+        "build"
+      ],
+      "region": "us",
+      "file": "risk-compliance-privacy/skills/build-naupa2-unclaimed-property.md"
+    },
+    {
+      "uuid": "b61d9878-8827-460e-a1c6-8135c4ecc737",
+      "name": "Vytvorenie výkazu pre NBS (IS SCP)",
+      "description": "Preveďte údaje dohliadaného subjektu na predpísaný výkaz/hlásenie v štruktúrovanom formáte (XML) pre Národnú banku Slovenska cez Informačný systém zberu a spracovania dát (IS SCP/STATUS) — identifikácia subjektu (IČO, kód subjektu pridelený NBS), kód výkazu, dátum a periodicita, prudenčné a štatistické ukazovatele a dimenzie podľa opatrenia NBS, jednotky a zaokrúhľovanie (EUR/tisíce), kontroly, krížové väzby a riadny/opravný výkaz, s vyriešeným príkladom",
+      "tags": [
+        "nbs",
+        "narodna banka slovenska",
+        "is scp",
+        "status",
+        "vykaz",
+        "hlasenie",
+        "dohlad",
+        "regulacia",
+        "slovensko",
+        "xml",
+        "build",
+        "convert"
+      ],
+      "region": "slovakia",
+      "file": "risk-compliance-privacy/skills/build-nbs-iscp-report.md"
+    },
+    {
+      "uuid": "2d6072a0-c9d5-4dde-9eed-d32aee5d73cc",
+      "name": "Déclarer les bénéficiaires effectifs (RBE) auprès de l'INPI",
+      "description": "Transformez la structure de détention et de contrôle en déclaration au registre des bénéficiaires effectifs (RBE), déposée à l'INPI via le Guichet unique — identification de chaque bénéficiaire effectif selon le test de détention (>25 % du capital ou des droits de vote) ou de contrôle, traçage des chaînes indirectes, identité (nom, date et lieu de naissance, nationalité, adresse) et modalités du contrôle (% capital et droits de vote, direct/indirect), mécanisme subsidiaire du représentant légal, mise à jour sous 30 jours, avec exemple",
+      "tags": [
+        "rbe",
+        "beneficiaires effectifs",
+        "ubo",
+        "inpi",
+        "guichet unique",
+        "aml",
+        "france",
+        "registre",
+        "convert",
+        "controle",
+        "siren"
+      ],
+      "region": "france",
+      "file": "risk-compliance-privacy/skills/build-rbe-declaration-inpi.md"
+    },
+    {
+      "uuid": "b71ef75f-2f39-4a3f-9365-53eb455a0e6a",
+      "name": "Build a Records of Processing Activities (ROPA) Register",
+      "description": "Convert processing data into a GDPR Article 30 ROPA register — controller/processor role, purposes, lawful basis, data-subject and data categories, recipients, third-country transfers and safeguards, retention and TOMs, and a worked example",
+      "tags": [
+        "data-protection",
+        "ropa",
+        "gdpr",
+        "article-30",
+        "privacy",
+        "european-union",
+        "build"
+      ],
+      "region": "european-union",
+      "file": "risk-compliance-privacy/skills/build-ropa-register.md"
+    },
+    {
+      "uuid": "d510c634-7807-43d2-8a04-ffcbd22e29b2",
+      "name": "Build a FinCEN SAR Batch XML (Form 111)",
+      "description": "Convert a suspicious-activity case file into a FinCEN SAR (Form 111) batch XML — subjects, activity classification codes, recomputed cumulative amounts and the Part V narrative — for BSA E-Filing",
+      "tags": [
+        "sar",
+        "fincen",
+        "united-states",
+        "bsa",
+        "form-111",
+        "aml",
+        "xml",
+        "build"
+      ],
+      "region": "us",
+      "file": "risk-compliance-privacy/skills/build-sar-bsa-xml.md"
+    },
+    {
+      "uuid": "2c3b8350-478d-4655-83a1-a8c70117b078",
+      "name": "Zgłoszenie do CRBR (Centralny Rejestr Beneficjentów Rzeczywistych)",
+      "description": "Przekształć strukturę własności i kontroli w zgłoszenie do CRBR — identyfikacja beneficjentów rzeczywistych według testu własności (>25%) i kontroli, śledzenie pośrednich powiązań, dane osoby (PESEL lub data urodzenia, obywatelstwo) oraz charakter i zakres uprawnień, mechanizm zastępczy (osoba zarządzająca wyższego szczebla), termin aktualizacji i podpis kwalifikowany/profil zaufany, z przykładem dla systemu CRBR Ministerstwa Finansów",
+      "tags": [
+        "crbr",
+        "beneficjent rzeczywisty",
+        "ubo",
+        "aml",
+        "rejestr",
+        "ministerstwo finansow",
+        "polska",
+        "xml",
+        "build",
+        "wlasnosc",
+        "profil zaufany"
+      ],
+      "region": "poland",
+      "file": "risk-compliance-privacy/skills/file-crbr-ubo-xml.md"
+    },
+    {
+      "uuid": "eea31f30-fe32-4607-aaea-ba8271c0dd83",
+      "name": "تقديم إخطار وتقرير قواعد الجوهر الاقتصادي (ESR)",
+      "description": "حوّل بيانات الأنشطة ذات الصلة والدخل إلى إخطار وتقرير قواعد الجوهر الاقتصادي (ESR) عبر بوابة وزارة المالية — تفاصيل المرخَّص له والسنة المالية والنشاط ذي الصلة، ودخل النشاط، وأنشطة توليد الدخل الأساسية (CIGAs)، ومؤشرات الجوهر من الموظفين والمقار والنفقات في الإمارات، والإدارة والتوجيه عبر اجتماعات مجلس الإدارة، والإعفاءات، مع مثال ومراعاة المهل والقرار الوزاري رقم 100 لسنة 2020",
+      "tags": [
+        "الإمارات",
+        "uae",
+        "esr",
+        "الجوهر الاقتصادي",
+        "وزارة المالية",
+        "mof",
+        "اخطار",
+        "تقرير",
+        "economic substance",
+        "report",
+        "file"
+      ],
+      "region": "uae",
+      "file": "risk-compliance-privacy/skills/file-esr-notification-report.md"
+    },
+    {
+      "uuid": "c80bbe16-e075-4291-a089-bc2cadb28ecb",
+      "name": "Verdachtsmeldung (STR) als goAML-XML einreichen",
+      "description": "Wandeln Sie einen Verdachtsfall in eine Verdachtsmeldung (Suspicious Transaction Report, STR) als goAML-XML für die deutsche FIU (Zentralstelle für Finanztransaktionsuntersuchungen) über das goAML-Portal um — meldende Stelle (rentity_id) und Geldwäschebeauftragter, Transaktionen mit Beträgen in Euro, beteiligte Personen (Geburtsdatum, Staatsangehörigkeit, Ausweis), Konten (IBAN/BIC), Verdachtsindikatoren und Sachverhalt, Ausführungsverbot und unverzügliche Meldung nach § 43 GwG, mit Beispiel",
+      "tags": [
+        "goaml",
+        "verdachtsmeldung",
+        "str",
+        "geldwaesche",
+        "gwg",
+        "fiu",
+        "aml",
+        "verpflichtete",
+        "deutschland",
+        "xml",
+        "build"
+      ],
+      "region": "germany",
+      "file": "risk-compliance-privacy/skills/file-goaml-verdachtsmeldung-xml.md"
+    },
+    {
+      "uuid": "ff3f91ce-4029-4436-9c13-0858b8a87cdd",
+      "name": "Podanie do Registra partnerov verejného sektora (RPVS)",
+      "description": "Pripravte údaje partnera verejného sektora a jeho konečných užívateľov výhod (KÚV) pre zápis do RPVS — identifikácia KÚV podľa testu vlastníctva (>25%)/kontroly s vystopovaním celého vlastníckeho reťazca, identita osôb (meno, dátum narodenia, adresa, štátna príslušnosť), príznak verejného funkcionára, verifikačný dokument a podanie prostredníctvom oprávnenej osoby, s príkladom (zákon 315/2016)",
+      "tags": [
+        "rpvs",
+        "konecny uzivatel vyhod",
+        "kuv",
+        "ubo",
+        "partner verejneho sektora",
+        "opravnena osoba",
+        "aml",
+        "slovensko",
+        "register",
+        "verifikacny dokument"
+      ],
+      "region": "slovakia",
+      "file": "risk-compliance-privacy/skills/file-rpvs-ubo.md"
+    },
+    {
+      "uuid": "8f991a00-d93b-487d-a051-7e0eda77e2be",
+      "name": "تقديم إقرار المالك المستفيد الحقيقي (UBO)",
+      "description": "حوّل هيكل الملكية والسيطرة إلى إقرار المالك المستفيد الحقيقي (UBO) لدى السجل التجاري أو سلطة المنطقة الحرة وفق قرار مجلس الوزراء رقم 109 لسنة 2023 — سجل المستفيدين الحقيقيين، وسجل الشركاء والمساهمين، وسجل المديرين بالوكالة، وتتبّع الشخص الطبيعي الذي يملك أو يسيطر على 25% أو أكثر، والهوية الإماراتية أو الجواز، وأساس وتواريخ الانتفاع، مع مثال ومراعاة مهلة الإخطار بالتغييرات",
+      "tags": [
+        "الإمارات",
+        "uae",
+        "ubo",
+        "المالك المستفيد",
+        "المستفيد الحقيقي",
+        "سجل",
+        "قرار 109",
+        "beneficial owner",
+        "registrar",
+        "file"
+      ],
+      "region": "uae",
+      "file": "risk-compliance-privacy/skills/file-ubo-declaration.md"
+    },
+    {
+      "uuid": "3a992a5a-d22c-4686-b248-01c73b5750ce",
+      "name": "Générer le reporting prudentiel ACPR (RUBA — XBRL)",
+      "description": "Transformez les données prudentielles et comptables d'un établissement de crédit en reporting RUBA (Reporting Unifié des Banques et Assimilés), au format XBRL, transmis à l'ACPR / Banque de France via le portail OneGate — taxonomie RUBA 1.2.x et taxonomies EBA (COREP fonds propres/solvabilité, FINREP, AnaCredit), contexte par CIB/LEI et date d'arrêté, faits monétaires en euros et ratios (LCR/NSFR), contrôles de validation taxonomiques et cohérence inter-états",
+      "tags": [
+        "ruba",
+        "acpr",
+        "banque de france",
+        "onegate",
+        "corep",
+        "finrep",
+        "anacredit",
+        "xbrl",
+        "prudentiel",
+        "france",
+        "generer",
+        "lei"
+      ],
+      "region": "france",
+      "file": "risk-compliance-privacy/skills/generate-acpr-ruba-xbrl.md"
+    },
+    {
+      "uuid": "62663b10-256f-4bdd-a2cc-86b0a944a1fd",
+      "name": "Generate FCA RegData / BoE BEEDS Return (XBRL)",
+      "description": "Assemble a firm's prudential and financial data into a regulatory return as XBRL for the FCA RegData platform or Bank of England BEEDS portal — COREP/FINREP/PRA templates against the EBA Taxonomy 3.x DPM, LEI context, GBP facts, filing indicators and EBA validation rules, with a worked example.",
+      "tags": [
+        "united kingdom",
+        "uk",
+        "fca",
+        "regdata",
+        "beeds",
+        "bank of england",
+        "corep",
+        "finrep",
+        "regulatory",
+        "xbrl",
+        "generate"
+      ],
+      "region": "uk",
+      "file": "risk-compliance-privacy/skills/generate-fca-regdata-xbrl.md"
+    },
+    {
+      "uuid": "4196b400-66bc-4509-b110-d7c78c554255",
+      "name": "Screen Against OFAC SDN / Consolidated Sanctions List",
+      "description": "Screen a party list against the OFAC SDN and Consolidated Sanctions lists — ingest the official OFAC XML/CSV/SDN-Advanced files, normalize and fuzzy-match names against primary names and aliases (AKA/FKA), disambiguate with DOB/nationality/ID/vessel-IMO, apply the 50% Rule, and emit scored potential matches with block/reject/clear decisions and a worked example",
+      "tags": [
+        "ofac",
+        "sdn",
+        "sanctions",
+        "screening",
+        "aml",
+        "treasury",
+        "usa",
+        "consolidated list",
+        "50% rule",
+        "compliance",
+        "kyc"
+      ],
+      "region": "us",
+      "file": "risk-compliance-privacy/skills/screen-ofac-sdn.md"
+    }
+  ]
+}

@@ -1,0 +1,50 @@
+{
+  "category": "indirect-tax-trade",
+  "agents": [
+    {
+      "uuid": "fe5e085c-735b-5083-a87c-a5ca53a34ca7",
+      "process": "indirect-tax",
+      "region": "ireland",
+      "name": "Ireland Indirect Tax & E-Invoicing Agent",
+      "description": "Complex, multi-step Indirect Tax & E-Invoicing process for Ireland: the recurring indirect-tax cycle — issue/convert structured e-invoices, build the VAT/sales-tax return and control statements, and file the related customs / trade-statistics declarations. Orchestrates 3 skills end to end with intake, cross-filing reconciliation and submission gates.",
+      "skillStepCount": 3,
+      "stepCount": 6,
+      "categorySlugs": [
+        "indirect-tax-trade"
+      ],
+      "file": "indirect-tax-trade/agents/ireland-indirect-tax.agent.json",
+      "doc": "indirect-tax-trade/agents/ireland-indirect-tax.agent.md",
+      "fullDoc": "indirect-tax-trade/agents/ireland-indirect-tax.agent.full.md"
+    },
+    {
+      "uuid": "b76cf9e2-f9d0-5f4e-998b-3e75d0d390e7",
+      "process": "indirect-tax",
+      "region": "uk",
+      "name": "United Kingdom Indirect Tax & E-Invoicing Agent",
+      "description": "Complex, multi-step Indirect Tax & E-Invoicing process for United Kingdom: the recurring indirect-tax cycle — issue/convert structured e-invoices, build the VAT/sales-tax return and control statements, and file the related customs / trade-statistics declarations. Orchestrates 6 skills end to end with intake, cross-filing reconciliation and submission gates.",
+      "skillStepCount": 6,
+      "stepCount": 9,
+      "categorySlugs": [
+        "indirect-tax-trade"
+      ],
+      "file": "indirect-tax-trade/agents/uk-indirect-tax.agent.json",
+      "doc": "indirect-tax-trade/agents/uk-indirect-tax.agent.md",
+      "fullDoc": "indirect-tax-trade/agents/uk-indirect-tax.agent.full.md"
+    },
+    {
+      "uuid": "705ccaef-f26b-574e-9f7f-dba15ede9ffc",
+      "process": "indirect-tax",
+      "region": "us",
+      "name": "United States Indirect Tax & E-Invoicing Agent",
+      "description": "Complex, multi-step Indirect Tax & E-Invoicing process for United States: the recurring indirect-tax cycle — issue/convert structured e-invoices, build the VAT/sales-tax return and control statements, and file the related customs / trade-statistics declarations. Orchestrates 4 skills end to end with intake, cross-filing reconciliation and submission gates.",
+      "skillStepCount": 4,
+      "stepCount": 7,
+      "categorySlugs": [
+        "indirect-tax-trade"
+      ],
+      "file": "indirect-tax-trade/agents/us-indirect-tax.agent.json",
+      "doc": "indirect-tax-trade/agents/us-indirect-tax.agent.md",
+      "fullDoc": "indirect-tax-trade/agents/us-indirect-tax.agent.full.md"
+    }
+  ]
+}

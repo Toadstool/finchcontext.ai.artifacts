@@ -60,7 +60,7 @@ Convert ordinary B2B invoice data into the Turkish e-Fatura XML in the UBL-TR 1.
 Convert a period's sales and purchase data into the Turkish KDV1 VAT return prepared in the Beyanname Düzenleme Programı (BDP) and filed via e-Beyanname — matrah per rate (20%/10%/1%) with hesaplanan KDV, indirilecek KDV plus önceki dönemden devreden KDV, istisna/ihracat/tevkifat sections, and the ödenecek KDV versus sonraki döneme devreden KDV settlement with a worked example.
 
 
-[View skill details →](/ai-artifacts/vat/skills/build-kdv-beyannamesi.html)
+[View skill details →](/ai-artifacts/indirect-tax-trade/skills/build-kdv-beyannamesi.html)
 
 > **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
 

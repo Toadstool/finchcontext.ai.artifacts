@@ -1,0 +1,57 @@
+{
+  "schemaVersion": 1,
+  "generatedBy": "FinchContext Regional Agent Builder",
+  "uuid": "2401f967-9861-5a2a-b8f3-17205c9b6d44",
+  "region": "greece",
+  "process": "indirect-tax",
+  "name": "Greece Indirect Tax & E-Invoicing Agent",
+  "description": "Complex, multi-step Indirect Tax & E-Invoicing process for Greece: the recurring indirect-tax cycle — issue/convert structured e-invoices, build the VAT/sales-tax return and control statements, and file the related customs / trade-statistics declarations. Orchestrates 3 skills end to end with intake, cross-filing reconciliation and submission gates.",
+  "skillStepCount": 3,
+  "steps": [
+    {
+      "order": 1,
+      "type": "custom",
+      "title": "Intake & scope",
+      "instruction": "Collect the source data for the Greece Indirect Tax & E-Invoicing cycle (PDFs, CSVs, ledger/payroll exports, JSON). Confirm the legal entity, identifiers (tax / registration numbers) and the period in scope, then confirm which of these outputs are required this cycle: Build a myDATA Expenses Classification; Build a myDATA Invoice Document; Build the Greek Periodic VAT Return (F2)."
+    },
+    {
+      "order": 2,
+      "type": "skill",
+      "name": "Build a myDATA Expenses Classification",
+      "skillId": "b96e85cb-c2a3-4609-a46e-d7b423b70321",
+      "region": "greece",
+      "skillFile": "einvoicing/skills/build-mydata-expenses-classification.md",
+      "description": "Convert received purchase invoices into the AADE ExpensesClassificationsDoc XML — E3 and VAT-deduction codes per line, keyed by MARK, reconciled to the F2 input-VAT boxes"
+    },
+    {
+      "order": 3,
+      "type": "skill",
+      "name": "Build a myDATA Invoice Document",
+      "skillId": "c09c9867-34d9-4c91-9602-8d7957951fe6",
+      "region": "greece",
+      "skillFile": "einvoicing/skills/build-mydata-invoice.md",
+      "description": "Convert invoice data into an AADE myDATA InvoicesDoc XML — invoice type codes, issuer/counterpart VAT (afm), invoice lines with vatCategory, income classification (E3) categories, summary totals, and MARK/UID handling"
+    },
+    {
+      "order": 4,
+      "type": "skill",
+      "name": "Build the Greek Periodic VAT Return (F2)",
+      "skillId": "13cd9fcc-45c7-4744-b61d-8f4c1c5eafd6",
+      "region": "greece",
+      "skillFile": "indirect-tax-trade/skills/build-vat-return-f2.md",
+      "description": "Convert sales/purchase ledgers into the AADE F2 periodic VAT return — per-rate outputs, deductible input VAT, intra-EU boxes, and the settlement, reconciled to the myDATA ledger"
+    },
+    {
+      "order": 5,
+      "type": "custom",
+      "title": "Cross-filing reconciliation",
+      "instruction": "Reconcile shared figures and identifiers across every output produced above so the Indirect Tax & E-Invoicing filings agree with one another (e.g. invoice totals vs. the VAT return, gross pay vs. social-security bases, ledger vs. statutory accounts). Recompute every derived total — never trust a printed figure. Surface any discrepancy to the user before continuing."
+    },
+    {
+      "order": 6,
+      "type": "custom",
+      "title": "Validate & submit",
+      "instruction": "Run each output through its skill's own validation checklist. For each filing, state the submission channel and statutory deadline, list the pre-submission checks the user must perform in the official portal, and confirm with the user before they file."
+    }
+  ]
+}

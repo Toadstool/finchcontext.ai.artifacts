@@ -7,8 +7,8 @@
 // schema the web Agent Designer produces (schemaVersion 1, ordered skill/custom
 // steps). See AGENTS-PLAN.md for the design rationale.
 //
-// Skills are grouped into process bundles (a partition of the ten top-level
-// domains the web app already defines in src/categories.js). An agent is emitted
+// Skills are grouped into process bundles (a partition of the domains the nine
+// category folders map to; see src/categories.js in the web app). An agent is emitted
 // for a bundle only when it has >= 3 skills. Regions where no single bundle
 // reaches 3 — but that have >= 3 skills overall — get one region-wide
 // "End-to-End Compliance" agent instead, so the whole compliance calendar still
@@ -49,50 +49,32 @@ const REGION_NAMES = {
   malaysia: "Malaysia", singapore: "Singapore", universal: "Universal",
 };
 
-// Folder slug → top-level domain (mirrors finchcontext.web/src/categories.js
-// CATEGORY_BY_SLUG, plus the two slugs that file falls back on: insurance,
-// financial-tax). Unknown slugs default to "tax".
+// Category folder slug → agent-generation domain. The library is now organised
+// into the nine top-level category folders (mirroring the nine categories in
+// finchcontext.web/src/categories.js); each folder maps to the process domain
+// its skills feed. "audit" folds into "reporting" and "customs" into "vat" — the
+// nine-category grouping merged those areas — so the audit process draws no
+// skills and audit/customs work is chained inside the reporting/indirect-tax
+// agents. Unknown slugs default to "tax".
 const SLUG_DOMAIN = {
-  tax: "tax", "corporate-tax": "tax", "corporation-tax": "tax", "business-tax": "tax",
-  "exempt-orgs": "tax",
-  "local-tax": "tax", pit: "tax", "withholding-tax": "tax", wht: "tax", tds: "tax",
-  cis: "tax", trusts: "tax", "information-returns": "tax", "tax-optimization": "tax",
-  "financial-tax": "tax", "transfer-pricing": "tax",
-  vat: "vat", "sales-tax": "vat", gst: "vat", mtd: "vat",
-  einvoicing: "einvoicing", ksef: "einvoicing", jpk: "einvoicing", mydata: "einvoicing",
-  "online-szamla": "einvoicing", "qualified-invoice": "einvoicing",
-  sped: "einvoicing",
-  // Audit & assurance — the tax authority's standard audit files (SAF-T is the
-  // OECD "Standard Audit File for Tax"; FEC, GoBD/GDPdU exports, e-audit data
-  // extracts) and the statutory-audit support artifacts (PBC lists, lead
-  // schedules, confirmations, sampling, JE testing, ICFR matrices).
-  audit: "audit", "audit-support": "audit", "tax-audit": "audit", "e-audit": "audit",
-  "saf-t": "audit", fec: "audit", gobd: "audit", assurance: "audit",
-  payroll: "payroll", "employment-tax": "payroll", "social-security": "payroll",
-  "health-insurance": "payroll", super: "payroll", pensions: "payroll",
-  "paye-rti": "payroll", zus: "payroll", "employee-benefits": "payroll",
-  customs: "customs", intrastat: "customs", eway: "customs", ekaer: "customs",
-  logistics: "customs",
-  "financial-statements": "reporting", "financial-reporting": "reporting", sec: "reporting",
-  accounting: "reporting", statistics: "reporting", "companies-house": "reporting",
-  disclosure: "reporting", sustainability: "reporting", insurance: "reporting",
-  aml: "compliance", sanctions: "compliance", fincen: "compliance", fatca: "compliance",
-  dac7: "compliance", ubo: "compliance", esr: "compliance", regulatory: "compliance",
-  escheat: "compliance",
-  healthcare: "healthcare", "healthcare-edi": "healthcare",
-  "legal-ediscovery": "legal", "legal-arbitration": "legal", foia: "legal",
-  "legal-billing": "legal", "legal-corporate": "legal", "legal-disputes": "legal",
-  "legal-ops": "legal", "data-protection": "legal", "document-intelligence": "legal",
-  payments: "payments", banking: "payments",
+  "income-corporate-tax": "tax",
+  "indirect-tax-trade": "vat",
+  einvoicing: "einvoicing",
+  payroll: "payroll",
+  "reporting-audit": "reporting",
+  "risk-compliance-privacy": "compliance",
+  legal: "legal",
+  "industry-solutions": "healthcare",
+  "payments-banking": "payments",
 };
 
-// Process bundles — a partition of the ten domains into coherent, real-world
+// Process bundles — a partition of the domains into coherent, real-world
 // compliance processes. `domains` is order-significant (drives step order).
 const PROCESSES = [
   {
     key: "indirect-tax",
     title: "Indirect Tax & E-Invoicing",
-    domains: ["einvoicing", "vat", "customs"],
+    domains: ["einvoicing", "vat"],
     blurb:
       "the recurring indirect-tax cycle — issue/convert structured e-invoices, " +
       "build the VAT/sales-tax return and control statements, and file the " +
@@ -113,16 +95,6 @@ const PROCESSES = [
     blurb:
       "the annual close — corporate/income-tax returns and withholding, plus " +
       "statutory financial statements, disclosures and statistics filings",
-  },
-  {
-    key: "audit",
-    title: "Audit & Assurance",
-    domains: ["audit"],
-    blurb:
-      "the audit & assurance cycle — produce the tax authority's standard audit " +
-      "files (SAF-T / FEC / e-audit data exports) and the statutory-audit support " +
-      "artifacts (PBC request lists, lead schedules, external confirmations, " +
-      "sampling plans and journal-entry testing), each reconciled back to the books",
   },
   {
     key: "risk-compliance-legal",
@@ -367,12 +339,12 @@ const REGION_OVERRIDES = {
           "K-1 data extraction on the investor side, and the Delaware franchise " +
           "report that closes the entity's annual state duty",
         files: [
-          "business-tax/skills/build-1065-mef-xml.md",
-          "business-tax/skills/parse-schedule-k1.md",
-          "business-tax/skills/build-1120-mef-xml.md",
-          "business-tax/skills/build-1120s-mef-xml.md",
-          "exempt-orgs/skills/build-990-mef-xml.md",
-          "business-tax/skills/build-delaware-franchise-report.md",
+          "income-corporate-tax/skills/build-1065-mef-xml.md",
+          "income-corporate-tax/skills/parse-schedule-k1.md",
+          "income-corporate-tax/skills/build-1120-mef-xml.md",
+          "income-corporate-tax/skills/build-1120s-mef-xml.md",
+          "income-corporate-tax/skills/build-990-mef-xml.md",
+          "income-corporate-tax/skills/build-delaware-franchise-report.md",
         ],
       },
       {
@@ -384,15 +356,15 @@ const REGION_OVERRIDES = {
           "and IRIS TCC onboarding, all reconciled to the ledger's vendor and " +
           "payment totals",
         files: [
-          "information-returns/skills/validate-w8-w9-withholding.md",
-          "information-returns/skills/build-iris-tcc-application-worksheet.md",
-          "information-returns/skills/build-bulk-tin-matching-request.md",
-          "information-returns/skills/build-1099-iris-csv.md",
-          "information-returns/skills/build-cfsf-state-1099-csv.md",
-          "information-returns/skills/correct-1099-iris-csv.md",
-          "information-returns/skills/migrate-publication-1220-to-iris-csv.md",
-          "information-returns/skills/build-1042-s-iris.md",
-          "information-returns/skills/build-1042-s-xml.md",
+          "income-corporate-tax/skills/validate-w8-w9-withholding.md",
+          "income-corporate-tax/skills/build-iris-tcc-application-worksheet.md",
+          "income-corporate-tax/skills/build-bulk-tin-matching-request.md",
+          "income-corporate-tax/skills/build-1099-iris-csv.md",
+          "income-corporate-tax/skills/build-cfsf-state-1099-csv.md",
+          "income-corporate-tax/skills/correct-1099-iris-csv.md",
+          "income-corporate-tax/skills/migrate-publication-1220-to-iris-csv.md",
+          "income-corporate-tax/skills/build-1042-s-iris.md",
+          "income-corporate-tax/skills/build-1042-s-xml.md",
         ],
       },
       {
@@ -404,13 +376,13 @@ const REGION_OVERRIDES = {
           "EDGAR XML filings (Section 16 ownership forms, 13F holdings, Form D " +
           "offering notices), and the item-keyed brief of the filing once made",
         files: [
-          "insurance/skills/build-naic-annual-statement.md",
-          "insurance/skills/build-acord-xml.md",
-          "sec/skills/build-edgar-ixbrl.md",
-          "sec/skills/build-section16-forms-345-xml.md",
-          "sec/skills/build-13f-information-table-xml.md",
-          "sec/skills/build-form-d-xml.md",
-          "sec/skills/build-sec-filing-brief.md",
+          "industry-solutions/skills/build-naic-annual-statement.md",
+          "industry-solutions/skills/build-acord-xml.md",
+          "reporting-audit/skills/build-edgar-ixbrl.md",
+          "reporting-audit/skills/build-section16-forms-345-xml.md",
+          "reporting-audit/skills/build-13f-information-table-xml.md",
+          "reporting-audit/skills/build-form-d-xml.md",
+          "reporting-audit/skills/build-sec-filing-brief.md",
         ],
       },
       {
@@ -423,16 +395,16 @@ const REGION_OVERRIDES = {
           "unclaimed-property (escheat) cycle from due diligence to the NAUPA II " +
           "report",
         files: [
-          "sanctions/skills/screen-ofac-sdn.md",
-          "fincen/skills/build-sar-bsa-xml.md",
-          "fincen/skills/build-ctr-bsa-xml.md",
-          "fincen/skills/build-8300-bsa-efile.md",
-          "fincen/skills/build-fbar-114-batch-xml.md",
-          "fincen/skills/build-boi-foreign-fincen.md",
-          "fatca/skills/build-fatca-8966-xml.md",
-          "regulatory/skills/build-ffiec-call-report.md",
-          "escheat/skills/build-escheat-due-diligence-batch.md",
-          "escheat/skills/build-naupa2-unclaimed-property.md",
+          "risk-compliance-privacy/skills/screen-ofac-sdn.md",
+          "risk-compliance-privacy/skills/build-sar-bsa-xml.md",
+          "risk-compliance-privacy/skills/build-ctr-bsa-xml.md",
+          "risk-compliance-privacy/skills/build-8300-bsa-efile.md",
+          "risk-compliance-privacy/skills/build-fbar-114-batch-xml.md",
+          "risk-compliance-privacy/skills/build-boi-foreign-fincen.md",
+          "risk-compliance-privacy/skills/build-fatca-8966-xml.md",
+          "risk-compliance-privacy/skills/build-ffiec-call-report.md",
+          "risk-compliance-privacy/skills/build-escheat-due-diligence-batch.md",
+          "risk-compliance-privacy/skills/build-naupa2-unclaimed-property.md",
         ],
       },
       {
@@ -443,12 +415,12 @@ const REGION_OVERRIDES = {
           "custodian ESI sources, set the FRCP 26(f) protocol and run early data " +
           "assessment before collection",
         files: [
-          "legal-ediscovery/skills/generate-legal-hold-notice.md",
-          "legal-ediscovery/skills/build-legal-hold-notice-schema.md",
-          "legal-ediscovery/skills/build-hold-compliance-report.md",
-          "legal-ediscovery/skills/build-custodian-esi-source-map.md",
-          "legal-ediscovery/skills/build-frcp-26f-esi-protocol.md",
-          "legal-disputes/skills/build-early-data-assessment-report.md",
+          "legal/skills/generate-legal-hold-notice.md",
+          "legal/skills/build-legal-hold-notice-schema.md",
+          "legal/skills/build-hold-compliance-report.md",
+          "legal/skills/build-custodian-esi-source-map.md",
+          "legal/skills/build-frcp-26f-esi-protocol.md",
+          "legal/skills/build-early-data-assessment-report.md",
         ],
       },
       {
@@ -458,11 +430,11 @@ const REGION_OVERRIDES = {
           "the review phase — coding protocol, PII/PHI and cross-border privacy " +
           "screening, redaction instructions and the privilege log",
         files: [
-          "legal-ediscovery/skills/generate-review-coding-protocol.md",
-          "legal-ediscovery/skills/detect-pii-phi-in-document.md",
-          "legal-ediscovery/skills/build-privacy-review-log.md",
-          "legal-ediscovery/skills/build-redaction-instruction-set.md",
-          "legal-ediscovery/skills/build-privilege-log.md",
+          "legal/skills/generate-review-coding-protocol.md",
+          "legal/skills/detect-pii-phi-in-document.md",
+          "legal/skills/build-privacy-review-log.md",
+          "legal/skills/build-redaction-instruction-set.md",
+          "legal/skills/build-privilege-log.md",
         ],
       },
       {
@@ -472,12 +444,12 @@ const REGION_OVERRIDES = {
           "the production phase — Bates numbering, TAR validation, production QC, the " +
           "transmittal letter and the EDRM / Concordance-Relativity load files",
         files: [
-          "legal-ediscovery/skills/generate-bates-number-plan.md",
-          "legal-ediscovery/skills/build-tar-validation-report.md",
-          "legal-ediscovery/skills/build-production-qc-report.md",
-          "legal-ediscovery/skills/build-production-transmittal-letter.md",
-          "legal-ediscovery/skills/build-edrm-xml-package.md",
-          "legal-ediscovery/skills/build-concordance-dat-load-file.md",
+          "legal/skills/generate-bates-number-plan.md",
+          "legal/skills/build-tar-validation-report.md",
+          "legal/skills/build-production-qc-report.md",
+          "legal/skills/build-production-transmittal-letter.md",
+          "legal/skills/build-edrm-xml-package.md",
+          "legal/skills/build-concordance-dat-load-file.md",
         ],
       },
       {
@@ -487,11 +459,11 @@ const REGION_OVERRIDES = {
           "the investigation workflow — scoping memo, chronology, Upjohn interview " +
           "memos, and second-request / subpoena response tracking",
         files: [
-          "legal-disputes/skills/build-investigation-plan.md",
-          "legal-disputes/skills/build-investigation-chronology.md",
-          "legal-disputes/skills/build-interview-memo.md",
-          "legal-disputes/skills/build-second-request-compliance-tracker.md",
-          "legal-disputes/skills/build-subpoena-response-index.md",
+          "legal/skills/build-investigation-plan.md",
+          "legal/skills/build-investigation-chronology.md",
+          "legal/skills/build-interview-memo.md",
+          "legal/skills/build-second-request-compliance-tracker.md",
+          "legal/skills/build-subpoena-response-index.md",
         ],
       },
       {
@@ -501,11 +473,11 @@ const REGION_OVERRIDES = {
           "the transactional workflow — contract abstraction and playbook review, " +
           "obligation tracking, and M&A due-diligence index and disclosure schedules",
         files: [
-          "legal-corporate/skills/build-contract-abstract.md",
-          "legal-corporate/skills/build-contract-review-issues-list.md",
-          "legal-corporate/skills/build-obligation-register.md",
-          "legal-corporate/skills/build-ma-due-diligence-index.md",
-          "legal-corporate/skills/build-disclosure-schedules.md",
+          "legal/skills/build-contract-abstract.md",
+          "legal/skills/build-contract-review-issues-list.md",
+          "legal/skills/build-obligation-register.md",
+          "legal/skills/build-ma-due-diligence-index.md",
+          "legal/skills/build-disclosure-schedules.md",
         ],
       },
       {
@@ -516,12 +488,12 @@ const REGION_OVERRIDES = {
           "reporting, LEDES e-billing, OCG exception review, UTBMS budgeting and " +
           "spend analytics",
         files: [
-          "legal-ops/skills/build-matter-intake-record.md",
-          "legal-ops/skills/build-matter-status-report.md",
-          "legal-ediscovery/skills/build-ledes-1998b-invoice.md",
-          "legal-billing/skills/build-ocg-billing-exception-report.md",
-          "legal-billing/skills/build-matter-budget.md",
-          "legal-billing/skills/build-legal-spend-analytics.md",
+          "legal/skills/build-matter-intake-record.md",
+          "legal/skills/build-matter-status-report.md",
+          "legal/skills/build-ledes-1998b-invoice.md",
+          "legal/skills/build-ocg-billing-exception-report.md",
+          "legal/skills/build-matter-budget.md",
+          "legal/skills/build-legal-spend-analytics.md",
         ],
       },
       {
@@ -531,10 +503,10 @@ const REGION_OVERRIDES = {
           "the records & privacy-request workflow — FOIA requests, state-privacy " +
           "consumer-rights logging, and regulatory RFI / subpoena response tracking",
         files: [
-          "foia/skills/foia-request-guide.md",
-          "data-protection/skills/build-consumer-rights-request-log.md",
-          "legal-disputes/skills/build-rfi-response-tracker.md",
-          "legal-disputes/skills/build-subpoena-response-index.md",
+          "legal/skills/foia-request-guide.md",
+          "risk-compliance-privacy/skills/build-consumer-rights-request-log.md",
+          "legal/skills/build-rfi-response-tracker.md",
+          "legal/skills/build-subpoena-response-index.md",
         ],
       },
       {
@@ -545,9 +517,9 @@ const REGION_OVERRIDES = {
           "structured court-filing and opinion summaries with counsel-confirmed " +
           "deadline registers, and the master chronology they feed",
         files: [
-          "legal-disputes/skills/summarize-deposition-transcript.md",
-          "legal-disputes/skills/summarize-court-filing.md",
-          "legal-disputes/skills/build-investigation-chronology.md",
+          "legal/skills/summarize-deposition-transcript.md",
+          "legal/skills/summarize-court-filing.md",
+          "legal/skills/build-investigation-chronology.md",
         ],
       },
     ],
@@ -576,14 +548,14 @@ const REGION_OVERRIDES = {
           "decisions-and-actions register the meeting produces, and the " +
           "regulatory-change impact brief that starts the next cycle",
         files: [
-          "document-intelligence/skills/build-document-summary.md",
-          "document-intelligence/skills/build-document-delta-summary.md",
-          "document-intelligence/skills/build-executive-summary.md",
-          "document-intelligence/skills/build-board-briefing-pack.md",
-          "document-intelligence/skills/build-contextual-document-review.md",
-          "document-intelligence/skills/build-plain-language-rewrite-plan.md",
-          "document-intelligence/skills/build-minutes-decisions-actions-register.md",
-          "document-intelligence/skills/build-regulatory-change-impact-brief.md",
+          "industry-solutions/skills/build-document-summary.md",
+          "industry-solutions/skills/build-document-delta-summary.md",
+          "industry-solutions/skills/build-executive-summary.md",
+          "industry-solutions/skills/build-board-briefing-pack.md",
+          "industry-solutions/skills/build-contextual-document-review.md",
+          "industry-solutions/skills/build-plain-language-rewrite-plan.md",
+          "industry-solutions/skills/build-minutes-decisions-actions-register.md",
+          "industry-solutions/skills/build-regulatory-change-impact-brief.md",
         ],
       },
       {
@@ -594,9 +566,9 @@ const REGION_OVERRIDES = {
           "Local File and the Pillar Two GloBE figures they feed, reconciled so the " +
           "arm's-length results tie across all three tiers",
         files: [
-          "transfer-pricing/skills/build-tp-master-file.md",
-          "transfer-pricing/skills/build-tp-local-file.md",
-          "tax/skills/build-pillar2-globe-information-return.md",
+          "income-corporate-tax/skills/build-tp-master-file.md",
+          "income-corporate-tax/skills/build-tp-local-file.md",
+          "income-corporate-tax/skills/build-pillar2-globe-information-return.md",
         ],
       },
       {
@@ -607,9 +579,9 @@ const REGION_OVERRIDES = {
           "country-by-country XML, and the status-message triage that turns " +
           "authority feedback into OECD2/OECD3 corrections",
         files: [
-          "tax/skills/build-crs-oecd-xml.md",
-          "tax/skills/build-cbc-oecd-xml.md",
-          "tax/skills/parse-crs-status-message.md",
+          "income-corporate-tax/skills/build-crs-oecd-xml.md",
+          "income-corporate-tax/skills/build-cbc-oecd-xml.md",
+          "income-corporate-tax/skills/parse-crs-status-message.md",
         ],
       },
     ],
@@ -630,12 +602,12 @@ const REGION_OVERRIDES = {
           "those accounts, and the Companies House accounts and confirmation statement, " +
           "all reconciled to one set of figures",
         files: [
-          "paye-rti/skills/build-rti-fps-xml.md",
-          "paye-rti/skills/build-rti-eps-xml.md",
-          "paye-rti/skills/build-p11d-expenses-benefits.md",
-          "companies-house/skills/file-companies-house-ixbrl-accounts.md",
-          "corporation-tax/skills/generate-ct600-and-ixbrl-accounts.md",
-          "companies-house/skills/file-companies-house-confirmation-statement.md",
+          "payroll/skills/build-rti-fps-xml.md",
+          "payroll/skills/build-rti-eps-xml.md",
+          "payroll/skills/build-p11d-expenses-benefits.md",
+          "reporting-audit/skills/file-companies-house-ixbrl-accounts.md",
+          "income-corporate-tax/skills/generate-ct600-and-ixbrl-accounts.md",
+          "reporting-audit/skills/file-companies-house-confirmation-statement.md",
         ],
       },
     ],
@@ -653,9 +625,9 @@ const REGION_OVERRIDES = {
           "reconciled to one set of figures",
         files: [
           "payroll/skills/generate-lohnsteuer-anmeldung-xml.md",
-          "financial-statements/skills/generate-e-bilanz-xbrl.md",
-          "tax/skills/build-gewerbesteuer-xml.md",
-          "financial-statements/skills/generate-bundesanzeiger-offenlegung-xbrl.md",
+          "reporting-audit/skills/generate-e-bilanz-xbrl.md",
+          "income-corporate-tax/skills/build-gewerbesteuer-xml.md",
+          "reporting-audit/skills/generate-bundesanzeiger-offenlegung-xbrl.md",
         ],
       },
     ],
@@ -677,9 +649,9 @@ const REGION_OVERRIDES = {
           "payroll and ledger figures",
         files: [
           "payroll/skills/build-certificazione-unica-xml.md",
-          "tax/skills/build-modello-770.md",
-          "tax/skills/build-f24-delega-pagamento.md",
-          "financial-statements/skills/build-bilancio-xbrl.md",
+          "income-corporate-tax/skills/build-modello-770.md",
+          "income-corporate-tax/skills/build-f24-delega-pagamento.md",
+          "reporting-audit/skills/build-bilancio-xbrl.md",
         ],
       },
     ],
@@ -699,9 +671,9 @@ const REGION_OVERRIDES = {
           "281.50 fiches reconciled to them and to the précompte payments, and the " +
           "NBB/CBSO annual accounts whose personnel costs tie to the same wage base",
         files: [
-          "social-security/skills/build-dmfa-declaration.md",
+          "payroll/skills/build-dmfa-declaration.md",
           "payroll/skills/build-belcotax-281-xml.md",
-          "financial-statements/skills/build-nbb-cbso-annual-accounts.md",
+          "reporting-audit/skills/build-nbb-cbso-annual-accounts.md",
         ],
       },
     ],
@@ -717,10 +689,10 @@ const REGION_OVERRIDES = {
           "reconciled to the four Modelo 111 quarters, the cuentas anuales XBRL, and " +
           "the Modelo 200 corporate-tax return built from the same accounts",
         files: [
-          "tax/skills/build-modelo-111.md",
-          "tax/skills/build-modelo-190.md",
-          "financial-statements/skills/build-cuentas-anuales-xbrl.md",
-          "corporate-tax/skills/build-modelo-200.md",
+          "income-corporate-tax/skills/build-modelo-111.md",
+          "income-corporate-tax/skills/build-modelo-190.md",
+          "reporting-audit/skills/build-cuentas-anuales-xbrl.md",
+          "income-corporate-tax/skills/build-modelo-200.md",
         ],
       },
     ],

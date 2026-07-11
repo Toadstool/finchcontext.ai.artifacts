@@ -18,7 +18,7 @@ This is the complete, self-contained agent: every skill step below includes the 
 
 **Type:** Custom
 
-Collect the source data for the Czech Republic Indirect Tax & E-Invoicing cycle (PDFs, CSVs, ledger/payroll exports, JSON). Confirm the legal entity, identifiers (tax / registration numbers) and the period in scope, then confirm which of these outputs are required this cycle: Vygenerovat fakturu ISDOC ve formátu XML; Vytvoření výkazu Intrastat (XML); Vytvoření přiznání k DPH (DPHDP3) ve formátu XML; Vytvoření kontrolního hlášení (DPHKH1) ve formátu XML; Vytvořit souhrnné hlášení (Souhrnné hlášení XML).
+Collect the source data for the Czech Republic Indirect Tax & E-Invoicing cycle (PDFs, CSVs, ledger/payroll exports, JSON). Confirm the legal entity, identifiers (tax / registration numbers) and the period in scope, then confirm which of these outputs are required this cycle: Vygenerovat fakturu ISDOC ve formátu XML; Vytvoření přiznání k DPH (DPHDP3) ve formátu XML; Vytvoření kontrolního hlášení (DPHKH1) ve formátu XML; Vytvoření výkazu Intrastat (XML); Vytvořit souhrnné hlášení (Souhrnné hlášení XML).
 
 > **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
 
@@ -234,97 +234,7 @@ Invoice (version="6.0.1")
 
 ---
 
-### Step 3: Vytvoření výkazu Intrastat (XML)
-
-**Type:** Skill  
-**Region:** czech  
-**Skill ID:** `2587c8a7-6dc1-4e09-8b50-fbc33914da5f`
-
-Převeďte vnitrounijní pohyby zboží na český výkaz pro Intrastat ve formátu XML pro InstatOnline / InstatDesk Celní správy (statistiku zpracovává ČSÚ) — samostatné výkazy pro přijetí a odeslání, kódy KN (CN8), partnerský stát a země původu, kód transakce, čistá hmotnost a doplňková měrná jednotka, fakturovaná a statistická hodnota v Kč, prahy a zjednodušení, s příkladem (lhůta 12. pracovní den)
-
-
-**Full skill instructions — Vytvoření výkazu Intrastat (XML):**
-
-# Build Czech Intrastat Declaration (XML)
-
-## Skill: Convert intra-EU goods movements into a Czech Intrastat declaration
-
-**Region:** Czech Republic (Česká republika)
-**Category:** Government — Statistics (Intrastat)
-**Does:** Takes a month's intra-EU movements of goods and assembles the **Intrastat (výkaz pro Intrastat)** XML — arrivals (přijetí) and dispatches (odeslání) — for electronic filing via **InstatOnline / InstatDesk** to Celní správa (the statistics are compiled by ČSÚ).
-**Spec:** Celní správa / ČSÚ **Intrastat** XML format (current version)
-
-> Intrastat collects statistics on the **physical movement of goods between EU member states** that are not captured by customs declarations. A reporting unit (zpravodajská jednotka) that exceeds the **assimilation threshold (práh)** for arrivals and/or dispatches files a monthly declaration with commodity-level detail. Czech declarations are submitted electronically through **InstatOnline** (web) or **InstatDesk** to the customs administration. Element names below follow the Intrastat form, not a verbatim XSD.
-
----
-
-## When this applies
-
-- A VAT-registered entity files Intrastat once its annual intra-EU **arrivals** and/or **dispatches** exceed the assimilation threshold (confirm the current CZK threshold per flow).
-- The declaration is monthly, due by the **12th working day** of the following month; separate declarations for **arrivals (přijetí)** and **dispatches (odeslání)**. **Negative (zero)** and **nil** declarations are filed where required.
-
----
-
-## Structure (Intrastat → XML)
-
-```
-Header        reporting unit (IČO/DIČ), reference period (month/year),
-              flow direction (přijetí / odeslání), declarant / representative
-Commodity line(s) — one per CN8 + nature combination:
-   KN (CN8)    8-digit Combined Nomenclature commodity code
-   stát        partner member state (country of consignment / destination)
-   původ       country of origin (for arrivals)
-   transakce   nature of transaction code (kód transakce)
-   dodací      delivery terms / mode of transport where required
-   hmotnost    net mass (kg)
-   MJ množství supplementary unit quantity (where the CN code requires it)
-   fakturovaná hodnota   invoiced value (CZK)
-   statistická hodnota   statistical value (CZK, where required)
-```
-
----
-
-## Data rules
-
-- Each line is keyed by **CN8 commodity code (kód KN)** plus partner state, nature of transaction, and (for arrivals) country of origin; values are in **CZK**.
-- Report **net mass in kg** and, where the CN code prescribes one, the **supplementary unit (doplňková měrná jednotka)** quantity.
-- Use the correct **nature-of-transaction code** (e.g. sale, return, processing); simplified single-line reporting may apply below a low-value threshold (confirm).
-- Small movements below the **simplification limit** may be reported with a special single CN code; verify the current limit and code.
-- Reconcile reported dispatches/arrivals with the **VAT recapitulative statement (souhrnné hlášení)** and the VAT return at a high level, noting that Intrastat scope (physical goods) differs from VAT scope.
-
----
-
-## Worked example (dispatches, outline)
-
-```
-Header: IČO=12345678, period 2026-04, flow=odeslání
-Line: KN=84713000, partner state=DE, transakce=11 (sale),
-      net mass 120 kg, invoiced value 250,000 CZK
-```
-
-Emitted as an Intrastat XML and uploaded via InstatOnline (a separate file is filed for arrivals).
-
----
-
-## Validation checklist
-
-- [ ] Reporting obligation confirmed (annual flow above the assimilation threshold)
-- [ ] Correct flow (přijetí / odeslání) and reference month; separate declarations per flow
-- [ ] Valid **CN8** code per line; partner state and (arrivals) country of origin set
-- [ ] Nature-of-transaction code, net mass (kg), and supplementary unit where required
-- [ ] Invoiced and statistical values in **CZK**; simplification limit applied correctly
-- [ ] Nil / negative declaration filed where applicable; high-level reconcile with souhrnné hlášení
-- [ ] Filed via InstatOnline/InstatDesk by the 12th working day
-
----
-
-*Last updated: 2026-06-04 — confirm the current Intrastat thresholds, CN nomenclature year, transaction/simplification codes, value rules, and the deadline against current Celní správa / ČSÚ (celnisprava.cz, csu.gov.cz) guidance before use.*
-
-> **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
-
----
-
-### Step 4: Vytvoření přiznání k DPH (DPHDP3) ve formátu XML
+### Step 3: Vytvoření přiznání k DPH (DPHDP3) ve formátu XML
 
 **Type:** Skill  
 **Region:** czech  
@@ -416,7 +326,7 @@ Emitted as a DPHDP3 XML and submitted via EPO/MOJE daně, with the matching DPHK
 
 ---
 
-### Step 5: Vytvoření kontrolního hlášení (DPHKH1) ve formátu XML
+### Step 4: Vytvoření kontrolního hlášení (DPHKH1) ve formátu XML
 
 **Type:** Skill  
 **Region:** czech  
@@ -501,6 +411,96 @@ Emitted as a DPHKH1 XML and submitted via EPO/MOJE daně together with the perio
 ---
 
 *Last updated: 2026-06-04 — confirm the current DPHKH1 schema version, the reporting threshold, VAT rates, and deadlines against current Finanční správa (financnisprava.gov.cz) guidance before use.*
+
+> **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
+
+---
+
+### Step 5: Vytvoření výkazu Intrastat (XML)
+
+**Type:** Skill  
+**Region:** czech  
+**Skill ID:** `2587c8a7-6dc1-4e09-8b50-fbc33914da5f`
+
+Převeďte vnitrounijní pohyby zboží na český výkaz pro Intrastat ve formátu XML pro InstatOnline / InstatDesk Celní správy (statistiku zpracovává ČSÚ) — samostatné výkazy pro přijetí a odeslání, kódy KN (CN8), partnerský stát a země původu, kód transakce, čistá hmotnost a doplňková měrná jednotka, fakturovaná a statistická hodnota v Kč, prahy a zjednodušení, s příkladem (lhůta 12. pracovní den)
+
+
+**Full skill instructions — Vytvoření výkazu Intrastat (XML):**
+
+# Build Czech Intrastat Declaration (XML)
+
+## Skill: Convert intra-EU goods movements into a Czech Intrastat declaration
+
+**Region:** Czech Republic (Česká republika)
+**Category:** Government — Statistics (Intrastat)
+**Does:** Takes a month's intra-EU movements of goods and assembles the **Intrastat (výkaz pro Intrastat)** XML — arrivals (přijetí) and dispatches (odeslání) — for electronic filing via **InstatOnline / InstatDesk** to Celní správa (the statistics are compiled by ČSÚ).
+**Spec:** Celní správa / ČSÚ **Intrastat** XML format (current version)
+
+> Intrastat collects statistics on the **physical movement of goods between EU member states** that are not captured by customs declarations. A reporting unit (zpravodajská jednotka) that exceeds the **assimilation threshold (práh)** for arrivals and/or dispatches files a monthly declaration with commodity-level detail. Czech declarations are submitted electronically through **InstatOnline** (web) or **InstatDesk** to the customs administration. Element names below follow the Intrastat form, not a verbatim XSD.
+
+---
+
+## When this applies
+
+- A VAT-registered entity files Intrastat once its annual intra-EU **arrivals** and/or **dispatches** exceed the assimilation threshold (confirm the current CZK threshold per flow).
+- The declaration is monthly, due by the **12th working day** of the following month; separate declarations for **arrivals (přijetí)** and **dispatches (odeslání)**. **Negative (zero)** and **nil** declarations are filed where required.
+
+---
+
+## Structure (Intrastat → XML)
+
+```
+Header        reporting unit (IČO/DIČ), reference period (month/year),
+              flow direction (přijetí / odeslání), declarant / representative
+Commodity line(s) — one per CN8 + nature combination:
+   KN (CN8)    8-digit Combined Nomenclature commodity code
+   stát        partner member state (country of consignment / destination)
+   původ       country of origin (for arrivals)
+   transakce   nature of transaction code (kód transakce)
+   dodací      delivery terms / mode of transport where required
+   hmotnost    net mass (kg)
+   MJ množství supplementary unit quantity (where the CN code requires it)
+   fakturovaná hodnota   invoiced value (CZK)
+   statistická hodnota   statistical value (CZK, where required)
+```
+
+---
+
+## Data rules
+
+- Each line is keyed by **CN8 commodity code (kód KN)** plus partner state, nature of transaction, and (for arrivals) country of origin; values are in **CZK**.
+- Report **net mass in kg** and, where the CN code prescribes one, the **supplementary unit (doplňková měrná jednotka)** quantity.
+- Use the correct **nature-of-transaction code** (e.g. sale, return, processing); simplified single-line reporting may apply below a low-value threshold (confirm).
+- Small movements below the **simplification limit** may be reported with a special single CN code; verify the current limit and code.
+- Reconcile reported dispatches/arrivals with the **VAT recapitulative statement (souhrnné hlášení)** and the VAT return at a high level, noting that Intrastat scope (physical goods) differs from VAT scope.
+
+---
+
+## Worked example (dispatches, outline)
+
+```
+Header: IČO=12345678, period 2026-04, flow=odeslání
+Line: KN=84713000, partner state=DE, transakce=11 (sale),
+      net mass 120 kg, invoiced value 250,000 CZK
+```
+
+Emitted as an Intrastat XML and uploaded via InstatOnline (a separate file is filed for arrivals).
+
+---
+
+## Validation checklist
+
+- [ ] Reporting obligation confirmed (annual flow above the assimilation threshold)
+- [ ] Correct flow (přijetí / odeslání) and reference month; separate declarations per flow
+- [ ] Valid **CN8** code per line; partner state and (arrivals) country of origin set
+- [ ] Nature-of-transaction code, net mass (kg), and supplementary unit where required
+- [ ] Invoiced and statistical values in **CZK**; simplification limit applied correctly
+- [ ] Nil / negative declaration filed where applicable; high-level reconcile with souhrnné hlášení
+- [ ] Filed via InstatOnline/InstatDesk by the 12th working day
+
+---
+
+*Last updated: 2026-06-04 — confirm the current Intrastat thresholds, CN nomenclature year, transaction/simplification codes, value rules, and the deadline against current Celní správa / ČSÚ (celnisprava.cz, csu.gov.cz) guidance before use.*
 
 > **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
 

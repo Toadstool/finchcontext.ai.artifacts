@@ -1,0 +1,57 @@
+{
+  "schemaVersion": 1,
+  "generatedBy": "FinchContext Regional Agent Builder",
+  "uuid": "dade690a-f9c6-57eb-a1ae-80a9a3887eb6",
+  "region": "universal",
+  "process": "information-exchange",
+  "name": "Universal Global Information Exchange (AEOI) Agent",
+  "description": "Complex, multi-step Global Information Exchange (AEOI) process for Universal: the automatic-exchange reporting loop — the CRS report, the OECD country-by-country XML, and the status-message triage that turns authority feedback into OECD2/OECD3 corrections. Orchestrates 3 skills end to end with intake, cross-filing reconciliation and submission gates.",
+  "skillStepCount": 3,
+  "steps": [
+    {
+      "order": 1,
+      "type": "custom",
+      "title": "Intake & scope",
+      "instruction": "Collect the source data for the Universal Global Information Exchange (AEOI) cycle (PDFs, CSVs, ledger/payroll exports, JSON). Confirm the legal entity, identifiers (tax / registration numbers) and the period in scope, then confirm which of these outputs are required this cycle: Build a CRS Report XML (OECD Schema); Build an OECD Country-by-Country Report XML; Parse a CRS Status Message (CRS-STM)."
+    },
+    {
+      "order": 2,
+      "type": "skill",
+      "name": "Build a CRS Report XML (OECD Schema)",
+      "skillId": "453ec50d-1b32-41c3-bad3-c18fc77640bc",
+      "region": "universal",
+      "skillFile": "income-corporate-tax/skills/build-crs-oecd-xml.md",
+      "description": "Convert reportable-account data into the OECD CRS XML schema v3 — reporting FI/account-holder/controlling-person blocks, TIN rules per jurisdiction, nil reporting, and corrections (DocRefId/CorrDocRefId)"
+    },
+    {
+      "order": 3,
+      "type": "skill",
+      "name": "Build an OECD Country-by-Country Report XML",
+      "skillId": "938a5ae3-6d30-41ec-be8a-885763220efe",
+      "region": "universal",
+      "skillFile": "income-corporate-tax/skills/build-cbc-oecd-xml.md",
+      "description": "Convert group per-jurisdiction data into the OECD CbC XML Schema v2.0 report — Table 1 summaries, Table 2 entities with activity codes, DocRefId discipline, and GloBE/Master File consistency"
+    },
+    {
+      "order": 4,
+      "type": "skill",
+      "name": "Parse a CRS Status Message (CRS-STM)",
+      "skillId": "bb819117-2dae-443f-899b-46ddc32f303c",
+      "region": "universal",
+      "skillFile": "income-corporate-tax/skills/parse-crs-status-message.md",
+      "description": "Convert an OECD CRS Status Message XML into a validation-error triage report — file vs record errors resolved to DocRefIds with an OECD2/OECD3 correction plan"
+    },
+    {
+      "order": 5,
+      "type": "custom",
+      "title": "Cross-filing reconciliation",
+      "instruction": "Reconcile shared figures and identifiers across every output produced above so the Global Information Exchange (AEOI) filings agree with one another (e.g. invoice totals vs. the VAT return, gross pay vs. social-security bases, ledger vs. statutory accounts). Recompute every derived total — never trust a printed figure. Surface any discrepancy to the user before continuing."
+    },
+    {
+      "order": 6,
+      "type": "custom",
+      "title": "Validate & submit",
+      "instruction": "Run each output through its skill's own validation checklist. For each filing, state the submission channel and statutory deadline, list the pre-submission checks the user must perform in the official portal, and confirm with the user before they file."
+    }
+  ]
+}

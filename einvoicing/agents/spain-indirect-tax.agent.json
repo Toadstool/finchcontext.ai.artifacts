@@ -47,7 +47,7 @@
       "name": "Build the Modelo 303 VAT Return",
       "skillId": "2e17e516-0371-43f2-a648-6e5c179a1f68",
       "region": "spain",
-      "skillFile": "vat/skills/build-modelo-303.md",
+      "skillFile": "indirect-tax-trade/skills/build-modelo-303.md",
       "description": "Convert a VAT ledger into the AEAT Modelo 303 periodic VAT self-assessment box (casillas) dataset — IVA devengado by rate, intra-EU and reverse-charge boxes, deductible input VAT, resultado a ingresar/compensar/devolver, and SII reconciliation"
     },
     {
@@ -56,7 +56,7 @@
       "name": "Build the Modelo 349 EC Sales List",
       "skillId": "73e4b727-9055-46da-9919-4ceea0a835bf",
       "region": "spain",
-      "skillFile": "vat/skills/build-modelo-349.md",
+      "skillFile": "indirect-tax-trade/skills/build-modelo-349.md",
       "description": "Convert intra-EU transactions into the AEAT Modelo 349 recapitulative statement XML — clave de operación keys (E/A/T/S/I), per-counterparty NIF-IVA rows, periodo and rectificaciones, and Modelo 303 reconciliation"
     },
     {
@@ -65,7 +65,7 @@
       "name": "Build SII Libro Registro de Facturas Emitidas XML",
       "skillId": "75c81341-26ad-4fe3-a082-08ecc1f4b73b",
       "region": "spain",
-      "skillFile": "vat/skills/build-sii-facturas-emitidas-xml.md",
+      "skillFile": "indirect-tax-trade/skills/build-sii-facturas-emitidas-xml.md",
       "description": "Convert issued-invoice records into the AEAT SII SuministroLRFacturasEmitidas XML — the near-real-time issued-invoice VAT ledger sent to the Agencia Tributaria within ~4 business days, with Cabecera/Titular, PeriodoLiquidacion, IDFactura, TipoFactura, ClaveRegimenEspecialOTrascendencia and DesgloseIVA CuotaRepercutida"
     },
     {
@@ -74,7 +74,7 @@
       "name": "Build SII Libro Registro de Facturas Recibidas XML",
       "skillId": "9c6b7127-f8aa-4f8a-8c1b-24614756478e",
       "region": "spain",
-      "skillFile": "vat/skills/build-sii-facturas-recibidas-xml.md",
+      "skillFile": "indirect-tax-trade/skills/build-sii-facturas-recibidas-xml.md",
       "description": "Convert received-invoice (purchase) records into the AEAT SII SuministroLRFacturasRecibidas XML — the near-real-time purchases VAT ledger due within ~4 business days of the FechaRegContable, with PeriodoLiquidacion, supplier IDFactura, DesgloseIVA CuotaSoportada and the CuotaDeducible (which may differ under prorrata)"
     },
     {

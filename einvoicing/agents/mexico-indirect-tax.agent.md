@@ -15,7 +15,7 @@ Complex, multi-step Indirect Tax & E-Invoicing process for Mexico: the recurring
 
 **Type:** Custom
 
-Collect the source data for the Mexico Indirect Tax & E-Invoicing cycle (PDFs, CSVs, ledger/payroll exports, JSON). Confirm the legal entity, identifiers (tax / registration numbers) and the period in scope, then confirm which of these outputs are required this cycle: Generar CFDI 4.0 (Comprobante) timbrado por un PAC; Generar CFDI de Retenciones e información de pagos XML; Generar CFDI con complemento Carta Porte 3.1; Construir el archivo de lote DIOT (operaciones con terceros).
+Collect the source data for the Mexico Indirect Tax & E-Invoicing cycle (PDFs, CSVs, ledger/payroll exports, JSON). Confirm the legal entity, identifiers (tax / registration numbers) and the period in scope, then confirm which of these outputs are required this cycle: Generar CFDI 4.0 (Comprobante) timbrado por un PAC; Generar CFDI de Retenciones e información de pagos XML; Construir el archivo de lote DIOT (operaciones con terceros); Generar CFDI con complemento Carta Porte 3.1.
 
 > **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
 
@@ -51,22 +51,7 @@ Convierta las retenciones en el XML del CFDI de Retenciones e Información de Pa
 
 ---
 
-### Step 4: Generar CFDI con complemento Carta Porte 3.1
-
-**Type:** Skill  
-**Region:** mexico  
-**Skill ID:** `66bed0b4-f869-4dcd-8ed2-575e8b450c7c`
-
-Convierta un movimiento de traslado de mercancías en un CFDI 4.0 con el complemento Carta Porte 3.1 (cartaporte31:CartaPorte) —Ubicaciones de origen y destino, Mercancias, Autotransporte e IdentificacionVehicular, FiguraTransporte (operador) y distancia recorrida (TotalDistRec)— timbrado por un PAC que devuelve el TimbreFiscalDigital con el UUID, con reglas de cálculo y un ejemplo trabajado
-
-
-[View skill details →](/ai-artifacts/logistics/skills/generate-cfdi-carta-porte-xml.html)
-
-> **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
-
----
-
-### Step 5: Construir el archivo de lote DIOT (operaciones con terceros)
+### Step 4: Construir el archivo de lote DIOT (operaciones con terceros)
 
 **Type:** Skill  
 **Region:** mexico  
@@ -75,7 +60,22 @@ Convierta un movimiento de traslado de mercancías en un CFDI 4.0 con el complem
 Convierta las operaciones con terceros del periodo en el archivo de lote de la DIOT (Declaración Informativa de Operaciones con Terceros) que se carga en el portal del SAT —un registro por proveedor con Tipo de Tercero, Tipo de Operación, RFC del proveedor (o datos del extranjero), valor de actos por tasa de IVA y el IVA acreditable—, con reglas de cálculo, layout delimitado por barras y un ejemplo trabajado
 
 
-[View skill details →](/ai-artifacts/vat/skills/build-diot-batch.html)
+[View skill details →](/ai-artifacts/indirect-tax-trade/skills/build-diot-batch.html)
+
+> **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
+
+---
+
+### Step 5: Generar CFDI con complemento Carta Porte 3.1
+
+**Type:** Skill  
+**Region:** mexico  
+**Skill ID:** `66bed0b4-f869-4dcd-8ed2-575e8b450c7c`
+
+Convierta un movimiento de traslado de mercancías en un CFDI 4.0 con el complemento Carta Porte 3.1 (cartaporte31:CartaPorte) —Ubicaciones de origen y destino, Mercancias, Autotransporte e IdentificacionVehicular, FiguraTransporte (operador) y distancia recorrida (TotalDistRec)— timbrado por un PAC que devuelve el TimbreFiscalDigital con el UUID, con reglas de cálculo y un ejemplo trabajado
+
+
+[View skill details →](/ai-artifacts/indirect-tax-trade/skills/generate-cfdi-carta-porte-xml.html)
 
 > **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
 

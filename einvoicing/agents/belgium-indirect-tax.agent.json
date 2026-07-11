@@ -29,7 +29,7 @@
       "name": "Build the Annual Client Listing XML",
       "skillId": "2283b2c8-f10e-4a1d-97b7-50edd87a7e79",
       "region": "belgium",
-      "skillFile": "vat/skills/build-client-listing-xml.md",
+      "skillFile": "indirect-tax-trade/skills/build-client-listing-xml.md",
       "description": "Convert customer revenue data into the Belgian annual VAT client-listing XML for Intervat (ClientListingConsignment) — declarant header, one Client per VAT-registered customer over EUR 250 turnover with turnover and VAT, plus nil and replacement listings, due 31 March"
     },
     {
@@ -38,7 +38,7 @@
       "name": "File the Periodic VAT Return via Intervat",
       "skillId": "02fa7c68-1526-4ebf-b94f-cdf75745da55",
       "region": "belgium",
-      "skillFile": "vat/skills/file-intervat-vat-return.md",
+      "skillFile": "indirect-tax-trade/skills/file-intervat-vat-return.md",
       "description": "Convert a VAT ledger into the Belgian periodic VAT-return XML for Intervat (FOD Financien / SPF Finances) — declarant, monthly/quarterly period, and each total mapped to its official grid (00-03, 44-49, 54-59, 81-91) with the payable grid 71 / refundable grid 72 balance"
     },
     {

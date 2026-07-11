@@ -25,7 +25,7 @@ class Skill:
     region: str
     uuid: str
     name: str
-    rel_path: str          # e.g. "uk/mtd/build-mtd-vat-return-json.md"
+    rel_path: str          # e.g. "uk/indirect-tax-trade/build-mtd-vat-return-json.md"
     abs_path: Path
 
     @property

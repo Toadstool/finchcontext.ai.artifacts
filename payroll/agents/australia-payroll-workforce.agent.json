@@ -12,7 +12,7 @@
       "order": 1,
       "type": "custom",
       "title": "Intake & scope",
-      "instruction": "Collect the source data for the Australia Payroll & Workforce Compliance cycle (PDFs, CSVs, ledger/payroll exports, JSON). Confirm the legal entity, identifiers (tax / registration numbers) and the period in scope, then confirm which of these outputs are required this cycle: Build Single Touch Payroll (STP) Phase 2 Pay Event; Build the TFN Declaration Report; Build a SuperStream Contribution Message."
+      "instruction": "Collect the source data for the Australia Payroll & Workforce Compliance cycle (PDFs, CSVs, ledger/payroll exports, JSON). Confirm the legal entity, identifiers (tax / registration numbers) and the period in scope, then confirm which of these outputs are required this cycle: Build Single Touch Payroll (STP) Phase 2 Pay Event; Build a SuperStream Contribution Message; Build the TFN Declaration Report."
     },
     {
       "order": 2,
@@ -26,20 +26,20 @@
     {
       "order": 3,
       "type": "skill",
+      "name": "Build a SuperStream Contribution Message",
+      "skillId": "a46c691b-c6b3-4d68-9509-a1f58376f9e6",
+      "region": "australia",
+      "skillFile": "payroll/skills/build-superstream-contribution.md",
+      "description": "Convert employer superannuation-guarantee and other contributions into the SuperStream contribution data message (SBR/ISO 20022-based MIG) sent with the matching payment to APRA funds (USI) and SMSFs (ABN+ESA) via a clearing house, linked by the Payment Reference Number"
+    },
+    {
+      "order": 4,
+      "type": "skill",
       "name": "Build the TFN Declaration Report",
       "skillId": "108c754b-d3b6-42b7-a0f9-8da2fc3d8528",
       "region": "australia",
       "skillFile": "payroll/skills/build-tfn-declaration.md",
       "description": "Convert new-employee TFN declaration data into the ATO electronic TFN declaration report XML — payee TFN/exemption codes, residency status, tax-free threshold, STSL debt, and basis of payment, aligned with STP Phase 2"
-    },
-    {
-      "order": 4,
-      "type": "skill",
-      "name": "Build a SuperStream Contribution Message",
-      "skillId": "a46c691b-c6b3-4d68-9509-a1f58376f9e6",
-      "region": "australia",
-      "skillFile": "super/skills/build-superstream-contribution.md",
-      "description": "Convert employer superannuation-guarantee and other contributions into the SuperStream contribution data message (SBR/ISO 20022-based MIG) sent with the matching payment to APRA funds (USI) and SMSFs (ABN+ESA) via a clearing house, linked by the Payment Reference Number"
     },
     {
       "order": 5,

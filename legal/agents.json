@@ -1,0 +1,190 @@
+{
+  "category": "legal",
+  "agents": [
+    {
+      "uuid": "a4f249fb-7491-5cbe-aeee-01950160d3c1",
+      "process": "risk-compliance-legal",
+      "region": "canada",
+      "name": "Canada Risk, Compliance & Legal Agent",
+      "description": "Complex, multi-step Risk, Compliance & Legal process for Canada: the risk & integrity workflow — AML/sanctions and regulatory reporting, beneficial-ownership and information-exchange filings, and legal / e-discovery production. Orchestrates 3 skills end to end with intake, cross-filing reconciliation and submission gates.",
+      "skillStepCount": 3,
+      "stepCount": 6,
+      "categorySlugs": [
+        "legal",
+        "risk-compliance-privacy"
+      ],
+      "file": "legal/agents/canada-risk-compliance-legal.agent.json",
+      "doc": "legal/agents/canada-risk-compliance-legal.agent.md",
+      "fullDoc": "legal/agents/canada-risk-compliance-legal.agent.full.md"
+    },
+    {
+      "uuid": "84b9f49a-105e-5f95-9c7b-fb46423fca68",
+      "process": "risk-compliance-legal",
+      "region": "germany",
+      "name": "Germany Risk, Compliance & Legal Agent",
+      "description": "Complex, multi-step Risk, Compliance & Legal process for Germany: the risk & integrity workflow — AML/sanctions and regulatory reporting, beneficial-ownership and information-exchange filings, and legal / e-discovery production. Orchestrates 4 skills end to end with intake, cross-filing reconciliation and submission gates.",
+      "skillStepCount": 4,
+      "stepCount": 7,
+      "categorySlugs": [
+        "legal",
+        "risk-compliance-privacy"
+      ],
+      "file": "legal/agents/germany-risk-compliance-legal.agent.json",
+      "doc": "legal/agents/germany-risk-compliance-legal.agent.md",
+      "fullDoc": "legal/agents/germany-risk-compliance-legal.agent.full.md"
+    },
+    {
+      "uuid": "4101c62b-70b3-55e7-8f8b-4802aba0c928",
+      "process": "risk-compliance-legal",
+      "region": "uae",
+      "name": "United Arab Emirates Risk, Compliance & Legal Agent",
+      "description": "Complex, multi-step Risk, Compliance & Legal process for United Arab Emirates: the risk & integrity workflow — AML/sanctions and regulatory reporting, beneficial-ownership and information-exchange filings, and legal / e-discovery production. Orchestrates 5 skills end to end with intake, cross-filing reconciliation and submission gates.",
+      "skillStepCount": 5,
+      "stepCount": 8,
+      "categorySlugs": [
+        "legal",
+        "risk-compliance-privacy"
+      ],
+      "file": "legal/agents/uae-risk-compliance-legal.agent.json",
+      "doc": "legal/agents/uae-risk-compliance-legal.agent.md",
+      "fullDoc": "legal/agents/uae-risk-compliance-legal.agent.full.md"
+    },
+    {
+      "uuid": "a8227b3d-d634-562b-a7c3-52b7c48dc908",
+      "process": "risk-compliance-legal",
+      "region": "uk",
+      "name": "United Kingdom Risk, Compliance & Legal Agent",
+      "description": "Complex, multi-step Risk, Compliance & Legal process for United Kingdom: the risk & integrity workflow — AML/sanctions and regulatory reporting, beneficial-ownership and information-exchange filings, and legal / e-discovery production. Orchestrates 6 skills end to end with intake, cross-filing reconciliation and submission gates.",
+      "skillStepCount": 6,
+      "stepCount": 9,
+      "categorySlugs": [
+        "legal",
+        "risk-compliance-privacy"
+      ],
+      "file": "legal/agents/uk-risk-compliance-legal.agent.json",
+      "doc": "legal/agents/uk-risk-compliance-legal.agent.md",
+      "fullDoc": "legal/agents/uk-risk-compliance-legal.agent.full.md"
+    },
+    {
+      "uuid": "9bfea8d4-f889-5732-96dd-9750daa6256f",
+      "process": "legal-contracts-ma",
+      "region": "us",
+      "name": "United States Contracts & M&A Agent",
+      "description": "Complex, multi-step Contracts & M&A process for United States: the transactional workflow — contract abstraction and playbook review, obligation tracking, and M&A due-diligence index and disclosure schedules. Orchestrates 5 skills end to end with intake, cross-filing reconciliation and submission gates.",
+      "skillStepCount": 5,
+      "stepCount": 8,
+      "categorySlugs": [
+        "legal"
+      ],
+      "file": "legal/agents/us-legal-contracts-ma.agent.json",
+      "doc": "legal/agents/us-legal-contracts-ma.agent.md",
+      "fullDoc": "legal/agents/us-legal-contracts-ma.agent.full.md"
+    },
+    {
+      "uuid": "9b31badf-4354-5195-9e6f-8d9649c1e3b1",
+      "process": "legal-ediscovery-preservation",
+      "region": "us",
+      "name": "United States Legal E-Discovery — Preservation & Collection Agent",
+      "description": "Complex, multi-step Legal E-Discovery — Preservation & Collection process for United States: the duty-to-preserve phase — issue and track the litigation hold, map custodian ESI sources, set the FRCP 26(f) protocol and run early data assessment before collection. Orchestrates 6 skills end to end with intake, cross-filing reconciliation and submission gates.",
+      "skillStepCount": 6,
+      "stepCount": 9,
+      "categorySlugs": [
+        "legal"
+      ],
+      "file": "legal/agents/us-legal-ediscovery-preservation.agent.json",
+      "doc": "legal/agents/us-legal-ediscovery-preservation.agent.md",
+      "fullDoc": "legal/agents/us-legal-ediscovery-preservation.agent.full.md"
+    },
+    {
+      "uuid": "b7dfdad3-2d49-559b-8823-1107693a00ac",
+      "process": "legal-ediscovery-production",
+      "region": "us",
+      "name": "United States Legal E-Discovery — Production & Delivery Agent",
+      "description": "Complex, multi-step Legal E-Discovery — Production & Delivery process for United States: the production phase — Bates numbering, TAR validation, production QC, the transmittal letter and the EDRM / Concordance-Relativity load files. Orchestrates 6 skills end to end with intake, cross-filing reconciliation and submission gates.",
+      "skillStepCount": 6,
+      "stepCount": 9,
+      "categorySlugs": [
+        "legal"
+      ],
+      "file": "legal/agents/us-legal-ediscovery-production.agent.json",
+      "doc": "legal/agents/us-legal-ediscovery-production.agent.md",
+      "fullDoc": "legal/agents/us-legal-ediscovery-production.agent.full.md"
+    },
+    {
+      "uuid": "0443e086-d0d5-5eb0-9578-66214041f3b4",
+      "process": "legal-info-requests",
+      "region": "us",
+      "name": "United States Information Requests & Disclosure Agent",
+      "description": "Complex, multi-step Information Requests & Disclosure process for United States: the records & privacy-request workflow — FOIA requests, state-privacy consumer-rights logging, and regulatory RFI / subpoena response tracking. Orchestrates 4 skills end to end with intake, cross-filing reconciliation and submission gates.",
+      "skillStepCount": 4,
+      "stepCount": 7,
+      "categorySlugs": [
+        "legal",
+        "risk-compliance-privacy"
+      ],
+      "file": "legal/agents/us-legal-info-requests.agent.json",
+      "doc": "legal/agents/us-legal-info-requests.agent.md",
+      "fullDoc": "legal/agents/us-legal-info-requests.agent.full.md"
+    },
+    {
+      "uuid": "70302475-7b2a-54a4-b786-11b3e73741f4",
+      "process": "legal-investigations",
+      "region": "us",
+      "name": "United States Internal Investigations & Regulatory Response Agent",
+      "description": "Complex, multi-step Internal Investigations & Regulatory Response process for United States: the investigation workflow — scoping memo, chronology, Upjohn interview memos, and second-request / subpoena response tracking. Orchestrates 5 skills end to end with intake, cross-filing reconciliation and submission gates.",
+      "skillStepCount": 5,
+      "stepCount": 8,
+      "categorySlugs": [
+        "legal"
+      ],
+      "file": "legal/agents/us-legal-investigations.agent.json",
+      "doc": "legal/agents/us-legal-investigations.agent.md",
+      "fullDoc": "legal/agents/us-legal-investigations.agent.full.md"
+    },
+    {
+      "uuid": "dc2e788f-bb83-5e7e-9cd0-393269db0d1c",
+      "process": "legal-operations",
+      "region": "us",
+      "name": "United States Legal Operations, Billing & Spend Agent",
+      "description": "Complex, multi-step Legal Operations, Billing & Spend process for United States: the legal-ops workflow — matter intake and conflicts triage, status reporting, LEDES e-billing, OCG exception review, UTBMS budgeting and spend analytics. Orchestrates 6 skills end to end with intake, cross-filing reconciliation and submission gates.",
+      "skillStepCount": 6,
+      "stepCount": 9,
+      "categorySlugs": [
+        "legal"
+      ],
+      "file": "legal/agents/us-legal-operations.agent.json",
+      "doc": "legal/agents/us-legal-operations.agent.md",
+      "fullDoc": "legal/agents/us-legal-operations.agent.full.md"
+    },
+    {
+      "uuid": "ca665604-2ba2-5c7a-98ee-2027f8219307",
+      "process": "legal-review-privilege",
+      "region": "us",
+      "name": "United States Legal Document Review & Privilege Agent",
+      "description": "Complex, multi-step Legal Document Review & Privilege process for United States: the review phase — coding protocol, PII/PHI and cross-border privacy screening, redaction instructions and the privilege log. Orchestrates 5 skills end to end with intake, cross-filing reconciliation and submission gates.",
+      "skillStepCount": 5,
+      "stepCount": 8,
+      "categorySlugs": [
+        "legal"
+      ],
+      "file": "legal/agents/us-legal-review-privilege.agent.json",
+      "doc": "legal/agents/us-legal-review-privilege.agent.md",
+      "fullDoc": "legal/agents/us-legal-review-privilege.agent.full.md"
+    },
+    {
+      "uuid": "6f61e583-9810-5ae3-a226-940d9f832fdc",
+      "process": "litigation-support",
+      "region": "us",
+      "name": "United States Litigation Support & Case Summaries Agent",
+      "description": "Complex, multi-step Litigation Support & Case Summaries process for United States: the live-matter record workflow — page:line deposition summaries, structured court-filing and opinion summaries with counsel-confirmed deadline registers, and the master chronology they feed. Orchestrates 3 skills end to end with intake, cross-filing reconciliation and submission gates.",
+      "skillStepCount": 3,
+      "stepCount": 6,
+      "categorySlugs": [
+        "legal"
+      ],
+      "file": "legal/agents/us-litigation-support.agent.json",
+      "doc": "legal/agents/us-litigation-support.agent.md",
+      "fullDoc": "legal/agents/us-litigation-support.agent.full.md"
+    }
+  ]
+}

@@ -60,7 +60,7 @@ Convert ordinary invoice data into the FatturaPA FatturaElettronica XML (traccia
 Convert intra-EU movements of goods and services into the elenchi riepilogativi INTRASTAT (modelli INTRA-1 for cessioni/services rendered, INTRA-2 for acquisti/services received) submitted telematically to the Agenzia delle Dogane e dei Monopoli for fiscal and statistical reporting
 
 
-[View skill details →](/ai-artifacts/vat/skills/build-intrastat-elenchi.html)
+[View skill details →](/ai-artifacts/indirect-tax-trade/skills/build-intrastat-elenchi.html)
 
 > **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
 
@@ -75,7 +75,7 @@ Convert intra-EU movements of goods and services into the elenchi riepilogativi 
 Convert a period's VAT settlement figures into the Comunicazione delle Liquidazioni Periodiche IVA (LIPE) XML per the Agenzia delle Entrate IVP tracciato, transmitted telematically to report each periodic liquidazione (IVA a debito / a credito) by quarter
 
 
-[View skill details →](/ai-artifacts/vat/skills/build-lipe-comunicazione-liquidazioni-iva-xml.html)
+[View skill details →](/ai-artifacts/indirect-tax-trade/skills/build-lipe-comunicazione-liquidazioni-iva-xml.html)
 
 > **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
 

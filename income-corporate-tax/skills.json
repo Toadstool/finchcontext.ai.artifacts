@@ -1,0 +1,1685 @@
+{
+  "category": "income-corporate-tax",
+  "skills": [
+    {
+      "uuid": "549875c5-2c1d-4093-a61d-9bae0feb63a3",
+      "name": "Build IRS Form 1042-S E-File (IRIS)",
+      "description": "Convert US-source payments to foreign persons into a Form 1042-S IRIS CSV — income code, chapter 3 vs chapter 4 indicators, exemption/status codes, treaty and withholding rates, gross-income and withholding amounts, and Form 1042 reconciliation (1042-S e-filing moves to IRIS as FIRE retires after TY2026)",
+      "tags": [
+        "1042-s",
+        "iris",
+        "information returns",
+        "withholding",
+        "fatca",
+        "chapter 3",
+        "chapter 4",
+        "irs",
+        "usa",
+        "e-file",
+        "convert"
+      ],
+      "region": "us",
+      "file": "income-corporate-tax/skills/build-1042-s-iris.md"
+    },
+    {
+      "uuid": "12157d32-a518-4f8f-89aa-3899eeeeaa98",
+      "name": "Build Form 1042-S E-File XML",
+      "description": "Convert US-source FDAP payments to foreign persons into the IRS Form 1042-S electronic file XML — income and exemption codes, chapter 3 vs chapter 4 withholding, treaty rates, recipient TIN rules, and 1042 reconciliation",
+      "tags": [
+        "information-returns",
+        "form-1042-s",
+        "us",
+        "irs",
+        "fatca",
+        "withholding",
+        "fdap",
+        "xml",
+        "build",
+        "convert"
+      ],
+      "region": "us",
+      "file": "income-corporate-tax/skills/build-1042-s-xml.md"
+    },
+    {
+      "uuid": "f0268e47-bed8-4df9-99fc-ba558378c76e",
+      "name": "Build IRS Form 1065 E-File (Partnership MeF XML)",
+      "description": "Convert partnership books and per-partner allocations into a Form 1065 (U.S. Return of Partnership Income) Partnership MeF XML with Schedule K and per-partner Schedule K-1 — distributive-share allocation (ΣK-1 = K), separately-stated items, tax-basis capital accounts, M-1/M-3, BBA representative, deadlines, and a worked example",
+      "tags": [
+        "1065",
+        "partnership",
+        "schedule k-1",
+        "pass-through",
+        "partnership mef",
+        "irs",
+        "usa",
+        "e-file",
+        "xml",
+        "bba",
+        "tax-basis capital",
+        "convert"
+      ],
+      "region": "us",
+      "file": "income-corporate-tax/skills/build-1065-mef-xml.md"
+    },
+    {
+      "uuid": "f1c0a2d4-5b6e-4a3c-9d8f-2e7b1c0a4d59",
+      "name": "Build IRS 1099 E-File (IRIS CSV / A2A XML)",
+      "description": "Convert payee payment data into an IRIS-ready information-return file for the 1099 series — the IRIS Taxpayer Portal CSV (≤250/file) or A2A XML, the 10-return e-file threshold, issuer/recipient/amount/state field mapping, deadlines, and a worked 1099-NEC example (FIRE/Publication 1220 retires after TY2026)",
+      "tags": [
+        "1099",
+        "1099-nec",
+        "iris",
+        "information returns",
+        "irs",
+        "usa",
+        "e-file",
+        "csv",
+        "a2a",
+        "tax",
+        "convert",
+        "publication 1220"
+      ],
+      "region": "us",
+      "file": "income-corporate-tax/skills/build-1099-iris-csv.md"
+    },
+    {
+      "uuid": "fb5b742f-d38b-42fd-80d5-5d8a7f3c4476",
+      "name": "Build IRS Form 1120 E-File (Business MeF XML)",
+      "description": "Convert C-corporation financials into a Form 1120 (U.S. Corporation Income Tax Return) Business MeF XML — income/deduction lines, Schedules C/J/K/L/M-1 or M-3, 21% tax computation, balance-sheet and book-to-tax reconciliation, e-file mandate thresholds, deadlines, and a worked example",
+      "tags": [
+        "1120",
+        "corporate tax",
+        "c corporation",
+        "business mef",
+        "irs",
+        "usa",
+        "e-file",
+        "xml",
+        "schedule m-3",
+        "income tax",
+        "pub 4163",
+        "convert"
+      ],
+      "region": "us",
+      "file": "income-corporate-tax/skills/build-1120-mef-xml.md"
+    },
+    {
+      "uuid": "887cf023-d337-45aa-968a-33118ef97437",
+      "name": "Build IRS Form 1120-S E-File (Business MeF XML)",
+      "description": "Convert an S-corporation's books into Form 1120-S MeF XML — ordinary business income, Schedule K totals and per-shareholder K-1 allocations — for an authorized e-file provider",
+      "tags": [
+        "1120s",
+        "business-tax",
+        "united-states",
+        "mef",
+        "s-corporation",
+        "irs",
+        "xml",
+        "build"
+      ],
+      "region": "us",
+      "file": "income-corporate-tax/skills/build-1120s-mef-xml.md"
+    },
+    {
+      "uuid": "46d30570-91b2-42d6-b696-2abafc50da94",
+      "name": "Build IRS Form 990 E-File (Exempt Org MeF XML)",
+      "description": "Convert a nonprofit's books into the Form 990 MeF XML — revenue, three-column functional expenses, balance sheet and Schedule A public-support test, all recomputed",
+      "tags": [
+        "form-990",
+        "exempt-organizations",
+        "united-states",
+        "irs-mef",
+        "nonprofit",
+        "xml",
+        "build"
+      ],
+      "region": "us",
+      "file": "income-corporate-tax/skills/build-990-mef-xml.md"
+    },
+    {
+      "uuid": "24a85680-7552-410b-baed-8a131636e846",
+      "name": "Build Business Activity Statement (BAS)",
+      "description": "Convert accounting data into the Business Activity Statement lodged with the ATO via SBR — GST (G1/1A/1B), PAYG withholding (W1/W2) and PAYG instalments (T7) labels and the net amount payable or refundable",
+      "tags": [
+        "tax",
+        "australia",
+        "ato",
+        "bas",
+        "gst",
+        "payg",
+        "activity-statement",
+        "convert",
+        "build"
+      ],
+      "region": "australia",
+      "file": "income-corporate-tax/skills/build-bas-gst.md"
+    },
+    {
+      "uuid": "6c6d47a7-abab-4f03-b0f2-e02817dd4877",
+      "name": "Build a Belgium Personal Tax-Optimization Plan (JSON)",
+      "description": "Convert a Belgian taxpayer’s income and asset profile into a prioritized tax-optimization plan (JSON) — legal levers (pension saving, VVPRbis, liquidation reserve, service vouchers) with CIR 92 basis, estimated saving and deadline.",
+      "tags": [
+        "belgium",
+        "be",
+        "tax optimization",
+        "personenbelasting",
+        "pension saving",
+        "vvprbis",
+        "liquidation reserve",
+        "planning",
+        "json",
+        "build",
+        "cir 92"
+      ],
+      "region": "belgium",
+      "file": "income-corporate-tax/skills/build-belgium-tax-optimization-plan.md"
+    },
+    {
+      "uuid": "07c1ee29-fa1c-4628-8c69-97ad08322b9d",
+      "name": "Build IRS Bulk TIN Matching Request File",
+      "description": "Convert a payee list into an IRS e-Services Bulk TIN Matching request — semicolon-delimited TIN Type/TIN/Name/Account lines (≤100,000 records), TIN normalization, name-to-TIN-kind rules, and interpretation of the response match-indicator codes to catch mismatches before filing 1099s and avoid CP2100/B-notices",
+      "tags": [
+        "tin matching",
+        "bulk tin matching",
+        "e-services",
+        "information returns",
+        "1099",
+        "b-notice",
+        "irs",
+        "usa",
+        "publication 2108a",
+        "build"
+      ],
+      "region": "us",
+      "file": "income-corporate-tax/skills/build-bulk-tin-matching-request.md"
+    },
+    {
+      "uuid": "938a5ae3-6d30-41ec-be8a-885763220efe",
+      "name": "Build an OECD Country-by-Country Report XML",
+      "description": "Convert group per-jurisdiction data into the OECD CbC XML Schema v2.0 report — Table 1 summaries, Table 2 entities with activity codes, DocRefId discipline, and GloBE/Master File consistency",
+      "tags": [
+        "tax",
+        "cbc",
+        "country-by-country",
+        "beps",
+        "oecd",
+        "xml",
+        "transfer-pricing",
+        "build"
+      ],
+      "region": "universal",
+      "file": "income-corporate-tax/skills/build-cbc-oecd-xml.md"
+    },
+    {
+      "uuid": "bda2016c-a04a-40d3-b107-4a17006959b5",
+      "name": "Build Country-by-Country Report (CbCR / DAC4, XML)",
+      "description": "Convert an MNE group's per-jurisdiction financials into the Country-by-Country Report as OECD CbC XML v2.0 — Table 1 revenues/profit/tax/employees per jurisdiction, Table 2 constituent entities and activities, Table 3 notes — filed by the ultimate parent under Council Directive (EU) 2016/881 for groups over €750m",
+      "tags": [
+        "tax",
+        "european-union",
+        "eu",
+        "cbcr",
+        "dac4",
+        "country-by-country",
+        "beps",
+        "transfer-pricing",
+        "xml",
+        "convert",
+        "build"
+      ],
+      "region": "european-union",
+      "file": "income-corporate-tax/skills/build-cbcr-dac4-xml.md"
+    },
+    {
+      "uuid": "5c1ac2c4-415f-4a19-9566-6880e70beda0",
+      "name": "Build Combined Federal/State Filing (CF/SF) 1099 CSV",
+      "description": "Map 1099 state income and withholding onto the IRIS CSV state block for the Combined Federal/State Filing program — state code, payer state ID, state income and tax withheld, multi-state splits, and flagging non-participating or direct-filing states so the IRS forwards data to participating states",
+      "tags": [
+        "cf/sf",
+        "combined federal state filing",
+        "1099",
+        "iris",
+        "state withholding",
+        "information returns",
+        "irs",
+        "usa",
+        "csv",
+        "convert"
+      ],
+      "region": "us",
+      "file": "income-corporate-tax/skills/build-cfsf-state-1099-csv.md"
+    },
+    {
+      "uuid": "a251d823-b869-4fa2-ad71-aacffe4bab51",
+      "name": "Build CIS300 Monthly Return (Construction Industry Scheme) XML",
+      "description": "Convert subcontractor payment and deduction records into the HMRC Construction Industry Scheme CIS300 monthly return GovTalk XML — IRmark/EmpRefs envelope, per-subcontractor gross payment, materials and deduction at 20%/30%/0% (verified/unverified/gross), verification numbers, monthly declarations, mandatory nil returns from 6 April 2026, and a worked example due by the 19th",
+      "tags": [
+        "cis",
+        "cis300",
+        "construction industry scheme",
+        "subcontractor",
+        "hmrc",
+        "govtalk",
+        "united kingdom",
+        "uk",
+        "deduction",
+        "xml",
+        "build",
+        "convert"
+      ],
+      "region": "uk",
+      "file": "income-corporate-tax/skills/build-cis300-return-xml.md"
+    },
+    {
+      "uuid": "7fc530ad-102d-45b4-a284-484f84c7fba6",
+      "name": "Build China CIT Annual Reconciliation (Form A)",
+      "description": "Convert accounts and tax adjustments into the China corporate income tax annual reconciliation (企业所得税年度纳税申报表 A类) — taxable income, the 25% rate and tax net of prepayments",
+      "tags": [
+        "china",
+        "corporate-income-tax",
+        "cit",
+        "annual-reconciliation",
+        "huisuanqingjiao",
+        "build"
+      ],
+      "region": "china",
+      "file": "income-corporate-tax/skills/build-cit-annual-reconciliation.md"
+    },
+    {
+      "uuid": "453ec50d-1b32-41c3-bad3-c18fc77640bc",
+      "name": "Build a CRS Report XML (OECD Schema)",
+      "description": "Convert reportable-account data into the OECD CRS XML schema v3 — reporting FI/account-holder/controlling-person blocks, TIN rules per jurisdiction, nil reporting, and corrections (DocRefId/CorrDocRefId)",
+      "tags": [
+        "crs",
+        "oecd",
+        "aeoi",
+        "automatic exchange",
+        "financial accounts",
+        "tax",
+        "global",
+        "xml",
+        "build",
+        "convert",
+        "docrefid"
+      ],
+      "region": "universal",
+      "file": "income-corporate-tax/skills/build-crs-oecd-xml.md"
+    },
+    {
+      "uuid": "575fa6b1-ae96-4796-a9c1-57bc32bd9eda",
+      "name": "Build the CT1 Corporation Tax Return",
+      "description": "Convert accounts and adjustments into the Irish Form CT1 — trading income at 12.5%, passive income at 25%, reliefs and tax payable — for ROS e-Filing",
+      "tags": [
+        "corporate-tax",
+        "ct1",
+        "ireland",
+        "ros",
+        "corporation-tax",
+        "build"
+      ],
+      "region": "ireland",
+      "file": "income-corporate-tax/skills/build-ct1-return.md"
+    },
+    {
+      "uuid": "6b55522f-187d-4b60-929e-acd7b5dacbf6",
+      "name": "Build DAC6 / MDR Cross-Border Arrangement Disclosure (XML)",
+      "description": "Convert the facts of a reportable cross-border tax arrangement into the DAC6 disclosure as MDR XML — disclosing party capacity, relevant taxpayers, the triggering hallmarks (A–E) and main-benefit test, concerned Member States and value — filed within 30 days under Council Directive (EU) 2018/822",
+      "tags": [
+        "tax",
+        "european-union",
+        "eu",
+        "dac6",
+        "mdr",
+        "mandatory-disclosure",
+        "hallmarks",
+        "xml",
+        "convert",
+        "build"
+      ],
+      "region": "european-union",
+      "file": "income-corporate-tax/skills/build-dac6-mdr-cross-border-arrangement-xml.md"
+    },
+    {
+      "uuid": "02f6c791-a70e-4016-ab03-1e816c34891f",
+      "name": "Build DAC7 / DPI Digital Platform Operator Report (XML)",
+      "description": "Convert a digital platform's reportable seller and consideration data into the DAC7 report as OECD DPI XML — platform operator and seller identity (TIN, VAT, financial identifier), and consideration/fees/taxes per quarter and Relevant Activity — filed with a Member State under Council Directive (EU) 2021/514",
+      "tags": [
+        "tax",
+        "european-union",
+        "eu",
+        "dac7",
+        "dpi",
+        "platform-reporting",
+        "oecd",
+        "xml",
+        "convert",
+        "build"
+      ],
+      "region": "european-union",
+      "file": "income-corporate-tax/skills/build-dac7-dpi-platform-operator-xml.md"
+    },
+    {
+      "uuid": "bb1904f8-7d1a-4d1f-9d55-f22520a4d953",
+      "name": "Générer la déclaration DAS2 (honoraires)",
+      "description": "Convert fees and commissions paid to third parties into the French DAS2 declaration — per-beneficiary identity and amounts by nature — filed through the DSN / TD bilateral channel to the DGFiP",
+      "tags": [
+        "tax",
+        "das2",
+        "france",
+        "honoraires",
+        "dgfip",
+        "dsn",
+        "build"
+      ],
+      "region": "france",
+      "file": "income-corporate-tax/skills/build-das2.md"
+    },
+    {
+      "uuid": "96394665-07f0-4ead-a08a-fde3c52ab43e",
+      "name": "Build DCTFWeb Declaration (eSocial + EFD-Reinf → DARF)",
+      "description": "Convert débitos consolidated from eSocial (S-1299) and EFD-Reinf (R-2099 / R-4099) — reconciled with créditos, compensações and suspensões — into the DCTFWeb declaration for the período and generate the DARF for payment, processed via e-CAC / Portal DCTFWeb (SERPRO)",
+      "tags": [
+        "dctfweb",
+        "tax",
+        "brazil",
+        "brasil",
+        "darf",
+        "esocial",
+        "efd-reinf",
+        "e-cac",
+        "serpro",
+        "convert",
+        "build"
+      ],
+      "region": "brazil",
+      "file": "income-corporate-tax/skills/build-dctfweb.md"
+    },
+    {
+      "uuid": "038ee6a0-a178-45db-8ef8-8fe737781aa4",
+      "name": "Build the Delaware Annual Franchise Report",
+      "description": "Convert cap-table and balance-sheet data into the Delaware annual report dataset — franchise tax computed under both methods with the lower selected — due March 1",
+      "tags": [
+        "delaware",
+        "franchise-tax",
+        "united-states",
+        "annual-report",
+        "business-tax",
+        "build"
+      ],
+      "region": "us",
+      "file": "income-corporate-tax/skills/build-delaware-franchise-report.md"
+    },
+    {
+      "uuid": "b15ca843-d4a8-4989-9d1d-ea7491912a92",
+      "name": "Vytvoření přiznání k dani z příjmů právnických osob (DPPDP) ve formátu XML",
+      "description": "Převeďte daňový výpočet na české přiznání k dani z příjmů právnických osob (DPPDP) ve formátu XML pro EPO / MOJE daně a DIS+ — sestavení základu daně z výsledku hospodaření přes položky zvyšující a snižující, daňové odpisy, odpočet daňové ztráty, slevy na dani, daň aktuální sazbou (21 %), zápočet záloh, zaokrouhlení a vyřešený příklad pro elektronické podání datovou schránkou (schéma dppdp_epo2.xsd)",
+      "tags": [
+        "dppdp",
+        "dan z prijmu pravnickych osob",
+        "cit",
+        "epo",
+        "dis+",
+        "financni sprava",
+        "ceska republika",
+        "xml",
+        "build",
+        "datova schranka",
+        "ico"
+      ],
+      "region": "czech",
+      "file": "income-corporate-tax/skills/build-dppdp-xml.md"
+    },
+    {
+      "uuid": "36d98405-8562-459d-9d42-1682071e0d37",
+      "name": "Vytvorenie daňového priznania k dani z príjmov právnickej osoby (DPPO XML)",
+      "description": "Preveďte ročnú daňovú kalkuláciu spoločnosti na daňové priznanie k dani z príjmov právnickej osoby (DPPO) vo formáte XML pre Finančnú správu (eDane) — DIČ, IČO, zdaňovacie obdobie a SK NACE, výsledok hospodárenia, pripočítateľné a odpočítateľné položky, odpočet daňovej straty, základ dane a daň podľa platnej sadzby za rok 2025, úľavy a zápočet dane, preddavky a vysporiadanie na úhradu/preplatok a zosúladenie s účtovnou závierkou v RÚZ, s vyriešeným príkladom",
+      "tags": [
+        "dppo",
+        "danove priznanie",
+        "dan z prijmov pravnickej osoby",
+        "financna sprava",
+        "edane",
+        "ruz",
+        "slovensko",
+        "xml",
+        "convert",
+        "build",
+        "dan"
+      ],
+      "region": "slovakia",
+      "file": "income-corporate-tax/skills/build-dppo-xml.md"
+    },
+    {
+      "uuid": "51d1406e-c3d4-4b11-80f6-4eefbcf913d9",
+      "name": "Build e-Bupot Unifikasi (bukti potong) XML",
+      "description": "Convert withholding-tax data into e-Bupot Unifikasi electronic bukti potong for PPh Pasal 23, 26, 4 ayat (2) and 15 and roll them into the consolidated SPT Masa PPh Unifikasi filed via DJP / Coretax — kode objek pajak, penghasilan bruto, tarif, PPh dipotong, the higher non-NPWP rate, P3B treaty handling, and SKB/DTP facilities.",
+      "tags": [
+        "indonesia",
+        "e-bupot-unifikasi",
+        "bukti-potong",
+        "pph",
+        "withholding",
+        "coretax",
+        "npwp",
+        "xml",
+        "convert",
+        "build"
+      ],
+      "region": "indonesia",
+      "file": "income-corporate-tax/skills/build-e-bupot-unifikasi-xml.md"
+    },
+    {
+      "uuid": "85f06599-b26f-4b77-a660-2109b6789249",
+      "name": "地方税申告データを作成（eLTAX）",
+      "description": "法人または給与の数値を地方税の申告データに変換します — 法人住民税、法人事業税、および個人住民税の特別徴収 — eLTAX のデータ形式で、PCdesk を通じて地方公共団体へ提出します。事業所・税目・課税標準・税率・税額の対応付け、均等割と法人税割、納期、合計の整合、および実例を含みます",
+      "tags": [
+        "local tax",
+        "地方税",
+        "eltax",
+        "pcdesk",
+        "法人住民税",
+        "法人事業税",
+        "特別徴収",
+        "japan",
+        "build",
+        "convert",
+        "住民税"
+      ],
+      "region": "japan",
+      "file": "income-corporate-tax/skills/build-eltax-local-tax.md"
+    },
+    {
+      "uuid": "a586ece1-c72e-4385-a889-48b463680596",
+      "name": "Build F24 Delega di Pagamento (Telematico)",
+      "description": "Convert tax and contribution amounts due into the F24 delega di pagamento (modello F24 telematico) with the correct codici tributo / causali contributo, transmitted via Entratel/Fisconline for unified payment of imposte and contributi and the compensazione of crediti",
+      "tags": [
+        "tax",
+        "f24",
+        "italy",
+        "italia",
+        "agenzia-entrate",
+        "entratel",
+        "codici-tributo",
+        "versamento-unificato",
+        "convert",
+        "build"
+      ],
+      "region": "italy",
+      "file": "income-corporate-tax/skills/build-f24-delega-pagamento.md"
+    },
+    {
+      "uuid": "c1637a53-20ea-4ea1-bc34-4737350104ff",
+      "name": "Build the FBT Return (Fringe Benefits Tax)",
+      "description": "Convert benefit registers into the ATO FBT return — statutory valuations, Type 1/Type 2 gross-up, tax payable, and per-employee RFBA amounts for Single Touch Payroll",
+      "tags": [
+        "tax",
+        "fbt",
+        "australia",
+        "ato",
+        "fringe-benefits",
+        "rfba",
+        "build"
+      ],
+      "region": "australia",
+      "file": "income-corporate-tax/skills/build-fbt-return.md"
+    },
+    {
+      "uuid": "f800ea2d-8894-4824-bbfd-16b50a852b2c",
+      "name": "Build the Form C-S Corporate Income Tax Return",
+      "description": "Convert accounts and tax adjustments into the IRAS Form C-S return — chargeable income, partial exemption and 17% tax payable — for myTax Portal e-Filing",
+      "tags": [
+        "corporate-tax",
+        "form-c-s",
+        "singapore",
+        "iras",
+        "corporate-income-tax",
+        "build"
+      ],
+      "region": "singapore",
+      "file": "income-corporate-tax/skills/build-form-c-s.md"
+    },
+    {
+      "uuid": "3bb936a7-f44a-49b6-bf95-5dbe618c9c9f",
+      "name": "Build Form 16 Part B From Payroll Data",
+      "description": "Convert annual payroll and investment-proof data into Form 16 Part B figures (JSON) — gross salary 17(1)/(2)/(3), section 10 exemptions, Chapter VI-A deductions, old vs new regime tax, and TDS reconciliation with Form 24Q",
+      "tags": [
+        "income-tax",
+        "form-16",
+        "india",
+        "tds",
+        "payroll",
+        "24q",
+        "json",
+        "build",
+        "convert"
+      ],
+      "region": "india",
+      "file": "income-corporate-tax/skills/build-form16.md"
+    },
+    {
+      "uuid": "04c483de-be6c-4bc5-b235-2ddc45eafde3",
+      "name": "Élaborer un plan d’optimisation fiscale (JSON)",
+      "description": "Convertit le profil de revenus et de patrimoine d’un contribuable français en un plan d’optimisation fiscale priorisé (JSON) — leviers légaux (PER, assurance-vie, déficit foncier, crédits d’impôt) avec base CGI, économie estimée et échéance.",
+      "tags": [
+        "france",
+        "fr",
+        "optimisation fiscale",
+        "impot sur le revenu",
+        "per",
+        "credit impot",
+        "tax optimization",
+        "planning",
+        "json",
+        "build",
+        "cgi"
+      ],
+      "region": "france",
+      "file": "income-corporate-tax/skills/build-france-tax-optimization-plan.md"
+    },
+    {
+      "uuid": "9a11a8ca-daa6-47b1-8255-6637ad3bcbfd",
+      "name": "Build the Italian FTT (Tobin Tax) Declaration",
+      "description": "Convert in-scope transactions into the Italian FTT return (Modello FTT) — share-transfer component (0.1%/0.2%) on net daily balances, derivative fixed tariffs, HFT component, exemptions, and a worked example",
+      "tags": [
+        "financial-tax",
+        "ftt",
+        "tobin-tax",
+        "financial-transaction-tax",
+        "agenzia-entrate",
+        "italy",
+        "convert"
+      ],
+      "region": "italy",
+      "file": "income-corporate-tax/skills/build-ftt-tobin-declaration.md"
+    },
+    {
+      "uuid": "5f5bc7be-af63-4e63-a506-9d9157638be3",
+      "name": "Steueroptimierungsplan erstellen (JSON)",
+      "description": "Wandelt das Einkommens- und Vermögensprofil eines Steuerpflichtigen in einen priorisierten Steueroptimierungsplan (JSON) um — legale Hebel (Rürup, bAV, Spekulationsfrist, §35a) mit EStG-Fundstelle, geschätzter Ersparnis und Frist.",
+      "tags": [
+        "germany",
+        "de",
+        "steueroptimierung",
+        "einkommensteuer",
+        "ruerup",
+        "spekulationsfrist",
+        "tax optimization",
+        "planning",
+        "json",
+        "build",
+        "estg"
+      ],
+      "region": "germany",
+      "file": "income-corporate-tax/skills/build-germany-tax-optimization-plan.md"
+    },
+    {
+      "uuid": "6983e98b-eb43-4b81-a86f-a70d4405dca0",
+      "name": "Gewerbesteuererklärung als ELSTER-XML erzeugen",
+      "description": "Convert trade-income data into the German Gewerbesteuererklärung — §8 add-backs, §9 reductions, the 3.5% Messbetrag and trade tax at the municipal Hebesatz — for ELSTER",
+      "tags": [
+        "tax",
+        "gewerbesteuer",
+        "germany",
+        "trade-tax",
+        "elster",
+        "messbetrag",
+        "build"
+      ],
+      "region": "germany",
+      "file": "income-corporate-tax/skills/build-gewerbesteuer-xml.md"
+    },
+    {
+      "uuid": "41acdcc5-cb60-44e1-b30f-af4509deff98",
+      "name": "Build a Greece Personal Tax-Optimization Plan (JSON)",
+      "description": "Convert a Greek taxpayer’s income and asset profile into a prioritized tax-optimization plan (JSON) — legal levers (non-dom 5A/5B, inbound 5C, e-payment coverage, donations) with Law 4172/2013 basis, estimated saving and deadline.",
+      "tags": [
+        "greece",
+        "gr",
+        "tax optimization",
+        "income tax",
+        "non-dom",
+        "5c",
+        "planning",
+        "json",
+        "build",
+        "law 4172 2013"
+      ],
+      "region": "greece",
+      "file": "income-corporate-tax/skills/build-greece-tax-optimization-plan.md"
+    },
+    {
+      "uuid": "728cf1b7-65f2-448f-abba-5b35b2200e84",
+      "name": "Build the GST F5 Return",
+      "description": "Convert sales and purchase data into the IRAS GST F5 return boxes (JSON) — standard/zero-rated/exempt supplies, taxable purchases, output and input tax, net GST, imports under schemes, and reverse charge",
+      "tags": [
+        "tax",
+        "gst",
+        "gst-f5",
+        "singapore",
+        "iras",
+        "json",
+        "build",
+        "convert"
+      ],
+      "region": "singapore",
+      "file": "income-corporate-tax/skills/build-gst-f5-return.md"
+    },
+    {
+      "uuid": "771912a5-f7df-4d70-9945-3f26bb768a41",
+      "name": "Build the GST/HST Return (Form GST34) for CRA NETFILE",
+      "description": "Convert sales/purchase data into the GST/HST return (form GST34) filed via CRA GST/HST NETFILE — line 101 sales, 103 tax collected, 106 input tax credits and 109 net tax — accounting for place-of-supply HST rates by province",
+      "tags": [
+        "tax",
+        "canada",
+        "cra",
+        "gst",
+        "hst",
+        "gst34",
+        "netfile",
+        "convert",
+        "build"
+      ],
+      "region": "canada",
+      "file": "income-corporate-tax/skills/build-gst-hst-return.md"
+    },
+    {
+      "uuid": "4a569b66-c141-4665-b9c2-60a1adaca414",
+      "name": "法人税確定申告XMLを作成（e-Tax）",
+      "description": "会社の財務数値と税務調整を法人税の確定申告（国税庁の e-Tax XML 形式）に対応付けます — 別表（各種付表）と本表、所得金額の計算、税率と税額、地方法人税、欠損金の繰越、納付税額、合計の整合、および電子申告に対応した実例を含みます",
+      "tags": [
+        "corporation tax",
+        "法人税",
+        "確定申告",
+        "e-tax",
+        "nta",
+        "別表",
+        "japan",
+        "tax",
+        "build",
+        "convert",
+        "xml"
+      ],
+      "region": "japan",
+      "file": "income-corporate-tax/skills/build-houjinzei-etax-xml.md"
+    },
+    {
+      "uuid": "33b67d4b-c80a-41a9-b92d-89ed2babd497",
+      "name": "法定調書および合計表（e-Tax XML）を生成",
+      "description": "年間の支払・源泉徴収記録を国税庁e-Taxの法定調書XMLに変換します — 報酬・料金等の支払調書、不動産の使用料等の支払調書、配当等の支払調書などの各調書と、対応する法定調書合計表をまとめます。提出義務者の法人番号、受給者のマイナンバー（個人番号）／法人番号、支払区分ごとの提出基準、支払金額・源泉徴収税額（10.21%等）、円の小数なしルール、合計表と明細の整合、1月31日提出期限に対応した作成例を含みます",
+      "tags": [
+        "法定調書",
+        "法定調書合計表",
+        "支払調書",
+        "e-tax",
+        "国税庁",
+        "源泉徴収",
+        "マイナンバー",
+        "法人番号",
+        "日本",
+        "xml",
+        "build",
+        "tax"
+      ],
+      "region": "japan",
+      "file": "income-corporate-tax/skills/build-houtei-chosho-xml.md"
+    },
+    {
+      "uuid": "c4b7087d-b96b-4de3-be63-685a2f93c318",
+      "name": "Budowa pliku XML IFT-2R (podatek u źródła od zagranicznych osób prawnych)",
+      "description": "Przekształć wypłaty na rzecz zagranicznych osób prawnych (odsetki, należności licencyjne, dywidendy, usługi niematerialne) oraz pobrany podatek u źródła w roczną informację IFT-2R w formacie XML składaną przez płatnika do KAS przez e-Deklaracje — jedna informacja na odbiorcę, państwo rezydencji i zagraniczny identyfikator, stawka ustawowa lub umowna i zwolnienia (certyfikat rezydencji), zaokrąglenie do pełnych złotych i uzgodnienie z CIT-10Z; wariant IFT-2R(12) od 2026",
+      "tags": [
+        "ift-2r",
+        "wht",
+        "podatek u zrodla",
+        "polska",
+        "cit",
+        "platnik",
+        "certyfikat rezydencji",
+        "xml",
+        "build",
+        "convert",
+        "e-deklaracje",
+        "ministerstwo finansow",
+        "kas"
+      ],
+      "region": "poland",
+      "file": "income-corporate-tax/skills/build-ift-2r-xml.md"
+    },
+    {
+      "uuid": "8a3d93fb-0c2b-4169-b020-6cdcc8148c3b",
+      "name": "Build China IIT withholding declaration (个人所得税扣缴申报表) data",
+      "description": "Convert payroll into the individual income tax (个人所得税) withholding declaration (扣缴申报表) filed via the withholding client / natural-person electronic tax bureau (自然人电子税务局 / 扣缴客户端), applying the cumulative withholding method (累计预扣法) with 减除费用, 三险一金 专项扣除, 专项附加扣除 and the 预扣率表 to the State Taxation Administration (STA)",
+      "tags": [
+        "china",
+        "iit",
+        "个人所得税",
+        "扣缴客户端",
+        "withholding",
+        "专项附加扣除",
+        "convert",
+        "build"
+      ],
+      "region": "china",
+      "file": "income-corporate-tax/skills/build-iit-withholding-filing.md"
+    },
+    {
+      "uuid": "2ffb1090-5f09-45a6-b06a-f42c33963fcc",
+      "name": "Build the INK2 Corporate Tax Return (SRU Files)",
+      "description": "Convert a Swedish AB's books into INK2 SRU files — INFO.SRU plus BLANKETTER.SRU with INK2R/INK2S field codes and a recomputed book-to-taxable-income walk — for Skatteverket file transfer",
+      "tags": [
+        "ink2",
+        "sru",
+        "sweden",
+        "corporate-tax",
+        "skatteverket",
+        "build"
+      ],
+      "region": "sweden",
+      "file": "income-corporate-tax/skills/build-ink2-sru.md"
+    },
+    {
+      "uuid": "35c08ea3-0219-4c92-bb83-9f2fac4deb52",
+      "name": "Build an Ireland Personal Tax-Optimization Plan (JSON)",
+      "description": "Convert a Ireland taxpayer's income and asset profile into a prioritized tax-optimization plan (JSON) — legal levers with their statutory basis, estimated saving, eligibility and deadline.",
+      "tags": [
+        "ireland",
+        "ie",
+        "tax optimization",
+        "income tax",
+        "planning",
+        "json",
+        "build",
+        "personal"
+      ],
+      "region": "ireland",
+      "file": "income-corporate-tax/skills/build-ireland-tax-optimization-plan.md"
+    },
+    {
+      "uuid": "6b0feb17-6385-444a-961f-259068df2d8a",
+      "name": "Build IRIS Transmitter Control Code (TCC) Application Worksheet",
+      "description": "Convert a firm's organizational, official, and filing details into a complete IRIS IR-Application-for-TCC worksheet — firm block, roles, transmission method, Responsible Officials and Contacts with their minimums, forms, and the ID.me/e-signature out-of-band steps (a new IRIS TCC is required and a FIRE TCC does not carry over)",
+      "tags": [
+        "iris",
+        "tcc",
+        "transmitter control code",
+        "ir application for tcc",
+        "information returns",
+        "enrollment",
+        "irs",
+        "usa",
+        "e-file",
+        "build"
+      ],
+      "region": "us",
+      "file": "income-corporate-tax/skills/build-iris-tcc-application-worksheet.md"
+    },
+    {
+      "uuid": "de31ed94-25da-4478-b7c7-a436d7eff5f9",
+      "name": "Build an Israel Personal Tax-Optimization Plan (JSON)",
+      "description": "Convert a Israel taxpayer's income and asset profile into a prioritized tax-optimization plan (JSON) — legal levers with their statutory basis, estimated saving, eligibility and deadline.",
+      "tags": [
+        "israel",
+        "il",
+        "tax optimization",
+        "income tax",
+        "planning",
+        "json",
+        "build",
+        "personal"
+      ],
+      "region": "israel",
+      "file": "income-corporate-tax/skills/build-israel-tax-optimization-plan.md"
+    },
+    {
+      "uuid": "d84c2df2-bd2e-4235-9852-696caf53a1b4",
+      "name": "Build an Italy Personal Tax-Optimization Plan (JSON)",
+      "description": "Convert an Italian taxpayer’s income and asset profile into a prioritized tax-optimization plan (JSON) — legal levers (regime forfettario, cedolare secca, previdenza, impatriati) with TUIR basis, estimated saving and deadline.",
+      "tags": [
+        "italy",
+        "it",
+        "tax optimization",
+        "irpef",
+        "regime forfettario",
+        "cedolare secca",
+        "impatriati",
+        "planning",
+        "json",
+        "build",
+        "tuir"
+      ],
+      "region": "italy",
+      "file": "income-corporate-tax/skills/build-italy-tax-optimization-plan.md"
+    },
+    {
+      "uuid": "94abdcdd-4815-463e-8b47-be6539b7caca",
+      "name": "Build an ITR14 Company Income Tax Return (SARS eFiling)",
+      "description": "Convert company financial statements into the ITR14 corporate income tax return on SARS eFiling — company particulars, the tax computation reconciling accounting profit to taxable income (capital allowances, the 80% assessed-loss limitation) and normal tax",
+      "tags": [
+        "tax",
+        "south-africa",
+        "sars",
+        "efiling",
+        "itr14",
+        "corporate-income-tax",
+        "convert",
+        "build"
+      ],
+      "region": "south-africa",
+      "file": "income-corporate-tax/skills/build-itr14-corporate.md"
+    },
+    {
+      "uuid": "5bea5be6-04a9-4e32-867e-0d2c5ccd60ca",
+      "name": "節税プラン（JSON）を作成",
+      "description": "納税者の所得・資産プロファイルを優先順位付けした節税プラン（JSON）に変換 — NISA・iDeCo・ふるさと納税・住宅ローン控除などの合法的手段を、根拠条文・概算節税額・期限とともに提示。",
+      "tags": [
+        "japan",
+        "jp",
+        "tax optimization",
+        "節税",
+        "nisa",
+        "ideco",
+        "furusato nozei",
+        "planning",
+        "json",
+        "build"
+      ],
+      "region": "japan",
+      "file": "income-corporate-tax/skills/build-japan-tax-optimization-plan.md"
+    },
+    {
+      "uuid": "fff5297b-cfca-4dd4-ad23-def72c2eec7b",
+      "name": "Générer la liasse fiscale (EDI-TDFC)",
+      "description": "Convertissez les comptes annuels et les retraitements fiscaux d'une société en liasse fiscale — la déclaration annuelle de résultats (formulaires fiscaux et tableaux comptables) — transmise à la DGFiP via le canal EDI-TDFC (EDIFACT) par un partenaire EDI — régime réel (BIC/IS), tableaux 2050 et suivants, identifiants SIREN/SIRET, millésime, et un exemple complet prêt à télédéclarer",
+      "tags": [
+        "tax",
+        "impot sur les societes",
+        "liasse fiscale",
+        "edi-tdfc",
+        "edifact",
+        "tdfc",
+        "france",
+        "dgfip",
+        "siren",
+        "build",
+        "convert",
+        "edi"
+      ],
+      "region": "france",
+      "file": "income-corporate-tax/skills/build-liasse-fiscale-edi-tdfc.md"
+    },
+    {
+      "uuid": "96c8549f-a9a8-43df-99d2-3a25ca98ff5a",
+      "name": "Build the Modello 770 Withholding Return",
+      "description": "Convert the year's withholding ledger and F24 payments into the Modello 770 quadri (ST, SV, SX) — every period × codice tributo row balanced and reconciled to the CU certifications",
+      "tags": [
+        "tax",
+        "modello-770",
+        "italy",
+        "withholding",
+        "entratel",
+        "reconciliation",
+        "build"
+      ],
+      "region": "italy",
+      "file": "income-corporate-tax/skills/build-modello-770.md"
+    },
+    {
+      "uuid": "d3ff0f71-7bec-48c0-8a5a-3b37667ed55b",
+      "name": "Build the Modelo 111 Quarterly Withholding Return",
+      "description": "Convert quarterly payroll and professional-fee withholding into the AEAT Modelo 111 casilla dataset — trabajo and actividades blocks recomputed from the per-person ledger",
+      "tags": [
+        "tax",
+        "modelo-111",
+        "spain",
+        "aeat",
+        "irpf",
+        "withholding",
+        "build"
+      ],
+      "region": "spain",
+      "file": "income-corporate-tax/skills/build-modelo-111.md"
+    },
+    {
+      "uuid": "764b0d28-e1ab-421c-b6af-606fa7dbd475",
+      "name": "Build the Modelo 190 Annual Withholding Summary",
+      "description": "Convert the year's per-perceptor withholding ledger into the AEAT Modelo 190 fixed-width file — clave/subclave records reconciled to the four Modelo 111 quarters",
+      "tags": [
+        "tax",
+        "modelo-190",
+        "spain",
+        "aeat",
+        "irpf",
+        "annual-summary",
+        "build"
+      ],
+      "region": "spain",
+      "file": "income-corporate-tax/skills/build-modelo-190.md"
+    },
+    {
+      "uuid": "e944e230-5987-44b3-8ded-39a025ec1760",
+      "name": "Build the Modelo 200 Corporate Tax Return",
+      "description": "Convert annual accounts and tax adjustments into the AEAT Modelo 200 (Impuesto sobre Sociedades) return dataset — resultado contable to base imponible bridge, ajustes extracontables, tipo de gravamen, deducciones, retenciones y pagos fraccionados",
+      "tags": [
+        "corporate-tax",
+        "impuesto-sociedades",
+        "modelo-200",
+        "spain",
+        "españa",
+        "aeat",
+        "json",
+        "build",
+        "convert"
+      ],
+      "region": "spain",
+      "file": "income-corporate-tax/skills/build-modelo-200.md"
+    },
+    {
+      "uuid": "22641293-1613-4b0f-ac34-cb891a54d0e1",
+      "name": "Muhtasar ve Prim Hizmet Beyannamesi hazırla ve e-Beyanname ile gönder",
+      "description": "Convert payroll withholding (gelir vergisi stopajı, damga vergisi) and SGK social-security data into the combined Muhtasar ve Prim Hizmet Beyannamesi prepared in the BDP and filed via e-Beyanname — withholding lines by ödeme türü/kod, per-employee TCKN with prim gün sayısı, prim matrahı within the taban/tavan, meslek kodu, premium shares and teşvik, reconciling to the ödenecek stopaj/damga and SGK premium totals.",
+      "tags": [
+        "turkey",
+        "turkiye",
+        "muhtasar-prim-hizmet",
+        "sgk",
+        "stopaj",
+        "payroll",
+        "bdp",
+        "e-beyanname",
+        "gib",
+        "build",
+        "convert"
+      ],
+      "region": "turkey",
+      "file": "income-corporate-tax/skills/build-muhtasar-prim-hizmet-beyannamesi.md"
+    },
+    {
+      "uuid": "1949a90c-7087-4e7e-99ed-b3221685b081",
+      "name": "Build a Netherlands Personal Tax-Optimization Plan (JSON)",
+      "description": "Convert a Dutch taxpayer’s income and asset profile into a prioritized tax-optimization plan (JSON) — legal levers (30%/27% ruling, lijfrente, box-3 allocation, mortgage interest) with Wet IB 2001 basis, estimated saving and deadline.",
+      "tags": [
+        "netherlands",
+        "nl",
+        "tax optimization",
+        "inkomstenbelasting",
+        "30 ruling",
+        "lijfrente",
+        "box 3",
+        "planning",
+        "json",
+        "build",
+        "wet ib 2001"
+      ],
+      "region": "netherlands",
+      "file": "income-corporate-tax/skills/build-netherlands-tax-optimization-plan.md"
+    },
+    {
+      "uuid": "23925329-a757-4ec9-a7f4-0c70402ee031",
+      "name": "Build a Norway Personal Tax-Optimization Plan (JSON)",
+      "description": "Convert a Norway taxpayer's income and asset profile into a prioritized tax-optimization plan (JSON) — legal levers with their statutory basis, estimated saving, eligibility and deadline.",
+      "tags": [
+        "norway",
+        "no",
+        "tax optimization",
+        "income tax",
+        "planning",
+        "json",
+        "build",
+        "personal"
+      ],
+      "region": "norway",
+      "file": "income-corporate-tax/skills/build-norway-tax-optimization-plan.md"
+    },
+    {
+      "uuid": "450bc98f-e2ce-4cd6-b054-b57eb428c309",
+      "name": "Build the NR4 Non-Resident Withholding Return XML",
+      "description": "Convert non-resident payment records into the CRA NR4 return XML — slips with income/exemption codes, recomputed Part XIII withholding and summary totals tied to remittances",
+      "tags": [
+        "nr4",
+        "canada",
+        "withholding-tax",
+        "cra",
+        "non-resident",
+        "xml",
+        "build"
+      ],
+      "region": "canada",
+      "file": "income-corporate-tax/skills/build-nr4-xml.md"
+    },
+    {
+      "uuid": "d1237584-e846-4d71-941c-420b266f8ff7",
+      "name": "Build the Pillar Two GloBE Information Return (GIR)",
+      "description": "Convert MNE constituent-entity data into the OECD GIR XML — jurisdictional ETR and top-up tax computation, safe-harbour elections, corporate-structure section, first filings due 30 June 2026, and a worked example",
+      "tags": [
+        "pillar two",
+        "globe information return",
+        "gir",
+        "oecd",
+        "minimum tax",
+        "tax",
+        "global",
+        "xml",
+        "build",
+        "convert",
+        "top-up tax"
+      ],
+      "region": "universal",
+      "file": "income-corporate-tax/skills/build-pillar2-globe-information-return.md"
+    },
+    {
+      "uuid": "3dacbfeb-e9d3-49eb-a020-bcc4434bbf09",
+      "name": "Budowa rocznych informacji płatnika PIT (PIT-11 / PIT-4R / PIT-8AR / IFT-1R XML)",
+      "description": "Przekształć roczne dane płacowo-zaliczkowe w informacje płatnika w formacie XML — PIT-11 (przychody i zaliczki per podatnik), PIT-4R (roczne zestawienie zaliczek wg skali), PIT-8AR (zryczałtowany podatek) i IFT-1R (przychody nierezydentów) — składane do KAS przez e-Deklaracje; jedna PIT-11 na podatnika z podziałem na źródła i koszty, uzgodnienie PIT-11 z PIT-4R, zaokrąglenie do pełnych złotych oraz terminy (31 stycznia / koniec lutego)",
+      "tags": [
+        "pit-11",
+        "pit-4r",
+        "pit-8ar",
+        "ift-1r",
+        "pit platnika",
+        "polska",
+        "zaliczki",
+        "koszty uzyskania",
+        "xml",
+        "build",
+        "convert",
+        "e-deklaracje",
+        "ministerstwo finansow",
+        "kas"
+      ],
+      "region": "poland",
+      "file": "income-corporate-tax/skills/build-pit-11-pit-4r-xml.md"
+    },
+    {
+      "uuid": "77debaa2-5795-4365-a428-33eea1770721",
+      "name": "Build the Withholding Returns P.N.D.3 / P.N.D.53",
+      "description": "Convert payments to suppliers into the Thai P.N.D.3 (individuals) and P.N.D.53 (juristic persons) withholding returns — payee, income type, rate and tax withheld — for RD e-Filing",
+      "tags": [
+        "tax",
+        "pnd3",
+        "pnd53",
+        "thailand",
+        "withholding",
+        "revenue-department",
+        "build"
+      ],
+      "region": "thailand",
+      "file": "income-corporate-tax/skills/build-pnd3-pnd53.md"
+    },
+    {
+      "uuid": "ebabbde7-fe74-4ae7-9a76-1445d89b0776",
+      "name": "Build a Portugal Personal Tax-Optimization Plan (JSON)",
+      "description": "Convert a Portuguese taxpayer’s income and asset profile into a prioritized tax-optimization plan (JSON) — legal levers (regime simplificado, PPR, IFICI, deduções à coleta) with CIRS basis, estimated saving and deadline.",
+      "tags": [
+        "portugal",
+        "pt",
+        "tax optimization",
+        "irs",
+        "regime simplificado",
+        "ppr",
+        "ifici",
+        "planning",
+        "json",
+        "build",
+        "cirs"
+      ],
+      "region": "portugal",
+      "file": "income-corporate-tax/skills/build-portugal-tax-optimization-plan.md"
+    },
+    {
+      "uuid": "4a9d2f61-7c38-4e05-8b1a-9f3e6d0c7245",
+      "name": "消費税及び地方消費税の申告（e-Tax XML）を生成",
+      "description": "売上・仕入の元帳を消費税及び地方消費税の申告書（e-Tax XML）に変換します — 税率別（標準10%＝国税7.8%、軽減8%＝国税6.24%）の課税標準、適格請求書（インボイス）制度に対応した仕入税額控除（一般／簡易課税／2割特例）、地方消費税（国税×22/78）、中間納付控除、円未満の端数処理、計算例を含みます",
+      "tags": [
+        "消費税",
+        "consumption tax",
+        "e-tax",
+        "国税庁",
+        "インボイス制度",
+        "仕入税額控除",
+        "簡易課税",
+        "japan",
+        "convert",
+        "tax",
+        "地方消費税"
+      ],
+      "region": "japan",
+      "file": "income-corporate-tax/skills/build-shohizei-etax-xml.md"
+    },
+    {
+      "uuid": "b51e6612-8192-477e-9066-59dcc012f002",
+      "name": "Build SIRE Retenciones/Percepciones File",
+      "description": "Convert withholding data into the SIRE (Sistema Integral de Retenciones Electrónicas) file for ARCA — retenciones and percepciones of IVA and Ganancias and the resulting certificados",
+      "tags": [
+        "tax",
+        "argentina",
+        "arca",
+        "afip",
+        "sire",
+        "retenciones",
+        "percepciones",
+        "convert",
+        "build"
+      ],
+      "region": "argentina",
+      "file": "income-corporate-tax/skills/build-sire-retenciones.md"
+    },
+    {
+      "uuid": "b71016b6-a2e4-48f7-8831-1e80f0bd76bf",
+      "name": "Build the Norwegian Company Tax Return (Skattemelding)",
+      "description": "Convert an AS's books into the new company skattemelding dataset — næringsspesifikasjon, saldo depreciation, temporary-difference roll and a recomputed taxable-income walk at 22%",
+      "tags": [
+        "skattemelding",
+        "norway",
+        "corporate-tax",
+        "skatteetaten",
+        "altinn",
+        "build"
+      ],
+      "region": "norway",
+      "file": "income-corporate-tax/skills/build-skattemelding-company.md"
+    },
+    {
+      "uuid": "ef113ca3-ef60-4441-bd86-0ae8ff0bae0b",
+      "name": "Build a Spain Personal Tax-Optimization Plan (JSON)",
+      "description": "Convert a Spanish taxpayer’s income and asset profile into a prioritized tax-optimization plan (JSON) — legal levers (pension plans, Beckham regime, donations, reinvestment) with Ley 35/2006 basis, estimated saving and deadline.",
+      "tags": [
+        "spain",
+        "es",
+        "tax optimization",
+        "irpf",
+        "plan de pensiones",
+        "beckham",
+        "planning",
+        "json",
+        "build",
+        "ley 35 2006"
+      ],
+      "region": "spain",
+      "file": "income-corporate-tax/skills/build-spain-tax-optimization-plan.md"
+    },
+    {
+      "uuid": "cd4efbf1-740c-481f-a3ed-98698ccf8437",
+      "name": "Build the SPED ECF (IRPJ/CSLL Annual Return)",
+      "description": "Convert the ECD accounting result and e-Lalur adjustments into the SPED ECF file — lucro real chain, 30% loss trava, IRPJ/CSLL recomputed and reconciled to DARF estimates",
+      "tags": [
+        "tax",
+        "sped",
+        "ecf",
+        "brazil",
+        "irpj",
+        "csll",
+        "lucro-real",
+        "build"
+      ],
+      "region": "brazil",
+      "file": "income-corporate-tax/skills/build-sped-ecf.md"
+    },
+    {
+      "uuid": "3e202405-62f0-4c7d-89a5-1d50d3400402",
+      "name": "Build SPT Tahunan PPh Badan (Formulir 1771)",
+      "description": "Convert a company's annual financials and koreksi fiskal into the SPT Tahunan PPh Badan formulir 1771 corporate return filed as e-SPT / e-Form via DJP / Coretax — penghasilan neto fiskal, kompensasi kerugian, penghasilan kena pajak, PPh terutang at the 22% rate or Pasal 31E / 0,5% facility, kredit pajak PPh 22/23/24/25, and the PPh Pasal 29 / 28A settlement.",
+      "tags": [
+        "indonesia",
+        "spt-tahunan",
+        "pph-badan",
+        "formulir-1771",
+        "corporate-tax",
+        "coretax",
+        "npwp",
+        "convert",
+        "build"
+      ],
+      "region": "indonesia",
+      "file": "income-corporate-tax/skills/build-spt-tahunan-badan.md"
+    },
+    {
+      "uuid": "8fc224ee-63d7-4800-a8b2-0d77fb5bad63",
+      "name": "Build a Sweden Personal Tax-Optimization Plan (JSON)",
+      "description": "Convert a Sweden taxpayer's income and asset profile into a prioritized tax-optimization plan (JSON) — legal levers with their statutory basis, estimated saving, eligibility and deadline.",
+      "tags": [
+        "sweden",
+        "se",
+        "tax optimization",
+        "income tax",
+        "planning",
+        "json",
+        "build",
+        "personal"
+      ],
+      "region": "sweden",
+      "file": "income-corporate-tax/skills/build-sweden-tax-optimization-plan.md"
+    },
+    {
+      "uuid": "6ed94f05-9a6c-4277-ba2c-79957df0cb7c",
+      "name": "Build a Switzerland Personal Tax-Optimization Plan (JSON)",
+      "description": "Convert a Switzerland taxpayer's income and asset profile into a prioritized tax-optimization plan (JSON) — legal levers with their statutory basis, estimated saving, eligibility and deadline.",
+      "tags": [
+        "switzerland",
+        "ch",
+        "tax optimization",
+        "income tax",
+        "planning",
+        "json",
+        "build",
+        "personal"
+      ],
+      "region": "switzerland",
+      "file": "income-corporate-tax/skills/build-switzerland-tax-optimization-plan.md"
+    },
+    {
+      "uuid": "ccf64486-3f6f-4360-863a-8fe9e6d4d5a3",
+      "name": "Build a T2 Corporation Income Tax Return (Corporation Internet Filing)",
+      "description": "Convert corporate financial statements into the T2 return for CRA Corporation Internet Filing — GIFI-coded balance sheet and income statement (Schedules 100/125), Schedule 1 reconciliation, CCA and the small-business deduction — transmitted as certified-software output",
+      "tags": [
+        "tax",
+        "canada",
+        "cra",
+        "t2",
+        "corporation",
+        "gifi",
+        "corporate-income-tax",
+        "convert",
+        "build"
+      ],
+      "region": "canada",
+      "file": "income-corporate-tax/skills/build-t2-corporation-internet-filing.md"
+    },
+    {
+      "uuid": "16eee4da-90a3-4835-805d-fd6d2f6ad714",
+      "name": "Build a T5 Statement of Investment Income Return (XML)",
+      "description": "Convert investment income into the T5 information return XML filed via CRA Internet File Transfer — eligible/other-than-eligible dividends with gross-up and dividend tax credit, Canadian-source interest, and the T5 Summary box totals",
+      "tags": [
+        "tax",
+        "canada",
+        "cra",
+        "t5",
+        "investment-income",
+        "dividends",
+        "information-return",
+        "xml",
+        "convert",
+        "build"
+      ],
+      "region": "canada",
+      "file": "income-corporate-tax/skills/build-t5-investment-income-xml.md"
+    },
+    {
+      "uuid": "ea80fa57-7712-47c6-aca6-806c6ad0d159",
+      "name": "Build a Taiwan Personal Tax-Optimization Plan (JSON)",
+      "description": "Convert a Taiwan taxpayer's income and asset profile into a prioritized tax-optimization plan (JSON) — legal levers with their statutory basis, estimated saving, eligibility and deadline.",
+      "tags": [
+        "taiwan",
+        "tw",
+        "tax optimization",
+        "income tax",
+        "planning",
+        "json",
+        "build",
+        "personal"
+      ],
+      "region": "taiwan",
+      "file": "income-corporate-tax/skills/build-taiwan-tax-optimization-plan.md"
+    },
+    {
+      "uuid": "b1bff7c0-48a2-46af-a122-ee718c607cbd",
+      "name": "Build a Taxable Payments Annual Report (TPAR)",
+      "description": "Convert contractor payment data into the Taxable Payments Annual Report lodged with the ATO — one payee record per contractor with ABN, gross amount paid (incl. GST), GST component and any no-ABN tax withheld — for TPRS-covered industries by 28 August",
+      "tags": [
+        "tax",
+        "australia",
+        "ato",
+        "tpar",
+        "tprs",
+        "contractors",
+        "convert",
+        "build"
+      ],
+      "region": "australia",
+      "file": "income-corporate-tax/skills/build-taxable-payments-annual-report.md"
+    },
+    {
+      "uuid": "b3c2775a-c17e-4163-818d-9c6fb092652d",
+      "name": "Build TDS Return (Form 24Q/26Q) FVU File",
+      "description": "Convert a quarter's TDS deduction data into the quarterly TDS return (Form 24Q salaries / 26Q non-salary) prepared in the RPU and validated through the FVU to produce the uploadable .fvu file filed at Protean/TIN — TAN and deductor details, challan (CD) records with BSR code and deposit date, deductee (DD) records with PAN, section codes and TDS, Section 206AA higher rate for missing PAN, challan-to-deductee reconciliation, and a worked example",
+      "tags": [
+        "india",
+        "tds",
+        "24q",
+        "26q",
+        "fvu",
+        "rpu",
+        "tan",
+        "pan",
+        "fixed-width",
+        "build",
+        "convert",
+        "protean"
+      ],
+      "region": "india",
+      "file": "income-corporate-tax/skills/build-tds-return-26q-24q-fvu.md"
+    },
+    {
+      "uuid": "6c8a8b0d-50af-4cd1-8a52-04d00984e481",
+      "name": "Build a Thailand Personal Tax-Optimization Plan (JSON)",
+      "description": "Convert a Thailand taxpayer's income and asset profile into a prioritized tax-optimization plan (JSON) — legal levers with their statutory basis, estimated saving, eligibility and deadline.",
+      "tags": [
+        "thailand",
+        "th",
+        "tax optimization",
+        "income tax",
+        "planning",
+        "json",
+        "build",
+        "personal"
+      ],
+      "region": "thailand",
+      "file": "income-corporate-tax/skills/build-thailand-tax-optimization-plan.md"
+    },
+    {
+      "uuid": "cf4c04b7-5abc-4439-a29d-ff03b015235b",
+      "name": "Build a Transfer Pricing Local File (BEPS Action 13)",
+      "description": "Convert intercompany and benchmarking data into a structured OECD Local File — controlled transactions, functional analysis, method selection and the arm's-length range (Annex II)",
+      "tags": [
+        "transfer-pricing",
+        "local-file",
+        "global",
+        "beps",
+        "oecd",
+        "arms-length",
+        "build"
+      ],
+      "region": "universal",
+      "file": "income-corporate-tax/skills/build-tp-local-file.md"
+    },
+    {
+      "uuid": "b1d2c5b2-d9a4-4b4e-9802-d8dfefe9b3b3",
+      "name": "Build a Transfer Pricing Master File (BEPS Action 13)",
+      "description": "Convert group data into a structured OECD Master File — organisational structure, value drivers, intangibles ownership, intercompany financing and the consolidated position (Annex I)",
+      "tags": [
+        "transfer-pricing",
+        "master-file",
+        "global",
+        "beps",
+        "oecd",
+        "group",
+        "build"
+      ],
+      "region": "universal",
+      "file": "income-corporate-tax/skills/build-tp-master-file.md"
+    },
+    {
+      "uuid": "32a01981-ba03-4f0f-8746-9e084be884b6",
+      "name": "Build the French Financial Transaction Tax (TTF) Declaration",
+      "description": "Convert securities-transaction data into the French TTF return — in-scope French equities (>€1bn cap), 0.3% base after intraday netting, exemptions (market-making, primary market, intragroup, SFT), and a worked example",
+      "tags": [
+        "financial-tax",
+        "ttf",
+        "financial-transaction-tax",
+        "dgfip",
+        "securities",
+        "france",
+        "convert"
+      ],
+      "region": "france",
+      "file": "income-corporate-tax/skills/build-ttf-declaration.md"
+    },
+    {
+      "uuid": "ca952220-0fba-4dab-a91e-aa9a259fd871",
+      "name": "Build the VPB Corporate Income Tax Return",
+      "description": "Convert accounts and tax adjustments into the Dutch VPB (vennootschapsbelasting) return — taxable profit, participation exemption, loss relief and the two-bracket tax — for SBR filing",
+      "tags": [
+        "corporate-tax",
+        "vpb",
+        "netherlands",
+        "vennootschapsbelasting",
+        "sbr",
+        "build"
+      ],
+      "region": "netherlands",
+      "file": "income-corporate-tax/skills/build-vpb-return.md"
+    },
+    {
+      "uuid": "4dc89f4a-6026-4463-a035-3d2750b3f9cc",
+      "name": "Vytvoření vyúčtování daně (VYUCTSD) ve formátu XML",
+      "description": "Převeďte roční data o sražené a zálohové dani na vyúčtování daně z příjmů ze závislé činnosti / vybírané srážkou (VYUCTSD) ve formátu XML pro EPO / MOJE daně — měsíční přehled sražené a odvedené daně, daňový bonus, roční doplatek/přeplatek, přílohy s rozpisem na poplatníky a sazby u nerezidentů, s příkladem připraveným k podání datovou schránkou (schéma vyuctsd_epo2.xsd)",
+      "tags": [
+        "vyuctsd",
+        "vyuctovani dane",
+        "zalohova dan",
+        "srazkova dan",
+        "epo",
+        "financni sprava",
+        "ceska republika",
+        "xml",
+        "build",
+        "platce dane",
+        "mzdy"
+      ],
+      "region": "czech",
+      "file": "income-corporate-tax/skills/build-vyuctsd-xml.md"
+    },
+    {
+      "uuid": "e81b49b8-fbc7-4a17-a129-35f7da24fa96",
+      "name": "Build Korean Withholding Tax Return (원천징수이행상황신고서)",
+      "description": "Convert payroll and payment data into the withholding tax return (원천징수이행상황신고서) filed via HomeTax (홈택스) — withheld income tax on wage/salary income (근로소득), business/freelance income (사업소득) and other income, NTS income codes, the accompanying local income tax (지방소득세), and a worked example.",
+      "tags": [
+        "korea",
+        "south-korea",
+        "withholding-tax",
+        "원천징수이행상황신고서",
+        "원천징수",
+        "근로소득",
+        "사업소득",
+        "hometax",
+        "convert",
+        "build"
+      ],
+      "region": "korea",
+      "file": "income-corporate-tax/skills/build-withholding-tax-filing.md"
+    },
+    {
+      "uuid": "4d2fdc2e-527b-40ad-8567-7791fada9763",
+      "name": "Build the withholding tax (WHT) return — ZATCA",
+      "description": "Convert payments made by a Saudi-resident payer to non-resident beneficiaries into the withholding tax (WHT) return filed with ZATCA — classifying each payment by type and applying the statutory rate (royalties and related-party payments 15%, services/rent/dividends/loan charges 5%, management fees 20%), computing WHT on the gross amount with any double-tax-treaty reduction, and totalling the monthly tax to remit, with a worked example",
+      "tags": [
+        "withholding-tax",
+        "wht",
+        "saudi-arabia",
+        "ksa",
+        "zatca",
+        "non-resident",
+        "royalties",
+        "treaty",
+        "convert",
+        "build",
+        "tax"
+      ],
+      "region": "saudi-arabia",
+      "file": "income-corporate-tax/skills/build-withholding-tax-return-zatca.md"
+    },
+    {
+      "uuid": "0528ba09-09dd-46d9-810c-50012e35ef10",
+      "name": "Build Korean Year-End Tax Settlement (연말정산) Dataset",
+      "description": "Convert annual wage/salary income (근로소득) and deduction data into the year-end tax settlement (연말정산) dataset filed via HomeTax (홈택스) — reconciling withheld income tax against the final liability using income deductions (소득공제) and tax credits (세액공제) seeded from the simplified data service (간소화자료), with a worked example.",
+      "tags": [
+        "korea",
+        "south-korea",
+        "tax",
+        "year-end-settlement",
+        "연말정산",
+        "소득공제",
+        "세액공제",
+        "간소화자료",
+        "hometax",
+        "convert",
+        "build"
+      ],
+      "region": "korea",
+      "file": "income-corporate-tax/skills/build-yearend-tax-settlement.md"
+    },
+    {
+      "uuid": "5d360d76-254b-456f-a901-3104e8e60bc6",
+      "name": "Build the ZATCA Zakat declaration",
+      "description": "Convert audited financial-statement figures into the annual Zakat declaration filed with ZATCA for Saudi/GCC-owned entities — the net-worth (sources-of-funds) Zakat-base computation adding capital, reserves, retained earnings, long-term liabilities and adjusted profit, deducting qualifying fixed/long-term assets and investments, floored at adjusted net profit, charged at 2.5% (with the Gregorian-year uplift) and the foreign share split to 20% corporate income tax, with a worked example",
+      "tags": [
+        "zakat",
+        "saudi-arabia",
+        "ksa",
+        "zatca",
+        "zakat-base",
+        "financial-statements",
+        "corporate-tax",
+        "convert",
+        "build",
+        "tax"
+      ],
+      "region": "saudi-arabia",
+      "file": "income-corporate-tax/skills/build-zakat-declaration.md"
+    },
+    {
+      "uuid": "87114723-e5bf-49d0-b11f-8d03488496d5",
+      "name": "Build IRS 1099 Correction (IRIS CSV)",
+      "description": "Convert a previously filed 1099 and its error into an IRIS corrected-return CSV — classify one-step (Type 1, wrong amount/code) vs two-step (Type 2, wrong TIN/name/payer) corrections, set the corrected indicator, carry forward unchanged identifiers, and emit the void-then-replace pair where the recipient could not be matched (corrections route through IRIS, not FIRE)",
+      "tags": [
+        "1099",
+        "correction",
+        "iris",
+        "information returns",
+        "irs",
+        "usa",
+        "csv",
+        "e-file",
+        "corrected return",
+        "convert"
+      ],
+      "region": "us",
+      "file": "income-corporate-tax/skills/correct-1099-iris-csv.md"
+    },
+    {
+      "uuid": "742fb4d2-9795-4d3d-acd1-b64f0f1f6128",
+      "name": "تقديم إقرار ضريبة الشركات عبر إمارات تاكس",
+      "description": "حوّل أرقام القوائم المالية والتعديلات الضريبية للخاضع للضريبة إلى إقرار ضريبة الشركات عبر بوابة الهيئة الاتحادية للضرائب (إمارات تاكس) — الدخل المحاسبي والتعديلات الضريبية للوصول إلى الدخل الخاضع للضريبة، والإعفاء البالغ 375,000 درهم، ونسبة 9%، والخسائر المرحّلة، وصافي الضريبة المستحقة، مع مثال",
+      "tags": [
+        "الإمارات",
+        "uae",
+        "corporate tax",
+        "ضريبة الشركات",
+        "emaratax",
+        "امارات تاكس",
+        "fta",
+        "الهيئة الاتحادية للضرائب",
+        "tax",
+        "file",
+        "convert"
+      ],
+      "region": "uae",
+      "file": "income-corporate-tax/skills/file-corporate-tax-emaratax.md"
+    },
+    {
+      "uuid": "7e2c5a90-4b16-4f8d-93a7-6c0e1d8b5f23",
+      "name": "Build Company Tax Return (CT600 + iXBRL Accounts)",
+      "description": "Convert statutory accounts and tax computations into the HMRC Company Tax Return package — the CT600 form plus iXBRL accounts (FRC taxonomy) and iXBRL computations (CT computational taxonomy) — covering PCTCT from accounting profit, capital allowances and losses, the main/small-profits rate and marginal relief across financial-year boundaries, R&D and supplementary pages, CT600↔computations↔accounts reconciliation, and a worked example",
+      "tags": [
+        "corporation tax",
+        "ct600",
+        "ixbrl",
+        "hmrc",
+        "company tax return",
+        "frc taxonomy",
+        "united kingdom",
+        "uk",
+        "tax",
+        "build",
+        "convert"
+      ],
+      "region": "uk",
+      "file": "income-corporate-tax/skills/generate-ct600-and-ixbrl-accounts.md"
+    },
+    {
+      "uuid": "b83de7ff-f060-4c8f-bdfb-64f0a1b83e60",
+      "name": "Migrate Publication 1220 (FIRE) File to IRIS CSV",
+      "description": "Convert an existing IRS Publication 1220 fixed-width FIRE file into IRIS Taxpayer Portal CSV files — un-imputing implied-decimal money fields, splitting by A-record Type of Return into one CSV per form, mapping amount codes to numbered boxes, and dropping the T/C/K/F records IRIS no longer uses (FIRE retires after TY2026)",
+      "tags": [
+        "publication 1220",
+        "fire",
+        "iris",
+        "information returns",
+        "1099",
+        "migration",
+        "irs",
+        "usa",
+        "csv",
+        "e-file",
+        "convert"
+      ],
+      "region": "us",
+      "file": "income-corporate-tax/skills/migrate-publication-1220-to-iris-csv.md"
+    },
+    {
+      "uuid": "bb819117-2dae-443f-899b-46ddc32f303c",
+      "name": "Parse a CRS Status Message (CRS-STM)",
+      "description": "Convert an OECD CRS Status Message XML into a validation-error triage report — file vs record errors resolved to DocRefIds with an OECD2/OECD3 correction plan",
+      "tags": [
+        "tax",
+        "crs",
+        "aeoi",
+        "status-message",
+        "oecd",
+        "xml",
+        "parse"
+      ],
+      "region": "universal",
+      "file": "income-corporate-tax/skills/parse-crs-status-message.md"
+    },
+    {
+      "uuid": "d8e00448-aac8-4d64-93e9-130bd360744c",
+      "name": "Parse a Schedule K-1 into a Structured Dataset",
+      "description": "Convert a Schedule K-1 (1065/1120-S) into structured JSON — every box and code pair, resolved STMT statements including 199A, and a recomputed capital-account roll-forward",
+      "tags": [
+        "schedule-k-1",
+        "business-tax",
+        "united-states",
+        "1065",
+        "1120-s",
+        "data-extraction",
+        "parse"
+      ],
+      "region": "us",
+      "file": "income-corporate-tax/skills/parse-schedule-k1.md"
+    },
+    {
+      "uuid": "ecd9b5a4-6ac7-43d5-b417-ef457d84e5ff",
+      "name": "Register Trust on the Trust Registration Service (TRS)",
+      "description": "Assemble a trust's particulars — trustees, settlor, beneficiaries and assets — into a Trust Registration Service (TRS) registration / update submission for HMRC's online service under the 5MLD beneficial-ownership rules — lead trustee declaration, NINO/UTR/CRN identifiers, taxable/non-taxable deadlines (5 Oct / 31 Jan or 90 days), with a worked example.",
+      "tags": [
+        "united kingdom",
+        "uk",
+        "trusts",
+        "trs",
+        "trust registration service",
+        "5mld",
+        "beneficial ownership",
+        "hmrc",
+        "register"
+      ],
+      "region": "uk",
+      "file": "income-corporate-tax/skills/register-trust-trs.md"
+    },
+    {
+      "uuid": "140377ef-3d0b-49cd-9c45-c48edbb3de3c",
+      "name": "Validate W-9/W-8 Forms & Determine Withholding",
+      "description": "Convert a payee W-9/W-8 form into a validated withholding determination — completeness checks, treaty-claim evaluation, the applied rate and the 1099-vs-1042-S routing with expiry date",
+      "tags": [
+        "w-8ben",
+        "w-9",
+        "united-states",
+        "withholding",
+        "information-returns",
+        "tax-treaty",
+        "validate"
+      ],
+      "region": "us",
+      "file": "income-corporate-tax/skills/validate-w8-w9-withholding.md"
+    }
+  ]
+}

@@ -18,13 +18,275 @@ This is the complete, self-contained agent: every skill step below includes the 
 
 **Type:** Custom
 
-Collect the source data for the Brazil Indirect Tax & E-Invoicing cycle (PDFs, CSVs, ledger/payroll exports, JSON). Confirm the legal entity, identifiers (tax / registration numbers) and the period in scope, then confirm which of these outputs are required this cycle: Generate NF-e (Nota Fiscal Eletrônica, modelo 55) XML; Generate NFS-e Padrão Nacional (DPS → NFS-e) XML; Build SPED EFD-Contribuições (PIS/COFINS) text file; Build SPED Fiscal — EFD ICMS/IPI text file.
+Collect the source data for the Brazil Indirect Tax & E-Invoicing cycle (PDFs, CSVs, ledger/payroll exports, JSON). Confirm the legal entity, identifiers (tax / registration numbers) and the period in scope, then confirm which of these outputs are required this cycle: Build SPED EFD-Contribuições (PIS/COFINS) text file; Build SPED Fiscal — EFD ICMS/IPI text file; Generate NF-e (Nota Fiscal Eletrônica, modelo 55) XML; Generate NFS-e Padrão Nacional (DPS → NFS-e) XML.
 
 > **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
 
 ---
 
-### Step 2: Generate NF-e (Nota Fiscal Eletrônica, modelo 55) XML
+### Step 2: Build SPED EFD-Contribuições (PIS/COFINS) text file
+
+**Type:** Skill  
+**Region:** brazil  
+**Skill ID:** `2cb7862f-f380-4f9c-b4de-ef100fe2750e`
+
+Convert revenue, acquisitions and credit data into the SPED EFD-Contribuições pipe-delimited text file (blocos 0, A, C, D, F, I, M, P, 1, 9), computing the PIS/Pasep and COFINS apuração (and CPRB when due), validated and transmitted via the PVA EFD-Contribuições through ReceitaNet
+
+
+**Full skill instructions — Build SPED EFD-Contribuições (PIS/COFINS) text file:**
+
+# Build SPED EFD-Contribuições (PIS/Pasep & COFINS, pipe-delimited)
+
+## Skill: Convert revenue and credit data into the EFD-Contribuições text file
+
+**Region:** Brazil (Brasil)
+**Category:** SPED — EFD-Contribuições (PIS/Pasep, COFINS, Contribuição Previdenciária sobre a Receita)
+**Does:** Takes a period's revenue, acquisitions and credit data and produces the **SPED EFD-Contribuições** pipe-delimited (`|`) text file, organised into **blocos 0, A, C, D, F, I, M, P, 1, 9**, computing the **PIS/Pasep** and **COFINS** apuração (and, when due, the **CPRB**), validated and transmitted via the **PVA EFD-Contribuições** through **ReceitaNet**.
+**Standard:** EFD-Contribuições — IN RFB (Guia Prático da EFD-Contribuições, leiaute vigente)
+
+> The EFD-Contribuições reports the bases and apuração of PIS/Pasep and COFINS (mercadorias in Bloco C, serviços in Bloco A, financial/other receipts in Bloco F), with the consolidated apuração in **Bloco M**. Each line is a pipe-delimited **registro**; blocks carry opening/closing/totaliser records. Confirm the active leiaute/Guia Prático and the regime (cumulativo / não-cumulativo) before use.
+
+---
+
+## When this applies
+
+- Pessoas jurídicas de direito privado contribuintes do **PIS/Pasep** e da **COFINS** (lucro real, presumido, and immune/isentas with revenue), generally **mensal**.
+- Entities subject to the **Contribuição Previdenciária sobre a Receita Bruta (CPRB)** report it in **Bloco P**.
+- The file is validated in the **PVA**, signed with **certificado ICP-Brasil** and transmitted via **ReceitaNet**.
+
+---
+
+## Input data required
+
+| Group | Fields |
+|---|---|
+| Abertura (Bloco 0) | CNPJ, nome, período (`DT_INI`/`DT_FIN`), `IND_NAT_PJ`, `IND_ATIV`, `COD_INC_TRIB` (regime de incidência) |
+| Cadastros (Bloco 0) | participantes (0150), itens (0200), tabela de CST/natureza de receita |
+| Serviços / receitas (Bloco A) | documentos de serviço (A100), itens e PIS/COFINS por CST (A170) |
+| Mercadorias (Bloco C) | NF-e (C100), itens e PIS/COFINS (C170), consolidação (C180/C190) |
+| Serviços energia/comunicação (Bloco D) | D100/D200 |
+| Demais documentos e operações (Bloco F) | receitas financeiras, F100, créditos diversos, F500/F550 (presumido) |
+| Apuração (Bloco M) | M100/M105 (créditos PIS), M200/M210 (apuração PIS), M500/M505 (créditos COFINS), M600/M610 (apuração COFINS) |
+| CPRB (Bloco P) | P100/P200 (apuração da contribuição previdenciária sobre a receita) |
+| Encerramento | Bloco 1 (controles), Bloco 9 (9900/9999) |
+
+---
+
+## File structure (registros, pipe-delimited)
+
+```
+|0000| abertura — CNPJ, período, COD_INC_TRIB (regime), IND_APRO_CRED
+|0001|...|0990| Bloco 0 (participantes 0150, itens 0200)
+|A001|...|A990| Bloco A — serviços (A100 documento, A170 item com CST/PIS/COFINS)
+|C001|...|C990| Bloco C — mercadorias (C100, C170, C180/C181/C185, C190)
+|D001|...|D990| Bloco D — serviços de transporte/energia/comunicação
+|F001|...|F990| Bloco F — demais documentos e operações (F100, F500/F550)
+|M001| abertura do Bloco M (apuração das contribuições)
+|M100|/|M105| crédito de PIS/Pasep (CST 50–66) por natureza da base
+|M200|/|M210| consolidação e apuração do PIS/Pasep do período
+|M500|/|M505| crédito de COFINS
+|M600|/|M610| consolidação e apuração da COFINS
+|M990| encerramento do Bloco M
+|P001|...|P990| Bloco P — CPRB (P100/P200)
+|1001|...|1990| Bloco 1 — controles e operações extemporâneas
+|9001|9900|9990|9999| Bloco 9 — totais por registro e encerramento
+```
+
+Layout note: decimals use comma `,`; rates (alíquotas) and bases follow the field sizes of the Guia Prático; dates `ddmmaaaa`.
+
+---
+
+## Calculation rules
+
+- **Não-cumulativo:** PIS **1,65%** and COFINS **7,6%**; débito = base de receita tributada × alíquota; **créditos** (M100/M500) apurados sobre insumos, aquisições e despesas com direito a crédito.
+- **Cumulativo:** PIS **0,65%** and COFINS **3,0%**; **no creditamento** (Bloco M without M100/M500 credits).
+- **M200 (PIS):** `VL_TOT_CONT_NC_PER` − créditos descontados − deduções = `VL_TOT_CONT_DEV` (valor a recolher); **M600** mirrors this for COFINS.
+- Per-CST mapping: receitas tributadas use CST 01/02/03/…; créditos use CST 50–66; receitas não tributadas use CST 04–09.
+- **CPRB (P200):** base = receita bruta sujeita × alíquota da atividade (per Lei 12.546/2011), reported in Bloco P.
+- **9900** lists each registro type with its count; **9999** is the total line count of the file.
+
+---
+
+## Worked example (period header + PIS/COFINS apuração, outline)
+
+```
+|0000|019|0|01052026|31052026|COMERCIO EXEMPLO LTDA|12345678000195|SP|3550308||1||0|
+|0001|0|
+|0110|1|1|1||
+|0150|F001|FORNECEDOR EXEMPLO LTDA|1058|22333444000155|SP|||||
+|0990|4|
+|C001|0|
+|C100|0|0|F001|55|00|1|123|35250612345678000195550010000001231000001236|04052026||2000,00|...|
+|C170|1|SKU-001|...|2000,00|...|01|2000,00|1,65|33,00|01|2000,00|7,60|152,00|...|
+|C990|3|
+|M001|0|
+|M200|33,00|0,00|0,00|0,00|33,00|0,00|0,00|0,00|33,00|
+|M600|152,00|0,00|0,00|0,00|152,00|0,00|0,00|0,00|152,00|
+|M990|3|
+|9001|0|
+|9900|0000|1|
+|9900|M200|1|
+|9900|M600|1|
+|9900|9999|1|
+|9990|...|
+|9999|18|
+```
+
+The completed file is loaded into the PVA EFD-Contribuições, validated, signed (ICP-Brasil) and transmitted via ReceitaNet.
+
+---
+
+## Validation checklist
+
+- [ ] `|0000|` carries the current leiaute version, CNPJ, período and `COD_INC_TRIB` (regime cumulativo/não-cumulativo) correct
+- [ ] Participantes (0150) and itens (0200) referenced in A/C/D/F records are cadastrados in Bloco 0
+- [ ] Receitas mapped to the correct **CST** and alíquota (1,65%/7,6% não-cumulativo or 0,65%/3,0% cumulativo); créditos only in the não-cumulativo regime
+- [ ] **Bloco M** apuração: M200 (PIS) and M600 (COFINS) consolidate the period; valor a recolher reconciles with bases × alíquotas less créditos
+- [ ] **CPRB** reported in Bloco P when the activity is subject to the contribuição previdenciária sobre a receita
+- [ ] Decimals use comma, dates `ddmmaaaa`; blocos opened/closed with correct counts
+- [ ] **9900** per-registro counts and **9999** total line count exact; PVA validation passes; signed and transmitted via ReceitaNet
+
+---
+
+*Last updated: 2026-06-04 — confirm the active layout version, field codes, and SEFAZ/Receita Federal requirements against the current specifications before use.*
+
+> **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
+
+---
+
+### Step 3: Build SPED Fiscal — EFD ICMS/IPI text file
+
+**Type:** Skill  
+**Region:** brazil  
+**Skill ID:** `65e3b905-8be2-4017-ba23-ee5101dd6965`
+
+Convert a period's fiscal bookkeeping (notas de entrada/saída, apuração de ICMS/IPI, inventory, production) into the SPED Fiscal EFD ICMS/IPI pipe-delimited text file organised into blocos 0, C, D, E, G, H, K, 1, 9, validated and transmitted via the PVA through ReceitaNet
+
+
+**Full skill instructions — Build SPED Fiscal — EFD ICMS/IPI text file:**
+
+# Build SPED Fiscal — EFD ICMS/IPI (pipe-delimited text)
+
+## Skill: Convert fiscal bookkeeping into the EFD ICMS/IPI text file
+
+**Region:** Brazil (Brasil)
+**Category:** SPED — Escrituração Fiscal Digital (EFD ICMS/IPI)
+**Does:** Takes a period's fiscal bookkeeping (notas fiscais de entrada/saída, apuração de ICMS/IPI, inventory and production) and produces the **SPED Fiscal — EFD ICMS/IPI** pipe-delimited (`|`) text file, organised into **blocos 0, C, D, E, G, H, K, 1, 9**, validated and transmitted via the **PVA EFD ICMS/IPI** through **ReceitaNet**.
+**Standard:** EFD ICMS/IPI — Ato COTEPE/ICMS (Guia Prático da EFD ICMS/IPI, leiaute vigente)
+
+> The EFD ICMS/IPI is a monthly state-and-federal obligation reporting the taxpayer's fiscal documents and the ICMS/IPI apuração. Each line is a **registro** delimited by pipes, starting and ending with `|`. Records are hierarchical (a parent opens a block of children) and every block must carry its opening/closing/totaliser records. Confirm the active leiaute/Guia Prático and the obligated UF profile (perfil A/B/C) before use.
+
+---
+
+## When this applies
+
+- Establishments contribuintes do **ICMS** and/or **IPI** obligated to keep the EFD (most state regimes; periodicidade **mensal**).
+- The file is generated, validated in the **PVA (Programa Validador e Assinador)**, signed with **certificado ICP-Brasil** and transmitted via **ReceitaNet**; a recibo is returned.
+- Companies in Simples Nacional generally do not file the EFD ICMS/IPI (they use PGDAS-D), unless required by the UF.
+
+---
+
+## Input data required
+
+| Group | Fields |
+|---|---|
+| Abertura / identificação | CNPJ, IE, razão social, UF, período (`DT_INI`/`DT_FIN`), `COD_FIN`, perfil, `IND_ATIV` |
+| Cadastros (Bloco 0) | participantes (0150), itens/produtos (0200), unidades (0190), plano de contas |
+| Documentos fiscais (Bloco C) | NF-e/NFC-e de entrada e saída (C100), itens e impostos (C170), ICMS por CST/CFOP/alíquota (C190) |
+| Serviços de transporte/comunicação (Bloco D) | CT-e, energia/telecom (D100/D190) |
+| Apuração (Bloco E) | apuração do ICMS (E110), ICMS-ST, apuração do IPI (E520) |
+| Estoque/Produção (Bloco H/K) | inventário (H010), produção e consumo (K200/K230) |
+| Encerramento | controle/totais (1010), totalizador (9900) e encerramento (9999) |
+
+---
+
+## File structure (registros, pipe-delimited)
+
+```
+|0000| abertura — identificação do contribuinte e do período
+|0001| abertura do Bloco 0
+|0150| cadastro do participante (emit/dest)
+|0190| unidade de medida   |0200| identificação do item
+|0990| encerramento do Bloco 0 (com QTD de linhas)
+|C001| abertura do Bloco C (documentos fiscais — mercadorias)
+|C100| documento fiscal (NF-e): CNPJ, CHV_NFE, valores, vICMS, vIPI
+|C170| item do documento  |C190| registro analítico por CST/CFOP/alíquota
+|C990| encerramento do Bloco C
+|D001|...|D990| Bloco D (CT-e, energia, comunicação)
+|E001| abertura do Bloco E (apuração)
+|E100|/|E110| período e apuração do ICMS (débitos, créditos, saldo)
+|E500|/|E520| apuração do IPI
+|E990| encerramento do Bloco E
+|H001|...|H990| Bloco H (inventário)
+|K001|...|K990| Bloco K (controle da produção e do estoque)
+|1001|...|1990| Bloco 1 (obrigações acessórias / outras informações)
+|9001| abertura do Bloco 9   |9900| totais por registro
+|9990| encerramento do Bloco 9   |9999| encerramento do arquivo (QTD total de linhas)
+```
+
+Layout note: numeric fields use comma `,` as decimal separator; dates are `ddmmaaaa`; empty fields are left blank between pipes.
+
+---
+
+## Calculation rules
+
+- **C190** is the analytical summary: group every item line (C170) by `CST_ICMS` + `CFOP` + `ALIQ_ICMS` and sum `VL_OPR`, `VL_BC_ICMS`, `VL_ICMS`. The sum of C190 must reconcile with the document totals.
+- **E110 (apuração do ICMS):** `VL_SLD_APURADO` = `VL_TOT_DEBITOS` + `VL_AJ_DEBITOS` − `VL_TOT_CREDITOS` − `VL_AJ_CREDITOS` − `VL_ESTORNOS`; a saldo devedor (`DEB`) is payable, saldo credor (`CRE`) carries forward.
+- **Débitos** come from saídas (C190 with CFOP de saída); **créditos** from entradas com direito a crédito.
+- **9900** must list one line per distinct registro type with its occurrence count; **9999** carries the total line count of the file (including 0000 and 9999).
+- IPI is apurado separately in the Bloco E (E520) for IPI contribuintes.
+
+---
+
+## Worked example (period header + ICMS apuração, outline)
+
+```
+|0000|019|0|01052026|31052026|COMERCIO EXEMPLO LTDA|12345678000195|SP|111111111111|3550308|||A|1|
+|0001|0|
+|0150|F001|FORNECEDOR EXEMPLO LTDA|1058|22333444000155||SP|352440|RUA A|100||CENTRO|
+|0190|UN|UNIDADE|
+|0200|SKU-001|CADEIRA DE ESCRITORIO|||UN|00|94013000||0|18,00|||
+|0990|5|
+|C001|0|
+|C100|1|0|F001|55|00|1|000000123|35250612345678000195550010000001231000001236|04052026|04052026|2000,00|0|||2000,00|9|0,00|2000,00|360,00|0,00|0,00|0,00|0,00|0,00|0,00|0,00|0,00|
+|C170|1|SKU-001|CADEIRA DE ESCRITORIO|10,0000|UN|2000,00|0,00|0|000|5102|||2000,00|18,00|360,00|...|
+|C190|000|5102|18,00|2000,00|2000,00|360,00|0,00|0,00|0,00|0,00|
+|C990|4|
+|E001|0|
+|E100|01052026|31052026|
+|E110|360,00|0,00|0,00|150,00|0,00|0,00|0,00|0,00|210,00|0,00|0,00|0,00|
+|E990|4|
+|9001|0|
+|9900|0000|1|
+|9900|C190|1|
+|9900|9999|1|
+|9990|...|
+|9999|23|
+```
+
+The completed file is loaded into the PVA EFD ICMS/IPI, validated, signed (ICP-Brasil) and transmitted via ReceitaNet.
+
+---
+
+## Validation checklist
+
+- [ ] `|0000|` carries the correct leiaute version, CNPJ/IE/UF, `COD_FIN` (0 remessa do original) and `DT_INI`/`DT_FIN` of the período
+- [ ] Every bloco opened (`X001`) and closed (`X990`) with the correct line count; blocos with no movement marked sem dados
+- [ ] All participantes (0150) and itens (0200) referenced in C/D records are cadastrados in Bloco 0
+- [ ] `C100`/`C170` carry the 44-digit **chave de acesso** and per-item ICMS/IPI; **C190** analítico reconciles with the documents
+- [ ] `E110` apuração: saldo = débitos + ajustes − créditos; saldo devedor/credor correct; IPI in E520 if applicable
+- [ ] Inventário (H010) and Bloco K reported when obligated; decimals use comma, dates `ddmmaaaa`
+- [ ] **9900** counts per registro and **9999** total line count are exact; PVA validation passes; signed and transmitted via ReceitaNet
+
+---
+
+*Last updated: 2026-06-04 — confirm the active layout version, field codes, and SEFAZ/Receita Federal requirements against the current specifications before use.*
+
+> **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
+
+---
+
+### Step 4: Generate NF-e (Nota Fiscal Eletrônica, modelo 55) XML
 
 **Type:** Skill  
 **Region:** brazil  
@@ -195,7 +457,7 @@ Authorization response wraps it as `nfeProc` = `NFe` + `protNFe`.
 
 ---
 
-### Step 3: Generate NFS-e Padrão Nacional (DPS → NFS-e) XML
+### Step 5: Generate NFS-e Padrão Nacional (DPS → NFS-e) XML
 
 **Type:** Skill  
 **Region:** brazil  
@@ -329,268 +591,6 @@ The ADN returns an authorized `NFSe` with `infNFSe Id="NFS<50 digits>"`, the com
 - [ ] `vISSQN` = base × alíquota (2–5%); ISS **retido na fonte** flagged correctly; federal withholdings in `tribFed` if any
 - [ ] DPS signed with **certificado ICP-Brasil**; schema-valid against the layout XSD
 - [ ] Authorized **NFS-e** returned by the ADN with 50-digit chave de acesso (`infNFSe@Id`)
-
----
-
-*Last updated: 2026-06-04 — confirm the active layout version, field codes, and SEFAZ/Receita Federal requirements against the current specifications before use.*
-
-> **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
-
----
-
-### Step 4: Build SPED EFD-Contribuições (PIS/COFINS) text file
-
-**Type:** Skill  
-**Region:** brazil  
-**Skill ID:** `2cb7862f-f380-4f9c-b4de-ef100fe2750e`
-
-Convert revenue, acquisitions and credit data into the SPED EFD-Contribuições pipe-delimited text file (blocos 0, A, C, D, F, I, M, P, 1, 9), computing the PIS/Pasep and COFINS apuração (and CPRB when due), validated and transmitted via the PVA EFD-Contribuições through ReceitaNet
-
-
-**Full skill instructions — Build SPED EFD-Contribuições (PIS/COFINS) text file:**
-
-# Build SPED EFD-Contribuições (PIS/Pasep & COFINS, pipe-delimited)
-
-## Skill: Convert revenue and credit data into the EFD-Contribuições text file
-
-**Region:** Brazil (Brasil)
-**Category:** SPED — EFD-Contribuições (PIS/Pasep, COFINS, Contribuição Previdenciária sobre a Receita)
-**Does:** Takes a period's revenue, acquisitions and credit data and produces the **SPED EFD-Contribuições** pipe-delimited (`|`) text file, organised into **blocos 0, A, C, D, F, I, M, P, 1, 9**, computing the **PIS/Pasep** and **COFINS** apuração (and, when due, the **CPRB**), validated and transmitted via the **PVA EFD-Contribuições** through **ReceitaNet**.
-**Standard:** EFD-Contribuições — IN RFB (Guia Prático da EFD-Contribuições, leiaute vigente)
-
-> The EFD-Contribuições reports the bases and apuração of PIS/Pasep and COFINS (mercadorias in Bloco C, serviços in Bloco A, financial/other receipts in Bloco F), with the consolidated apuração in **Bloco M**. Each line is a pipe-delimited **registro**; blocks carry opening/closing/totaliser records. Confirm the active leiaute/Guia Prático and the regime (cumulativo / não-cumulativo) before use.
-
----
-
-## When this applies
-
-- Pessoas jurídicas de direito privado contribuintes do **PIS/Pasep** e da **COFINS** (lucro real, presumido, and immune/isentas with revenue), generally **mensal**.
-- Entities subject to the **Contribuição Previdenciária sobre a Receita Bruta (CPRB)** report it in **Bloco P**.
-- The file is validated in the **PVA**, signed with **certificado ICP-Brasil** and transmitted via **ReceitaNet**.
-
----
-
-## Input data required
-
-| Group | Fields |
-|---|---|
-| Abertura (Bloco 0) | CNPJ, nome, período (`DT_INI`/`DT_FIN`), `IND_NAT_PJ`, `IND_ATIV`, `COD_INC_TRIB` (regime de incidência) |
-| Cadastros (Bloco 0) | participantes (0150), itens (0200), tabela de CST/natureza de receita |
-| Serviços / receitas (Bloco A) | documentos de serviço (A100), itens e PIS/COFINS por CST (A170) |
-| Mercadorias (Bloco C) | NF-e (C100), itens e PIS/COFINS (C170), consolidação (C180/C190) |
-| Serviços energia/comunicação (Bloco D) | D100/D200 |
-| Demais documentos e operações (Bloco F) | receitas financeiras, F100, créditos diversos, F500/F550 (presumido) |
-| Apuração (Bloco M) | M100/M105 (créditos PIS), M200/M210 (apuração PIS), M500/M505 (créditos COFINS), M600/M610 (apuração COFINS) |
-| CPRB (Bloco P) | P100/P200 (apuração da contribuição previdenciária sobre a receita) |
-| Encerramento | Bloco 1 (controles), Bloco 9 (9900/9999) |
-
----
-
-## File structure (registros, pipe-delimited)
-
-```
-|0000| abertura — CNPJ, período, COD_INC_TRIB (regime), IND_APRO_CRED
-|0001|...|0990| Bloco 0 (participantes 0150, itens 0200)
-|A001|...|A990| Bloco A — serviços (A100 documento, A170 item com CST/PIS/COFINS)
-|C001|...|C990| Bloco C — mercadorias (C100, C170, C180/C181/C185, C190)
-|D001|...|D990| Bloco D — serviços de transporte/energia/comunicação
-|F001|...|F990| Bloco F — demais documentos e operações (F100, F500/F550)
-|M001| abertura do Bloco M (apuração das contribuições)
-|M100|/|M105| crédito de PIS/Pasep (CST 50–66) por natureza da base
-|M200|/|M210| consolidação e apuração do PIS/Pasep do período
-|M500|/|M505| crédito de COFINS
-|M600|/|M610| consolidação e apuração da COFINS
-|M990| encerramento do Bloco M
-|P001|...|P990| Bloco P — CPRB (P100/P200)
-|1001|...|1990| Bloco 1 — controles e operações extemporâneas
-|9001|9900|9990|9999| Bloco 9 — totais por registro e encerramento
-```
-
-Layout note: decimals use comma `,`; rates (alíquotas) and bases follow the field sizes of the Guia Prático; dates `ddmmaaaa`.
-
----
-
-## Calculation rules
-
-- **Não-cumulativo:** PIS **1,65%** and COFINS **7,6%**; débito = base de receita tributada × alíquota; **créditos** (M100/M500) apurados sobre insumos, aquisições e despesas com direito a crédito.
-- **Cumulativo:** PIS **0,65%** and COFINS **3,0%**; **no creditamento** (Bloco M without M100/M500 credits).
-- **M200 (PIS):** `VL_TOT_CONT_NC_PER` − créditos descontados − deduções = `VL_TOT_CONT_DEV` (valor a recolher); **M600** mirrors this for COFINS.
-- Per-CST mapping: receitas tributadas use CST 01/02/03/…; créditos use CST 50–66; receitas não tributadas use CST 04–09.
-- **CPRB (P200):** base = receita bruta sujeita × alíquota da atividade (per Lei 12.546/2011), reported in Bloco P.
-- **9900** lists each registro type with its count; **9999** is the total line count of the file.
-
----
-
-## Worked example (period header + PIS/COFINS apuração, outline)
-
-```
-|0000|019|0|01052026|31052026|COMERCIO EXEMPLO LTDA|12345678000195|SP|3550308||1||0|
-|0001|0|
-|0110|1|1|1||
-|0150|F001|FORNECEDOR EXEMPLO LTDA|1058|22333444000155|SP|||||
-|0990|4|
-|C001|0|
-|C100|0|0|F001|55|00|1|123|35250612345678000195550010000001231000001236|04052026||2000,00|...|
-|C170|1|SKU-001|...|2000,00|...|01|2000,00|1,65|33,00|01|2000,00|7,60|152,00|...|
-|C990|3|
-|M001|0|
-|M200|33,00|0,00|0,00|0,00|33,00|0,00|0,00|0,00|33,00|
-|M600|152,00|0,00|0,00|0,00|152,00|0,00|0,00|0,00|152,00|
-|M990|3|
-|9001|0|
-|9900|0000|1|
-|9900|M200|1|
-|9900|M600|1|
-|9900|9999|1|
-|9990|...|
-|9999|18|
-```
-
-The completed file is loaded into the PVA EFD-Contribuições, validated, signed (ICP-Brasil) and transmitted via ReceitaNet.
-
----
-
-## Validation checklist
-
-- [ ] `|0000|` carries the current leiaute version, CNPJ, período and `COD_INC_TRIB` (regime cumulativo/não-cumulativo) correct
-- [ ] Participantes (0150) and itens (0200) referenced in A/C/D/F records are cadastrados in Bloco 0
-- [ ] Receitas mapped to the correct **CST** and alíquota (1,65%/7,6% não-cumulativo or 0,65%/3,0% cumulativo); créditos only in the não-cumulativo regime
-- [ ] **Bloco M** apuração: M200 (PIS) and M600 (COFINS) consolidate the period; valor a recolher reconciles with bases × alíquotas less créditos
-- [ ] **CPRB** reported in Bloco P when the activity is subject to the contribuição previdenciária sobre a receita
-- [ ] Decimals use comma, dates `ddmmaaaa`; blocos opened/closed with correct counts
-- [ ] **9900** per-registro counts and **9999** total line count exact; PVA validation passes; signed and transmitted via ReceitaNet
-
----
-
-*Last updated: 2026-06-04 — confirm the active layout version, field codes, and SEFAZ/Receita Federal requirements against the current specifications before use.*
-
-> **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
-
----
-
-### Step 5: Build SPED Fiscal — EFD ICMS/IPI text file
-
-**Type:** Skill  
-**Region:** brazil  
-**Skill ID:** `65e3b905-8be2-4017-ba23-ee5101dd6965`
-
-Convert a period's fiscal bookkeeping (notas de entrada/saída, apuração de ICMS/IPI, inventory, production) into the SPED Fiscal EFD ICMS/IPI pipe-delimited text file organised into blocos 0, C, D, E, G, H, K, 1, 9, validated and transmitted via the PVA through ReceitaNet
-
-
-**Full skill instructions — Build SPED Fiscal — EFD ICMS/IPI text file:**
-
-# Build SPED Fiscal — EFD ICMS/IPI (pipe-delimited text)
-
-## Skill: Convert fiscal bookkeeping into the EFD ICMS/IPI text file
-
-**Region:** Brazil (Brasil)
-**Category:** SPED — Escrituração Fiscal Digital (EFD ICMS/IPI)
-**Does:** Takes a period's fiscal bookkeeping (notas fiscais de entrada/saída, apuração de ICMS/IPI, inventory and production) and produces the **SPED Fiscal — EFD ICMS/IPI** pipe-delimited (`|`) text file, organised into **blocos 0, C, D, E, G, H, K, 1, 9**, validated and transmitted via the **PVA EFD ICMS/IPI** through **ReceitaNet**.
-**Standard:** EFD ICMS/IPI — Ato COTEPE/ICMS (Guia Prático da EFD ICMS/IPI, leiaute vigente)
-
-> The EFD ICMS/IPI is a monthly state-and-federal obligation reporting the taxpayer's fiscal documents and the ICMS/IPI apuração. Each line is a **registro** delimited by pipes, starting and ending with `|`. Records are hierarchical (a parent opens a block of children) and every block must carry its opening/closing/totaliser records. Confirm the active leiaute/Guia Prático and the obligated UF profile (perfil A/B/C) before use.
-
----
-
-## When this applies
-
-- Establishments contribuintes do **ICMS** and/or **IPI** obligated to keep the EFD (most state regimes; periodicidade **mensal**).
-- The file is generated, validated in the **PVA (Programa Validador e Assinador)**, signed with **certificado ICP-Brasil** and transmitted via **ReceitaNet**; a recibo is returned.
-- Companies in Simples Nacional generally do not file the EFD ICMS/IPI (they use PGDAS-D), unless required by the UF.
-
----
-
-## Input data required
-
-| Group | Fields |
-|---|---|
-| Abertura / identificação | CNPJ, IE, razão social, UF, período (`DT_INI`/`DT_FIN`), `COD_FIN`, perfil, `IND_ATIV` |
-| Cadastros (Bloco 0) | participantes (0150), itens/produtos (0200), unidades (0190), plano de contas |
-| Documentos fiscais (Bloco C) | NF-e/NFC-e de entrada e saída (C100), itens e impostos (C170), ICMS por CST/CFOP/alíquota (C190) |
-| Serviços de transporte/comunicação (Bloco D) | CT-e, energia/telecom (D100/D190) |
-| Apuração (Bloco E) | apuração do ICMS (E110), ICMS-ST, apuração do IPI (E520) |
-| Estoque/Produção (Bloco H/K) | inventário (H010), produção e consumo (K200/K230) |
-| Encerramento | controle/totais (1010), totalizador (9900) e encerramento (9999) |
-
----
-
-## File structure (registros, pipe-delimited)
-
-```
-|0000| abertura — identificação do contribuinte e do período
-|0001| abertura do Bloco 0
-|0150| cadastro do participante (emit/dest)
-|0190| unidade de medida   |0200| identificação do item
-|0990| encerramento do Bloco 0 (com QTD de linhas)
-|C001| abertura do Bloco C (documentos fiscais — mercadorias)
-|C100| documento fiscal (NF-e): CNPJ, CHV_NFE, valores, vICMS, vIPI
-|C170| item do documento  |C190| registro analítico por CST/CFOP/alíquota
-|C990| encerramento do Bloco C
-|D001|...|D990| Bloco D (CT-e, energia, comunicação)
-|E001| abertura do Bloco E (apuração)
-|E100|/|E110| período e apuração do ICMS (débitos, créditos, saldo)
-|E500|/|E520| apuração do IPI
-|E990| encerramento do Bloco E
-|H001|...|H990| Bloco H (inventário)
-|K001|...|K990| Bloco K (controle da produção e do estoque)
-|1001|...|1990| Bloco 1 (obrigações acessórias / outras informações)
-|9001| abertura do Bloco 9   |9900| totais por registro
-|9990| encerramento do Bloco 9   |9999| encerramento do arquivo (QTD total de linhas)
-```
-
-Layout note: numeric fields use comma `,` as decimal separator; dates are `ddmmaaaa`; empty fields are left blank between pipes.
-
----
-
-## Calculation rules
-
-- **C190** is the analytical summary: group every item line (C170) by `CST_ICMS` + `CFOP` + `ALIQ_ICMS` and sum `VL_OPR`, `VL_BC_ICMS`, `VL_ICMS`. The sum of C190 must reconcile with the document totals.
-- **E110 (apuração do ICMS):** `VL_SLD_APURADO` = `VL_TOT_DEBITOS` + `VL_AJ_DEBITOS` − `VL_TOT_CREDITOS` − `VL_AJ_CREDITOS` − `VL_ESTORNOS`; a saldo devedor (`DEB`) is payable, saldo credor (`CRE`) carries forward.
-- **Débitos** come from saídas (C190 with CFOP de saída); **créditos** from entradas com direito a crédito.
-- **9900** must list one line per distinct registro type with its occurrence count; **9999** carries the total line count of the file (including 0000 and 9999).
-- IPI is apurado separately in the Bloco E (E520) for IPI contribuintes.
-
----
-
-## Worked example (period header + ICMS apuração, outline)
-
-```
-|0000|019|0|01052026|31052026|COMERCIO EXEMPLO LTDA|12345678000195|SP|111111111111|3550308|||A|1|
-|0001|0|
-|0150|F001|FORNECEDOR EXEMPLO LTDA|1058|22333444000155||SP|352440|RUA A|100||CENTRO|
-|0190|UN|UNIDADE|
-|0200|SKU-001|CADEIRA DE ESCRITORIO|||UN|00|94013000||0|18,00|||
-|0990|5|
-|C001|0|
-|C100|1|0|F001|55|00|1|000000123|35250612345678000195550010000001231000001236|04052026|04052026|2000,00|0|||2000,00|9|0,00|2000,00|360,00|0,00|0,00|0,00|0,00|0,00|0,00|0,00|0,00|
-|C170|1|SKU-001|CADEIRA DE ESCRITORIO|10,0000|UN|2000,00|0,00|0|000|5102|||2000,00|18,00|360,00|...|
-|C190|000|5102|18,00|2000,00|2000,00|360,00|0,00|0,00|0,00|0,00|
-|C990|4|
-|E001|0|
-|E100|01052026|31052026|
-|E110|360,00|0,00|0,00|150,00|0,00|0,00|0,00|0,00|210,00|0,00|0,00|0,00|
-|E990|4|
-|9001|0|
-|9900|0000|1|
-|9900|C190|1|
-|9900|9999|1|
-|9990|...|
-|9999|23|
-```
-
-The completed file is loaded into the PVA EFD ICMS/IPI, validated, signed (ICP-Brasil) and transmitted via ReceitaNet.
-
----
-
-## Validation checklist
-
-- [ ] `|0000|` carries the correct leiaute version, CNPJ/IE/UF, `COD_FIN` (0 remessa do original) and `DT_INI`/`DT_FIN` of the período
-- [ ] Every bloco opened (`X001`) and closed (`X990`) with the correct line count; blocos with no movement marked sem dados
-- [ ] All participantes (0150) and itens (0200) referenced in C/D records are cadastrados in Bloco 0
-- [ ] `C100`/`C170` carry the 44-digit **chave de acesso** and per-item ICMS/IPI; **C190** analítico reconciles with the documents
-- [ ] `E110` apuração: saldo = débitos + ajustes − créditos; saldo devedor/credor correct; IPI in E520 if applicable
-- [ ] Inventário (H010) and Bloco K reported when obligated; decimals use comma, dates `ddmmaaaa`
-- [ ] **9900** counts per registro and **9999** total line count are exact; PVA validation passes; signed and transmitted via ReceitaNet
 
 ---
 

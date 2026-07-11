@@ -18,191 +18,13 @@ This is the complete, self-contained agent: every skill step below includes the 
 
 **Type:** Custom
 
-Collect the source data for the Germany Payroll & Workforce Compliance cycle (PDFs, CSVs, ledger/payroll exports, JSON). Confirm the legal entity, identifiers (tax / registration numbers) and the period in scope, then confirm which of these outputs are required this cycle: ELStAM An-/Abmeldung als ELSTER-XML erstellen; Lohnsteuer-Anmeldung erzeugen (ELSTER XML); Beitragsnachweis-Datensatz (DSBD) an die Einzugsstelle erstellen; DEÜV-SV-Meldung (Datensatz DSME/DBME) erstellen.
+Collect the source data for the Germany Payroll & Workforce Compliance cycle (PDFs, CSVs, ledger/payroll exports, JSON). Confirm the legal entity, identifiers (tax / registration numbers) and the period in scope, then confirm which of these outputs are required this cycle: Beitragsnachweis-Datensatz (DSBD) an die Einzugsstelle erstellen; DEÜV-SV-Meldung (Datensatz DSME/DBME) erstellen; ELStAM An-/Abmeldung als ELSTER-XML erstellen; Lohnsteuer-Anmeldung erzeugen (ELSTER XML).
 
 > **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
 
 ---
 
-### Step 2: ELStAM An-/Abmeldung als ELSTER-XML erstellen
-
-**Type:** Skill  
-**Region:** germany  
-**Skill ID:** `d149ccd2-eeef-422e-aa57-e81710af819b`
-
-Erstellen Sie aus Arbeitnehmer-Identifikationsmerkmalen die ELStAM An-/Abmeldung (elektronische Lohnsteuerabzugsmerkmale) als ELSTER-XML über ERiC für die ELStAM-Datenbank der Finanzverwaltung — Steuer-Identifikationsnummer und Geburtsdatum, Haupt-/Nebenarbeitgeber, Referenzdatum, Anmeldung bei Eintritt und Abmeldung bei Austritt, Abruf der monatlichen Änderungslisten, mit Beispiel
-
-
-**Full skill instructions — ELStAM An-/Abmeldung als ELSTER-XML erstellen:**
-
-# Build German ELStAM Employer Registration (An-/Abmeldung — ELSTER XML)
-
-## Skill: Convert employee identifiers into an ELStAM employer registration
-
-**Region:** Germany (Deutschland)
-**Category:** Social security / Payroll
-**Does:** Takes employee identifiers and assembles the **ELStAM An-/Abmeldung** (registration/deregistration for electronic wage-tax deduction features) as the **ELSTER** XML transmitted via ERiC to the Finanzverwaltung's ELStAM database, so the employer can retrieve each employee's electronic Lohnsteuerabzugsmerkmale.
-**Spec:** Finanzamt / ELSTER — ELStAM-Verfahren (ELSTER/ERiC, current version)
-
-> ELStAM is the procedure by which an employer registers a new employee (Anmeldung) or deregisters a leaver (Abmeldung) to obtain or stop the electronic wage-tax deduction features (tax class / Steuerklasse, child allowances / Kinderfreibeträge, church-tax attribute, factor). It is filed **per employment event** (start/end/change of main–secondary employer), and the database returns monthly change lists (Änderungslisten). Element names below follow the form and not a verbatim XSD.
-
----
-
-## When this applies
-
-- An employer (or its payroll service) registers an employee at the **start of employment** to pull the correct Steuerklasse and allowances for Lohnsteuer calculation.
-- Deregistration is sent when employment ends or when switching the **main/secondary** employer flag (Hauptarbeitsverhältnis / Nebenarbeitsverhältnis).
-- Re-registration or correction is sent on relevant master-data changes (e.g. a changed reference date or duplicate-registration resolution).
-
----
-
-## Structure (FORM → XML)
-
-```
-header        employer Steuernummer, transmission/Datenübermittler data, processing month
-per employee:
-   IdNr (steuerliche Identifikationsnummer, 11 digits) + date of birth
-   employment start date (Beschäftigungsbeginn)
-   main vs. secondary employer flag (Haupt-/Nebenarbeitgeber)
-   action: Anmeldung / Abmeldung / re-registration
-   reference date (Referenzdatum Arbeitgeber)
-returned by ELStAM database (separate response/Änderungsliste):
-   Steuerklasse, Faktor, Kinderfreibeträge, Kirchensteuermerkmal, Gültigkeit
-```
-
----
-
-## Data rules
-
-- Each employee is keyed by **steuerliche Identifikationsnummer (IdNr, 11 digits)** plus date of birth; the IdNr must validate (check-digit) and match the person, or the registration is rejected.
-- The employer is identified by its **Steuernummer**; transmissions go through ELSTER/ERiC with the registered Datenübermittler.
-- Set the **Haupt-/Nebenarbeitsverhältnis** flag correctly: a wrong main/secondary flag pulls the wrong Steuerklasse (Steuerklasse VI applies to a secondary employment without ELStAM).
-- The **Referenzdatum** controls from which date features are valid; an Anmeldung returns the current features and enrolls the employer for monthly change lists until an Abmeldung is sent.
-- Until valid ELStAM are retrieved, apply the **fallback rules** (e.g. Steuerklasse VI) per the Lohnsteuer guidance; this feeds the Lohnsteuer-Anmeldung skill.
-
----
-
-## Worked example (outline)
-
-```
-Employer Steuernummer 27/123/45678, processing month 2026-01
-Anmeldung:
-   IdNr 12345678901, DOB 1990-04-12, start 2026-01-01, Hauptarbeitgeber
-Abmeldung:
-   IdNr 98765432100, end 2025-12-31, Hauptarbeitgeber
-ELStAM response → IdNr 12345678901: Steuerklasse III, 0,5 Kinderfreibetrag, no church tax
-```
-
-Transmitted as the ELStAM An-/Abmeldung via ELSTER/ERiC; retrieved features feed the monthly Lohnsteuer calculation.
-
----
-
-## Validation checklist
-
-- [ ] Employer **Steuernummer** and Datenübermittler correct; processing month set
-- [ ] Each employee **IdNr (11 digits)** and date of birth valid and matching
-- [ ] Correct action (**Anmeldung / Abmeldung / re-registration**) per employment event
-- [ ] **Haupt-/Nebenarbeitgeber** flag correct; Referenzdatum set
-- [ ] Fallback (Steuerklasse VI) applied until valid ELStAM retrieved
-- [ ] Retrieved features (Steuerklasse, Freibeträge, Kirchensteuer) feed the Lohnsteuer-Anmeldung
-- [ ] Transmitted via ELSTER/ERiC to the ELStAM database
-
----
-
-*Last updated: 2026-06-04 — confirm the current schema/version, identifiers, rounding, and deadline against current authority (elster.de / bmf.bund.de) guidance before use.*
-
-> **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
-
----
-
-### Step 3: Lohnsteuer-Anmeldung erzeugen (ELSTER XML)
-
-**Type:** Skill  
-**Region:** germany  
-**Skill ID:** `059b6b7e-5990-485e-beb3-d17b43684544`
-
-Konvertieren Sie die im Zeitraum einbehaltene Lohnsteuer in die Lohnsteuer-Anmeldung — die Steueranmeldung des Arbeitgebers — als ELSTER-XML, das über ERiC an das Finanzamt übermittelt wird — Steuernummer, Anmeldungszeitraum (Monat/Quartal), Lohnsteuer, Solidaritätszuschlag, Kirchensteuer und pauschale Lohnsteuer, Summenbildung und ein durchgearbeitetes Beispiel
-
-
-**Full skill instructions — Lohnsteuer-Anmeldung erzeugen (ELSTER XML):**
-
-# Generate German Wage-Tax Declaration (Lohnsteuer-Anmeldung — ELSTER XML)
-
-## Skill: Convert withheld wage tax into a Lohnsteuer-Anmeldung ELSTER XML
-
-**Region:** Germany (Deutschland)
-**Category:** Payroll — Lohnsteuer
-**Does:** Takes the wage tax withheld from employees in a period and assembles the **Lohnsteuer-Anmeldung** — the employer's payroll-tax declaration — as the **ELSTER** XML transmitted via ERiC to the Finanzamt.
-**System:** ELSTER (via ERiC) — Lohnsteuer-Anmeldung
-
-> Employers withhold **Lohnsteuer** (wage tax) plus **Solidaritätszuschlag** and **Kirchensteuer** (church tax) from employees and declare/remit them via the Lohnsteuer-Anmeldung. The filing frequency (**monthly / quarterly / annual**) depends on the prior year's wage-tax amount. Figures are reported against the form's Kennzahlen, which can change yearly — map onto the **current** schema. Transmission is authenticated (ELSTER certificate).
-
----
-
-## When this applies
-
-- Monthly filers (prior-year Lohnsteuer over the higher threshold) file by the **10th** of the following month; quarterly/annual filers by the 10th after their period. A Dauerfristverlängerung is **not** available for Lohnsteuer.
-- The amounts declared must equal the wage tax actually withheld and are remitted to the Finanzamt.
-
----
-
-## Structure (Lohnsteuer-Anmeldung → XML)
-
-```
-Header        Steuernummer / Finanzamt, period (month/quarter/year), filing frequency
-Wage-tax block:
-   Lohnsteuer withheld
-   Solidaritätszuschlag (on the Lohnsteuer)
-   Kirchensteuer (per denomination, by Land)
-   pauschale Lohnsteuer (flat-rate, e.g. minijobs handled separately/where applicable)
-   corrections to prior periods
-Total         total payroll tax to remit
-```
-
----
-
-## Data rules
-
-- **Report the actual withheld amounts** per category: Lohnsteuer, **Solidaritätszuschlag**, and **Kirchensteuer** (split by denomination, since church-tax rates differ by Bundesland — 8% or 9%).
-- **Filing frequency** is set by the prior year's total Lohnsteuer (thresholds for monthly vs quarterly vs annual) — use the correct period.
-- **Pauschalierung:** flat-rate wage tax (e.g. certain benefits) is declared per the form's rules; minijob flat contributions go via the Minijob-Zentrale, not here.
-- **Corrections** to a previous period adjust the current declaration or are filed as a corrected Anmeldung.
-- Amounts in EUR; ERiC validates against the current schema before transmission.
-
----
-
-## Worked example (monthly, outline)
-
-```
-Header: Steuernummer …, period 2025-05, monthly
-   Lohnsteuer                 50,000.00
-   Solidaritätszuschlag        1,200.00
-   Kirchensteuer (ev. + rk.)   3,800.00
-Total to remit               55,000.00
-```
-
-Emitted as the Lohnsteuer-Anmeldung ELSTER XML and transmitted via ERiC to the Finanzamt.
-
----
-
-## Validation checklist
-
-- [ ] Current-year **Lohnsteuer-Anmeldung** schema / Kennzahlen used; Steuernummer/Finanzamt correct
-- [ ] **Filing frequency** (monthly/quarterly/annual) matches the prior-year Lohnsteuer threshold; period correct
-- [ ] Lohnsteuer, **Solidaritätszuschlag**, and **Kirchensteuer** (per denomination/Land rate) reported as withheld
-- [ ] Flat-rate (pauschale) wage tax handled per the form; minijobs routed to the Minijob-Zentrale
-- [ ] Corrections to prior periods reflected; total = sum of categories
-- [ ] ERiC validation passes; authenticated transmission; deadline (10th) met
-
----
-
-*Last updated: 2026-05-31 — Lohnsteuer-Anmeldung Kennzahlen, thresholds, and church-tax rates change; confirm the current schema, filing-frequency thresholds, and church-tax rates against current ELSTER / Finanzverwaltung (elster.de) guidance before use.*
-
-> **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
-
----
-
-### Step 4: Beitragsnachweis-Datensatz (DSBD) an die Einzugsstelle erstellen
+### Step 2: Beitragsnachweis-Datensatz (DSBD) an die Einzugsstelle erstellen
 
 **Type:** Skill  
 **Region:** germany  
@@ -293,7 +115,7 @@ Transmitted as a DSBD dataset to the Einzugsstelle.
 
 ---
 
-### Step 5: DEÜV-SV-Meldung (Datensatz DSME/DBME) erstellen
+### Step 3: DEÜV-SV-Meldung (Datensatz DSME/DBME) erstellen
 
 **Type:** Skill  
 **Region:** germany  
@@ -394,6 +216,184 @@ Wrapped in the transmission envelope (DSKO/VOSZ … NCSZ), encrypted, and sent t
 ---
 
 *Last updated: 2026-05-31 — DEÜV datasets, coded catalogs, and contribution ceilings change yearly (e.g. KENNZRK removed 1.1.2025); confirm the current GKV Gemeinsame Grundsätze dataset layout, key catalogs, and ceilings against current GKV-Spitzenverband / DSRV guidance before use.*
+
+> **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
+
+---
+
+### Step 4: ELStAM An-/Abmeldung als ELSTER-XML erstellen
+
+**Type:** Skill  
+**Region:** germany  
+**Skill ID:** `d149ccd2-eeef-422e-aa57-e81710af819b`
+
+Erstellen Sie aus Arbeitnehmer-Identifikationsmerkmalen die ELStAM An-/Abmeldung (elektronische Lohnsteuerabzugsmerkmale) als ELSTER-XML über ERiC für die ELStAM-Datenbank der Finanzverwaltung — Steuer-Identifikationsnummer und Geburtsdatum, Haupt-/Nebenarbeitgeber, Referenzdatum, Anmeldung bei Eintritt und Abmeldung bei Austritt, Abruf der monatlichen Änderungslisten, mit Beispiel
+
+
+**Full skill instructions — ELStAM An-/Abmeldung als ELSTER-XML erstellen:**
+
+# Build German ELStAM Employer Registration (An-/Abmeldung — ELSTER XML)
+
+## Skill: Convert employee identifiers into an ELStAM employer registration
+
+**Region:** Germany (Deutschland)
+**Category:** Social security / Payroll
+**Does:** Takes employee identifiers and assembles the **ELStAM An-/Abmeldung** (registration/deregistration for electronic wage-tax deduction features) as the **ELSTER** XML transmitted via ERiC to the Finanzverwaltung's ELStAM database, so the employer can retrieve each employee's electronic Lohnsteuerabzugsmerkmale.
+**Spec:** Finanzamt / ELSTER — ELStAM-Verfahren (ELSTER/ERiC, current version)
+
+> ELStAM is the procedure by which an employer registers a new employee (Anmeldung) or deregisters a leaver (Abmeldung) to obtain or stop the electronic wage-tax deduction features (tax class / Steuerklasse, child allowances / Kinderfreibeträge, church-tax attribute, factor). It is filed **per employment event** (start/end/change of main–secondary employer), and the database returns monthly change lists (Änderungslisten). Element names below follow the form and not a verbatim XSD.
+
+---
+
+## When this applies
+
+- An employer (or its payroll service) registers an employee at the **start of employment** to pull the correct Steuerklasse and allowances for Lohnsteuer calculation.
+- Deregistration is sent when employment ends or when switching the **main/secondary** employer flag (Hauptarbeitsverhältnis / Nebenarbeitsverhältnis).
+- Re-registration or correction is sent on relevant master-data changes (e.g. a changed reference date or duplicate-registration resolution).
+
+---
+
+## Structure (FORM → XML)
+
+```
+header        employer Steuernummer, transmission/Datenübermittler data, processing month
+per employee:
+   IdNr (steuerliche Identifikationsnummer, 11 digits) + date of birth
+   employment start date (Beschäftigungsbeginn)
+   main vs. secondary employer flag (Haupt-/Nebenarbeitgeber)
+   action: Anmeldung / Abmeldung / re-registration
+   reference date (Referenzdatum Arbeitgeber)
+returned by ELStAM database (separate response/Änderungsliste):
+   Steuerklasse, Faktor, Kinderfreibeträge, Kirchensteuermerkmal, Gültigkeit
+```
+
+---
+
+## Data rules
+
+- Each employee is keyed by **steuerliche Identifikationsnummer (IdNr, 11 digits)** plus date of birth; the IdNr must validate (check-digit) and match the person, or the registration is rejected.
+- The employer is identified by its **Steuernummer**; transmissions go through ELSTER/ERiC with the registered Datenübermittler.
+- Set the **Haupt-/Nebenarbeitsverhältnis** flag correctly: a wrong main/secondary flag pulls the wrong Steuerklasse (Steuerklasse VI applies to a secondary employment without ELStAM).
+- The **Referenzdatum** controls from which date features are valid; an Anmeldung returns the current features and enrolls the employer for monthly change lists until an Abmeldung is sent.
+- Until valid ELStAM are retrieved, apply the **fallback rules** (e.g. Steuerklasse VI) per the Lohnsteuer guidance; this feeds the Lohnsteuer-Anmeldung skill.
+
+---
+
+## Worked example (outline)
+
+```
+Employer Steuernummer 27/123/45678, processing month 2026-01
+Anmeldung:
+   IdNr 12345678901, DOB 1990-04-12, start 2026-01-01, Hauptarbeitgeber
+Abmeldung:
+   IdNr 98765432100, end 2025-12-31, Hauptarbeitgeber
+ELStAM response → IdNr 12345678901: Steuerklasse III, 0,5 Kinderfreibetrag, no church tax
+```
+
+Transmitted as the ELStAM An-/Abmeldung via ELSTER/ERiC; retrieved features feed the monthly Lohnsteuer calculation.
+
+---
+
+## Validation checklist
+
+- [ ] Employer **Steuernummer** and Datenübermittler correct; processing month set
+- [ ] Each employee **IdNr (11 digits)** and date of birth valid and matching
+- [ ] Correct action (**Anmeldung / Abmeldung / re-registration**) per employment event
+- [ ] **Haupt-/Nebenarbeitgeber** flag correct; Referenzdatum set
+- [ ] Fallback (Steuerklasse VI) applied until valid ELStAM retrieved
+- [ ] Retrieved features (Steuerklasse, Freibeträge, Kirchensteuer) feed the Lohnsteuer-Anmeldung
+- [ ] Transmitted via ELSTER/ERiC to the ELStAM database
+
+---
+
+*Last updated: 2026-06-04 — confirm the current schema/version, identifiers, rounding, and deadline against current authority (elster.de / bmf.bund.de) guidance before use.*
+
+> **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
+
+---
+
+### Step 5: Lohnsteuer-Anmeldung erzeugen (ELSTER XML)
+
+**Type:** Skill  
+**Region:** germany  
+**Skill ID:** `059b6b7e-5990-485e-beb3-d17b43684544`
+
+Konvertieren Sie die im Zeitraum einbehaltene Lohnsteuer in die Lohnsteuer-Anmeldung — die Steueranmeldung des Arbeitgebers — als ELSTER-XML, das über ERiC an das Finanzamt übermittelt wird — Steuernummer, Anmeldungszeitraum (Monat/Quartal), Lohnsteuer, Solidaritätszuschlag, Kirchensteuer und pauschale Lohnsteuer, Summenbildung und ein durchgearbeitetes Beispiel
+
+
+**Full skill instructions — Lohnsteuer-Anmeldung erzeugen (ELSTER XML):**
+
+# Generate German Wage-Tax Declaration (Lohnsteuer-Anmeldung — ELSTER XML)
+
+## Skill: Convert withheld wage tax into a Lohnsteuer-Anmeldung ELSTER XML
+
+**Region:** Germany (Deutschland)
+**Category:** Payroll — Lohnsteuer
+**Does:** Takes the wage tax withheld from employees in a period and assembles the **Lohnsteuer-Anmeldung** — the employer's payroll-tax declaration — as the **ELSTER** XML transmitted via ERiC to the Finanzamt.
+**System:** ELSTER (via ERiC) — Lohnsteuer-Anmeldung
+
+> Employers withhold **Lohnsteuer** (wage tax) plus **Solidaritätszuschlag** and **Kirchensteuer** (church tax) from employees and declare/remit them via the Lohnsteuer-Anmeldung. The filing frequency (**monthly / quarterly / annual**) depends on the prior year's wage-tax amount. Figures are reported against the form's Kennzahlen, which can change yearly — map onto the **current** schema. Transmission is authenticated (ELSTER certificate).
+
+---
+
+## When this applies
+
+- Monthly filers (prior-year Lohnsteuer over the higher threshold) file by the **10th** of the following month; quarterly/annual filers by the 10th after their period. A Dauerfristverlängerung is **not** available for Lohnsteuer.
+- The amounts declared must equal the wage tax actually withheld and are remitted to the Finanzamt.
+
+---
+
+## Structure (Lohnsteuer-Anmeldung → XML)
+
+```
+Header        Steuernummer / Finanzamt, period (month/quarter/year), filing frequency
+Wage-tax block:
+   Lohnsteuer withheld
+   Solidaritätszuschlag (on the Lohnsteuer)
+   Kirchensteuer (per denomination, by Land)
+   pauschale Lohnsteuer (flat-rate, e.g. minijobs handled separately/where applicable)
+   corrections to prior periods
+Total         total payroll tax to remit
+```
+
+---
+
+## Data rules
+
+- **Report the actual withheld amounts** per category: Lohnsteuer, **Solidaritätszuschlag**, and **Kirchensteuer** (split by denomination, since church-tax rates differ by Bundesland — 8% or 9%).
+- **Filing frequency** is set by the prior year's total Lohnsteuer (thresholds for monthly vs quarterly vs annual) — use the correct period.
+- **Pauschalierung:** flat-rate wage tax (e.g. certain benefits) is declared per the form's rules; minijob flat contributions go via the Minijob-Zentrale, not here.
+- **Corrections** to a previous period adjust the current declaration or are filed as a corrected Anmeldung.
+- Amounts in EUR; ERiC validates against the current schema before transmission.
+
+---
+
+## Worked example (monthly, outline)
+
+```
+Header: Steuernummer …, period 2025-05, monthly
+   Lohnsteuer                 50,000.00
+   Solidaritätszuschlag        1,200.00
+   Kirchensteuer (ev. + rk.)   3,800.00
+Total to remit               55,000.00
+```
+
+Emitted as the Lohnsteuer-Anmeldung ELSTER XML and transmitted via ERiC to the Finanzamt.
+
+---
+
+## Validation checklist
+
+- [ ] Current-year **Lohnsteuer-Anmeldung** schema / Kennzahlen used; Steuernummer/Finanzamt correct
+- [ ] **Filing frequency** (monthly/quarterly/annual) matches the prior-year Lohnsteuer threshold; period correct
+- [ ] Lohnsteuer, **Solidaritätszuschlag**, and **Kirchensteuer** (per denomination/Land rate) reported as withheld
+- [ ] Flat-rate (pauschale) wage tax handled per the form; minijobs routed to the Minijob-Zentrale
+- [ ] Corrections to prior periods reflected; total = sum of categories
+- [ ] ERiC validation passes; authenticated transmission; deadline (10th) met
+
+---
+
+*Last updated: 2026-05-31 — Lohnsteuer-Anmeldung Kennzahlen, thresholds, and church-tax rates change; confirm the current schema, filing-frequency thresholds, and church-tax rates against current ELSTER / Finanzverwaltung (elster.de) guidance before use.*
 
 > **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
 

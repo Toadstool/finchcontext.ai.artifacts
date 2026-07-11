@@ -1,0 +1,57 @@
+{
+  "schemaVersion": 1,
+  "generatedBy": "FinchContext Regional Agent Builder",
+  "uuid": "a4f249fb-7491-5cbe-aeee-01950160d3c1",
+  "region": "canada",
+  "process": "risk-compliance-legal",
+  "name": "Canada Risk, Compliance & Legal Agent",
+  "description": "Complex, multi-step Risk, Compliance & Legal process for Canada: the risk & integrity workflow — AML/sanctions and regulatory reporting, beneficial-ownership and information-exchange filings, and legal / e-discovery production. Orchestrates 3 skills end to end with intake, cross-filing reconciliation and submission gates.",
+  "skillStepCount": 3,
+  "steps": [
+    {
+      "order": 1,
+      "type": "custom",
+      "title": "Intake & scope",
+      "instruction": "Collect the source data for the Canada Risk, Compliance & Legal cycle (PDFs, CSVs, ledger/payroll exports, JSON). Confirm the legal entity, identifiers (tax / registration numbers) and the period in scope, then confirm which of these outputs are required this cycle: Build a LEDES 1998B Billing File — Canada; Build a Sedona Canada Affidavit of Documents Schedule; Build a FINTRAC STR / LCTR Batch Report."
+    },
+    {
+      "order": 2,
+      "type": "skill",
+      "name": "Build a LEDES 1998B Billing File — Canada",
+      "skillId": "70cb1b5d-82f1-4d2e-aaed-e1817951bb7b",
+      "region": "canada",
+      "skillFile": "legal/skills/build-ledes-1998b-billing-canada.md",
+      "description": "Convert Canadian law-firm time and disbursement entries into a LEDES 1998B pipe-delimited e-billing file — CAD amounts, GST/HST/PST handling, UTBMS task/activity/expense codes, invoice-total reconciliation, and a worked example"
+    },
+    {
+      "order": 3,
+      "type": "skill",
+      "name": "Build a Sedona Canada Affidavit of Documents Schedule",
+      "skillId": "f4f0a111-8629-44a0-8376-01852cd1bb7e",
+      "region": "canada",
+      "skillFile": "legal/skills/build-sedona-affidavit-of-documents.md",
+      "description": "Convert a reviewed document set into an Affidavit of Documents schedule (Schedules A/B/C) aligned to the Sedona Canada Principles — producible vs privileged vs former-possession, privilege grounds, dispositions, and a worked example"
+    },
+    {
+      "order": 4,
+      "type": "skill",
+      "name": "Build a FINTRAC STR / LCTR Batch Report",
+      "skillId": "ccd479f7-c49c-48dc-a266-19f8e5ac276f",
+      "region": "canada",
+      "skillFile": "risk-compliance-privacy/skills/build-fintrac-str-batch.md",
+      "description": "Convert a suspicion case or large-cash transactions into a FINTRAC STR/LCTR batch report — reporting entity, transactions with starting/completing actions, conductors, CAD amounts, reasons for suspicion, and a worked example"
+    },
+    {
+      "order": 5,
+      "type": "custom",
+      "title": "Cross-filing reconciliation",
+      "instruction": "Reconcile shared figures and identifiers across every output produced above so the Risk, Compliance & Legal filings agree with one another (e.g. invoice totals vs. the VAT return, gross pay vs. social-security bases, ledger vs. statutory accounts). Recompute every derived total — never trust a printed figure. Surface any discrepancy to the user before continuing."
+    },
+    {
+      "order": 6,
+      "type": "custom",
+      "title": "Validate & submit",
+      "instruction": "Run each output through its skill's own validation checklist. For each filing, state the submission channel and statutory deadline, list the pre-submission checks the user must perform in the official portal, and confirm with the user before they file."
+    }
+  ]
+}

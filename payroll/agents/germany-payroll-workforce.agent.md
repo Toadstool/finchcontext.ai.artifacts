@@ -15,13 +15,43 @@ Complex, multi-step Payroll & Workforce Compliance process for Germany: the pay-
 
 **Type:** Custom
 
-Collect the source data for the Germany Payroll & Workforce Compliance cycle (PDFs, CSVs, ledger/payroll exports, JSON). Confirm the legal entity, identifiers (tax / registration numbers) and the period in scope, then confirm which of these outputs are required this cycle: ELStAM An-/Abmeldung als ELSTER-XML erstellen; Lohnsteuer-Anmeldung erzeugen (ELSTER XML); Beitragsnachweis-Datensatz (DSBD) an die Einzugsstelle erstellen; DEÜV-SV-Meldung (Datensatz DSME/DBME) erstellen.
+Collect the source data for the Germany Payroll & Workforce Compliance cycle (PDFs, CSVs, ledger/payroll exports, JSON). Confirm the legal entity, identifiers (tax / registration numbers) and the period in scope, then confirm which of these outputs are required this cycle: Beitragsnachweis-Datensatz (DSBD) an die Einzugsstelle erstellen; DEÜV-SV-Meldung (Datensatz DSME/DBME) erstellen; ELStAM An-/Abmeldung als ELSTER-XML erstellen; Lohnsteuer-Anmeldung erzeugen (ELSTER XML).
 
 > **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
 
 ---
 
-### Step 2: ELStAM An-/Abmeldung als ELSTER-XML erstellen
+### Step 2: Beitragsnachweis-Datensatz (DSBD) an die Einzugsstelle erstellen
+
+**Type:** Skill  
+**Region:** germany  
+**Skill ID:** `7604320d-9eae-4b5d-9cdf-08c595c7d621`
+
+Wandeln Sie die monatlichen Entgeltsummen in einen Beitragsnachweis (Datensatz DSBD) für die Krankenkasse als Einzugsstelle um — Beitragsgruppenschlüssel (KV/RV/AV/PV), Beiträge je Beitragsgruppe bis zur Beitragsbemessungsgrenze, PV-Zuschlag für Kinderlose, Umlagen U1/U2 und Insolvenzgeldumlage, Fälligkeit am drittletzten Bankarbeitstag sowie Ist-/Schätzbeitrag — mit Abgleich zu den DEÜV-Meldungen (Satzversion BW02 v13 ab 1.1.2026)
+
+
+[View skill details →](/ai-artifacts/payroll/skills/build-beitragsnachweis-datensatz.html)
+
+> **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
+
+---
+
+### Step 3: DEÜV-SV-Meldung (Datensatz DSME/DBME) erstellen
+
+**Type:** Skill  
+**Region:** germany  
+**Skill ID:** `d0706826-d491-4343-b9d5-57659c1fa67c`
+
+Erstellen Sie aus Stamm- und Entgeltdaten die DEÜV-Sozialversicherungsmeldung (SV-Meldung) als Datensatz DSME/DBME für die GKV-Datenstelle (SV-Meldeportal) — Meldegrund (An-/Abmeldung, Jahresmeldung), Beitragsgruppen-, Personengruppen- und Tätigkeitsschlüssel, beitragspflichtiges Entgelt bis zur Beitragsbemessungsgrenze, Wegfall des KENNZRK ab 1.1.2025, verschlüsselte Übermittlung und ein Beispiel
+
+
+[View skill details →](/ai-artifacts/payroll/skills/build-deuev-sv-meldung-datensatz.html)
+
+> **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
+
+---
+
+### Step 4: ELStAM An-/Abmeldung als ELSTER-XML erstellen
 
 **Type:** Skill  
 **Region:** germany  
@@ -36,7 +66,7 @@ Erstellen Sie aus Arbeitnehmer-Identifikationsmerkmalen die ELStAM An-/Abmeldung
 
 ---
 
-### Step 3: Lohnsteuer-Anmeldung erzeugen (ELSTER XML)
+### Step 5: Lohnsteuer-Anmeldung erzeugen (ELSTER XML)
 
 **Type:** Skill  
 **Region:** germany  
@@ -46,36 +76,6 @@ Konvertieren Sie die im Zeitraum einbehaltene Lohnsteuer in die Lohnsteuer-Anmel
 
 
 [View skill details →](/ai-artifacts/payroll/skills/generate-lohnsteuer-anmeldung-xml.html)
-
-> **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
-
----
-
-### Step 4: Beitragsnachweis-Datensatz (DSBD) an die Einzugsstelle erstellen
-
-**Type:** Skill  
-**Region:** germany  
-**Skill ID:** `7604320d-9eae-4b5d-9cdf-08c595c7d621`
-
-Wandeln Sie die monatlichen Entgeltsummen in einen Beitragsnachweis (Datensatz DSBD) für die Krankenkasse als Einzugsstelle um — Beitragsgruppenschlüssel (KV/RV/AV/PV), Beiträge je Beitragsgruppe bis zur Beitragsbemessungsgrenze, PV-Zuschlag für Kinderlose, Umlagen U1/U2 und Insolvenzgeldumlage, Fälligkeit am drittletzten Bankarbeitstag sowie Ist-/Schätzbeitrag — mit Abgleich zu den DEÜV-Meldungen (Satzversion BW02 v13 ab 1.1.2026)
-
-
-[View skill details →](/ai-artifacts/social-security/skills/build-beitragsnachweis-datensatz.html)
-
-> **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
-
----
-
-### Step 5: DEÜV-SV-Meldung (Datensatz DSME/DBME) erstellen
-
-**Type:** Skill  
-**Region:** germany  
-**Skill ID:** `d0706826-d491-4343-b9d5-57659c1fa67c`
-
-Erstellen Sie aus Stamm- und Entgeltdaten die DEÜV-Sozialversicherungsmeldung (SV-Meldung) als Datensatz DSME/DBME für die GKV-Datenstelle (SV-Meldeportal) — Meldegrund (An-/Abmeldung, Jahresmeldung), Beitragsgruppen-, Personengruppen- und Tätigkeitsschlüssel, beitragspflichtiges Entgelt bis zur Beitragsbemessungsgrenze, Wegfall des KENNZRK ab 1.1.2025, verschlüsselte Übermittlung und ein Beispiel
-
-
-[View skill details →](/ai-artifacts/social-security/skills/build-deuev-sv-meldung-datensatz.html)
 
 > **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
 

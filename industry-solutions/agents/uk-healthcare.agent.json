@@ -1,0 +1,57 @@
+{
+  "schemaVersion": 1,
+  "generatedBy": "FinchContext Regional Agent Builder",
+  "uuid": "cfa7794f-ca44-5a01-973d-6a8b7816d60d",
+  "region": "uk",
+  "process": "healthcare",
+  "name": "United Kingdom Healthcare Data Exchange Agent",
+  "description": "Complex, multi-step Healthcare Data Exchange process for United Kingdom: healthcare transaction processing — claims, eligibility, prescriptions and enrolment in the market's mandated formats. Orchestrates 3 skills end to end with intake, cross-filing reconciliation and submission gates.",
+  "skillStepCount": 3,
+  "steps": [
+    {
+      "order": 1,
+      "type": "custom",
+      "title": "Intake & scope",
+      "instruction": "Collect the source data for the United Kingdom Healthcare Data Exchange cycle (PDFs, CSVs, ledger/payroll exports, JSON). Confirm the legal entity, identifiers (tax / registration numbers) and the period in scope, then confirm which of these outputs are required this cycle: Build the Insurance Premium Tax Return (IPT100); Build NHS EPS Prescription Message (HL7/FHIR); Build a Solvency UK Return (PRA XBRL Instance)."
+    },
+    {
+      "order": 2,
+      "type": "skill",
+      "name": "Build the Insurance Premium Tax Return (IPT100)",
+      "skillId": "f733bdd5-4f26-41ad-8b83-7c9133962206",
+      "region": "uk",
+      "skillFile": "industry-solutions/skills/build-ipt-return.md",
+      "description": "Convert premium ledgers into the HMRC Insurance Premium Tax return (IPT100) — standard (12%) and higher (20%) rate splits, exempt premiums, cash vs special accounting scheme, adjustments, net IPT payable, and a worked example"
+    },
+    {
+      "order": 3,
+      "type": "skill",
+      "name": "Build NHS EPS Prescription Message (HL7/FHIR)",
+      "skillId": "aa953634-13b2-4dc9-87f6-52a592495d78",
+      "region": "uk",
+      "skillFile": "industry-solutions/skills/build-nhs-eps-prescription-message.md",
+      "description": "Assemble a prescriber's medication order into an Electronic Prescription Service (EPS) message for submission to the NHS Spine — dm+d medicine coding, prescriber/patient/dispenser routing, HL7 V3 / FHIR R4 resources under SCCI0052, with a worked example."
+    },
+    {
+      "order": 4,
+      "type": "skill",
+      "name": "Build a Solvency UK Return (PRA XBRL Instance)",
+      "skillId": "0a1b8368-306d-47e0-aa1f-5925039fa09f",
+      "region": "uk",
+      "skillFile": "industry-solutions/skills/build-solvency-uk-qrt-xbrl.md",
+      "description": "Convert a UK insurer's balance sheet, own funds and capital figures into a Solvency UK / National Specific Template XBRL return (Bank of England taxonomy) for BEEDS/RegData — retained QRTs plus NS.xx templates, SCR/MCR reconciliation, and a worked example"
+    },
+    {
+      "order": 5,
+      "type": "custom",
+      "title": "Cross-filing reconciliation",
+      "instruction": "Reconcile shared figures and identifiers across every output produced above so the Healthcare Data Exchange filings agree with one another (e.g. invoice totals vs. the VAT return, gross pay vs. social-security bases, ledger vs. statutory accounts). Recompute every derived total — never trust a printed figure. Surface any discrepancy to the user before continuing."
+    },
+    {
+      "order": 6,
+      "type": "custom",
+      "title": "Validate & submit",
+      "instruction": "Run each output through its skill's own validation checklist. For each filing, state the submission channel and statutory deadline, list the pre-submission checks the user must perform in the official portal, and confirm with the user before they file."
+    }
+  ]
+}

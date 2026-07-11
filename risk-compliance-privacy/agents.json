@@ -1,0 +1,35 @@
+{
+  "category": "risk-compliance-privacy",
+  "agents": [
+    {
+      "uuid": "1d9dbdad-c462-5cfa-80ad-ec835605e31d",
+      "process": "risk-compliance-legal",
+      "region": "european-union",
+      "name": "European Union Risk, Compliance & Legal Agent",
+      "description": "Complex, multi-step Risk, Compliance & Legal process for European Union: the risk & integrity workflow — AML/sanctions and regulatory reporting, beneficial-ownership and information-exchange filings, and legal / e-discovery production. Orchestrates 8 skills end to end with intake, cross-filing reconciliation and submission gates.",
+      "skillStepCount": 8,
+      "stepCount": 11,
+      "categorySlugs": [
+        "risk-compliance-privacy"
+      ],
+      "file": "risk-compliance-privacy/agents/european-union-risk-compliance-legal.agent.json",
+      "doc": "risk-compliance-privacy/agents/european-union-risk-compliance-legal.agent.md",
+      "fullDoc": "risk-compliance-privacy/agents/european-union-risk-compliance-legal.agent.full.md"
+    },
+    {
+      "uuid": "d1c8d90f-c5d9-5cfe-9c82-83f2f5f63c01",
+      "process": "risk-compliance",
+      "region": "us",
+      "name": "United States Risk & Compliance Agent",
+      "description": "Complex, multi-step Risk & Compliance process for United States: the financial-crime & regulatory watch — sanctions screening, the full BSA filing set (SAR, CTR, 8300, FBAR, beneficial ownership), FATCA information reporting, prudential call reports and the annual unclaimed-property (escheat) cycle from due diligence to the NAUPA II report. Orchestrates 10 skills end to end with intake, cross-filing reconciliation and submission gates.",
+      "skillStepCount": 10,
+      "stepCount": 13,
+      "categorySlugs": [
+        "risk-compliance-privacy"
+      ],
+      "file": "risk-compliance-privacy/agents/us-risk-compliance.agent.json",
+      "doc": "risk-compliance-privacy/agents/us-risk-compliance.agent.md",
+      "fullDoc": "risk-compliance-privacy/agents/us-risk-compliance.agent.full.md"
+    }
+  ]
+}

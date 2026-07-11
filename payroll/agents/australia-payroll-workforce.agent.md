@@ -15,7 +15,7 @@ Complex, multi-step Payroll & Workforce Compliance process for Australia: the pa
 
 **Type:** Custom
 
-Collect the source data for the Australia Payroll & Workforce Compliance cycle (PDFs, CSVs, ledger/payroll exports, JSON). Confirm the legal entity, identifiers (tax / registration numbers) and the period in scope, then confirm which of these outputs are required this cycle: Build Single Touch Payroll (STP) Phase 2 Pay Event; Build the TFN Declaration Report; Build a SuperStream Contribution Message.
+Collect the source data for the Australia Payroll & Workforce Compliance cycle (PDFs, CSVs, ledger/payroll exports, JSON). Confirm the legal entity, identifiers (tax / registration numbers) and the period in scope, then confirm which of these outputs are required this cycle: Build Single Touch Payroll (STP) Phase 2 Pay Event; Build a SuperStream Contribution Message; Build the TFN Declaration Report.
 
 > **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
 
@@ -36,7 +36,22 @@ Convert a pay run into a Single Touch Payroll Phase 2 pay event reported to the 
 
 ---
 
-### Step 3: Build the TFN Declaration Report
+### Step 3: Build a SuperStream Contribution Message
+
+**Type:** Skill  
+**Region:** australia  
+**Skill ID:** `a46c691b-c6b3-4d68-9509-a1f58376f9e6`
+
+Convert employer superannuation-guarantee and other contributions into the SuperStream contribution data message (SBR/ISO 20022-based MIG) sent with the matching payment to APRA funds (USI) and SMSFs (ABN+ESA) via a clearing house, linked by the Payment Reference Number
+
+
+[View skill details →](/ai-artifacts/payroll/skills/build-superstream-contribution.html)
+
+> **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
+
+---
+
+### Step 4: Build the TFN Declaration Report
 
 **Type:** Skill  
 **Region:** australia  
@@ -46,21 +61,6 @@ Convert new-employee TFN declaration data into the ATO electronic TFN declaratio
 
 
 [View skill details →](/ai-artifacts/payroll/skills/build-tfn-declaration.html)
-
-> **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
-
----
-
-### Step 4: Build a SuperStream Contribution Message
-
-**Type:** Skill  
-**Region:** australia  
-**Skill ID:** `a46c691b-c6b3-4d68-9509-a1f58376f9e6`
-
-Convert employer superannuation-guarantee and other contributions into the SuperStream contribution data message (SBR/ISO 20022-based MIG) sent with the matching payment to APRA funds (USI) and SMSFs (ABN+ESA) via a clearing house, linked by the Payment Reference Number
-
-
-[View skill details →](/ai-artifacts/super/skills/build-superstream-contribution.html)
 
 > **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
 

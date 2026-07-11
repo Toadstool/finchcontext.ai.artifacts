@@ -1,0 +1,141 @@
+{
+  "category": "industry-solutions",
+  "agents": [
+    {
+      "uuid": "698e09a0-3638-5884-a15d-5956f957e3b6",
+      "process": "healthcare",
+      "region": "france",
+      "name": "France Healthcare Data Exchange Agent",
+      "description": "Complex, multi-step Healthcare Data Exchange process for France: healthcare transaction processing — claims, eligibility, prescriptions and enrolment in the market's mandated formats. Orchestrates 3 skills end to end with intake, cross-filing reconciliation and submission gates.",
+      "skillStepCount": 3,
+      "stepCount": 6,
+      "categorySlugs": [
+        "industry-solutions"
+      ],
+      "file": "industry-solutions/agents/france-healthcare.agent.json",
+      "doc": "industry-solutions/agents/france-healthcare.agent.md",
+      "fullDoc": "industry-solutions/agents/france-healthcare.agent.full.md"
+    },
+    {
+      "uuid": "65b3d792-2546-556f-a763-c7767cc07617",
+      "process": "healthcare",
+      "region": "germany",
+      "name": "Germany Healthcare Data Exchange Agent",
+      "description": "Complex, multi-step Healthcare Data Exchange process for Germany: healthcare transaction processing — claims, eligibility, prescriptions and enrolment in the market's mandated formats. Orchestrates 3 skills end to end with intake, cross-filing reconciliation and submission gates.",
+      "skillStepCount": 3,
+      "stepCount": 6,
+      "categorySlugs": [
+        "industry-solutions"
+      ],
+      "file": "industry-solutions/agents/germany-healthcare.agent.json",
+      "doc": "industry-solutions/agents/germany-healthcare.agent.md",
+      "fullDoc": "industry-solutions/agents/germany-healthcare.agent.full.md"
+    },
+    {
+      "uuid": "4f410dfa-8940-5d42-ae8f-c312fea2c975",
+      "process": "healthcare",
+      "region": "hungary",
+      "name": "Hungary Healthcare Data Exchange Agent",
+      "description": "Complex, multi-step Healthcare Data Exchange process for Hungary: healthcare transaction processing — claims, eligibility, prescriptions and enrolment in the market's mandated formats. Orchestrates 3 skills end to end with intake, cross-filing reconciliation and submission gates.",
+      "skillStepCount": 3,
+      "stepCount": 6,
+      "categorySlugs": [
+        "industry-solutions"
+      ],
+      "file": "industry-solutions/agents/hungary-healthcare.agent.json",
+      "doc": "industry-solutions/agents/hungary-healthcare.agent.md",
+      "fullDoc": "industry-solutions/agents/hungary-healthcare.agent.full.md"
+    },
+    {
+      "uuid": "7984ae6b-bd90-5434-9c80-61d535a34efe",
+      "process": "healthcare",
+      "region": "uae",
+      "name": "United Arab Emirates Healthcare Data Exchange Agent",
+      "description": "Complex, multi-step Healthcare Data Exchange process for United Arab Emirates: healthcare transaction processing — claims, eligibility, prescriptions and enrolment in the market's mandated formats. Orchestrates 3 skills end to end with intake, cross-filing reconciliation and submission gates.",
+      "skillStepCount": 3,
+      "stepCount": 6,
+      "categorySlugs": [
+        "industry-solutions"
+      ],
+      "file": "industry-solutions/agents/uae-healthcare.agent.json",
+      "doc": "industry-solutions/agents/uae-healthcare.agent.md",
+      "fullDoc": "industry-solutions/agents/uae-healthcare.agent.full.md"
+    },
+    {
+      "uuid": "cfa7794f-ca44-5a01-973d-6a8b7816d60d",
+      "process": "healthcare",
+      "region": "uk",
+      "name": "United Kingdom Healthcare Data Exchange Agent",
+      "description": "Complex, multi-step Healthcare Data Exchange process for United Kingdom: healthcare transaction processing — claims, eligibility, prescriptions and enrolment in the market's mandated formats. Orchestrates 3 skills end to end with intake, cross-filing reconciliation and submission gates.",
+      "skillStepCount": 3,
+      "stepCount": 6,
+      "categorySlugs": [
+        "industry-solutions"
+      ],
+      "file": "industry-solutions/agents/uk-healthcare.agent.json",
+      "doc": "industry-solutions/agents/uk-healthcare.agent.md",
+      "fullDoc": "industry-solutions/agents/uk-healthcare.agent.full.md"
+    },
+    {
+      "uuid": "71c82956-1ad4-54eb-9990-249e1c693006",
+      "process": "document-intelligence",
+      "region": "universal",
+      "name": "Universal Document Intelligence & Briefings Agent",
+      "description": "Complex, multi-step Document Intelligence & Briefings process for Universal: the document-to-reader workflow — a layered, citation-anchored summary of the source document, the version delta against the prior draft, a one-page BLUF executive summary or agenda-keyed board pre-read for the named decision-maker, a contextual review of the draft against its intended audience, purpose and rule set, plain-language rewrites, the decisions-and-actions register the meeting produces, and the regulatory-change impact brief that starts the next cycle. Orchestrates 8 skills end to end with intake, cross-filing reconciliation and submission gates.",
+      "skillStepCount": 8,
+      "stepCount": 11,
+      "categorySlugs": [
+        "industry-solutions"
+      ],
+      "file": "industry-solutions/agents/universal-document-intelligence.agent.json",
+      "doc": "industry-solutions/agents/universal-document-intelligence.agent.md",
+      "fullDoc": "industry-solutions/agents/universal-document-intelligence.agent.full.md"
+    },
+    {
+      "uuid": "e40675c1-fd1e-5c93-83b1-a303cd23b26b",
+      "process": "healthcare",
+      "region": "universal",
+      "name": "Universal Healthcare Data Exchange Agent",
+      "description": "Complex, multi-step Healthcare Data Exchange process for Universal: healthcare transaction processing — claims, eligibility, prescriptions and enrolment in the market's mandated formats. Orchestrates 8 skills end to end with intake, cross-filing reconciliation and submission gates.",
+      "skillStepCount": 8,
+      "stepCount": 11,
+      "categorySlugs": [
+        "industry-solutions"
+      ],
+      "file": "industry-solutions/agents/universal-healthcare.agent.json",
+      "doc": "industry-solutions/agents/universal-healthcare.agent.md",
+      "fullDoc": "industry-solutions/agents/universal-healthcare.agent.full.md"
+    },
+    {
+      "uuid": "90290d78-e963-5b79-9d71-058ed3b03e08",
+      "process": "healthcare",
+      "region": "us",
+      "name": "United States Healthcare Data Exchange Agent",
+      "description": "Complex, multi-step Healthcare Data Exchange process for United States: healthcare transaction processing — claims, eligibility, prescriptions and enrolment in the market's mandated formats. Orchestrates 12 skills end to end with intake, cross-filing reconciliation and submission gates.",
+      "skillStepCount": 12,
+      "stepCount": 15,
+      "categorySlugs": [
+        "industry-solutions"
+      ],
+      "file": "industry-solutions/agents/us-healthcare.agent.json",
+      "doc": "industry-solutions/agents/us-healthcare.agent.md",
+      "fullDoc": "industry-solutions/agents/us-healthcare.agent.full.md"
+    },
+    {
+      "uuid": "db6b75da-a104-5837-bac3-dccbee71a670",
+      "process": "statutory-securities-reporting",
+      "region": "us",
+      "name": "United States Statutory & Securities Reporting Agent",
+      "description": "Complex, multi-step Statutory & Securities Reporting process for United States: the regulated-filer reporting cycle — NAIC statutory annual statement, ACORD P&C data message, SEC EDGAR inline XBRL, the high-frequency EDGAR XML filings (Section 16 ownership forms, 13F holdings, Form D offering notices), and the item-keyed brief of the filing once made. Orchestrates 7 skills end to end with intake, cross-filing reconciliation and submission gates.",
+      "skillStepCount": 7,
+      "stepCount": 10,
+      "categorySlugs": [
+        "industry-solutions",
+        "reporting-audit"
+      ],
+      "file": "industry-solutions/agents/us-statutory-securities-reporting.agent.json",
+      "doc": "industry-solutions/agents/us-statutory-securities-reporting.agent.md",
+      "fullDoc": "industry-solutions/agents/us-statutory-securities-reporting.agent.full.md"
+    }
+  ]
+}

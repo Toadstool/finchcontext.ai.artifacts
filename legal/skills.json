@@ -1,0 +1,896 @@
+{
+  "category": "legal",
+  "skills": [
+    {
+      "uuid": "97de9710-7f45-4641-8ce6-59ebc29ab7ec",
+      "name": "Build Concordance/Relativity Load File (DAT + OPT)",
+      "description": "Convert a processed document set into Concordance DAT (delimited metadata) + Opticon OPT (image cross-reference) load files — default delimiters (¶/þ/®), Bates and family fields, DocBreak page boundaries, native/text paths, date-format rules, and a worked example for review-platform import",
+      "tags": [
+        "concordance",
+        "dat",
+        "opt",
+        "opticon",
+        "load file",
+        "ediscovery",
+        "legal",
+        "relativity",
+        "usa",
+        "bates",
+        "convert"
+      ],
+      "region": "us",
+      "file": "legal/skills/build-concordance-dat-load-file.md"
+    },
+    {
+      "uuid": "0009b44d-131a-492d-b67b-f1a1151536b3",
+      "name": "Build a Contract Abstract (Metadata Summary)",
+      "description": "Convert a contract into a structured metadata abstract — parties, term/renewal/notice, value, and key clauses (assignment, change of control, indemnity, limitation of liability, IP, governing law) with clause references, and a worked example",
+      "tags": [
+        "legal-corporate",
+        "contract-abstraction",
+        "clm",
+        "contract-management",
+        "metadata",
+        "us",
+        "build"
+      ],
+      "region": "us",
+      "file": "legal/skills/build-contract-abstract.md"
+    },
+    {
+      "uuid": "7cf1c389-598e-4ab1-8360-7dea7ea286be",
+      "name": "Build a Playbook-Based Contract Review Issues List",
+      "description": "Convert a contract and a review playbook into a clause-by-clause issues list — deviation from standard, risk rating, preferred/fallback position and a redline-ready note per issue, and a worked example",
+      "tags": [
+        "legal-corporate",
+        "contract-review",
+        "playbook",
+        "clm",
+        "risk",
+        "us",
+        "build"
+      ],
+      "region": "us",
+      "file": "legal/skills/build-contract-review-issues-list.md"
+    },
+    {
+      "uuid": "5a5aeb28-4fa7-4fa6-9946-ae60ce65c2d8",
+      "name": "Build Custodian ESI Source Map",
+      "description": "Convert custodian-interview responses into a structured ESI source inventory (custodian × data-source × data-type × volume × retention × accessibility × priority) for the FRCP 26(f) meet-and-confer, collection scoping, and preservation certification — including not-reasonably-accessible flags and a worked example",
+      "tags": [
+        "esi source map",
+        "data mapping",
+        "frcp 26(f)",
+        "meet and confer",
+        "igrm",
+        "ediscovery",
+        "legal",
+        "usa",
+        "custodian",
+        "collection",
+        "preservation"
+      ],
+      "region": "us",
+      "file": "legal/skills/build-custodian-esi-source-map.md"
+    },
+    {
+      "uuid": "2ef13298-613a-4062-abfb-f0cf3a26d9c0",
+      "name": "Build a Federal Court Discovery Load File (Default Document Protocol)",
+      "description": "Convert a reviewed document set into a Federal Court of Australia discovery load file (Default Document Management Protocol) — agreed metadata fields, Document IDs and family ranges, text/native/image references, and a worked example",
+      "tags": [
+        "legal-ediscovery",
+        "discovery",
+        "federal-court",
+        "load-file",
+        "ddmp",
+        "australia",
+        "convert"
+      ],
+      "region": "australia",
+      "file": "legal/skills/build-default-document-protocol-load-file.md"
+    },
+    {
+      "uuid": "5df627fc-0589-46a8-82d1-b23c3faccbc8",
+      "name": "إنشاء فهرس الإفصاح للتحكيم (DIFC-LCIA / DIAC) بصيغة PDF/A وملف CSV",
+      "description": "حوّل مجموعة من المستندات إلى فهرس إفصاح للتحكيم في مركز دبي المالي العالمي (DIFC-LCIA) أو مركز دبي للتحكيم الدولي (DIAC) — مستندات بصيغة PDF/A للأرشفة مع ملف CSV للبيانات الوصفية وفق قواعد IBA لأخذ الأدلة لعام 2020 (المادة 3): معرّف المستند والتاريخ والمؤلف والمستلم والوصف الدقيق والصلة والأهمية والحيازة والسيطرة، وسجل الامتياز/السرية (المادة 9)، واللغة والترجمة وقيمة التجزئة، مع مثال",
+      "tags": [
+        "الإمارات",
+        "uae",
+        "difc",
+        "diac",
+        "التحكيم",
+        "الافصاح",
+        "iba rules",
+        "pdf/a",
+        "csv",
+        "metadata",
+        "build"
+      ],
+      "region": "uae",
+      "file": "legal/skills/build-difc-diac-disclosure-index.md"
+    },
+    {
+      "uuid": "8d1ac891-462e-48c7-ada0-da7aa5ad9afc",
+      "name": "Build M&A Disclosure Schedules",
+      "description": "Convert diligence findings into disclosure schedules keyed to the reps & warranties — schedule per rep, exceptions with supporting-document references, explicit None entries and cross-references, and a worked example",
+      "tags": [
+        "legal-corporate",
+        "m-and-a",
+        "disclosure-schedules",
+        "spa",
+        "reps-warranties",
+        "us",
+        "build"
+      ],
+      "region": "us",
+      "file": "legal/skills/build-disclosure-schedules.md"
+    },
+    {
+      "uuid": "5c248d8e-b4ff-423f-8fec-b1b0337f02a8",
+      "name": "DSGVO-eDiscovery-Rechtmäßigkeitsbewertung erstellen",
+      "description": "Wandeln Sie ein US-/UK-Discovery-Ersuchen samt deutschem Datenbestand in eine strukturierte DSGVO-Rechtmäßigkeitsbewertung (JSON/PDF) um — Rechtsgrundlage nach Art. 6 mit Abwägung, Übermittlungsmechanismus nach Kapitel V einschließlich der Ausnahmen nach Art. 49 (insb. 49(1)(e) Rechtsansprüche), Datenminimierung, Custodian-Umfang, Betroffenenrechte und Löschkonzept (BDSG 2018). Mittlere Zuverlässigkeit; ersetzt keine Rechtsberatung",
+      "tags": [
+        "dsgvo",
+        "gdpr",
+        "ediscovery",
+        "art 6",
+        "art 49",
+        "bdsg",
+        "datenminimierung",
+        "rechtmaessigkeit",
+        "datenschutz",
+        "deutschland",
+        "json",
+        "build"
+      ],
+      "region": "germany",
+      "file": "legal/skills/build-dsgvo-ediscovery-impact-assessment.md"
+    },
+    {
+      "uuid": "6ede66de-0135-4669-bb4b-b787eba948f7",
+      "name": "Build an Early Data Assessment (EDA) Report",
+      "description": "Convert collection statistics into an Early Data Assessment report — volume by custodian/source/date-range/file-type, de-dup/NIST/keyword cull funnel, projected review population and cost model, and a worked example",
+      "tags": [
+        "legal-disputes",
+        "early-data-assessment",
+        "ediscovery",
+        "investigations",
+        "edrm",
+        "us",
+        "build"
+      ],
+      "region": "us",
+      "file": "legal/skills/build-early-data-assessment-report.md"
+    },
+    {
+      "uuid": "eff1a3ed-5c6d-417d-90bc-4a9fef620411",
+      "name": "Build EDRM XML Load File (Interchange Package)",
+      "description": "Convert a processed ESI document set into an EDRM XML v1.2 interchange package — Document/Tag/File/Relationship structure, native/text/image references with hashes, family and duplicate relationships, DocID join-key integrity, and a worked example for ingestion into Relativity/Nuix/Everlaw/Reveal",
+      "tags": [
+        "edrm xml",
+        "ediscovery",
+        "load file",
+        "legal",
+        "esi",
+        "usa",
+        "relativity",
+        "nuix",
+        "interchange",
+        "metadata",
+        "convert"
+      ],
+      "region": "us",
+      "file": "legal/skills/build-edrm-xml-package.md"
+    },
+    {
+      "uuid": "f1301980-2c05-4a90-b3be-0cbe84a34808",
+      "name": "Build Extended Disclosure Order Draft (PD57AD Models A–E)",
+      "description": "Assemble the agreed Issues for Disclosure and proposed search parameters into a draft Extended Disclosure order under CPR PD57AD — assigning a Disclosure Model (A–E) per issue, recording custodians, sources, date ranges and search terms in the Disclosure Review Document, with proportionality and costs, and a worked example for the CMC.",
+      "tags": [
+        "united kingdom",
+        "uk",
+        "ediscovery",
+        "edisclosure",
+        "pd57ad",
+        "extended disclosure",
+        "disclosure review document",
+        "cpr",
+        "order",
+        "build"
+      ],
+      "region": "uk",
+      "file": "legal/skills/build-extended-disclosure-models-draft.md"
+    },
+    {
+      "uuid": "f15b1d78-dbd6-440a-b64b-7cf61b394565",
+      "name": "Build FRCP 26(f) ESI Protocol",
+      "description": "Convert a case data-source inventory and agreed parameters into an FRCP Rule 26(f) ESI protocol — scope, preservation, sources/custodians (incl. not-reasonably-accessible), search methodology and validation (terms/TAR), de-duplication, form of production with metadata field list, FRE 502(d) clawback and privilege-log format, phasing, cost, and dispute resolution, with a worked example",
+      "tags": [
+        "esi protocol",
+        "frcp 26(f)",
+        "meet and confer",
+        "fre 502(d)",
+        "production format",
+        "sedona",
+        "ediscovery",
+        "legal",
+        "usa",
+        "search terms",
+        "tar"
+      ],
+      "region": "us",
+      "file": "legal/skills/build-frcp-26f-esi-protocol.md"
+    },
+    {
+      "uuid": "32206a1c-4831-47bf-a7ed-06bf425657c4",
+      "name": "GoBD-Z3-Datenexport (index.xml) erstellen",
+      "description": "Erstellen Sie aus Buchhaltungsdaten ein GoBD-Exportpaket (index.xml plus Originaldateien als ZIP) im IDEA-kompatiblen Beschreibungsstandard für den Z3-Datenzugriff (Datenträgerüberlassung) im Rahmen einer Betriebsprüfung und für die Litigation-Hold-Bereitschaft — exakte Tabellen-/Spaltenbeschreibung, Datentypen, Dezimalzeichen und Datumsformat, unveränderte Beträge in Euro, Abstimmbarkeit mit Bilanz/GuV und Umsatzsteuer, mit Beispiel (BMF-Schreiben 28.11.2019)",
+      "tags": [
+        "gobd",
+        "gdpdu",
+        "z3",
+        "datenzugriff",
+        "betriebspruefung",
+        "idea",
+        "index.xml",
+        "ediscovery",
+        "deutschland",
+        "xml",
+        "build",
+        "bmf"
+      ],
+      "region": "germany",
+      "file": "legal/skills/build-gobd-index-xml.md"
+    },
+    {
+      "uuid": "362d21f3-199e-44d7-99ca-33b4f0c150ed",
+      "name": "Build Legal Hold Compliance Report",
+      "description": "Convert legal-hold system data into a custodian compliance and escalation report — acknowledgment aging, overdue and escalation queues, system-hold-vs-acknowledgment tracking, departed-employee at-risk flags, and a timestamped audit trail supporting an FRCP 37(e) reasonable-steps showing, with a worked example",
+      "tags": [
+        "legal hold",
+        "compliance",
+        "custodian",
+        "acknowledgment",
+        "frcp 37(e)",
+        "spoliation",
+        "ediscovery",
+        "legal",
+        "usa",
+        "audit trail",
+        "escalation"
+      ],
+      "region": "us",
+      "file": "legal/skills/build-hold-compliance-report.md"
+    },
+    {
+      "uuid": "3e1274b7-9977-4d8a-ac47-6c12246425ab",
+      "name": "Build a Witness Interview Memo (Upjohn)",
+      "description": "Convert interview notes into a privileged witness interview memo — Upjohn warning record, topics, factual summary, credibility notes, follow-ups and privilege designation, and a worked example",
+      "tags": [
+        "legal-disputes",
+        "interview-memo",
+        "upjohn",
+        "investigations",
+        "work-product",
+        "us",
+        "build"
+      ],
+      "region": "us",
+      "file": "legal/skills/build-interview-memo.md"
+    },
+    {
+      "uuid": "1a0c3753-1c99-4cd3-93cc-27a90835ca82",
+      "name": "Build an Investigation Chronology / Timeline",
+      "description": "Convert reviewed facts and documents into a sourced investigation chronology — date, event, actors, Bates/source citation, issue tag, hot-doc and conflict flags, and a worked example",
+      "tags": [
+        "legal-disputes",
+        "chronology",
+        "timeline",
+        "investigations",
+        "ediscovery",
+        "us",
+        "build"
+      ],
+      "region": "us",
+      "file": "legal/skills/build-investigation-chronology.md"
+    },
+    {
+      "uuid": "84a4b189-82bc-47b2-be15-cb346b793476",
+      "name": "Build an Internal Investigation Plan & Scoping Memo",
+      "description": "Convert allegation facts into a privileged internal investigation plan and scoping memo — issues, scope, custodians/data sources, interview list, Upjohn/privilege protocol, workstreams and timeline, and a worked example",
+      "tags": [
+        "legal-disputes",
+        "investigations",
+        "investigation-plan",
+        "upjohn",
+        "privilege",
+        "us",
+        "build"
+      ],
+      "region": "us",
+      "file": "legal/skills/build-investigation-plan.md"
+    },
+    {
+      "uuid": "70cb1b5d-82f1-4d2e-aaed-e1817951bb7b",
+      "name": "Build a LEDES 1998B Billing File — Canada",
+      "description": "Convert Canadian law-firm time and disbursement entries into a LEDES 1998B pipe-delimited e-billing file — CAD amounts, GST/HST/PST handling, UTBMS task/activity/expense codes, invoice-total reconciliation, and a worked example",
+      "tags": [
+        "legal-ediscovery",
+        "ledes-1998b",
+        "legal-billing",
+        "utbms",
+        "gst-hst",
+        "canada",
+        "convert"
+      ],
+      "region": "canada",
+      "file": "legal/skills/build-ledes-1998b-billing-canada.md"
+    },
+    {
+      "uuid": "86d5239f-b803-4ded-934f-0ca9d39da375",
+      "name": "Build a LEDES 1998B Billing File — India",
+      "description": "Convert Indian advocate/firm time and disbursement entries into a LEDES 1998B pipe-delimited e-billing file — INR amounts, GST (forward vs reverse charge), UTBMS task/activity/expense codes, invoice-total reconciliation, and a worked example",
+      "tags": [
+        "legal-ediscovery",
+        "ledes-1998b",
+        "legal-billing",
+        "utbms",
+        "gst",
+        "india",
+        "convert"
+      ],
+      "region": "india",
+      "file": "legal/skills/build-ledes-1998b-billing-india.md"
+    },
+    {
+      "uuid": "b02b9765-54af-40f9-b087-9e3778f0751d",
+      "name": "Build Legal E-Billing File (LEDES 1998B)",
+      "description": "Convert law-firm time & expense records into a LEDES 1998B pipe-delimited e-billing file — the 24-field layout, UTBMS task/activity/expense codes, fee vs expense vs adjustment lines, line-total and invoice-total reconciliation, and a worked example for corporate e-billing intake (TyMetrix/Legal Tracker)",
+      "tags": [
+        "ledes",
+        "ledes 1998b",
+        "e-billing",
+        "utbms",
+        "legal billing",
+        "legal",
+        "usa",
+        "pipe-delimited",
+        "law firm",
+        "invoice",
+        "convert"
+      ],
+      "region": "us",
+      "file": "legal/skills/build-ledes-1998b-invoice.md"
+    },
+    {
+      "uuid": "5bc1043d-f6d1-4d1a-88e1-05be9b6e4646",
+      "name": "Build LEDES 1998B Billing File — UK Solicitor (Fixed-Layout)",
+      "description": "Assemble a UK law firm's recorded time and disbursement entries into a LEDES 1998B pipe-delimited electronic billing file for a client's e-billing system — UTBMS task/activity/expense codes, F/E line types, GBP 2-decimal amounts and INVOICE_TOTAL reconciliation, with a worked example.",
+      "tags": [
+        "united kingdom",
+        "uk",
+        "ediscovery",
+        "ledes",
+        "ledes 1998b",
+        "utbms",
+        "legal billing",
+        "e-billing",
+        "build"
+      ],
+      "region": "uk",
+      "file": "legal/skills/build-ledes-1998b-uk-invoice.md"
+    },
+    {
+      "uuid": "547b8f73-010d-4eb9-bc79-7fb2f2887c16",
+      "name": "إنشاء فاتورة قانونية بصيغة LEDES 1998B (UTBMS، بالدولار/الدرهم)",
+      "description": "حوّل ساعات العمل والمصروفات القانونية في الإمارات إلى فاتورة LEDES 1998B — ملف نصي مفصول بالشرطة العمودية بترتيب حقول ثابت ولجنة LEDES، مع أكواد UTBMS للمهام والأنشطة والمصروفات، وأسطر الأتعاب والمصروفات وحسابها، وإجمالي الفاتورة، وثبات العملة (دولار أمريكي أو درهم)، وبيانات القائم بالعمل ومعرّفات العميل والقضية، لاستخدام الإدارات القانونية للشركات ومكاتب المحاماة، مع مثال",
+      "tags": [
+        "الإمارات",
+        "uae",
+        "ledes",
+        "1998b",
+        "utbms",
+        "الفوترة القانونية",
+        "المحاماة",
+        "legal billing",
+        "usd",
+        "aed",
+        "build"
+      ],
+      "region": "uae",
+      "file": "legal/skills/build-ledes-billing-uae.md"
+    },
+    {
+      "uuid": "3e52d1d1-639f-4af7-8515-4083020d4203",
+      "name": "Build Legal Hold Notice Schema",
+      "description": "Convert a custodian list and matter data into a structured litigation-hold record (Microsoft Purview eDiscovery hold JSON or EDRM custodian XML) with delivery-confirmation and acknowledgment audit trail for ingestion by hold-management platforms; the platform-interchange variant of the court-defensible prose notice (see generate-legal-hold-notice). Medium confidence.",
+      "tags": [
+        "united states",
+        "usa",
+        "legal hold",
+        "litigation hold",
+        "custodian",
+        "purview",
+        "exterro",
+        "edrm",
+        "frcp 37(e)",
+        "ediscovery",
+        "legal",
+        "json",
+        "xml",
+        "build"
+      ],
+      "region": "us",
+      "file": "legal/skills/build-legal-hold-notice-schema.md"
+    },
+    {
+      "uuid": "c8419860-65cc-49ae-8f1e-9662bfbebd3b",
+      "name": "Build a Legal Spend Analytics Summary",
+      "description": "Convert e-billing data into a legal spend analytics summary — spend by matter/firm/practice/timekeeper, blended rates, AFA-vs-hourly mix and budget variance, and a worked example",
+      "tags": [
+        "legal-billing",
+        "legal-spend",
+        "analytics",
+        "e-billing",
+        "legal-operations",
+        "us",
+        "build"
+      ],
+      "region": "us",
+      "file": "legal/skills/build-legal-spend-analytics.md"
+    },
+    {
+      "uuid": "73bcb149-6882-4c4a-9cc1-bb56b5f48e56",
+      "name": "Build an M&A Due Diligence Index & Red-Flag List",
+      "description": "Convert a data room into a due-diligence index and red-flag issues list — documents by workstream (corporate, commercial, IP, employment, data/privacy, litigation), severity, impact and follow-ups, and a worked example",
+      "tags": [
+        "legal-corporate",
+        "m-and-a",
+        "due-diligence",
+        "data-room",
+        "red-flags",
+        "us",
+        "build"
+      ],
+      "region": "us",
+      "file": "legal/skills/build-ma-due-diligence-index.md"
+    },
+    {
+      "uuid": "95efe3e4-b708-4287-845c-5d1b275df06a",
+      "name": "Build a Phased Matter Budget (UTBMS)",
+      "description": "Convert a matter plan into a phased budget on the ABA/UTBMS code set — budgeted fees/hours by phase, actuals-to-date, estimate-at-completion and variance flags, and a worked example",
+      "tags": [
+        "legal-billing",
+        "matter-budget",
+        "utbms",
+        "legal-spend",
+        "matter-management",
+        "us",
+        "build"
+      ],
+      "region": "us",
+      "file": "legal/skills/build-matter-budget.md"
+    },
+    {
+      "uuid": "c2f24e68-193b-4f8f-b6e9-99ad6b843a49",
+      "name": "Build a Matter Intake & Conflicts-Triage Record",
+      "description": "Convert an intake request into a structured matter record — matter metadata, requested scope, risk/value flags, conflicts-check party list and routing/approval, and a worked example",
+      "tags": [
+        "legal-ops",
+        "matter-intake",
+        "conflicts",
+        "matter-management",
+        "legal-operations",
+        "us",
+        "build"
+      ],
+      "region": "us",
+      "file": "legal/skills/build-matter-intake-record.md"
+    },
+    {
+      "uuid": "daf1b959-c319-4107-bd07-efcd1845c3c5",
+      "name": "Build a Matter Status / Reporting Dataset",
+      "description": "Convert matter records into a status reporting dataset — status, phase, budget vs actual, next key dates and risk per matter, feeding a legal-ops dashboard, and a worked example",
+      "tags": [
+        "legal-ops",
+        "matter-status",
+        "reporting",
+        "matter-management",
+        "legal-operations",
+        "us",
+        "build"
+      ],
+      "region": "us",
+      "file": "legal/skills/build-matter-status-report.md"
+    },
+    {
+      "uuid": "5629158c-8910-443b-abb6-61e2f73db046",
+      "name": "Build a Contract Obligation & Milestone Register",
+      "description": "Convert executed contracts into an obligations register — obligation, obligated party, clause reference, trigger/due date, deliverable, penalty/SLA and status, and a worked example",
+      "tags": [
+        "legal-corporate",
+        "obligation-management",
+        "clm",
+        "contract-management",
+        "milestones",
+        "us",
+        "build"
+      ],
+      "region": "us",
+      "file": "legal/skills/build-obligation-register.md"
+    },
+    {
+      "uuid": "658ed181-dad7-4eaf-b3a7-d51f21e8447f",
+      "name": "Build an Outside-Counsel-Guidelines Billing Exception Report",
+      "description": "Convert a LEDES invoice and OCG ruleset into a billing exception report — block-billing, rate-cap and timekeeper violations, no-charge tasks and UTBMS misuse, with a proposed adjustment per line, and a worked example",
+      "tags": [
+        "legal-billing",
+        "outside-counsel-guidelines",
+        "e-billing",
+        "ledes",
+        "invoice-review",
+        "us",
+        "build"
+      ],
+      "region": "us",
+      "file": "legal/skills/build-ocg-billing-exception-report.md"
+    },
+    {
+      "uuid": "b322042d-4c29-4c7d-96ae-d4955283eecb",
+      "name": "Build Electronic Documents Questionnaire (PD31B EDQ)",
+      "description": "Assemble a party's inventory of electronically stored information into a completed Electronic Documents Questionnaire in the form annexed to CPR Practice Direction 31B — data sources, custodians, preservation, proposed search scope and exchange format, with a statement of truth, served ahead of the CMC, with a worked example.",
+      "tags": [
+        "united kingdom",
+        "uk",
+        "ediscovery",
+        "edisclosure",
+        "pd31b",
+        "edq",
+        "cpr",
+        "litigation",
+        "form",
+        "build"
+      ],
+      "region": "uk",
+      "file": "legal/skills/build-pd31b-edq-form.md"
+    },
+    {
+      "uuid": "7cc6a956-f986-4b7c-b992-ed659f102168",
+      "name": "Build Cross-Border Privacy Review Log",
+      "description": "Convert document-review results and production specs into a cross-border privacy review log (CSV/JSON) recording per-document personal-data categories, data-subject jurisdiction, legal basis, minimization applied, and transfer mechanism, flagging documents needing minimization or transfer-mechanism justification before production to a foreign party under GDPR Art. 5(1)(c), CCPA, and HIPAA minimum-necessary. Medium confidence.",
+      "tags": [
+        "united states",
+        "usa",
+        "privacy review",
+        "cross-border discovery",
+        "gdpr",
+        "ccpa",
+        "hipaa",
+        "data minimisation",
+        "transfer mechanism",
+        "ediscovery",
+        "legal",
+        "csv",
+        "json",
+        "build"
+      ],
+      "region": "us",
+      "file": "legal/skills/build-privacy-review-log.md"
+    },
+    {
+      "uuid": "1f6b2a90-3c29-4f78-8f7e-a2c5c0002a53",
+      "name": "Build Privilege Log",
+      "description": "Convert withheld/redacted document metadata into an FRCP 26(b)(5)-compliant privilege log — document-by-document vs metadata vs categorical formats, AC/WP/CI/JDA basis coding, fact vs opinion work product, attorney identification, redacted vs withheld handling, and FRE 502 waiver safeguards, with a worked example",
+      "tags": [
+        "privilege log",
+        "frcp 26(b)(5)",
+        "attorney-client",
+        "work product",
+        "fre 502",
+        "ediscovery",
+        "legal",
+        "usa",
+        "document review",
+        "production"
+      ],
+      "region": "us",
+      "file": "legal/skills/build-privilege-log.md"
+    },
+    {
+      "uuid": "00ac59d5-c8bb-461c-88d8-10949447e831",
+      "name": "Build Production QC Report",
+      "description": "Convert a production volume + load files into a pre-delivery QC report — Bates continuity, three-way count reconciliation, load-file field/OPT-DAT validation, redaction completeness (image + scrubbed text), native-file hash integrity, privilege-log cross-reference, and confidentiality-designation completeness, with blocking pass/fail rules and a worked example",
+      "tags": [
+        "production",
+        "qc",
+        "quality control",
+        "bates",
+        "load file",
+        "redaction",
+        "privilege",
+        "ediscovery",
+        "legal",
+        "usa",
+        "validation"
+      ],
+      "region": "us",
+      "file": "legal/skills/build-production-qc-report.md"
+    },
+    {
+      "uuid": "1b36a60d-9ef2-443e-ab66-c5b55941558c",
+      "name": "Build Production Transmittal Letter",
+      "description": "Convert production-volume metadata into an FRCP 34(b)(2)(E)-compliant production transmittal letter + optional inventory — Bates range tied to responsive RFPs, form of production, custodians/date range, confidentiality designations, redaction/privilege exceptions, FRE 502(d) clawback reservation, delivery terms, and count reconciliation, with a worked example",
+      "tags": [
+        "production",
+        "transmittal letter",
+        "frcp 34",
+        "fre 502(d)",
+        "bates",
+        "ediscovery",
+        "legal",
+        "usa",
+        "confidentiality",
+        "rolling production"
+      ],
+      "region": "us",
+      "file": "legal/skills/build-production-transmittal-letter.md"
+    },
+    {
+      "uuid": "c7f27868-34ea-40ce-b73c-d27a7e5eb9e1",
+      "name": "Build Redaction Instruction Set",
+      "description": "Convert PII/PHI detection results plus court redaction rules into a per-document redaction instruction set — text-pattern or coordinate targeting, FRCP 5.2 partial forms (last-4/year/initials), burn-in and text/metadata scrubbing, family/near-dup propagation, and a worked example importable into Relativity Redact/Nuix/Everlaw/DISCO",
+      "tags": [
+        "redaction",
+        "frcp 5.2",
+        "pii",
+        "phi",
+        "relativity redact",
+        "ediscovery",
+        "legal",
+        "usa",
+        "privacy",
+        "production",
+        "convert"
+      ],
+      "region": "us",
+      "file": "legal/skills/build-redaction-instruction-set.md"
+    },
+    {
+      "uuid": "edd9687f-e8b3-4aea-ab20-77ecebb04dd6",
+      "name": "Build a Regulatory RFI / Request Response Tracker",
+      "description": "Convert a regulator's information requests into a response tracker — request item, owner, due date, status, responsive documents, objections and production reference, and a worked example",
+      "tags": [
+        "legal-disputes",
+        "rfi",
+        "regulatory",
+        "response-tracker",
+        "investigations",
+        "us",
+        "build"
+      ],
+      "region": "us",
+      "file": "legal/skills/build-rfi-response-tracker.md"
+    },
+    {
+      "uuid": "e4511fc7-d2a4-4304-8e3f-200cc2f2feee",
+      "name": "Build an HSR Second Request Compliance Tracker",
+      "description": "Convert an HSR Second Request into a compliance plan/tracker — specifications mapped to custodians/data sources/search terms, privilege workflow, rolling productions, substantial-compliance certification checklist, and a worked example",
+      "tags": [
+        "legal-disputes",
+        "hsr",
+        "second-request",
+        "antitrust",
+        "investigations",
+        "us",
+        "build"
+      ],
+      "region": "us",
+      "file": "legal/skills/build-second-request-compliance-tracker.md"
+    },
+    {
+      "uuid": "f4f0a111-8629-44a0-8376-01852cd1bb7e",
+      "name": "Build a Sedona Canada Affidavit of Documents Schedule",
+      "description": "Convert a reviewed document set into an Affidavit of Documents schedule (Schedules A/B/C) aligned to the Sedona Canada Principles — producible vs privileged vs former-possession, privilege grounds, dispositions, and a worked example",
+      "tags": [
+        "legal-ediscovery",
+        "affidavit-of-documents",
+        "sedona-canada",
+        "discovery",
+        "privilege",
+        "canada",
+        "convert"
+      ],
+      "region": "canada",
+      "file": "legal/skills/build-sedona-affidavit-of-documents.md"
+    },
+    {
+      "uuid": "1b3edcb7-1e24-4a8a-9de3-086c1f1ec1df",
+      "name": "Build a Subpoena / Third-Party Request Response Index",
+      "description": "Convert a subpoena's document categories into a response index — category, scope/objection, search performed, responsive set, privilege withholds and production reference, and a worked example",
+      "tags": [
+        "legal-disputes",
+        "subpoena",
+        "rule-45",
+        "response-index",
+        "ediscovery",
+        "us",
+        "build"
+      ],
+      "region": "us",
+      "file": "legal/skills/build-subpoena-response-index.md"
+    },
+    {
+      "uuid": "803d28ee-a903-48c7-8d6e-436e7ba3e2af",
+      "name": "Build TAR Validation Report",
+      "description": "Convert Technology-Assisted Review (predictive-coding) metrics into a defensibility validation report — methodology narrative, prevalence/richness, training and cutoff, recall with confidence interval, precision, elusion testing on the null set, and a defensibility statement scoped to the ESI protocol, per Da Silva Moore / Rio Tinto and Sedona guidance, with a worked example",
+      "tags": [
+        "tar",
+        "predictive coding",
+        "validation",
+        "recall",
+        "elusion",
+        "da silva moore",
+        "rio tinto",
+        "ediscovery",
+        "legal",
+        "usa",
+        "defensibility"
+      ],
+      "region": "us",
+      "file": "legal/skills/build-tar-validation-report.md"
+    },
+    {
+      "uuid": "72145b80-19ec-453b-ae24-b5e1c581e7cc",
+      "name": "Detect PII / PHI in a Document Corpus",
+      "description": "Convert document text into a structured PII/PHI entity-detection report — SSNs, financial accounts, DOB, medical-record numbers, biometrics, and contact data per HIPAA Safe Harbor (18 identifiers), NIST SP 800-122, CCPA, and FRCP 5.2 — with hashed values, offsets, jurisdiction flags, and redaction priority for downstream redaction",
+      "tags": [
+        "pii",
+        "phi",
+        "detection",
+        "hipaa safe harbor",
+        "nist 800-122",
+        "ccpa",
+        "frcp 5.2",
+        "ediscovery",
+        "legal",
+        "usa",
+        "privacy",
+        "redaction"
+      ],
+      "region": "us",
+      "file": "legal/skills/detect-pii-phi-in-document.md"
+    },
+    {
+      "uuid": "de157ca7-1e77-42c1-a887-fa68d4b60b4d",
+      "name": "FOIA Request Guide",
+      "description": "Filing and managing federal FOIA requests — agency identification, request drafting, fee waivers, exemptions, appeals, and litigation under 5 U.S.C. § 552",
+      "tags": [
+        "foia",
+        "freedom of information act",
+        "federal",
+        "government records",
+        "public records",
+        "appeals",
+        "exemptions",
+        "usa",
+        "transparency",
+        "fee waiver",
+        "administrative appeal",
+        "ogis"
+      ],
+      "region": "us",
+      "file": "legal/skills/foia-request-guide.md"
+    },
+    {
+      "uuid": "bcd80beb-b0a7-463e-b438-bb3f6e804e24",
+      "name": "Generate Bates Number Plan",
+      "description": "Convert a document set, prefix requirements, and confidentiality designations into a Bates numbering plan and per-document assignment manifest — fixed-width padding, sequential no-gap/no-reuse numbering, family contiguity, confidentiality endorsement, native slip-sheets, and load-file reconciliation, with a worked example",
+      "tags": [
+        "bates",
+        "numbering",
+        "production",
+        "ediscovery",
+        "legal",
+        "usa",
+        "confidentiality",
+        "relativity",
+        "load file",
+        "manifest"
+      ],
+      "region": "us",
+      "file": "legal/skills/generate-bates-number-plan.md"
+    },
+    {
+      "uuid": "69bfbbe5-7b30-4849-bd3d-1f21401a89a8",
+      "name": "Generate Litigation Hold Notice",
+      "description": "Convert matter trigger facts and a custodian roster into a court-defensible litigation hold notice — scope (data types, date range, topics), affirmative preservation duties, modern/BYOD sources, central IT/system holds, acknowledgment tracking and reminders, meeting the FRCP 37(e) spoliation-avoidance standard",
+      "tags": [
+        "legal hold",
+        "litigation hold",
+        "preservation",
+        "frcp 37(e)",
+        "zubulake",
+        "sedona",
+        "ediscovery",
+        "legal",
+        "usa",
+        "spoliation",
+        "custodian"
+      ],
+      "region": "us",
+      "file": "legal/skills/generate-legal-hold-notice.md"
+    },
+    {
+      "uuid": "78e5a765-d173-4bc1-b030-3db09893103a",
+      "name": "Generate UK Litigation Hold Notice (PD57AD-aligned)",
+      "description": "Assemble the matter facts and custodian list into a structured litigation hold (preservation) notice directing custodians and IT to preserve relevant documents and suspend auto-deletion, aligned with the document-preservation duties under CPR PD57AD (Business & Property Courts) and PD31A, with acknowledgment tracking and a worked example.",
+      "tags": [
+        "united kingdom",
+        "uk",
+        "ediscovery",
+        "litigation hold",
+        "legal hold",
+        "preservation",
+        "pd57ad",
+        "cpr",
+        "notice",
+        "generate"
+      ],
+      "region": "uk",
+      "file": "legal/skills/generate-litigation-hold-uk.md"
+    },
+    {
+      "uuid": "75afe2fb-c8e9-438a-aaf5-3bcd66c5deea",
+      "name": "Generate Document Review Coding Protocol",
+      "description": "Convert case facts and requests for production into a structured review coding protocol — responsiveness decision tree, issue-code taxonomy, hot-document criteria, privilege-escalation rules, confidentiality/PII tags, and QC sampling methodology — importable into Relativity/Everlaw/Nuix, with a worked example",
+      "tags": [
+        "review protocol",
+        "coding",
+        "document review",
+        "responsiveness",
+        "tar",
+        "sedona",
+        "ediscovery",
+        "legal",
+        "usa",
+        "privilege",
+        "qc"
+      ],
+      "region": "us",
+      "file": "legal/skills/generate-review-coding-protocol.md"
+    },
+    {
+      "uuid": "c42b92bd-05d7-43c2-9c58-70d4747e2cae",
+      "name": "Summarize a Court Filing or Opinion (US)",
+      "description": "Convert a US court filing or opinion into a structured summary — caption, posture, claims/holdings with pinpoint cites, relief, and a deadline register computed only from counsel-confirmed rule inputs",
+      "tags": [
+        "legal",
+        "court-filing",
+        "opinion",
+        "docket",
+        "deadlines",
+        "litigation-support",
+        "usa",
+        "summarize"
+      ],
+      "region": "us",
+      "file": "legal/skills/summarize-court-filing.md"
+    },
+    {
+      "uuid": "f2a291af-9cd9-4d81-94f6-1c3c5f41f537",
+      "name": "Summarize a Deposition Transcript (Page:Line-Cited)",
+      "description": "Convert a US deposition transcript into the standard litigation-support summary — topical entries with page:line cites, a candidate-admissions and contradictions index, exhibit index, and objection log",
+      "tags": [
+        "legal",
+        "deposition",
+        "transcript",
+        "litigation-support",
+        "page-line",
+        "usa",
+        "summarize"
+      ],
+      "region": "us",
+      "file": "legal/skills/summarize-deposition-transcript.md"
+    }
+  ]
+}
