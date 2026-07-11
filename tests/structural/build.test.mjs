@@ -315,36 +315,29 @@ describe("per-page SEO payload", () => {
     expect(offenders).toEqual([]);
   });
 
-  it("labels the section breadcrumb per page type: 'Skills' on skills, 'Agents' on agents", () => {
+  it("gives skills and agents the same category-first section breadcrumb: Home › Skills › <category> › <name>", () => {
     const offenders = [];
-    // Skill pages point the section crumb at the /ai-artifacts library home.
-    for (const s of allSkills()) {
-      const html = readFileSync(pageFor(s), "utf8");
+    // Both page types point the section crumb at the /ai-artifacts library index
+    // (the list of categories), then link into their own category page — where
+    // the category's skills and agents are listed together — before the item
+    // name. The retired standalone SPA agents gallery (…/agents, …/agents/<slug>)
+    // must no longer be linked from anywhere.
+    const checkCategoryFirst = (html, id) => {
       if (!html.includes(`<a href="${BASE}/">Skills</a>`))
-        offenders.push(`${s.relPath}: expected 'Skills' breadcrumb`);
+        offenders.push(`${id}: expected 'Skills' breadcrumb linking to the library index`);
+      // The category crumb links to /ai-artifacts/<category>/ (its own listing).
+      if (!/<a href="https:\/\/finchcontext\.com\/ai-artifacts\/[a-z0-9-]+\/">/.test(html))
+        offenders.push(`${id}: expected a category-page breadcrumb link`);
+      // The retired SPA gallery form is finchcontext.com[/en-<region>]/agents…;
+      // the static agent page's own …/ai-artifacts/<cat>/agents/… path is fine.
+      if (/finchcontext\.com(\/en-[a-z-]+)?\/agents(\/|")/.test(html))
+        offenders.push(`${id}: must not link to the retired SPA agents gallery`);
+    };
+    for (const s of allSkills()) {
+      checkCategoryFirst(readFileSync(pageFor(s), "utf8"), s.relPath);
     }
-    // Must match slugify() in build.mjs (and the web app's agentShared.js).
-    const slugify = (t = "") =>
-      String(t).toLowerCase().trim().replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "");
-    // Agent pages read "Home › Agents › <agent name> › Details": the Agents
-    // crumb links into the app's agents page, the agent name links to the web
-    // app's in-app agent view (…/agents/<slug>), and the current crumb is
-    // "Details".
     for (const a of allAgents()) {
-      const html = readFileSync(join(out, a.htmlPath), "utf8");
-      if (!/<a href="https:\/\/finchcontext\.com(\/en-[a-z-]+)?\/agents">Agents<\/a>/.test(html))
-        offenders.push(`${a.htmlPath}: expected 'Agents' breadcrumb`);
-      if (html.includes(`<a href="${BASE}/">Skills</a>`))
-        offenders.push(`${a.htmlPath}: agent page should not carry the 'Skills' crumb`);
-      // The agent name links to the web app's agent page, not the static page…
-      const nameLink = new RegExp(
-        `<a href="https://finchcontext\\.com(/en-[a-z-]+)?/agents/${slugify(a.name)}">`
-      );
-      if (!nameLink.test(html))
-        offenders.push(`${a.htmlPath}: expected agent name to link to the web app agent page`);
-      // …and the current crumb is "Details".
-      if (!html.includes(`<span class="skill-breadcrumb__current">Details</span>`))
-        offenders.push(`${a.htmlPath}: expected a trailing 'Details' crumb`);
+      checkCategoryFirst(readFileSync(join(out, a.htmlPath), "utf8"), a.htmlPath);
     }
     expect(offenders).toEqual([]);
   });
