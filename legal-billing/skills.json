@@ -15,7 +15,7 @@
         "build"
       ],
       "region": "us",
-      "file": "legal-billing/build-legal-spend-analytics.md"
+      "file": "legal-billing/skills/build-legal-spend-analytics.md"
     },
     {
       "uuid": "95efe3e4-b708-4287-845c-5d1b275df06a",
@@ -31,7 +31,7 @@
         "build"
       ],
       "region": "us",
-      "file": "legal-billing/build-matter-budget.md"
+      "file": "legal-billing/skills/build-matter-budget.md"
     },
     {
       "uuid": "658ed181-dad7-4eaf-b3a7-d51f21e8447f",
@@ -47,7 +47,7 @@
         "build"
       ],
       "region": "us",
-      "file": "legal-billing/build-ocg-billing-exception-report.md"
+      "file": "legal-billing/skills/build-ocg-billing-exception-report.md"
     }
   ]
 }

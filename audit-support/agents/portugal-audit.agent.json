@@ -20,7 +20,7 @@
       "name": "Build a ROC Statutory-Audit PBC & Lead-Schedule Pack",
       "skillId": "05db0344-417b-45d7-9399-f25a1b4b1024",
       "region": "portugal",
-      "skillFile": "audit-support/build-roc-audit-pbc-pack.md",
+      "skillFile": "audit-support/skills/build-roc-audit-pbc-pack.md",
       "description": "Convert a trial balance and engagement scope for a Portuguese statutory audit (Certificação Legal das Contas by a ROC/SROC) into a combined PBC request list and lead-schedule pack (CSV + JSON) — document requests mapped to SNC/IFRS captions and assertions, with current/prior balances, movements and a materiality focus flag; ISA/OROC aligned with a worked example"
     },
     {
@@ -29,7 +29,7 @@
       "name": "Build the Monthly SAF-T (PT) Billing File (AT)",
       "skillId": "352f123d-b80e-4c50-b1a2-4444007eac7c",
       "region": "portugal",
-      "skillFile": "saf-t/build-saft-pt-billing.md",
+      "skillFile": "saf-t/skills/build-saft-pt-billing.md",
       "description": "Convert a month's issued invoices into the SAF-T (PT) billing AuditFile XML communicated to the Portuguese tax authority (AT) — Header (TaxAccountingBasis F), MasterFiles (customers, products, IVA tax table) and SalesInvoices with ATCUD, document hash, special-regime flags and per-rate totals; schema v1.04_01, with a worked example"
     },
     {
@@ -38,7 +38,7 @@
       "name": "Build the SAF-T (PT) File",
       "skillId": "bd4effc2-1fe6-4895-918e-8dfed38bf15c",
       "region": "portugal",
-      "skillFile": "saf-t/build-saft-pt.md",
+      "skillFile": "saf-t/skills/build-saft-pt.md",
       "description": "Convert invoicing and accounting data into the Portuguese SAF-T (PT) XML for the AT — Header, MasterFiles, GeneralLedgerEntries and SourceDocuments, ATCUD series codes, document hash chain, and taxonomy codes"
     },
     {

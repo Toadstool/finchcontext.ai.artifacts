@@ -15,7 +15,7 @@
         "build"
       ],
       "region": "greece",
-      "file": "mydata/build-mydata-expenses-classification.md"
+      "file": "mydata/skills/build-mydata-expenses-classification.md"
     },
     {
       "uuid": "c09c9867-34d9-4c91-9602-8d7957951fe6",
@@ -33,7 +33,7 @@
         "convert"
       ],
       "region": "greece",
-      "file": "mydata/build-mydata-invoice.md"
+      "file": "mydata/skills/build-mydata-invoice.md"
     }
   ]
 }

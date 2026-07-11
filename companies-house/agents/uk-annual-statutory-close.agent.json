@@ -20,7 +20,7 @@
       "name": "Build PAYE RTI Full Payment Submission (FPS) XML",
       "skillId": "ee08e425-6514-432b-95b3-4a33b80a8f62",
       "region": "uk",
-      "skillFile": "paye-rti/build-rti-fps-xml.md",
+      "skillFile": "paye-rti/skills/build-rti-fps-xml.md",
       "description": "Convert a payroll run into the HMRC PAYE Real Time Information Full Payment Submission (FPS) GovTalk XML (HMRC-PAYE-RTI-FPS) — envelope with IRmark and EmpRefs, per-employee pay/tax/NIC reported this period and year-to-date, NI category and LEL/PT/UEL bands, tax code basis, student-loan and statutory payments, starter/leaver handling, and a worked example sent on or before payday"
     },
     {
@@ -29,7 +29,7 @@
       "name": "Build PAYE RTI Employer Payment Summary (EPS XML)",
       "skillId": "238497ee-740e-4535-b36f-6be14193f0ba",
       "region": "uk",
-      "skillFile": "paye-rti/build-rti-eps-xml.md",
+      "skillFile": "paye-rti/skills/build-rti-eps-xml.md",
       "description": "Convert an employer's period-level adjustments into the Employer Payment Summary (EPS) — the GovTalk XML that reports amounts reducing the PAYE liability (statutory-pay recovery, CIS deductions suffered, apprenticeship levy) and signals nil payments — sent to HMRC alongside the per-payday FPS, with a worked example"
     },
     {
@@ -38,7 +38,7 @@
       "name": "Build P11D and P11D(b) Benefits Returns",
       "skillId": "e8d64bdd-0891-4b7a-b501-001f630f352b",
       "region": "uk",
-      "skillFile": "paye-rti/build-p11d-expenses-benefits.md",
+      "skillFile": "paye-rti/skills/build-p11d-expenses-benefits.md",
       "description": "Convert employee benefits data into HMRC P11D and P11D(b) submission XML — benefit cash equivalents (cars, fuel, loans, medical), Class 1A NIC, payrolling interaction, and the 6 July deadline"
     },
     {
@@ -47,7 +47,7 @@
       "name": "File Companies House Accounts (iXBRL)",
       "skillId": "eddb9483-f0ba-414c-b79b-fb29e1552efb",
       "region": "uk",
-      "skillFile": "companies-house/file-companies-house-ixbrl-accounts.md",
+      "skillFile": "companies-house/skills/file-companies-house-ixbrl-accounts.md",
       "description": "Assemble a company's statutory accounts into iXBRL for online filing to Companies House — tagged against the FRC taxonomy (FRS 105/102/full), CRN entity context, GBP facts, full vs filleted small/micro accounts, comparatives, reconciliation to signed accounts (and the CT600 package), filed by the deadline, with a worked example."
     },
     {
@@ -56,7 +56,7 @@
       "name": "Build Company Tax Return (CT600 + iXBRL Accounts)",
       "skillId": "7e2c5a90-4b16-4f8d-93a7-6c0e1d8b5f23",
       "region": "uk",
-      "skillFile": "corporation-tax/generate-ct600-and-ixbrl-accounts.md",
+      "skillFile": "corporation-tax/skills/generate-ct600-and-ixbrl-accounts.md",
       "description": "Convert statutory accounts and tax computations into the HMRC Company Tax Return package — the CT600 form plus iXBRL accounts (FRC taxonomy) and iXBRL computations (CT computational taxonomy) — covering PCTCT from accounting profit, capital allowances and losses, the main/small-profits rate and marginal relief across financial-year boundaries, R&D and supplementary pages, CT600↔computations↔accounts reconciliation, and a worked example"
     },
     {
@@ -65,7 +65,7 @@
       "name": "File Companies House Confirmation Statement (CS01)",
       "skillId": "88b1171f-263d-4a5a-9983-9bc99b478d83",
       "region": "uk",
-      "skillFile": "companies-house/file-companies-house-confirmation-statement.md",
+      "skillFile": "companies-house/skills/file-companies-house-confirmation-statement.md",
       "description": "Convert a company's registered details into the confirmation statement (CS01) — the annual check that the Companies House record is up to date (registered office, officers, shareholders, SIC codes, statement of capital, and People with Significant Control) — for online/structured submission, with a worked example"
     },
     {

@@ -30,7 +30,7 @@ Collect the source data for the United States Statutory & Securities Reporting c
 Convert a US insurer's statutory-basis financials into the NAIC Annual/Quarterly Statement dataset — Assets/Liabilities-Surplus/Statement of Income pages, Schedule T premium allocation, P&C vs Life vs Health blank, balance-sheet and surplus reconciliation, and a worked example
 
 
-[View skill details →](/ai-artifacts/insurance/build-naic-annual-statement.html)
+[View skill details →](/ai-artifacts/insurance/skills/build-naic-annual-statement.html)
 
 > **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
 
@@ -45,7 +45,7 @@ Convert a US insurer's statutory-basis financials into the NAIC Annual/Quarterly
 Convert policy or claim (FNOL) data into an ACORD P&C/Surety XML message — SignonRq envelope, ClaimsNotificationAddRq / PolicyAddRq patterns, parties and coverages, ACORD code lists, and a worked example
 
 
-[View skill details →](/ai-artifacts/insurance/build-acord-xml.html)
+[View skill details →](/ai-artifacts/insurance/skills/build-acord-xml.html)
 
 > **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
 
@@ -60,7 +60,7 @@ Convert policy or claim (FNOL) data into an ACORD P&C/Surety XML message — Sig
 Convert financial statements into SEC EDGAR Inline XBRL — facts (nonFraction/nonNumeric), contexts (period + entity CIK), units, dimensions (axis/member), scale/sign/decimals, custom-extension anchoring, calculation footing, and DEI cover data per the EDGAR Filer Manual and the current US-GAAP taxonomy, with a worked example
 
 
-[View skill details →](/ai-artifacts/sec/build-edgar-ixbrl.html)
+[View skill details →](/ai-artifacts/sec/skills/build-edgar-ixbrl.html)
 
 > **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
 
@@ -75,7 +75,7 @@ Convert financial statements into SEC EDGAR Inline XBRL — facts (nonFraction/n
 Convert an insider transaction into EDGAR ownership XML for Forms 3/4/5 — transaction codes, 10b5-1 footnotes and a recomputed post-transaction balance — inside the 2-business-day clock
 
 
-[View skill details →](/ai-artifacts/sec/build-section16-forms-345-xml.html)
+[View skill details →](/ai-artifacts/sec/skills/build-section16-forms-345-xml.html)
 
 > **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
 
@@ -90,7 +90,7 @@ Convert an insider transaction into EDGAR ownership XML for Forms 3/4/5 — tran
 Convert quarter-end institutional holdings into the EDGAR 13F information table XML — aggregated entries, recomputed whole-dollar values and voting-authority splits that sum to shares
 
 
-[View skill details →](/ai-artifacts/sec/build-13f-information-table-xml.html)
+[View skill details →](/ai-artifacts/sec/skills/build-13f-information-table-xml.html)
 
 > **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
 
@@ -105,7 +105,7 @@ Convert quarter-end institutional holdings into the EDGAR 13F information table 
 Convert an exempt-offering term sheet into EDGAR Form D XML — issuer, exemption items, related persons and amounts where remaining = total minus sold — due 15 days after first sale
 
 
-[View skill details →](/ai-artifacts/sec/build-form-d-xml.html)
+[View skill details →](/ai-artifacts/sec/skills/build-form-d-xml.html)
 
 > **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
 
@@ -120,7 +120,7 @@ Convert an exempt-offering term sheet into EDGAR Form D XML — issuer, exemptio
 Convert a filed 10-K, 10-Q or 8-K into an item-keyed brief — per-Item summaries, headline financials recomputed with arithmetic shown, risk-factor and MD&A deltas vs the prior filing, and 8-K trigger-item mapping
 
 
-[View skill details →](/ai-artifacts/sec/build-sec-filing-brief.html)
+[View skill details →](/ai-artifacts/sec/skills/build-sec-filing-brief.html)
 
 > **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
 

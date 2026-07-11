@@ -19,7 +19,7 @@
         "convert"
       ],
       "region": "universal",
-      "file": "audit-support/build-audit-lead-schedule.md"
+      "file": "audit-support/skills/build-audit-lead-schedule.md"
     },
     {
       "uuid": "c3c66440-5021-45b2-8e51-1cb13e7ff4ef",
@@ -39,7 +39,7 @@
         "convert"
       ],
       "region": "universal",
-      "file": "audit-support/build-audit-sampling-plan.md"
+      "file": "audit-support/skills/build-audit-sampling-plan.md"
     },
     {
       "uuid": "3bcf89d1-d251-4328-8b77-09052da66284",
@@ -59,7 +59,7 @@
         "convert"
       ],
       "region": "universal",
-      "file": "audit-support/build-external-confirmation-request.md"
+      "file": "audit-support/skills/build-external-confirmation-request.md"
     },
     {
       "uuid": "ad688229-319a-4a6c-9ec0-3ed17aa30968",
@@ -79,7 +79,7 @@
         "convert"
       ],
       "region": "us",
-      "file": "audit-support/build-journal-entry-testing-plan.md"
+      "file": "audit-support/skills/build-journal-entry-testing-plan.md"
     },
     {
       "uuid": "752c576b-d4b2-4acf-aed2-22191af9b95e",
@@ -99,7 +99,7 @@
         "convert"
       ],
       "region": "universal",
-      "file": "audit-support/build-pbc-request-list.md"
+      "file": "audit-support/skills/build-pbc-request-list.md"
     },
     {
       "uuid": "05db0344-417b-45d7-9399-f25a1b4b1024",
@@ -120,7 +120,7 @@
         "convert"
       ],
       "region": "portugal",
-      "file": "audit-support/build-roc-audit-pbc-pack.md"
+      "file": "audit-support/skills/build-roc-audit-pbc-pack.md"
     },
     {
       "uuid": "1a52d0ec-253e-421c-a07a-0def760fe002",
@@ -136,7 +136,7 @@
         "build"
       ],
       "region": "us",
-      "file": "audit-support/build-sf-sac-single-audit.md"
+      "file": "audit-support/skills/build-sf-sac-single-audit.md"
     },
     {
       "uuid": "d19563d5-bdd0-4613-9fea-38bcbb014c3a",
@@ -156,7 +156,7 @@
         "convert"
       ],
       "region": "us",
-      "file": "audit-support/build-sox-icfr-control-matrix.md"
+      "file": "audit-support/skills/build-sox-icfr-control-matrix.md"
     }
   ]
 }

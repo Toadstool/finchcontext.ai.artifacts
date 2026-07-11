@@ -19,7 +19,7 @@
         "dohlizena osoba"
       ],
       "region": "czech",
-      "file": "regulatory/build-cnb-sdat-report.md"
+      "file": "regulatory/skills/build-cnb-sdat-report.md"
     },
     {
       "uuid": "f5280915-9105-4a7b-9839-0b767b81eddf",
@@ -37,7 +37,7 @@
         "convert"
       ],
       "region": "european-union",
-      "file": "regulatory/build-corep-finrep-xbrl.md"
+      "file": "regulatory/skills/build-corep-finrep-xbrl.md"
     },
     {
       "uuid": "048e4a7a-8f48-49c4-8ba2-b449fc21602f",
@@ -53,7 +53,7 @@
         "build"
       ],
       "region": "european-union",
-      "file": "regulatory/build-dora-register-of-information.md"
+      "file": "regulatory/skills/build-dora-register-of-information.md"
     },
     {
       "uuid": "ed267d94-44a5-43fa-a32f-03c5570a55e3",
@@ -70,7 +70,7 @@
         "convert"
       ],
       "region": "european-union",
-      "file": "regulatory/build-emir-refit-report.md"
+      "file": "regulatory/skills/build-emir-refit-report.md"
     },
     {
       "uuid": "65faa982-c3c2-4734-9783-e3bfa3bf6c62",
@@ -87,7 +87,7 @@
         "convert"
       ],
       "region": "us",
-      "file": "regulatory/build-ffiec-call-report.md"
+      "file": "regulatory/skills/build-ffiec-call-report.md"
     },
     {
       "uuid": "9394e650-2b3e-4df8-b5f6-a1d8ad14508a",
@@ -104,7 +104,7 @@
         "convert"
       ],
       "region": "european-union",
-      "file": "regulatory/build-mifir-transaction-report.md"
+      "file": "regulatory/skills/build-mifir-transaction-report.md"
     },
     {
       "uuid": "c4332ff7-86d6-4be9-844d-525b64aeca7d",
@@ -123,7 +123,7 @@
         "xml"
       ],
       "region": "hungary",
-      "file": "regulatory/build-mnb-supervisory-report.md"
+      "file": "regulatory/skills/build-mnb-supervisory-report.md"
     },
     {
       "uuid": "b61d9878-8827-460e-a1c6-8135c4ecc737",
@@ -144,7 +144,7 @@
         "convert"
       ],
       "region": "slovakia",
-      "file": "regulatory/build-nbs-iscp-report.md"
+      "file": "regulatory/skills/build-nbs-iscp-report.md"
     },
     {
       "uuid": "3a992a5a-d22c-4686-b248-01c73b5750ce",
@@ -165,7 +165,7 @@
         "lei"
       ],
       "region": "france",
-      "file": "regulatory/generate-acpr-ruba-xbrl.md"
+      "file": "regulatory/skills/generate-acpr-ruba-xbrl.md"
     },
     {
       "uuid": "62663b10-256f-4bdd-a2cc-86b0a944a1fd",
@@ -185,7 +185,7 @@
         "generate"
       ],
       "region": "uk",
-      "file": "regulatory/generate-fca-regdata-xbrl.md"
+      "file": "regulatory/skills/generate-fca-regdata-xbrl.md"
     }
   ]
 }

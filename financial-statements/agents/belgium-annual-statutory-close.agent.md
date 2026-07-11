@@ -30,7 +30,7 @@ Collect the source data for the Belgium Annual Statutory Close cycle (PDFs, CSVs
 Convert quarterly payroll into the ONSS/RSZ DmfA XML — worker lines with remuneration and working-time codes, recomputed contributions and reductions, totals matching the ONSS invoice
 
 
-[View skill details →](/ai-artifacts/social-security/build-dmfa-declaration.html)
+[View skill details →](/ai-artifacts/social-security/skills/build-dmfa-declaration.html)
 
 > **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
 
@@ -45,7 +45,7 @@ Convert quarterly payroll into the ONSS/RSZ DmfA XML — worker lines with remun
 Convert annual pay and fee data into the Belcotax-on-Web XML — 281.10 wage fiches reconciled to DmfA and précompte, 281.50 fee fiches per beneficiary with control totals
 
 
-[View skill details →](/ai-artifacts/payroll/build-belcotax-281-xml.html)
+[View skill details →](/ai-artifacts/payroll/skills/build-belcotax-281-xml.html)
 
 > **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
 
@@ -60,7 +60,7 @@ Convert annual pay and fee data into the Belcotax-on-Web XML — 281.10 wage fic
 Convert a trial balance into the NBB Central Balance Sheet Office annual accounts XBRL — rubriek mapping, balance and result controls, social balance tied to payroll
 
 
-[View skill details →](/ai-artifacts/financial-statements/build-nbb-cbso-annual-accounts.html)
+[View skill details →](/ai-artifacts/financial-statements/skills/build-nbb-cbso-annual-accounts.html)
 
 > **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
 

@@ -15,7 +15,7 @@
         "build"
       ],
       "region": "taiwan",
-      "file": "vat/build-401-business-tax.md"
+      "file": "vat/skills/build-401-business-tax.md"
     },
     {
       "uuid": "09c29ec5-99b2-4d37-9936-0f17e39ed1b2",
@@ -34,7 +34,7 @@
         "convert"
       ],
       "region": "netherlands",
-      "file": "vat/build-btw-aangifte.md"
+      "file": "vat/skills/build-btw-aangifte.md"
     },
     {
       "uuid": "2283b2c8-f10e-4a1d-97b7-50edd87a7e79",
@@ -56,7 +56,7 @@
         "convert"
       ],
       "region": "belgium",
-      "file": "vat/build-client-listing-xml.md"
+      "file": "vat/skills/build-client-listing-xml.md"
     },
     {
       "uuid": "61a76704-d262-44ef-a1bc-7bd45c5a19a2",
@@ -76,7 +76,7 @@
         "convert"
       ],
       "region": "romania",
-      "file": "vat/build-d300-vat-return.md"
+      "file": "vat/skills/build-d300-vat-return.md"
     },
     {
       "uuid": "453e5aed-2880-4c21-a49e-e85db350cfd4",
@@ -96,7 +96,7 @@
         "convert"
       ],
       "region": "mexico",
-      "file": "vat/build-diot-batch.md"
+      "file": "vat/skills/build-diot-batch.md"
     },
     {
       "uuid": "6a2d4e8c-1b39-4f7a-9d05-3e8c7b2a1f64",
@@ -116,7 +116,7 @@
         "odpocet"
       ],
       "region": "czech",
-      "file": "vat/build-dphdp3-xml.md"
+      "file": "vat/skills/build-dphdp3-xml.md"
     },
     {
       "uuid": "f62684c6-138f-4f11-90b7-19db07655a60",
@@ -136,7 +136,7 @@
         "dic"
       ],
       "region": "czech",
-      "file": "vat/build-dphkh1-xml.md"
+      "file": "vat/skills/build-dphkh1-xml.md"
     },
     {
       "uuid": "b8f0c3a6-5d12-4e9b-8a47-2c6f1e0d9b35",
@@ -156,7 +156,7 @@
         "kvdph"
       ],
       "region": "slovakia",
-      "file": "vat/build-dphv-xml.md"
+      "file": "vat/skills/build-dphv-xml.md"
     },
     {
       "uuid": "f1a47382-2e5a-47d2-9de0-d91957f56df4",
@@ -175,7 +175,7 @@
         "build"
       ],
       "region": "uk",
-      "file": "vat/build-ec-sales-list-vat101-ni.md"
+      "file": "vat/skills/build-ec-sales-list-vat101-ni.md"
     },
     {
       "uuid": "227ec165-6f84-4894-a8e5-99d54d4f4b4d",
@@ -196,7 +196,7 @@
         "vat"
       ],
       "region": "france",
-      "file": "vat/build-ertva-recapitulative.md"
+      "file": "vat/skills/build-ertva-recapitulative.md"
     },
     {
       "uuid": "cd3805a4-dc02-4fa6-a10b-03aa5786d804",
@@ -215,7 +215,7 @@
         "build"
       ],
       "region": "korea",
-      "file": "vat/build-hometax-vat-return.md"
+      "file": "vat/skills/build-hometax-vat-return.md"
     },
     {
       "uuid": "687e3acb-e11f-442f-a563-873490f5f449",
@@ -231,7 +231,7 @@
         "build"
       ],
       "region": "netherlands",
-      "file": "vat/build-icp-opgaaf.md"
+      "file": "vat/skills/build-icp-opgaaf.md"
     },
     {
       "uuid": "33f4e4f5-9064-47cd-aae7-94525d934c08",
@@ -250,7 +250,7 @@
         "build"
       ],
       "region": "italy",
-      "file": "vat/build-intrastat-elenchi.md"
+      "file": "vat/skills/build-intrastat-elenchi.md"
     },
     {
       "uuid": "05cc5e06-149b-4b7d-be68-6b63a4f85b4e",
@@ -270,7 +270,7 @@
         "convert"
       ],
       "region": "turkey",
-      "file": "vat/build-kdv-beyannamesi.md"
+      "file": "vat/skills/build-kdv-beyannamesi.md"
     },
     {
       "uuid": "6f1d9d37-ff78-4a29-aa41-2ac73a50fc78",
@@ -289,7 +289,7 @@
         "dan"
       ],
       "region": "slovakia",
-      "file": "vat/build-kvdph-xml.md"
+      "file": "vat/skills/build-kvdph-xml.md"
     },
     {
       "uuid": "57b97b74-9928-4f13-82a8-e98750179539",
@@ -306,7 +306,7 @@
         "build"
       ],
       "region": "argentina",
-      "file": "vat/build-libro-iva-digital.md"
+      "file": "vat/skills/build-libro-iva-digital.md"
     },
     {
       "uuid": "a10ea8b4-2220-4500-964c-819c49e05cac",
@@ -326,7 +326,7 @@
         "build"
       ],
       "region": "italy",
-      "file": "vat/build-lipe-comunicazione-liquidazioni-iva-xml.md"
+      "file": "vat/skills/build-lipe-comunicazione-liquidazioni-iva-xml.md"
     },
     {
       "uuid": "2e17e516-0371-43f2-a648-6e5c179a1f68",
@@ -346,7 +346,7 @@
         "convert"
       ],
       "region": "spain",
-      "file": "vat/build-modelo-303.md"
+      "file": "vat/skills/build-modelo-303.md"
     },
     {
       "uuid": "73e4b727-9055-46da-9919-4ceea0a835bf",
@@ -366,7 +366,7 @@
         "convert"
       ],
       "region": "spain",
-      "file": "vat/build-modelo-349.md"
+      "file": "vat/skills/build-modelo-349.md"
     },
     {
       "uuid": "e3030e4f-09cd-4fe8-8c44-f52644565cfb",
@@ -385,7 +385,7 @@
         "convert"
       ],
       "region": "sweden",
-      "file": "vat/build-momsdeklaration.md"
+      "file": "vat/skills/build-momsdeklaration.md"
     },
     {
       "uuid": "35fd9e4e-0a10-47e9-8852-6577a4c015c7",
@@ -404,7 +404,7 @@
         "convert"
       ],
       "region": "norway",
-      "file": "vat/build-mva-melding.md"
+      "file": "vat/skills/build-mva-melding.md"
     },
     {
       "uuid": "abd7f12f-9077-446a-a1ce-4b1c9b56eeb2",
@@ -423,7 +423,7 @@
         "convert"
       ],
       "region": "switzerland",
-      "file": "vat/build-mwst-abrechnung.md"
+      "file": "vat/skills/build-mwst-abrechnung.md"
     },
     {
       "uuid": "e88067a1-bab2-4ae7-98c4-d226956350e8",
@@ -443,7 +443,7 @@
         "online szamla"
       ],
       "region": "hungary",
-      "file": "vat/build-nav-2565a-xml.md"
+      "file": "vat/skills/build-nav-2565a-xml.md"
     },
     {
       "uuid": "608c5ab5-82bd-40d5-8f8e-97d4896fe15d",
@@ -465,7 +465,7 @@
         "convert"
       ],
       "region": "hungary",
-      "file": "vat/build-nav-2565m-xml.md"
+      "file": "vat/skills/build-nav-2565m-xml.md"
     },
     {
       "uuid": "0bfcc20b-2b9e-4567-9822-ee333e61f2f1",
@@ -486,7 +486,7 @@
         "xml"
       ],
       "region": "hungary",
-      "file": "vat/build-nav-a60-recap-xml.md"
+      "file": "vat/skills/build-nav-a60-recap-xml.md"
     },
     {
       "uuid": "cabcb800-5b49-45dc-8506-3375e0df190d",
@@ -507,7 +507,7 @@
         "vat"
       ],
       "region": "hungary",
-      "file": "vat/build-nav-eafa-m2m-xml.md"
+      "file": "vat/skills/build-nav-eafa-m2m-xml.md"
     },
     {
       "uuid": "62580e00-8da3-47a7-8a7e-cd6d75d8e5df",
@@ -522,7 +522,7 @@
         "build"
       ],
       "region": "sweden",
-      "file": "vat/build-periodisk-sammanstallning.md"
+      "file": "vat/skills/build-periodisk-sammanstallning.md"
     },
     {
       "uuid": "271bfa1e-11bc-44ec-bffc-2ba69bc177d2",
@@ -541,7 +541,7 @@
         "convert"
       ],
       "region": "thailand",
-      "file": "vat/build-pp30-return.md"
+      "file": "vat/skills/build-pp30-return.md"
     },
     {
       "uuid": "af51a1a7-92b1-4ae8-996f-751c7a658819",
@@ -556,7 +556,7 @@
         "build"
       ],
       "region": "ireland",
-      "file": "vat/build-rtd-return.md"
+      "file": "vat/skills/build-rtd-return.md"
     },
     {
       "uuid": "75c81341-26ad-4fe3-a082-08ecc1f4b73b",
@@ -577,7 +577,7 @@
         "convert"
       ],
       "region": "spain",
-      "file": "vat/build-sii-facturas-emitidas-xml.md"
+      "file": "vat/skills/build-sii-facturas-emitidas-xml.md"
     },
     {
       "uuid": "9c6b7127-f8aa-4f8a-8c1b-24614756478e",
@@ -598,7 +598,7 @@
         "convert"
       ],
       "region": "spain",
-      "file": "vat/build-sii-facturas-recibidas-xml.md"
+      "file": "vat/skills/build-sii-facturas-recibidas-xml.md"
     },
     {
       "uuid": "d92f7241-a898-45e1-aba1-5120639d36bf",
@@ -619,7 +619,7 @@
         "xml"
       ],
       "region": "czech",
-      "file": "vat/build-souhrnne-hlaseni-xml.md"
+      "file": "vat/skills/build-souhrnne-hlaseni-xml.md"
     },
     {
       "uuid": "b3689f11-136b-43e5-a841-8b7647436894",
@@ -637,7 +637,7 @@
         "build"
       ],
       "region": "indonesia",
-      "file": "vat/build-spt-masa-ppn.md"
+      "file": "vat/skills/build-spt-masa-ppn.md"
     },
     {
       "uuid": "f119ed65-65ac-4e27-910a-4303620acb7c",
@@ -653,7 +653,7 @@
         "build"
       ],
       "region": "malaysia",
-      "file": "vat/build-sst02-return.md"
+      "file": "vat/skills/build-sst02-return.md"
     },
     {
       "uuid": "2755d0c5-7c80-46a0-abb2-b1af7306bf23",
@@ -674,7 +674,7 @@
         "vat"
       ],
       "region": "slovakia",
-      "file": "vat/build-svdph-xml.md"
+      "file": "vat/skills/build-svdph-xml.md"
     },
     {
       "uuid": "4e804a14-df6f-4d33-bf3a-588cb59dfabb",
@@ -690,7 +690,7 @@
         "build"
       ],
       "region": "switzerland",
-      "file": "vat/build-vat-annual-reconciliation.md"
+      "file": "vat/skills/build-vat-annual-reconciliation.md"
     },
     {
       "uuid": "2fa1ec63-4f18-4a5f-b0a2-88ac79b3bcdf",
@@ -707,7 +707,7 @@
         "build"
       ],
       "region": "china",
-      "file": "vat/build-vat-filing-data.md"
+      "file": "vat/skills/build-vat-filing-data.md"
     },
     {
       "uuid": "2546db39-230f-486b-bb43-2dcd0d9bb767",
@@ -723,7 +723,7 @@
         "build"
       ],
       "region": "european-union",
-      "file": "vat/build-vat-ioss-return-xml.md"
+      "file": "vat/skills/build-vat-ioss-return-xml.md"
     },
     {
       "uuid": "190421f3-5c26-4fda-8e45-539e144ae2de",
@@ -742,7 +742,7 @@
         "build"
       ],
       "region": "european-union",
-      "file": "vat/build-vat-oss-union-return-xml.md"
+      "file": "vat/skills/build-vat-oss-union-return-xml.md"
     },
     {
       "uuid": "13cd9fcc-45c7-4744-b61d-8f4c1c5eafd6",
@@ -758,7 +758,7 @@
         "build"
       ],
       "region": "greece",
-      "file": "vat/build-vat-return-f2.md"
+      "file": "vat/skills/build-vat-return-f2.md"
     },
     {
       "uuid": "feab7ce1-fdf9-4ec7-9f03-d8007048e1dd",
@@ -777,7 +777,7 @@
         "convert"
       ],
       "region": "israel",
-      "file": "vat/build-vat-return-pcn874.md"
+      "file": "vat/skills/build-vat-return-pcn874.md"
     },
     {
       "uuid": "0e9c1b84-2f57-4a6d-b3e8-7c4a0d9f6512",
@@ -797,7 +797,7 @@
         "e-deklaracje"
       ],
       "region": "poland",
-      "file": "vat/build-vat-ue-xml.md"
+      "file": "vat/skills/build-vat-ue-xml.md"
     },
     {
       "uuid": "64d097f9-c53d-465f-9551-63b6df941c07",
@@ -813,7 +813,7 @@
         "build"
       ],
       "region": "south-africa",
-      "file": "vat/build-vat201-efiling.md"
+      "file": "vat/skills/build-vat201-efiling.md"
     },
     {
       "uuid": "87512afa-a04a-4664-90cb-acba2ce56ec0",
@@ -832,7 +832,7 @@
         "convert"
       ],
       "region": "ireland",
-      "file": "vat/build-vat3-return.md"
+      "file": "vat/skills/build-vat3-return.md"
     },
     {
       "uuid": "7d7d7a3f-69d5-4b5d-8cb2-60cbdde798eb",
@@ -848,7 +848,7 @@
         "build"
       ],
       "region": "ireland",
-      "file": "vat/build-vies-statement.md"
+      "file": "vat/skills/build-vies-statement.md"
     },
     {
       "uuid": "355c6499-8879-4578-b24a-4b5ed909d654",
@@ -868,7 +868,7 @@
         "tax"
       ],
       "region": "saudi-arabia",
-      "file": "vat/build-zatca-vat-return.md"
+      "file": "vat/skills/build-zatca-vat-return.md"
     },
     {
       "uuid": "02fa7c68-1526-4ebf-b94f-cdf75745da55",
@@ -890,7 +890,7 @@
         "convert"
       ],
       "region": "belgium",
-      "file": "vat/file-intervat-vat-return.md"
+      "file": "vat/skills/file-intervat-vat-return.md"
     },
     {
       "uuid": "2b5e8c17-9a40-4d3f-86b2-1c7e0f4a9d68",
@@ -910,7 +910,7 @@
         "الامارات"
       ],
       "region": "uae",
-      "file": "vat/file-vat-return-emaratax.md"
+      "file": "vat/skills/file-vat-return-emaratax.md"
     },
     {
       "uuid": "1f6b8d04-3e97-4a2c-8b59-0d7f3e6c1a48",
@@ -930,7 +930,7 @@
         "credit de tva"
       ],
       "region": "france",
-      "file": "vat/generate-ca3-edi-tva.md"
+      "file": "vat/skills/generate-ca3-edi-tva.md"
     },
     {
       "uuid": "f5504cf6-5707-4543-a95b-49634ee22f49",
@@ -951,7 +951,7 @@
         "finanzamt"
       ],
       "region": "germany",
-      "file": "vat/generate-umsatzsteuer-jahreserklaerung-xml.md"
+      "file": "vat/skills/generate-umsatzsteuer-jahreserklaerung-xml.md"
     },
     {
       "uuid": "9b97349e-db70-4d6a-bc94-9297686b4438",
@@ -971,7 +971,7 @@
         "finanzamt"
       ],
       "region": "germany",
-      "file": "vat/generate-umsatzsteuervoranmeldung-xml.md"
+      "file": "vat/skills/generate-umsatzsteuervoranmeldung-xml.md"
     },
     {
       "uuid": "9c4e1f73-8a25-4d6b-b1f0-5e2a7c9d4083",
@@ -991,7 +991,7 @@
         "convert"
       ],
       "region": "germany",
-      "file": "vat/generate-zusammenfassende-meldung-xml.md"
+      "file": "vat/skills/generate-zusammenfassende-meldung-xml.md"
     }
   ]
 }

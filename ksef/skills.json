@@ -19,7 +19,7 @@
         "krajowy system e-faktur"
       ],
       "region": "poland",
-      "file": "ksef/generate-ksef-fa2-xml.md"
+      "file": "ksef/skills/generate-ksef-fa2-xml.md"
     },
     {
       "uuid": "42f35042-840c-4ee9-90e7-53fd2f4a7702",
@@ -36,7 +36,7 @@
         "convert"
       ],
       "region": "poland",
-      "file": "ksef/generate-ksef-fa3-xml.md"
+      "file": "ksef/skills/generate-ksef-fa3-xml.md"
     }
   ]
 }

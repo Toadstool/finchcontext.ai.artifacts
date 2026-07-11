@@ -20,7 +20,7 @@
       "name": "Build a Positive Pay Check-Issue File",
       "skillId": "49d6e9b0-bc5c-4440-8a2f-976dce28cffd",
       "region": "us",
-      "skillFile": "banking/build-positive-pay-issue-file.md",
+      "skillFile": "banking/skills/build-positive-pay-issue-file.md",
       "description": "Convert a check run into the bank positive-pay issue file — issued/void/stop records with zero-padded numbers and recomputed control totals — plus bank-variant layout mapping"
     },
     {
@@ -29,7 +29,7 @@
       "name": "Parse a BAI2 Bank Balance/Transaction Report",
       "skillId": "4944854b-acd6-437c-9446-a93c248119c2",
       "region": "us",
-      "skillFile": "banking/parse-bai2-statement.md",
+      "skillFile": "banking/skills/parse-bai2-statement.md",
       "description": "Convert a raw BAI2 cash-management file into a reconciled statement dataset — balances, decoded type codes and transaction detail — with every 49/98/99 control total recomputed"
     },
     {
@@ -38,7 +38,7 @@
       "name": "Build a Fedwire ISO 20022 Funds Transfer (pacs.008)",
       "skillId": "cd1d6109-9645-4b09-908a-eebef609ac02",
       "region": "us",
-      "skillFile": "payments/build-fedwire-pacs008.md",
+      "skillFile": "payments/skills/build-fedwire-pacs008.md",
       "description": "Convert a wire instruction into a Fedwire pacs.008 customer credit transfer XML — USABA clearing members, UETR and remittance that sums to the settlement amount"
     },
     {
@@ -47,7 +47,7 @@
       "name": "Build a NACHA ACH Payment File",
       "skillId": "98972a22-d6f2-4681-9f71-599bf0e4ae04",
       "region": "us",
-      "skillFile": "payments/build-nacha-ach-file.md",
+      "skillFile": "payments/skills/build-nacha-ach-file.md",
       "description": "Convert a payment batch into a NACHA-formatted ACH file — 94-character fixed records (1/5/6/7/8/9), PPD/CCD/WEB SEC codes, routing-number check digit, batch/file control totals, and balanced vs unbalanced files"
     },
     {

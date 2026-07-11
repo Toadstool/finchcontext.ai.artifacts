@@ -20,7 +20,7 @@
       "name": "Build the SPED ECD (Escrituração Contábil Digital)",
       "skillId": "91c27c54-66ef-475c-8e44-e52ad6188ac0",
       "region": "brazil",
-      "skillFile": "accounting/build-sped-ecd.md",
+      "skillFile": "accounting/skills/build-sped-ecd.md",
       "description": "Convert the chart of accounts, balances and journal into the SPED ECD pipe-delimited file (blocks 0, I, J, 9) — entries balanced, balances rolled forward, statements tied out for the PVA"
     },
     {
@@ -29,7 +29,7 @@
       "name": "Build DCTFWeb Declaration (eSocial + EFD-Reinf → DARF)",
       "skillId": "96394665-07f0-4ead-a08a-fde3c52ab43e",
       "region": "brazil",
-      "skillFile": "tax/build-dctfweb.md",
+      "skillFile": "tax/skills/build-dctfweb.md",
       "description": "Convert débitos consolidated from eSocial (S-1299) and EFD-Reinf (R-2099 / R-4099) — reconciled with créditos, compensações and suspensões — into the DCTFWeb declaration for the período and generate the DARF for payment, processed via e-CAC / Portal DCTFWeb (SERPRO)"
     },
     {
@@ -38,7 +38,7 @@
       "name": "Build the SPED ECF (IRPJ/CSLL Annual Return)",
       "skillId": "cd4efbf1-740c-481f-a3ed-98698ccf8437",
       "region": "brazil",
-      "skillFile": "tax/build-sped-ecf.md",
+      "skillFile": "tax/skills/build-sped-ecf.md",
       "description": "Convert the ECD accounting result and e-Lalur adjustments into the SPED ECF file — lucro real chain, 30% loss trava, IRPJ/CSLL recomputed and reconciled to DARF estimates"
     },
     {

@@ -14,7 +14,7 @@
         "build"
       ],
       "region": "ireland",
-      "file": "corporate-tax/build-ct1-return.md"
+      "file": "corporate-tax/skills/build-ct1-return.md"
     },
     {
       "uuid": "b15ca843-d4a8-4989-9d1d-ea7491912a92",
@@ -34,7 +34,7 @@
         "ico"
       ],
       "region": "czech",
-      "file": "corporate-tax/build-dppdp-xml.md"
+      "file": "corporate-tax/skills/build-dppdp-xml.md"
     },
     {
       "uuid": "36d98405-8562-459d-9d42-1682071e0d37",
@@ -54,7 +54,7 @@
         "dan"
       ],
       "region": "slovakia",
-      "file": "corporate-tax/build-dppo-xml.md"
+      "file": "corporate-tax/skills/build-dppo-xml.md"
     },
     {
       "uuid": "f800ea2d-8894-4824-bbfd-16b50a852b2c",
@@ -69,7 +69,7 @@
         "build"
       ],
       "region": "singapore",
-      "file": "corporate-tax/build-form-c-s.md"
+      "file": "corporate-tax/skills/build-form-c-s.md"
     },
     {
       "uuid": "e944e230-5987-44b3-8ded-39a025ec1760",
@@ -87,7 +87,7 @@
         "convert"
       ],
       "region": "spain",
-      "file": "corporate-tax/build-modelo-200.md"
+      "file": "corporate-tax/skills/build-modelo-200.md"
     },
     {
       "uuid": "ca952220-0fba-4dab-a91e-aa9a259fd871",
@@ -102,7 +102,7 @@
         "build"
       ],
       "region": "netherlands",
-      "file": "corporate-tax/build-vpb-return.md"
+      "file": "corporate-tax/skills/build-vpb-return.md"
     },
     {
       "uuid": "742fb4d2-9795-4d3d-acd1-b64f0f1f6128",
@@ -122,7 +122,7 @@
         "convert"
       ],
       "region": "uae",
-      "file": "corporate-tax/file-corporate-tax-emaratax.md"
+      "file": "corporate-tax/skills/file-corporate-tax-emaratax.md"
     }
   ]
 }

@@ -30,7 +30,7 @@ Collect the source data for the Belgium Indirect Tax & E-Invoicing cycle (PDFs, 
 Convert invoice data into a Peppol BIS Billing 3.0 (EN 16931) UBL Invoice for Belgium's mandatory 2026 B2B regime — CBE/KBO 0208 endpoint, BE VAT category codes, +++/+++ structured communication, Hermes fallback
 
 
-[View skill details →](/ai-artifacts/einvoicing/build-peppol-be-invoice.html)
+[View skill details →](/ai-artifacts/einvoicing/skills/build-peppol-be-invoice.html)
 
 > **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
 
@@ -45,7 +45,7 @@ Convert invoice data into a Peppol BIS Billing 3.0 (EN 16931) UBL Invoice for Be
 Convert customer revenue data into the Belgian annual VAT client-listing XML for Intervat (ClientListingConsignment) — declarant header, one Client per VAT-registered customer over EUR 250 turnover with turnover and VAT, plus nil and replacement listings, due 31 March
 
 
-[View skill details →](/ai-artifacts/vat/build-client-listing-xml.html)
+[View skill details →](/ai-artifacts/vat/skills/build-client-listing-xml.html)
 
 > **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
 
@@ -60,7 +60,7 @@ Convert customer revenue data into the Belgian annual VAT client-listing XML for
 Convert a VAT ledger into the Belgian periodic VAT-return XML for Intervat (FOD Financien / SPF Finances) — declarant, monthly/quarterly period, and each total mapped to its official grid (00-03, 44-49, 54-59, 81-91) with the payable grid 71 / refundable grid 72 balance
 
 
-[View skill details →](/ai-artifacts/vat/file-intervat-vat-return.html)
+[View skill details →](/ai-artifacts/vat/skills/file-intervat-vat-return.html)
 
 > **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
 

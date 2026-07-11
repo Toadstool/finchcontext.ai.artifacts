@@ -21,7 +21,7 @@
         "build"
       ],
       "region": "slovakia",
-      "file": "health-insurance/build-zp-oznamenie-xml.md"
+      "file": "health-insurance/skills/build-zp-oznamenie-xml.md"
     },
     {
       "uuid": "ad5db7f2-430d-4d4f-830f-845c0770356d",
@@ -42,7 +42,7 @@
         "build"
       ],
       "region": "slovakia",
-      "file": "health-insurance/build-zp-vpp-vszp-xml.md"
+      "file": "health-insurance/skills/build-zp-vpp-vszp-xml.md"
     }
   ]
 }

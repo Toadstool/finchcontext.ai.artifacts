@@ -20,7 +20,7 @@
       "name": "Summarize a Deposition Transcript (Page:Line-Cited)",
       "skillId": "f2a291af-9cd9-4d81-94f6-1c3c5f41f537",
       "region": "us",
-      "skillFile": "legal-disputes/summarize-deposition-transcript.md",
+      "skillFile": "legal-disputes/skills/summarize-deposition-transcript.md",
       "description": "Convert a US deposition transcript into the standard litigation-support summary — topical entries with page:line cites, a candidate-admissions and contradictions index, exhibit index, and objection log"
     },
     {
@@ -29,7 +29,7 @@
       "name": "Summarize a Court Filing or Opinion (US)",
       "skillId": "c42b92bd-05d7-43c2-9c58-70d4747e2cae",
       "region": "us",
-      "skillFile": "legal-disputes/summarize-court-filing.md",
+      "skillFile": "legal-disputes/skills/summarize-court-filing.md",
       "description": "Convert a US court filing or opinion into a structured summary — caption, posture, claims/holdings with pinpoint cites, relief, and a deadline register computed only from counsel-confirmed rule inputs"
     },
     {
@@ -38,7 +38,7 @@
       "name": "Build an Investigation Chronology / Timeline",
       "skillId": "1a0c3753-1c99-4cd3-93cc-27a90835ca82",
       "region": "us",
-      "skillFile": "legal-disputes/build-investigation-chronology.md",
+      "skillFile": "legal-disputes/skills/build-investigation-chronology.md",
       "description": "Convert reviewed facts and documents into a sourced investigation chronology — date, event, actors, Bates/source citation, issue tag, hot-doc and conflict flags, and a worked example"
     },
     {

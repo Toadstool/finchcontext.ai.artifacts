@@ -19,7 +19,7 @@
         "gstn"
       ],
       "region": "india",
-      "file": "gst/build-gstr1-json.md"
+      "file": "gst/skills/build-gstr1-json.md"
     },
     {
       "uuid": "0e9bba77-e57f-41de-b7a5-ae9191f698e3",
@@ -39,7 +39,7 @@
         "gstn"
       ],
       "region": "india",
-      "file": "gst/build-gstr3b-json.md"
+      "file": "gst/skills/build-gstr3b-json.md"
     },
     {
       "uuid": "dd234855-057c-4794-882f-0f58b7d3f800",
@@ -56,7 +56,7 @@
         "convert"
       ],
       "region": "india",
-      "file": "gst/build-gstr9-json.md"
+      "file": "gst/skills/build-gstr9-json.md"
     },
     {
       "uuid": "d51a23bf-5183-449e-8169-8749cf2a2af6",
@@ -74,7 +74,7 @@
         "convert"
       ],
       "region": "india",
-      "file": "gst/reconcile-gstr2b-itc.md"
+      "file": "gst/skills/reconcile-gstr2b-itc.md"
     }
   ]
 }

@@ -15,7 +15,7 @@
         "build"
       ],
       "region": "us",
-      "file": "sec/build-13f-information-table-xml.md"
+      "file": "sec/skills/build-13f-information-table-xml.md"
     },
     {
       "uuid": "80c967e7-b1d5-4ab4-9991-dc2fae17708e",
@@ -35,7 +35,7 @@
         "convert"
       ],
       "region": "us",
-      "file": "sec/build-edgar-ixbrl.md"
+      "file": "sec/skills/build-edgar-ixbrl.md"
     },
     {
       "uuid": "f924c589-89aa-4daa-94cb-404bd39906cb",
@@ -52,7 +52,7 @@
         "build"
       ],
       "region": "us",
-      "file": "sec/build-form-d-xml.md"
+      "file": "sec/skills/build-form-d-xml.md"
     },
     {
       "uuid": "e83a5947-eea7-494b-86cd-4248588a4669",
@@ -70,7 +70,7 @@
         "build"
       ],
       "region": "us",
-      "file": "sec/build-sec-filing-brief.md"
+      "file": "sec/skills/build-sec-filing-brief.md"
     },
     {
       "uuid": "2064dcde-5468-4f02-8282-0dad123165ff",
@@ -87,7 +87,7 @@
         "build"
       ],
       "region": "us",
-      "file": "sec/build-section16-forms-345-xml.md"
+      "file": "sec/skills/build-section16-forms-345-xml.md"
     }
   ]
 }

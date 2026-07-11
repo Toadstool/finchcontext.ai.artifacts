@@ -30,7 +30,7 @@ Collect the source data for the Canada Corporate Tax & Statutory Reporting cycle
 Convert sales/purchase data into the GST/HST return (form GST34) filed via CRA GST/HST NETFILE — line 101 sales, 103 tax collected, 106 input tax credits and 109 net tax — accounting for place-of-supply HST rates by province
 
 
-[View skill details →](/ai-artifacts/tax/build-gst-hst-return.html)
+[View skill details →](/ai-artifacts/tax/skills/build-gst-hst-return.html)
 
 > **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
 
@@ -45,7 +45,7 @@ Convert sales/purchase data into the GST/HST return (form GST34) filed via CRA G
 Convert non-resident payment records into the CRA NR4 return XML — slips with income/exemption codes, recomputed Part XIII withholding and summary totals tied to remittances
 
 
-[View skill details →](/ai-artifacts/tax/build-nr4-xml.html)
+[View skill details →](/ai-artifacts/tax/skills/build-nr4-xml.html)
 
 > **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
 
@@ -60,7 +60,7 @@ Convert non-resident payment records into the CRA NR4 return XML — slips with 
 Convert corporate financial statements into the T2 return for CRA Corporation Internet Filing — GIFI-coded balance sheet and income statement (Schedules 100/125), Schedule 1 reconciliation, CCA and the small-business deduction — transmitted as certified-software output
 
 
-[View skill details →](/ai-artifacts/tax/build-t2-corporation-internet-filing.html)
+[View skill details →](/ai-artifacts/tax/skills/build-t2-corporation-internet-filing.html)
 
 > **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
 
@@ -75,7 +75,7 @@ Convert corporate financial statements into the T2 return for CRA Corporation In
 Convert investment income into the T5 information return XML filed via CRA Internet File Transfer — eligible/other-than-eligible dividends with gross-up and dividend tax credit, Canadian-source interest, and the T5 Summary box totals
 
 
-[View skill details →](/ai-artifacts/tax/build-t5-investment-income-xml.html)
+[View skill details →](/ai-artifacts/tax/skills/build-t5-investment-income-xml.html)
 
 > **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
 

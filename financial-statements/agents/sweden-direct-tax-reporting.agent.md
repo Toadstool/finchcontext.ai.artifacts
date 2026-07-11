@@ -30,7 +30,7 @@ Collect the source data for the Sweden Corporate Tax & Statutory Reporting cycle
 Convert adopted Swedish annual accounts into the Bolagsverket digital arsredovisning — K2/K3 taxonomy iXBRL tagging, recomputed balance equality and the fastställelseintyg
 
 
-[View skill details →](/ai-artifacts/financial-statements/build-bolagsverket-arsredovisning-ixbrl.html)
+[View skill details →](/ai-artifacts/financial-statements/skills/build-bolagsverket-arsredovisning-ixbrl.html)
 
 > **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
 
@@ -45,7 +45,7 @@ Convert adopted Swedish annual accounts into the Bolagsverket digital arsredovis
 Convert a Sweden taxpayer's income and asset profile into a prioritized tax-optimization plan (JSON) — legal levers with their statutory basis, estimated saving, eligibility and deadline.
 
 
-[View skill details →](/ai-artifacts/tax-optimization/build-sweden-tax-optimization-plan.html)
+[View skill details →](/ai-artifacts/tax-optimization/skills/build-sweden-tax-optimization-plan.html)
 
 > **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
 
@@ -60,7 +60,7 @@ Convert a Sweden taxpayer's income and asset profile into a prioritized tax-opti
 Convert a Swedish AB's books into INK2 SRU files — INFO.SRU plus BLANKETTER.SRU with INK2R/INK2S field codes and a recomputed book-to-taxable-income walk — for Skatteverket file transfer
 
 
-[View skill details →](/ai-artifacts/tax/build-ink2-sru.html)
+[View skill details →](/ai-artifacts/tax/skills/build-ink2-sru.html)
 
 > **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
 

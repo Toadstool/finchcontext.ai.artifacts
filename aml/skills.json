@@ -16,7 +16,7 @@
         "convert"
       ],
       "region": "australia",
-      "file": "aml/build-austrac-ifti-smr.md"
+      "file": "aml/skills/build-austrac-ifti-smr.md"
     },
     {
       "uuid": "d26af674-587f-4589-bf91-e763c86d5dab",
@@ -33,7 +33,7 @@
         "convert"
       ],
       "region": "south-africa",
-      "file": "aml/build-fic-goaml-str.md"
+      "file": "aml/skills/build-fic-goaml-str.md"
     },
     {
       "uuid": "ccd479f7-c49c-48dc-a266-19f8e5ac276f",
@@ -49,7 +49,7 @@
         "convert"
       ],
       "region": "canada",
-      "file": "aml/build-fintrac-str-batch.md"
+      "file": "aml/skills/build-fintrac-str-batch.md"
     },
     {
       "uuid": "70745bbb-d924-44bd-aa4a-6476307853da",
@@ -66,7 +66,7 @@
         "convert"
       ],
       "region": "india",
-      "file": "aml/build-fiu-ind-str-xml.md"
+      "file": "aml/skills/build-fiu-ind-str-xml.md"
     },
     {
       "uuid": "08e9fa43-3e4a-4153-8091-ec3327262aa4",
@@ -86,7 +86,7 @@
         "بلاغ"
       ],
       "region": "uae",
-      "file": "aml/build-goaml-str-xml.md"
+      "file": "aml/skills/build-goaml-str-xml.md"
     },
     {
       "uuid": "c80bbe16-e075-4291-a089-bc2cadb28ecb",
@@ -106,7 +106,7 @@
         "build"
       ],
       "region": "germany",
-      "file": "aml/file-goaml-verdachtsmeldung-xml.md"
+      "file": "aml/skills/file-goaml-verdachtsmeldung-xml.md"
     }
   ]
 }

@@ -30,7 +30,7 @@ Collect the source data for the Mexico Indirect Tax & E-Invoicing cycle (PDFs, C
 Convierta los datos de una venta en el XML del CFDI 4.0 cfdi:Comprobante (SAT Anexo 20) con Emisor, Receptor, Conceptos e Impuestos —RFC, RegimenFiscal, UsoCFDI, ClaveProdServ, ClaveUnidad, ObjetoImp, IVA 16%—, sellado con el CSD, timbrado por un PAC que devuelve el TimbreFiscalDigital con el UUID (folio fiscal), con reglas de cálculo y un ejemplo trabajado listo para validación contra el XSD del Anexo 20
 
 
-[View skill details →](/ai-artifacts/einvoicing/generate-cfdi-40-xml.html)
+[View skill details →](/ai-artifacts/einvoicing/skills/generate-cfdi-40-xml.html)
 
 > **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
 
@@ -45,7 +45,7 @@ Convierta los datos de una venta en el XML del CFDI 4.0 cfdi:Comprobante (SAT An
 Convierta las retenciones en el XML del CFDI de Retenciones e Información de Pagos (retenciones:Retenciones, esquema retencionpago 2.0, distinto del cfdi:Comprobante) —Emisor, Receptor nacional o extranjero, Periodo, Totales e ImpRetenidos (ISR/IVA) por CveRetenc, p. ej. pagos a residentes en el extranjero, dividendos o intereses— timbrado por un PAC que devuelve el TimbreFiscalDigital con el UUID, con un ejemplo trabajado
 
 
-[View skill details →](/ai-artifacts/einvoicing/generate-cfdi-retenciones-xml.html)
+[View skill details →](/ai-artifacts/einvoicing/skills/generate-cfdi-retenciones-xml.html)
 
 > **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
 
@@ -60,7 +60,7 @@ Convierta las retenciones en el XML del CFDI de Retenciones e Información de Pa
 Convierta un movimiento de traslado de mercancías en un CFDI 4.0 con el complemento Carta Porte 3.1 (cartaporte31:CartaPorte) —Ubicaciones de origen y destino, Mercancias, Autotransporte e IdentificacionVehicular, FiguraTransporte (operador) y distancia recorrida (TotalDistRec)— timbrado por un PAC que devuelve el TimbreFiscalDigital con el UUID, con reglas de cálculo y un ejemplo trabajado
 
 
-[View skill details →](/ai-artifacts/logistics/generate-cfdi-carta-porte-xml.html)
+[View skill details →](/ai-artifacts/logistics/skills/generate-cfdi-carta-porte-xml.html)
 
 > **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
 
@@ -75,7 +75,7 @@ Convierta un movimiento de traslado de mercancías en un CFDI 4.0 con el complem
 Convierta las operaciones con terceros del periodo en el archivo de lote de la DIOT (Declaración Informativa de Operaciones con Terceros) que se carga en el portal del SAT —un registro por proveedor con Tipo de Tercero, Tipo de Operación, RFC del proveedor (o datos del extranjero), valor de actos por tasa de IVA y el IVA acreditable—, con reglas de cálculo, layout delimitado por barras y un ejemplo trabajado
 
 
-[View skill details →](/ai-artifacts/vat/build-diot-batch.html)
+[View skill details →](/ai-artifacts/vat/skills/build-diot-batch.html)
 
 > **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
 

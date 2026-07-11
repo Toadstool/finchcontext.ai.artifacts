@@ -15,7 +15,7 @@
         "build"
       ],
       "region": "universal",
-      "file": "transfer-pricing/build-tp-local-file.md"
+      "file": "transfer-pricing/skills/build-tp-local-file.md"
     },
     {
       "uuid": "b1d2c5b2-d9a4-4b4e-9802-d8dfefe9b3b3",
@@ -31,7 +31,7 @@
         "build"
       ],
       "region": "universal",
-      "file": "transfer-pricing/build-tp-master-file.md"
+      "file": "transfer-pricing/skills/build-tp-master-file.md"
     }
   ]
 }

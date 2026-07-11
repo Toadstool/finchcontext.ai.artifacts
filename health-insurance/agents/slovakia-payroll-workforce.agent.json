@@ -20,7 +20,7 @@
       "name": "Vytvorenie oznámenia zamestnávateľa o poistencoch (XML) pre zdravotnú poisťovňu",
       "skillId": "68a96266-a367-4ee6-ab08-fdbda47bf51e",
       "region": "slovakia",
-      "skillFile": "health-insurance/build-zp-oznamenie-xml.md",
+      "skillFile": "health-insurance/skills/build-zp-oznamenie-xml.md",
       "description": "Preveďte udalosti vzniku, zániku a zmeny zdravotného poistenia zamestnancov na oznámenie zamestnávateľa o poistencoch vo formáte XML pre zdravotné poisťovne VšZP, Dôvera a Union cez ePobočku — identifikácia zamestnávateľa a poistenca (rodné číslo), kód udalosti a dátum udalosti, kategória platiteľa poistného, samostatné oznámenie pre každú poisťovňu, lehota (spravidla 8 dní) a nadväznosť na výkaz preddavkov (dávka 514), s vyriešeným príkladom"
     },
     {
@@ -29,7 +29,7 @@
       "name": "Vytvorenie výkazu preddavkov na poistné (dávka 514 XML) pre zdravotnú poisťovňu",
       "skillId": "ad5db7f2-430d-4d4f-830f-845c0770356d",
       "region": "slovakia",
-      "skillFile": "health-insurance/build-zp-vpp-vszp-xml.md",
+      "skillFile": "health-insurance/skills/build-zp-vpp-vszp-xml.md",
       "description": "Preveďte mesačnú mzdovú agendu na výkaz preddavkov na poistné (dávka 514) vo formáte XML pre zdravotné poisťovne VšZP, Dôvera a Union cez ePobočku — identifikácia zamestnávateľa a poistenca (rodné číslo), vymeriavací základ a sadzba, preddavok zamestnanca a zamestnávateľa, znížená sadzba pre osoby so zdravotným postihnutím, samostatný výkaz pre každú poisťovňu a súčty splatné, s vyriešeným príkladom"
     },
     {
@@ -38,7 +38,7 @@
       "name": "Vytvoriť mesačný výkaz poistného (Sociálna poisťovňa MVP XML)",
       "skillId": "de64be03-1c7c-4d90-8cdb-1a12e59f1961",
       "region": "slovakia",
-      "skillFile": "social-security/build-socpoist-mvp-xml.md",
+      "skillFile": "social-security/skills/build-socpoist-mvp-xml.md",
       "description": "Preveďte mesačné mzdové údaje na XML mesačný výkaz poistného a príspevkov (MVP) na elektronické podanie do Sociálnej poisťovne cez portál e-Služby — identifikácia zamestnávateľa (IČO, variabilný symbol), riadky zamestnancov s rodným číslom, vymeriavacie základy a sadzby jednotlivých fondov, podiel zamestnanca a zamestnávateľa, kontrola súčtov a vyriešený príklad"
     },
     {
@@ -47,7 +47,7 @@
       "name": "Vytvorenie registračného listu fyzickej osoby (RLFO XML) pre Sociálnu poisťovňu",
       "skillId": "af90439f-ac28-4008-a2ce-1eb41f41975e",
       "region": "slovakia",
-      "skillFile": "social-security/build-socpoist-rlfo-xml.md",
+      "skillFile": "social-security/skills/build-socpoist-rlfo-xml.md",
       "description": "Preveďte prihlášky, odhlášky a zmeny zamestnancov na registračný list fyzickej osoby (RLFO) vo formáte XML pre e-Služby Sociálnej poisťovne — identifikácia zamestnávateľa (IČO, odvodové číslo), identifikácia zamestnanca (rodné číslo/BIČ), druh poistenia a typ právneho vzťahu (vrátane dohôd DoVP/DoPČ/DoBPŠ), dátum vzniku/zániku poistenia, príznaky poistení (NP/DP/PvN/GP/UP) a vyriešený príklad pripravený na odoslanie (schéma v2026 platná od 1.11.2025)"
     },
     {
@@ -56,7 +56,7 @@
       "name": "Vytvorenie výkazu poistného a príspevkov (VPP XML) pre Sociálnu poisťovňu",
       "skillId": "79f1ebd6-5e36-439b-85e5-cdfdbd6a844c",
       "region": "slovakia",
-      "skillFile": "social-security/build-socpoist-vpp-xml.md",
+      "skillFile": "social-security/skills/build-socpoist-vpp-xml.md",
       "description": "Preveďte nepravidelné a obdobné príjmy na výkaz poistného a príspevkov (VPP) vo formáte XML pre e-Služby Sociálnej poisťovne — identifikácia zamestnávateľa (IČO, odvodové číslo) a poistenca (rodné číslo/BIČ), priznané obdobie, vymeriavací základ, príspevky podľa jednotlivých fondov (starobné, invalidné, nemocenské, poistenie v nezamestnanosti, garančné, úrazové, rezervný fond) s rozdelením na zamestnanca a zamestnávateľa, maximálny vymeriavací základ a súčty splatné, s vyriešeným príkladom (schéma v2026)"
     },
     {

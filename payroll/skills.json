@@ -17,7 +17,7 @@
         "convert"
       ],
       "region": "norway",
-      "file": "payroll/build-a-melding.md"
+      "file": "payroll/skills/build-a-melding.md"
     },
     {
       "uuid": "364d993d-ff1a-4d1d-874a-15fcc31b37da",
@@ -33,7 +33,7 @@
         "build"
       ],
       "region": "greece",
-      "file": "payroll/build-apd-efka-declaration.md"
+      "file": "payroll/skills/build-apd-efka-declaration.md"
     },
     {
       "uuid": "6d196a76-3b1d-4bb1-af1e-ea2e182e631f",
@@ -51,7 +51,7 @@
         "convert"
       ],
       "region": "sweden",
-      "file": "payroll/build-arbetsgivardeklaration-agi.md"
+      "file": "payroll/skills/build-arbetsgivardeklaration-agi.md"
     },
     {
       "uuid": "2ff2f21c-e172-4ccd-8b26-d7982f928640",
@@ -67,7 +67,7 @@
         "build"
       ],
       "region": "belgium",
-      "file": "payroll/build-belcotax-281-xml.md"
+      "file": "payroll/skills/build-belcotax-281-xml.md"
     },
     {
       "uuid": "06e404ac-7796-4260-94cb-228360983a86",
@@ -85,7 +85,7 @@
         "build"
       ],
       "region": "indonesia",
-      "file": "payroll/build-bpjs-contribution-file.md"
+      "file": "payroll/skills/build-bpjs-contribution-file.md"
     },
     {
       "uuid": "f96cb675-de2c-44a2-b09f-a1e51d4cfc36",
@@ -101,7 +101,7 @@
         "build"
       ],
       "region": "italy",
-      "file": "payroll/build-certificazione-unica-xml.md"
+      "file": "payroll/skills/build-certificazione-unica-xml.md"
     },
     {
       "uuid": "ffd93512-8809-4b7d-887c-dde487586dc9",
@@ -117,7 +117,7 @@
         "build"
       ],
       "region": "malaysia",
-      "file": "payroll/build-cp39-mtd-file.md"
+      "file": "payroll/skills/build-cp39-mtd-file.md"
     },
     {
       "uuid": "4e12dafa-a6cc-41a0-acff-fc08e69b7042",
@@ -133,7 +133,7 @@
         "build"
       ],
       "region": "singapore",
-      "file": "payroll/build-cpf-contribution-file.md"
+      "file": "payroll/skills/build-cpf-contribution-file.md"
     },
     {
       "uuid": "8b9c4211-36d4-43ba-b185-5fe13be94231",
@@ -151,7 +151,7 @@
         "convert"
       ],
       "region": "portugal",
-      "file": "payroll/build-dmr-declaration.md"
+      "file": "payroll/skills/build-dmr-declaration.md"
     },
     {
       "uuid": "0c025b6a-21a1-4695-b80f-5e1c0974c0c0",
@@ -167,7 +167,7 @@
         "build"
       ],
       "region": "us",
-      "file": "payroll/build-eeo1-component1-upload.md"
+      "file": "payroll/skills/build-eeo1-component1-upload.md"
     },
     {
       "uuid": "3a94e4f4-d177-4419-baa1-249b9f837b50",
@@ -188,7 +188,7 @@
         "build"
       ],
       "region": "brazil",
-      "file": "payroll/build-efd-reinf-r2010-xml.md"
+      "file": "payroll/skills/build-efd-reinf-r2010-xml.md"
     },
     {
       "uuid": "d149ccd2-eeef-422e-aa57-e81710af819b",
@@ -209,7 +209,7 @@
         "finanzamt"
       ],
       "region": "germany",
-      "file": "payroll/build-elstam-anmeldung-xml.md"
+      "file": "payroll/skills/build-elstam-anmeldung-xml.md"
     },
     {
       "uuid": "d263a9f0-d640-4ad7-9d34-0e94ee311278",
@@ -228,7 +228,7 @@
         "build"
       ],
       "region": "south-africa",
-      "file": "payroll/build-emp201-paye.md"
+      "file": "payroll/skills/build-emp201-paye.md"
     },
     {
       "uuid": "215743ca-c298-4e6b-b9b4-7ab79e5f155e",
@@ -246,7 +246,7 @@
         "build"
       ],
       "region": "south-africa",
-      "file": "payroll/build-emp501-irp5-it3a.md"
+      "file": "payroll/skills/build-emp501-irp5-it3a.md"
     },
     {
       "uuid": "c1a901d3-51a0-4b77-84ff-bce6afde0ad5",
@@ -265,7 +265,7 @@
         "convert"
       ],
       "region": "india",
-      "file": "payroll/build-epf-ecr-text.md"
+      "file": "payroll/skills/build-epf-ecr-text.md"
     },
     {
       "uuid": "2a628cb0-1b99-47be-8be6-2264bbf77645",
@@ -281,7 +281,7 @@
         "build"
       ],
       "region": "malaysia",
-      "file": "payroll/build-epf-form-a.md"
+      "file": "payroll/skills/build-epf-form-a.md"
     },
     {
       "uuid": "73c7c233-03e8-4050-b75c-475a31ddb1a2",
@@ -299,7 +299,7 @@
         "convert"
       ],
       "region": "india",
-      "file": "payroll/build-esic-return-csv.md"
+      "file": "payroll/skills/build-esic-return-csv.md"
     },
     {
       "uuid": "49f4c3ef-e75a-49dd-8b96-ae015c32c4be",
@@ -319,7 +319,7 @@
         "build"
       ],
       "region": "brazil",
-      "file": "payroll/build-esocial-event-xml.md"
+      "file": "payroll/skills/build-esocial-event-xml.md"
     },
     {
       "uuid": "a1ddc055-fec8-4998-9daf-9b8aa86c5d0b",
@@ -337,7 +337,7 @@
         "convert"
       ],
       "region": "israel",
-      "file": "payroll/build-form-102-employer-report.md"
+      "file": "payroll/skills/build-form-102-employer-report.md"
     },
     {
       "uuid": "d69a3efd-e5d8-41b6-94a7-9ff9c986f656",
@@ -352,7 +352,7 @@
         "build"
       ],
       "region": "israel",
-      "file": "payroll/build-form-126.md"
+      "file": "payroll/skills/build-form-126.md"
     },
     {
       "uuid": "cb9e4198-5e11-4bc1-ae40-33b37410e11c",
@@ -373,7 +373,7 @@
         "build"
       ],
       "region": "korea",
-      "file": "payroll/build-four-major-insurances-report.md"
+      "file": "payroll/skills/build-four-major-insurances-report.md"
     },
     {
       "uuid": "fe86606f-2aa7-4030-b122-0ca312fa06ac",
@@ -393,7 +393,7 @@
         "wage-protection"
       ],
       "region": "saudi-arabia",
-      "file": "payroll/build-gosi-wps-mudad-file.md"
+      "file": "payroll/skills/build-gosi-wps-mudad-file.md"
     },
     {
       "uuid": "67b6112c-7b13-4324-9bb9-1f54b2991143",
@@ -413,7 +413,7 @@
         "file"
       ],
       "region": "uae",
-      "file": "payroll/build-gpssa-pension-file.md"
+      "file": "payroll/skills/build-gpssa-pension-file.md"
     },
     {
       "uuid": "34778965-d343-4a8d-9a9d-7db99f7fa555",
@@ -429,7 +429,7 @@
         "build"
       ],
       "region": "mexico",
-      "file": "payroll/build-imss-sua-idse.md"
+      "file": "payroll/skills/build-imss-sua-idse.md"
     },
     {
       "uuid": "6c5c4808-9128-4da4-92ed-aeb7aef1291d",
@@ -445,7 +445,7 @@
         "build"
       ],
       "region": "singapore",
-      "file": "payroll/build-ir8a-ais.md"
+      "file": "payroll/skills/build-ir8a-ais.md"
     },
     {
       "uuid": "a668b571-9b54-40f6-910f-7c78fed1708d",
@@ -461,7 +461,7 @@
         "build"
       ],
       "region": "taiwan",
-      "file": "payroll/build-labor-health-insurance.md"
+      "file": "payroll/skills/build-labor-health-insurance.md"
     },
     {
       "uuid": "fd2761b6-66b7-4429-80bb-3a24d21da4a1",
@@ -479,7 +479,7 @@
         "build"
       ],
       "region": "argentina",
-      "file": "payroll/build-libro-sueldos-digital.md"
+      "file": "payroll/skills/build-libro-sueldos-digital.md"
     },
     {
       "uuid": "bc763210-fae8-412a-93df-6421dc8079e7",
@@ -497,7 +497,7 @@
         "convert"
       ],
       "region": "netherlands",
-      "file": "payroll/build-loonaangifte.md"
+      "file": "payroll/skills/build-loonaangifte.md"
     },
     {
       "uuid": "16a4ad76-32d0-4e5f-aa09-e27f58aeaa08",
@@ -520,7 +520,7 @@
         "payroll"
       ],
       "region": "japan",
-      "file": "payroll/build-nenmatsu-chosei.md"
+      "file": "payroll/skills/build-nenmatsu-chosei.md"
     },
     {
       "uuid": "d928acbc-9d7f-4f59-b162-f1cd7d4c59f5",
@@ -537,7 +537,7 @@
         "build"
       ],
       "region": "us",
-      "file": "payroll/build-osha-ita-300a-csv.md"
+      "file": "payroll/skills/build-osha-ita-300a-csv.md"
     },
     {
       "uuid": "fe712e07-b9e2-49c2-a191-ad138a508a28",
@@ -556,7 +556,7 @@
         "convert"
       ],
       "region": "ireland",
-      "file": "payroll/build-paye-payroll-submission.md"
+      "file": "payroll/skills/build-paye-payroll-submission.md"
     },
     {
       "uuid": "e0416b00-082c-4df8-868b-5b29bbcc85f4",
@@ -574,7 +574,7 @@
         "convert"
       ],
       "region": "thailand",
-      "file": "payroll/build-pnd1-withholding-return.md"
+      "file": "payroll/skills/build-pnd1-withholding-return.md"
     },
     {
       "uuid": "ee3120b5-27dd-4a6d-b5f2-dcd9cebb016f",
@@ -592,7 +592,7 @@
         "build"
       ],
       "region": "canada",
-      "file": "payroll/build-roe-web.md"
+      "file": "payroll/skills/build-roe-web.md"
     },
     {
       "uuid": "297e2253-996c-48a6-b437-e708567c2b4c",
@@ -611,7 +611,7 @@
         "convert"
       ],
       "region": "spain",
-      "file": "payroll/build-sistema-red-files.md"
+      "file": "payroll/skills/build-sistema-red-files.md"
     },
     {
       "uuid": "6b979ea3-f4ba-4bbc-831d-884a43307cb4",
@@ -628,7 +628,7 @@
         "build"
       ],
       "region": "china",
-      "file": "payroll/build-social-insurance-housing-fund.md"
+      "file": "payroll/skills/build-social-insurance-housing-fund.md"
     },
     {
       "uuid": "ed02ff6c-7f8f-4da4-b161-48103143cd31",
@@ -644,7 +644,7 @@
         "build"
       ],
       "region": "malaysia",
-      "file": "payroll/build-socso-eis-contribution.md"
+      "file": "payroll/skills/build-socso-eis-contribution.md"
     },
     {
       "uuid": "6ffbde6f-6a65-4431-9d7c-d8fdf0210286",
@@ -659,7 +659,7 @@
         "build"
       ],
       "region": "thailand",
-      "file": "payroll/build-sso-contribution.md"
+      "file": "payroll/skills/build-sso-contribution.md"
     },
     {
       "uuid": "247d75cf-f55c-446d-85b7-4723e96160a8",
@@ -677,7 +677,7 @@
         "build"
       ],
       "region": "australia",
-      "file": "payroll/build-stp-pay-event.md"
+      "file": "payroll/skills/build-stp-pay-event.md"
     },
     {
       "uuid": "b17ad3c3-a571-4148-ae54-632e342629c7",
@@ -698,7 +698,7 @@
         "convert"
       ],
       "region": "us",
-      "file": "payroll/build-suta-sui-wage-icesa.md"
+      "file": "payroll/skills/build-suta-sui-wage-icesa.md"
     },
     {
       "uuid": "99b57c89-da2e-4e51-8f8e-5c84c5695b03",
@@ -717,7 +717,7 @@
         "convert"
       ],
       "region": "switzerland",
-      "file": "payroll/build-swissdec-elm-lohnmeldung.md"
+      "file": "payroll/skills/build-swissdec-elm-lohnmeldung.md"
     },
     {
       "uuid": "0e8a5836-917b-44fa-a64d-e3532604b094",
@@ -735,7 +735,7 @@
         "build"
       ],
       "region": "canada",
-      "file": "payroll/build-t4-t4a-xml.md"
+      "file": "payroll/skills/build-t4-t4a-xml.md"
     },
     {
       "uuid": "108c754b-d3b6-42b7-a0f9-8da2fc3d8528",
@@ -752,7 +752,7 @@
         "convert"
       ],
       "region": "australia",
-      "file": "payroll/build-tfn-declaration.md"
+      "file": "payroll/skills/build-tfn-declaration.md"
     },
     {
       "uuid": "5faaf978-bc93-49e5-9d43-63fffe873229",
@@ -772,7 +772,7 @@
         "build"
       ],
       "region": "italy",
-      "file": "payroll/build-uniemens-xml.md"
+      "file": "payroll/skills/build-uniemens-xml.md"
     },
     {
       "uuid": "a3e9b7c1-2d4f-4e6a-8b1c-9f0d3a5e7c28",
@@ -793,7 +793,7 @@
         "wage statement"
       ],
       "region": "us",
-      "file": "payroll/build-w2-efw2.md"
+      "file": "payroll/skills/build-w2-efw2.md"
     },
     {
       "uuid": "59a1ef65-fc54-4602-8cc2-891d6eacfb37",
@@ -809,7 +809,7 @@
         "build"
       ],
       "region": "us",
-      "file": "payroll/build-w2c-efw2c.md"
+      "file": "payroll/skills/build-w2c-efw2c.md"
     },
     {
       "uuid": "6d440863-f923-4ed1-bba2-1107b7da6f68",
@@ -825,7 +825,7 @@
         "build"
       ],
       "region": "us",
-      "file": "payroll/build-wh347-certified-payroll.md"
+      "file": "payroll/skills/build-wh347-certified-payroll.md"
     },
     {
       "uuid": "e15da176-644d-452d-ade4-785bb8f1b257",
@@ -843,7 +843,7 @@
         "convert"
       ],
       "region": "taiwan",
-      "file": "payroll/build-withholding-tax-statement.md"
+      "file": "payroll/skills/build-withholding-tax-statement.md"
     },
     {
       "uuid": "be5b3a04-cb67-4c01-89e1-edd7c9cfc454",
@@ -863,7 +863,7 @@
         "edr scr"
       ],
       "region": "uae",
-      "file": "payroll/build-wps-sif.md"
+      "file": "payroll/skills/build-wps-sif.md"
     },
     {
       "uuid": "7acf13f5-a6a9-4683-9078-00096a722197",
@@ -884,7 +884,7 @@
         "file"
       ],
       "region": "us",
-      "file": "payroll/file-new-hire-report.md"
+      "file": "payroll/skills/file-new-hire-report.md"
     },
     {
       "uuid": "c2a3bd63-2736-4c31-bca2-74161c15aa0d",
@@ -905,7 +905,7 @@
         "generate"
       ],
       "region": "mexico",
-      "file": "payroll/generate-cfdi-nomina-xml.md"
+      "file": "payroll/skills/generate-cfdi-nomina-xml.md"
     },
     {
       "uuid": "059b6b7e-5990-485e-beb3-d17b43684544",
@@ -926,7 +926,7 @@
         "xml"
       ],
       "region": "germany",
-      "file": "payroll/generate-lohnsteuer-anmeldung-xml.md"
+      "file": "payroll/skills/generate-lohnsteuer-anmeldung-xml.md"
     }
   ]
 }

@@ -20,7 +20,7 @@
       "name": "Build a Personal Data Inventory / Data Map",
       "skillId": "57e021bb-74e0-4075-8144-c56c43d1fd36",
       "region": "european-union",
-      "skillFile": "data-protection/build-data-map-inventory.md",
+      "skillFile": "data-protection/skills/build-data-map-inventory.md",
       "description": "Convert system and process inputs into a personal data inventory — per system: data categories, lawful basis, flows (sources and recipients), third-country transfers and retention, and a worked example"
     },
     {
@@ -29,7 +29,7 @@
       "name": "Build a Data Protection Impact Assessment (DPIA)",
       "skillId": "40f493e1-310e-4b5d-b3fa-8b098f8a91b6",
       "region": "european-union",
-      "skillFile": "data-protection/build-dpia.md",
+      "skillFile": "data-protection/skills/build-dpia.md",
       "description": "Convert a processing description into a GDPR DPIA — necessity and proportionality, risks to data subjects (likelihood x severity), mitigations, residual risk and the Article 36 prior-consultation trigger, and a worked example"
     },
     {
@@ -38,7 +38,7 @@
       "name": "Build a GDPR Personal Data Breach Notification",
       "skillId": "941cb8d9-70fc-4356-92dc-d19ed3380d24",
       "region": "european-union",
-      "skillFile": "data-protection/build-gdpr-breach-notification.md",
+      "skillFile": "data-protection/skills/build-gdpr-breach-notification.md",
       "description": "Convert breach facts into the GDPR Article 33 supervisory-authority notification and Article 34 data-subject notice — nature, categories and approximate numbers, consequences, measures, DPO contact and the 72-hour clock, and a worked example"
     },
     {
@@ -47,7 +47,7 @@
       "name": "Build a Records of Processing Activities (ROPA) Register",
       "skillId": "b71ef75f-2f39-4a3f-9365-53eb455a0e6a",
       "region": "european-union",
-      "skillFile": "data-protection/build-ropa-register.md",
+      "skillFile": "data-protection/skills/build-ropa-register.md",
       "description": "Convert processing data into a GDPR Article 30 ROPA register — controller/processor role, purposes, lawful basis, data-subject and data categories, recipients, third-country transfers and safeguards, retention and TOMs, and a worked example"
     },
     {
@@ -56,7 +56,7 @@
       "name": "Build an EBA COREP / FINREP Return (DPM XBRL)",
       "skillId": "f5280915-9105-4a7b-9839-0b767b81eddf",
       "region": "european-union",
-      "skillFile": "regulatory/build-corep-finrep-xbrl.md",
+      "skillFile": "regulatory/skills/build-corep-finrep-xbrl.md",
       "description": "Convert a bank's own-funds, capital-ratio and financial-statement figures into an EBA COREP/FINREP XBRL instance (DPM taxonomy) — C 01.00/C 03.00 own funds & ratios, FINREP F 01.01/F 02.00, filing indicators, dimensional contexts, and a worked example"
     },
     {
@@ -65,7 +65,7 @@
       "name": "Build the DORA Register of Information",
       "skillId": "048e4a7a-8f48-49c4-8ba2-b449fc21602f",
       "region": "european-union",
-      "skillFile": "regulatory/build-dora-register-of-information.md",
+      "skillFile": "regulatory/skills/build-dora-register-of-information.md",
       "description": "Convert ICT third-party contract data into the DORA Register of Information xBRL-CSV package (templates B_01–B_99) — providers, arrangements, functions, criticality and subcontracting chains with resolving keys"
     },
     {
@@ -74,7 +74,7 @@
       "name": "Build an EMIR REFIT Derivative Report (ISO 20022)",
       "skillId": "ed267d94-44a5-43fa-a32f-03c5570a55e3",
       "region": "european-union",
-      "skillFile": "regulatory/build-emir-refit-report.md",
+      "skillFile": "regulatory/skills/build-emir-refit-report.md",
       "description": "Convert derivative-contract data into an EMIR REFIT ISO 20022 report (auth.030 XML) for a trade repository — UTI/UPI, counterparty tables, action/event types, notional and valuation, margins, T+1, and a worked example"
     },
     {
@@ -83,7 +83,7 @@
       "name": "Build a MiFIR Transaction Report (ESMA ISO 20022)",
       "skillId": "9394e650-2b3e-4df8-b5f6-a1d8ad14508a",
       "region": "european-union",
-      "skillFile": "regulatory/build-mifir-transaction-report.md",
+      "skillFile": "regulatory/skills/build-mifir-transaction-report.md",
       "description": "Convert executed-trade data into an ESMA MiFIR transaction report (auth.016 ISO 20022 XML) — executing/buyer/seller identification (LEI or national ID/CONCAT), instrument, price, venue MIC, short-sale and waiver flags, T+1, and a worked example"
     },
     {

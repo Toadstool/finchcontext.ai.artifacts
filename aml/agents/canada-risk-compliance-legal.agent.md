@@ -30,7 +30,7 @@ Collect the source data for the Canada Risk, Compliance & Legal cycle (PDFs, CSV
 Convert a suspicion case or large-cash transactions into a FINTRAC STR/LCTR batch report — reporting entity, transactions with starting/completing actions, conductors, CAD amounts, reasons for suspicion, and a worked example
 
 
-[View skill details →](/ai-artifacts/aml/build-fintrac-str-batch.html)
+[View skill details →](/ai-artifacts/aml/skills/build-fintrac-str-batch.html)
 
 > **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
 
@@ -45,7 +45,7 @@ Convert a suspicion case or large-cash transactions into a FINTRAC STR/LCTR batc
 Convert Canadian law-firm time and disbursement entries into a LEDES 1998B pipe-delimited e-billing file — CAD amounts, GST/HST/PST handling, UTBMS task/activity/expense codes, invoice-total reconciliation, and a worked example
 
 
-[View skill details →](/ai-artifacts/legal-ediscovery/build-ledes-1998b-billing-canada.html)
+[View skill details →](/ai-artifacts/legal-ediscovery/skills/build-ledes-1998b-billing-canada.html)
 
 > **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
 
@@ -60,7 +60,7 @@ Convert Canadian law-firm time and disbursement entries into a LEDES 1998B pipe-
 Convert a reviewed document set into an Affidavit of Documents schedule (Schedules A/B/C) aligned to the Sedona Canada Principles — producible vs privileged vs former-possession, privilege grounds, dispositions, and a worked example
 
 
-[View skill details →](/ai-artifacts/legal-ediscovery/build-sedona-affidavit-of-documents.html)
+[View skill details →](/ai-artifacts/legal-ediscovery/skills/build-sedona-affidavit-of-documents.html)
 
 > **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
 

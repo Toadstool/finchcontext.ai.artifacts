@@ -30,7 +30,7 @@ Collect the source data for the France Indirect Tax & E-Invoicing cycle (PDFs, C
 Transformez des données de facture en facture électronique structurée dans un des formats socle (UBL 2.1, UN/CEFACT CII ou Factur-X hybride) conforme à la norme EN 16931 et aux extensions françaises (données CTC), pour routage via une Plateforme de Dématérialisation Partenaire (PDP) certifiée dans le modèle en Y de la réforme de la facturation électronique — identification SIREN/SIRET et routage par l'annuaire, taux et codes catégorie de TVA, totaux HT/TVA/TTC selon les règles EN 16931, statuts de cycle de vie ; complément du module Factur-X
 
 
-[View skill details →](/ai-artifacts/einvoicing/build-france-einvoice-ubl-for-pdp.html)
+[View skill details →](/ai-artifacts/einvoicing/skills/build-france-einvoice-ubl-for-pdp.html)
 
 > **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
 
@@ -45,7 +45,7 @@ Transformez des données de facture en facture électronique structurée dans un
 Transformez les transactions hors champ de la facturation électronique obligatoire (ventes B2C, opérations B2B internationales/intracommunautaires et exportations) ainsi que les encaissements en jeu de données d'e-reporting transmis à la DGFiP via une Plateforme de Dématérialisation Partenaire (PDP) certifiée, dans le modèle en Y — identification SIREN/SIRET et TVA intracommunautaire, bases par taux et TVA, données de paiement pour l'exigibilité sur les services, rapprochement et pré-remplissage de la CA3 (réforme 2026–2027)
 
 
-[View skill details →](/ai-artifacts/einvoicing/build-france-ereporting-transaction-data.html)
+[View skill details →](/ai-artifacts/einvoicing/skills/build-france-ereporting-transaction-data.html)
 
 > **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
 
@@ -60,7 +60,7 @@ Transformez les transactions hors champ de la facturation électronique obligato
 Convertissez des données de facture ordinaires en charge utile XML UN/CEFACT CII intégrée sous le nom factur-x.xml dans un PDF/A-3 Factur-X — identifiants de profil/spécification, correspondance SIREN/SIRET et TVA, codes de catégorie de TVA, règles de calcul des totaux et un exemple complet prêt pour la validation EN 16931 et le routage via une PDP
 
 
-[View skill details →](/ai-artifacts/einvoicing/generate-facturx-xml.html)
+[View skill details →](/ai-artifacts/einvoicing/skills/generate-facturx-xml.html)
 
 > **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
 
@@ -75,7 +75,7 @@ Convertissez des données de facture ordinaires en charge utile XML UN/CEFACT CI
 Convertissez les mouvements de biens intra-UE en enquête mensuelle statistique sur les échanges de biens (EMEBI, ex-DEB) — l'Intrastat français — pour dépôt auprès de la Douane (DGDDI) via le portail DEBWEB2 — sens (expédition/introduction), nomenclature NC8, valeur, masse nette, régime, pays partenaire et code nature de transaction, et un exemple complet
 
 
-[View skill details →](/ai-artifacts/intrastat/generate-emebi-statistical-survey.html)
+[View skill details →](/ai-artifacts/intrastat/skills/generate-emebi-statistical-survey.html)
 
 > **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
 
@@ -90,7 +90,7 @@ Convertissez les mouvements de biens intra-UE en enquête mensuelle statistique 
 Transformez les livraisons intracommunautaires B2B (biens et prestations de services taxables chez le preneur) en état récapitulatif TVA (ERTVA), déposé auprès de la Douane (DGDDI) via le portail DEBWEB2 au format EMEBI-XML — numéro de TVA intracommunautaire du client, code régime (21 biens, 30 services B2B, triangulaire), montant fiscal en euros, dépôt mensuel sans seuil, distinct de l'enquête statistique EMEBI, avec rapprochement aux lignes intracommunautaires exonérées de la CA3
 
 
-[View skill details →](/ai-artifacts/vat/build-ertva-recapitulative.html)
+[View skill details →](/ai-artifacts/vat/skills/build-ertva-recapitulative.html)
 
 > **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
 
@@ -105,7 +105,7 @@ Transformez les livraisons intracommunautaires B2B (biens et prestations de serv
 Transformez les données de TVA en déclaration CA3 (régime réel normal) transmise à la DGFiP via le canal EDI-TVA (EDIFACT) par un partenaire EDI — TVA collectée par taux (20 %, 10 %, 5,5 %, 2,1 %), autoliquidation des acquisitions intracommunautaires, TVA déductible (immobilisations / autres biens et services), coefficient de déduction, résultat (TVA nette due ou crédit de TVA) et un exemple complet
 
 
-[View skill details →](/ai-artifacts/vat/generate-ca3-edi-tva.html)
+[View skill details →](/ai-artifacts/vat/skills/generate-ca3-edi-tva.html)
 
 > **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
 

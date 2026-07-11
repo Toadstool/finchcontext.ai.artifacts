@@ -20,7 +20,7 @@
       "name": "Générer la liasse fiscale (EDI-TDFC)",
       "skillId": "fff5297b-cfca-4dd4-ad23-def72c2eec7b",
       "region": "france",
-      "skillFile": "corporation-tax/build-liasse-fiscale-edi-tdfc.md",
+      "skillFile": "corporation-tax/skills/build-liasse-fiscale-edi-tdfc.md",
       "description": "Convertissez les comptes annuels et les retraitements fiscaux d'une société en liasse fiscale — la déclaration annuelle de résultats (formulaires fiscaux et tableaux comptables) — transmise à la DGFiP via le canal EDI-TDFC (EDIFACT) par un partenaire EDI — régime réel (BIC/IS), tableaux 2050 et suivants, identifiants SIREN/SIRET, millésime, et un exemple complet prêt à télédéclarer"
     },
     {
@@ -29,7 +29,7 @@
       "name": "Build the French Financial Transaction Tax (TTF) Declaration",
       "skillId": "32a01981-ba03-4f0f-8746-9e084be884b6",
       "region": "france",
-      "skillFile": "financial-tax/build-ttf-declaration.md",
+      "skillFile": "financial-tax/skills/build-ttf-declaration.md",
       "description": "Convert securities-transaction data into the French TTF return — in-scope French equities (>€1bn cap), 0.3% base after intraday netting, exemptions (market-making, primary market, intragroup, SFT), and a worked example"
     },
     {
@@ -38,7 +38,7 @@
       "name": "Élaborer un plan d’optimisation fiscale (JSON)",
       "skillId": "04c483de-be6c-4bc5-b235-2ddc45eafde3",
       "region": "france",
-      "skillFile": "tax-optimization/build-france-tax-optimization-plan.md",
+      "skillFile": "tax-optimization/skills/build-france-tax-optimization-plan.md",
       "description": "Convertit le profil de revenus et de patrimoine d’un contribuable français en un plan d’optimisation fiscale priorisé (JSON) — leviers légaux (PER, assurance-vie, déficit foncier, crédits d’impôt) avec base CGI, économie estimée et échéance."
     },
     {
@@ -47,7 +47,7 @@
       "name": "Générer la déclaration DAS2 (honoraires)",
       "skillId": "bb1904f8-7d1a-4d1f-9d55-f22520a4d953",
       "region": "france",
-      "skillFile": "tax/build-das2.md",
+      "skillFile": "tax/skills/build-das2.md",
       "description": "Convert fees and commissions paid to third parties into the French DAS2 declaration — per-beneficiary identity and amounts by nature — filed through the DSN / TD bilateral channel to the DGFiP"
     },
     {

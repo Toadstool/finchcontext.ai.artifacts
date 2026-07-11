@@ -15,7 +15,7 @@
         "build"
       ],
       "region": "us",
-      "file": "legal-ops/build-matter-intake-record.md"
+      "file": "legal-ops/skills/build-matter-intake-record.md"
     },
     {
       "uuid": "daf1b959-c319-4107-bd07-efcd1845c3c5",
@@ -31,7 +31,7 @@
         "build"
       ],
       "region": "us",
-      "file": "legal-ops/build-matter-status-report.md"
+      "file": "legal-ops/skills/build-matter-status-report.md"
     }
   ]
 }

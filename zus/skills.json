@@ -19,7 +19,7 @@
         "pue zus"
       ],
       "region": "poland",
-      "file": "zus/build-zus-dra-rca-xml.md"
+      "file": "zus/skills/build-zus-dra-rca-xml.md"
     },
     {
       "uuid": "eb4c488f-5292-43cb-a68c-1e0fbf8faa10",
@@ -42,7 +42,7 @@
         "pue zus"
       ],
       "region": "poland",
-      "file": "zus/build-zus-kedu-xml.md"
+      "file": "zus/skills/build-zus-kedu-xml.md"
     },
     {
       "uuid": "79e56eb2-ffcf-44b8-be78-ce171fc577b6",
@@ -64,7 +64,7 @@
         "ubezpieczenia spoleczne"
       ],
       "region": "poland",
-      "file": "zus/build-zus-rsa-zua-xml.md"
+      "file": "zus/skills/build-zus-rsa-zua-xml.md"
     },
     {
       "uuid": "217e9607-3f29-4867-a93c-bdcee9e18be0",
@@ -85,7 +85,7 @@
         "pue zus"
       ],
       "region": "poland",
-      "file": "zus/build-zus-zswa-xml.md"
+      "file": "zus/skills/build-zus-zswa-xml.md"
     }
   ]
 }

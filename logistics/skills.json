@@ -19,7 +19,7 @@
         "convert"
       ],
       "region": "romania",
-      "file": "logistics/build-ro-etransport.md"
+      "file": "logistics/skills/build-ro-etransport.md"
     },
     {
       "uuid": "66bed0b4-f869-4dcd-8ed2-575e8b450c7c",
@@ -40,7 +40,7 @@
         "generate"
       ],
       "region": "mexico",
-      "file": "logistics/generate-cfdi-carta-porte-xml.md"
+      "file": "logistics/skills/generate-cfdi-carta-porte-xml.md"
     }
   ]
 }

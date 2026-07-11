@@ -30,7 +30,7 @@ Collect the source data for the Universal Document Intelligence & Briefings cycl
 Convert any business document into a layered, citation-anchored summary — one-line gist, abstract, key points with source refs, a facts register (parties, dates, amounts, obligations) and open questions
 
 
-[View skill details →](/ai-artifacts/document-intelligence/build-document-summary.html)
+[View skill details →](/ai-artifacts/document-intelligence/skills/build-document-summary.html)
 
 > **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
 
@@ -45,7 +45,7 @@ Convert any business document into a layered, citation-anchored summary — one-
 Convert two versions of a document into a change log grouped by significance — substantive, clarifying, editorial — each change with both texts, anchors, and who it favours where stated
 
 
-[View skill details →](/ai-artifacts/document-intelligence/build-document-delta-summary.html)
+[View skill details →](/ai-artifacts/document-intelligence/skills/build-document-delta-summary.html)
 
 > **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
 
@@ -60,7 +60,7 @@ Convert two versions of a document into a change log grouped by significance —
 Convert a long report and its decision context into a one-page BLUF executive summary — bottom line, 3–5 findings with so-whats, recommendations with owners, dated decision asks, and risks — every figure recomputed
 
 
-[View skill details →](/ai-artifacts/document-intelligence/build-executive-summary.html)
+[View skill details →](/ai-artifacts/document-intelligence/skills/build-executive-summary.html)
 
 > **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
 
@@ -75,7 +75,7 @@ Convert a long report and its decision context into a one-page BLUF executive su
 Convert an agenda and its source documents into a board pre-read — one agenda-keyed brief per item marked decision vs information, each with a BLUF summary, the ask, and source anchors
 
 
-[View skill details →](/ai-artifacts/document-intelligence/build-board-briefing-pack.html)
+[View skill details →](/ai-artifacts/document-intelligence/skills/build-board-briefing-pack.html)
 
 > **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
 
@@ -90,7 +90,7 @@ Convert an agenda and its source documents into a board pre-read — one agenda-
 Convert a draft plus a review context — the intended reader, purpose, and a legal/compliance/financial/plain-language lens with its rule set — into a structured review report with severity-ranked findings and a send/hold verdict
 
 
-[View skill details →](/ai-artifacts/document-intelligence/build-contextual-document-review.html)
+[View skill details →](/ai-artifacts/document-intelligence/skills/build-contextual-document-review.html)
 
 > **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
 
@@ -105,7 +105,7 @@ Convert a draft plus a review context — the intended reader, purpose, and a le
 Convert a document and its reader profile into a plain-language rewrite plan — jargon register with replacements, sentence and structure findings, readability metrics recomputed, and rewritten passages
 
 
-[View skill details →](/ai-artifacts/document-intelligence/build-plain-language-rewrite-plan.html)
+[View skill details →](/ai-artifacts/document-intelligence/skills/build-plain-language-rewrite-plan.html)
 
 > **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
 
@@ -120,7 +120,7 @@ Convert a document and its reader profile into a plain-language rewrite plan —
 Convert meeting minutes, notes or a transcript into a decisions-and-actions register — every decision with its mover and dissents, every action with owner, deadline and status, all anchored to the source
 
 
-[View skill details →](/ai-artifacts/document-intelligence/build-minutes-decisions-actions-register.html)
+[View skill details →](/ai-artifacts/document-intelligence/skills/build-minutes-decisions-actions-register.html)
 
 > **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
 
@@ -135,7 +135,7 @@ Convert meeting minutes, notes or a transcript into a decisions-and-actions regi
 Convert a new rule, act or amendment (Federal Register, EUR-Lex, UK SI, or any gazette text) into an impact brief — applicability test, obligations table with effective and compliance dates, and an affected-policy map
 
 
-[View skill details →](/ai-artifacts/document-intelligence/build-regulatory-change-impact-brief.html)
+[View skill details →](/ai-artifacts/document-intelligence/skills/build-regulatory-change-impact-brief.html)
 
 > **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
 

@@ -20,7 +20,7 @@
         "convert"
       ],
       "region": "us",
-      "file": "employment-tax/build-940-mef-xml.md"
+      "file": "employment-tax/skills/build-940-mef-xml.md"
     },
     {
       "uuid": "092cd98d-20fe-49ff-9385-6962990075d6",
@@ -42,7 +42,7 @@
         "convert"
       ],
       "region": "us",
-      "file": "employment-tax/build-941-mef-xml.md"
+      "file": "employment-tax/skills/build-941-mef-xml.md"
     },
     {
       "uuid": "5c2168d5-478c-469d-8a0d-bf3467dbc644",
@@ -63,7 +63,7 @@
         "convert"
       ],
       "region": "us",
-      "file": "employment-tax/build-943-944-945-mef-xml.md"
+      "file": "employment-tax/skills/build-943-944-945-mef-xml.md"
     }
   ]
 }
