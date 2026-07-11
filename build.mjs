@@ -666,7 +666,7 @@ ${siteHeader(null)}
       <nav class="skill-breadcrumb" aria-label="Breadcrumb">
         <a href="${SITE}/">Home</a>
         <span aria-hidden="true">›</span>
-        <span class="skill-breadcrumb__current">Skills</span>
+        <span class="skill-breadcrumb__current">AI Library</span>
       </nav>
       <h1 class="index-title">AI Library</h1>
       <p class="index-sub">${totalSkills} ready-to-use skills across ${groups.length} categories. Choose a category to browse its skills.</p>
