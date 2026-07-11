@@ -145,6 +145,18 @@ function esc(str = "") {
     .replaceAll("'", "&#39;");
 }
 
+// Clamp a description to a SERP-friendly length for the <meta name="description">
+// and og:description tags. Search engines truncate the snippet around 155–160
+// characters, so a long source description is cut on a word boundary (with an
+// ellipsis) rather than mid-word. The full description is still used for the
+// visible page copy, the index listings and the structured data — this only
+// trims what a results page actually shows.
+function metaDescription(text, max = 160) {
+  const clean = String(text ?? "").replace(/\s+/g, " ").trim();
+  if (clean.length <= max) return clean;
+  return clean.slice(0, max - 1).replace(/\s+\S*$/, "").trim() + "…";
+}
+
 // Embed raw markdown as a JS string literal that is safe inside a <script> tag.
 function jsString(str) {
   return JSON.stringify(str)
@@ -547,7 +559,7 @@ function pageTemplate({ title, description, keywords, canonical, region, regionN
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>${esc(title)} — Free AI ${esc(kind === "agent" || !categoryLabel ? "" : `${categoryLabel} `)}${noun === "agent" ? "Agent" : "Skill"} — FinchContext</title>
-    <meta name="description" content="${esc(description)}" />
+    <meta name="description" content="${esc(metaDescription(description))}" />
     <meta name="keywords" content="${esc(keywords)}" />
     <meta name="robots" content="index, follow" />
     <link rel="canonical" href="${esc(canonical)}" />
@@ -559,7 +571,7 @@ function pageTemplate({ title, description, keywords, canonical, region, regionN
     <meta property="og:type" content="article" />
     <meta property="og:site_name" content="FinchContext" />
     <meta property="og:title" content="${esc(title)}" />
-    <meta property="og:description" content="${esc(description)}" />
+    <meta property="og:description" content="${esc(metaDescription(description))}" />
     <meta property="og:url" content="${esc(canonical)}" />
     <meta property="og:image" content="${SITE}/finch-logo.png" />
     <meta name="twitter:card" content="summary" />
@@ -612,6 +624,10 @@ ${siteFooter(region)}
 // category page. Individual skills live on the category pages, not here.
 function indexTemplate(groups) {
   const totalSkills = groups.reduce((n, g) => n + g.skills.length, 0);
+  const totalAgents = groups.reduce((n, g) => n + (g.agents?.length || 0), 0);
+  const description = metaDescription(
+    `Browse ${totalSkills} free AI skills and ${totalAgents} multi-step agents for tax, VAT, e-invoicing, payroll and compliance — copy any into Claude or ChatGPT and run it.`
+  );
   const items = groups
     .map((g) => {
       const count = g.skills.length;
@@ -629,7 +645,7 @@ function indexTemplate(groups) {
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>AI Library — FinchContext</title>
-    <meta name="description" content="Browse ${totalSkills} ready-to-use AI skills for regulatory, tax, and e-invoicing workflows across ${groups.length} categories. Pick a category to see its skills, then copy any skill or run it instantly in Claude or ChatGPT." />
+    <meta name="description" content="${esc(description)}" />
     <meta name="robots" content="index, follow" />
     <link rel="canonical" href="${BASE}/" />
     <link rel="icon" type="image/x-icon" href="${SITE}/favicon.ico" />
@@ -640,6 +656,7 @@ function indexTemplate(groups) {
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="FinchContext" />
     <meta property="og:title" content="AI Library — FinchContext" />
+    <meta property="og:description" content="${esc(description)}" />
     <meta property="og:url" content="${BASE}/" />
     <meta property="og:image" content="${SITE}/finch-logo.png" />
   </head>
@@ -702,7 +719,7 @@ ${agentItems}
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>${esc(categoryLabel)} AI Skills — FinchContext</title>
-    <meta name="description" content="${esc(description)}" />
+    <meta name="description" content="${esc(metaDescription(description))}" />
     <meta name="robots" content="index, follow" />
     <link rel="canonical" href="${esc(canonical)}" />
     <link rel="icon" type="image/x-icon" href="${SITE}/favicon.ico" />
@@ -713,6 +730,7 @@ ${agentItems}
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="FinchContext" />
     <meta property="og:title" content="${esc(categoryLabel)} AI Skills — FinchContext" />
+    <meta property="og:description" content="${esc(metaDescription(description))}" />
     <meta property="og:url" content="${esc(canonical)}" />
     <meta property="og:image" content="${SITE}/finch-logo.png" />
   </head>
