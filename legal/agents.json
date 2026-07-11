@@ -85,9 +85,9 @@
       "process": "legal-ediscovery-preservation",
       "region": "us",
       "name": "United States Legal E-Discovery — Preservation & Collection Agent",
-      "description": "Complex, multi-step Legal E-Discovery — Preservation & Collection process for United States: the duty-to-preserve phase — issue and track the litigation hold, map custodian ESI sources, set the FRCP 26(f) protocol and run early data assessment before collection. Orchestrates 6 skills end to end with intake, cross-filing reconciliation and submission gates.",
-      "skillStepCount": 6,
-      "stepCount": 9,
+      "description": "Complex, multi-step Legal E-Discovery — Preservation & Collection process for United States: the duty-to-preserve phase — issue and track the litigation hold, map custodian ESI sources, set the FRCP 26(f) protocol, run early data assessment and close collection with a hash-verified chain-of-custody manifest. Orchestrates 7 skills end to end with intake, cross-filing reconciliation and submission gates.",
+      "skillStepCount": 7,
+      "stepCount": 10,
       "categorySlugs": [
         "legal"
       ],
@@ -100,9 +100,9 @@
       "process": "legal-ediscovery-production",
       "region": "us",
       "name": "United States Legal E-Discovery — Production & Delivery Agent",
-      "description": "Complex, multi-step Legal E-Discovery — Production & Delivery process for United States: the production phase — Bates numbering, TAR validation, production QC, the transmittal letter and the EDRM / Concordance-Relativity load files. Orchestrates 6 skills end to end with intake, cross-filing reconciliation and submission gates.",
-      "skillStepCount": 6,
-      "stepCount": 9,
+      "description": "Complex, multi-step Legal E-Discovery — Production & Delivery process for United States: the production phase — Bates numbering, TAR validation, production QC, the transmittal letter, the EDRM / Concordance-Relativity load files and the FRCP 34 request-by-request production log. Orchestrates 7 skills end to end with intake, cross-filing reconciliation and submission gates.",
+      "skillStepCount": 7,
+      "stepCount": 10,
       "categorySlugs": [
         "legal"
       ],
@@ -161,9 +161,9 @@
       "process": "legal-review-privilege",
       "region": "us",
       "name": "United States Legal Document Review & Privilege Agent",
-      "description": "Complex, multi-step Legal Document Review & Privilege process for United States: the review phase — coding protocol, PII/PHI and cross-border privacy screening, redaction instructions and the privilege log. Orchestrates 5 skills end to end with intake, cross-filing reconciliation and submission gates.",
-      "skillStepCount": 5,
-      "stepCount": 8,
+      "description": "Complex, multi-step Legal Document Review & Privilege process for United States: the review phase — the search-term hit report that defines the review population, coding protocol, PII/PHI and cross-border privacy screening, redaction instructions and the privilege log. Orchestrates 6 skills end to end with intake, cross-filing reconciliation and submission gates.",
+      "skillStepCount": 6,
+      "stepCount": 9,
       "categorySlugs": [
         "legal"
       ],

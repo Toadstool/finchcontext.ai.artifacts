@@ -412,8 +412,9 @@ const REGION_OVERRIDES = {
         title: "Legal E-Discovery — Preservation & Collection",
         blurb:
           "the duty-to-preserve phase — issue and track the litigation hold, map " +
-          "custodian ESI sources, set the FRCP 26(f) protocol and run early data " +
-          "assessment before collection",
+          "custodian ESI sources, set the FRCP 26(f) protocol, run early data " +
+          "assessment and close collection with a hash-verified chain-of-custody " +
+          "manifest",
         files: [
           "legal/skills/generate-legal-hold-notice.md",
           "legal/skills/build-legal-hold-notice-schema.md",
@@ -421,15 +422,18 @@ const REGION_OVERRIDES = {
           "legal/skills/build-custodian-esi-source-map.md",
           "legal/skills/build-frcp-26f-esi-protocol.md",
           "legal/skills/build-early-data-assessment-report.md",
+          "legal/skills/build-collection-chain-of-custody-log.md",
         ],
       },
       {
         key: "legal-review-privilege",
         title: "Legal Document Review & Privilege",
         blurb:
-          "the review phase — coding protocol, PII/PHI and cross-border privacy " +
+          "the review phase — the search-term hit report that defines the review " +
+          "population, coding protocol, PII/PHI and cross-border privacy " +
           "screening, redaction instructions and the privilege log",
         files: [
+          "legal/skills/build-search-term-hit-report.md",
           "legal/skills/generate-review-coding-protocol.md",
           "legal/skills/detect-pii-phi-in-document.md",
           "legal/skills/build-privacy-review-log.md",
@@ -442,7 +446,8 @@ const REGION_OVERRIDES = {
         title: "Legal E-Discovery — Production & Delivery",
         blurb:
           "the production phase — Bates numbering, TAR validation, production QC, the " +
-          "transmittal letter and the EDRM / Concordance-Relativity load files",
+          "transmittal letter, the EDRM / Concordance-Relativity load files and the " +
+          "FRCP 34 request-by-request production log",
         files: [
           "legal/skills/generate-bates-number-plan.md",
           "legal/skills/build-tar-validation-report.md",
@@ -450,6 +455,7 @@ const REGION_OVERRIDES = {
           "legal/skills/build-production-transmittal-letter.md",
           "legal/skills/build-edrm-xml-package.md",
           "legal/skills/build-concordance-dat-load-file.md",
+          "legal/skills/build-rfp-response-production-log.md",
         ],
       },
       {

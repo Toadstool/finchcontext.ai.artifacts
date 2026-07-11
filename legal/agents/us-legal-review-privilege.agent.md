@@ -1,10 +1,10 @@
 # Agent: United States Legal Document Review & Privilege Agent
 
-Complex, multi-step Legal Document Review & Privilege process for United States: the review phase — coding protocol, PII/PHI and cross-border privacy screening, redaction instructions and the privilege log. Orchestrates 5 skills end to end with intake, cross-filing reconciliation and submission gates.
+Complex, multi-step Legal Document Review & Privilege process for United States: the review phase — the search-term hit report that defines the review population, coding protocol, PII/PHI and cross-border privacy screening, redaction instructions and the privilege log. Orchestrates 6 skills end to end with intake, cross-filing reconciliation and submission gates.
 
 **Region:** United States  
 **Process:** Legal Document Review & Privilege  
-**Skill steps:** 5  
+**Skill steps:** 6  
 **Agent ID:** `ca665604-2ba2-5c7a-98ee-2027f8219307`
 
 ---
@@ -15,13 +15,28 @@ Complex, multi-step Legal Document Review & Privilege process for United States:
 
 **Type:** Custom
 
-Collect the source data for the United States Legal Document Review & Privilege cycle (PDFs, CSVs, ledger/payroll exports, JSON). Confirm the legal entity, identifiers (tax / registration numbers) and the period in scope, then confirm which of these outputs are required this cycle: Generate Document Review Coding Protocol; Detect PII / PHI in a Document Corpus; Build Cross-Border Privacy Review Log; Build Redaction Instruction Set; Build Privilege Log.
+Collect the source data for the United States Legal Document Review & Privilege cycle (PDFs, CSVs, ledger/payroll exports, JSON). Confirm the legal entity, identifiers (tax / registration numbers) and the period in scope, then confirm which of these outputs are required this cycle: Build a Search Term Hit Report (STR); Generate Document Review Coding Protocol; Detect PII / PHI in a Document Corpus; Build Cross-Border Privacy Review Log; Build Redaction Instruction Set; Build Privilege Log.
 
 > **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
 
 ---
 
-### Step 2: Generate Document Review Coding Protocol
+### Step 2: Build a Search Term Hit Report (STR)
+
+**Type:** Skill  
+**Region:** us  
+**Skill ID:** `1f278961-48bc-4737-b9e8-f25bfa52e1b7`
+
+Convert a review platform's per-term search results into a negotiation-ready Search Term Hit Report — hits, unique hits, family-inclusive counts, over-broad flags with factual narrowing notes, consistency invariants and the resulting review population, with a worked example
+
+
+[View skill details →](/ai-artifacts/legal/skills/build-search-term-hit-report.html)
+
+> **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
+
+---
+
+### Step 3: Generate Document Review Coding Protocol
 
 **Type:** Skill  
 **Region:** us  
@@ -36,7 +51,7 @@ Convert case facts and requests for production into a structured review coding p
 
 ---
 
-### Step 3: Detect PII / PHI in a Document Corpus
+### Step 4: Detect PII / PHI in a Document Corpus
 
 **Type:** Skill  
 **Region:** us  
@@ -51,7 +66,7 @@ Convert document text into a structured PII/PHI entity-detection report — SSNs
 
 ---
 
-### Step 4: Build Cross-Border Privacy Review Log
+### Step 5: Build Cross-Border Privacy Review Log
 
 **Type:** Skill  
 **Region:** us  
@@ -66,7 +81,7 @@ Convert document-review results and production specs into a cross-border privacy
 
 ---
 
-### Step 5: Build Redaction Instruction Set
+### Step 6: Build Redaction Instruction Set
 
 **Type:** Skill  
 **Region:** us  
@@ -81,7 +96,7 @@ Convert PII/PHI detection results plus court redaction rules into a per-document
 
 ---
 
-### Step 6: Build Privilege Log
+### Step 7: Build Privilege Log
 
 **Type:** Skill  
 **Region:** us  
@@ -96,7 +111,7 @@ Convert withheld/redacted document metadata into an FRCP 26(b)(5)-compliant priv
 
 ---
 
-### Step 7: Cross-filing reconciliation
+### Step 8: Cross-filing reconciliation
 
 **Type:** Custom
 
@@ -106,7 +121,7 @@ Reconcile shared figures and identifiers across every output produced above so t
 
 ---
 
-### Step 8: Validate & submit
+### Step 9: Validate & submit
 
 **Type:** Custom
 

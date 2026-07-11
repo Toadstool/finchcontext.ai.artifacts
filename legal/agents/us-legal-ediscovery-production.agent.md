@@ -1,10 +1,10 @@
 # Agent: United States Legal E-Discovery — Production & Delivery Agent
 
-Complex, multi-step Legal E-Discovery — Production & Delivery process for United States: the production phase — Bates numbering, TAR validation, production QC, the transmittal letter and the EDRM / Concordance-Relativity load files. Orchestrates 6 skills end to end with intake, cross-filing reconciliation and submission gates.
+Complex, multi-step Legal E-Discovery — Production & Delivery process for United States: the production phase — Bates numbering, TAR validation, production QC, the transmittal letter, the EDRM / Concordance-Relativity load files and the FRCP 34 request-by-request production log. Orchestrates 7 skills end to end with intake, cross-filing reconciliation and submission gates.
 
 **Region:** United States  
 **Process:** Legal E-Discovery — Production & Delivery  
-**Skill steps:** 6  
+**Skill steps:** 7  
 **Agent ID:** `b7dfdad3-2d49-559b-8823-1107693a00ac`
 
 ---
@@ -15,7 +15,7 @@ Complex, multi-step Legal E-Discovery — Production & Delivery process for Unit
 
 **Type:** Custom
 
-Collect the source data for the United States Legal E-Discovery — Production & Delivery cycle (PDFs, CSVs, ledger/payroll exports, JSON). Confirm the legal entity, identifiers (tax / registration numbers) and the period in scope, then confirm which of these outputs are required this cycle: Generate Bates Number Plan; Build TAR Validation Report; Build Production QC Report; Build Production Transmittal Letter; Build EDRM XML Load File (Interchange Package); Build Concordance/Relativity Load File (DAT + OPT).
+Collect the source data for the United States Legal E-Discovery — Production & Delivery cycle (PDFs, CSVs, ledger/payroll exports, JSON). Confirm the legal entity, identifiers (tax / registration numbers) and the period in scope, then confirm which of these outputs are required this cycle: Generate Bates Number Plan; Build TAR Validation Report; Build Production QC Report; Build Production Transmittal Letter; Build EDRM XML Load File (Interchange Package); Build Concordance/Relativity Load File (DAT + OPT); Build an RFP Response & Production Log (FRCP 34).
 
 > **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
 
@@ -111,7 +111,22 @@ Convert a processed document set into Concordance DAT (delimited metadata) + Opt
 
 ---
 
-### Step 8: Cross-filing reconciliation
+### Step 8: Build an RFP Response & Production Log (FRCP 34)
+
+**Type:** Skill  
+**Region:** us  
+**Skill ID:** `96c84c5e-e44a-430a-86f4-30c0ffb75f8a`
+
+Convert served document requests, responses/objections and production volumes into a request-by-request FRCP 34 response and production log — positions, objections, produced Bates ranges with recomputed counts, coverage flags and completion status, with a worked example
+
+
+[View skill details →](/ai-artifacts/legal/skills/build-rfp-response-production-log.html)
+
+> **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
+
+---
+
+### Step 9: Cross-filing reconciliation
 
 **Type:** Custom
 
@@ -121,7 +136,7 @@ Reconcile shared figures and identifiers across every output produced above so t
 
 ---
 
-### Step 9: Validate & submit
+### Step 10: Validate & submit
 
 **Type:** Custom
 
