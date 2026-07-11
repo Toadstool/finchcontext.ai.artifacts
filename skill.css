@@ -326,6 +326,19 @@ a {
   transform: translateY(1px);
 }
 
+/* Note under the copy button explaining that the content below is the skill /
+   agent instruction text itself — what the AI assistant runs. */
+.skill-note {
+  font-size: 0.88rem;
+  line-height: 1.5;
+  color: var(--text-mid);
+  margin-bottom: 1.5rem;
+}
+
+.skill-note strong {
+  color: var(--text-dark);
+}
+
 /* Rendered skill content */
 .skill-content {
   background: var(--white);

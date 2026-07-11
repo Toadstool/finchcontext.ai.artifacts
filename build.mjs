@@ -590,6 +590,7 @@ ${introBlock(kind, { name, categoryLabel, description, regionName })}
       <div class="skill-actions">
         <button type="button" class="skill-btn" id="copy-btn">${esc(copyLabel)}</button>
       </div>
+      <p class="skill-note"><strong>What's below is the ${noun} itself</strong> — the exact instructions Claude or ChatGPT follows when you run it. Copy it with the button above, paste it into your AI assistant, and add your own data. You can also read through it first to see exactly what it will do.</p>
       <article class="skill-content">
 ${bodyHtml}
       </article>
