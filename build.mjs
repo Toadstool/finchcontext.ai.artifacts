@@ -10,7 +10,7 @@ const TODAY = new Date().toISOString().slice(0, 10);
 
 // Cache-busting version for the stylesheet. The file name (skill.css) is stable,
 // so without a version query a browser/CDN keeps serving a cached copy after a
-// deploy — which leaves the new HTML (e.g. the .header / .language-footer markup)
+// deploy — which leaves the new HTML (e.g. the .header / .site-footer markup)
 // styled by an old stylesheet that lacks those rules. A short content hash makes
 // the URL change whenever the CSS changes, forcing a fresh fetch. Mirrors the web
 // app's asset versioning (favicon.ico?v=3).
@@ -48,45 +48,6 @@ function appHome(region) {
   return `${SITE}${appPrefix(region)}/`;
 }
 
-// Language options for the footer switcher. Mirrors LANGUAGES in the web app's
-// LanguageSwitcher and LANG_CODE in its router: `code` is the URL language code
-// the SPA routes on, `label` is the native language name shown in the dropdown.
-// Keep in sync with finchcontext.web.
-const FOOTER_LANGUAGES = [
-  { code: "ar", label: "العربية" },
-  { code: "cs", label: "Čeština" },
-  { code: "de", label: "Deutsch" },
-  { code: "en", label: "English" },
-  { code: "es", label: "Español" },
-  { code: "fr", label: "Français" },
-  { code: "id", label: "Bahasa Indonesia" },
-  { code: "it", label: "Italiano" },
-  { code: "hu", label: "Magyar" },
-  { code: "nl", label: "Nederlands" },
-  { code: "nb", label: "Norsk" },
-  { code: "pl", label: "Polski" },
-  { code: "pt", label: "Português" },
-  { code: "ro", label: "Română" },
-  { code: "sk", label: "Slovenčina" },
-  { code: "sv", label: "Svenska" },
-  { code: "tr", label: "Türkçe" },
-  { code: "el", label: "Ελληνικά" },
-  { code: "he", label: "עברית" },
-  { code: "th", label: "ไทย" },
-  { code: "ko", label: "한국어" },
-  { code: "ja", label: "日本語" },
-  { code: "zh", label: "中文（简体）" },
-  { code: "zh-tw", label: "中文（繁體）" },
-];
-
-// URL into the web app's home in a given language, carrying the region market so
-// switching language keeps the selected market (mirrors the SPA footer, which
-// changes only the language dimension). English with no market is the bare root.
-function langHref(code, region) {
-  if (region && APP_MARKET_REGIONS.has(region)) return `${SITE}/${code}-${region}/`;
-  return code === "en" ? `${SITE}/` : `${SITE}/${code}/`;
-}
-
 // The site header — identical markup/styling to the web app's <Header> (logo +
 // primary nav). Rendered on every static skills page so the whole site shares
 // one header. Links carry the region prefix so navigating into the SPA keeps the
@@ -112,27 +73,18 @@ function siteHeader(region) {
     </header>`;
 }
 
-// The site footer — identical markup/styling to the web app's <LanguageSwitcher>
-// (language picker + legal links). The picker navigates into the SPA in the
-// chosen language (static pages can't drive the SPA's locale state), and the
-// legal links carry the region prefix like the header nav.
+// The site footer — legal links, shared across every static page. The language
+// picker that used to live here was removed when the web app deprecated its
+// language switcher; the legal links carry the region prefix like the header nav.
 function siteFooter(region) {
   const base = `${SITE}${appPrefix(region)}`;
-  const options = FOOTER_LANGUAGES.map(
-    (l) =>
-      `          <option value="${langHref(l.code, region)}"${l.code === "en" ? " selected" : ""}>${l.label}</option>`
-  ).join("\n");
-  return `    <footer class="language-footer">
-      <div class="language-footer__inner">
-        <label class="language-footer__label" for="language-select">Language:</label>
-        <select id="language-select" class="language-select" aria-label="Select language" onchange="if(this.value){window.location.href=this.value;}">
-${options}
-        </select>
-        <nav class="language-footer__legal" aria-label="Legal">
-          <a class="language-footer__privacy" href="${esc(base)}/privacy">Privacy Policy</a>
-          <a class="language-footer__privacy" href="${esc(base)}/terms">Terms</a>
-          <a class="language-footer__privacy" href="${esc(base)}/refund">Refunds</a>
-          <a class="language-footer__privacy" href="${esc(base)}/imprint">Legal Notice</a>
+  return `    <footer class="site-footer">
+      <div class="site-footer__inner">
+        <nav class="site-footer__legal" aria-label="Legal">
+          <a class="site-footer__link" href="${esc(base)}/privacy">Privacy Policy</a>
+          <a class="site-footer__link" href="${esc(base)}/terms">Terms</a>
+          <a class="site-footer__link" href="${esc(base)}/refund">Refunds</a>
+          <a class="site-footer__link" href="${esc(base)}/imprint">Legal Notice</a>
         </nav>
       </div>
     </footer>`;
