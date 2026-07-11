@@ -209,52 +209,40 @@ a {
   background: var(--gradient);
 }
 
-/* 1. Badge row: kind (AI Skill / AI Agent) · category · region. */
-.skill-hero__badges {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.5rem;
+/* 1. Category — the dominant header. A small region eyebrow sits above the big
+   "AI Skill for <category>" title so that statement reads as the page header. */
+.skill-hero__eyebrow {
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--teal-dark);
+  margin-bottom: 0.4rem;
+}
+
+.skill-hero__title {
+  font-size: 2.15rem;
+  line-height: 1.15;
+  font-weight: 700;
+  letter-spacing: -0.015em;
+  color: var(--text-dark);
+  margin-bottom: 0.5rem;
+}
+
+/* Lead — a small supporting line under the header. */
+.skill-hero__lead {
+  font-size: 0.92rem;
+  line-height: 1.5;
+  color: var(--text-mid);
   margin-bottom: 1rem;
 }
 
-.skill-hero__badge {
-  display: inline-flex;
-  align-items: center;
-  font-size: 0.72rem;
-  font-weight: 600;
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
-  padding: 0.3rem 0.7rem;
-  border-radius: 999px;
-  background: var(--teal-pale);
-  color: var(--teal-dark);
-  border: 1px solid var(--border);
-}
-
-/* The kind badge is the primary tag — filled so "AI Skill" / "AI Agent" reads
-   first. */
-.skill-hero__badge--kind {
-  background: var(--teal-dark);
-  color: var(--white);
-  border-color: var(--teal-dark);
-}
-
-/* Lead statement — the headline claim: "A free AI <category> skill for
-   <region> …". */
-.skill-hero__lead {
-  font-size: 1.2rem;
-  line-height: 1.45;
-  font-weight: 600;
-  color: var(--text-dark);
-  margin-bottom: 0.65rem;
-}
-
-/* 2. The named skill/agent and what it does. */
+/* 2. The named skill/agent and what it does — secondary detail, smaller. */
 .skill-hero__about {
-  font-size: 0.98rem;
-  line-height: 1.55;
+  font-size: 0.9rem;
+  line-height: 1.5;
   color: var(--text-mid);
-  margin-bottom: 1.25rem;
+  margin-bottom: 1.1rem;
 }
 
 .skill-hero__about strong {
@@ -278,8 +266,8 @@ a {
 }
 
 .skill-hero__how p {
-  font-size: 0.95rem;
-  line-height: 1.55;
+  font-size: 0.9rem;
+  line-height: 1.5;
   color: var(--text-mid);
 }
 
@@ -287,8 +275,8 @@ a {
   .skill-hero {
     padding: 1.4rem 1.25rem 1.25rem;
   }
-  .skill-hero__lead {
-    font-size: 1.08rem;
+  .skill-hero__title {
+    font-size: 1.7rem;
   }
 }
 

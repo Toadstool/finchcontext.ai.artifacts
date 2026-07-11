@@ -273,9 +273,9 @@ describe("per-page SEO payload", () => {
       const a = html.indexOf('class="skill-actions"');
       return i !== -1 && a !== -1 && i < a;
     };
-    // The three parts must appear in order: category (badges) → name → how.
+    // The three parts must appear in order: category title → name → how.
     const partsInOrder = (html) => {
-      const cat = html.indexOf('class="skill-hero__badges"');
+      const cat = html.indexOf('class="skill-hero__title"');
       const about = html.indexOf('class="skill-hero__about"');
       const how = html.indexOf('class="skill-hero__how"');
       return cat !== -1 && about !== -1 && how !== -1 && cat < about && about < how;
@@ -284,8 +284,8 @@ describe("per-page SEO payload", () => {
       const html = readFileSync(pageFor(s), "utf8");
       if (!heroBeforeActions(html)) offenders.push(`${s.relPath}: hero missing/misplaced`);
       if (!partsInOrder(html)) offenders.push(`${s.relPath}: hero parts out of order`);
-      if (!html.includes(">AI Skill</span>") || !html.includes("A free AI "))
-        offenders.push(`${s.relPath}: expected category-first skill hero`);
+      if (!html.includes("AI Skill for "))
+        offenders.push(`${s.relPath}: expected 'AI Skill for <category>' header`);
       if (!html.includes("How to use it"))
         offenders.push(`${s.relPath}: expected 'How to use it'`);
     }
@@ -293,8 +293,8 @@ describe("per-page SEO payload", () => {
       const html = readFileSync(join(out, a.htmlPath), "utf8");
       if (!heroBeforeActions(html)) offenders.push(`${a.htmlPath}: hero missing/misplaced`);
       if (!partsInOrder(html)) offenders.push(`${a.htmlPath}: hero parts out of order`);
-      if (!html.includes(">AI Agent</span>") || !html.includes("A free AI "))
-        offenders.push(`${a.htmlPath}: expected category-first agent hero`);
+      if (!html.includes("AI Agent for "))
+        offenders.push(`${a.htmlPath}: expected 'AI Agent for <category>' header`);
       if (!html.includes("How to use it"))
         offenders.push(`${a.htmlPath}: expected 'How to use it'`);
     }

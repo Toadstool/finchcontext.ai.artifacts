@@ -363,33 +363,32 @@ function introBlock(kind, { name, categoryLabel, description, regionName } = {})
   const c = INTRO_COPY[kind] || INTRO_COPY.skill;
   const category = categoryLabel || "";
 
-  // 1. Category — badge row (kind · category · region) + a crawlable lead
-  //    sentence that keeps the "free AI <category> skill for <region>" phrasing.
-  const badges = [`          <span class="skill-hero__badge skill-hero__badge--kind">${esc(kindLabel)}</span>`];
-  if (category) badges.push(`          <span class="skill-hero__badge">${esc(category)}</span>`);
-  if (regionName && regionName.toLowerCase() !== category.toLowerCase())
-    badges.push(`          <span class="skill-hero__badge">${esc(regionName)}</span>`);
-  const badgeRow = `        <div class="skill-hero__badges">\n${badges.join("\n")}\n        </div>\n`;
-
-  const forRegion = regionName ? ` for ${esc(regionName)}` : "";
+  // 1. Category — the page's dominant header: "AI Skill for <category>", with a
+  //    small region eyebrow above it, so the very first thing a reader (and a
+  //    crawler) sees is that this is an AI skill/agent *for that category*.
+  const eyebrow = regionName
+    ? `        <p class="skill-hero__eyebrow">${esc(regionName)}</p>\n`
+    : "";
+  const titleText = category ? `${kindLabel} for ${esc(category)}` : `Free ${kindLabel}`;
+  const titleLine = `        <h2 class="skill-hero__title">${titleText}</h2>\n`;
   const leadText = category
-    ? `A free AI ${esc(category)} ${noun}${forRegion}, ready to use — part of FinchContext's library of AI ${noun}s for ${esc(category)} workflows.`
-    : `A free AI ${noun} from FinchContext, ready to use — copy it into Claude or ChatGPT and run it.`;
+    ? `Free and ready to use — one of FinchContext's AI ${noun}s for ${esc(category)} workflows, built to run in Claude or ChatGPT.`
+    : `Free and ready to use — copy it into Claude or ChatGPT and run it.`;
   const leadLine = `        <p class="skill-hero__lead">${leadText}</p>\n`;
 
-  // 2. Name — the named skill/agent and what it does.
+  // 2. Name — the specific skill/agent, kept secondary to the header.
   const nameLine = name
     ? `        <p class="skill-hero__about"><strong>${esc(name)}.</strong>${description ? ` ${esc(description)}` : ""}</p>\n`
     : "";
 
-  // 3. How to use it — separated into its own labelled section.
+  // 3. How to use it — the smallest, labelled section.
   const howLine = `        <div class="skill-hero__how">
           <span class="skill-hero__how-label">How to use it</span>
           <p>${esc(c.how)}</p>
         </div>`;
 
   return `      <header class="skill-hero" aria-label="About this ${kind} and how to use it">
-${badgeRow}${leadLine}${nameLine}${howLine}
+${eyebrow}${titleLine}${leadLine}${nameLine}${howLine}
       </header>`;
 }
 
