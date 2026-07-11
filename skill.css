@@ -183,38 +183,115 @@ a {
   padding: 2rem 1.5rem 4rem;
 }
 
-/* Short "what is this / how to use it" intro shown at the top of every
-   skill and agent page. */
-.skill-intro {
-  background: var(--teal-pale);
+/* Page hero shown at the top of every skill and agent page — a designed header
+   (not a note callout) presenting, in order: what it is (badges + lead),
+   the named skill/agent, then how to use it. */
+.skill-hero {
+  position: relative;
+  background: var(--white);
   border: 1px solid var(--border);
-  border-left: 4px solid var(--teal-mid);
-  border-radius: 10px;
-  padding: 1rem 1.25rem;
+  border-radius: 16px;
+  box-shadow: var(--shadow-sm);
+  padding: 1.75rem 2rem 1.5rem;
   margin-bottom: 1.5rem;
+  overflow: hidden;
 }
 
-.skill-intro p {
-  font-size: 0.95rem;
+/* Thin gradient accent along the top edge — the brand cue that lifts the hero
+   above a plain bordered box. */
+.skill-hero::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 4px;
+  background: var(--gradient);
+}
+
+/* 1. Category — the dominant header. A small region eyebrow sits above the big
+   "AI Skill for <category>" title so that statement reads as the page header. */
+.skill-hero__eyebrow {
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--teal-dark);
+  margin-bottom: 0.4rem;
+}
+
+.skill-hero__title {
+  font-size: 2.15rem;
+  line-height: 1.15;
+  font-weight: 700;
+  letter-spacing: -0.015em;
+  color: var(--text-dark);
+  margin-bottom: 0.25rem;
+}
+
+/* The skill/agent name — a second line of the main title, only a little smaller
+   than the category line, so it reads as part of the page title. */
+.skill-hero__name {
+  font-size: 1.75rem;
+  line-height: 1.2;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  color: var(--teal-dark);
+  margin-bottom: 0.7rem;
+}
+
+/* Lead — a small supporting line under the title. */
+.skill-hero__lead {
+  font-size: 0.92rem;
+  line-height: 1.5;
+  color: var(--text-mid);
+  margin-bottom: 0.75rem;
+}
+
+/* 2. The named skill/agent and what it does — secondary detail, smaller. */
+.skill-hero__about {
+  font-size: 0.9rem;
+  line-height: 1.5;
+  color: var(--text-mid);
+  margin-bottom: 1.1rem;
+}
+
+.skill-hero__about strong {
+  color: var(--text-dark);
+}
+
+/* 3. How to use it — its own section, set off by a divider and a small label. */
+.skill-hero__how {
+  border-top: 1px solid var(--border);
+  padding-top: 1rem;
+}
+
+.skill-hero__how-label {
+  display: block;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--teal-dark);
+  margin-bottom: 0.3rem;
+}
+
+.skill-hero__how p {
+  font-size: 0.9rem;
+  line-height: 1.5;
   color: var(--text-mid);
 }
 
-.skill-intro p + p {
-  margin-top: 0.4rem;
-}
-
-/* Lead line: "This is a free AI <category> skill for <region> …". Slightly
-   larger and darker than the rest of the intro so the free/category statement
-   reads as the page's headline claim. */
-.skill-intro__category {
-  font-size: 1.05rem !important;
-  font-weight: 600;
-  color: var(--text-dark) !important;
-  margin-bottom: 0.6rem;
-}
-
-.skill-intro strong {
-  color: var(--text-dark);
+@media (max-width: 600px) {
+  .skill-hero {
+    padding: 1.4rem 1.25rem 1.25rem;
+  }
+  .skill-hero__title {
+    font-size: 1.7rem;
+  }
+  .skill-hero__name {
+    font-size: 1.4rem;
+  }
 }
 
 /* Action buttons */
@@ -228,19 +305,21 @@ a {
 
 .skill-btn {
   font-family: inherit;
-  font-size: 0.9rem;
+  font-size: 0.95rem;
   font-weight: 600;
-  padding: 0.5rem 1.1rem;
-  border-radius: 8px;
-  border: 1px solid var(--teal-mid);
-  background: var(--white);
-  color: var(--teal-dark);
+  padding: 0.65rem 1.4rem;
+  border-radius: 10px;
+  border: none;
+  background: var(--gradient);
+  color: var(--white);
   cursor: pointer;
-  transition: background 0.15s, color 0.15s, transform 0.05s;
+  box-shadow: var(--shadow-sm);
+  transition: box-shadow 0.15s, transform 0.05s, filter 0.15s;
 }
 
 .skill-btn:hover {
-  background: var(--teal-pale);
+  filter: brightness(1.05);
+  box-shadow: var(--shadow-md);
 }
 
 .skill-btn:active {

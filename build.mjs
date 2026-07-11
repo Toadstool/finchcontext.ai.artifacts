@@ -337,49 +337,66 @@ function agentCategoryLabel(name = "", regionName = "") {
   return label || "Business Process Automation";
 }
 
-// The "how to use it" copy that closes every intro — the copy-and-run workflow a
+// The "how to use it" copy that closes every hero — the copy-and-run workflow a
 // first-time visitor needs before reading the detailed steps below.
 const INTRO_COPY = {
   skill: {
-    what: "an AI skill",
     how: "Copy it into Claude or ChatGPT, add your own data, and run it. No sign-up and no cost — everything stays in your own account.",
   },
   agent: {
-    what: "an AI agent",
     how: "Copy it into Claude or ChatGPT, provide your data, and it runs each step end to end. No sign-up and no cost — everything stays in your own account.",
   },
 };
 
-// The crawlable SEO intro every skill/agent page leads with, in three ordered
-// parts so search and answer engines (and a first-time reader) get the page's
-// key facts in the same order every time:
-//   1. Category — that this is a free AI skill/agent *for <category>*, and part
-//      of FinchContext's collection of skills/agents for that category.
+// The page hero every skill/agent page leads with: a designed header block (not a
+// note callout) that presents the same three facts, in the same order, on every
+// page — the structure search and answer engines index best:
+//   1. Category — a badge row + lead sentence stating this is a free AI
+//      skill/agent *for <category>* (and <region>), part of FinchContext's
+//      library for that category.
 //   2. Name — the specific skill/agent by name, plus what it does (its
-//      description), so the page is anchored to the exact tool it documents.
+//      description), anchoring the page to the exact tool it documents.
 //   3. How to use it — the copy-into-Claude/ChatGPT-and-run workflow.
 function introBlock(kind, { name, categoryLabel, description, regionName } = {}) {
   const noun = kind === "agent" ? "agent" : "skill";
+  const kindLabel = kind === "agent" ? "AI Agent" : "AI Skill";
   const c = INTRO_COPY[kind] || INTRO_COPY.skill;
-  const category = categoryLabel || regionName || "";
+  const category = categoryLabel || "";
 
-  // 1. Category-first line: "This is a free AI <category> skill for <region> …".
-  const forRegion = regionName ? ` for ${esc(regionName)}` : "";
-  const categoryLine = category
-    ? `        <p class="skill-intro__category"><strong>This is a free AI ${esc(category)} ${noun}</strong>${forRegion} — one of FinchContext's ready-to-use AI ${noun}s for ${esc(category)} workflows.</p>\n`
-    : `        <p class="skill-intro__category"><strong>This is a free ${esc(c.what)}</strong> from FinchContext — ready to use.</p>\n`;
+  // 1. Category — the page's dominant header: "AI Skill for <category>", with a
+  //    small region eyebrow above it, so the very first thing a reader (and a
+  //    crawler) sees is that this is an AI skill/agent *for that category*.
+  const eyebrow = regionName
+    ? `        <p class="skill-hero__eyebrow">${esc(regionName)}</p>\n`
+    : "";
+  const titleText = category ? `${kindLabel} for ${esc(category)}` : `Free ${kindLabel}`;
+  const titleLine = `        <h2 class="skill-hero__title">${titleText}</h2>\n`;
 
-  // 2. Name line: the named skill/agent and what it does.
+  // 2. Name — a second line of the main title, only a little smaller, so the
+  //    specific skill/agent is highly visible alongside the category header.
   const nameLine = name
-    ? `        <p class="skill-intro__about"><strong>${esc(name)}.</strong>${description ? ` ${esc(description)}` : ""}</p>\n`
+    ? `        <p class="skill-hero__name">${esc(name)}</p>\n`
     : "";
 
-  // 3. How-to line.
-  const howLine = `        <p class="skill-intro__how"><strong>How to use it:</strong> ${esc(c.how)}</p>`;
+  const leadText = category
+    ? `Free and ready to use — one of FinchContext's AI ${noun}s for ${esc(category)} workflows, built to run in Claude or ChatGPT.`
+    : `Free and ready to use — copy it into Claude or ChatGPT and run it.`;
+  const leadLine = `        <p class="skill-hero__lead">${leadText}</p>\n`;
 
-  return `      <aside class="skill-intro" aria-label="About this ${kind} and how to use it">
-${categoryLine}${nameLine}${howLine}
-      </aside>`;
+  // Supporting detail — what this specific skill/agent does.
+  const aboutLine = description
+    ? `        <p class="skill-hero__about">${esc(description)}</p>\n`
+    : "";
+
+  // 3. How to use it — the smallest, labelled section.
+  const howLine = `        <div class="skill-hero__how">
+          <span class="skill-hero__how-label">How to use it</span>
+          <p>${esc(c.how)}</p>
+        </div>`;
+
+  return `      <header class="skill-hero" aria-label="About this ${kind} and how to use it">
+${eyebrow}${titleLine}${nameLine}${leadLine}${aboutLine}${howLine}
+      </header>`;
 }
 
 function pageTemplate({ title, description, keywords, canonical, region, regionName, bodyHtml, source, h1, steps, uuid, kind = "skill", categoryLabel = "", categoryHref = "", categoryPageLabel = "", categoryPageHref = "", copyLabel = "Copy & use skill" }) {
