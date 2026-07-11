@@ -1,0 +1,749 @@
+{
+  "category": "industry-solutions",
+  "skills": [
+    {
+      "uuid": "bc65cbdf-c0a7-4ed0-9466-64567e7135d8",
+      "name": "Build Eligibility Inquiry/Response EDI (X12 270/271)",
+      "description": "Build an ASC X12N 270 eligibility/benefit inquiry and parse the 271 response (005010X279A1) — source/receiver/subscriber/dependent hierarchy, NPI and member matching via DMG, EQ service-type codes, TRN trace round-trip, EB eligibility/benefit and AAA reject parsing, and a worked 270/271 example",
+      "tags": [
+        "270",
+        "271",
+        "eligibility",
+        "benefit inquiry",
+        "hipaa",
+        "x12",
+        "edi",
+        "005010",
+        "usa",
+        "real-time",
+        "core",
+        "coverage verification",
+        "convert"
+      ],
+      "region": "us",
+      "file": "industry-solutions/skills/build-270-271-eligibility-edi.md"
+    },
+    {
+      "uuid": "ec02eb0e-9680-4f93-9d7c-375d0980ec84",
+      "name": "Build Claim Status Inquiry EDI (X12 276/277)",
+      "description": "Convert a claim follow-up worklist into an X12 276 status request (005010X212) and parse the 277's STC codes into a worked follow-up list — the step between the 837 and the 835",
+      "tags": [
+        "healthcare-edi",
+        "x12",
+        "276",
+        "277",
+        "claim-status",
+        "hipaa",
+        "build",
+        "parse"
+      ],
+      "region": "us",
+      "file": "industry-solutions/skills/build-276-277-claim-status-edi.md"
+    },
+    {
+      "uuid": "17076c1a-4728-47ca-a02e-7ede39b53829",
+      "name": "Build Prior Authorization EDI (X12 278)",
+      "description": "Convert an authorization request into an X12 278 services review (005010X217) and parse the response's HCR action codes and certification number for the 837",
+      "tags": [
+        "healthcare-edi",
+        "x12",
+        "278",
+        "prior-authorization",
+        "hipaa",
+        "build",
+        "parse"
+      ],
+      "region": "us",
+      "file": "industry-solutions/skills/build-278-prior-authorization-edi.md"
+    },
+    {
+      "uuid": "1db3ce21-0713-4d72-a992-aeb4ee778ae5",
+      "name": "Build Premium Payment EDI (X12 820)",
+      "description": "Convert a group premium remittance into an X12 820 payment order — member RMR lines and signed retro adjustments that sum exactly to the BPR payment, with the reassociation trace",
+      "tags": [
+        "x12-820",
+        "premium-payment",
+        "united-states",
+        "healthcare-edi",
+        "edi",
+        "build"
+      ],
+      "region": "us",
+      "file": "industry-solutions/skills/build-820-premium-payment-edi.md"
+    },
+    {
+      "uuid": "59df132a-a42b-4729-bb5d-7dd7686d6c58",
+      "name": "Build Benefit Enrollment EDI (X12 834)",
+      "description": "Convert member eligibility changes into an ASC X12N 834 Benefit Enrollment and Maintenance transaction (005010X220A1) — sponsor/payer identification, INS maintenance types (add/change/terminate/reinstate) and relationship codes, HD coverage and effective dates, full-file vs change-file handling, and a worked example",
+      "tags": [
+        "834",
+        "enrollment",
+        "benefit maintenance",
+        "hipaa",
+        "x12",
+        "edi",
+        "005010",
+        "usa",
+        "eligibility",
+        "health plan",
+        "cms marketplace",
+        "convert"
+      ],
+      "region": "us",
+      "file": "industry-solutions/skills/build-834-enrollment-edi.md"
+    },
+    {
+      "uuid": "3f07631f-a7ba-4a60-9790-df22f863d0a6",
+      "name": "Build Health Care Claim EDI (X12 837)",
+      "description": "Convert a patient encounter into an ASC X12N 837 health care claim (837P 005010X222A1 / 837I X223A2 / 837D X224A2) — ISA/GS/ST envelope, hierarchical billing/subscriber/claim/service loops, NPI/ICD-10-CM/CPT-HCPCS mapping, diagnosis pointers, charge reconciliation, COB, and a worked 837P example",
+      "tags": [
+        "837",
+        "837p",
+        "837i",
+        "hipaa",
+        "x12",
+        "edi",
+        "health care claim",
+        "005010",
+        "usa",
+        "medical billing",
+        "icd-10",
+        "cpt",
+        "convert"
+      ],
+      "region": "us",
+      "file": "industry-solutions/skills/build-837-claim-edi.md"
+    },
+    {
+      "uuid": "64d9e6e7-e87d-4b54-8927-14be3db11d45",
+      "name": "Build ACA 1094-C/1095-C E-File (IRS AIR XML)",
+      "description": "Convert an ALE's health-coverage-offer data into the IRS AIR XML pair (Manifest + Form Data) for Forms 1094-C and 1095-C — Authoritative Transmittal, monthly full-time counts, Line 14/15/16 offer/contribution/safe-harbor codes, self-insured Part III, manifest checksum/count matching, deadlines, and a worked example",
+      "tags": [
+        "aca",
+        "1095-c",
+        "1094-c",
+        "air",
+        "affordable care act",
+        "irs",
+        "usa",
+        "e-file",
+        "xml",
+        "health coverage",
+        "ale",
+        "convert"
+      ],
+      "region": "us",
+      "file": "industry-solutions/skills/build-aca-1095c-air-xml.md"
+    },
+    {
+      "uuid": "fa1f3e69-f420-44af-9247-b769ab46a6e2",
+      "name": "Build an ACORD P&C Data Message (XML)",
+      "description": "Convert policy or claim (FNOL) data into an ACORD P&C/Surety XML message — SignonRq envelope, ClaimsNotificationAddRq / PolicyAddRq patterns, parties and coverages, ACORD code lists, and a worked example",
+      "tags": [
+        "insurance",
+        "acord",
+        "p-and-c",
+        "xml",
+        "data-exchange",
+        "us",
+        "convert"
+      ],
+      "region": "us",
+      "file": "industry-solutions/skills/build-acord-xml.md"
+    },
+    {
+      "uuid": "084a5ecc-402d-44e8-b8a9-852aad5707c0",
+      "name": "Build a Board Briefing Pack Pre-Read",
+      "description": "Convert an agenda and its source documents into a board pre-read — one agenda-keyed brief per item marked decision vs information, each with a BLUF summary, the ask, and source anchors",
+      "tags": [
+        "document-intelligence",
+        "board-pack",
+        "pre-read",
+        "governance",
+        "corporate-secretary",
+        "global",
+        "build"
+      ],
+      "region": "universal",
+      "file": "industry-solutions/skills/build-board-briefing-pack.md"
+    },
+    {
+      "uuid": "d060c69b-4601-4e89-a0db-c85566c0f60d",
+      "name": "Build a Contextual Document Review (Audience & Purpose Fit)",
+      "description": "Convert a draft plus a review context — the intended reader, purpose, and a legal/compliance/financial/plain-language lens with its rule set — into a structured review report with severity-ranked findings and a send/hold verdict",
+      "tags": [
+        "document-intelligence",
+        "document-review",
+        "audience",
+        "legal-review",
+        "plain-language",
+        "global",
+        "build"
+      ],
+      "region": "universal",
+      "file": "industry-solutions/skills/build-contextual-document-review.md"
+    },
+    {
+      "uuid": "0ea72abf-c8b0-4561-909d-ce2c9041881a",
+      "name": "إنشاء مطالبة صحية لدبي (eClaimLink) بصيغة XML",
+      "description": "حوّل زيارة سريرية وبيانات الفوترة إلى ملف مطالبة DHA eClaim بصيغة XML — المطالبة الصحية الإلكترونية التي يقدّمها مزوّدو دبي عبر منصة eClaimLink التابعة لهيئة الصحة بدبي (DHA) — معرّفات المرسِل والمستلِم، وبيانات المنتفع والهوية الإماراتية، وتشخيصات ICD-10-CM، وأنشطة بأكواد CPT/HCPCS والأدوية، والموافقة المسبقة، ومطابقتها مع إشعار الدفع، مع مثال",
+      "tags": [
+        "الإمارات",
+        "uae",
+        "dha",
+        "هيئة الصحة بدبي",
+        "eclaim",
+        "eclaimlink",
+        "مطالبة",
+        "التامين الصحي",
+        "icd-10",
+        "xml",
+        "build"
+      ],
+      "region": "uae",
+      "file": "industry-solutions/skills/build-dha-eclaim-xml.md"
+    },
+    {
+      "uuid": "bee71cff-9a66-4d6c-a260-4887d1a9e0ce",
+      "name": "Générer le Volet de Synthèse Médicale (VSM — CDA R2 / CI-SIS) pour le DMP",
+      "description": "Transformez une synthèse patient en Volet de Synthèse Médicale (VSM) au format HL7 CDA R2 conforme au CI-SIS, identifié par l'INS qualifiée (matricule INS + OID), pour alimenter le Dossier Médical Partagé (DMP) dans Mon espace santé via l'ANS — en-tête recordTarget/author/custodian (RPPS, FINESS/SIRET, Pro Santé Connect/CPS), sections antécédents, allergies, problèmes (CIM-10/SNOMED), traitements (CIP/ATC), validation schematron CI-SIS et versionnement setId/versionNumber",
+      "tags": [
+        "vsm",
+        "volet de synthese medicale",
+        "dmp",
+        "mon espace sante",
+        "cda",
+        "ci-sis",
+        "ans",
+        "ins",
+        "rpps",
+        "france",
+        "build",
+        "xml"
+      ],
+      "region": "france",
+      "file": "industry-solutions/skills/build-dmp-vsm-cda.md"
+    },
+    {
+      "uuid": "4b4036ea-65a6-4d6f-af4c-f03424b42ce0",
+      "name": "Build a Document Delta Summary (Two Versions)",
+      "description": "Convert two versions of a document into a change log grouped by significance — substantive, clarifying, editorial — each change with both texts, anchors, and who it favours where stated",
+      "tags": [
+        "document-intelligence",
+        "redline",
+        "version-comparison",
+        "delta",
+        "negotiation",
+        "global",
+        "build"
+      ],
+      "region": "universal",
+      "file": "industry-solutions/skills/build-document-delta-summary.md"
+    },
+    {
+      "uuid": "7b012f38-0381-48d7-bbd4-ffb57f4b1636",
+      "name": "Build a Structured Document Summary (Layered, Cited)",
+      "description": "Convert any business document into a layered, citation-anchored summary — one-line gist, abstract, key points with source refs, a facts register (parties, dates, amounts, obligations) and open questions",
+      "tags": [
+        "document-intelligence",
+        "summary",
+        "summarization",
+        "citations",
+        "global",
+        "knowledge-work",
+        "build"
+      ],
+      "region": "universal",
+      "file": "industry-solutions/skills/build-document-summary.md"
+    },
+    {
+      "uuid": "8768ca6b-b72c-428f-bcf1-02322a1ffac9",
+      "name": "إنشاء مطالبة صحية لأبوظبي (شفافية / دائرة الصحة) بصيغة XML",
+      "description": "حوّل زيارة سريرية إلى ملف Claim.Submission بصيغة XML وفق قاموس بيانات شفافية التابع لدائرة الصحة بأبوظبي للإرسال عبر منصة شفافية/رعاية — معرّفات المرسِل والمستلِم (ترخيص المزوّد، الدافع)، بيانات المطالبة (المنتفع، رقم الهوية الإماراتية، الإجمالي/حصة المريض/الصافي)، تشخيصات ICD-10-CM، أنشطة بأكواد CPT/HCPCS وأكواد الأدوية والخدمات، الموافقة المسبقة، مع مثال جاهز ومطابقته مع إشعار الدفع (Remittance.Advice)",
+      "tags": [
+        "شفافية",
+        "دائرة الصحة",
+        "ابوظبي",
+        "مطالبة",
+        "eclaim",
+        "icd-10",
+        "cpt",
+        "التامين الصحي",
+        "الامارات",
+        "xml",
+        "convert",
+        "رعاية"
+      ],
+      "region": "uae",
+      "file": "industry-solutions/skills/build-doh-shafafiya-xml.md"
+    },
+    {
+      "uuid": "81011797-16fd-4475-8381-6d2119639299",
+      "name": "eAU-Arbeitgeberabruf erstellen",
+      "description": "Erstellen Sie aus einem Fehlzeit-Ereignis den eAU-Arbeitgeberabruf — eine strukturierte Abrufanfrage, die der Arbeitgeber über das Entgeltabrechnungs-/DEÜV-Verfahren via KIM/TI an die Krankenkasse sendet, um den Datensatz der elektronischen Arbeitsunfähigkeitsbescheinigung (eAU) abzurufen — Versichertennummer, Betriebsnummer, Beginn/Ende der Arbeitsunfähigkeit, Erstbescheinigung/Folgebescheinigung, Abruf pro Fehlzeit, mit Beispiel",
+      "tags": [
+        "eau",
+        "arbeitsunfaehigkeitsbescheinigung",
+        "arbeitgeberabruf",
+        "krankenkasse",
+        "kim",
+        "ti",
+        "gkv",
+        "deutschland",
+        "datensatz",
+        "build"
+      ],
+      "region": "germany",
+      "file": "industry-solutions/skills/build-eau-anfrage.md"
+    },
+    {
+      "uuid": "077744f3-f180-43c0-a38b-18105eff8989",
+      "name": "EESZT eRecept (eVény) felírási esemény létrehozása",
+      "description": "Alakítsa át az orvosi gyógyszerrendelést EESZT (Elektronikus Egészségügyi Szolgáltatási Tér) eRecept / eVény felírási eseménnyé — a felíró orvos (pecsétszám) és intézmény, a beteg TAJ szerinti azonosítása, a rendelt készítmény (pl. TTT-kód), adagolás és támogatási jogcím, valamint a kiváltáskor használt EESZT eseményazonosító, a módosítás/visszavonás kezelésével és az érzékeny egészségügyi adatok védelmi szabályaival, kidolgozott példával",
+      "tags": [
+        "eeszt",
+        "erecept",
+        "eveny",
+        "elektronikus recept",
+        "egeszsegugy",
+        "taj",
+        "pecsetszam",
+        "ttt",
+        "magyarorszag",
+        "build",
+        "egeszsegugyi esemeny"
+      ],
+      "region": "hungary",
+      "file": "industry-solutions/skills/build-eeszt-erecept-record.md"
+    },
+    {
+      "uuid": "b070506e-9435-4d8e-8acd-26efd5b4888a",
+      "name": "EESZT egészségügyi esemény (EHR) rekord létrehozása",
+      "description": "Alakítsa át a klinikai ellátási eseményt (vizsgálat, ellátás, felvétel, elbocsátás, dokumentum) EESZT-be jelentendő egészségügyi eseménnyé — a szolgáltató és szolgáltatási pont, a beteg TAJ szerinti azonosítása, az esemény típusa és időpontja, a BNO diagnózis- és beavatkozáskódok, a kezelőorvos (pecsétszám) és a csatolt egészségügyi dokumentumok (pl. zárójelentés), az önrendelkezési / hozzáférési és adatvédelmi szabályok betartásával, kidolgozott példával",
+      "tags": [
+        "eeszt",
+        "egeszsegugyi esemeny",
+        "ehr",
+        "egeszsegugy",
+        "bno",
+        "taj",
+        "pecsetszam",
+        "zarojelentes",
+        "magyarorszag",
+        "build"
+      ],
+      "region": "hungary",
+      "file": "industry-solutions/skills/build-eeszt-event-record.md"
+    },
+    {
+      "uuid": "20cf4095-e60f-4774-aea1-36fb62bc86de",
+      "name": "إنشاء الوصفة الطبية الإلكترونية لدبي (eClaimLink) بصيغة XML",
+      "description": "حوّل وصفة طبية سريرية إلى ملف الوصفة الطبية الإلكترونية بصيغة XML ضمن منظومة eClaimLink التابعة لهيئة الصحة بدبي (DHA) — رأس الوصفة وتوجيهها، وبيانات المنتفع والدافع والهوية الإماراتية، والطبيب الواصف برقم ترخيص DHA، والتشخيصات بترميز ICD-10-CM، وأسطر الأدوية بكود دواء دبي (DDC) مع الجرعة والتكرار والمدة والكمية، وعدد السجلات، مع مثال يُربط لاحقاً بمطالبة الصيدلية",
+      "tags": [
+        "الإمارات",
+        "uae",
+        "eprescription",
+        "الوصفة الطبية",
+        "eclaimlink",
+        "dha",
+        "هيئة الصحة بدبي",
+        "كود دواء دبي",
+        "ddc",
+        "icd-10",
+        "xml",
+        "build"
+      ],
+      "region": "uae",
+      "file": "industry-solutions/skills/build-eprescription-eclaim.md"
+    },
+    {
+      "uuid": "aa01ac82-4b03-4ed6-a0bc-6e59117aad0d",
+      "name": "eRezept-FHIR-Bundle (gematik-Profile) erzeugen",
+      "description": "Wandeln Sie eine Verordnung in ein HL7-FHIR-Bundle nach den gematik/KBV-eRezept-Profilen um, das über die Telematikinfrastruktur (TI) an den E-Rezept-Fachdienst übermittelt wird — Composition, MedicationRequest, Medication (PZN), Patient (KVNR), Practitioner (LANR), Organization (BSNR) und Coverage (IK), Aut-idem-Kennzeichen, qualifizierte elektronische Signatur (QES), Workflow 160 (GKV), mit Beispiel",
+      "tags": [
+        "erezept",
+        "e-rezept",
+        "fhir",
+        "gematik",
+        "kbv",
+        "telematikinfrastruktur",
+        "ti",
+        "pzn",
+        "kvnr",
+        "deutschland",
+        "convert",
+        "build"
+      ],
+      "region": "germany",
+      "file": "industry-solutions/skills/build-erezept-fhir-bundle.md"
+    },
+    {
+      "uuid": "92ce2078-f274-4331-a872-998299cb0db7",
+      "name": "Build an Executive Summary (BLUF One-Pager)",
+      "description": "Convert a long report and its decision context into a one-page BLUF executive summary — bottom line, 3–5 findings with so-whats, recommendations with owners, dated decision asks, and risks — every figure recomputed",
+      "tags": [
+        "document-intelligence",
+        "executive-summary",
+        "bluf",
+        "board-pack",
+        "decision-memo",
+        "global",
+        "build"
+      ],
+      "region": "universal",
+      "file": "industry-solutions/skills/build-executive-summary.md"
+    },
+    {
+      "uuid": "cb422609-2617-43b5-beeb-ded3f27328a3",
+      "name": "Générer une feuille de soins électronique (FSE — norme B2 / SESAM-Vitale)",
+      "description": "Convertissez un acte de soins en feuille de soins électronique (FSE) au format norme B2 inter-régime pour la télétransmission SESAM-Vitale à l'Assurance Maladie — identification de l'assuré (NIR + rang, caisse de rattachement) via la Carte Vitale, identification du PS (RPPS/FINESS/numéro AM), codage des actes (CCAM/NGAP), taux de remboursement, part AMO/AMC, ticket modérateur, participation forfaitaire et franchises, tiers payant et pièces SCOR, avec un exemple prêt pour le retour NOEMIE",
+      "tags": [
+        "fse",
+        "feuille de soins electronique",
+        "norme b2",
+        "sesam-vitale",
+        "assurance maladie",
+        "cnam",
+        "carte vitale",
+        "ccam",
+        "ngap",
+        "noemie",
+        "scor",
+        "france",
+        "convert"
+      ],
+      "region": "france",
+      "file": "industry-solutions/skills/build-fse-b2-sesam-vitale.md"
+    },
+    {
+      "uuid": "6824b206-7d1d-46bc-a569-dfb567ae354f",
+      "name": "Tag an IFRS 17 Insurance Disclosure (ESEF Inline XBRL)",
+      "description": "Convert a listed insurer's IFRS 17 financial statements into ESEF Inline-XBRL tagging — insurance contract liabilities, CSM and risk-adjustment movements, IFRS taxonomy elements, anchored extensions, note block tagging, and a worked example",
+      "tags": [
+        "insurance",
+        "ifrs-17",
+        "esef",
+        "ixbrl",
+        "xbrl",
+        "financial-statements",
+        "european-union",
+        "convert"
+      ],
+      "region": "european-union",
+      "file": "industry-solutions/skills/build-ifrs17-esef-tagging.md"
+    },
+    {
+      "uuid": "f733bdd5-4f26-41ad-8b83-7c9133962206",
+      "name": "Build the Insurance Premium Tax Return (IPT100)",
+      "description": "Convert premium ledgers into the HMRC Insurance Premium Tax return (IPT100) — standard (12%) and higher (20%) rate splits, exempt premiums, cash vs special accounting scheme, adjustments, net IPT payable, and a worked example",
+      "tags": [
+        "insurance",
+        "insurance-premium-tax",
+        "ipt",
+        "hmrc",
+        "tax",
+        "uk",
+        "convert"
+      ],
+      "region": "uk",
+      "file": "industry-solutions/skills/build-ipt-return.md"
+    },
+    {
+      "uuid": "8f57fd1d-b61d-4838-b125-e9f7e6b3b528",
+      "name": "電子レセプト（RECEIPT .UKE）をオンライン請求向けに生成",
+      "description": "月次の診療内容を電子レセプト（診療報酬明細書）の .UKE CSV形式に変換し、社会保険診療報酬支払基金・国保連へのオンライン請求に対応 — RECEIPTC（医科）/D（歯科）/S（調剤）の記録条件仕様、IR/RE/HO/KO/SI/IY/TO/CO/SY 各レコード、保険者番号・記号番号、点数×回数（1点＝10円）、給付割合と一部負担金、診療行為・医薬品・傷病名マスターコード、提出例（毎月10日まで）",
+      "tags": [
+        "レセプト",
+        "電子レセプト",
+        "uke",
+        "オンライン請求",
+        "診療報酬明細書",
+        "支払基金",
+        "国保連",
+        "点数",
+        "記録条件仕様",
+        "日本",
+        "convert",
+        "健康保険"
+      ],
+      "region": "japan",
+      "file": "industry-solutions/skills/build-iryo-receipt-uke.md"
+    },
+    {
+      "uuid": "8689c67d-3022-42a7-9cd7-b61ae51fd446",
+      "name": "Build a Decisions & Actions Register from Meeting Minutes",
+      "description": "Convert meeting minutes, notes or a transcript into a decisions-and-actions register — every decision with its mover and dissents, every action with owner, deadline and status, all anchored to the source",
+      "tags": [
+        "document-intelligence",
+        "minutes",
+        "actions",
+        "decisions",
+        "governance",
+        "global",
+        "build"
+      ],
+      "region": "universal",
+      "file": "industry-solutions/skills/build-minutes-decisions-actions-register.md"
+    },
+    {
+      "uuid": "245d8758-e88b-4d8a-978f-820b5e930946",
+      "name": "Build a NAIC Statutory Annual Statement Dataset",
+      "description": "Convert a US insurer's statutory-basis financials into the NAIC Annual/Quarterly Statement dataset — Assets/Liabilities-Surplus/Statement of Income pages, Schedule T premium allocation, P&C vs Life vs Health blank, balance-sheet and surplus reconciliation, and a worked example",
+      "tags": [
+        "insurance",
+        "naic",
+        "statutory-accounting",
+        "annual-statement",
+        "financial-statements",
+        "us",
+        "convert"
+      ],
+      "region": "us",
+      "file": "industry-solutions/skills/build-naic-annual-statement.md"
+    },
+    {
+      "uuid": "4fa27fb5-75fc-46f5-9d13-ac59ded60662",
+      "name": "NEAK támogatási / finanszírozási elszámolás létrehozása",
+      "description": "Alakítsa át a gyógyszerkiadási vagy ellátási adatokat NEAK (Nemzeti Egészségbiztosítási Alapkezelő) támogatási / finanszírozási elszámolássá — a patika/szolgáltató NEAK-kódja és finanszírozási szerződése, tételenként a termék-/szolgáltatáskód (TTT / OENO), az EESZT kiadási hivatkozás, a támogatási jogcím, a térítési díj és az igényelt TB-támogatás (bruttó − térítési díj), időszaki összesítéssel és helyesbítéssel; a riportformátum portál- és verziófüggő (használat előtt egyeztetendő), kidolgozott példával",
+      "tags": [
+        "neak",
+        "tb-tamogatas",
+        "finanszirozasi elszamolas",
+        "tamogatasi elszamolas",
+        "egeszsegugy",
+        "eeszt",
+        "pupha",
+        "teritesi dij",
+        "magyarorszag",
+        "build"
+      ],
+      "region": "hungary",
+      "file": "industry-solutions/skills/build-neak-reimbursement-claim.md"
+    },
+    {
+      "uuid": "2e4808dc-7a66-4aac-95d5-ae2711bbdd85",
+      "name": "Budowa dokumentu zdarzenia medycznego (HL7 CDA dla platformy P1)",
+      "description": "Przekształć zdarzenie kliniczne (porada, hospitalizacja, procedura) w ustrukturyzowany rekord zdarzenia medycznego i powiązaną elektroniczną dokumentację medyczną (EDM) w formacie HL7 CDA raportowaną przez świadczeniodawcę do platformy P1 prowadzonej przez CeZ i udostępnianą NFZ — identyfikacja pacjenta (PESEL), lekarza (PWZ) i podmiotu (RPWDL/REGON), kody ICD-10 i ICD-9 PL, powiązanie zdarzenia z dokumentem EDM oraz walidacja wg krajowej implementacji PIK HL7 CDA",
+      "tags": [
+        "zdarzenie medyczne",
+        "edm",
+        "hl7 cda",
+        "p1",
+        "cez",
+        "nfz",
+        "e-zdrowie",
+        "polska",
+        "icd-10",
+        "pwz",
+        "build",
+        "convert"
+      ],
+      "region": "poland",
+      "file": "industry-solutions/skills/build-nfz-medical-event-cda.md"
+    },
+    {
+      "uuid": "2bbd28a0-702b-40ea-8751-f4c252ce7cee",
+      "name": "Budowa elektronicznego zwolnienia lekarskiego (eZLA)",
+      "description": "Przekształć ocenę lekarza o czasowej niezdolności do pracy w ustrukturyzowany rekord eZLA wystawiany na PUE ZUS i automatycznie kierowany do ZUS, płatnika (pracodawcy) i NFZ — identyfikacja ubezpieczonego (PESEL) i lekarza (PWZ), okres niezdolności od–do, kod statystyczny ICD-10 i kody literowe A–E, opieka nad członkiem rodziny, wskazanie reżimu (chory może chodzić / powinien leżeć) i miejsce pobytu; jedno eZLA na płatnika/tytuł, uzgodnienie z RSA/RCA",
+      "tags": [
+        "ezla",
+        "zla",
+        "zwolnienie lekarskie",
+        "pue zus",
+        "zus",
+        "nfz",
+        "e-zdrowie",
+        "polska",
+        "icd-10",
+        "pwz",
+        "build",
+        "convert"
+      ],
+      "region": "poland",
+      "file": "industry-solutions/skills/build-nfz-zla-record.md"
+    },
+    {
+      "uuid": "aa953634-13b2-4dc9-87f6-52a592495d78",
+      "name": "Build NHS EPS Prescription Message (HL7/FHIR)",
+      "description": "Assemble a prescriber's medication order into an Electronic Prescription Service (EPS) message for submission to the NHS Spine — dm+d medicine coding, prescriber/patient/dispenser routing, HL7 V3 / FHIR R4 resources under SCCI0052, with a worked example.",
+      "tags": [
+        "united kingdom",
+        "uk",
+        "nhs",
+        "eps",
+        "electronic prescription service",
+        "spine",
+        "fhir",
+        "hl7",
+        "healthcare",
+        "build"
+      ],
+      "region": "uk",
+      "file": "industry-solutions/skills/build-nhs-eps-prescription-message.md"
+    },
+    {
+      "uuid": "2147ae28-135b-42bb-8156-46bb15582bfb",
+      "name": "Build a Plain-Language Rewrite Plan",
+      "description": "Convert a document and its reader profile into a plain-language rewrite plan — jargon register with replacements, sentence and structure findings, readability metrics recomputed, and rewritten passages",
+      "tags": [
+        "document-intelligence",
+        "plain-language",
+        "readability",
+        "rewrite",
+        "communications",
+        "global",
+        "build"
+      ],
+      "region": "universal",
+      "file": "industry-solutions/skills/build-plain-language-rewrite-plan.md"
+    },
+    {
+      "uuid": "c46d6376-034d-40f1-bbe3-f573b211fcda",
+      "name": "Build a Regulatory-Change Impact Brief",
+      "description": "Convert a new rule, act or amendment (Federal Register, EUR-Lex, UK SI, or any gazette text) into an impact brief — applicability test, obligations table with effective and compliance dates, and an affected-policy map",
+      "tags": [
+        "document-intelligence",
+        "regulatory-change",
+        "horizon-scanning",
+        "compliance",
+        "federal-register",
+        "eur-lex",
+        "global",
+        "build"
+      ],
+      "region": "universal",
+      "file": "industry-solutions/skills/build-regulatory-change-impact-brief.md"
+    },
+    {
+      "uuid": "e3fa51f7-1809-4145-b4ec-a8a8f87f8101",
+      "name": "Build E-Prescribing Transaction (NCPDP SCRIPT)",
+      "description": "Convert a prescription into an NCPDP SCRIPT XML transaction (NewRx, renewal, change, cancel, RxFill, ePA, EPCS) — patient/prescriber/pharmacy identifiers (NPI/DEA/SPI/NCPDP ID), NDC/RxNorm drug coding, coded quantity units, structured Sig, EPCS two-factor signing for controlled substances, Surescripts routing, and a worked NewRx example",
+      "tags": [
+        "ncpdp script",
+        "e-prescribing",
+        "eprescribe",
+        "epcs",
+        "surescripts",
+        "rxnorm",
+        "ndc",
+        "healthcare",
+        "usa",
+        "prescription",
+        "convert"
+      ],
+      "region": "us",
+      "file": "industry-solutions/skills/build-script-eprescribe.md"
+    },
+    {
+      "uuid": "cd103116-8bb1-4272-ba66-40c8941ffe4e",
+      "name": "Build a Solvency II QRT (EIOPA XBRL Instance)",
+      "description": "Convert an insurer's balance sheet, own funds and capital figures into a Solvency II Quantitative Reporting Template XBRL instance (EIOPA taxonomy/DPM) — S.02.01 balance sheet, S.23.01 own funds by tier, S.25/S.28 SCR/MCR, dimensional contexts, and a worked example",
+      "tags": [
+        "insurance",
+        "solvency-ii",
+        "qrt",
+        "eiopa",
+        "xbrl",
+        "prudential-reporting",
+        "european-union",
+        "convert"
+      ],
+      "region": "european-union",
+      "file": "industry-solutions/skills/build-solvency-ii-qrt-xbrl.md"
+    },
+    {
+      "uuid": "0a1b8368-306d-47e0-aa1f-5925039fa09f",
+      "name": "Build a Solvency UK Return (PRA XBRL Instance)",
+      "description": "Convert a UK insurer's balance sheet, own funds and capital figures into a Solvency UK / National Specific Template XBRL return (Bank of England taxonomy) for BEEDS/RegData — retained QRTs plus NS.xx templates, SCR/MCR reconciliation, and a worked example",
+      "tags": [
+        "insurance",
+        "solvency-uk",
+        "pra",
+        "bank-of-england",
+        "beeds",
+        "xbrl",
+        "prudential-reporting",
+        "uk",
+        "convert"
+      ],
+      "region": "uk",
+      "file": "industry-solutions/skills/build-solvency-uk-qrt-xbrl.md"
+    },
+    {
+      "uuid": "1f05c761-42d4-4747-8e5f-da89d606ba2e",
+      "name": "Build the German Insurance Tax Return (Versicherungsteuer-Anmeldung — ELSTER XML)",
+      "description": "Convert insurer premium data into the German Versicherungsteuer-Anmeldung as ELSTER XML (via ERiC to the BZSt) — 19% standard and reduced rates, exempt premiums, Feuerschutzsteuer interaction, self-assessed tax, and a worked example",
+      "tags": [
+        "insurance",
+        "versicherungsteuer",
+        "insurance-tax",
+        "elster",
+        "bzst",
+        "tax",
+        "germany",
+        "convert"
+      ],
+      "region": "germany",
+      "file": "industry-solutions/skills/build-versicherungsteuer-anmeldung.md"
+    },
+    {
+      "uuid": "77d14ce2-3c78-40a1-b488-e140a2715a65",
+      "name": "Parse Health Care Remittance EDI (X12 835)",
+      "description": "Parse an ASC X12N 835 remittance advice (005010X221A1) into postable A/R data — BPR/TRN payment reassociation, CLP claim and SVC service-line payments, CAS adjustments by group code (CO/PR/OA/PI/CR) and CARC/RARC, PLB provider-level adjustments, reconciliation rules, and a worked posting example",
+      "tags": [
+        "835",
+        "era",
+        "remittance advice",
+        "hipaa",
+        "x12",
+        "edi",
+        "005010",
+        "usa",
+        "carc",
+        "rarc",
+        "accounts receivable",
+        "denial",
+        "parse"
+      ],
+      "region": "us",
+      "file": "industry-solutions/skills/parse-835-remittance-edi.md"
+    },
+    {
+      "uuid": "9bda8a41-34de-4bb8-afe5-bcb995720cfb",
+      "name": "Parse X12 999/277CA Acknowledgments",
+      "description": "Convert 999 and 277CA acknowledgment EDI into a claim triage dataset — batch status, decoded category/status codes per claim and a fix-and-resubmit worklist reconciled to the 837",
+      "tags": [
+        "x12-999",
+        "277ca",
+        "united-states",
+        "healthcare-edi",
+        "acknowledgment",
+        "claims",
+        "parse"
+      ],
+      "region": "us",
+      "file": "industry-solutions/skills/parse-999-277ca-acknowledgment.md"
+    },
+    {
+      "uuid": "af89e4df-c0ec-46a9-b05a-d1377d4735bb",
+      "name": "Analyser le retour NOEMIE (norme NOEMIE 580 — RSP)",
+      "description": "Analysez un message de retour NOEMIE (norme NOEMIE 580 — retour signalement et paiement) reçu de l'Assurance Maladie pour produire des données de rapprochement (paiements, rejets/RSP, signalements) rapprochées des feuilles de soins électroniques (FSE) télétransmises en norme B2 — appariement par lot et numéro de facture (NIR, date de soins), décodage des codes rejet/RSP, rapprochement montant payé vs montant demandé, référence de virement pour le lettrage bancaire, et réémission des rejets",
+      "tags": [
+        "noemie",
+        "noemie 580",
+        "rsp",
+        "retour",
+        "assurance maladie",
+        "cnam",
+        "fse",
+        "norme b2",
+        "sesam-vitale",
+        "rapprochement",
+        "france",
+        "parse"
+      ],
+      "region": "france",
+      "file": "industry-solutions/skills/parse-noemie-retour.md"
+    }
+  ]
+}

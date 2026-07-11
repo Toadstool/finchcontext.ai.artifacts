@@ -1,0 +1,1531 @@
+{
+  "category": "indirect-tax-trade",
+  "skills": [
+    {
+      "uuid": "6d256108-3011-4495-ab65-34f80f9db0e3",
+      "name": "Build the Business Tax Return (Form 401)",
+      "description": "Convert sales and purchases into the Taiwan Form 401 business-tax return — taxable/zero-rated/exempt sales, 5% output tax, deductible input tax and tax payable — for MOF e-Filing",
+      "tags": [
+        "vat",
+        "form-401",
+        "taiwan",
+        "business-tax",
+        "mof",
+        "gui",
+        "build"
+      ],
+      "region": "taiwan",
+      "file": "indirect-tax-trade/skills/build-401-business-tax.md"
+    },
+    {
+      "uuid": "0fa11e18-6fa4-4abc-af31-f539100e3cb6",
+      "name": "Build an AES/EEI Export Filing (ACE AESDirect)",
+      "description": "Convert export shipment documents into the Electronic Export Information dataset for ACE AESDirect — parties, Schedule B lines, recomputed values and license codes — filed pre-departure for the ITN",
+      "tags": [
+        "aes",
+        "eei",
+        "united-states",
+        "customs",
+        "export",
+        "aesdirect",
+        "build"
+      ],
+      "region": "us",
+      "file": "indirect-tax-trade/skills/build-aes-eei-filing.md"
+    },
+    {
+      "uuid": "09c29ec5-99b2-4d37-9936-0f17e39ed1b2",
+      "name": "Build the Dutch VAT Return (BTW-aangifte)",
+      "description": "Convert a VAT ledger into the Dutch BTW-aangifte SBR/XBRL dataset for Digipoort — rubriek 1a-5g mapping, reverse-charge and intra-EU rubrieken, KOR small-business scheme, and ICP consistency",
+      "tags": [
+        "vat",
+        "btw-aangifte",
+        "netherlands",
+        "digipoort",
+        "sbr",
+        "xbrl",
+        "belastingdienst",
+        "xml",
+        "build",
+        "convert"
+      ],
+      "region": "netherlands",
+      "file": "indirect-tax-trade/skills/build-btw-aangifte.md"
+    },
+    {
+      "uuid": "03d9fe31-7d1c-4a0e-846f-8c35807a9bb4",
+      "name": "Build CBAM Quarterly Report (Transitional Registry XML)",
+      "description": "Convert data on imports of CBAM-covered goods (steel, aluminium, cement, fertilisers, hydrogen, electricity) and their embedded direct/indirect emissions into the CBAM quarterly report XML uploaded to the Transitional Registry — CN code, country of origin, quantity, installation, emissions and carbon price — under Regulation (EU) 2023/956",
+      "tags": [
+        "customs",
+        "environment",
+        "european-union",
+        "eu",
+        "cbam",
+        "carbon",
+        "embedded-emissions",
+        "transitional-registry",
+        "xml",
+        "convert",
+        "build"
+      ],
+      "region": "european-union",
+      "file": "indirect-tax-trade/skills/build-cbam-quarterly-report-xml.md"
+    },
+    {
+      "uuid": "c33bcd43-3dc0-4768-94b6-bd44afd4679e",
+      "name": "Build a CBP Entry Summary Dataset (Form 7501)",
+      "description": "Convert import invoice and arrival data into the CBP Form 7501 entry-summary dataset — HTS lines, entered values, and recomputed duty, MPF and HMF — organized by 7501 blocks for ABI filing",
+      "tags": [
+        "cbp",
+        "form-7501",
+        "united-states",
+        "customs",
+        "import",
+        "entry-summary",
+        "build"
+      ],
+      "region": "us",
+      "file": "indirect-tax-trade/skills/build-cbp-entry-summary-7501.md"
+    },
+    {
+      "uuid": "142ddcad-3b2d-4d0c-8eea-c2bab01a88f2",
+      "name": "Build a UK CDS Customs Declaration",
+      "description": "Convert commercial shipment documents into a CDS declaration data-element set (groups 1–8) — EORIs, procedure and commodity codes, valuation, and recomputed duty and import VAT",
+      "tags": [
+        "customs",
+        "cds",
+        "uk",
+        "hmrc",
+        "import",
+        "export",
+        "declaration",
+        "build"
+      ],
+      "region": "uk",
+      "file": "indirect-tax-trade/skills/build-cds-declaration.md"
+    },
+    {
+      "uuid": "2283b2c8-f10e-4a1d-97b7-50edd87a7e79",
+      "name": "Build the Annual Client Listing XML",
+      "description": "Convert customer revenue data into the Belgian annual VAT client-listing XML for Intervat (ClientListingConsignment) — declarant header, one Client per VAT-registered customer over EUR 250 turnover with turnover and VAT, plus nil and replacement listings, due 31 March",
+      "tags": [
+        "vat",
+        "client-listing",
+        "belgium",
+        "belgie",
+        "belgique",
+        "intervat",
+        "fod-financien",
+        "spf-finances",
+        "clientlistingconsignment",
+        "annual-listing",
+        "xml",
+        "build",
+        "convert"
+      ],
+      "region": "belgium",
+      "file": "indirect-tax-trade/skills/build-client-listing-xml.md"
+    },
+    {
+      "uuid": "f6da3ad2-d9da-44e3-b8e2-7b7908b8abb5",
+      "name": "Build China customs declaration (报关单) data via the Single Window",
+      "description": "Convert shipment data into the China customs declaration (报关单 / 进出口货物报关单) dataset lodged through the China International Trade Single Window (中国国际贸易单一窗口) to the General Administration of Customs (海关总署 / GACC), mapping header parties (统一社会信用代码), 监管方式, 成交方式 (FOB/CIF/CFR), freight/insurance and commodity items with 10-digit HS codes (商品编号)",
+      "tags": [
+        "china",
+        "customs",
+        "报关单",
+        "single-window",
+        "单一窗口",
+        "gacc",
+        "hs-code",
+        "convert",
+        "build"
+      ],
+      "region": "china",
+      "file": "indirect-tax-trade/skills/build-customs-declaration-single-window.md"
+    },
+    {
+      "uuid": "61a76704-d262-44ef-a1bc-7bd45c5a19a2",
+      "name": "Build the D300 VAT Return XML (Decont de TVA)",
+      "description": "Convert a VAT ledger into the Romanian D300 (Decont de TVA) XML for ANAF — output and input TVA by rate, intra-EU acquisitions and reverse-charge rows, official rand numbering, sold TVA de plata / de recuperat, and consistency with e-Factura and SAF-T",
+      "tags": [
+        "vat",
+        "tva",
+        "d300",
+        "decont-tva",
+        "romania",
+        "anaf",
+        "vat-return",
+        "reverse-charge",
+        "xml",
+        "build",
+        "convert"
+      ],
+      "region": "romania",
+      "file": "indirect-tax-trade/skills/build-d300-vat-return.md"
+    },
+    {
+      "uuid": "453e5aed-2880-4c21-a49e-e85db350cfd4",
+      "name": "Construir el archivo de lote DIOT (operaciones con terceros)",
+      "description": "Convierta las operaciones con terceros del periodo en el archivo de lote de la DIOT (Declaración Informativa de Operaciones con Terceros) que se carga en el portal del SAT —un registro por proveedor con Tipo de Tercero, Tipo de Operación, RFC del proveedor (o datos del extranjero), valor de actos por tasa de IVA y el IVA acreditable—, con reglas de cálculo, layout delimitado por barras y un ejemplo trabajado",
+      "tags": [
+        "mexico",
+        "méxico",
+        "diot",
+        "iva",
+        "vat",
+        "sat",
+        "proveedor",
+        "iva acreditable",
+        "operaciones con terceros",
+        "batch",
+        "convert"
+      ],
+      "region": "mexico",
+      "file": "indirect-tax-trade/skills/build-diot-batch.md"
+    },
+    {
+      "uuid": "6a2d4e8c-1b39-4f7a-9d05-3e8c7b2a1f64",
+      "name": "Vytvoření přiznání k DPH (DPHDP3) ve formátu XML",
+      "description": "Převeďte evidenci DPH na české přiznání k DPH (DPHDP3) ve formátu XML pro EPO / MOJE daně — řádky pro tuzemská plnění v základní a snížené sazbě, pořízení z EU a reverse charge, nárok na odpočet (plný/poměrný/krácený koeficientem), výpočet daňové povinnosti (ř.64) nebo nadměrného odpočtu (ř.65), zosúladenie s kontrolním a souhrnným hlášením, s příkladem (schéma dphdp3_epo2.xsd)",
+      "tags": [
+        "dph",
+        "dphdp3",
+        "priznani k dph",
+        "epo",
+        "moje dane",
+        "financni sprava",
+        "ceska republika",
+        "xml",
+        "convert",
+        "vat",
+        "odpocet"
+      ],
+      "region": "czech",
+      "file": "indirect-tax-trade/skills/build-dphdp3-xml.md"
+    },
+    {
+      "uuid": "f62684c6-138f-4f11-90b7-19db07655a60",
+      "name": "Vytvoření kontrolního hlášení (DPHKH1) ve formátu XML",
+      "description": "Převeďte transakční evidenci DPH na české kontrolní hlášení (DPHKH1) ve formátu XML pro EPO / MOJE daně — oddíly A.1–A.5 a B.1–B.3 podle prahu 10 000 Kč, identifikace odběratele/dodavatele (DIČ), evidenční číslo daňového dokladu, DUZP, základ a daň podle sazby, kontrolní součty oddílu C a zosúladenie s přiznáním DPHDP3, s příkladem (schéma dphkh1_epo2.xsd)",
+      "tags": [
+        "dph",
+        "dphkh1",
+        "kontrolni hlaseni",
+        "epo",
+        "moje dane",
+        "financni sprava",
+        "ceska republika",
+        "xml",
+        "build",
+        "vat",
+        "dic"
+      ],
+      "region": "czech",
+      "file": "indirect-tax-trade/skills/build-dphkh1-xml.md"
+    },
+    {
+      "uuid": "b8f0c3a6-5d12-4e9b-8a47-2c6f1e0d9b35",
+      "name": "Vytvorenie daňového priznania k DPH vo formáte XML",
+      "description": "Preveďte evidenciu DPH na slovenské daňové priznanie k DPH vo formáte XML pre Finančnú správu (eDane) — DPH na výstupe v základnej a zníženej sadzbe, nadobudnutie z EÚ a reverse charge, odpočítanie dane (plné/pomerné/koeficient), výpočet vlastnej daňovej povinnosti alebo nadmerného odpočtu, zosúladenie s kontrolným výkazom (KVDPH) a súhrnným výkazom (SVDPH), s vyriešeným príkladom",
+      "tags": [
+        "dph",
+        "danove priznanie",
+        "dphv",
+        "financna sprava",
+        "edane",
+        "slovensko",
+        "xml",
+        "convert",
+        "vat",
+        "odpocet",
+        "kvdph"
+      ],
+      "region": "slovakia",
+      "file": "indirect-tax-trade/skills/build-dphv-xml.md"
+    },
+    {
+      "uuid": "f1a47382-2e5a-47d2-9de0-d91957f56df4",
+      "name": "Build EC Sales List VAT101 — Northern Ireland (XML/Online)",
+      "description": "Assemble a business's B2B supplies of goods moved from Northern Ireland to VAT-registered EU customers into the EC Sales List (form VAT101) for HMRC's online / CSV/XML submission — customer country code, XI/EU VAT number and value, NI-only scope under the Windsor Framework, with a worked example.",
+      "tags": [
+        "united kingdom",
+        "uk",
+        "vat",
+        "ec sales list",
+        "vat101",
+        "northern ireland",
+        "windsor framework",
+        "hmrc",
+        "xml",
+        "build"
+      ],
+      "region": "uk",
+      "file": "indirect-tax-trade/skills/build-ec-sales-list-vat101-ni.md"
+    },
+    {
+      "uuid": "31fc63ae-1c5c-4245-847e-8e3e68f07105",
+      "name": "EKÁER közúti áruforgalom-bejelentés XML létrehozása",
+      "description": "Alakítsa át a kockázatos termékek tervezett közúti szállítását EKÁER (Elektronikus Közúti Áruforgalom Ellenőrző Rendszer) bejelentés XML-jévé a NAV EKÁER rendszerébe — az adószám és az irány (Közösségen belüli beszerzés / értékesítés vagy első belföldi adóköteles értékesítés), a feladó és címzett, a fel- és lerakodási hely, a tételek VTSZ-kóddal, bruttó tömeggel és értékkel, a gépjármű rendszáma, valamint a 15 jegyű EKÁER szám kezelése, kidolgozott példával",
+      "tags": [
+        "ekaer",
+        "nav",
+        "kozuti aruforgalom",
+        "kockazatos termek",
+        "vtsz",
+        "rendszam",
+        "afa",
+        "magyarorszag",
+        "xml",
+        "build"
+      ],
+      "region": "hungary",
+      "file": "indirect-tax-trade/skills/build-ekaer-xml.md"
+    },
+    {
+      "uuid": "227ec165-6f84-4894-a8e5-99d54d4f4b4d",
+      "name": "Générer l'état récapitulatif TVA (ERTVA — DEBWEB2 / EMEBI-XML)",
+      "description": "Transformez les livraisons intracommunautaires B2B (biens et prestations de services taxables chez le preneur) en état récapitulatif TVA (ERTVA), déposé auprès de la Douane (DGDDI) via le portail DEBWEB2 au format EMEBI-XML — numéro de TVA intracommunautaire du client, code régime (21 biens, 30 services B2B, triangulaire), montant fiscal en euros, dépôt mensuel sans seuil, distinct de l'enquête statistique EMEBI, avec rapprochement aux lignes intracommunautaires exonérées de la CA3",
+      "tags": [
+        "ertva",
+        "etat recapitulatif tva",
+        "deb",
+        "debweb2",
+        "emebi",
+        "dgddi",
+        "douane",
+        "tva intracommunautaire",
+        "france",
+        "convert",
+        "xml",
+        "vat"
+      ],
+      "region": "france",
+      "file": "indirect-tax-trade/skills/build-ertva-recapitulative.md"
+    },
+    {
+      "uuid": "38b49b2d-8e81-402c-bc89-16c63445bd6b",
+      "name": "Build an EUDR Due Diligence Statement",
+      "description": "Convert supply-chain and plot-geolocation data into the EUDR Due Diligence Statement payload for the EU Information System (TRACES) — Annex I HS scoping, GeoJSON points/polygons, and upstream DDS references",
+      "tags": [
+        "customs",
+        "eudr",
+        "deforestation",
+        "eu",
+        "traces",
+        "geojson",
+        "due-diligence",
+        "build"
+      ],
+      "region": "european-union",
+      "file": "indirect-tax-trade/skills/build-eudr-dds.md"
+    },
+    {
+      "uuid": "9dfa03bc-0fa1-444f-8fbe-6980917ee27f",
+      "name": "Build E-Way Bill (EWB) JSON",
+      "description": "Convert consignment and transport data into the NIC E-Way Bill JSON for the e-Way Bill portal (ewaybillgst.gov.in) — Part A supplier/recipient, document, HSN, taxable value and IGST vs CGST+SGST, Part B transporter ID, transport mode, distance and vehicle, the consignment-value > ₹50,000 threshold, validity at roughly one day per 200 km, and a worked request/response example returning the EWB number and validity",
+      "tags": [
+        "india",
+        "gst",
+        "e-way bill",
+        "ewb",
+        "logistics",
+        "transporter",
+        "hsn",
+        "json",
+        "build",
+        "convert",
+        "nic"
+      ],
+      "region": "india",
+      "file": "indirect-tax-trade/skills/build-eway-bill-json.md"
+    },
+    {
+      "uuid": "a8cabff5-fa9c-42a1-86f1-7a16edaa1a80",
+      "name": "Build GSTR-1 JSON (Outward Supplies Return)",
+      "description": "Convert a period's sales data into the GSTR-1 offline-utility JSON for the GST portal (gst.gov.in) — sectioned into b2b, b2cl, b2cs, cdnr, exp, hsn, nil and doc_issue, with gstin and fp (MMYYYY), recipient-wise invoices, inter/intra-state tax split (iamt vs camt+samt), B2CL vs B2CS classification, HSN-wise summary, e-invoice auto-population reconciliation, and a worked example filed monthly or quarterly under QRMP",
+      "tags": [
+        "india",
+        "gst",
+        "gstr-1",
+        "outward supplies",
+        "hsn",
+        "qrmp",
+        "gstin",
+        "json",
+        "build",
+        "convert",
+        "gstn"
+      ],
+      "region": "india",
+      "file": "indirect-tax-trade/skills/build-gstr1-json.md"
+    },
+    {
+      "uuid": "0e9bba77-e57f-41de-b7a5-ae9191f698e3",
+      "name": "Build GSTR-3B JSON (Summary Return)",
+      "description": "Convert summary GST figures into the GSTR-3B offline-utility JSON for the GST portal — Table 3.1 outward and inward reverse-charge supplies, Table 3.2 inter-state to unregistered/composition/UIN, Table 4 eligible ITC reconciled to GSTR-2B, Table 5 exempt/non-GST inward, and Table 6.1 tax payment with IGST-first set-off, net cash per head, interest and late fee, and a worked example filed monthly or quarterly under QRMP",
+      "tags": [
+        "india",
+        "gst",
+        "gstr-3b",
+        "itc",
+        "gstr-2b",
+        "summary return",
+        "gstin",
+        "json",
+        "build",
+        "convert",
+        "gstn"
+      ],
+      "region": "india",
+      "file": "indirect-tax-trade/skills/build-gstr3b-json.md"
+    },
+    {
+      "uuid": "dd234855-057c-4794-882f-0f58b7d3f800",
+      "name": "Build the GSTR-9 Annual Return JSON",
+      "description": "Convert the year's GST data into the GSTR-9 offline-utility JSON — table-wise mapping from GSTR-1/3B, ITC tables 6-8, prior-year amendments tables 10-13, late-fee, and the gstin/fp/gt fields",
+      "tags": [
+        "gst",
+        "gstr-9",
+        "india",
+        "annual-return",
+        "itc",
+        "json",
+        "build",
+        "convert"
+      ],
+      "region": "india",
+      "file": "indirect-tax-trade/skills/build-gstr9-json.md"
+    },
+    {
+      "uuid": "cd3805a4-dc02-4fa6-a10b-03aa5786d804",
+      "name": "Build Korean VAT Return (부가가치세 신고서) for HomeTax",
+      "description": "Convert a period's sales and purchase data into the VAT return (부가가치세 신고서) dataset filed via HomeTax (홈택스) — output tax (매출세액) and input tax (매입세액), taxable vs zero-rated split, the sales and purchase tax-invoice schedules (세금계산서합계표) by counterparty, payable/refund, and a worked example.",
+      "tags": [
+        "korea",
+        "south-korea",
+        "vat",
+        "부가가치세",
+        "vat-return",
+        "세금계산서합계표",
+        "hometax",
+        "nts",
+        "convert",
+        "build"
+      ],
+      "region": "korea",
+      "file": "indirect-tax-trade/skills/build-hometax-vat-return.md"
+    },
+    {
+      "uuid": "687e3acb-e11f-442f-a563-873490f5f449",
+      "name": "Build the ICP Declaration (EC Sales List)",
+      "description": "Convert intra-EU supplies into the Dutch ICP declaration (Opgaaf ICP) — per-customer EU VAT number, value and goods/services/triangulation indicator — reconciled to rubriek 3b",
+      "tags": [
+        "vat",
+        "icp",
+        "netherlands",
+        "ec-sales-list",
+        "belastingdienst",
+        "intra-eu",
+        "build"
+      ],
+      "region": "netherlands",
+      "file": "indirect-tax-trade/skills/build-icp-opgaaf.md"
+    },
+    {
+      "uuid": "2587c8a7-6dc1-4e09-8b50-fbc33914da5f",
+      "name": "Vytvoření výkazu Intrastat (XML)",
+      "description": "Převeďte vnitrounijní pohyby zboží na český výkaz pro Intrastat ve formátu XML pro InstatOnline / InstatDesk Celní správy (statistiku zpracovává ČSÚ) — samostatné výkazy pro přijetí a odeslání, kódy KN (CN8), partnerský stát a země původu, kód transakce, čistá hmotnost a doplňková měrná jednotka, fakturovaná a statistická hodnota v Kč, prahy a zjednodušení, s příkladem (lhůta 12. pracovní den)",
+      "tags": [
+        "intrastat",
+        "celni sprava",
+        "csu",
+        "instatonline",
+        "vnitrounijni obchod",
+        "cn8",
+        "ceska republika",
+        "xml",
+        "build",
+        "statistika",
+        "zbozi"
+      ],
+      "region": "czech",
+      "file": "indirect-tax-trade/skills/build-intrastat-cz-xml.md"
+    },
+    {
+      "uuid": "33f4e4f5-9064-47cd-aae7-94525d934c08",
+      "name": "Build INTRASTAT Elenchi Riepilogativi (INTRA-1 / INTRA-2)",
+      "description": "Convert intra-EU movements of goods and services into the elenchi riepilogativi INTRASTAT (modelli INTRA-1 for cessioni/services rendered, INTRA-2 for acquisti/services received) submitted telematically to the Agenzia delle Dogane e dei Monopoli for fiscal and statistical reporting",
+      "tags": [
+        "intrastat",
+        "italy",
+        "italia",
+        "intra-1",
+        "intra-2",
+        "agenzia-dogane",
+        "intra-eu",
+        "vat",
+        "convert",
+        "build"
+      ],
+      "region": "italy",
+      "file": "indirect-tax-trade/skills/build-intrastat-elenchi.md"
+    },
+    {
+      "uuid": "a5c5df46-33ef-452f-a8b1-14dc6cf9c8f7",
+      "name": "Intrastat-Meldung (Intrahandelsstatistik) über IDEV erstellen",
+      "description": "Wandeln Sie innergemeinschaftliche Warenbewegungen in die Intrastat-Meldung (Intrahandelsstatistik) im INSTAT-Format über IDEV für das Statistische Bundesamt (Destatis) um — getrennt nach Eingängen und Versendungen, 8-stellige Warennummer (CN8/KN), Partnermitgliedstaat und USt-IdNr. (Versendung), Art des Geschäfts, Verkehrszweig, Bundesland, Eigenmasse und Rechnungs-/statistischer Wert in Euro, Anmeldeschwelle und Leermeldung, mit Beispiel",
+      "tags": [
+        "intrastat",
+        "intrahandelsstatistik",
+        "idev",
+        "instat",
+        "warennummer",
+        "cn8",
+        "eingaenge",
+        "versendungen",
+        "destatis",
+        "deutschland",
+        "xml",
+        "build"
+      ],
+      "region": "germany",
+      "file": "indirect-tax-trade/skills/build-intrastat-idev-meldung.md"
+    },
+    {
+      "uuid": "77f6114a-7d3e-45be-bfd5-5731765a678a",
+      "name": "Build Intrastat Declaration — Northern Ireland (INSTAT CSV/Online)",
+      "description": "Assemble a business's movements of goods between Northern Ireland and the EU into the Intrastat supplementary declaration for HMRC's uktradeinfo service / CSV upload — 8-digit CN commodity codes, partner Member State, net mass and GBP values, NI-only scope and 2025 thresholds (Arrivals £500k / Dispatches £250k), with a worked example due by the 21st.",
+      "tags": [
+        "united kingdom",
+        "uk",
+        "intrastat",
+        "instat",
+        "northern ireland",
+        "statistics",
+        "uktradeinfo",
+        "hmrc",
+        "csv",
+        "build"
+      ],
+      "region": "uk",
+      "file": "indirect-tax-trade/skills/build-intrastat-ni-declaration.md"
+    },
+    {
+      "uuid": "84835e0b-7b86-4551-82ab-4a22e8042200",
+      "name": "Budowa deklaracji Intrastat (XML) dla PUESC",
+      "description": "Przekształć przemieszczenia towarów wewnątrz UE w deklarację Intrastat w formacie XML (przywóz i wywóz) dla KAS przez PUESC — nagłówek z okresem i kierunkiem, pozycje z kodem CN8, krajem partnerskim i pochodzenia, kodem rodzaju transakcji, masą netto i jednostkami uzupełniającymi, wartością fakturową i statystyczną (próg szczegółowy), Incoterms i środkiem transportu, korekty i deklaracja zerowa, z przykładem",
+      "tags": [
+        "intrastat",
+        "puesc",
+        "kas",
+        "statystyka",
+        "cn8",
+        "przywoz",
+        "wywoz",
+        "polska",
+        "xml",
+        "build",
+        "handel wewnatrzunijny"
+      ],
+      "region": "poland",
+      "file": "indirect-tax-trade/skills/build-intrastat-pl-xml.md"
+    },
+    {
+      "uuid": "4d015a18-0383-4297-b681-cd06b64bdbdb",
+      "name": "Vytvorenie hlásenia Intrastat-SK vo formáte XML",
+      "description": "Preveďte pohyby tovaru v rámci EÚ na hlásenie Intrastat-SK vo formáte XML pre Finančnú správu (štatistika pre Štatistický úrad SR) — prijatie a odoslanie, kódy tovaru podľa kombinovanej nomenklatúry (CN8), členský štát a krajina pôvodu, druh obchodu, druh dopravy, čistá hmotnosť a doplnková merná jednotka, fakturovaná a štatistická hodnota, prah oslobodenia, mesačné a negatívne hlásenie a zosúladenie s DPHv/SVDPH, s vyriešeným príkladom",
+      "tags": [
+        "intrastat",
+        "intrastat-sk",
+        "kombinovana nomenklatura",
+        "cn8",
+        "financna sprava",
+        "statisticky urad",
+        "edane",
+        "slovensko",
+        "xml",
+        "convert",
+        "build",
+        "statistika"
+      ],
+      "region": "slovakia",
+      "file": "indirect-tax-trade/skills/build-intrastat-sk-xml.md"
+    },
+    {
+      "uuid": "0b931a58-3f7a-44eb-9da2-769653c14600",
+      "name": "Build an Importer Security Filing (ISF 10+2)",
+      "description": "Convert booking and supplier data into the ISF-10 dataset keyed to the lowest bill of lading — all ten elements plus the recomputed 24-hours-before-lading deadline",
+      "tags": [
+        "isf",
+        "10-plus-2",
+        "united-states",
+        "customs",
+        "ocean-freight",
+        "security-filing",
+        "build"
+      ],
+      "region": "us",
+      "file": "indirect-tax-trade/skills/build-isf-10-2.md"
+    },
+    {
+      "uuid": "05cc5e06-149b-4b7d-be68-6b63a4f85b4e",
+      "name": "KDV beyannamesi (KDV1) hazırla ve e-Beyanname ile gönder",
+      "description": "Convert a period's sales and purchase data into the Turkish KDV1 VAT return prepared in the Beyanname Düzenleme Programı (BDP) and filed via e-Beyanname — matrah per rate (20%/10%/1%) with hesaplanan KDV, indirilecek KDV plus önceki dönemden devreden KDV, istisna/ihracat/tevkifat sections, and the ödenecek KDV versus sonraki döneme devreden KDV settlement with a worked example.",
+      "tags": [
+        "turkey",
+        "turkiye",
+        "kdv",
+        "kdv-beyannamesi",
+        "vat",
+        "bdp",
+        "e-beyanname",
+        "gib",
+        "devreden-kdv",
+        "build",
+        "convert"
+      ],
+      "region": "turkey",
+      "file": "indirect-tax-trade/skills/build-kdv-beyannamesi.md"
+    },
+    {
+      "uuid": "5b60adc1-069c-45c7-a02d-f51e4b636a7a",
+      "name": "Intrastat-jelentés létrehozása (KSH-ELEKTRA)",
+      "description": "Alakítsa át az EU-n belüli árumozgásokat magyar Intrastat-jelentéssé (beérkezés és kiszállítás) a KSH-ELEKTRA portálra, CSV vagy dataXML formátumban — fejléc az időszakkal és iránnyal, tételek CN8 árukóddal, partnertagállammal és származási országgal, ügylettípus-kóddal, nettó tömeggel és kiegészítő mértékegységgel, számla- és statisztikai értékkel (részletes adatkör), Incoterms és szállítási mód, javítások és nulljelentés, példával",
+      "tags": [
+        "intrastat",
+        "ksh",
+        "ksh-elektra",
+        "osap",
+        "statisztika",
+        "cn8",
+        "beerkezes",
+        "kiszallitas",
+        "magyarorszag",
+        "build",
+        "eu kereskedelem"
+      ],
+      "region": "hungary",
+      "file": "indirect-tax-trade/skills/build-ksh-intrastat-xml.md"
+    },
+    {
+      "uuid": "6f1d9d37-ff78-4a29-aa41-2ac73a50fc78",
+      "name": "Vytvorenie XML kontrolného výkazu DPH (KVDPH)",
+      "description": "Preveďte podrobné transakcie DPH na kontrolný výkaz DPH (KVDPH) vo formáte XML pre Finančnú správu (eDane) — sekcie A.1/A.2/B.1/B.2/B.3/C/D, základ dane a DPH podľa sadzby, agregované zjednodušené faktúry, opravné a dodatočné výkazy a zosúladenie s daňovým priznaním k DPH, s vyriešeným príkladom (schéma KVDPHv25 platná od 1.1.2025)",
+      "tags": [
+        "dph",
+        "kvdph",
+        "kontrolny vykaz",
+        "kvdphv25",
+        "financna sprava",
+        "edane",
+        "slovensko",
+        "xml",
+        "convert",
+        "dan"
+      ],
+      "region": "slovakia",
+      "file": "indirect-tax-trade/skills/build-kvdph-xml.md"
+    },
+    {
+      "uuid": "57b97b74-9928-4f13-82a8-e98750179539",
+      "name": "Build Libro IVA Digital Import Files",
+      "description": "Convert sales and purchase ledgers into the Libro IVA Digital import files for the ARCA portal — comprobantes emitidos and recibidos with alícuotas de IVA — the digital VAT books that replace the manual libros",
+      "tags": [
+        "vat",
+        "argentina",
+        "arca",
+        "afip",
+        "libro-iva-digital",
+        "iva",
+        "convert",
+        "build"
+      ],
+      "region": "argentina",
+      "file": "indirect-tax-trade/skills/build-libro-iva-digital.md"
+    },
+    {
+      "uuid": "a10ea8b4-2220-4500-964c-819c49e05cac",
+      "name": "Build LIPE — Comunicazione Liquidazioni Periodiche IVA XML",
+      "description": "Convert a period's VAT settlement figures into the Comunicazione delle Liquidazioni Periodiche IVA (LIPE) XML per the Agenzia delle Entrate IVP tracciato, transmitted telematically to report each periodic liquidazione (IVA a debito / a credito) by quarter",
+      "tags": [
+        "vat",
+        "iva",
+        "lipe",
+        "italy",
+        "italia",
+        "agenzia-entrate",
+        "liquidazioni-periodiche",
+        "ivp",
+        "xml",
+        "convert",
+        "build"
+      ],
+      "region": "italy",
+      "file": "indirect-tax-trade/skills/build-lipe-comunicazione-liquidazioni-iva-xml.md"
+    },
+    {
+      "uuid": "2e17e516-0371-43f2-a648-6e5c179a1f68",
+      "name": "Build the Modelo 303 VAT Return",
+      "description": "Convert a VAT ledger into the AEAT Modelo 303 periodic VAT self-assessment box (casillas) dataset — IVA devengado by rate, intra-EU and reverse-charge boxes, deductible input VAT, resultado a ingresar/compensar/devolver, and SII reconciliation",
+      "tags": [
+        "vat",
+        "iva",
+        "modelo-303",
+        "spain",
+        "españa",
+        "aeat",
+        "agencia-tributaria",
+        "casillas",
+        "json",
+        "build",
+        "convert"
+      ],
+      "region": "spain",
+      "file": "indirect-tax-trade/skills/build-modelo-303.md"
+    },
+    {
+      "uuid": "73e4b727-9055-46da-9919-4ceea0a835bf",
+      "name": "Build the Modelo 349 EC Sales List",
+      "description": "Convert intra-EU transactions into the AEAT Modelo 349 recapitulative statement XML — clave de operación keys (E/A/T/S/I), per-counterparty NIF-IVA rows, periodo and rectificaciones, and Modelo 303 reconciliation",
+      "tags": [
+        "vat",
+        "iva",
+        "modelo-349",
+        "spain",
+        "españa",
+        "aeat",
+        "recapitulativa",
+        "intra-eu",
+        "xml",
+        "build",
+        "convert"
+      ],
+      "region": "spain",
+      "file": "indirect-tax-trade/skills/build-modelo-349.md"
+    },
+    {
+      "uuid": "e3030e4f-09cd-4fe8-8c44-f52644565cfb",
+      "name": "Build the Swedish VAT Return (Momsdeklaration)",
+      "description": "Convert a VAT ledger into the Swedish Momsdeklaration dataset for Skatteverket — rutor 05-49 mapping, 25/12/6% rates, intra-EU acquisitions and reverse charge, box 49 net VAT and periodisk sammanställning consistency",
+      "tags": [
+        "vat",
+        "moms",
+        "momsdeklaration",
+        "sweden",
+        "skatteverket",
+        "eskd",
+        "reverse-charge",
+        "intra-eu",
+        "build",
+        "convert"
+      ],
+      "region": "sweden",
+      "file": "indirect-tax-trade/skills/build-momsdeklaration.md"
+    },
+    {
+      "uuid": "ca93f216-40d5-4e93-ac04-b286eaf1ca8a",
+      "name": "Build MTD ITSA Final Declaration (JSON)",
+      "description": "Assemble a taxpayer's finalised year-end figures, adjustments and other income into the End of Period Statement / Final Declaration crystallisation submission for HMRC's Making Tax Digital for Income Tax REST API — annual adjustments, finalDeclaration-intent calculation and calculationId, GBP rounding, NINO/UTR identifiers, due by 31 January, with a worked example.",
+      "tags": [
+        "united kingdom",
+        "uk",
+        "mtd",
+        "making tax digital",
+        "income tax",
+        "itsa",
+        "final declaration",
+        "crystallisation",
+        "hmrc",
+        "json",
+        "build"
+      ],
+      "region": "uk",
+      "file": "indirect-tax-trade/skills/build-mtd-itsa-final-declaration-json.md"
+    },
+    {
+      "uuid": "f39dd8d9-ef58-4d3c-a796-7d7d428201de",
+      "name": "Build MTD for Income Tax Quarterly Update (JSON)",
+      "description": "Convert a business's cumulative income and expenses into the JSON body for HMRC's Making Tax Digital for Income Tax (MTD ITSA) quarterly update API — per business source (self-employment / UK & foreign property), standard or calendar quarter periods, category breakdown or consolidated expenses, GBP 2-decimal rules, cumulative year-to-date basis, fraud-prevention headers, mandatory from 6 April 2026 for qualifying income over £50,000, with a worked example",
+      "tags": [
+        "mtd",
+        "making tax digital",
+        "income tax",
+        "itsa",
+        "hmrc",
+        "quarterly update",
+        "self assessment",
+        "self-employment",
+        "property income",
+        "json",
+        "uk",
+        "convert"
+      ],
+      "region": "uk",
+      "file": "indirect-tax-trade/skills/build-mtd-itsa-quarterly-update-json.md"
+    },
+    {
+      "uuid": "0af5ece9-8e36-4b2c-bfae-cc105debcbbe",
+      "name": "Build MTD VAT Return JSON (HMRC API)",
+      "description": "Convert the nine VAT-return box figures into the JSON body for HMRC's Making Tax Digital VAT API (POST /organisations/vat/{vrn}/returns) — field mapping, computed boxes (totalVatDue, netVatDue), decimal/whole-pound rules, periodKey and finalised handling, and a worked example",
+      "tags": [
+        "making tax digital",
+        "mtd",
+        "vat",
+        "hmrc",
+        "united kingdom",
+        "uk",
+        "vat return",
+        "api",
+        "json",
+        "build",
+        "convert",
+        "period key"
+      ],
+      "region": "uk",
+      "file": "indirect-tax-trade/skills/build-mtd-vat-return-json.md"
+    },
+    {
+      "uuid": "35fd9e4e-0a10-47e9-8852-6577a4c015c7",
+      "name": "Build the Norwegian VAT Return (MVA-melding)",
+      "description": "Convert a VAT ledger into the Norwegian MVA-melding for Altinn/Skatteetaten — SAF-T standard VAT codes, 25/15/12% rates, self-assessed import VAT and reverse charge, and the settlement total",
+      "tags": [
+        "vat",
+        "mva",
+        "mva-melding",
+        "norway",
+        "skatteetaten",
+        "altinn",
+        "saf-t",
+        "reverse-charge",
+        "build",
+        "convert"
+      ],
+      "region": "norway",
+      "file": "indirect-tax-trade/skills/build-mva-melding.md"
+    },
+    {
+      "uuid": "abd7f12f-9077-446a-a1ce-4b1c9b56eeb2",
+      "name": "Build the Swiss VAT Return (MWST-Abrechnung)",
+      "description": "Convert a VAT ledger into the Swiss MWST-Abrechnung figure set for ESTV SuisseTax — Ziffer 200-900 mapping, effective vs Saldosteuersatz method, post-2024 rates (8.1/2.6/3.8%), Bezugsteuer and input-tax reconciliation",
+      "tags": [
+        "vat",
+        "mwst",
+        "switzerland",
+        "estv",
+        "suissetax",
+        "tva",
+        "bezugsteuer",
+        "saldosteuersatz",
+        "build",
+        "convert"
+      ],
+      "region": "switzerland",
+      "file": "indirect-tax-trade/skills/build-mwst-abrechnung.md"
+    },
+    {
+      "uuid": "e88067a1-bab2-4ae7-98c4-d226956350e8",
+      "name": "NAV áfabevallás (2565A) XML létrehozása",
+      "description": "Alakítsa át az időszak áfa-analitikáját a NAV 2565A áfabevallás XML-jévé (ÁNYK), illetve az eÁFA rendszerbe — adószám és időszak, fizetendő áfa kulcsonként (27% / 18% / 5%), levonható előzetes áfa, fordított adózás és Közösségen belüli ügyletek, elszámolás (befizetendő/visszaigényelhető), egyeztetés a 2565M melléklettel és az Online Számla adatokkal, kidolgozott példával",
+      "tags": [
+        "afa",
+        "2565a",
+        "nav",
+        "anyk",
+        "eafa",
+        "adobevallas",
+        "magyarorszag",
+        "xml",
+        "convert",
+        "vat",
+        "online szamla"
+      ],
+      "region": "hungary",
+      "file": "indirect-tax-trade/skills/build-nav-2565a-xml.md"
+    },
+    {
+      "uuid": "608c5ab5-82bd-40d5-8f8e-97d4896fe15d",
+      "name": "NAV belföldi összesítő (M-lap / 2565M) XML létrehozása",
+      "description": "Alakítsa át a belföldi beszerzési számlákat — amelyeken előzetesen felszámított áfát von le — a 2565A áfabevalláshoz csatolt belföldi összesítő nyilatkozattá (M-lap / 2565M) az ÁNYK (→ eÁFA) beküldéshez — számlánként a partner adószáma, a számla sorszáma, az adóalap és az áthárított (levonható) adó, módosító számlák kezelése, egyeztetés a 2565A levonható áfa soraival és az Online Számla adataival, kidolgozott példával (értékhatár nélküli tételes adatszolgáltatás)",
+      "tags": [
+        "nav",
+        "2565m",
+        "m-lap",
+        "belfoldi osszesito nyilatkozat",
+        "afa",
+        "afabevallas",
+        "anyk",
+        "eafa",
+        "online szamla",
+        "levonhato ado",
+        "magyarorszag",
+        "xml",
+        "convert"
+      ],
+      "region": "hungary",
+      "file": "indirect-tax-trade/skills/build-nav-2565m-xml.md"
+    },
+    {
+      "uuid": "0bfcc20b-2b9e-4567-9822-ee333e61f2f1",
+      "name": "Összesítő nyilatkozat létrehozása (NAV A60 XML)",
+      "description": "Alakítsa át a Közösségen belüli termékértékesítés, -beszerzés és szolgáltatás adatait a magyar összesítő nyilatkozat (A60 nyomtatvány, EU áfa-összesítő) XML-lé (ÁNYK) a NAV-hoz történő benyújtáshoz — közösségi adószámok, ügyletkód, partnerenkénti összesítés, időszak, az áfabevallással való egyezőség, és egy kidolgozott példa",
+      "tags": [
+        "vat",
+        "afa",
+        "osszesito nyilatkozat",
+        "a60",
+        "recapitulative statement",
+        "hungary",
+        "magyarorszag",
+        "nav",
+        "anyk",
+        "build",
+        "convert",
+        "xml"
+      ],
+      "region": "hungary",
+      "file": "indirect-tax-trade/skills/build-nav-a60-recap-xml.md"
+    },
+    {
+      "uuid": "cabcb800-5b49-45dc-8506-3375e0df190d",
+      "name": "NAV eÁFA gép-gép (M2M) áfabevallás XML létrehozása",
+      "description": "Alakítsa át az időszak áfa-analitikáját az eÁFA gép-gép (M2M) interfészen a NAV-hoz beküldött áfabevallás XML-jévé — adószám és időszak, fizetendő áfa kulcsonként (27% / 18% / 5%), levonható előzetes áfa, fordított adózás és Közösségen belüli ügyletek, elszámolási egyenleg, a NAV által előtöltött tervezettel (Online Számla adatokból) való egyeztetés és felülírások, kidolgozott példával",
+      "tags": [
+        "eafa",
+        "m2m",
+        "gep-gep",
+        "afabevallas",
+        "nav",
+        "afa",
+        "online szamla",
+        "onellenorzes",
+        "magyarorszag",
+        "xml",
+        "convert",
+        "vat"
+      ],
+      "region": "hungary",
+      "file": "indirect-tax-trade/skills/build-nav-eafa-m2m-xml.md"
+    },
+    {
+      "uuid": "62580e00-8da3-47a7-8a7e-cd6d75d8e5df",
+      "name": "Build the Periodisk sammanställning (EC Sales)",
+      "description": "Convert intra-EU supplies into the Swedish periodisk sammanställning (EC Sales List) — per-customer EU VAT number, value and supply indicator — reconciled to the momsdeklaration",
+      "tags": [
+        "vat",
+        "periodisk-sammanstallning",
+        "sweden",
+        "ec-sales-list",
+        "skatteverket",
+        "build"
+      ],
+      "region": "sweden",
+      "file": "indirect-tax-trade/skills/build-periodisk-sammanstallning.md"
+    },
+    {
+      "uuid": "271bfa1e-11bc-44ec-bffc-2ba69bc177d2",
+      "name": "Build the Thai VAT Return (P.P.30)",
+      "description": "Convert the monthly sales and purchase tax reports into the Thai P.P.30 (ภ.พ.30) dataset for Revenue Department e-Filing — output vs input tax at 7%, zero-rated vs exempt, P.P.36 self-assessment and excess-credit carry-forward",
+      "tags": [
+        "vat",
+        "pp30",
+        "thailand",
+        "revenue-department",
+        "e-filing",
+        "ภพ30",
+        "input-tax",
+        "output-tax",
+        "build",
+        "convert"
+      ],
+      "region": "thailand",
+      "file": "indirect-tax-trade/skills/build-pp30-return.md"
+    },
+    {
+      "uuid": "60ba2333-7dfa-4598-a655-c78bd213a3e8",
+      "name": "Build a RO e-Transport Declaration XML (ANAF)",
+      "description": "Convert a road shipment of high-fiscal-risk goods into the Romanian RO e-Transport declaration XML sent to ANAF SPV to obtain the UIT code — declaration type, CN/NC goods codes, sender/recipient, transport vehicle and transporter CUI, route, gross weight, value and validity window",
+      "tags": [
+        "e-transport",
+        "uit",
+        "romania",
+        "anaf",
+        "spv",
+        "logistics",
+        "high-fiscal-risk-goods",
+        "cn-codes",
+        "xml",
+        "build",
+        "convert"
+      ],
+      "region": "romania",
+      "file": "indirect-tax-trade/skills/build-ro-etransport.md"
+    },
+    {
+      "uuid": "af51a1a7-92b1-4ae8-996f-751c7a658819",
+      "name": "Build the VAT Return of Trading Details (RTD)",
+      "description": "Convert a year's sales and purchases into the Irish RTD — supplies and acquisitions/purchases by VAT rate — reconciled to the year's VAT3 returns, for ROS",
+      "tags": [
+        "vat",
+        "rtd",
+        "ireland",
+        "ros",
+        "return-of-trading-details",
+        "build"
+      ],
+      "region": "ireland",
+      "file": "indirect-tax-trade/skills/build-rtd-return.md"
+    },
+    {
+      "uuid": "e2182dde-469f-4440-8235-763bb2f6407b",
+      "name": "Build a SARS Customs Declaration (SAD500 / CCD)",
+      "description": "Convert import/export shipment data into the SARS Customs Clearance Declaration (SAD500 and continuation sheets) submitted via SARS EDI — Customs Procedure Code, tariff (HS) classification, customs value, duties and import VAT (15% on the ATV)",
+      "tags": [
+        "customs",
+        "south-africa",
+        "sars",
+        "sad500",
+        "ccd",
+        "customs-declaration",
+        "import-vat",
+        "convert",
+        "build"
+      ],
+      "region": "south-africa",
+      "file": "indirect-tax-trade/skills/build-sars-customs-declaration.md"
+    },
+    {
+      "uuid": "75c81341-26ad-4fe3-a082-08ecc1f4b73b",
+      "name": "Build SII Libro Registro de Facturas Emitidas XML",
+      "description": "Convert issued-invoice records into the AEAT SII SuministroLRFacturasEmitidas XML — the near-real-time issued-invoice VAT ledger sent to the Agencia Tributaria within ~4 business days, with Cabecera/Titular, PeriodoLiquidacion, IDFactura, TipoFactura, ClaveRegimenEspecialOTrascendencia and DesgloseIVA CuotaRepercutida",
+      "tags": [
+        "vat",
+        "iva",
+        "sii",
+        "spain",
+        "españa",
+        "aeat",
+        "agencia-tributaria",
+        "facturas-emitidas",
+        "suministro-inmediato",
+        "xml",
+        "build",
+        "convert"
+      ],
+      "region": "spain",
+      "file": "indirect-tax-trade/skills/build-sii-facturas-emitidas-xml.md"
+    },
+    {
+      "uuid": "9c6b7127-f8aa-4f8a-8c1b-24614756478e",
+      "name": "Build SII Libro Registro de Facturas Recibidas XML",
+      "description": "Convert received-invoice (purchase) records into the AEAT SII SuministroLRFacturasRecibidas XML — the near-real-time purchases VAT ledger due within ~4 business days of the FechaRegContable, with PeriodoLiquidacion, supplier IDFactura, DesgloseIVA CuotaSoportada and the CuotaDeducible (which may differ under prorrata)",
+      "tags": [
+        "vat",
+        "iva",
+        "sii",
+        "spain",
+        "españa",
+        "aeat",
+        "agencia-tributaria",
+        "facturas-recibidas",
+        "suministro-inmediato",
+        "xml",
+        "build",
+        "convert"
+      ],
+      "region": "spain",
+      "file": "indirect-tax-trade/skills/build-sii-facturas-recibidas-xml.md"
+    },
+    {
+      "uuid": "d92f7241-a898-45e1-aba1-5120639d36bf",
+      "name": "Vytvořit souhrnné hlášení (Souhrnné hlášení XML)",
+      "description": "Převeďte záznamy o plněních v rámci EU na XML souhrnného hlášení (EC Sales List) pro elektronické podání přes EPO / MOJE daně Finanční správy — identifikace plátce a DIČ, řádky podle pořizovatele s kódem plnění, DIČ odběratele v jiném členském státě, počet plnění a úhrn hodnot, kontrola na přiznání k DPH, a vyřešený příklad",
+      "tags": [
+        "vat",
+        "dph",
+        "souhrnne hlaseni",
+        "ec sales list",
+        "recapitulative statement",
+        "czech republic",
+        "ceska republika",
+        "financni sprava",
+        "epo",
+        "build",
+        "convert",
+        "xml"
+      ],
+      "region": "czech",
+      "file": "indirect-tax-trade/skills/build-souhrnne-hlaseni-xml.md"
+    },
+    {
+      "uuid": "b3689f11-136b-43e5-a841-8b7647436894",
+      "name": "Build SPT Masa PPN (Formulir 1111)",
+      "description": "Convert a PKP's monthly output and input VAT into the SPT Masa PPN formulir 1111 return filed via DJP / Coretax — faktur keluaran (PPN keluaran) in A1/A2, creditable and non-creditable faktur masukan (PPN masukan) in B1/B2/B3, the induk 1111 kurang/lebih bayar settlement, and kompensasi or restitusi handling.",
+      "tags": [
+        "indonesia",
+        "spt-masa-ppn",
+        "ppn",
+        "formulir-1111",
+        "faktur",
+        "coretax",
+        "vat",
+        "convert",
+        "build"
+      ],
+      "region": "indonesia",
+      "file": "indirect-tax-trade/skills/build-spt-masa-ppn.md"
+    },
+    {
+      "uuid": "f119ed65-65ac-4e27-910a-4303620acb7c",
+      "name": "Build the SST-02 Sales & Service Tax Return",
+      "description": "Convert sales/service ledgers into the MySST SST-02 return — per-group service tax and per-rate sales tax, credit notes, imported taxable services, reconciled to MyInvois",
+      "tags": [
+        "sst",
+        "sst-02",
+        "malaysia",
+        "rmcd",
+        "mysst",
+        "indirect-tax",
+        "build"
+      ],
+      "region": "malaysia",
+      "file": "indirect-tax-trade/skills/build-sst02-return.md"
+    },
+    {
+      "uuid": "4c59e703-1220-4d8f-b654-ebb278b78f8e",
+      "name": "Build a State Sales & Use Tax Return Dataset",
+      "description": "Convert sales data into a state sales/use tax return dataset (JSON) — economic-nexus determination, taxability, district/local rate stacking, marketplace-facilitator deductions, multi-jurisdiction tax, and self-assessed use tax",
+      "tags": [
+        "sales-tax",
+        "use-tax",
+        "us",
+        "state-tax",
+        "wayfair",
+        "nexus",
+        "json",
+        "build",
+        "convert"
+      ],
+      "region": "us",
+      "file": "indirect-tax-trade/skills/build-state-sales-tax-return.md"
+    },
+    {
+      "uuid": "2755d0c5-7c80-46a0-abb2-b1af7306bf23",
+      "name": "Vytvorenie súhrnného výkazu k DPH (SVDPH XML)",
+      "description": "Preveďte záznamy o intrakomunitárnych dodaniach na súhrnný výkaz k DPH (SVDPH) vo formáte XML pre Finančnú správu (eDane) — IČ DPH dodávateľa a obdobie (mesiac/štvrťrok), riadky podľa IČ DPH odberateľa a kódu transakcie (0=tovar, 1=trojstranný obchod ako prvý odberateľ, 2=služby), agregácia hodnôt na odberateľa, voľba štvrťročného obdobia pri prahu 50 000 EUR, riadny/opravný/dodatočný výkaz a zosúladenie s DPHv a KVDPH, s vyriešeným príkladom (schéma SVDPHv20)",
+      "tags": [
+        "dph",
+        "suhrnny vykaz",
+        "svdph",
+        "svdphv20",
+        "intrakomunitarne dodanie",
+        "financna sprava",
+        "edane",
+        "slovensko",
+        "xml",
+        "convert",
+        "build",
+        "vat"
+      ],
+      "region": "slovakia",
+      "file": "indirect-tax-trade/skills/build-svdph-xml.md"
+    },
+    {
+      "uuid": "4e804a14-df6f-4d33-bf3a-588cb59dfabb",
+      "name": "Build the Swiss VAT Annual Reconciliation",
+      "description": "Convert the year's VAT returns and accounts into the Swiss annual reconciliation (Umsatz- und Bezugsteuerabstimmung / Finalisierung) — turnover and input-tax differences and the net correction — for ESTV",
+      "tags": [
+        "vat",
+        "annual-reconciliation",
+        "switzerland",
+        "estv",
+        "finalisierung",
+        "mwst",
+        "build"
+      ],
+      "region": "switzerland",
+      "file": "indirect-tax-trade/skills/build-vat-annual-reconciliation.md"
+    },
+    {
+      "uuid": "2fa1ec63-4f18-4a5f-b0a2-88ac79b3bcdf",
+      "name": "Build China VAT return (增值税纳税申报表) filing data",
+      "description": "Convert a period's sales and purchase ledgers into the VAT return (增值税纳税申报表) dataset — main form (主表) plus schedules (附列资料) — filed via the electronic tax bureau (电子税务局), mapping output VAT (销项税额), creditable input VAT (进项税额), 上期留抵, 进项税额转出, surtaxes and the net 应纳税额 for monthly/quarterly filing to the State Taxation Administration (STA)",
+      "tags": [
+        "china",
+        "vat",
+        "增值税",
+        "增值税纳税申报表",
+        "电子税务局",
+        "进项税额",
+        "convert",
+        "build"
+      ],
+      "region": "china",
+      "file": "indirect-tax-trade/skills/build-vat-filing-data.md"
+    },
+    {
+      "uuid": "2546db39-230f-486b-bb43-2dcd0d9bb767",
+      "name": "Build the VAT IOSS Monthly Return",
+      "description": "Convert marketplace/order exports for imported low-value consignments into the monthly IOSS VAT return — per-Member-State rates, ECB month-end FX, and prior-period correction deltas",
+      "tags": [
+        "vat",
+        "ioss",
+        "eu",
+        "e-commerce",
+        "one-stop-shop",
+        "return",
+        "build"
+      ],
+      "region": "european-union",
+      "file": "indirect-tax-trade/skills/build-vat-ioss-return-xml.md"
+    },
+    {
+      "uuid": "190421f3-5c26-4fda-8e45-539e144ae2de",
+      "name": "Build VAT One Stop Shop (Union scheme) Return",
+      "description": "Convert intra-EU B2C distance sales of goods and services into the VAT One Stop Shop (Union scheme) quarterly return — VAT due per Member State of consumption and per rate type in EUR, with prior-period corrections — filed through the Member State of Identification under the EU VAT e-commerce package",
+      "tags": [
+        "vat",
+        "european-union",
+        "eu",
+        "oss",
+        "one-stop-shop",
+        "e-commerce",
+        "distance-sales",
+        "b2c",
+        "convert",
+        "build"
+      ],
+      "region": "european-union",
+      "file": "indirect-tax-trade/skills/build-vat-oss-union-return-xml.md"
+    },
+    {
+      "uuid": "13cd9fcc-45c7-4744-b61d-8f4c1c5eafd6",
+      "name": "Build the Greek Periodic VAT Return (F2)",
+      "description": "Convert sales/purchase ledgers into the AADE F2 periodic VAT return — per-rate outputs, deductible input VAT, intra-EU boxes, and the settlement, reconciled to the myDATA ledger",
+      "tags": [
+        "vat",
+        "f2",
+        "greece",
+        "aade",
+        "mydata",
+        "return",
+        "build"
+      ],
+      "region": "greece",
+      "file": "indirect-tax-trade/skills/build-vat-return-f2.md"
+    },
+    {
+      "uuid": "feab7ce1-fdf9-4ec7-9f03-d8007048e1dd",
+      "name": "Build the Israeli VAT Return & PCN874 File",
+      "description": "Convert a VAT ledger into the Israeli periodic VAT return totals and the PCN874 detailed transaction file for Shaam — output tax, equipment vs other input tax, net VAT, and PCN874 control reconciliation at the period's rate",
+      "tags": [
+        "vat",
+        "maam",
+        "pcn874",
+        "israel",
+        "tax-authority",
+        "shaam",
+        "מעמ",
+        "input-tax",
+        "build",
+        "convert"
+      ],
+      "region": "israel",
+      "file": "indirect-tax-trade/skills/build-vat-return-pcn874.md"
+    },
+    {
+      "uuid": "0e9c1b84-2f57-4a6d-b3e8-7c4a0d9f6512",
+      "name": "Budowa pliku XML VAT-UE (informacja podsumowująca)",
+      "description": "Przekształć transakcje wewnątrzwspólnotowe w informację podsumowującą VAT-UE w formacie XML dla KAS (e-Deklaracje) — część C (WDT), część D (WNT) i część E (usługi), jeden wiersz na kontrahenta z numerem VAT UE (walidacja VIES), kwoty netto w pełnych złotych, uzgodnienie z JPK_V7M, korekta VAT-UEK i przykład",
+      "tags": [
+        "vat-ue",
+        "informacja podsumowujaca",
+        "wdt",
+        "wnt",
+        "vies",
+        "vat",
+        "polska",
+        "xml",
+        "convert",
+        "kas",
+        "e-deklaracje"
+      ],
+      "region": "poland",
+      "file": "indirect-tax-trade/skills/build-vat-ue-xml.md"
+    },
+    {
+      "uuid": "64d097f9-c53d-465f-9551-63b6df941c07",
+      "name": "Build the VAT201 Return (SARS eFiling)",
+      "description": "Convert sales and purchase data into the VAT201 return submitted via SARS eFiling — output tax, input tax, the standard/zero-rated/exempt fields at VAT 15% and the diesel refund where applicable",
+      "tags": [
+        "vat",
+        "south-africa",
+        "sars",
+        "efiling",
+        "vat201",
+        "convert",
+        "build"
+      ],
+      "region": "south-africa",
+      "file": "indirect-tax-trade/skills/build-vat201-efiling.md"
+    },
+    {
+      "uuid": "87512afa-a04a-4664-90cb-acba2ce56ec0",
+      "name": "Build the Irish VAT3 Return (ROS)",
+      "description": "Convert a VAT ledger into the Irish VAT3 dataset for Revenue Online Service — T1-T4 net VAT, E1/E2 and ES1/ES2 intra-EU boxes, PA1 postponed accounting, 23/13.5/9% rates, and VIES/RTD consistency",
+      "tags": [
+        "vat",
+        "vat3",
+        "ireland",
+        "revenue",
+        "ros",
+        "postponed-accounting",
+        "vies",
+        "rtd",
+        "build",
+        "convert"
+      ],
+      "region": "ireland",
+      "file": "indirect-tax-trade/skills/build-vat3-return.md"
+    },
+    {
+      "uuid": "7d7d7a3f-69d5-4b5d-8cb2-60cbdde798eb",
+      "name": "Build the VIES Statement (EC Sales List)",
+      "description": "Convert intra-EU supplies into the Irish VIES statement — per-customer EU VAT number, value and goods/triangulation/services indicator — reconciled to the VAT3, for ROS",
+      "tags": [
+        "vat",
+        "vies",
+        "ireland",
+        "ec-sales-list",
+        "ros",
+        "intra-eu",
+        "build"
+      ],
+      "region": "ireland",
+      "file": "indirect-tax-trade/skills/build-vies-statement.md"
+    },
+    {
+      "uuid": "8119e7be-a8b9-4234-9775-66389747257f",
+      "name": "Build a Customs SAD / Single-Window Declaration Dataset",
+      "description": "Convert shipment data into a Single Administrative Document dataset — HS classification, customs-value build-up (incoterm adjustments), origin/preference, procedure codes, and a worked import example",
+      "tags": [
+        "sad",
+        "wco data model",
+        "customs declaration",
+        "single window",
+        "import",
+        "customs",
+        "global",
+        "build",
+        "convert",
+        "hs code"
+      ],
+      "region": "universal",
+      "file": "indirect-tax-trade/skills/build-wco-sad-declaration.md"
+    },
+    {
+      "uuid": "355c6499-8879-4578-b24a-4b5ed909d654",
+      "name": "Build the ZATCA VAT return",
+      "description": "Convert a period's sales and purchase VAT figures into the ZATCA VAT return filed on the ZATCA portal (formerly GAZT) — standard-rated (15%), zero-rated domestic, exports, exempt and total boxes, imports and reverse charge on imported services, deductible input VAT with apportionment, adjustments and bad-debt relief, and the net VAT payable or refundable reconciled against pre-populated FATOORAH e-invoice and customs data, with a worked example",
+      "tags": [
+        "vat",
+        "saudi-arabia",
+        "ksa",
+        "zatca",
+        "vat-return",
+        "gazt",
+        "reverse-charge",
+        "input-vat",
+        "convert",
+        "build",
+        "tax"
+      ],
+      "region": "saudi-arabia",
+      "file": "indirect-tax-trade/skills/build-zatca-vat-return.md"
+    },
+    {
+      "uuid": "02fa7c68-1526-4ebf-b94f-cdf75745da55",
+      "name": "File the Periodic VAT Return via Intervat",
+      "description": "Convert a VAT ledger into the Belgian periodic VAT-return XML for Intervat (FOD Financien / SPF Finances) — declarant, monthly/quarterly period, and each total mapped to its official grid (00-03, 44-49, 54-59, 81-91) with the payable grid 71 / refundable grid 72 balance",
+      "tags": [
+        "vat",
+        "intervat",
+        "belgium",
+        "belgie",
+        "belgique",
+        "fod-financien",
+        "spf-finances",
+        "periodic-return",
+        "vat-grids",
+        "vatconsignment",
+        "xml",
+        "file",
+        "convert"
+      ],
+      "region": "belgium",
+      "file": "indirect-tax-trade/skills/file-intervat-vat-return.md"
+    },
+    {
+      "uuid": "2b5e8c17-9a40-4d3f-86b2-1c7e0f4a9d68",
+      "name": "تقديم إقرار ضريبة القيمة المضافة (VAT 201) عبر إمارات تاكس",
+      "description": "حوّل بيانات ضريبة القيمة المضافة على المبيعات والمشتريات إلى إقرار VAT 201 عبر بوابة الهيئة الاتحادية للضرائب (إمارات تاكس) — التوريدات الخاضعة للنسبة الأساسية 5% موزّعة حسب الإمارة، والتوريدات صفرية النسبة والمعفاة، والاحتساب العكسي والواردات (المعبّأة تلقائياً من الجمارك)، وضريبة المدخلات القابلة للاسترداد مع التوزيع النسبي، وصافي الضريبة المستحقة أو القابلة للاسترداد، مع مثال",
+      "tags": [
+        "vat",
+        "vat 201",
+        "ضريبة القيمة المضافة",
+        "emaratax",
+        "امارات تاكس",
+        "fta",
+        "الهيئة الاتحادية للضرائب",
+        "uae",
+        "tax",
+        "convert",
+        "الامارات"
+      ],
+      "region": "uae",
+      "file": "indirect-tax-trade/skills/file-vat-return-emaratax.md"
+    },
+    {
+      "uuid": "1f6b8d04-3e97-4a2c-8b59-0d7f3e6c1a48",
+      "name": "Générer la déclaration de TVA CA3 (EDI-TVA)",
+      "description": "Transformez les données de TVA en déclaration CA3 (régime réel normal) transmise à la DGFiP via le canal EDI-TVA (EDIFACT) par un partenaire EDI — TVA collectée par taux (20 %, 10 %, 5,5 %, 2,1 %), autoliquidation des acquisitions intracommunautaires, TVA déductible (immobilisations / autres biens et services), coefficient de déduction, résultat (TVA nette due ou crédit de TVA) et un exemple complet",
+      "tags": [
+        "tva",
+        "ca3",
+        "edi-tva",
+        "edifac",
+        "dgfip",
+        "tele-tva",
+        "france",
+        "autoliquidation",
+        "convert",
+        "vat",
+        "credit de tva"
+      ],
+      "region": "france",
+      "file": "indirect-tax-trade/skills/generate-ca3-edi-tva.md"
+    },
+    {
+      "uuid": "66bed0b4-f869-4dcd-8ed2-575e8b450c7c",
+      "name": "Generar CFDI con complemento Carta Porte 3.1",
+      "description": "Convierta un movimiento de traslado de mercancías en un CFDI 4.0 con el complemento Carta Porte 3.1 (cartaporte31:CartaPorte) —Ubicaciones de origen y destino, Mercancias, Autotransporte e IdentificacionVehicular, FiguraTransporte (operador) y distancia recorrida (TotalDistRec)— timbrado por un PAC que devuelve el TimbreFiscalDigital con el UUID, con reglas de cálculo y un ejemplo trabajado",
+      "tags": [
+        "mexico",
+        "méxico",
+        "cfdi",
+        "carta porte",
+        "logistics",
+        "sat",
+        "complemento",
+        "autotransporte",
+        "mercancias",
+        "timbrado",
+        "xml",
+        "generate"
+      ],
+      "region": "mexico",
+      "file": "indirect-tax-trade/skills/generate-cfdi-carta-porte-xml.md"
+    },
+    {
+      "uuid": "c5dbf7c1-1285-4bc1-a960-e052514be8c6",
+      "name": "Générer l'enquête statistique EMEBI (DEBWEB2)",
+      "description": "Convertissez les mouvements de biens intra-UE en enquête mensuelle statistique sur les échanges de biens (EMEBI, ex-DEB) — l'Intrastat français — pour dépôt auprès de la Douane (DGDDI) via le portail DEBWEB2 — sens (expédition/introduction), nomenclature NC8, valeur, masse nette, régime, pays partenaire et code nature de transaction, et un exemple complet",
+      "tags": [
+        "intrastat",
+        "emebi",
+        "deb",
+        "debweb2",
+        "statistical survey",
+        "france",
+        "douane",
+        "dgddi",
+        "nc8",
+        "generate",
+        "convert",
+        "statistics"
+      ],
+      "region": "france",
+      "file": "indirect-tax-trade/skills/generate-emebi-statistical-survey.md"
+    },
+    {
+      "uuid": "f5504cf6-5707-4543-a95b-49634ee22f49",
+      "name": "Umsatzsteuer-Jahreserklärung als ELSTER-XML erzeugen",
+      "description": "Wandeln Sie die Jahressummen der Umsatzsteuer in die Umsatzsteuer-Jahreserklärung (USt 2 A) als ELSTER-XML (über ERiC) für das Finanzamt um — Zuordnung zu den Kennzahlen (Kz 81 zu 19%, Kz 86 zu 7%, Vorsteuer Kz 66, §13b, innergemeinschaftliche Erwerbe, §15a-Berichtigung), Beträge in Euro, Abgleich mit den unterjährigen UStVA und Ermittlung der Abschlusszahlung/Erstattung, mit Beispiel",
+      "tags": [
+        "umsatzsteuer",
+        "umsatzsteuer-jahreserklaerung",
+        "ust 2 a",
+        "jahreserklaerung",
+        "elster",
+        "eric",
+        "kennzahlen",
+        "vorsteuer",
+        "deutschland",
+        "xml",
+        "generate",
+        "finanzamt"
+      ],
+      "region": "germany",
+      "file": "indirect-tax-trade/skills/generate-umsatzsteuer-jahreserklaerung-xml.md"
+    },
+    {
+      "uuid": "9b97349e-db70-4d6a-bc94-9297686b4438",
+      "name": "Umsatzsteuer-Voranmeldung (UStVA) als ELSTER-XML erzeugen",
+      "description": "Wandeln Sie periodische Umsatzsteuerzahlen in die Umsatzsteuer-Voranmeldung (UStVA) als ELSTER-XML (über ERiC) um — Zuordnung zu den Kennzahlen (Kz 81 zu 19%, Kz 86 zu 7%, Vorsteuer Kz 66, Zahllast Kz 83), Reverse-Charge nach §13b, innergemeinschaftliche Erwerbe, Einfuhrumsatzsteuer, Dauerfristverlängerung/Sondervorauszahlung und ein durchgerechnetes Beispiel",
+      "tags": [
+        "umsatzsteuer",
+        "ustva",
+        "umsatzsteuer-voranmeldung",
+        "elster",
+        "eric",
+        "kennzahlen",
+        "vorsteuer",
+        "deutschland",
+        "xml",
+        "convert",
+        "finanzamt"
+      ],
+      "region": "germany",
+      "file": "indirect-tax-trade/skills/generate-umsatzsteuervoranmeldung-xml.md"
+    },
+    {
+      "uuid": "9c4e1f73-8a25-4d6b-b1f0-5e2a7c9d4083",
+      "name": "Zusammenfassende Meldung (ZM) als ELSTER-XML erzeugen",
+      "description": "Wandeln Sie innergemeinschaftliche B2B-Umsätze in die Zusammenfassende Meldung (ZM) als ELSTER-XML für das Bundeszentralamt für Steuern (BZSt) um — je Kunde eine Zeile pro Vorgangsart (innergemeinschaftliche Lieferung, sonstige Leistung nach §3a Abs.2, Dreiecksgeschäft), USt-IdNr.-Prüfung (VIES), Nettobeträge in ganzen Euro, Abstimmung mit der UStVA und ein Beispiel",
+      "tags": [
+        "zusammenfassende meldung",
+        "zm",
+        "ec sales list",
+        "innergemeinschaftliche lieferung",
+        "ust-idnr",
+        "vies",
+        "bzst",
+        "elster",
+        "deutschland",
+        "xml",
+        "convert"
+      ],
+      "region": "germany",
+      "file": "indirect-tax-trade/skills/generate-zusammenfassende-meldung-xml.md"
+    },
+    {
+      "uuid": "d51a23bf-5183-449e-8169-8749cf2a2af6",
+      "name": "Reconcile GSTR-2B Against the Purchase Register",
+      "description": "Convert a GSTR-2B JSON and purchase register into an ITC reconciliation report (JSON) — invoice-level matching, mismatch categories, ineligible ITC under section 17(5), vendor follow-up list, and GSTR-3B Table 4 figures",
+      "tags": [
+        "gst",
+        "gstr-2b",
+        "india",
+        "itc",
+        "reconciliation",
+        "input-tax-credit",
+        "json",
+        "reconcile",
+        "convert"
+      ],
+      "region": "india",
+      "file": "indirect-tax-trade/skills/reconcile-gstr2b-itc.md"
+    }
+  ]
+}

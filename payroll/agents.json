@@ -10,12 +10,42 @@
       "skillStepCount": 3,
       "stepCount": 6,
       "categorySlugs": [
-        "payroll",
-        "super"
+        "payroll"
       ],
       "file": "payroll/agents/australia-payroll-workforce.agent.json",
       "doc": "payroll/agents/australia-payroll-workforce.agent.md",
       "fullDoc": "payroll/agents/australia-payroll-workforce.agent.full.md"
+    },
+    {
+      "uuid": "bfff0354-0eb9-57d8-8b80-c49e146fa41c",
+      "process": "annual-statutory-close",
+      "region": "belgium",
+      "name": "Belgium Annual Statutory Close Agent",
+      "description": "Complex, multi-step Annual Statutory Close process for Belgium: the Belgian employer year-end — four DmfA quarters, the Belcotax 281.10/281.50 fiches reconciled to them and to the précompte payments, and the NBB/CBSO annual accounts whose personnel costs tie to the same wage base. Orchestrates 3 skills end to end with intake, cross-filing reconciliation and submission gates.",
+      "skillStepCount": 3,
+      "stepCount": 6,
+      "categorySlugs": [
+        "payroll",
+        "reporting-audit"
+      ],
+      "file": "payroll/agents/belgium-annual-statutory-close.agent.json",
+      "doc": "payroll/agents/belgium-annual-statutory-close.agent.md",
+      "fullDoc": "payroll/agents/belgium-annual-statutory-close.agent.full.md"
+    },
+    {
+      "uuid": "292ba647-45ea-53f0-8558-d42e3bc7fb58",
+      "process": "payroll-workforce",
+      "region": "czech",
+      "name": "Czech Republic Payroll & Workforce Compliance Agent",
+      "description": "Complex, multi-step Payroll & Workforce Compliance process for Czech Republic: the pay-cycle close — payroll tax returns, social-security / pension contributions and year-end wage statements. Orchestrates 5 skills end to end with intake, cross-filing reconciliation and submission gates.",
+      "skillStepCount": 5,
+      "stepCount": 8,
+      "categorySlugs": [
+        "payroll"
+      ],
+      "file": "payroll/agents/czech-payroll-workforce.agent.json",
+      "doc": "payroll/agents/czech-payroll-workforce.agent.md",
+      "fullDoc": "payroll/agents/czech-payroll-workforce.agent.full.md"
     },
     {
       "uuid": "900a1ea4-1958-5ffb-9c80-0e2814425a95",
@@ -26,8 +56,7 @@
       "skillStepCount": 4,
       "stepCount": 7,
       "categorySlugs": [
-        "payroll",
-        "social-security"
+        "payroll"
       ],
       "file": "payroll/agents/germany-payroll-workforce.agent.json",
       "doc": "payroll/agents/germany-payroll-workforce.agent.md",
@@ -42,8 +71,7 @@
       "skillStepCount": 3,
       "stepCount": 6,
       "categorySlugs": [
-        "payroll",
-        "social-security"
+        "payroll"
       ],
       "file": "payroll/agents/japan-payroll-workforce.agent.json",
       "doc": "payroll/agents/japan-payroll-workforce.agent.md",
@@ -65,22 +93,64 @@
       "fullDoc": "payroll/agents/malaysia-payroll-workforce.agent.full.md"
     },
     {
-      "uuid": "3543555b-d104-58df-a6ce-ddccf4b5e584",
-      "process": "end-to-end",
-      "region": "thailand",
-      "name": "Thailand End-to-End Compliance Agent",
-      "description": "Complex, multi-step End-to-End Compliance process for Thailand: the whole-of-entity compliance calendar — every mandated filing the market requires, run as one coordinated, cross-checked process. Orchestrates 5 skills end to end with intake, cross-filing reconciliation and submission gates.",
+      "uuid": "98243747-dfab-5974-a5cc-76ec5e3fee3f",
+      "process": "payroll-workforce",
+      "region": "poland",
+      "name": "Poland Payroll & Workforce Compliance Agent",
+      "description": "Complex, multi-step Payroll & Workforce Compliance process for Poland: the pay-cycle close — payroll tax returns, social-security / pension contributions and year-end wage statements. Orchestrates 4 skills end to end with intake, cross-filing reconciliation and submission gates.",
+      "skillStepCount": 4,
+      "stepCount": 7,
+      "categorySlugs": [
+        "payroll"
+      ],
+      "file": "payroll/agents/poland-payroll-workforce.agent.json",
+      "doc": "payroll/agents/poland-payroll-workforce.agent.md",
+      "fullDoc": "payroll/agents/poland-payroll-workforce.agent.full.md"
+    },
+    {
+      "uuid": "f2d102e6-471c-54fe-a377-b6d8de1aa5ae",
+      "process": "payroll-workforce",
+      "region": "slovakia",
+      "name": "Slovakia Payroll & Workforce Compliance Agent",
+      "description": "Complex, multi-step Payroll & Workforce Compliance process for Slovakia: the pay-cycle close — payroll tax returns, social-security / pension contributions and year-end wage statements. Orchestrates 5 skills end to end with intake, cross-filing reconciliation and submission gates.",
       "skillStepCount": 5,
       "stepCount": 8,
       "categorySlugs": [
-        "payroll",
-        "tax",
-        "tax-optimization",
-        "vat"
+        "payroll"
       ],
-      "file": "payroll/agents/thailand-end-to-end.agent.json",
-      "doc": "payroll/agents/thailand-end-to-end.agent.md",
-      "fullDoc": "payroll/agents/thailand-end-to-end.agent.full.md"
+      "file": "payroll/agents/slovakia-payroll-workforce.agent.json",
+      "doc": "payroll/agents/slovakia-payroll-workforce.agent.md",
+      "fullDoc": "payroll/agents/slovakia-payroll-workforce.agent.full.md"
+    },
+    {
+      "uuid": "dd92449a-ab36-53fd-8b8d-eefed86c24d4",
+      "process": "payroll-workforce",
+      "region": "uk",
+      "name": "United Kingdom Payroll & Workforce Compliance Agent",
+      "description": "Complex, multi-step Payroll & Workforce Compliance process for United Kingdom: the pay-cycle close — payroll tax returns, social-security / pension contributions and year-end wage statements. Orchestrates 4 skills end to end with intake, cross-filing reconciliation and submission gates.",
+      "skillStepCount": 4,
+      "stepCount": 7,
+      "categorySlugs": [
+        "payroll"
+      ],
+      "file": "payroll/agents/uk-payroll-workforce.agent.json",
+      "doc": "payroll/agents/uk-payroll-workforce.agent.md",
+      "fullDoc": "payroll/agents/uk-payroll-workforce.agent.full.md"
+    },
+    {
+      "uuid": "0135fb4b-6d41-5485-b385-04913962109a",
+      "process": "payroll-workforce",
+      "region": "us",
+      "name": "United States Payroll & Workforce Compliance Agent",
+      "description": "Complex, multi-step Payroll & Workforce Compliance process for United States: the pay-cycle close — payroll tax returns, social-security / pension contributions and year-end wage statements. Orchestrates 12 skills end to end with intake, cross-filing reconciliation and submission gates.",
+      "skillStepCount": 12,
+      "stepCount": 15,
+      "categorySlugs": [
+        "payroll"
+      ],
+      "file": "payroll/agents/us-payroll-workforce.agent.json",
+      "doc": "payroll/agents/us-payroll-workforce.agent.md",
+      "fullDoc": "payroll/agents/us-payroll-workforce.agent.full.md"
     }
   ]
 }

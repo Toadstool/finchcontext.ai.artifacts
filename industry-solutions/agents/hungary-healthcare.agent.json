@@ -1,0 +1,57 @@
+{
+  "schemaVersion": 1,
+  "generatedBy": "FinchContext Regional Agent Builder",
+  "uuid": "4f410dfa-8940-5d42-ae8f-c312fea2c975",
+  "region": "hungary",
+  "process": "healthcare",
+  "name": "Hungary Healthcare Data Exchange Agent",
+  "description": "Complex, multi-step Healthcare Data Exchange process for Hungary: healthcare transaction processing — claims, eligibility, prescriptions and enrolment in the market's mandated formats. Orchestrates 3 skills end to end with intake, cross-filing reconciliation and submission gates.",
+  "skillStepCount": 3,
+  "steps": [
+    {
+      "order": 1,
+      "type": "custom",
+      "title": "Intake & scope",
+      "instruction": "Collect the source data for the Hungary Healthcare Data Exchange cycle (PDFs, CSVs, ledger/payroll exports, JSON). Confirm the legal entity, identifiers (tax / registration numbers) and the period in scope, then confirm which of these outputs are required this cycle: EESZT eRecept (eVény) felírási esemény létrehozása; EESZT egészségügyi esemény (EHR) rekord létrehozása; NEAK támogatási / finanszírozási elszámolás létrehozása."
+    },
+    {
+      "order": 2,
+      "type": "skill",
+      "name": "EESZT eRecept (eVény) felírási esemény létrehozása",
+      "skillId": "077744f3-f180-43c0-a38b-18105eff8989",
+      "region": "hungary",
+      "skillFile": "industry-solutions/skills/build-eeszt-erecept-record.md",
+      "description": "Alakítsa át az orvosi gyógyszerrendelést EESZT (Elektronikus Egészségügyi Szolgáltatási Tér) eRecept / eVény felírási eseménnyé — a felíró orvos (pecsétszám) és intézmény, a beteg TAJ szerinti azonosítása, a rendelt készítmény (pl. TTT-kód), adagolás és támogatási jogcím, valamint a kiváltáskor használt EESZT eseményazonosító, a módosítás/visszavonás kezelésével és az érzékeny egészségügyi adatok védelmi szabályaival, kidolgozott példával"
+    },
+    {
+      "order": 3,
+      "type": "skill",
+      "name": "EESZT egészségügyi esemény (EHR) rekord létrehozása",
+      "skillId": "b070506e-9435-4d8e-8acd-26efd5b4888a",
+      "region": "hungary",
+      "skillFile": "industry-solutions/skills/build-eeszt-event-record.md",
+      "description": "Alakítsa át a klinikai ellátási eseményt (vizsgálat, ellátás, felvétel, elbocsátás, dokumentum) EESZT-be jelentendő egészségügyi eseménnyé — a szolgáltató és szolgáltatási pont, a beteg TAJ szerinti azonosítása, az esemény típusa és időpontja, a BNO diagnózis- és beavatkozáskódok, a kezelőorvos (pecsétszám) és a csatolt egészségügyi dokumentumok (pl. zárójelentés), az önrendelkezési / hozzáférési és adatvédelmi szabályok betartásával, kidolgozott példával"
+    },
+    {
+      "order": 4,
+      "type": "skill",
+      "name": "NEAK támogatási / finanszírozási elszámolás létrehozása",
+      "skillId": "4fa27fb5-75fc-46f5-9d13-ac59ded60662",
+      "region": "hungary",
+      "skillFile": "industry-solutions/skills/build-neak-reimbursement-claim.md",
+      "description": "Alakítsa át a gyógyszerkiadási vagy ellátási adatokat NEAK (Nemzeti Egészségbiztosítási Alapkezelő) támogatási / finanszírozási elszámolássá — a patika/szolgáltató NEAK-kódja és finanszírozási szerződése, tételenként a termék-/szolgáltatáskód (TTT / OENO), az EESZT kiadási hivatkozás, a támogatási jogcím, a térítési díj és az igényelt TB-támogatás (bruttó − térítési díj), időszaki összesítéssel és helyesbítéssel; a riportformátum portál- és verziófüggő (használat előtt egyeztetendő), kidolgozott példával"
+    },
+    {
+      "order": 5,
+      "type": "custom",
+      "title": "Cross-filing reconciliation",
+      "instruction": "Reconcile shared figures and identifiers across every output produced above so the Healthcare Data Exchange filings agree with one another (e.g. invoice totals vs. the VAT return, gross pay vs. social-security bases, ledger vs. statutory accounts). Recompute every derived total — never trust a printed figure. Surface any discrepancy to the user before continuing."
+    },
+    {
+      "order": 6,
+      "type": "custom",
+      "title": "Validate & submit",
+      "instruction": "Run each output through its skill's own validation checklist. For each filing, state the submission channel and statutory deadline, list the pre-submission checks the user must perform in the official portal, and confirm with the user before they file."
+    }
+  ]
+}

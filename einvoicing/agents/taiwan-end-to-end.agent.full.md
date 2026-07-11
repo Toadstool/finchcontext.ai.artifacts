@@ -18,7 +18,7 @@ This is the complete, self-contained agent: every skill step below includes the 
 
 **Type:** Custom
 
-Collect the source data for the Taiwan End-to-End Compliance cycle (PDFs, CSVs, ledger/payroll exports, JSON). Confirm the legal entity, identifiers (tax / registration numbers) and the period in scope, then confirm which of these outputs are required this cycle: Build a Taiwan eGUI Uniform Invoice (MIG 4.0); Build the Labor & Health Insurance Contribution File; Build a Taiwan Withholding Tax Statement; Build a Taiwan Personal Tax-Optimization Plan (JSON); Build the Business Tax Return (Form 401).
+Collect the source data for the Taiwan End-to-End Compliance cycle (PDFs, CSVs, ledger/payroll exports, JSON). Confirm the legal entity, identifiers (tax / registration numbers) and the period in scope, then confirm which of these outputs are required this cycle: Build a Taiwan eGUI Uniform Invoice (MIG 4.0); Build a Taiwan Personal Tax-Optimization Plan (JSON); Build the Business Tax Return (Form 401); Build the Labor & Health Insurance Contribution File; Build a Taiwan Withholding Tax Statement.
 
 > **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
 
@@ -178,295 +178,7 @@ Normalisations shown: tax recomputed (5% × 100,000 = 5,000); TotalAmount = 105,
 
 ---
 
-### Step 3: Build the Labor & Health Insurance Contribution File
-
-**Type:** Skill  
-**Region:** taiwan  
-**Skill ID:** `a668b571-9b54-40f6-910f-7c78fed1708d`
-
-Convert payroll into the Taiwan labor insurance, labor pension (6%) and NHI contribution dataset — graded insured salary and the employee/employer/government shares
-
-
-**Full skill instructions — Build the Labor & Health Insurance Contribution File:**
-
-# Build the Labor & Health Insurance Contribution File
-
-## Skill: Convert payroll into the Taiwan labor/health insurance contribution dataset
-
-**Region:** Taiwan
-**Category:** Payroll — Labor Insurance, Labor Pension & National Health Insurance (勞保/勞退/健保)
-**Does:** Takes a month's payroll and produces the **labor insurance, labor pension and National Health Insurance** contribution dataset — per-employee insured salary (graded), and the employee/employer/government shares — ready to file with the **Bureau of Labor Insurance** and the **NHI Administration**.
-**Standard:** Taiwan Labor Insurance, Labor Pension (6%) and NHI graded-salary contribution tables
-
-> The AI computes the contributions from the insured salary grade and the published rates; it does **not** file. Contributions are based on the **insured-salary grade table** (not raw pay) and split between employee, employer and government in statutory proportions. Verify the current grade table and rates (labor-insurance rate, NHI rate, the 6% pension) before relying on the figures.
-
----
-
-## When this applies
-
-- A Taiwan employer computing monthly labor insurance, labor pension and NHI contributions for insured employees.
-- Use it to map each employee's pay to the insured-salary grade and compute the three programs' shares.
-- Not for withholding tax (see `payroll/build-withholding-tax-statement.md`).
-
----
-
-## Conversion procedure
-
-1. **Read the source.** Accept a CSV/JSON payroll register. Identify the month and the employer's insured unit numbers.
-2. **Grade the salary.** Map each employee's monthly pay to the **insured-salary grade** (the next grade ≥ actual pay, capped at the ceiling).
-3. **Compute labor insurance** — graded salary × LI rate, split employee 20% / employer 70% / government 10% (ordinary-risk proportions).
-4. **Compute labor pension** — graded salary × 6%, paid by the employer (plus any voluntary employee 6%).
-5. **Compute NHI** — graded salary × NHI rate × dependants factor, split employee 30% / employer 60% / government 10%.
-6. **Emit** the per-employee dataset and the unit totals.
-7. **Validate** with the checklist.
-
----
-
-## Source → contribution field map
-
-| From the source | → Field |
-|---|---|
-| Employer insured-unit number | `employer.unitNo` |
-| Month | `period` (`YYYY-MM`) |
-| Employee ID | `employees[].id` |
-| Monthly pay | `employees[].pay` |
-| — computed — | `employees[].gradedSalary` |
-| — computed — | `laborInsurance`, `laborPension`, `nhi` (each with shares) |
-
----
-
-## Worked example (end-to-end)
-
-### Input — payroll register (CSV)
-
-```
-id,pay,dependants
-A123456789,48000,1
-B987654321,30000,0
-```
-
-### After extraction + normalization (intermediate)
-
-```json
-{
-  "employer": { "unitNo": "L123456789" },
-  "period": "2026-03",
-  "rates": { "laborInsurance": 0.12, "nhi": 0.0517, "pension": 0.06 },
-  "employees": [
-    {
-      "id": "A123456789",
-      "pay": 48000.00,
-      "gradedSalary": 48200.00,
-      "laborInsurance": { "total": 5784.00, "employee": 1156.80, "employer": 4048.80, "government": 578.40 },
-      "laborPension": { "employer": 2892.00 },
-      "nhi": { "total": 2491.94, "employee": 747.58, "employer": 1495.16, "government": 249.20 }
-    }
-  ],
-  "totals": { "note": "summed across all employees per program" }
-}
-```
-
-### Output — labor/health insurance dataset
-
-The intermediate is the contribution payload, keyed into (or uploaded to) the Bureau of Labor Insurance and NHI systems. Each employee carries the three programs' shares.
-
-*Normalisation notes:* pay 48,000 maps to graded salary **48,200** (next grade); LI = 48,200 × 12% split 20/70/10; pension = 48,200 × 6% (employer); NHI = 48,200 × 5.17% × (1 + dependants up to the cap) split 30/60/10. Confirm exact rates/grades.
-
----
-
-## Document structure
-
-```
-Insurance contribution
-├── employer (unitNo)
-├── period (YYYY-MM)
-├── rates { laborInsurance, nhi, pension }
-├── employees[]
-│   ├── id, pay, gradedSalary
-│   ├── laborInsurance { total, employee, employer, government }
-│   ├── laborPension { employer (+ voluntary employee) }
-│   └── nhi { total, employee, employer, government }
-└── totals
-```
-
----
-
-## Code tables
-
-### Contribution split (ordinary risk)
-
-| Program | Employee | Employer | Government |
-|---|---|---|---|
-| Labor insurance | 20% | 70% | 10% |
-| NHI | 30% | 60% | 10% |
-| Labor pension (6%) | — (voluntary +6%) | 100% | — |
-
----
-
-## Calculation rules
-
-- **Graded salary** = the insured-salary grade ≥ actual pay (capped at the program ceiling).
-- **Labor insurance** = graded salary × LI rate, split 20/70/10.
-- **Labor pension** = graded salary × 6% (employer); optional employee voluntary 6%.
-- **NHI** = graded salary × NHI rate × (1 + number of dependants, capped), split 30/60/10.
-- Recompute every share from the grade table and current rates; never copy a printed contribution.
-
----
-
-## Validation checklist
-
-- [ ] Month and employer insured-unit numbers present
-- [ ] Each employee's pay mapped to the correct insured-salary grade (and ceiling)
-- [ ] Labor insurance split 20/70/10 at the current rate
-- [ ] Labor pension 6% (employer) computed; voluntary employee 6% where elected
-- [ ] NHI computed with dependants factor and split 30/60/10
-- [ ] Unit totals reconcile to per-employee figures; filed with BLI and NHIA
-
-*Last updated: 2026-06-26 — verify the insured-salary grade table, labor-insurance and NHI rates and the contribution splits against the Bureau of Labor Insurance and NHI Administration before filing.*
-
-> **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
-
----
-
-### Step 4: Build a Taiwan Withholding Tax Statement
-
-**Type:** Skill  
-**Region:** taiwan  
-**Skill ID:** `e15da176-644d-452d-ade4-785bb8f1b257`
-
-Convert payroll/payment data into a Taiwan withholding tax statement (各類所得扣繳憑單) — income category codes, resident vs non-resident rates, salary withholding tables or 5% flat, and the monthly remittance
-
-
-**Full skill instructions — Build a Taiwan Withholding Tax Statement:**
-
-# Build a Taiwan Withholding Tax Statement (各類所得扣繳憑單)
-
-## Skill: Convert payroll/payment data into a Taiwan withholding tax statement and remittance dataset
-
-**Region:** Taiwan (臺灣)
-**Category:** Payroll / withholding — Withholding & Non-Withholding Tax Statement (各類所得扣繳暨免扣繳憑單) for the Ministry of Finance
-**Does:** Takes a period's payroll or payment register and produces the **withholding tax statement** dataset — payer/recipient ID, income category code, gross amount, tax withheld and the net — together with the monthly remittance and the annual consolidated filing for the **National Taxation Bureau**.
-**Standard:** MOF withholding system (扣繳); income classified by category code (50 salary, 9B professional, 5A rental, etc.); withholding rates by category and residency.
-
-> Taiwan withholding is **category-driven**: salary (code 50) uses the withholding tables or a flat rate; professional fees (9A/9B), rental (5A), interest (5) and dividends (54) each have their own rate, and **non-resident** recipients face higher flat rates (commonly 18%/20%/21%). Tax withheld is **remitted by the 10th** of the following month; statements are filed by **end of January**. Amounts are integer **TWD**. Validate the recipient's ID/uniform number.
-
----
-
-## When this applies
-
-- A Taiwan withholder (employer or payer) withholds tax on salaries and other income and issues the **withholding statement** to recipients and the tax bureau.
-- Monthly remittance is due by the **10th**; the annual statement filing (申報) is due by **31 January** (extended for online filing).
-- Non-resident payments are withheld at point of payment and remitted within **10 days**.
-- Excluded: payments below the withholding threshold (still reported as non-withholding 免扣繳 where required); labor/health insurance premiums are separate from tax withholding.
-
----
-
-## Conversion procedure
-
-1. **Read the source.** Accept a payroll/payment register as CSV/JSON (recipient ID/BAN, income category, gross, residency, withholding). OCR scanned registers first.
-2. **Classify each payment** to an income category code (50, 9A/9B, 5A, 5, 54, …).
-3. **Determine residency** — resident vs non-resident sets the rate basis (tables/flat vs non-resident flat rate).
-4. **Compute the withholding** per category and residency; salary may use the withholding tables or the 5% flat election.
-5. **Net the payment** = gross − tax withheld (− supplementary NHI premium where applicable).
-6. **Build the statement records** — one per recipient per category — plus the remittance total.
-7. **Validate.** Run the checklist; confirm recipient IDs and category rates.
-
----
-
-## Source → statement field map
-
-| From the source | → Field | Meaning |
-|---|---|---|
-| Withholder BAN | `WithholderId` | 8-digit 統一編號 |
-| Recipient ID / BAN | `RecipientId` | National ID or uniform number |
-| Income category | `IncomeCategory` | 50 / 9B / 5A / 5 / 54 … |
-| Gross amount | `GrossAmount` | 給付總額 |
-| Tax withheld | `TaxWithheld` | 扣繳稅額 |
-| Supplementary NHI (if any) | `NHISupplement` | 二代健保補充保費 |
-| Net paid | `NetAmount` | 實付金額 |
-| Period | `Period` | Payment month / tax year |
-
----
-
-## Code tables
-
-### Income category codes (examples)
-
-| Code | Income type | Typical resident basis |
-|---|---|---|
-| 50 | Salary (薪資) | Withholding tables or 5% flat election |
-| 9A | Professional practice income | Per schedule |
-| 9B | Professional fees / commissions | ~10% |
-| 5A | Rental (租賃) | ~10% |
-| 5 | Interest (利息) | ~10% |
-| 54 | Dividends (股利) | Per rules |
-
-### Residency
-
-| Status | Basis |
-|---|---|
-| Resident (≥183 days) | Tables / category resident rate |
-| Non-resident | Higher flat rate (e.g. 18% salary, 20% most income) — verify current |
-
----
-
-## Calculation rules
-
-- **Salary (code 50)**: withhold per the MOF withholding tables for the marital/dependant bracket, **or** the 5% flat rate where elected; non-residents at the non-resident flat rate.
-- **Other categories**: `tax = gross × category_rate` (resident or non-resident).
-- **Supplementary NHI**: the second-generation NHI premium applies to certain income above the threshold — separate from income-tax withholding.
-- **Net** = gross − tax withheld − NHI supplement.
-- All amounts integer TWD; remit the withheld total by the 10th of the next month; never copy a printed figure — recompute per recipient.
-
----
-
-## Worked example (end-to-end)
-
-**範例公司** (BAN 12345675) pays a resident employee salary and a resident contractor a professional fee, March 2026:
-
-| Recipient | Category | Gross TWD | Rate | Tax TWD | Net TWD |
-|---|---|---|---|---|---|
-| Employee (code 50, 5% election) | 50 | 80,000 | 5% | 4,000 | 76,000 |
-| Contractor (code 9B) | 9B | 50,000 | 10% | 5,000 | 45,000 |
-
-Remittance for the month = 4,000 + 5,000 = **TWD 9,000**.
-
-```json
-{
-  "withholderId": "12345675",
-  "period": "2026-03",
-  "currency": "TWD",
-  "statements": [
-    { "recipientId": "A123456789", "category": "50", "gross": 80000, "rate": 0.05, "tax": 4000, "net": 76000 },
-    { "recipientId": "B223456788", "category": "9B", "gross": 50000, "rate": 0.10, "tax": 5000, "net": 45000 }
-  ],
-  "remittanceTotal": 9000
-}
-```
-
-Normalisations shown: salary withheld at the 5% flat election; professional fee at the category rate; net = gross − tax; remittance = sum of withheld tax. Rates are illustrative — confirm the current category/residency rates.
-
----
-
-## Validation checklist
-
-- [ ] Each payment classified to a valid income category code; nothing invented (no guessed BAN/ID)
-- [ ] Residency determined; resident vs non-resident rate basis applied
-- [ ] Salary withheld via the tables or the elected 5% flat; other categories at the category rate
-- [ ] Supplementary NHI premium handled where the threshold is met (separate from income tax)
-- [ ] Net = gross − tax withheld − NHI supplement; amounts integer TWD
-- [ ] Monthly remittance total = sum of tax withheld; due by the 10th
-- [ ] Annual statements filed by 31 January; recipient IDs validated
-
----
-
-*Last updated: 2026-06-24 — verify the current MOF withholding categories, resident/non-resident rates, the salary withholding tables and second-generation NHI thresholds against the active National Taxation Bureau specification before use.*
-
-> **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
-
----
-
-### Step 5: Build a Taiwan Personal Tax-Optimization Plan (JSON)
+### Step 3: Build a Taiwan Personal Tax-Optimization Plan (JSON)
 
 **Type:** Skill  
 **Region:** taiwan  
@@ -644,7 +356,7 @@ Mandatory: `taxpayer`, at least one `recommendations[]`, `summary.total_estimate
 
 ---
 
-### Step 6: Build the Business Tax Return (Form 401)
+### Step 4: Build the Business Tax Return (Form 401)
 
 **Type:** Skill  
 **Region:** taiwan  
@@ -782,6 +494,294 @@ Form 401
 - [ ] Figures reconcile to issued/received uniform invoices; filed by the 15th
 
 *Last updated: 2026-06-26 — verify the Form 401 box layout, the 5% rate and GUI deduction rules against the Taiwan MOF eTax portal before filing.*
+
+> **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
+
+---
+
+### Step 5: Build the Labor & Health Insurance Contribution File
+
+**Type:** Skill  
+**Region:** taiwan  
+**Skill ID:** `a668b571-9b54-40f6-910f-7c78fed1708d`
+
+Convert payroll into the Taiwan labor insurance, labor pension (6%) and NHI contribution dataset — graded insured salary and the employee/employer/government shares
+
+
+**Full skill instructions — Build the Labor & Health Insurance Contribution File:**
+
+# Build the Labor & Health Insurance Contribution File
+
+## Skill: Convert payroll into the Taiwan labor/health insurance contribution dataset
+
+**Region:** Taiwan
+**Category:** Payroll — Labor Insurance, Labor Pension & National Health Insurance (勞保/勞退/健保)
+**Does:** Takes a month's payroll and produces the **labor insurance, labor pension and National Health Insurance** contribution dataset — per-employee insured salary (graded), and the employee/employer/government shares — ready to file with the **Bureau of Labor Insurance** and the **NHI Administration**.
+**Standard:** Taiwan Labor Insurance, Labor Pension (6%) and NHI graded-salary contribution tables
+
+> The AI computes the contributions from the insured salary grade and the published rates; it does **not** file. Contributions are based on the **insured-salary grade table** (not raw pay) and split between employee, employer and government in statutory proportions. Verify the current grade table and rates (labor-insurance rate, NHI rate, the 6% pension) before relying on the figures.
+
+---
+
+## When this applies
+
+- A Taiwan employer computing monthly labor insurance, labor pension and NHI contributions for insured employees.
+- Use it to map each employee's pay to the insured-salary grade and compute the three programs' shares.
+- Not for withholding tax (see `payroll/build-withholding-tax-statement.md`).
+
+---
+
+## Conversion procedure
+
+1. **Read the source.** Accept a CSV/JSON payroll register. Identify the month and the employer's insured unit numbers.
+2. **Grade the salary.** Map each employee's monthly pay to the **insured-salary grade** (the next grade ≥ actual pay, capped at the ceiling).
+3. **Compute labor insurance** — graded salary × LI rate, split employee 20% / employer 70% / government 10% (ordinary-risk proportions).
+4. **Compute labor pension** — graded salary × 6%, paid by the employer (plus any voluntary employee 6%).
+5. **Compute NHI** — graded salary × NHI rate × dependants factor, split employee 30% / employer 60% / government 10%.
+6. **Emit** the per-employee dataset and the unit totals.
+7. **Validate** with the checklist.
+
+---
+
+## Source → contribution field map
+
+| From the source | → Field |
+|---|---|
+| Employer insured-unit number | `employer.unitNo` |
+| Month | `period` (`YYYY-MM`) |
+| Employee ID | `employees[].id` |
+| Monthly pay | `employees[].pay` |
+| — computed — | `employees[].gradedSalary` |
+| — computed — | `laborInsurance`, `laborPension`, `nhi` (each with shares) |
+
+---
+
+## Worked example (end-to-end)
+
+### Input — payroll register (CSV)
+
+```
+id,pay,dependants
+A123456789,48000,1
+B987654321,30000,0
+```
+
+### After extraction + normalization (intermediate)
+
+```json
+{
+  "employer": { "unitNo": "L123456789" },
+  "period": "2026-03",
+  "rates": { "laborInsurance": 0.12, "nhi": 0.0517, "pension": 0.06 },
+  "employees": [
+    {
+      "id": "A123456789",
+      "pay": 48000.00,
+      "gradedSalary": 48200.00,
+      "laborInsurance": { "total": 5784.00, "employee": 1156.80, "employer": 4048.80, "government": 578.40 },
+      "laborPension": { "employer": 2892.00 },
+      "nhi": { "total": 2491.94, "employee": 747.58, "employer": 1495.16, "government": 249.20 }
+    }
+  ],
+  "totals": { "note": "summed across all employees per program" }
+}
+```
+
+### Output — labor/health insurance dataset
+
+The intermediate is the contribution payload, keyed into (or uploaded to) the Bureau of Labor Insurance and NHI systems. Each employee carries the three programs' shares.
+
+*Normalisation notes:* pay 48,000 maps to graded salary **48,200** (next grade); LI = 48,200 × 12% split 20/70/10; pension = 48,200 × 6% (employer); NHI = 48,200 × 5.17% × (1 + dependants up to the cap) split 30/60/10. Confirm exact rates/grades.
+
+---
+
+## Document structure
+
+```
+Insurance contribution
+├── employer (unitNo)
+├── period (YYYY-MM)
+├── rates { laborInsurance, nhi, pension }
+├── employees[]
+│   ├── id, pay, gradedSalary
+│   ├── laborInsurance { total, employee, employer, government }
+│   ├── laborPension { employer (+ voluntary employee) }
+│   └── nhi { total, employee, employer, government }
+└── totals
+```
+
+---
+
+## Code tables
+
+### Contribution split (ordinary risk)
+
+| Program | Employee | Employer | Government |
+|---|---|---|---|
+| Labor insurance | 20% | 70% | 10% |
+| NHI | 30% | 60% | 10% |
+| Labor pension (6%) | — (voluntary +6%) | 100% | — |
+
+---
+
+## Calculation rules
+
+- **Graded salary** = the insured-salary grade ≥ actual pay (capped at the program ceiling).
+- **Labor insurance** = graded salary × LI rate, split 20/70/10.
+- **Labor pension** = graded salary × 6% (employer); optional employee voluntary 6%.
+- **NHI** = graded salary × NHI rate × (1 + number of dependants, capped), split 30/60/10.
+- Recompute every share from the grade table and current rates; never copy a printed contribution.
+
+---
+
+## Validation checklist
+
+- [ ] Month and employer insured-unit numbers present
+- [ ] Each employee's pay mapped to the correct insured-salary grade (and ceiling)
+- [ ] Labor insurance split 20/70/10 at the current rate
+- [ ] Labor pension 6% (employer) computed; voluntary employee 6% where elected
+- [ ] NHI computed with dependants factor and split 30/60/10
+- [ ] Unit totals reconcile to per-employee figures; filed with BLI and NHIA
+
+*Last updated: 2026-06-26 — verify the insured-salary grade table, labor-insurance and NHI rates and the contribution splits against the Bureau of Labor Insurance and NHI Administration before filing.*
+
+> **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
+
+---
+
+### Step 6: Build a Taiwan Withholding Tax Statement
+
+**Type:** Skill  
+**Region:** taiwan  
+**Skill ID:** `e15da176-644d-452d-ade4-785bb8f1b257`
+
+Convert payroll/payment data into a Taiwan withholding tax statement (各類所得扣繳憑單) — income category codes, resident vs non-resident rates, salary withholding tables or 5% flat, and the monthly remittance
+
+
+**Full skill instructions — Build a Taiwan Withholding Tax Statement:**
+
+# Build a Taiwan Withholding Tax Statement (各類所得扣繳憑單)
+
+## Skill: Convert payroll/payment data into a Taiwan withholding tax statement and remittance dataset
+
+**Region:** Taiwan (臺灣)
+**Category:** Payroll / withholding — Withholding & Non-Withholding Tax Statement (各類所得扣繳暨免扣繳憑單) for the Ministry of Finance
+**Does:** Takes a period's payroll or payment register and produces the **withholding tax statement** dataset — payer/recipient ID, income category code, gross amount, tax withheld and the net — together with the monthly remittance and the annual consolidated filing for the **National Taxation Bureau**.
+**Standard:** MOF withholding system (扣繳); income classified by category code (50 salary, 9B professional, 5A rental, etc.); withholding rates by category and residency.
+
+> Taiwan withholding is **category-driven**: salary (code 50) uses the withholding tables or a flat rate; professional fees (9A/9B), rental (5A), interest (5) and dividends (54) each have their own rate, and **non-resident** recipients face higher flat rates (commonly 18%/20%/21%). Tax withheld is **remitted by the 10th** of the following month; statements are filed by **end of January**. Amounts are integer **TWD**. Validate the recipient's ID/uniform number.
+
+---
+
+## When this applies
+
+- A Taiwan withholder (employer or payer) withholds tax on salaries and other income and issues the **withholding statement** to recipients and the tax bureau.
+- Monthly remittance is due by the **10th**; the annual statement filing (申報) is due by **31 January** (extended for online filing).
+- Non-resident payments are withheld at point of payment and remitted within **10 days**.
+- Excluded: payments below the withholding threshold (still reported as non-withholding 免扣繳 where required); labor/health insurance premiums are separate from tax withholding.
+
+---
+
+## Conversion procedure
+
+1. **Read the source.** Accept a payroll/payment register as CSV/JSON (recipient ID/BAN, income category, gross, residency, withholding). OCR scanned registers first.
+2. **Classify each payment** to an income category code (50, 9A/9B, 5A, 5, 54, …).
+3. **Determine residency** — resident vs non-resident sets the rate basis (tables/flat vs non-resident flat rate).
+4. **Compute the withholding** per category and residency; salary may use the withholding tables or the 5% flat election.
+5. **Net the payment** = gross − tax withheld (− supplementary NHI premium where applicable).
+6. **Build the statement records** — one per recipient per category — plus the remittance total.
+7. **Validate.** Run the checklist; confirm recipient IDs and category rates.
+
+---
+
+## Source → statement field map
+
+| From the source | → Field | Meaning |
+|---|---|---|
+| Withholder BAN | `WithholderId` | 8-digit 統一編號 |
+| Recipient ID / BAN | `RecipientId` | National ID or uniform number |
+| Income category | `IncomeCategory` | 50 / 9B / 5A / 5 / 54 … |
+| Gross amount | `GrossAmount` | 給付總額 |
+| Tax withheld | `TaxWithheld` | 扣繳稅額 |
+| Supplementary NHI (if any) | `NHISupplement` | 二代健保補充保費 |
+| Net paid | `NetAmount` | 實付金額 |
+| Period | `Period` | Payment month / tax year |
+
+---
+
+## Code tables
+
+### Income category codes (examples)
+
+| Code | Income type | Typical resident basis |
+|---|---|---|
+| 50 | Salary (薪資) | Withholding tables or 5% flat election |
+| 9A | Professional practice income | Per schedule |
+| 9B | Professional fees / commissions | ~10% |
+| 5A | Rental (租賃) | ~10% |
+| 5 | Interest (利息) | ~10% |
+| 54 | Dividends (股利) | Per rules |
+
+### Residency
+
+| Status | Basis |
+|---|---|
+| Resident (≥183 days) | Tables / category resident rate |
+| Non-resident | Higher flat rate (e.g. 18% salary, 20% most income) — verify current |
+
+---
+
+## Calculation rules
+
+- **Salary (code 50)**: withhold per the MOF withholding tables for the marital/dependant bracket, **or** the 5% flat rate where elected; non-residents at the non-resident flat rate.
+- **Other categories**: `tax = gross × category_rate` (resident or non-resident).
+- **Supplementary NHI**: the second-generation NHI premium applies to certain income above the threshold — separate from income-tax withholding.
+- **Net** = gross − tax withheld − NHI supplement.
+- All amounts integer TWD; remit the withheld total by the 10th of the next month; never copy a printed figure — recompute per recipient.
+
+---
+
+## Worked example (end-to-end)
+
+**範例公司** (BAN 12345675) pays a resident employee salary and a resident contractor a professional fee, March 2026:
+
+| Recipient | Category | Gross TWD | Rate | Tax TWD | Net TWD |
+|---|---|---|---|---|---|
+| Employee (code 50, 5% election) | 50 | 80,000 | 5% | 4,000 | 76,000 |
+| Contractor (code 9B) | 9B | 50,000 | 10% | 5,000 | 45,000 |
+
+Remittance for the month = 4,000 + 5,000 = **TWD 9,000**.
+
+```json
+{
+  "withholderId": "12345675",
+  "period": "2026-03",
+  "currency": "TWD",
+  "statements": [
+    { "recipientId": "A123456789", "category": "50", "gross": 80000, "rate": 0.05, "tax": 4000, "net": 76000 },
+    { "recipientId": "B223456788", "category": "9B", "gross": 50000, "rate": 0.10, "tax": 5000, "net": 45000 }
+  ],
+  "remittanceTotal": 9000
+}
+```
+
+Normalisations shown: salary withheld at the 5% flat election; professional fee at the category rate; net = gross − tax; remittance = sum of withheld tax. Rates are illustrative — confirm the current category/residency rates.
+
+---
+
+## Validation checklist
+
+- [ ] Each payment classified to a valid income category code; nothing invented (no guessed BAN/ID)
+- [ ] Residency determined; resident vs non-resident rate basis applied
+- [ ] Salary withheld via the tables or the elected 5% flat; other categories at the category rate
+- [ ] Supplementary NHI premium handled where the threshold is met (separate from income tax)
+- [ ] Net = gross − tax withheld − NHI supplement; amounts integer TWD
+- [ ] Monthly remittance total = sum of tax withheld; due by the 10th
+- [ ] Annual statements filed by 31 January; recipient IDs validated
+
+---
+
+*Last updated: 2026-06-24 — verify the current MOF withholding categories, resident/non-resident rates, the salary withholding tables and second-generation NHI thresholds against the active National Taxation Bureau specification before use.*
 
 > **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
 

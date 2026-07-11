@@ -1,0 +1,75 @@
+{
+  "schemaVersion": 1,
+  "generatedBy": "FinchContext Regional Agent Builder",
+  "uuid": "110907ab-8fb8-5bdb-9d16-605a623faf21",
+  "region": "czech",
+  "process": "direct-tax-reporting",
+  "name": "Czech Republic Corporate Tax & Statutory Reporting Agent",
+  "description": "Complex, multi-step Corporate Tax & Statutory Reporting process for Czech Republic: the annual close — corporate/income-tax returns and withholding, plus statutory financial statements, disclosures and statistics filings. Orchestrates 5 skills end to end with intake, cross-filing reconciliation and submission gates.",
+  "skillStepCount": 5,
+  "steps": [
+    {
+      "order": 1,
+      "type": "custom",
+      "title": "Intake & scope",
+      "instruction": "Collect the source data for the Czech Republic Corporate Tax & Statutory Reporting cycle (PDFs, CSVs, ledger/payroll exports, JSON). Confirm the legal entity, identifiers (tax / registration numbers) and the period in scope, then confirm which of these outputs are required this cycle: Vytvoření přiznání k dani z příjmů právnických osob (DPPDP) ve formátu XML; Vytvoření vyúčtování daně (VYUCTSD) ve formátu XML; Vytvoření výroční zprávy v ESEF (inline XBRL); Vytvoření statistického výkazu pro ČSÚ (DANTE WEB); Založení účetní závěrky do sbírky listin."
+    },
+    {
+      "order": 2,
+      "type": "skill",
+      "name": "Vytvoření přiznání k dani z příjmů právnických osob (DPPDP) ve formátu XML",
+      "skillId": "b15ca843-d4a8-4989-9d1d-ea7491912a92",
+      "region": "czech",
+      "skillFile": "income-corporate-tax/skills/build-dppdp-xml.md",
+      "description": "Převeďte daňový výpočet na české přiznání k dani z příjmů právnických osob (DPPDP) ve formátu XML pro EPO / MOJE daně a DIS+ — sestavení základu daně z výsledku hospodaření přes položky zvyšující a snižující, daňové odpisy, odpočet daňové ztráty, slevy na dani, daň aktuální sazbou (21 %), zápočet záloh, zaokrouhlení a vyřešený příklad pro elektronické podání datovou schránkou (schéma dppdp_epo2.xsd)"
+    },
+    {
+      "order": 3,
+      "type": "skill",
+      "name": "Vytvoření vyúčtování daně (VYUCTSD) ve formátu XML",
+      "skillId": "4dc89f4a-6026-4463-a035-3d2750b3f9cc",
+      "region": "czech",
+      "skillFile": "income-corporate-tax/skills/build-vyuctsd-xml.md",
+      "description": "Převeďte roční data o sražené a zálohové dani na vyúčtování daně z příjmů ze závislé činnosti / vybírané srážkou (VYUCTSD) ve formátu XML pro EPO / MOJE daně — měsíční přehled sražené a odvedené daně, daňový bonus, roční doplatek/přeplatek, přílohy s rozpisem na poplatníky a sazby u nerezidentů, s příkladem připraveným k podání datovou schránkou (schéma vyuctsd_epo2.xsd)"
+    },
+    {
+      "order": 4,
+      "type": "skill",
+      "name": "Vytvoření výroční zprávy v ESEF (inline XBRL)",
+      "skillId": "789096f3-390b-47f1-81c3-799649442072",
+      "region": "czech",
+      "skillFile": "reporting-audit/skills/build-cnb-esef-xhtml.md",
+      "description": "Převeďte konsolidovanou výroční zprávu podle IFRS na ESEF inline XBRL (XHTML + vložený XBRL) — jednotný evropský formát pro emitenty na regulovaném trhu: značkování primárních výkazů po jednotlivých položkách a blokové značkování příloh, kontexty (období + LEI), měnové jednotky, ukotvení rozšiřujících prvků na taxonomii IFRS/ESEF, sazení výpočtové linkbase a validace, s příkladem pro zveřejnění (dohled ČNB)"
+    },
+    {
+      "order": 5,
+      "type": "skill",
+      "name": "Vytvoření statistického výkazu pro ČSÚ (DANTE WEB)",
+      "skillId": "3f4fa843-300d-458d-9c5a-bdd7d96cf7bf",
+      "region": "czech",
+      "skillFile": "reporting-audit/skills/build-csu-danteweb-report.md",
+      "description": "Převeďte podniková data na povinný statistický výkaz pro Český statistický úřad přes DANTE WEB / Portál respondenta (změna portálu v roce 2026) — identifikace zpravodajské jednotky (IČO) a čísla výkazu, vyplnění proměnných podle definic a jednotek průzkumu (tržby, zaměstnanost, mzdy, fyzické objemy), klasifikace CZ-NACE/CZ-CPA, kontroly konzistence a zosúladenie s účetnictvím, s příkladem a lhůtami"
+    },
+    {
+      "order": 6,
+      "type": "skill",
+      "name": "Založení účetní závěrky do sbírky listin",
+      "skillId": "c63e8bf6-bb75-4474-aa63-a16e52e6070f",
+      "region": "czech",
+      "skillFile": "reporting-audit/skills/file-sbirka-listin-statements.md",
+      "description": "Sestavte elektronické podání schválené účetní závěrky do sbírky listin veřejného rejstříku (rejstříkové soudy, Ministerstvo spravedlnosti) přes datovou schránku nebo ePodatelnu — rozsah dokumentů podle velikostní kategorie a auditu (rozvaha, výkaz zisku a ztráty, příloha, výroční zpráva, zpráva auditora, rozhodnutí o rozdělení zisku), volba kanálu včetně podání jednou cestou přes správce daně, s příkladem a lhůtami (do 12 měsíců od rozvahového dne)"
+    },
+    {
+      "order": 7,
+      "type": "custom",
+      "title": "Cross-filing reconciliation",
+      "instruction": "Reconcile shared figures and identifiers across every output produced above so the Corporate Tax & Statutory Reporting filings agree with one another (e.g. invoice totals vs. the VAT return, gross pay vs. social-security bases, ledger vs. statutory accounts). Recompute every derived total — never trust a printed figure. Surface any discrepancy to the user before continuing."
+    },
+    {
+      "order": 8,
+      "type": "custom",
+      "title": "Validate & submit",
+      "instruction": "Run each output through its skill's own validation checklist. For each filing, state the submission channel and statutory deadline, list the pre-submission checks the user must perform in the official portal, and confirm with the user before they file."
+    }
+  ]
+}

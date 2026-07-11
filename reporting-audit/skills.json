@@ -1,0 +1,881 @@
+{
+  "category": "reporting-audit",
+  "skills": [
+    {
+      "uuid": "bf0284de-3d60-4872-a5fa-9ab34f32a943",
+      "name": "Build SEC Form 13F Information Table XML",
+      "description": "Convert quarter-end institutional holdings into the EDGAR 13F information table XML — aggregated entries, recomputed whole-dollar values and voting-authority splits that sum to shares",
+      "tags": [
+        "13f",
+        "sec",
+        "united-states",
+        "edgar",
+        "institutional-holdings",
+        "xml",
+        "build"
+      ],
+      "region": "us",
+      "file": "reporting-audit/skills/build-13f-information-table-xml.md"
+    },
+    {
+      "uuid": "839a6b37-62ed-41d2-a467-fc13009a9b5f",
+      "name": "Build ACRA Simplified XBRL Financial Statements",
+      "description": "Convert financial statements into the ACRA Simplified/Full XBRL format (BizFinx/Seamless Filing) for ACRA — minimum required elements, UEN context, balance-sheet reconciliation, validation, and a worked example",
+      "tags": [
+        "financial-statements",
+        "acra",
+        "xbrl",
+        "bizfinx",
+        "simplified-xbrl",
+        "singapore",
+        "convert"
+      ],
+      "region": "singapore",
+      "file": "reporting-audit/skills/build-acra-xbrl.md"
+    },
+    {
+      "uuid": "e29f1c8a-9234-4eb6-8da3-3df1c111c95d",
+      "name": "Build Audit Lead Schedules from a Trial Balance",
+      "description": "Convert current- and prior-year trial balances into audit lead schedules (CSV + JSON) — GL accounts grouped to FS captions with current vs. prior balances, absolute and percentage movements, a materiality focus flag and a tie-out to the TB; ISA 230/320 aligned with a worked example",
+      "tags": [
+        "audit-support",
+        "lead-schedule",
+        "trial-balance",
+        "audit",
+        "assurance",
+        "isa",
+        "global",
+        "grouping",
+        "working-papers",
+        "build",
+        "convert"
+      ],
+      "region": "universal",
+      "file": "reporting-audit/skills/build-audit-lead-schedule.md"
+    },
+    {
+      "uuid": "c3c66440-5021-45b2-8e51-1cb13e7ff4ef",
+      "name": "Build an ISA 530 Audit Sampling Plan (MUS)",
+      "description": "Convert a population and risk parameters into a monetary-unit (MUS) audit sampling plan (JSON) — sample size, sampling interval, systematic monetary selections with the item each hits, and top-stratum certainty items, all recomputed with the arithmetic shown; ISA 530 / AU-C 530 aligned with a worked example",
+      "tags": [
+        "audit-support",
+        "sampling",
+        "monetary-unit-sampling",
+        "mus",
+        "isa-530",
+        "audit",
+        "assurance",
+        "global",
+        "substantive-testing",
+        "build",
+        "convert"
+      ],
+      "region": "universal",
+      "file": "reporting-audit/skills/build-audit-sampling-plan.md"
+    },
+    {
+      "uuid": "381ea8a8-53a6-4ee7-a8f9-2a7c0db8de96",
+      "name": "Build Bilancio d'Esercizio XBRL (Registro delle Imprese)",
+      "description": "Convert annual financial statements into the Bilancio d'esercizio XBRL instance (tassonomia XBRL Italia, itcc-ci — Stato Patrimoniale, Conto Economico, Nota Integrativa, Rendiconto Finanziario) for deposit at the Registro delle Imprese via InfoCamere (DIRE / Webtelemaco)",
+      "tags": [
+        "financial-statements",
+        "bilancio",
+        "xbrl",
+        "italy",
+        "italia",
+        "registro-imprese",
+        "infocamere",
+        "tassonomia-xbrl-italia",
+        "convert",
+        "build"
+      ],
+      "region": "italy",
+      "file": "reporting-audit/skills/build-bilancio-xbrl.md"
+    },
+    {
+      "uuid": "19049030-cb37-45c1-898f-64abf793b1a3",
+      "name": "Build the Digital Annual Report (Bolagsverket iXBRL)",
+      "description": "Convert adopted Swedish annual accounts into the Bolagsverket digital arsredovisning — K2/K3 taxonomy iXBRL tagging, recomputed balance equality and the fastställelseintyg",
+      "tags": [
+        "arsredovisning",
+        "ixbrl",
+        "sweden",
+        "bolagsverket",
+        "financial-statements",
+        "k2-k3",
+        "build"
+      ],
+      "region": "sweden",
+      "file": "reporting-audit/skills/build-bolagsverket-arsredovisning-ixbrl.md"
+    },
+    {
+      "uuid": "789096f3-390b-47f1-81c3-799649442072",
+      "name": "Vytvoření výroční zprávy v ESEF (inline XBRL)",
+      "description": "Převeďte konsolidovanou výroční zprávu podle IFRS na ESEF inline XBRL (XHTML + vložený XBRL) — jednotný evropský formát pro emitenty na regulovaném trhu: značkování primárních výkazů po jednotlivých položkách a blokové značkování příloh, kontexty (období + LEI), měnové jednotky, ukotvení rozšiřujících prvků na taxonomii IFRS/ESEF, sazení výpočtové linkbase a validace, s příkladem pro zveřejnění (dohled ČNB)",
+      "tags": [
+        "esef",
+        "ixbrl",
+        "inline xbrl",
+        "ifrs",
+        "vyrocni zprava",
+        "cnb",
+        "regulovany trh",
+        "ceska republika",
+        "convert",
+        "disclosure",
+        "lei"
+      ],
+      "region": "czech",
+      "file": "reporting-audit/skills/build-cnb-esef-xhtml.md"
+    },
+    {
+      "uuid": "0c087cf3-4247-4360-abfa-159e56030cef",
+      "name": "Construir la Contabilidad Electrónica (Catálogo + Balanza) XML",
+      "description": "Convierta el catálogo de cuentas y la balanza en los entregables XML de Contabilidad Electrónica del SAT (Anexo 24) —el Catálogo de Cuentas (catalogocuentas:Catalogo) con código agrupador y el Balanza de Comprobación mensual (BCE:Balanza) con saldos inicial, debe, haber y final—, firmados con la e.firma (FIEL) y enviados por el Buzón Tributario, con reglas de cálculo y un ejemplo trabajado",
+      "tags": [
+        "mexico",
+        "méxico",
+        "contabilidad electronica",
+        "accounting",
+        "sat",
+        "anexo24",
+        "balanza",
+        "catalogo de cuentas",
+        "buzon tributario",
+        "xml",
+        "build",
+        "convert"
+      ],
+      "region": "mexico",
+      "file": "reporting-audit/skills/build-contabilidad-electronica-xml.md"
+    },
+    {
+      "uuid": "2740dfe9-6ab3-4767-817a-02f4cf0c369c",
+      "name": "Build CSRD / ESRS Sustainability Statement (Digital XBRL Tagging)",
+      "description": "Convert double-materiality sustainability data (ESRS E1 climate/GHG Scope 1-2-3, social, governance, EU Taxonomy KPIs) into the CSRD sustainability statement digitally tagged in Inline XBRL with the ESRS taxonomy and embedded in the ESEF management report, under Directive (EU) 2022/2464 and the ESRS",
+      "tags": [
+        "sustainability",
+        "european-union",
+        "eu",
+        "csrd",
+        "esrs",
+        "esg",
+        "ghg",
+        "xbrl",
+        "eu-taxonomy",
+        "convert",
+        "build"
+      ],
+      "region": "european-union",
+      "file": "reporting-audit/skills/build-csrd-esrs-digital-tagging-xbrl.md"
+    },
+    {
+      "uuid": "3f4fa843-300d-458d-9c5a-bdd7d96cf7bf",
+      "name": "Vytvoření statistického výkazu pro ČSÚ (DANTE WEB)",
+      "description": "Převeďte podniková data na povinný statistický výkaz pro Český statistický úřad přes DANTE WEB / Portál respondenta (změna portálu v roce 2026) — identifikace zpravodajské jednotky (IČO) a čísla výkazu, vyplnění proměnných podle definic a jednotek průzkumu (tržby, zaměstnanost, mzdy, fyzické objemy), klasifikace CZ-NACE/CZ-CPA, kontroly konzistence a zosúladenie s účetnictvím, s příkladem a lhůtami",
+      "tags": [
+        "csu",
+        "dante web",
+        "portal respondenta",
+        "statisticky vykaz",
+        "zpravodajska jednotka",
+        "cz-nace",
+        "ceska republika",
+        "build",
+        "statistika",
+        "vykaz",
+        "ico"
+      ],
+      "region": "czech",
+      "file": "reporting-audit/skills/build-csu-danteweb-report.md"
+    },
+    {
+      "uuid": "21d2ef23-39d1-444e-96bf-2e8539210561",
+      "name": "Build Cuentas Anuales XBRL (Registro Mercantil)",
+      "description": "Convert annual accounts into the Cuentas Anuales XBRL instance (taxonomía PGC) for the depósito digital de cuentas at the Registro Mercantil — schemaRef, period/entity contexts, EUR unit and Balance / Pérdidas y Ganancias facts with the Activo = Patrimonio Neto + Pasivo balance check and prior-year comparatives",
+      "tags": [
+        "financial-statements",
+        "cuentas-anuales",
+        "xbrl",
+        "spain",
+        "españa",
+        "registro-mercantil",
+        "pgc",
+        "deposito-cuentas",
+        "xml",
+        "build",
+        "convert"
+      ],
+      "region": "spain",
+      "file": "reporting-audit/skills/build-cuentas-anuales-xbrl.md"
+    },
+    {
+      "uuid": "66f95d46-a674-48b5-b3f6-1675871d06c9",
+      "name": "e-Defter (XBRL-GL) yevmiye/büyük defter ve berat oluştur",
+      "description": "Convert the posted general ledger into Turkish e-Defter electronic books — yevmiye defteri (journal) and büyük defter (general ledger) — in XBRL-GL format with Tek Düzen Hesap Planı account codes, debit/credit (borç/alacak) balancing per entry, parça splitting, and the matching berat certificate files signed with Mali Mühür and uploaded for GİB approval (onay) within the e-Defter calendar.",
+      "tags": [
+        "turkey",
+        "turkiye",
+        "e-defter",
+        "xbrl-gl",
+        "berat",
+        "gib",
+        "yevmiye",
+        "buyuk-defter",
+        "accounting",
+        "build",
+        "convert"
+      ],
+      "region": "turkey",
+      "file": "reporting-audit/skills/build-e-defter-gib.md"
+    },
+    {
+      "uuid": "80c967e7-b1d5-4ab4-9991-dc2fae17708e",
+      "name": "Build SEC EDGAR Inline XBRL (iXBRL)",
+      "description": "Convert financial statements into SEC EDGAR Inline XBRL — facts (nonFraction/nonNumeric), contexts (period + entity CIK), units, dimensions (axis/member), scale/sign/decimals, custom-extension anchoring, calculation footing, and DEI cover data per the EDGAR Filer Manual and the current US-GAAP taxonomy, with a worked example",
+      "tags": [
+        "edgar",
+        "inline xbrl",
+        "ixbrl",
+        "sec",
+        "us-gaap",
+        "10-k",
+        "10-q",
+        "disclosure",
+        "usa",
+        "financial statements",
+        "convert"
+      ],
+      "region": "us",
+      "file": "reporting-audit/skills/build-edgar-ixbrl.md"
+    },
+    {
+      "uuid": "f442b861-f241-4b5d-8cf4-b0d05ac984fa",
+      "name": "EDINET インラインXBRL（有価証券報告書）を生成",
+      "description": "財務諸表を金融庁EDINETのインラインXBRLに変換します — EDINETタクソノミ（日本基準/IFRS）に基づくタグ付け、ファクト・コンテキスト（期間＋EDINETコード）・単位（JPY）・ディメンション（連結／個別）、スケール／符号／小数、拡張要素のリンク、計算リレーションの整合、表紙項目（提出者・EDINETコード・会計期間）、有価証券報告書の作成例を含みます",
+      "tags": [
+        "edinet",
+        "xbrl",
+        "インラインxbrl",
+        "有価証券報告書",
+        "金融庁",
+        "開示",
+        "japan",
+        "jgaap",
+        "ifrs",
+        "convert",
+        "disclosure"
+      ],
+      "region": "japan",
+      "file": "reporting-audit/skills/build-edinet-xbrl.md"
+    },
+    {
+      "uuid": "2316ab57-e6ff-42e3-9249-1bcd821b4514",
+      "name": "Build ESEF Annual Financial Report (Inline XBRL)",
+      "description": "Convert IFRS consolidated financial statements into the ESEF Annual Financial Report — a single XHTML document with primary statements (and notes via block tagging) marked up in Inline XBRL using the ESEF taxonomy plus an anchored issuer extension — filed with the national OAM under Delegated Regulation (EU) 2019/815",
+      "tags": [
+        "financial-reporting",
+        "european-union",
+        "eu",
+        "esef",
+        "ixbrl",
+        "inline-xbrl",
+        "ifrs",
+        "transparency-directive",
+        "convert",
+        "build"
+      ],
+      "region": "european-union",
+      "file": "reporting-audit/skills/build-esef-annual-report-ixbrl.md"
+    },
+    {
+      "uuid": "fd13cac8-44b2-4441-abad-c23aea3d1c0a",
+      "name": "政府統計調査の回答（e-Stat オンライン調査）を生成",
+      "description": "事業所の業務データ（従業者数・売上高・製造品出荷額・在庫・設備投資等）を、政府統計オンライン調査システム（e-Stat）の統計調査回答に変換します — 基幹統計調査の報告義務、調査対象者ID・法人番号、日本標準産業分類（JSIC）、千円／円の単位と端数処理、報告対象期間、内訳合計やクロス項目の整合、調査ごとのCSV／固定長レイアウトに対応した作成例を含みます",
+      "tags": [
+        "政府統計",
+        "e-stat",
+        "オンライン調査",
+        "統計法",
+        "基幹統計調査",
+        "総務省統計局",
+        "日本標準産業分類",
+        "法人番号",
+        "日本",
+        "csv",
+        "build",
+        "statistics"
+      ],
+      "region": "japan",
+      "file": "reporting-audit/skills/build-estat-statistics.md"
+    },
+    {
+      "uuid": "3bcf89d1-d251-4328-8b77-09052da66284",
+      "name": "Build an ISA 505 External Confirmation Request & Log",
+      "description": "Convert a confirmation population (bank, receivables, payables, loans, legal) into positive external-confirmation request letters plus a control log (CSV + JSON) that tracks each request from dispatch to reply and reconciles confirmed vs. recorded balances; ISA 505 / AU-C 505 aligned with a worked example",
+      "tags": [
+        "audit-support",
+        "external-confirmation",
+        "isa-505",
+        "audit",
+        "assurance",
+        "global",
+        "bank-confirmation",
+        "receivables",
+        "control-log",
+        "build",
+        "convert"
+      ],
+      "region": "universal",
+      "file": "reporting-audit/skills/build-external-confirmation-request.md"
+    },
+    {
+      "uuid": "713a248b-6a25-491e-ad41-29fded6ab595",
+      "name": "Build the Form 3CD Tax Audit Report JSON",
+      "description": "Convert books, GST and TDS data into the clause-by-clause Form 3CA/3CB-3CD JSON for the e-filing portal — clause 20(b)/21/26/31/34/44 computed and cross-checked, with flags for the CA",
+      "tags": [
+        "tax-audit",
+        "form-3cd",
+        "india",
+        "44ab",
+        "json",
+        "e-filing",
+        "build"
+      ],
+      "region": "india",
+      "file": "reporting-audit/skills/build-form-3cd-json.md"
+    },
+    {
+      "uuid": "f924c589-89aa-4daa-94cb-404bd39906cb",
+      "name": "Build SEC Form D XML (Reg D Exempt Offering)",
+      "description": "Convert an exempt-offering term sheet into EDGAR Form D XML — issuer, exemption items, related persons and amounts where remaining = total minus sold — due 15 days after first sale",
+      "tags": [
+        "form-d",
+        "sec",
+        "united-states",
+        "edgar",
+        "regulation-d",
+        "exempt-offering",
+        "xml",
+        "build"
+      ],
+      "region": "us",
+      "file": "reporting-audit/skills/build-form-d-xml.md"
+    },
+    {
+      "uuid": "ff29eade-ed57-4ecf-a4ba-140718c9f9e7",
+      "name": "Budowa miesięcznego sprawozdania GUS DG-1",
+      "description": "Przekształć miesięczne dane operacyjne — przychody/obrót, produkcję sprzedaną, zatrudnienie i wynagrodzenia, nowe zamówienia, inwestycje i wybrane ceny — w sprawozdanie DG-1 (meldunek o działalności gospodarczej) składane elektronicznie przez Portal Sprawozdawczy GUS; działalność klasyfikowana wg PKD 2025, kwoty w tysiącach złotych, routing działów zależny od PKD, jawne zera dla pozycji zerowych oraz spójność międzymiesięczna i z rocznymi sprawozdaniami (SP, F-01)",
+      "tags": [
+        "gus",
+        "dg-1",
+        "statystyka publiczna",
+        "portal sprawozdawczy",
+        "pkd 2025",
+        "polska",
+        "sprawozdanie",
+        "build",
+        "convert",
+        "statystyka"
+      ],
+      "region": "poland",
+      "file": "reporting-audit/skills/build-gus-dg1-report.md"
+    },
+    {
+      "uuid": "b0725b8d-c8aa-4b76-87fb-2e75341387fc",
+      "name": "Budowa rocznego sprawozdania GUS Z-06 (zatrudnienie i wynagrodzenia)",
+      "description": "Przekształć roczne dane o pracy — pracujących i przeciętne zatrudnienie, czas pracy, wynagrodzenia brutto wg składników oraz osoby wg kategorii — w sprawozdanie Z-06 (o pracujących, wynagrodzeniach i czasie pracy) składane elektronicznie przez Portal Sprawozdawczy GUS; rozróżnienie pracujących i przeciętnego zatrudnienia (przeliczenie na etaty), przeciętne zatrudnienie liczone metodą GUS, składniki wynagrodzeń, godziny przepracowane i nieprzepracowane, kwoty w tysiącach złotych oraz uzgodnienie z DG-1 i listą płac",
+      "tags": [
+        "gus",
+        "z-06",
+        "statystyka publiczna",
+        "portal sprawozdawczy",
+        "zatrudnienie",
+        "wynagrodzenia",
+        "czas pracy",
+        "polska",
+        "sprawozdanie",
+        "build",
+        "convert",
+        "statystyka"
+      ],
+      "region": "poland",
+      "file": "reporting-audit/skills/build-gus-z06-report.md"
+    },
+    {
+      "uuid": "67a0c2e2-9c6f-4b30-93f9-75e7eb36b7ec",
+      "name": "Build an IRS Information Document Request (IDR) Response Index",
+      "description": "Convert an IRS Form 4564 IDR and a document set into a structured response index (CSV + JSON) — each numbered IDR item mapped to responsive documents, Bates ranges, privilege/withheld status and page counts, plus a privilege log and a transmittal summary; LB&I / IRM 4.46 aligned with a worked example",
+      "tags": [
+        "tax-audit",
+        "irs",
+        "idr",
+        "form-4564",
+        "examination",
+        "lb&i",
+        "audit",
+        "us",
+        "bates",
+        "build",
+        "convert"
+      ],
+      "region": "us",
+      "file": "reporting-audit/skills/build-irs-idr-response-index.md"
+    },
+    {
+      "uuid": "ad688229-319a-4a6c-9ec0-3ed17aa30968",
+      "name": "Build a Journal-Entry Testing Plan (AU-C 240)",
+      "description": "Convert a general-ledger journal export into a risk-scored journal-entry testing plan (CSV + JSON) — every entry scored against fraud-risk characteristics (manual, period-end, round, after-hours, seldom-used accounts, unusual pairings, backdating) with a transparent score, the selected entries and the rationale; AU-C 240 / ISA 240 aligned with a worked example",
+      "tags": [
+        "audit-support",
+        "journal-entry-testing",
+        "au-c-240",
+        "isa-240",
+        "fraud",
+        "audit",
+        "assurance",
+        "us",
+        "management-override",
+        "build",
+        "convert"
+      ],
+      "region": "us",
+      "file": "reporting-audit/skills/build-journal-entry-testing-plan.md"
+    },
+    {
+      "uuid": "f7e3d6a1-44b9-4f0e-8c2a-9b1d5e0c3a72",
+      "name": "Budowa ustrukturyzowanego sprawozdania finansowego (e-Sprawozdanie Finansowe / JPK_SF)",
+      "description": "Przekształć roczne dane księgowe w ustrukturyzowane e-Sprawozdanie Finansowe w formacie XML zgodne ze strukturami logicznymi Ministerstwa Finansów — dobór wariantu wg typu jednostki (inna/mała/mikro), Wprowadzenie, Bilans (Aktywa = Pasywa), Rachunek zysków i strat, Zestawienie zmian w kapitale, Rachunek przepływów, Dodatkowe informacje, dane porównawcze, podpis elektroniczny i wysyłka do KRS (RDF) lub Szefa KAS, z przykładem",
+      "tags": [
+        "e-sprawozdanie finansowe",
+        "jpk_sf",
+        "sprawozdanie finansowe",
+        "krs",
+        "rdf",
+        "bilans",
+        "rachunek zyskow i strat",
+        "polska",
+        "xml",
+        "build",
+        "ministerstwo finansow"
+      ],
+      "region": "poland",
+      "file": "reporting-audit/skills/build-jpk-sf-xml.md"
+    },
+    {
+      "uuid": "dd7cf973-2791-41a6-9d49-32e64e89baea",
+      "name": "KSH OSAP statisztikai kérdőív létrehozása (KSH-ELEKTRA / iFORM)",
+      "description": "Alakítsa át a vállalkozás adatait (árbevétel, létszám, termelés, árak stb.) kötelező OSAP statisztikai kérdőívvé a KSH-hoz, a KSH-ELEKTRA / iFORM portálon, CSV vagy dataXML formátumban — az adatszolgáltató (statisztikai számjel / adószám), az OSAP-szám és a vonatkozási időszak, a kérdőív mezőkódjaihoz rendelt adatcellák a megadott mértékegységekkel, a beépített összefüggés-ellenőrzések, a nemleges adatszolgáltatás és a helyesbítés kezelésével, kidolgozott példával",
+      "tags": [
+        "ksh",
+        "ksh-elektra",
+        "iform",
+        "osap",
+        "statisztika",
+        "statisztikai szamjel",
+        "kerdoiv",
+        "csv",
+        "dataxml",
+        "magyarorszag",
+        "build"
+      ],
+      "region": "hungary",
+      "file": "reporting-audit/skills/build-ksh-elektra-osap.md"
+    },
+    {
+      "uuid": "8acd97b8-9e67-4bde-b119-fc3a4698f4b1",
+      "name": "Build the MCA AOC-4 XBRL Financial Statements",
+      "description": "Convert annual accounts into the MCA AOC-4 XBRL instance (C&I or Ind-AS taxonomy) for the Indian Registrar of Companies — balance sheet/P&L/notes tagging, CIN context, balance-sheet reconciliation, MCA21 validation, and a worked example",
+      "tags": [
+        "financial-statements",
+        "mca",
+        "aoc-4",
+        "xbrl",
+        "roc",
+        "india",
+        "convert"
+      ],
+      "region": "india",
+      "file": "reporting-audit/skills/build-mca-aoc4-xbrl.md"
+    },
+    {
+      "uuid": "356dc979-cead-4091-816d-4682d94df53f",
+      "name": "ESEF éves pénzügyi beszámoló (Inline XBRL XHTML) létrehozása",
+      "description": "Alakítsa át a kibocsátó konszolidált IFRS éves pénzügyi beszámolóját ESEF (European Single Electronic Format) jelentéssé Inline XBRL (iXBRL) formátumban, XHTML-be ágyazva, az MNB-hez (tőkepiaci kibocsátói felügyelet) történő benyújtáshoz és a BÉT csatornákon való közzétételhez — a fő kimutatások részletes (detail) címkézése és a kiegészítő mellékletek blokk-címkézése a 2025-ös IFRS taxonómia szerint, a kiterjesztések (extension) bekötésével (anchoring) és az ESEF beadási szabályok szerinti validálással, LEI-azonosítóval, kidolgozott példával",
+      "tags": [
+        "esef",
+        "ixbrl",
+        "xbrl",
+        "ifrs",
+        "mnb",
+        "bet",
+        "ksei",
+        "lei",
+        "eves beszamolo",
+        "magyarorszag",
+        "build",
+        "xhtml"
+      ],
+      "region": "hungary",
+      "file": "reporting-audit/skills/build-mnb-esef-xhtml.md"
+    },
+    {
+      "uuid": "3c297636-0319-4e44-9a5f-6e12d655b0de",
+      "name": "Build the NBB/CBSO Annual Accounts Filing",
+      "description": "Convert a trial balance into the NBB Central Balance Sheet Office annual accounts XBRL — rubriek mapping, balance and result controls, social balance tied to payroll",
+      "tags": [
+        "financial-statements",
+        "nbb",
+        "cbso",
+        "belgium",
+        "xbrl",
+        "annual-accounts",
+        "build"
+      ],
+      "region": "belgium",
+      "file": "reporting-audit/skills/build-nbb-cbso-annual-accounts.md"
+    },
+    {
+      "uuid": "24bd230d-0e21-422d-ac68-2d7d4a8674d0",
+      "name": "Vytvorenie výročnej finančnej správy v ESEF (Inline XBRL / XHTML)",
+      "description": "Preveďte konsolidovanú výročnú finančnú správu emitenta podľa IFRS na jednotný európsky elektronický formát ESEF — Inline XBRL v dokumente XHTML s taxonómiou ESEF/IFRS 2025 — pre zverejnenie a podanie Národnej banke Slovenska (dohľad nad emitentmi / OAM); identifikátor LEI, obdobie a kontexty, detailné označkovanie hlavných konsolidovaných výkazov a blokové označkovanie poznámok, ukotvenie rozšírení taxonómie, jednotky EUR a validácia, s vyriešeným príkladom (lehota podľa smernice o transparentnosti)",
+      "tags": [
+        "nbs",
+        "esef",
+        "inline xbrl",
+        "ixbrl",
+        "xhtml",
+        "ifrs",
+        "taxonomia",
+        "vyrocna sprava",
+        "emitent",
+        "lei",
+        "slovensko",
+        "build",
+        "convert",
+        "xml"
+      ],
+      "region": "slovakia",
+      "file": "reporting-audit/skills/build-nbs-esef-xhtml.md"
+    },
+    {
+      "uuid": "752c576b-d4b2-4acf-aed2-22191af9b95e",
+      "name": "Build an Audit PBC (Prepared-by-Client) Request List",
+      "description": "Convert engagement scope, a trial balance and the prior-year file into a structured PBC request list (CSV + JSON) — one row per requested item mapped to the FS area, assertion and client owner, with priorities, due dates and a status tracker; ISA 230/300 aligned with a worked example",
+      "tags": [
+        "audit-support",
+        "pbc",
+        "prepared-by-client",
+        "audit",
+        "assurance",
+        "isa",
+        "global",
+        "lead-schedule",
+        "working-papers",
+        "build",
+        "convert"
+      ],
+      "region": "universal",
+      "file": "reporting-audit/skills/build-pbc-request-list.md"
+    },
+    {
+      "uuid": "9e4c8683-a2b7-4f91-baed-e981d05d7933",
+      "name": "Build the Annual Accounts Filing (Regnskapsregisteret)",
+      "description": "Convert adopted Norwegian annual accounts into the Regnskapsregisteret filing dataset — register layouts, recomputed result chain and balance equality, adoption metadata — via Altinn",
+      "tags": [
+        "arsregnskap",
+        "norway",
+        "financial-statements",
+        "regnskapsregisteret",
+        "brreg",
+        "build"
+      ],
+      "region": "norway",
+      "file": "reporting-audit/skills/build-regnskapsregisteret-arsregnskap.md"
+    },
+    {
+      "uuid": "05db0344-417b-45d7-9399-f25a1b4b1024",
+      "name": "Build a ROC Statutory-Audit PBC & Lead-Schedule Pack",
+      "description": "Convert a trial balance and engagement scope for a Portuguese statutory audit (Certificação Legal das Contas by a ROC/SROC) into a combined PBC request list and lead-schedule pack (CSV + JSON) — document requests mapped to SNC/IFRS captions and assertions, with current/prior balances, movements and a materiality focus flag; ISA/OROC aligned with a worked example",
+      "tags": [
+        "audit-support",
+        "roc",
+        "statutory-audit",
+        "certificacao-legal",
+        "pbc",
+        "lead-schedule",
+        "audit",
+        "assurance",
+        "portugal",
+        "snc",
+        "build",
+        "convert"
+      ],
+      "region": "portugal",
+      "file": "reporting-audit/skills/build-roc-audit-pbc-pack.md"
+    },
+    {
+      "uuid": "e83a5947-eea7-494b-86cd-4248588a4669",
+      "name": "Build an SEC Filing Brief (10-K / 10-Q / 8-K)",
+      "description": "Convert a filed 10-K, 10-Q or 8-K into an item-keyed brief — per-Item summaries, headline financials recomputed with arithmetic shown, risk-factor and MD&A deltas vs the prior filing, and 8-K trigger-item mapping",
+      "tags": [
+        "sec",
+        "10-k",
+        "10-q",
+        "8-k",
+        "edgar",
+        "filing-analysis",
+        "investor-relations",
+        "usa",
+        "build"
+      ],
+      "region": "us",
+      "file": "reporting-audit/skills/build-sec-filing-brief.md"
+    },
+    {
+      "uuid": "2064dcde-5468-4f02-8282-0dad123165ff",
+      "name": "Build SEC Section 16 Ownership XML (Forms 3/4/5)",
+      "description": "Convert an insider transaction into EDGAR ownership XML for Forms 3/4/5 — transaction codes, 10b5-1 footnotes and a recomputed post-transaction balance — inside the 2-business-day clock",
+      "tags": [
+        "section-16",
+        "sec",
+        "united-states",
+        "edgar",
+        "form-4",
+        "insider-reporting",
+        "xml",
+        "build"
+      ],
+      "region": "us",
+      "file": "reporting-audit/skills/build-section16-forms-345-xml.md"
+    },
+    {
+      "uuid": "1a52d0ec-253e-421c-a07a-0def760fe002",
+      "name": "Build the Single Audit SF-SAC Submission",
+      "description": "Convert single-audit results into the fac.gov SF-SAC dataset — SEFA award rows with clusters and major-program checks, findings keyed to awards, and totals recomputed from the SEFA",
+      "tags": [
+        "sf-sac",
+        "single-audit",
+        "united-states",
+        "audit",
+        "uniform-guidance",
+        "federal-awards",
+        "build"
+      ],
+      "region": "us",
+      "file": "reporting-audit/skills/build-sf-sac-single-audit.md"
+    },
+    {
+      "uuid": "d19563d5-bdd0-4613-9fea-38bcbb014c3a",
+      "name": "Build a SOX 404 ICFR Risk-Control Matrix (RCM)",
+      "description": "Convert process narratives, risks and control descriptions into a SOX 404 risk-control matrix (CSV + JSON) — each control mapped to assertions and risks, with key/non-key, preventive/detective, manual/automated, frequency, COSO component and the planned test of design and operating-effectiveness sample size; COSO 2013 aligned with a worked example",
+      "tags": [
+        "audit-support",
+        "sox-404",
+        "icfr",
+        "risk-control-matrix",
+        "coso",
+        "internal-controls",
+        "audit",
+        "assurance",
+        "us",
+        "build",
+        "convert"
+      ],
+      "region": "us",
+      "file": "reporting-audit/skills/build-sox-icfr-control-matrix.md"
+    },
+    {
+      "uuid": "91c27c54-66ef-475c-8e44-e52ad6188ac0",
+      "name": "Build the SPED ECD (Escrituração Contábil Digital)",
+      "description": "Convert the chart of accounts, balances and journal into the SPED ECD pipe-delimited file (blocks 0, I, J, 9) — entries balanced, balances rolled forward, statements tied out for the PVA",
+      "tags": [
+        "accounting",
+        "sped",
+        "ecd",
+        "brazil",
+        "receita-federal",
+        "bookkeeping",
+        "build"
+      ],
+      "region": "brazil",
+      "file": "reporting-audit/skills/build-sped-ecd.md"
+    },
+    {
+      "uuid": "da0531d3-d904-4a3b-b82b-59d70e2a68ef",
+      "name": "Vyplnenie štatistického výkazu ŠÚ SR (elektronický zber)",
+      "description": "Preveďte podnikové údaje na predpísaný štatistický výkaz (spravodajskou jednotkou vyplňovaný elektronický dotazník) pre Štatistický úrad SR cez portál zber.statistics.sk — identifikácia spravodajskej jednotky (IČO, kód výkazu, sledované obdobie, periodicita), oddiely a ukazovatele v predpísaných jednotkách, klasifikácie SK NACE a územie, kontrolné súčty a krížové kontroly a povinné podanie podľa Programu štátnych štatistických zisťovaní, s vyriešeným príkladom",
+      "tags": [
+        "statisticky urad",
+        "statisticky vykaz",
+        "zber statistics",
+        "spravodajska jednotka",
+        "sk nace",
+        "elektronicky zber",
+        "slovensko",
+        "build",
+        "convert",
+        "xml",
+        "statistika"
+      ],
+      "region": "slovakia",
+      "file": "reporting-audit/skills/build-susr-statistical-report.md"
+    },
+    {
+      "uuid": "64569c59-a2c3-43ee-b5b3-98a3607def2f",
+      "name": "Build the Uniform Format File (BKMVDATA)",
+      "description": "Convert accounting records into the Israel Tax Authority uniform-structure export (מבנה אחיד 1.31) — BKMVDATA records plus the INI index — produced on demand for a tax audit",
+      "tags": [
+        "audit",
+        "uniform-format",
+        "israel",
+        "bkmvdata",
+        "saf-t",
+        "mvne-ahid",
+        "build"
+      ],
+      "region": "israel",
+      "file": "reporting-audit/skills/build-uniform-format-file.md"
+    },
+    {
+      "uuid": "88b1171f-263d-4a5a-9983-9bc99b478d83",
+      "name": "File Companies House Confirmation Statement (CS01)",
+      "description": "Convert a company's registered details into the confirmation statement (CS01) — the annual check that the Companies House record is up to date (registered office, officers, shareholders, SIC codes, statement of capital, and People with Significant Control) — for online/structured submission, with a worked example",
+      "tags": [
+        "companies house",
+        "confirmation statement",
+        "cs01",
+        "company law",
+        "united kingdom",
+        "uk",
+        "psc",
+        "people with significant control",
+        "sic codes",
+        "file",
+        "convert",
+        "annual"
+      ],
+      "region": "uk",
+      "file": "reporting-audit/skills/file-companies-house-confirmation-statement.md"
+    },
+    {
+      "uuid": "eddb9483-f0ba-414c-b79b-fb29e1552efb",
+      "name": "File Companies House Accounts (iXBRL)",
+      "description": "Assemble a company's statutory accounts into iXBRL for online filing to Companies House — tagged against the FRC taxonomy (FRS 105/102/full), CRN entity context, GBP facts, full vs filleted small/micro accounts, comparatives, reconciliation to signed accounts (and the CT600 package), filed by the deadline, with a worked example.",
+      "tags": [
+        "united kingdom",
+        "uk",
+        "companies house",
+        "ixbrl",
+        "frc taxonomy",
+        "statutory accounts",
+        "frs 102",
+        "filing",
+        "file"
+      ],
+      "region": "uk",
+      "file": "reporting-audit/skills/file-companies-house-ixbrl-accounts.md"
+    },
+    {
+      "uuid": "111d684e-82c6-4c21-acc5-85a0106cbd36",
+      "name": "Éves beszámoló benyújtása (OBR e-beszámoló)",
+      "description": "Alakítsa át a társaság éves beszámolóját elektronikus e-beszámoló adattá — mérleg, eredménykimutatás és kiegészítő melléklet —, amelyet az Igazságügyi Minisztérium Online Beszámoló- és Űrlapkitöltő Rendszerén (OBR) keresztül, Cégkapun át nyújtanak be — cégadatok és üzleti év, a mérlegfőösszeg és az eredmény egyezősége, a beszámoló típusa, és egy kidolgozott példa",
+      "tags": [
+        "financial statements",
+        "eves beszamolo",
+        "e-beszamolo",
+        "obr",
+        "hungary",
+        "magyarorszag",
+        "igazsagugyi miniszterium",
+        "cegkapu",
+        "merleg",
+        "file",
+        "convert",
+        "beszamolo"
+      ],
+      "region": "hungary",
+      "file": "reporting-audit/skills/file-obr-ebeszamolo.md"
+    },
+    {
+      "uuid": "1872de6d-1cf7-4c05-886a-43d0771c7221",
+      "name": "Podať účtovnú závierku (Register účtovných závierok)",
+      "description": "Preveďte ročnú účtovnú závierku spoločnosti na štruktúrované elektronické podanie do Registra účtovných závierok (RÚZ) — centrálneho registra, kam všetky účtovné jednotky ukladajú svoje závierky — súvaha, výkaz ziskov a strát a poznámky, identifikácia jednotky (IČO, DIČ) a účtovné obdobie, typ závierky, kontrola súčtov a vyriešený príklad",
+      "tags": [
+        "financial statements",
+        "uctovna zavierka",
+        "register uctovnych zavierok",
+        "ruz",
+        "slovakia",
+        "slovensko",
+        "financne riaditelstvo",
+        "ico",
+        "file",
+        "convert",
+        "suvaha"
+      ],
+      "region": "slovakia",
+      "file": "reporting-audit/skills/file-ruz-financial-statements.md"
+    },
+    {
+      "uuid": "c63e8bf6-bb75-4474-aa63-a16e52e6070f",
+      "name": "Založení účetní závěrky do sbírky listin",
+      "description": "Sestavte elektronické podání schválené účetní závěrky do sbírky listin veřejného rejstříku (rejstříkové soudy, Ministerstvo spravedlnosti) přes datovou schránku nebo ePodatelnu — rozsah dokumentů podle velikostní kategorie a auditu (rozvaha, výkaz zisku a ztráty, příloha, výroční zpráva, zpráva auditora, rozhodnutí o rozdělení zisku), volba kanálu včetně podání jednou cestou přes správce daně, s příkladem a lhůtami (do 12 měsíců od rozvahového dne)",
+      "tags": [
+        "sbirka listin",
+        "ucetni zaverka",
+        "verejny rejstrik",
+        "rejstrikovy soud",
+        "ministerstvo spravedlnosti",
+        "datova schranka",
+        "ceska republika",
+        "file",
+        "zverejneni",
+        "ico"
+      ],
+      "region": "czech",
+      "file": "reporting-audit/skills/file-sbirka-listin-statements.md"
+    },
+    {
+      "uuid": "53d3cf30-f5ef-4af1-ab88-71bbbaaab224",
+      "name": "Offenlegung im Bundesanzeiger erzeugen (XBRL)",
+      "description": "Konvertieren Sie den Jahresabschluss eines Unternehmens in die Offenlegung als XBRL/XML nach der Taxonomie des Digitalen Finanzberichts (DiFin) — Bilanz, Gewinn- und Verlustrechnung und Anhang, Stammdaten und Geschäftsjahr, größenabhängige Erleichterungen — eingereicht zur Veröffentlichung über die Unternehmensregister-/Bundesanzeiger-Meldung (company-data filing seit 2022), mit durchgearbeitetem Beispiel",
+      "tags": [
+        "financial statements",
+        "offenlegung",
+        "bundesanzeiger",
+        "xbrl",
+        "digitaler finanzbericht",
+        "difin",
+        "germany",
+        "deutschland",
+        "unternehmensregister",
+        "generate",
+        "convert",
+        "xml"
+      ],
+      "region": "germany",
+      "file": "reporting-audit/skills/generate-bundesanzeiger-offenlegung-xbrl.md"
+    },
+    {
+      "uuid": "315eb26e-768f-4eff-8715-1c5c450f2af0",
+      "name": "E-Bilanz (XBRL) nach § 5b EStG erzeugen",
+      "description": "Wandeln Sie die steuerliche Bilanz und Gewinn- und Verlustrechnung in eine E-Bilanz im XBRL-Format nach der HGB-Kerntaxonomie um, übermittelt per ELSTER/ERiC — GCD-Stammdaten, Bilanz (Aktiva/Passiva), GuV, Überleitungsrechnung (bei Handelsbilanz), Befüllung aller Mussfelder (leere als NIL), geforderte Granularität und Davon-Positionen, Bilanzsumme-Abgleich und ERiC-Validierung, mit Beispiel",
+      "tags": [
+        "e-bilanz",
+        "xbrl",
+        "kerntaxonomie",
+        "hgb",
+        "§5b estg",
+        "elster",
+        "eric",
+        "mussfelder",
+        "deutschland",
+        "convert",
+        "finanzverwaltung"
+      ],
+      "region": "germany",
+      "file": "reporting-audit/skills/generate-e-bilanz-xbrl.md"
+    }
+  ]
+}

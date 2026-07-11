@@ -11,10 +11,9 @@
       "stepCount": 8,
       "categorySlugs": [
         "einvoicing",
-        "payroll",
-        "social-security",
-        "tax",
-        "vat"
+        "income-corporate-tax",
+        "indirect-tax-trade",
+        "payroll"
       ],
       "file": "einvoicing/agents/argentina-end-to-end.agent.json",
       "doc": "einvoicing/agents/argentina-end-to-end.agent.md",
@@ -30,7 +29,7 @@
       "stepCount": 6,
       "categorySlugs": [
         "einvoicing",
-        "vat"
+        "indirect-tax-trade"
       ],
       "file": "einvoicing/agents/belgium-indirect-tax.agent.json",
       "doc": "einvoicing/agents/belgium-indirect-tax.agent.md",
@@ -45,12 +44,27 @@
       "skillStepCount": 4,
       "stepCount": 7,
       "categorySlugs": [
-        "einvoicing",
-        "sped"
+        "einvoicing"
       ],
       "file": "einvoicing/agents/brazil-indirect-tax.agent.json",
       "doc": "einvoicing/agents/brazil-indirect-tax.agent.md",
       "fullDoc": "einvoicing/agents/brazil-indirect-tax.agent.full.md"
+    },
+    {
+      "uuid": "52e8036e-2dbd-5111-aa3c-528ce3ca5f9d",
+      "process": "indirect-tax",
+      "region": "china",
+      "name": "China Indirect Tax & E-Invoicing Agent",
+      "description": "Complex, multi-step Indirect Tax & E-Invoicing process for China: the recurring indirect-tax cycle — issue/convert structured e-invoices, build the VAT/sales-tax return and control statements, and file the related customs / trade-statistics declarations. Orchestrates 3 skills end to end with intake, cross-filing reconciliation and submission gates.",
+      "skillStepCount": 3,
+      "stepCount": 6,
+      "categorySlugs": [
+        "einvoicing",
+        "indirect-tax-trade"
+      ],
+      "file": "einvoicing/agents/china-indirect-tax.agent.json",
+      "doc": "einvoicing/agents/china-indirect-tax.agent.md",
+      "fullDoc": "einvoicing/agents/china-indirect-tax.agent.full.md"
     },
     {
       "uuid": "f1f52f36-e69e-5418-8de4-93960ef580e5",
@@ -62,12 +76,27 @@
       "stepCount": 8,
       "categorySlugs": [
         "einvoicing",
-        "intrastat",
-        "vat"
+        "indirect-tax-trade"
       ],
       "file": "einvoicing/agents/czech-indirect-tax.agent.json",
       "doc": "einvoicing/agents/czech-indirect-tax.agent.md",
       "fullDoc": "einvoicing/agents/czech-indirect-tax.agent.full.md"
+    },
+    {
+      "uuid": "3b2a4cc5-9b99-52ce-98c8-ef473f1d31aa",
+      "process": "indirect-tax",
+      "region": "european-union",
+      "name": "European Union Indirect Tax & E-Invoicing Agent",
+      "description": "Complex, multi-step Indirect Tax & E-Invoicing process for European Union: the recurring indirect-tax cycle — issue/convert structured e-invoices, build the VAT/sales-tax return and control statements, and file the related customs / trade-statistics declarations. Orchestrates 5 skills end to end with intake, cross-filing reconciliation and submission gates.",
+      "skillStepCount": 5,
+      "stepCount": 8,
+      "categorySlugs": [
+        "einvoicing",
+        "indirect-tax-trade"
+      ],
+      "file": "einvoicing/agents/european-union-indirect-tax.agent.json",
+      "doc": "einvoicing/agents/european-union-indirect-tax.agent.md",
+      "fullDoc": "einvoicing/agents/european-union-indirect-tax.agent.full.md"
     },
     {
       "uuid": "6fc3fd25-ff98-5009-904c-55dc17b357ce",
@@ -79,8 +108,7 @@
       "stepCount": 9,
       "categorySlugs": [
         "einvoicing",
-        "intrastat",
-        "vat"
+        "indirect-tax-trade"
       ],
       "file": "einvoicing/agents/france-indirect-tax.agent.json",
       "doc": "einvoicing/agents/france-indirect-tax.agent.md",
@@ -96,12 +124,43 @@
       "stepCount": 8,
       "categorySlugs": [
         "einvoicing",
-        "intrastat",
-        "vat"
+        "indirect-tax-trade"
       ],
       "file": "einvoicing/agents/germany-indirect-tax.agent.json",
       "doc": "einvoicing/agents/germany-indirect-tax.agent.md",
       "fullDoc": "einvoicing/agents/germany-indirect-tax.agent.full.md"
+    },
+    {
+      "uuid": "2401f967-9861-5a2a-b8f3-17205c9b6d44",
+      "process": "indirect-tax",
+      "region": "greece",
+      "name": "Greece Indirect Tax & E-Invoicing Agent",
+      "description": "Complex, multi-step Indirect Tax & E-Invoicing process for Greece: the recurring indirect-tax cycle — issue/convert structured e-invoices, build the VAT/sales-tax return and control statements, and file the related customs / trade-statistics declarations. Orchestrates 3 skills end to end with intake, cross-filing reconciliation and submission gates.",
+      "skillStepCount": 3,
+      "stepCount": 6,
+      "categorySlugs": [
+        "einvoicing",
+        "indirect-tax-trade"
+      ],
+      "file": "einvoicing/agents/greece-indirect-tax.agent.json",
+      "doc": "einvoicing/agents/greece-indirect-tax.agent.md",
+      "fullDoc": "einvoicing/agents/greece-indirect-tax.agent.full.md"
+    },
+    {
+      "uuid": "d1d4b9bf-f4ad-5005-b91d-efff05595b4a",
+      "process": "indirect-tax",
+      "region": "hungary",
+      "name": "Hungary Indirect Tax & E-Invoicing Agent",
+      "description": "Complex, multi-step Indirect Tax & E-Invoicing process for Hungary: the recurring indirect-tax cycle — issue/convert structured e-invoices, build the VAT/sales-tax return and control statements, and file the related customs / trade-statistics declarations. Orchestrates 7 skills end to end with intake, cross-filing reconciliation and submission gates.",
+      "skillStepCount": 7,
+      "stepCount": 10,
+      "categorySlugs": [
+        "einvoicing",
+        "indirect-tax-trade"
+      ],
+      "file": "einvoicing/agents/hungary-indirect-tax.agent.json",
+      "doc": "einvoicing/agents/hungary-indirect-tax.agent.md",
+      "fullDoc": "einvoicing/agents/hungary-indirect-tax.agent.full.md"
     },
     {
       "uuid": "e5969ddc-535e-5cd3-b416-bd817eba0d87",
@@ -113,8 +172,7 @@
       "stepCount": 9,
       "categorySlugs": [
         "einvoicing",
-        "eway",
-        "gst"
+        "indirect-tax-trade"
       ],
       "file": "einvoicing/agents/india-indirect-tax.agent.json",
       "doc": "einvoicing/agents/india-indirect-tax.agent.md",
@@ -130,9 +188,9 @@
       "stepCount": 8,
       "categorySlugs": [
         "einvoicing",
-        "payroll",
-        "tax",
-        "vat"
+        "income-corporate-tax",
+        "indirect-tax-trade",
+        "payroll"
       ],
       "file": "einvoicing/agents/indonesia-end-to-end.agent.json",
       "doc": "einvoicing/agents/indonesia-end-to-end.agent.md",
@@ -148,7 +206,7 @@
       "stepCount": 7,
       "categorySlugs": [
         "einvoicing",
-        "vat"
+        "indirect-tax-trade"
       ],
       "file": "einvoicing/agents/italy-indirect-tax.agent.json",
       "doc": "einvoicing/agents/italy-indirect-tax.agent.md",
@@ -164,9 +222,9 @@
       "stepCount": 8,
       "categorySlugs": [
         "einvoicing",
-        "payroll",
-        "tax",
-        "vat"
+        "income-corporate-tax",
+        "indirect-tax-trade",
+        "payroll"
       ],
       "file": "einvoicing/agents/korea-end-to-end.agent.json",
       "doc": "einvoicing/agents/korea-end-to-end.agent.md",
@@ -182,25 +240,57 @@
       "stepCount": 7,
       "categorySlugs": [
         "einvoicing",
-        "logistics",
-        "vat"
+        "indirect-tax-trade"
       ],
       "file": "einvoicing/agents/mexico-indirect-tax.agent.json",
       "doc": "einvoicing/agents/mexico-indirect-tax.agent.md",
       "fullDoc": "einvoicing/agents/mexico-indirect-tax.agent.full.md"
     },
     {
+      "uuid": "aac21c48-9c14-51af-93a4-afdbe0ad4a3c",
+      "process": "indirect-tax",
+      "region": "poland",
+      "name": "Poland Indirect Tax & E-Invoicing Agent",
+      "description": "Complex, multi-step Indirect Tax & E-Invoicing process for Poland: the recurring indirect-tax cycle — issue/convert structured e-invoices, build the VAT/sales-tax return and control statements, and file the related customs / trade-statistics declarations. Orchestrates 7 skills end to end with intake, cross-filing reconciliation and submission gates.",
+      "skillStepCount": 7,
+      "stepCount": 10,
+      "categorySlugs": [
+        "einvoicing",
+        "indirect-tax-trade"
+      ],
+      "file": "einvoicing/agents/poland-indirect-tax.agent.json",
+      "doc": "einvoicing/agents/poland-indirect-tax.agent.md",
+      "fullDoc": "einvoicing/agents/poland-indirect-tax.agent.full.md"
+    },
+    {
+      "uuid": "fb7e5570-98e1-5d6b-bcb0-5f4f91311077",
+      "process": "end-to-end",
+      "region": "portugal",
+      "name": "Portugal End-to-End Compliance Agent",
+      "description": "Complex, multi-step End-to-End Compliance process for Portugal: the whole-of-entity compliance calendar — every mandated filing the market requires, run as one coordinated, cross-checked process. Orchestrates 5 skills end to end with intake, cross-filing reconciliation and submission gates.",
+      "skillStepCount": 5,
+      "stepCount": 8,
+      "categorySlugs": [
+        "einvoicing",
+        "income-corporate-tax",
+        "payroll",
+        "reporting-audit"
+      ],
+      "file": "einvoicing/agents/portugal-end-to-end.agent.json",
+      "doc": "einvoicing/agents/portugal-end-to-end.agent.md",
+      "fullDoc": "einvoicing/agents/portugal-end-to-end.agent.full.md"
+    },
+    {
       "uuid": "e7792a7e-56ab-52fd-8ddd-c9dedc4701cd",
       "process": "indirect-tax",
       "region": "romania",
       "name": "Romania Indirect Tax & E-Invoicing Agent",
-      "description": "Complex, multi-step Indirect Tax & E-Invoicing process for Romania: the recurring indirect-tax cycle — issue/convert structured e-invoices, build the VAT/sales-tax return and control statements, and file the related customs / trade-statistics declarations. Orchestrates 3 skills end to end with intake, cross-filing reconciliation and submission gates.",
-      "skillStepCount": 3,
-      "stepCount": 6,
+      "description": "Complex, multi-step Indirect Tax & E-Invoicing process for Romania: the recurring indirect-tax cycle — issue/convert structured e-invoices, build the VAT/sales-tax return and control statements, and file the related customs / trade-statistics declarations. Orchestrates 6 skills end to end with intake, cross-filing reconciliation and submission gates.",
+      "skillStepCount": 6,
+      "stepCount": 9,
       "categorySlugs": [
         "einvoicing",
-        "logistics",
-        "vat"
+        "indirect-tax-trade"
       ],
       "file": "einvoicing/agents/romania-indirect-tax.agent.json",
       "doc": "einvoicing/agents/romania-indirect-tax.agent.md",
@@ -216,9 +306,9 @@
       "stepCount": 8,
       "categorySlugs": [
         "einvoicing",
-        "payroll",
-        "tax",
-        "vat"
+        "income-corporate-tax",
+        "indirect-tax-trade",
+        "payroll"
       ],
       "file": "einvoicing/agents/saudi-arabia-end-to-end.agent.json",
       "doc": "einvoicing/agents/saudi-arabia-end-to-end.agent.md",
@@ -234,8 +324,7 @@
       "stepCount": 8,
       "categorySlugs": [
         "einvoicing",
-        "intrastat",
-        "vat"
+        "indirect-tax-trade"
       ],
       "file": "einvoicing/agents/slovakia-indirect-tax.agent.json",
       "doc": "einvoicing/agents/slovakia-indirect-tax.agent.md",
@@ -251,7 +340,7 @@
       "stepCount": 10,
       "categorySlugs": [
         "einvoicing",
-        "vat"
+        "indirect-tax-trade"
       ],
       "file": "einvoicing/agents/spain-indirect-tax.agent.json",
       "doc": "einvoicing/agents/spain-indirect-tax.agent.md",
@@ -267,9 +356,9 @@
       "stepCount": 8,
       "categorySlugs": [
         "einvoicing",
-        "payroll",
-        "tax-optimization",
-        "vat"
+        "income-corporate-tax",
+        "indirect-tax-trade",
+        "payroll"
       ],
       "file": "einvoicing/agents/taiwan-end-to-end.agent.json",
       "doc": "einvoicing/agents/taiwan-end-to-end.agent.md",
@@ -285,7 +374,7 @@
       "stepCount": 6,
       "categorySlugs": [
         "einvoicing",
-        "vat"
+        "indirect-tax-trade"
       ],
       "file": "einvoicing/agents/turkey-indirect-tax.agent.json",
       "doc": "einvoicing/agents/turkey-indirect-tax.agent.md",
@@ -301,7 +390,7 @@
       "stepCount": 6,
       "categorySlugs": [
         "einvoicing",
-        "vat"
+        "indirect-tax-trade"
       ],
       "file": "einvoicing/agents/uae-indirect-tax.agent.json",
       "doc": "einvoicing/agents/uae-indirect-tax.agent.md",

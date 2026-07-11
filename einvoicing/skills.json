@@ -218,6 +218,105 @@
       "file": "einvoicing/skills/build-invoicenow-peppol-invoice.md"
     },
     {
+      "uuid": "0a6bf83e-86d6-456c-be91-2326bb7cd84b",
+      "name": "Budowa pliku XML JPK_KR_PD (księgi rachunkowe CIT)",
+      "description": "Przekształć księgi rachunkowe, plan kont, zapisy dziennika i uzgodnienie wyniku księgowego z podatkowym w plik SAF-T JPK_KR_PD — strukturę JPK_CIT przekazywaną do KAS; mapowanie zestawienia obrotów i sald, dziennika i zapisów na kontach, znaczniki podatkowe (koszty niestanowiące KUP, KSeF), reguła ΣWn = ΣMa oraz uzgodnienie z deklaracją CIT-8, z przykładem dla roku obrotowego rozpoczętego w 2025",
+      "tags": [
+        "jpk",
+        "jpk_kr_pd",
+        "jpk_cit",
+        "saf-t",
+        "polska",
+        "cit",
+        "ksiegi rachunkowe",
+        "xml",
+        "build",
+        "convert",
+        "ministerstwo finansow",
+        "kas"
+      ],
+      "region": "poland",
+      "file": "einvoicing/skills/build-jpk-kr-pd-xml.md"
+    },
+    {
+      "uuid": "954d9491-6a0b-4e9a-95cb-1dd92c4077d9",
+      "name": "Budowa pliku XML JPK_ST_KR (ewidencja środków trwałych CIT)",
+      "description": "Przekształć ewidencję środków trwałych oraz wartości niematerialnych i prawnych w plik SAF-T JPK_ST_KR towarzyszący JPK_KR_PD w ramach obowiązku JPK_CIT przekazywanego do KAS — rekord na środek (numer inwentarzowy, klasyfikacja KŚT, wartość początkowa), metoda i stawka amortyzacji z rozróżnieniem amortyzacji bilansowej i podatkowej, zwiększenia/modernizacje/likwidacje oraz uzgodnienie z kontami JPK_KR_PD i wynikiem CIT-8",
+      "tags": [
+        "jpk",
+        "jpk_st_kr",
+        "jpk_cit",
+        "saf-t",
+        "polska",
+        "cit",
+        "srodki trwale",
+        "kst",
+        "amortyzacja",
+        "xml",
+        "build",
+        "convert",
+        "ministerstwo finansow",
+        "kas"
+      ],
+      "region": "poland",
+      "file": "einvoicing/skills/build-jpk-st-kr-xml.md"
+    },
+    {
+      "uuid": "a1d9f6c3-2b84-4e7a-9c15-7f0e3d8b2a46",
+      "name": "Budowa pliku XML JPK_V7M (JPK_VAT z deklaracją)",
+      "description": "Przekształć miesięczne rejestry sprzedaży i zakupów VAT oraz pozycje deklaracji w prawidłowy plik XML JPK_V7M — mapowanie nagłówka, podmiotu, deklaracji (pola P_*) i ewidencji (wiersze K_*, kody GTU i oznaczenia procedur), reguły zaokrągleń do pełnych złotych, sumy kontrolne oraz kompletny przykład sprzedaży i zakupu gotowy do wysyłki na bramkę KAS",
+      "tags": [
+        "jpk",
+        "jpk_v7m",
+        "jpk_vat",
+        "saf-t",
+        "polska",
+        "vat",
+        "deklaracja vat",
+        "xml",
+        "build",
+        "convert",
+        "ministerstwo finansow",
+        "kas"
+      ],
+      "region": "poland",
+      "file": "einvoicing/skills/build-jpk-v7m-xml.md"
+    },
+    {
+      "uuid": "b96e85cb-c2a3-4609-a46e-d7b423b70321",
+      "name": "Build a myDATA Expenses Classification",
+      "description": "Convert received purchase invoices into the AADE ExpensesClassificationsDoc XML — E3 and VAT-deduction codes per line, keyed by MARK, reconciled to the F2 input-VAT boxes",
+      "tags": [
+        "e-invoicing",
+        "mydata",
+        "expenses-classification",
+        "greece",
+        "aade",
+        "xml",
+        "build"
+      ],
+      "region": "greece",
+      "file": "einvoicing/skills/build-mydata-expenses-classification.md"
+    },
+    {
+      "uuid": "c09c9867-34d9-4c91-9602-8d7957951fe6",
+      "name": "Build a myDATA Invoice Document",
+      "description": "Convert invoice data into an AADE myDATA InvoicesDoc XML — invoice type codes, issuer/counterpart VAT (afm), invoice lines with vatCategory, income classification (E3) categories, summary totals, and MARK/UID handling",
+      "tags": [
+        "e-invoicing",
+        "mydata",
+        "greece",
+        "aade",
+        "vat",
+        "invoice",
+        "xml",
+        "build",
+        "convert"
+      ],
+      "region": "greece",
+      "file": "einvoicing/skills/build-mydata-invoice.md"
+    },
+    {
       "uuid": "97c50254-a89c-439d-834a-4839ec1ae267",
       "name": "Build a MyInvois E-Invoice (UBL JSON)",
       "description": "Convert invoice data into an LHDN MyInvois e-invoice in UBL 2.1 JSON — TIN/BRN identification, classification and tax-type codes, consolidated B2C e-invoice, the 72-hour validation/cancellation window, and the QR validation link",
@@ -234,6 +333,27 @@
       ],
       "region": "malaysia",
       "file": "einvoicing/skills/build-myinvois-einvoice.md"
+    },
+    {
+      "uuid": "3a9f96a7-e727-4d24-b1a3-7cce46acebf3",
+      "name": "NAV Online Számla invoiceData XML létrehozása (OSA 3.0)",
+      "description": "Alakítsa át a szokásos számlaadatokat a NAV Online Számla rendszerén keresztül a NAV-hoz beküldött NAV Online Invoice 3.0 invoiceData XML-lé — névterek, az adószám felbontása (taxpayerId/vatCode/countyCode), tétel- és összegzésleképezés, tizedes tört áfakulcsok, számítási szabályok és egy kidolgozott példa, amely készen áll a validálásra, base64-kódolásra és beküldésre",
+      "tags": [
+        "online szamla",
+        "real-time invoice reporting",
+        "rtir",
+        "hungary",
+        "magyarorszag",
+        "nav",
+        "vat",
+        "afa",
+        "xml",
+        "invoicedata",
+        "build",
+        "osa 3.0"
+      ],
+      "region": "hungary",
+      "file": "einvoicing/skills/build-nav-online-invoice-xml.md"
     },
     {
       "uuid": "0c9efe43-d9e9-4496-adf3-f68e32291291",
@@ -297,6 +417,165 @@
       ],
       "region": "romania",
       "file": "einvoicing/skills/build-ro-efactura-ubl-xml.md"
+    },
+    {
+      "uuid": "46998d49-0a34-4a55-8c09-4885f9155c6d",
+      "name": "Build the SAF-T D406 Assets (D406A) On-Demand XML",
+      "description": "Convert a fixed-asset register and depreciation data into the Romanian SAF-T D406 Assets (D406A) AuditFile XML for ANAF — Assets MasterFiles and AssetTransactions with acquisition cost roll-forward, depreciation method/life, accumulated depreciation and net book value; the on-request assets module validated by DUKIntegrator, with a worked example",
+      "tags": [
+        "saf-t",
+        "d406",
+        "d406a",
+        "fixed-assets",
+        "depreciation",
+        "audit",
+        "romania",
+        "anaf",
+        "oecd",
+        "xml",
+        "build",
+        "convert"
+      ],
+      "region": "romania",
+      "file": "einvoicing/skills/build-saft-d406-assets.md"
+    },
+    {
+      "uuid": "eaec00aa-cc2f-4bab-be8a-ffea4c5f9df6",
+      "name": "Build the SAF-T D406 Stocks (D406T) On-Demand XML",
+      "description": "Convert warehouse/inventory movement data into the Romanian SAF-T D406 Stocks (D406T) AuditFile XML for ANAF — Products MasterFiles and MovementOfGoods with receipts/issues/transfers, quantities, unit prices and control totals; the on-request stocks module validated by DUKIntegrator, with a worked example",
+      "tags": [
+        "saf-t",
+        "d406",
+        "d406t",
+        "stocks",
+        "inventory",
+        "movement-of-goods",
+        "audit",
+        "romania",
+        "anaf",
+        "oecd",
+        "xml",
+        "build",
+        "convert"
+      ],
+      "region": "romania",
+      "file": "einvoicing/skills/build-saft-d406-stocks.md"
+    },
+    {
+      "uuid": "7f089117-50c7-4709-a79a-36d1e73b1b5b",
+      "name": "Build the SAF-T D406 Informative Declaration XML",
+      "description": "Convert accounting, ledger and invoice data into the Romanian SAF-T (D406) informative declaration XML for ANAF — OECD-based Header, MasterFiles (accounts, customers, suppliers, TaxTable, products), GeneralLedgerEntries and SourceDocuments, with monthly/quarterly cadence and nomenclature codes",
+      "tags": [
+        "saf-t",
+        "d406",
+        "romania",
+        "anaf",
+        "oecd",
+        "accounting",
+        "general-ledger",
+        "tax-reporting",
+        "xml",
+        "build",
+        "convert"
+      ],
+      "region": "romania",
+      "file": "einvoicing/skills/build-saft-d406.md"
+    },
+    {
+      "uuid": "2b8bff0a-8fc7-4b4b-a006-c61302d97788",
+      "name": "Build the Norwegian SAF-T Financial Export",
+      "description": "Convert the general ledger into the Norwegian SAF-T Financial XML — master files plus GL journal entries with control totals — produced on demand for Skatteetaten",
+      "tags": [
+        "saf-t",
+        "saf-t-financial",
+        "norway",
+        "skatteetaten",
+        "general-ledger",
+        "xml",
+        "build"
+      ],
+      "region": "norway",
+      "file": "einvoicing/skills/build-saft-financial.md"
+    },
+    {
+      "uuid": "352f123d-b80e-4c50-b1a2-4444007eac7c",
+      "name": "Build the Monthly SAF-T (PT) Billing File (AT)",
+      "description": "Convert a month's issued invoices into the SAF-T (PT) billing AuditFile XML communicated to the Portuguese tax authority (AT) — Header (TaxAccountingBasis F), MasterFiles (customers, products, IVA tax table) and SalesInvoices with ATCUD, document hash, special-regime flags and per-rate totals; schema v1.04_01, with a worked example",
+      "tags": [
+        "saf-t",
+        "saft-pt",
+        "billing",
+        "faturacao",
+        "atcud",
+        "audit",
+        "portugal",
+        "at",
+        "iva",
+        "xml",
+        "build",
+        "convert"
+      ],
+      "region": "portugal",
+      "file": "einvoicing/skills/build-saft-pt-billing.md"
+    },
+    {
+      "uuid": "bd4effc2-1fe6-4895-918e-8dfed38bf15c",
+      "name": "Build the SAF-T (PT) File",
+      "description": "Convert invoicing and accounting data into the Portuguese SAF-T (PT) XML for the AT — Header, MasterFiles, GeneralLedgerEntries and SourceDocuments, ATCUD series codes, document hash chain, and taxonomy codes",
+      "tags": [
+        "saf-t",
+        "saft-pt",
+        "portugal",
+        "at",
+        "autoridade-tributaria",
+        "atcud",
+        "e-invoicing",
+        "xml",
+        "build",
+        "convert"
+      ],
+      "region": "portugal",
+      "file": "einvoicing/skills/build-saft-pt.md"
+    },
+    {
+      "uuid": "2cb7862f-f380-4f9c-b4de-ef100fe2750e",
+      "name": "Build SPED EFD-Contribuições (PIS/COFINS) text file",
+      "description": "Convert revenue, acquisitions and credit data into the SPED EFD-Contribuições pipe-delimited text file (blocos 0, A, C, D, F, I, M, P, 1, 9), computing the PIS/Pasep and COFINS apuração (and CPRB when due), validated and transmitted via the PVA EFD-Contribuições through ReceitaNet",
+      "tags": [
+        "sped",
+        "efd-contribuicoes",
+        "brazil",
+        "brasil",
+        "pis",
+        "cofins",
+        "cprb",
+        "receita-federal",
+        "pipe-delimited",
+        "convert",
+        "build"
+      ],
+      "region": "brazil",
+      "file": "einvoicing/skills/build-sped-efd-contribuicoes.md"
+    },
+    {
+      "uuid": "65e3b905-8be2-4017-ba23-ee5101dd6965",
+      "name": "Build SPED Fiscal — EFD ICMS/IPI text file",
+      "description": "Convert a period's fiscal bookkeeping (notas de entrada/saída, apuração de ICMS/IPI, inventory, production) into the SPED Fiscal EFD ICMS/IPI pipe-delimited text file organised into blocos 0, C, D, E, G, H, K, 1, 9, validated and transmitted via the PVA through ReceitaNet",
+      "tags": [
+        "sped",
+        "efd-icms-ipi",
+        "brazil",
+        "brasil",
+        "icms",
+        "ipi",
+        "fiscal",
+        "receita",
+        "pipe-delimited",
+        "convert",
+        "build"
+      ],
+      "region": "brazil",
+      "file": "einvoicing/skills/build-sped-efd-icms-ipi.md"
     },
     {
       "uuid": "ece5ca77-ce27-48cc-aeb7-5f47252d12d9",
@@ -569,6 +848,64 @@
       ],
       "region": "czech",
       "file": "einvoicing/skills/generate-isdoc-xml.md"
+    },
+    {
+      "uuid": "527fc511-da99-4084-8aa2-e7a3537393a9",
+      "name": "JP PINT 請求書XML（適格請求書）を生成",
+      "description": "通常の請求書データを、消費税の仕入税額控除制度に対応した JP PINT（Peppol、UBL 2.1）の適格請求書XMLに変換します — カスタマイゼーション識別子、発行者の登録番号（T＋13桁）、10％/8％の税率別税額小計、円の小数なしルール、およびSchematron検証に対応した実例を含みます",
+      "tags": [
+        "qualified invoice",
+        "インボイス制度",
+        "japan",
+        "consumption tax",
+        "jct",
+        "jp pint",
+        "peppol",
+        "ubl",
+        "generate",
+        "convert",
+        "xml",
+        "registration number"
+      ],
+      "region": "japan",
+      "file": "einvoicing/skills/generate-jp-pint-invoice-xml.md"
+    },
+    {
+      "uuid": "b30d20b9-3817-423e-9708-06ccbe3a774b",
+      "name": "Konwersja faktury do formatu XML KSeF FA(2)",
+      "description": "Przekształć fakturę źródłową (PDF, CSV lub JSON) w gotowy do przesłania plik XML KSeF FA(2) — procedura krok po kroku, która wyodrębnia dane ze źródła (w tym tekst PDF/OCR), normalizuje je (NIP, daty, kwoty), mapuje pola źródłowe na elementy FA(2), przelicza sumy, generuje XML i waliduje go; z tabelami kodów oraz kompletnym przykładem od PDF na wejściu po XML na wyjściu",
+      "tags": [
+        "ksef",
+        "e-fakturowanie",
+        "polska",
+        "vat",
+        "fa2",
+        "faktura ustrukturyzowana",
+        "xml",
+        "generate",
+        "convert",
+        "ministerstwo finansow",
+        "krajowy system e-faktur"
+      ],
+      "region": "poland",
+      "file": "einvoicing/skills/generate-ksef-fa2-xml.md"
+    },
+    {
+      "uuid": "42f35042-840c-4ee9-90e7-53fd2f4a7702",
+      "name": "Generate KSeF FA(3) Invoice XML (KSeF 2.0)",
+      "description": "Convert a source invoice into upload-ready KSeF 2.0 FA(3) XML — the schema of the 2026 mandatory phase-in, with the Zalacznik attachment block, VAT-group roles, and recomputed per-rate totals",
+      "tags": [
+        "e-invoicing",
+        "ksef",
+        "fa3",
+        "poland",
+        "xml",
+        "vat",
+        "generate",
+        "convert"
+      ],
+      "region": "poland",
+      "file": "einvoicing/skills/generate-ksef-fa3-xml.md"
     },
     {
       "uuid": "3663e86b-e2f2-4508-9191-504a838102aa",

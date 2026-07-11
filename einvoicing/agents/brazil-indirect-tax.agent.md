@@ -15,13 +15,43 @@ Complex, multi-step Indirect Tax & E-Invoicing process for Brazil: the recurring
 
 **Type:** Custom
 
-Collect the source data for the Brazil Indirect Tax & E-Invoicing cycle (PDFs, CSVs, ledger/payroll exports, JSON). Confirm the legal entity, identifiers (tax / registration numbers) and the period in scope, then confirm which of these outputs are required this cycle: Generate NF-e (Nota Fiscal Eletrônica, modelo 55) XML; Generate NFS-e Padrão Nacional (DPS → NFS-e) XML; Build SPED EFD-Contribuições (PIS/COFINS) text file; Build SPED Fiscal — EFD ICMS/IPI text file.
+Collect the source data for the Brazil Indirect Tax & E-Invoicing cycle (PDFs, CSVs, ledger/payroll exports, JSON). Confirm the legal entity, identifiers (tax / registration numbers) and the period in scope, then confirm which of these outputs are required this cycle: Build SPED EFD-Contribuições (PIS/COFINS) text file; Build SPED Fiscal — EFD ICMS/IPI text file; Generate NF-e (Nota Fiscal Eletrônica, modelo 55) XML; Generate NFS-e Padrão Nacional (DPS → NFS-e) XML.
 
 > **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
 
 ---
 
-### Step 2: Generate NF-e (Nota Fiscal Eletrônica, modelo 55) XML
+### Step 2: Build SPED EFD-Contribuições (PIS/COFINS) text file
+
+**Type:** Skill  
+**Region:** brazil  
+**Skill ID:** `2cb7862f-f380-4f9c-b4de-ef100fe2750e`
+
+Convert revenue, acquisitions and credit data into the SPED EFD-Contribuições pipe-delimited text file (blocos 0, A, C, D, F, I, M, P, 1, 9), computing the PIS/Pasep and COFINS apuração (and CPRB when due), validated and transmitted via the PVA EFD-Contribuições through ReceitaNet
+
+
+[View skill details →](/ai-artifacts/einvoicing/skills/build-sped-efd-contribuicoes.html)
+
+> **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
+
+---
+
+### Step 3: Build SPED Fiscal — EFD ICMS/IPI text file
+
+**Type:** Skill  
+**Region:** brazil  
+**Skill ID:** `65e3b905-8be2-4017-ba23-ee5101dd6965`
+
+Convert a period's fiscal bookkeeping (notas de entrada/saída, apuração de ICMS/IPI, inventory, production) into the SPED Fiscal EFD ICMS/IPI pipe-delimited text file organised into blocos 0, C, D, E, G, H, K, 1, 9, validated and transmitted via the PVA through ReceitaNet
+
+
+[View skill details →](/ai-artifacts/einvoicing/skills/build-sped-efd-icms-ipi.html)
+
+> **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
+
+---
+
+### Step 4: Generate NF-e (Nota Fiscal Eletrônica, modelo 55) XML
 
 **Type:** Skill  
 **Region:** brazil  
@@ -36,7 +66,7 @@ Convert ordinary goods-sale data into the SEFAZ NF-e (modelo 55) XML per leiaute
 
 ---
 
-### Step 3: Generate NFS-e Padrão Nacional (DPS → NFS-e) XML
+### Step 5: Generate NFS-e Padrão Nacional (DPS → NFS-e) XML
 
 **Type:** Skill  
 **Region:** brazil  
@@ -46,36 +76,6 @@ Convert a service-invoice into the DPS (Declaração de Prestação de Serviços
 
 
 [View skill details →](/ai-artifacts/einvoicing/skills/generate-nfse-padrao-nacional-xml.html)
-
-> **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
-
----
-
-### Step 4: Build SPED EFD-Contribuições (PIS/COFINS) text file
-
-**Type:** Skill  
-**Region:** brazil  
-**Skill ID:** `2cb7862f-f380-4f9c-b4de-ef100fe2750e`
-
-Convert revenue, acquisitions and credit data into the SPED EFD-Contribuições pipe-delimited text file (blocos 0, A, C, D, F, I, M, P, 1, 9), computing the PIS/Pasep and COFINS apuração (and CPRB when due), validated and transmitted via the PVA EFD-Contribuições through ReceitaNet
-
-
-[View skill details →](/ai-artifacts/sped/skills/build-sped-efd-contribuicoes.html)
-
-> **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
-
----
-
-### Step 5: Build SPED Fiscal — EFD ICMS/IPI text file
-
-**Type:** Skill  
-**Region:** brazil  
-**Skill ID:** `65e3b905-8be2-4017-ba23-ee5101dd6965`
-
-Convert a period's fiscal bookkeeping (notas de entrada/saída, apuração de ICMS/IPI, inventory, production) into the SPED Fiscal EFD ICMS/IPI pipe-delimited text file organised into blocos 0, C, D, E, G, H, K, 1, 9, validated and transmitted via the PVA through ReceitaNet
-
-
-[View skill details →](/ai-artifacts/sped/skills/build-sped-efd-icms-ipi.html)
 
 > **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
 

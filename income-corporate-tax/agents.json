@@ -1,0 +1,489 @@
+{
+  "category": "income-corporate-tax",
+  "agents": [
+    {
+      "uuid": "750a8a66-b30e-5115-8db1-f65b5c21b9a8",
+      "process": "direct-tax-reporting",
+      "region": "australia",
+      "name": "Australia Corporate Tax & Statutory Reporting Agent",
+      "description": "Complex, multi-step Corporate Tax & Statutory Reporting process for Australia: the annual close — corporate/income-tax returns and withholding, plus statutory financial statements, disclosures and statistics filings. Orchestrates 3 skills end to end with intake, cross-filing reconciliation and submission gates.",
+      "skillStepCount": 3,
+      "stepCount": 6,
+      "categorySlugs": [
+        "income-corporate-tax"
+      ],
+      "file": "income-corporate-tax/agents/australia-direct-tax-reporting.agent.json",
+      "doc": "income-corporate-tax/agents/australia-direct-tax-reporting.agent.md",
+      "fullDoc": "income-corporate-tax/agents/australia-direct-tax-reporting.agent.full.md"
+    },
+    {
+      "uuid": "7d8d9fe6-7b18-5ac6-a5a7-791308ec3e09",
+      "process": "direct-tax-reporting",
+      "region": "brazil",
+      "name": "Brazil Corporate Tax & Statutory Reporting Agent",
+      "description": "Complex, multi-step Corporate Tax & Statutory Reporting process for Brazil: the annual close — corporate/income-tax returns and withholding, plus statutory financial statements, disclosures and statistics filings. Orchestrates 3 skills end to end with intake, cross-filing reconciliation and submission gates.",
+      "skillStepCount": 3,
+      "stepCount": 6,
+      "categorySlugs": [
+        "income-corporate-tax",
+        "reporting-audit"
+      ],
+      "file": "income-corporate-tax/agents/brazil-direct-tax-reporting.agent.json",
+      "doc": "income-corporate-tax/agents/brazil-direct-tax-reporting.agent.md",
+      "fullDoc": "income-corporate-tax/agents/brazil-direct-tax-reporting.agent.full.md"
+    },
+    {
+      "uuid": "d9836ce1-a204-561a-a357-c62b20243f12",
+      "process": "direct-tax-reporting",
+      "region": "canada",
+      "name": "Canada Corporate Tax & Statutory Reporting Agent",
+      "description": "Complex, multi-step Corporate Tax & Statutory Reporting process for Canada: the annual close — corporate/income-tax returns and withholding, plus statutory financial statements, disclosures and statistics filings. Orchestrates 4 skills end to end with intake, cross-filing reconciliation and submission gates.",
+      "skillStepCount": 4,
+      "stepCount": 7,
+      "categorySlugs": [
+        "income-corporate-tax"
+      ],
+      "file": "income-corporate-tax/agents/canada-direct-tax-reporting.agent.json",
+      "doc": "income-corporate-tax/agents/canada-direct-tax-reporting.agent.md",
+      "fullDoc": "income-corporate-tax/agents/canada-direct-tax-reporting.agent.full.md"
+    },
+    {
+      "uuid": "110907ab-8fb8-5bdb-9d16-605a623faf21",
+      "process": "direct-tax-reporting",
+      "region": "czech",
+      "name": "Czech Republic Corporate Tax & Statutory Reporting Agent",
+      "description": "Complex, multi-step Corporate Tax & Statutory Reporting process for Czech Republic: the annual close — corporate/income-tax returns and withholding, plus statutory financial statements, disclosures and statistics filings. Orchestrates 5 skills end to end with intake, cross-filing reconciliation and submission gates.",
+      "skillStepCount": 5,
+      "stepCount": 8,
+      "categorySlugs": [
+        "income-corporate-tax",
+        "reporting-audit"
+      ],
+      "file": "income-corporate-tax/agents/czech-direct-tax-reporting.agent.json",
+      "doc": "income-corporate-tax/agents/czech-direct-tax-reporting.agent.md",
+      "fullDoc": "income-corporate-tax/agents/czech-direct-tax-reporting.agent.full.md"
+    },
+    {
+      "uuid": "8885943a-7b54-596d-9311-0f107060fc0f",
+      "process": "direct-tax-reporting",
+      "region": "european-union",
+      "name": "European Union Corporate Tax & Statutory Reporting Agent",
+      "description": "Complex, multi-step Corporate Tax & Statutory Reporting process for European Union: the annual close — corporate/income-tax returns and withholding, plus statutory financial statements, disclosures and statistics filings. Orchestrates 5 skills end to end with intake, cross-filing reconciliation and submission gates.",
+      "skillStepCount": 5,
+      "stepCount": 8,
+      "categorySlugs": [
+        "income-corporate-tax",
+        "reporting-audit"
+      ],
+      "file": "income-corporate-tax/agents/european-union-direct-tax-reporting.agent.json",
+      "doc": "income-corporate-tax/agents/european-union-direct-tax-reporting.agent.md",
+      "fullDoc": "income-corporate-tax/agents/european-union-direct-tax-reporting.agent.full.md"
+    },
+    {
+      "uuid": "a5ea6c92-8603-5906-bdaf-21eda491188e",
+      "process": "direct-tax-reporting",
+      "region": "france",
+      "name": "France Corporate Tax & Statutory Reporting Agent",
+      "description": "Complex, multi-step Corporate Tax & Statutory Reporting process for France: the annual close — corporate/income-tax returns and withholding, plus statutory financial statements, disclosures and statistics filings. Orchestrates 4 skills end to end with intake, cross-filing reconciliation and submission gates.",
+      "skillStepCount": 4,
+      "stepCount": 7,
+      "categorySlugs": [
+        "income-corporate-tax"
+      ],
+      "file": "income-corporate-tax/agents/france-direct-tax-reporting.agent.json",
+      "doc": "income-corporate-tax/agents/france-direct-tax-reporting.agent.md",
+      "fullDoc": "income-corporate-tax/agents/france-direct-tax-reporting.agent.full.md"
+    },
+    {
+      "uuid": "d98b9d36-98bb-5bb1-9a9e-c205a37cd4fe",
+      "process": "annual-statutory-close",
+      "region": "germany",
+      "name": "Germany Annual Statutory Close Agent",
+      "description": "Complex, multi-step Annual Statutory Close process for Germany: the German Jahresabschluss close — the Lohnsteuer-Anmeldung wage-tax leg, the E-Bilanz tax balance sheet, the Gewerbesteuer trade-tax return computed from it, and the Bundesanzeiger publication of the statutory accounts, all reconciled to one set of figures. Orchestrates 4 skills end to end with intake, cross-filing reconciliation and submission gates.",
+      "skillStepCount": 4,
+      "stepCount": 7,
+      "categorySlugs": [
+        "income-corporate-tax",
+        "payroll",
+        "reporting-audit"
+      ],
+      "file": "income-corporate-tax/agents/germany-annual-statutory-close.agent.json",
+      "doc": "income-corporate-tax/agents/germany-annual-statutory-close.agent.md",
+      "fullDoc": "income-corporate-tax/agents/germany-annual-statutory-close.agent.full.md"
+    },
+    {
+      "uuid": "1c91eb62-dfef-5b24-8f1d-4f3f11d7c42a",
+      "process": "direct-tax-reporting",
+      "region": "germany",
+      "name": "Germany Corporate Tax & Statutory Reporting Agent",
+      "description": "Complex, multi-step Corporate Tax & Statutory Reporting process for Germany: the annual close — corporate/income-tax returns and withholding, plus statutory financial statements, disclosures and statistics filings. Orchestrates 4 skills end to end with intake, cross-filing reconciliation and submission gates.",
+      "skillStepCount": 4,
+      "stepCount": 7,
+      "categorySlugs": [
+        "income-corporate-tax",
+        "reporting-audit"
+      ],
+      "file": "income-corporate-tax/agents/germany-direct-tax-reporting.agent.json",
+      "doc": "income-corporate-tax/agents/germany-direct-tax-reporting.agent.md",
+      "fullDoc": "income-corporate-tax/agents/germany-direct-tax-reporting.agent.full.md"
+    },
+    {
+      "uuid": "e5113039-88e0-5224-9460-f6a61f637b48",
+      "process": "direct-tax-reporting",
+      "region": "india",
+      "name": "India Corporate Tax & Statutory Reporting Agent",
+      "description": "Complex, multi-step Corporate Tax & Statutory Reporting process for India: the annual close — corporate/income-tax returns and withholding, plus statutory financial statements, disclosures and statistics filings. Orchestrates 4 skills end to end with intake, cross-filing reconciliation and submission gates.",
+      "skillStepCount": 4,
+      "stepCount": 7,
+      "categorySlugs": [
+        "income-corporate-tax",
+        "reporting-audit"
+      ],
+      "file": "income-corporate-tax/agents/india-direct-tax-reporting.agent.json",
+      "doc": "income-corporate-tax/agents/india-direct-tax-reporting.agent.md",
+      "fullDoc": "income-corporate-tax/agents/india-direct-tax-reporting.agent.full.md"
+    },
+    {
+      "uuid": "3ea35d95-6356-5bd2-9f40-c4ea0d476ac9",
+      "process": "end-to-end",
+      "region": "israel",
+      "name": "Israel End-to-End Compliance Agent",
+      "description": "Complex, multi-step End-to-End Compliance process for Israel: the whole-of-entity compliance calendar — every mandated filing the market requires, run as one coordinated, cross-checked process. Orchestrates 5 skills end to end with intake, cross-filing reconciliation and submission gates.",
+      "skillStepCount": 5,
+      "stepCount": 8,
+      "categorySlugs": [
+        "income-corporate-tax",
+        "indirect-tax-trade",
+        "payroll",
+        "reporting-audit"
+      ],
+      "file": "income-corporate-tax/agents/israel-end-to-end.agent.json",
+      "doc": "income-corporate-tax/agents/israel-end-to-end.agent.md",
+      "fullDoc": "income-corporate-tax/agents/israel-end-to-end.agent.full.md"
+    },
+    {
+      "uuid": "0719eb94-d353-5ddf-aae2-8bf15288a1aa",
+      "process": "annual-statutory-close",
+      "region": "italy",
+      "name": "Italy Annual Statutory Close Agent",
+      "description": "Complex, multi-step Annual Statutory Close process for Italy: the Italian year-end close — the Certificazione Unica certifications, the Modello 770 reconciliation of every ritenuta to its F24 payment, and the bilancio XBRL filed at the Registro delle Imprese, all tied to one set of payroll and ledger figures. Orchestrates 4 skills end to end with intake, cross-filing reconciliation and submission gates.",
+      "skillStepCount": 4,
+      "stepCount": 7,
+      "categorySlugs": [
+        "income-corporate-tax",
+        "payroll",
+        "reporting-audit"
+      ],
+      "file": "income-corporate-tax/agents/italy-annual-statutory-close.agent.json",
+      "doc": "income-corporate-tax/agents/italy-annual-statutory-close.agent.md",
+      "fullDoc": "income-corporate-tax/agents/italy-annual-statutory-close.agent.full.md"
+    },
+    {
+      "uuid": "14abda8c-0564-5711-a2ad-bd29728d137d",
+      "process": "direct-tax-reporting",
+      "region": "italy",
+      "name": "Italy Corporate Tax & Statutory Reporting Agent",
+      "description": "Complex, multi-step Corporate Tax & Statutory Reporting process for Italy: the annual close — corporate/income-tax returns and withholding, plus statutory financial statements, disclosures and statistics filings. Orchestrates 5 skills end to end with intake, cross-filing reconciliation and submission gates.",
+      "skillStepCount": 5,
+      "stepCount": 8,
+      "categorySlugs": [
+        "income-corporate-tax",
+        "reporting-audit"
+      ],
+      "file": "income-corporate-tax/agents/italy-direct-tax-reporting.agent.json",
+      "doc": "income-corporate-tax/agents/italy-direct-tax-reporting.agent.md",
+      "fullDoc": "income-corporate-tax/agents/italy-direct-tax-reporting.agent.full.md"
+    },
+    {
+      "uuid": "5857ece1-30d1-52c0-92ae-6d0827434b6a",
+      "process": "direct-tax-reporting",
+      "region": "japan",
+      "name": "Japan Corporate Tax & Statutory Reporting Agent",
+      "description": "Complex, multi-step Corporate Tax & Statutory Reporting process for Japan: the annual close — corporate/income-tax returns and withholding, plus statutory financial statements, disclosures and statistics filings. Orchestrates 7 skills end to end with intake, cross-filing reconciliation and submission gates.",
+      "skillStepCount": 7,
+      "stepCount": 10,
+      "categorySlugs": [
+        "income-corporate-tax",
+        "reporting-audit"
+      ],
+      "file": "income-corporate-tax/agents/japan-direct-tax-reporting.agent.json",
+      "doc": "income-corporate-tax/agents/japan-direct-tax-reporting.agent.md",
+      "fullDoc": "income-corporate-tax/agents/japan-direct-tax-reporting.agent.full.md"
+    },
+    {
+      "uuid": "a2bbf662-564b-5d26-b9ba-042ad8ca39c3",
+      "process": "end-to-end",
+      "region": "netherlands",
+      "name": "Netherlands End-to-End Compliance Agent",
+      "description": "Complex, multi-step End-to-End Compliance process for Netherlands: the whole-of-entity compliance calendar — every mandated filing the market requires, run as one coordinated, cross-checked process. Orchestrates 5 skills end to end with intake, cross-filing reconciliation and submission gates.",
+      "skillStepCount": 5,
+      "stepCount": 8,
+      "categorySlugs": [
+        "income-corporate-tax",
+        "indirect-tax-trade",
+        "payroll"
+      ],
+      "file": "income-corporate-tax/agents/netherlands-end-to-end.agent.json",
+      "doc": "income-corporate-tax/agents/netherlands-end-to-end.agent.md",
+      "fullDoc": "income-corporate-tax/agents/netherlands-end-to-end.agent.full.md"
+    },
+    {
+      "uuid": "29d9e980-3909-5f9f-aeeb-9e4ad902d2d8",
+      "process": "direct-tax-reporting",
+      "region": "norway",
+      "name": "Norway Corporate Tax & Statutory Reporting Agent",
+      "description": "Complex, multi-step Corporate Tax & Statutory Reporting process for Norway: the annual close — corporate/income-tax returns and withholding, plus statutory financial statements, disclosures and statistics filings. Orchestrates 3 skills end to end with intake, cross-filing reconciliation and submission gates.",
+      "skillStepCount": 3,
+      "stepCount": 6,
+      "categorySlugs": [
+        "income-corporate-tax",
+        "reporting-audit"
+      ],
+      "file": "income-corporate-tax/agents/norway-direct-tax-reporting.agent.json",
+      "doc": "income-corporate-tax/agents/norway-direct-tax-reporting.agent.md",
+      "fullDoc": "income-corporate-tax/agents/norway-direct-tax-reporting.agent.full.md"
+    },
+    {
+      "uuid": "d7f04b60-dcc3-5798-a2c0-12d6d5a515a1",
+      "process": "direct-tax-reporting",
+      "region": "poland",
+      "name": "Poland Corporate Tax & Statutory Reporting Agent",
+      "description": "Complex, multi-step Corporate Tax & Statutory Reporting process for Poland: the annual close — corporate/income-tax returns and withholding, plus statutory financial statements, disclosures and statistics filings. Orchestrates 5 skills end to end with intake, cross-filing reconciliation and submission gates.",
+      "skillStepCount": 5,
+      "stepCount": 8,
+      "categorySlugs": [
+        "income-corporate-tax",
+        "reporting-audit"
+      ],
+      "file": "income-corporate-tax/agents/poland-direct-tax-reporting.agent.json",
+      "doc": "income-corporate-tax/agents/poland-direct-tax-reporting.agent.md",
+      "fullDoc": "income-corporate-tax/agents/poland-direct-tax-reporting.agent.full.md"
+    },
+    {
+      "uuid": "80c347a1-5441-5c73-a975-2da83ef67dd9",
+      "process": "direct-tax-reporting",
+      "region": "singapore",
+      "name": "Singapore Corporate Tax & Statutory Reporting Agent",
+      "description": "Complex, multi-step Corporate Tax & Statutory Reporting process for Singapore: the annual close — corporate/income-tax returns and withholding, plus statutory financial statements, disclosures and statistics filings. Orchestrates 3 skills end to end with intake, cross-filing reconciliation and submission gates.",
+      "skillStepCount": 3,
+      "stepCount": 6,
+      "categorySlugs": [
+        "income-corporate-tax",
+        "reporting-audit"
+      ],
+      "file": "income-corporate-tax/agents/singapore-direct-tax-reporting.agent.json",
+      "doc": "income-corporate-tax/agents/singapore-direct-tax-reporting.agent.md",
+      "fullDoc": "income-corporate-tax/agents/singapore-direct-tax-reporting.agent.full.md"
+    },
+    {
+      "uuid": "767e84dc-5e7e-545f-bef8-766f4748bfe2",
+      "process": "direct-tax-reporting",
+      "region": "slovakia",
+      "name": "Slovakia Corporate Tax & Statutory Reporting Agent",
+      "description": "Complex, multi-step Corporate Tax & Statutory Reporting process for Slovakia: the annual close — corporate/income-tax returns and withholding, plus statutory financial statements, disclosures and statistics filings. Orchestrates 4 skills end to end with intake, cross-filing reconciliation and submission gates.",
+      "skillStepCount": 4,
+      "stepCount": 7,
+      "categorySlugs": [
+        "income-corporate-tax",
+        "reporting-audit"
+      ],
+      "file": "income-corporate-tax/agents/slovakia-direct-tax-reporting.agent.json",
+      "doc": "income-corporate-tax/agents/slovakia-direct-tax-reporting.agent.md",
+      "fullDoc": "income-corporate-tax/agents/slovakia-direct-tax-reporting.agent.full.md"
+    },
+    {
+      "uuid": "98fdcc9c-caa7-5632-84b3-e9102597c6e1",
+      "process": "end-to-end",
+      "region": "south-africa",
+      "name": "South Africa End-to-End Compliance Agent",
+      "description": "Complex, multi-step End-to-End Compliance process for South Africa: the whole-of-entity compliance calendar — every mandated filing the market requires, run as one coordinated, cross-checked process. Orchestrates 6 skills end to end with intake, cross-filing reconciliation and submission gates.",
+      "skillStepCount": 6,
+      "stepCount": 9,
+      "categorySlugs": [
+        "income-corporate-tax",
+        "indirect-tax-trade",
+        "payroll",
+        "risk-compliance-privacy"
+      ],
+      "file": "income-corporate-tax/agents/south-africa-end-to-end.agent.json",
+      "doc": "income-corporate-tax/agents/south-africa-end-to-end.agent.md",
+      "fullDoc": "income-corporate-tax/agents/south-africa-end-to-end.agent.full.md"
+    },
+    {
+      "uuid": "40f63abb-967a-59e3-9560-af016183455a",
+      "process": "annual-statutory-close",
+      "region": "spain",
+      "name": "Spain Annual Statutory Close Agent",
+      "description": "Complex, multi-step Annual Statutory Close process for Spain: the Spanish year-end close — the Modelo 190 annual withholding summary reconciled to the four Modelo 111 quarters, the cuentas anuales XBRL, and the Modelo 200 corporate-tax return built from the same accounts. Orchestrates 4 skills end to end with intake, cross-filing reconciliation and submission gates.",
+      "skillStepCount": 4,
+      "stepCount": 7,
+      "categorySlugs": [
+        "income-corporate-tax",
+        "reporting-audit"
+      ],
+      "file": "income-corporate-tax/agents/spain-annual-statutory-close.agent.json",
+      "doc": "income-corporate-tax/agents/spain-annual-statutory-close.agent.md",
+      "fullDoc": "income-corporate-tax/agents/spain-annual-statutory-close.agent.full.md"
+    },
+    {
+      "uuid": "98833621-fede-5c81-afbe-128ac2b900bf",
+      "process": "direct-tax-reporting",
+      "region": "spain",
+      "name": "Spain Corporate Tax & Statutory Reporting Agent",
+      "description": "Complex, multi-step Corporate Tax & Statutory Reporting process for Spain: the annual close — corporate/income-tax returns and withholding, plus statutory financial statements, disclosures and statistics filings. Orchestrates 5 skills end to end with intake, cross-filing reconciliation and submission gates.",
+      "skillStepCount": 5,
+      "stepCount": 8,
+      "categorySlugs": [
+        "income-corporate-tax",
+        "reporting-audit"
+      ],
+      "file": "income-corporate-tax/agents/spain-direct-tax-reporting.agent.json",
+      "doc": "income-corporate-tax/agents/spain-direct-tax-reporting.agent.md",
+      "fullDoc": "income-corporate-tax/agents/spain-direct-tax-reporting.agent.full.md"
+    },
+    {
+      "uuid": "27b853dd-0075-5342-92c2-d3f041870d86",
+      "process": "direct-tax-reporting",
+      "region": "sweden",
+      "name": "Sweden Corporate Tax & Statutory Reporting Agent",
+      "description": "Complex, multi-step Corporate Tax & Statutory Reporting process for Sweden: the annual close — corporate/income-tax returns and withholding, plus statutory financial statements, disclosures and statistics filings. Orchestrates 3 skills end to end with intake, cross-filing reconciliation and submission gates.",
+      "skillStepCount": 3,
+      "stepCount": 6,
+      "categorySlugs": [
+        "income-corporate-tax",
+        "reporting-audit"
+      ],
+      "file": "income-corporate-tax/agents/sweden-direct-tax-reporting.agent.json",
+      "doc": "income-corporate-tax/agents/sweden-direct-tax-reporting.agent.md",
+      "fullDoc": "income-corporate-tax/agents/sweden-direct-tax-reporting.agent.full.md"
+    },
+    {
+      "uuid": "ffeeb22a-d3e3-5d20-84aa-d4ef90db917d",
+      "process": "end-to-end",
+      "region": "switzerland",
+      "name": "Switzerland End-to-End Compliance Agent",
+      "description": "Complex, multi-step End-to-End Compliance process for Switzerland: the whole-of-entity compliance calendar — every mandated filing the market requires, run as one coordinated, cross-checked process. Orchestrates 5 skills end to end with intake, cross-filing reconciliation and submission gates.",
+      "skillStepCount": 5,
+      "stepCount": 8,
+      "categorySlugs": [
+        "income-corporate-tax",
+        "indirect-tax-trade",
+        "payments-banking",
+        "payroll"
+      ],
+      "file": "income-corporate-tax/agents/switzerland-end-to-end.agent.json",
+      "doc": "income-corporate-tax/agents/switzerland-end-to-end.agent.md",
+      "fullDoc": "income-corporate-tax/agents/switzerland-end-to-end.agent.full.md"
+    },
+    {
+      "uuid": "3543555b-d104-58df-a6ce-ddccf4b5e584",
+      "process": "end-to-end",
+      "region": "thailand",
+      "name": "Thailand End-to-End Compliance Agent",
+      "description": "Complex, multi-step End-to-End Compliance process for Thailand: the whole-of-entity compliance calendar — every mandated filing the market requires, run as one coordinated, cross-checked process. Orchestrates 5 skills end to end with intake, cross-filing reconciliation and submission gates.",
+      "skillStepCount": 5,
+      "stepCount": 8,
+      "categorySlugs": [
+        "income-corporate-tax",
+        "indirect-tax-trade",
+        "payroll"
+      ],
+      "file": "income-corporate-tax/agents/thailand-end-to-end.agent.json",
+      "doc": "income-corporate-tax/agents/thailand-end-to-end.agent.md",
+      "fullDoc": "income-corporate-tax/agents/thailand-end-to-end.agent.full.md"
+    },
+    {
+      "uuid": "8fbadd14-bbc6-52b4-8b04-25a34d68ed30",
+      "process": "annual-statutory-close",
+      "region": "uk",
+      "name": "United Kingdom Annual Statutory Close Agent",
+      "description": "Complex, multi-step Annual Statutory Close process for United Kingdom: the UK year-end close — PAYE year-end (final FPS, EPS) and P11D benefits, the iXBRL statutory accounts, the CT600 corporation-tax return built from those accounts, and the Companies House accounts and confirmation statement, all reconciled to one set of figures. Orchestrates 6 skills end to end with intake, cross-filing reconciliation and submission gates.",
+      "skillStepCount": 6,
+      "stepCount": 9,
+      "categorySlugs": [
+        "income-corporate-tax",
+        "payroll",
+        "reporting-audit"
+      ],
+      "file": "income-corporate-tax/agents/uk-annual-statutory-close.agent.json",
+      "doc": "income-corporate-tax/agents/uk-annual-statutory-close.agent.md",
+      "fullDoc": "income-corporate-tax/agents/uk-annual-statutory-close.agent.full.md"
+    },
+    {
+      "uuid": "96521409-7e18-57bb-a15d-dad803eea378",
+      "process": "direct-tax-reporting",
+      "region": "uk",
+      "name": "United Kingdom Corporate Tax & Statutory Reporting Agent",
+      "description": "Complex, multi-step Corporate Tax & Statutory Reporting process for United Kingdom: the annual close — corporate/income-tax returns and withholding, plus statutory financial statements, disclosures and statistics filings. Orchestrates 5 skills end to end with intake, cross-filing reconciliation and submission gates.",
+      "skillStepCount": 5,
+      "stepCount": 8,
+      "categorySlugs": [
+        "income-corporate-tax",
+        "reporting-audit"
+      ],
+      "file": "income-corporate-tax/agents/uk-direct-tax-reporting.agent.json",
+      "doc": "income-corporate-tax/agents/uk-direct-tax-reporting.agent.md",
+      "fullDoc": "income-corporate-tax/agents/uk-direct-tax-reporting.agent.full.md"
+    },
+    {
+      "uuid": "dade690a-f9c6-57eb-a1ae-80a9a3887eb6",
+      "process": "information-exchange",
+      "region": "universal",
+      "name": "Universal Global Information Exchange (AEOI) Agent",
+      "description": "Complex, multi-step Global Information Exchange (AEOI) process for Universal: the automatic-exchange reporting loop — the CRS report, the OECD country-by-country XML, and the status-message triage that turns authority feedback into OECD2/OECD3 corrections. Orchestrates 3 skills end to end with intake, cross-filing reconciliation and submission gates.",
+      "skillStepCount": 3,
+      "stepCount": 6,
+      "categorySlugs": [
+        "income-corporate-tax"
+      ],
+      "file": "income-corporate-tax/agents/universal-information-exchange.agent.json",
+      "doc": "income-corporate-tax/agents/universal-information-exchange.agent.md",
+      "fullDoc": "income-corporate-tax/agents/universal-information-exchange.agent.full.md"
+    },
+    {
+      "uuid": "933245ba-a5fb-55a0-874d-801b20682924",
+      "process": "transfer-pricing",
+      "region": "universal",
+      "name": "Universal Transfer Pricing & BEPS Documentation Agent",
+      "description": "Complex, multi-step Transfer Pricing & BEPS Documentation process for Universal: the annual transfer-pricing file — the BEPS Action 13 Master File and Local File and the Pillar Two GloBE figures they feed, reconciled so the arm's-length results tie across all three tiers. Orchestrates 3 skills end to end with intake, cross-filing reconciliation and submission gates.",
+      "skillStepCount": 3,
+      "stepCount": 6,
+      "categorySlugs": [
+        "income-corporate-tax"
+      ],
+      "file": "income-corporate-tax/agents/universal-transfer-pricing.agent.json",
+      "doc": "income-corporate-tax/agents/universal-transfer-pricing.agent.md",
+      "fullDoc": "income-corporate-tax/agents/universal-transfer-pricing.agent.full.md"
+    },
+    {
+      "uuid": "d86a6c6d-ba81-507d-a720-753340effe35",
+      "process": "federal-business-income-tax",
+      "region": "us",
+      "name": "United States Federal Business Income Tax Agent",
+      "description": "Complex, multi-step Federal Business Income Tax process for United States: the annual entity-return cycle — partnership, corporate and exempt-organization e-files (1065, 1120, 1120-S, 990) built from the books, K-1 data extraction on the investor side, and the Delaware franchise report that closes the entity's annual state duty. Orchestrates 6 skills end to end with intake, cross-filing reconciliation and submission gates.",
+      "skillStepCount": 6,
+      "stepCount": 9,
+      "categorySlugs": [
+        "income-corporate-tax"
+      ],
+      "file": "income-corporate-tax/agents/us-federal-business-income-tax.agent.json",
+      "doc": "income-corporate-tax/agents/us-federal-business-income-tax.agent.md",
+      "fullDoc": "income-corporate-tax/agents/us-federal-business-income-tax.agent.full.md"
+    },
+    {
+      "uuid": "cfd3246d-6243-542f-af0c-496a1cdf7174",
+      "process": "information-returns-withholding",
+      "region": "us",
+      "name": "United States Information Returns & Withholding Agent",
+      "description": "Complex, multi-step Information Returns & Withholding process for United States: the January information-return run — W-9/W-8 payee validation up front, then 1099 and 1042-S e-files, state CF/SF, corrections, bulk TIN matching and IRIS TCC onboarding, all reconciled to the ledger's vendor and payment totals. Orchestrates 9 skills end to end with intake, cross-filing reconciliation and submission gates.",
+      "skillStepCount": 9,
+      "stepCount": 12,
+      "categorySlugs": [
+        "income-corporate-tax"
+      ],
+      "file": "income-corporate-tax/agents/us-information-returns-withholding.agent.json",
+      "doc": "income-corporate-tax/agents/us-information-returns-withholding.agent.md",
+      "fullDoc": "income-corporate-tax/agents/us-information-returns-withholding.agent.full.md"
+    }
+  ]
+}

@@ -29,7 +29,7 @@
       "name": "Intrastat-Meldung (Intrahandelsstatistik) über IDEV erstellen",
       "skillId": "a5c5df46-33ef-452f-a8b1-14dc6cf9c8f7",
       "region": "germany",
-      "skillFile": "intrastat/skills/build-intrastat-idev-meldung.md",
+      "skillFile": "indirect-tax-trade/skills/build-intrastat-idev-meldung.md",
       "description": "Wandeln Sie innergemeinschaftliche Warenbewegungen in die Intrastat-Meldung (Intrahandelsstatistik) im INSTAT-Format über IDEV für das Statistische Bundesamt (Destatis) um — getrennt nach Eingängen und Versendungen, 8-stellige Warennummer (CN8/KN), Partnermitgliedstaat und USt-IdNr. (Versendung), Art des Geschäfts, Verkehrszweig, Bundesland, Eigenmasse und Rechnungs-/statistischer Wert in Euro, Anmeldeschwelle und Leermeldung, mit Beispiel"
     },
     {
@@ -38,7 +38,7 @@
       "name": "Umsatzsteuer-Jahreserklärung als ELSTER-XML erzeugen",
       "skillId": "f5504cf6-5707-4543-a95b-49634ee22f49",
       "region": "germany",
-      "skillFile": "vat/skills/generate-umsatzsteuer-jahreserklaerung-xml.md",
+      "skillFile": "indirect-tax-trade/skills/generate-umsatzsteuer-jahreserklaerung-xml.md",
       "description": "Wandeln Sie die Jahressummen der Umsatzsteuer in die Umsatzsteuer-Jahreserklärung (USt 2 A) als ELSTER-XML (über ERiC) für das Finanzamt um — Zuordnung zu den Kennzahlen (Kz 81 zu 19%, Kz 86 zu 7%, Vorsteuer Kz 66, §13b, innergemeinschaftliche Erwerbe, §15a-Berichtigung), Beträge in Euro, Abgleich mit den unterjährigen UStVA und Ermittlung der Abschlusszahlung/Erstattung, mit Beispiel"
     },
     {
@@ -47,7 +47,7 @@
       "name": "Umsatzsteuer-Voranmeldung (UStVA) als ELSTER-XML erzeugen",
       "skillId": "9b97349e-db70-4d6a-bc94-9297686b4438",
       "region": "germany",
-      "skillFile": "vat/skills/generate-umsatzsteuervoranmeldung-xml.md",
+      "skillFile": "indirect-tax-trade/skills/generate-umsatzsteuervoranmeldung-xml.md",
       "description": "Wandeln Sie periodische Umsatzsteuerzahlen in die Umsatzsteuer-Voranmeldung (UStVA) als ELSTER-XML (über ERiC) um — Zuordnung zu den Kennzahlen (Kz 81 zu 19%, Kz 86 zu 7%, Vorsteuer Kz 66, Zahllast Kz 83), Reverse-Charge nach §13b, innergemeinschaftliche Erwerbe, Einfuhrumsatzsteuer, Dauerfristverlängerung/Sondervorauszahlung und ein durchgerechnetes Beispiel"
     },
     {
@@ -56,7 +56,7 @@
       "name": "Zusammenfassende Meldung (ZM) als ELSTER-XML erzeugen",
       "skillId": "9c4e1f73-8a25-4d6b-b1f0-5e2a7c9d4083",
       "region": "germany",
-      "skillFile": "vat/skills/generate-zusammenfassende-meldung-xml.md",
+      "skillFile": "indirect-tax-trade/skills/generate-zusammenfassende-meldung-xml.md",
       "description": "Wandeln Sie innergemeinschaftliche B2B-Umsätze in die Zusammenfassende Meldung (ZM) als ELSTER-XML für das Bundeszentralamt für Steuern (BZSt) um — je Kunde eine Zeile pro Vorgangsart (innergemeinschaftliche Lieferung, sonstige Leistung nach §3a Abs.2, Dreiecksgeschäft), USt-IdNr.-Prüfung (VIES), Nettobeträge in ganzen Euro, Abstimmung mit der UStVA und ein Beispiel"
     },
     {

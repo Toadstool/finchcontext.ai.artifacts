@@ -1,0 +1,35 @@
+{
+  "category": "payments-banking",
+  "agents": [
+    {
+      "uuid": "8d469ac3-e78f-599f-a2d6-56a93e12a060",
+      "process": "payments-treasury",
+      "region": "universal",
+      "name": "Universal Payments & Treasury Agent",
+      "description": "Complex, multi-step Payments & Treasury process for Universal: treasury disbursement — building bank-ready payment and collection files in the market's clearing formats. Orchestrates 7 skills end to end with intake, cross-filing reconciliation and submission gates.",
+      "skillStepCount": 7,
+      "stepCount": 10,
+      "categorySlugs": [
+        "payments-banking"
+      ],
+      "file": "payments-banking/agents/universal-payments-treasury.agent.json",
+      "doc": "payments-banking/agents/universal-payments-treasury.agent.md",
+      "fullDoc": "payments-banking/agents/universal-payments-treasury.agent.full.md"
+    },
+    {
+      "uuid": "5534704b-61ce-5b02-b10d-85bc55141e10",
+      "process": "payments-treasury",
+      "region": "us",
+      "name": "United States Payments & Treasury Agent",
+      "description": "Complex, multi-step Payments & Treasury process for United States: treasury disbursement — building bank-ready payment and collection files in the market's clearing formats. Orchestrates 4 skills end to end with intake, cross-filing reconciliation and submission gates.",
+      "skillStepCount": 4,
+      "stepCount": 7,
+      "categorySlugs": [
+        "payments-banking"
+      ],
+      "file": "payments-banking/agents/us-payments-treasury.agent.json",
+      "doc": "payments-banking/agents/us-payments-treasury.agent.md",
+      "fullDoc": "payments-banking/agents/us-payments-treasury.agent.full.md"
+    }
+  ]
+}

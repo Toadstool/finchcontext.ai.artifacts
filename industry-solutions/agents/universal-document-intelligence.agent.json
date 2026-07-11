@@ -1,0 +1,102 @@
+{
+  "schemaVersion": 1,
+  "generatedBy": "FinchContext Regional Agent Builder",
+  "uuid": "71c82956-1ad4-54eb-9990-249e1c693006",
+  "region": "universal",
+  "process": "document-intelligence",
+  "name": "Universal Document Intelligence & Briefings Agent",
+  "description": "Complex, multi-step Document Intelligence & Briefings process for Universal: the document-to-reader workflow — a layered, citation-anchored summary of the source document, the version delta against the prior draft, a one-page BLUF executive summary or agenda-keyed board pre-read for the named decision-maker, a contextual review of the draft against its intended audience, purpose and rule set, plain-language rewrites, the decisions-and-actions register the meeting produces, and the regulatory-change impact brief that starts the next cycle. Orchestrates 8 skills end to end with intake, cross-filing reconciliation and submission gates.",
+  "skillStepCount": 8,
+  "steps": [
+    {
+      "order": 1,
+      "type": "custom",
+      "title": "Intake & scope",
+      "instruction": "Collect the source data for the Universal Document Intelligence & Briefings cycle (PDFs, CSVs, ledger/payroll exports, JSON). Confirm the legal entity, identifiers (tax / registration numbers) and the period in scope, then confirm which of these outputs are required this cycle: Build a Structured Document Summary (Layered, Cited); Build a Document Delta Summary (Two Versions); Build an Executive Summary (BLUF One-Pager); Build a Board Briefing Pack Pre-Read; Build a Contextual Document Review (Audience & Purpose Fit); Build a Plain-Language Rewrite Plan; Build a Decisions & Actions Register from Meeting Minutes; Build a Regulatory-Change Impact Brief."
+    },
+    {
+      "order": 2,
+      "type": "skill",
+      "name": "Build a Structured Document Summary (Layered, Cited)",
+      "skillId": "7b012f38-0381-48d7-bbd4-ffb57f4b1636",
+      "region": "universal",
+      "skillFile": "industry-solutions/skills/build-document-summary.md",
+      "description": "Convert any business document into a layered, citation-anchored summary — one-line gist, abstract, key points with source refs, a facts register (parties, dates, amounts, obligations) and open questions"
+    },
+    {
+      "order": 3,
+      "type": "skill",
+      "name": "Build a Document Delta Summary (Two Versions)",
+      "skillId": "4b4036ea-65a6-4d6f-af4c-f03424b42ce0",
+      "region": "universal",
+      "skillFile": "industry-solutions/skills/build-document-delta-summary.md",
+      "description": "Convert two versions of a document into a change log grouped by significance — substantive, clarifying, editorial — each change with both texts, anchors, and who it favours where stated"
+    },
+    {
+      "order": 4,
+      "type": "skill",
+      "name": "Build an Executive Summary (BLUF One-Pager)",
+      "skillId": "92ce2078-f274-4331-a872-998299cb0db7",
+      "region": "universal",
+      "skillFile": "industry-solutions/skills/build-executive-summary.md",
+      "description": "Convert a long report and its decision context into a one-page BLUF executive summary — bottom line, 3–5 findings with so-whats, recommendations with owners, dated decision asks, and risks — every figure recomputed"
+    },
+    {
+      "order": 5,
+      "type": "skill",
+      "name": "Build a Board Briefing Pack Pre-Read",
+      "skillId": "084a5ecc-402d-44e8-b8a9-852aad5707c0",
+      "region": "universal",
+      "skillFile": "industry-solutions/skills/build-board-briefing-pack.md",
+      "description": "Convert an agenda and its source documents into a board pre-read — one agenda-keyed brief per item marked decision vs information, each with a BLUF summary, the ask, and source anchors"
+    },
+    {
+      "order": 6,
+      "type": "skill",
+      "name": "Build a Contextual Document Review (Audience & Purpose Fit)",
+      "skillId": "d060c69b-4601-4e89-a0db-c85566c0f60d",
+      "region": "universal",
+      "skillFile": "industry-solutions/skills/build-contextual-document-review.md",
+      "description": "Convert a draft plus a review context — the intended reader, purpose, and a legal/compliance/financial/plain-language lens with its rule set — into a structured review report with severity-ranked findings and a send/hold verdict"
+    },
+    {
+      "order": 7,
+      "type": "skill",
+      "name": "Build a Plain-Language Rewrite Plan",
+      "skillId": "2147ae28-135b-42bb-8156-46bb15582bfb",
+      "region": "universal",
+      "skillFile": "industry-solutions/skills/build-plain-language-rewrite-plan.md",
+      "description": "Convert a document and its reader profile into a plain-language rewrite plan — jargon register with replacements, sentence and structure findings, readability metrics recomputed, and rewritten passages"
+    },
+    {
+      "order": 8,
+      "type": "skill",
+      "name": "Build a Decisions & Actions Register from Meeting Minutes",
+      "skillId": "8689c67d-3022-42a7-9cd7-b61ae51fd446",
+      "region": "universal",
+      "skillFile": "industry-solutions/skills/build-minutes-decisions-actions-register.md",
+      "description": "Convert meeting minutes, notes or a transcript into a decisions-and-actions register — every decision with its mover and dissents, every action with owner, deadline and status, all anchored to the source"
+    },
+    {
+      "order": 9,
+      "type": "skill",
+      "name": "Build a Regulatory-Change Impact Brief",
+      "skillId": "c46d6376-034d-40f1-bbe3-f573b211fcda",
+      "region": "universal",
+      "skillFile": "industry-solutions/skills/build-regulatory-change-impact-brief.md",
+      "description": "Convert a new rule, act or amendment (Federal Register, EUR-Lex, UK SI, or any gazette text) into an impact brief — applicability test, obligations table with effective and compliance dates, and an affected-policy map"
+    },
+    {
+      "order": 10,
+      "type": "custom",
+      "title": "Cross-filing reconciliation",
+      "instruction": "Reconcile shared figures and identifiers across every output produced above so the Document Intelligence & Briefings filings agree with one another (e.g. invoice totals vs. the VAT return, gross pay vs. social-security bases, ledger vs. statutory accounts). Recompute every derived total — never trust a printed figure. Surface any discrepancy to the user before continuing."
+    },
+    {
+      "order": 11,
+      "type": "custom",
+      "title": "Validate & submit",
+      "instruction": "Run each output through its skill's own validation checklist. For each filing, state the submission channel and statutory deadline, list the pre-submission checks the user must perform in the official portal, and confirm with the user before they file."
+    }
+  ]
+}

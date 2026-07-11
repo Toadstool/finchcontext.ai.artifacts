@@ -1,0 +1,1754 @@
+# Agent: Universal Healthcare Data Exchange Agent
+
+Complex, multi-step Healthcare Data Exchange process for Universal: healthcare transaction processing — claims, eligibility, prescriptions and enrolment in the market's mandated formats. Orchestrates 8 skills end to end with intake, cross-filing reconciliation and submission gates.
+
+**Region:** Universal  
+**Process:** Healthcare Data Exchange  
+**Skill steps:** 8  
+**Agent ID:** `e40675c1-fd1e-5c93-83b1-a303cd23b26b`
+
+
+This is the complete, self-contained agent: every skill step below includes the skill's full instructions inline, so you can paste this whole document into Claude or ChatGPT, add your data, and run the process end to end.
+
+---
+
+## Steps
+
+### Step 1: Intake & scope
+
+**Type:** Custom
+
+Collect the source data for the Universal Healthcare Data Exchange cycle (PDFs, CSVs, ledger/payroll exports, JSON). Confirm the legal entity, identifiers (tax / registration numbers) and the period in scope, then confirm which of these outputs are required this cycle: Build a Board Briefing Pack Pre-Read; Build a Contextual Document Review (Audience & Purpose Fit); Build a Document Delta Summary (Two Versions); Build a Structured Document Summary (Layered, Cited); Build an Executive Summary (BLUF One-Pager); Build a Decisions & Actions Register from Meeting Minutes; Build a Plain-Language Rewrite Plan; Build a Regulatory-Change Impact Brief.
+
+> **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
+
+---
+
+### Step 2: Build a Board Briefing Pack Pre-Read
+
+**Type:** Skill  
+**Region:** universal  
+**Skill ID:** `084a5ecc-402d-44e8-b8a9-852aad5707c0`
+
+Convert an agenda and its source documents into a board pre-read — one agenda-keyed brief per item marked decision vs information, each with a BLUF summary, the ask, and source anchors
+
+
+**Full skill instructions — Build a Board Briefing Pack Pre-Read:**
+
+# Build a Board Briefing Pack Pre-Read
+
+## Skill: Convert an agenda and its source documents into an agenda-keyed board pre-read
+
+**Region:** Global (jurisdiction-neutral)
+**Category:** Document Intelligence (governance briefing)
+**Does:** Takes a meeting agenda plus the source document(s) behind each item and produces a **board pre-read pack** — a cover sheet listing every decision being asked for, then one brief per agenda item marked *decision / information / noting*, each with a BLUF summary, the exact ask with its deadline, and anchors back into the source documents — so directors arrive ready to decide.
+**Standard:** house schema `board-pack v1` (markdown pack; per-item briefs reuse `exec-summary v1` discipline)
+
+> The pack **routes and compresses; the sources decide the facts**. Every figure is recomputed from its source document, every claim carries a source anchor (`doc-id p./§`), and every decision item states its ask verbatim-equivalent to what management proposes — the AI never invents an ask, softens one, or adds items not on the agenda. Missing source documents stop the run for that item.
+
+---
+
+## When this applies
+
+- Assembling the pre-read for a board, committee or steering-group meeting from a pile of management papers.
+- The corporate-secretary cycle: same structure every meeting, new sources each time.
+- Re-briefing after papers change late: rerun the affected item's brief only.
+
+---
+
+## Input data required
+
+| Group | Fields |
+|---|---|
+| Meeting | body name, date, meeting type (regular/special); chair if shown |
+| Agenda | ordered items; per item: title, sponsor, intended type (decision/information/noting) if stated |
+| Sources | per item: the underlying document(s), each given a short `doc-id` (e.g. `FIN-1`) |
+| Conventions (optional) | house per-item length limit, required sections, resolution wording style |
+
+If an agenda item has **no source document**, list it in the pack as `no paper received` — do not draft a brief from nothing. If an item's type is not stated, infer it from the source's ask and confirm.
+
+---
+
+## Conversion procedure
+
+1. **Read the sources** — agenda plus each item's documents (PDF text/pasted). Assign `doc-id`s and note each document's own anchor scheme.
+2. **Classify each item** — `decision`, `information`, or `noting` (see code table). The classification drives the brief's shape: decision items must end in an ask; information items must not smuggle one in.
+3. **Brief each item** — BLUF (≤ 35 words), context (≤ 2 sentences), 2–4 key points with anchors, and for decision items the **ask block**: the proposed resolution, what approving commits the organisation to (money, dates, obligations — recomputed), and the sponsor.
+4. **Build the cover sheet** — meeting header, then the **decision register**: every ask in agenda order with its headline number and sponsor, so the full meeting's commitments are visible on one page.
+5. **Cross-check the pack** — every agenda item appears exactly once; every ask on the cover sheet matches its item's ask block word-for-word; figures repeated across items (e.g. the same budget number) agree.
+6. **Emit the output** — cover sheet + per-item briefs + appendix map (which source pages back which brief), then **validate** against the checklist.
+
+---
+
+## Source → pack field map
+
+| From the inputs | → Pack element |
+|---|---|
+| Body, date, type, chair | cover header |
+| Each decision item's ask + headline figure + sponsor | cover `Decision register` row |
+| Agenda item title, sponsor, type | item brief header |
+| Source conclusions bearing on the item | item `Key points` (with `doc-id` anchors) |
+| Proposed resolution + commitments | item `Ask` block (decision items only) |
+| Source uncertainties / conditions | item `Watch` line |
+| Item → source pages used | `Appendix map` |
+
+---
+
+## Worked example (end-to-end)
+
+### Input — agenda + two source papers (excerpts)
+
+```
+Agenda — Kestrel Foods Ltd Board, 2026-09-24 (regular). Chair: A. Whitfield.
+  1. FY27 capital budget — approval (Sponsor: CFO). Paper FIN-1.
+  2. Cybersecurity posture — update (Sponsor: CISO). Paper SEC-1.
+
+FIN-1 (12 pp.): p.2 FY27 capex request $8.20M: plant automation $5.6M,
+  cold-chain fleet $1.9M, IT $0.7M. p.7 Payback: automation 3.1 yrs.
+  p.11 Resolution sought: approve FY27 capital budget of $8.2M; delegate
+  individual approvals up to $500k to the CEO.
+SEC-1 (6 pp.): p.1 Phishing-resistant MFA now covers 94% of staff (was 61%
+  in March). p.4 Two medium-severity incidents in H1, both contained,
+  no data loss. p.6 No decision sought; ransomware tabletop planned Q4.
+```
+
+### After extraction + normalization (intermediate)
+
+```json
+{
+  "meeting": { "body": "Kestrel Foods Ltd Board", "date": "2026-09-24", "type": "regular", "chair": "A. Whitfield" },
+  "items": [
+    { "n": 1, "title": "FY27 capital budget", "sponsor": "CFO", "type": "decision", "docs": ["FIN-1"],
+      "ask": { "resolution": "Approve the FY27 capital budget of $8.2M and delegate individual approvals up to $500k to the CEO",
+               "commits": 8200000, "currency": "USD", "ref": "FIN-1 p.11" },
+      "checks": [ "components 5.6 + 1.9 + 0.7 = 8.2 ✓ (recomputed, FIN-1 p.2)" ] },
+    { "n": 2, "title": "Cybersecurity posture", "sponsor": "CISO", "type": "information", "docs": ["SEC-1"], "ask": null }
+  ]
+}
+```
+
+### Output — board pre-read pack (markdown)
+
+```markdown
+# Board Pre-Read — Kestrel Foods Ltd · 2026-09-24 (regular) · Chair: A. Whitfield
+
+## Decision register (what this meeting is asked to approve)
+| # | Item | Ask | Sponsor |
+|---|------|-----|---------|
+| 1 | FY27 capital budget | Approve $8.2M capex; delegate ≤ $500k items to CEO | CFO |
+
+---
+
+## Item 1 — FY27 capital budget · DECISION · Sponsor: CFO · Paper FIN-1
+**BLUF:** Approve an $8.2M FY27 capital budget — 68% plant automation with a
+3.1-year payback — and a $500k CEO delegation for individual approvals.
+
+**Context.** Annual capex approval; FY27 requests were consolidated in FIN-1.
+
+**Key points**
+1. Request totals $8.2M: automation $5.6M, cold-chain fleet $1.9M, IT $0.7M —
+   components recompute to the total. *(FIN-1 p.2)*
+2. Automation payback 3.1 years. *(FIN-1 p.7)*
+
+**Ask.** Approve the FY27 capital budget of $8.2M and delegate individual
+approvals up to $500k to the CEO. *(FIN-1 p.11)*
+
+## Item 2 — Cybersecurity posture · INFORMATION · Sponsor: CISO · Paper SEC-1
+**BLUF:** MFA coverage rose 61% → 94% since March; two medium incidents in H1,
+both contained with no data loss. No decision sought.
+
+**Key points**
+1. Phishing-resistant MFA covers 94% of staff (March: 61%). *(SEC-1 p.1)*
+2. Two medium-severity H1 incidents, contained, no data loss. *(SEC-1 p.4)*
+**Watch.** Ransomware tabletop planned Q4. *(SEC-1 p.6)*
+
+---
+*Appendix map: Item 1 ← FIN-1 pp. 2, 7, 11 · Item 2 ← SEC-1 pp. 1, 4, 6.*
+```
+
+Normalisations shown: `$8.20M` → `8200000` + `"USD"` internally, re-rendered as `$8.2M`; component sum **recomputed** (5.6 + 1.9 + 0.7 = 8.2); the information item carries no ask.
+
+---
+
+## Document structure
+
+```
+board-pack v1
+├── Cover
+│   ├── meeting header (body, date, type, chair)      — mandatory
+│   └── Decision register (one row per ask)           — mandatory (may be empty)
+├── Item brief × N (agenda order)
+│   ├── header: n, title, type, sponsor, doc-ids      — mandatory
+│   ├── BLUF ≤ 35 words                               — mandatory
+│   ├── Context ≤ 2 sentences                         — mandatory
+│   ├── Key points 2–4, each with doc-id anchor       — mandatory
+│   ├── Ask block                                     — decision items only
+│   └── Watch line (uncertainties, next steps)        — optional
+└── Appendix map (item → source pages used)           — mandatory
+```
+
+---
+
+## Code tables
+
+### Item type
+
+| Code | Meaning | Brief must |
+|---|---|---|
+| `decision` | board is asked to resolve | end in an Ask block with the resolution and its commitments |
+| `information` | update, no resolution | carry **no** ask; a `Watch` line for what comes next |
+| `noting` | formal receipt (minutes, reports) | one-line BLUF only |
+
+### Anchors
+
+| Form | Meaning |
+|---|---|
+| `FIN-1 p.7` | page 7 of the document assigned id FIN-1 |
+| `SEC-1 §3` | numbered section |
+| `no paper received` | agenda item with no source — brief not drafted |
+
+---
+
+## Calculation rules
+
+- **Recompute every figure that has components** in its source (budget lines → total, before/after percentages) and note the arithmetic; a mismatch is flagged in the item brief, never silently passed to the board.
+- **One headline number per BLUF**; exact figures stay in the key points.
+- The **same figure appearing in two items must agree**; if sources disagree, flag it on the cover sheet — that is the pack's cross-document reconciliation duty.
+- Dates `YYYY-MM-DD`; money with explicit unit, consistent across the pack.
+
+---
+
+## Validation checklist
+
+- [ ] Every agenda item appears exactly once, in agenda order; items without papers marked `no paper received`, not drafted
+- [ ] Item types confirmed; every decision item has an Ask block and appears in the cover Decision register with identical wording; no ask hidden in an information item
+- [ ] Every key point, ask and watch line carries a doc-id anchor; appendix map lists every source page used
+- [ ] All component totals and deltas recomputed; cross-item figure conflicts surfaced on the cover
+- [ ] BLUF/context/key-point budgets respected; nothing in any brief goes beyond its sources
+
+*Last updated: 2026-07-05 — align the Ask wording style with the organisation's resolution conventions before circulating.*
+
+> **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
+
+---
+
+### Step 3: Build a Contextual Document Review (Audience & Purpose Fit)
+
+**Type:** Skill  
+**Region:** universal  
+**Skill ID:** `d060c69b-4601-4e89-a0db-c85566c0f60d`
+
+Convert a draft plus a review context — the intended reader, purpose, and a legal/compliance/financial/plain-language lens with its rule set — into a structured review report with severity-ranked findings and a send/hold verdict
+
+
+**Full skill instructions — Build a Contextual Document Review (Audience & Purpose Fit):**
+
+# Build a Contextual Document Review (Audience & Purpose Fit)
+
+## Skill: Convert a document plus a review context into a structured fit-for-reader review report
+
+**Region:** Global (jurisdiction-neutral; worked example uses US law — supply your own jurisdiction's rule set)
+**Category:** Document Intelligence (contextual review)
+**Does:** Takes a draft document plus a **review context** — who the document is prepared for, what it must achieve, and the review lens (legal, financial, compliance, plain-language) with any checklist or rules to review against — and produces a structured **review report**: an audience-fit verdict, findings ranked by severity with location and a recommended edit each, a missing-content list, and a send/hold recommendation.
+**Standard:** house schema `context-review v1` (JSON + markdown rendering)
+
+> The review applies **the supplied context and rules — not the AI's own preferences**. Under a legal lens the AI checks the draft against the specific provisions the user supplies (or asks for them) and **flags issues for counsel**; it does not give legal advice or approve the document. Severity ratings order the findings; a human owner decides. If the audience or purpose is not stated, ask — a review without a named reader is proofreading.
+
+---
+
+## When this applies
+
+- Final check of an outbound document against the person it is written for: a regulator, a judge, a board, a customer, a counterparty.
+- Reviewing a draft against a concrete rule set: a statute's notice requirements, outside-counsel guidelines, a style/plain-language standard, a filing's content requirements.
+- Complements the playbook contract-review skill: that compares contract clauses to negotiation positions; this reviews **any** document for fit to a stated reader, purpose and rule set.
+
+---
+
+## Input data required
+
+| Group | Fields |
+|---|---|
+| Document | the full draft text; its stated purpose if shown |
+| Audience profile | who will read it: role, expertise level, what they already know, what they will do with it |
+| Purpose | what the document must achieve (inform, obtain approval, satisfy a legal duty, persuade) |
+| Lens & rules | lens code (see table) **plus the rules to review against** — statute/reg text or citation, guidelines, checklist, style standard |
+| Constraints (optional) | deadline, length limit, required/forbidden statements |
+
+Under the `legal` or `compliance` lens, if the user names no rule set, **ask which provisions apply** — do not review against remembered law without confirming the citation and current text with the user.
+
+---
+
+## Conversion procedure
+
+1. **Read the source** — the draft (PDF text/pasted) and the review context. Restate audience, purpose, lens and rule set in one line and confirm anything missing.
+2. **Build the criteria list** — decompose the rule set into individually checkable criteria (one requirement per row, with its source: statute subsection, guideline number, or audience-profile fact).
+3. **Check the draft against each criterion** — met / partly met / not met / not applicable, with the draft location (¶/§) where it is (or should be) addressed.
+4. **Assess audience fit** — reading level vs. the profile, unexplained jargon or undefined terms, information the reader already has (cut) or lacks (add), tone appropriate to the relationship.
+5. **Write findings** — one per defect: severity, location, the issue, why it matters *for this reader/purpose*, and a concrete recommended edit. List required content that is absent under `missingContent`.
+6. **Conclude and emit** — send / send-after-edits / hold verdict tied to the blocker findings; emit the JSON report and markdown rendering; **validate** against the checklist.
+
+---
+
+## Source → review report field map
+
+| From the inputs | → Field |
+|---|---|
+| Audience profile + purpose + lens | `context{}` (restated, confirmed) |
+| Each rule / guideline / profile fact | `criteria[]` → `{ id, requirement, source }` |
+| Each criterion check | `criteria[].status`, `criteria[].ref` |
+| Each defect found | `findings[]` → `{ severity, ref, issue, whyItMatters, recommendedEdit, criterion }` |
+| Required content absent from the draft | `missingContent[]` → `{ item, criterion }` |
+| Fit assessment | `audienceFit{ verdict, readingLevel, notes }` |
+| Overall conclusion | `recommendation{ verdict, blockers[] }` |
+
+---
+
+## Worked example (end-to-end)
+
+### Input — draft + review context
+
+```
+Review context:
+  Audience: affected California consumers (general public, no legal or
+  technical background; will decide whether to act to protect themselves).
+  Purpose: satisfy the individual-notice duty for a data breach.
+  Lens: legal. Rule set supplied by user: Cal. Civ. Code § 1798.82(d) —
+  notice must be titled "Notice of Data Breach"; use headers "What
+  Happened / What Information Was Involved / What We Are Doing / What You
+  Can Do / For More Information"; be written in plain language; state the
+  date or date range of the breach; ≥ 10-point type.
+  Constraint: mail by 2026-07-20.
+
+Draft (excerpt):
+  "IMPORTANT SECURITY UPDATE
+
+  ¶1 Dear Valued Customer, we recently identified unauthorized access to
+  certain systems. Out of an abundance of caution, we are notifying
+  potentially impacted individuals.
+
+  ¶2 Our forensic partners have completed remediation and IOC-based
+  threat hunting confirmed containment.
+
+  ¶3 We recommend you remain vigilant. For questions call 1-800-555-0142."
+```
+
+### After extraction + normalization (intermediate — criteria check)
+
+```json
+{
+  "context": { "audience": "affected CA consumers, no technical background",
+               "purpose": "statutory individual breach notice",
+               "lens": "legal", "ruleSet": "Cal. Civ. Code § 1798.82(d) (user-supplied)" },
+  "criteria": [
+    { "id": "C1", "requirement": "Titled 'Notice of Data Breach'", "source": "§1798.82(d)(1)", "status": "not-met", "ref": "title" },
+    { "id": "C2", "requirement": "Five statutory headers present", "source": "§1798.82(d)(1)", "status": "not-met", "ref": "—" },
+    { "id": "C3", "requirement": "Date/date-range of breach stated", "source": "§1798.82(d)(2)", "status": "not-met", "ref": "¶1" },
+    { "id": "C4", "requirement": "Types of personal information involved stated", "source": "§1798.82(d)(2)", "status": "not-met", "ref": "¶1" },
+    { "id": "C5", "requirement": "Plain language for a general-public reader", "source": "§1798.82(d)(1) + audience profile", "status": "partly-met", "ref": "¶2" },
+    { "id": "C6", "requirement": "≥ 10-point type", "source": "§1798.82(d)(1)", "status": "not-checkable-from-text", "ref": "—" }
+  ]
+}
+```
+
+### Output — review report (markdown rendering)
+
+```markdown
+# Contextual Review — CA Breach-Notice Draft
+**Audience:** affected CA consumers · **Purpose:** § 1798.82 individual notice
+**Lens:** legal (rule set: Cal. Civ. Code § 1798.82(d), user-supplied)
+**Recommendation: HOLD** — blockers F1–F4 (statutory content missing). Flag to counsel.
+
+| # | Sev | Where | Issue → why it matters → recommended edit |
+|---|-----|-------|---|
+| F1 | blocker | title | Titled "Important Security Update", not the required "Notice of Data Breach" (C1). Non-conforming title risks the notice failing § 1798.82(d). → Retitle exactly "Notice of Data Breach". |
+| F2 | blocker | whole doc | None of the five required headers appear (C2). → Restructure under the five statutory headers. |
+| F3 | blocker | ¶1 | No breach date/date-range (C3) and no description of the information involved (C4) — the reader cannot judge their exposure. → State the incident window and the data elements affected. |
+| F4 | major | ¶2 | "IOC-based threat hunting confirmed containment" is jargon the profiled reader cannot use (C5); it also states a conclusion counsel should confirm. → Plain restatement, e.g. "We stopped the unauthorized access and secured our systems," subject to counsel sign-off. |
+| F5 | minor | ¶3 | "Remain vigilant" gives no actionable step under "What You Can Do". → Add concrete steps (fraud alert, credit freeze, monitor statements). |
+
+**Missing content:** breach date range (C3) · data elements involved (C4) ·
+five statutory headers (C2).
+**Audience fit:** fails — reading level ¶2 ≈ specialist; profile requires
+general-public plain language. Undefined terms: "IOC", "forensic partners".
+**Not checkable from text:** 10-point-type requirement (C6) — confirm in layout.
+**Deadline note:** mail-by 2026-07-20 stands; edits are content-level, no re-approval
+of scope required.
+```
+
+Normalisations shown: each rule decomposed to one checkable criterion (`C1`–`C6`); every finding tied to a criterion and a draft location; the un-checkable layout rule surfaced rather than silently passed; verdict (`HOLD`) derived from blocker count, not judgement of tone.
+
+---
+
+## Document structure
+
+```
+context-review v1
+├── context         audience / purpose / lens / ruleSet      — mandatory, confirmed
+├── criteria[]      { id, requirement, source, status, ref } — mandatory
+├── findings[]      { severity, ref, issue, whyItMatters,
+│                     recommendedEdit, criterion }           — mandatory (may be empty)
+├── missingContent[] { item, criterion }                     — mandatory (may be empty)
+├── audienceFit     { verdict, readingLevel, notes }         — mandatory
+└── recommendation  { verdict, blockers[] }                  — mandatory, last
+```
+
+---
+
+## Code tables
+
+### Lens (`context.lens`)
+
+| Code | The review checks the draft against… |
+|---|---|
+| `legal` | user-supplied statutes/regs/contractual duties — findings flagged **for counsel** |
+| `compliance` | internal policies, regulator guidance, filing content requirements |
+| `financial` | figure accuracy (recomputed), consistency with source data supplied |
+| `plain-language` | readability for the profiled reader; US plain-writing conventions |
+| `counterparty` | negotiation posture — what this draft concedes or reveals to the named recipient |
+
+### Severity (`findings[].severity`)
+
+| Code | Meaning | Effect on verdict |
+|---|---|---|
+| `blocker` | fails the purpose or a supplied rule | forces `hold` |
+| `major` | materially weakens the document for this reader | `send-after-edits` |
+| `minor` | polish; meaning survives without it | none |
+
+### Criterion status
+
+| Code | Meaning |
+|---|---|
+| `met` / `partly-met` / `not-met` | checked against the draft |
+| `not-applicable` | rule doesn't apply to this document — say why |
+| `not-checkable-from-text` | needs layout/facts the AI can't see — surface it |
+
+---
+
+## Review rules
+
+- **Rules in, rules out** — every finding cites the criterion it breaches; a concern with no criterion behind it is a `minor` suggestion at most, clearly labelled as such.
+- **Why-it-matters is audience-specific** — written in terms of the profiled reader and purpose, not generic quality ("the reader cannot judge their exposure", not "this is unclear").
+- **Every finding gets a concrete edit** — quoted replacement text or a one-line instruction; never just "improve this".
+- **Verdict is mechanical** — any `blocker` ⇒ `hold`; only `major`/`minor` ⇒ `send-after-edits`; none ⇒ `send`.
+- Under `financial`, recompute every figure against supplied source data; under `legal`, review only against confirmed, user-supplied rule text and route conclusions to counsel.
+
+---
+
+## Validation checklist
+
+- [ ] Audience, purpose, lens and rule set confirmed with the user (asked where missing) and restated in the report
+- [ ] Rule set decomposed into single-requirement criteria, each with its source; every criterion has a status and none is silently skipped (un-checkable ones surfaced)
+- [ ] Every finding has severity, draft location, criterion, an audience-specific why-it-matters, and a concrete recommended edit
+- [ ] Required-but-absent content listed under missing content, not buried in findings
+- [ ] Verdict follows mechanically from severities; blockers listed by id
+- [ ] Legal/compliance findings framed as flags for counsel/owner review — no legal advice, no approval language
+
+*Last updated: 2026-07-05 — statutory notice-content requirements change; always review against the current text of the rule the user supplies.*
+
+> **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
+
+---
+
+### Step 4: Build a Document Delta Summary (Two Versions)
+
+**Type:** Skill  
+**Region:** universal  
+**Skill ID:** `4b4036ea-65a6-4d6f-af4c-f03424b42ce0`
+
+Convert two versions of a document into a change log grouped by significance — substantive, clarifying, editorial — each change with both texts, anchors, and who it favours where stated
+
+
+**Full skill instructions — Build a Document Delta Summary (Two Versions):**
+
+# Build a Document Delta Summary (Two Versions)
+
+## Skill: Convert two versions of a document into a significance-ranked change log
+
+**Region:** Global (jurisdiction-neutral)
+**Category:** Document Intelligence (version comparison)
+**Does:** Takes two versions of the same document (prior and current) and produces a **delta summary** — every change located and classified by kind (added / deleted / modified / moved) and significance (substantive / clarifying / editorial), with both texts quoted, the anchor in each version, and a one-line note on what the change does — so a reviewer reads the 5 changes that matter instead of re-reading 40 pages.
+**Standard:** house schema `delta-summary v1` (JSON + markdown rendering)
+
+> The delta **reports differences; it does not judge them**. Every change quotes both versions verbatim and cites both anchors; classification follows the code tables, not intuition. Whether a substantive change is *acceptable* is the contextual-review skill's job (feed it this output). If the two texts are not versions of the same document, or a section is unreadable, stop and say so.
+
+---
+
+## When this applies
+
+- Negotiation rounds: what did the counterparty actually change in this turn of the draft.
+- Policy/procedure updates: what changed between v3 and v4 before re-approval.
+- Regulatory or template updates: what moved between last year's form and this year's.
+- Verifying a redline: does the marked-up draft change anything the redline doesn't show.
+
+---
+
+## Input data required
+
+| Group | Fields |
+|---|---|
+| Version A | the prior text, with its label (e.g. `v3, 2026-05-02`) |
+| Version B | the current text, with its label |
+| Anchor scheme | pages, §/clause numbers, or fall back to `¶n` per version |
+| Context (optional) | who produced B; which party each side is (enables `favours` notes); sections to ignore (headers/footers) |
+
+If clause numbering differs between versions, anchor each quote **in its own version** (`A §7.2 / B §8.1`) — never renumber silently.
+
+---
+
+## Conversion procedure
+
+1. **Read both versions** — confirm they are the same document (same title/parties/subject); note each version's anchor scheme.
+2. **Align units** — pair sections/clauses by heading and content, not by number; detect renumbering and pure moves before diffing content.
+3. **Diff each aligned pair** — record changes as `added` / `deleted` / `modified` / `moved`; ignore listed boilerplate and pure whitespace.
+4. **Classify significance** — `substantive` (rights, obligations, amounts, dates, scope, parties change), `clarifying` (same meaning, tighter words), `editorial` (typos, formatting, renumbering). When in doubt between substantive and clarifying, classify **substantive**.
+5. **Describe neutrally** — one line per change on what it does ("cap drops from 2× fees to 1× fees"); add `favours` only when the effect is objectively directional and the parties' sides were supplied.
+6. **Emit the output** — totals line, substantive changes first, then clarifying, then an editorial count (individually listed only on request); **validate** against the checklist.
+
+---
+
+## Source → delta field map
+
+| From the versions | → Field |
+|---|---|
+| Version labels & dates | `meta.a`, `meta.b` |
+| Each detected change | `changes[]` → `{ id, kind, significance, refA, refB, before, after, note, favours? }` |
+| Renumbering / moves | `changes[].kind = "moved"` with both refs, `before`/`after` empty if text identical |
+| Ignored regions | `meta.ignored[]` |
+| Counts by class | `totals{ substantive, clarifying, editorial }` |
+
+---
+
+## Worked example (end-to-end)
+
+### Input — two versions of an NDA (excerpts)
+
+```
+A (v2, 2026-06-10):
+  §5 Term. This Agreement terminates three (3) years from the Effective Date.
+  §7 Liability. Neither party's aggregate liability shall exceed two times
+     (2x) the fees paid hereunder.
+  §9 Governing Law. This Agreement is governed by the laws of the State of
+     New York.
+
+B (v3, 2026-06-19, returned by counterparty Novex):
+  §5 Term. This Agreement terminates five (5) years from the Effective Date.
+  §7 Liability. Neither party's aggregate liability shall exceed the fees
+     paid hereunder. The foregoing cap does not apply to breaches of §3
+     (Confidentiality).
+  §9 Governing Law. This Agreement is governed by the laws of the State of
+     New York.
+  §10 Publicity. Neither party may use the other's name in marketing
+     materials without prior written consent.
+```
+
+### After extraction + normalization (intermediate)
+
+```json
+{
+  "meta": { "a": "v2 (2026-06-10)", "b": "v3 (2026-06-19, counterparty Novex)",
+            "sameDocument": true, "sides": { "us": "Discloser", "them": "Novex" } },
+  "changes": [
+    { "id": "D1", "kind": "modified", "significance": "substantive", "refA": "A §5", "refB": "B §5",
+      "before": "terminates three (3) years from the Effective Date",
+      "after": "terminates five (5) years from the Effective Date",
+      "note": "Term extended 3 → 5 years.", "favours": "Novex (longer confidentiality duty on both, longer tail risk)" },
+    { "id": "D2", "kind": "modified", "significance": "substantive", "refA": "A §7", "refB": "B §7",
+      "before": "shall not exceed two times (2x) the fees paid",
+      "after": "shall not exceed the fees paid … cap does not apply to breaches of §3 (Confidentiality)",
+      "note": "Cap halves 2x → 1x fees AND confidentiality breaches now uncapped.", "favours": "Novex" },
+    { "id": "D3", "kind": "added", "significance": "substantive", "refA": null, "refB": "B §10",
+      "before": null,
+      "after": "Neither party may use the other's name in marketing materials without prior written consent.",
+      "note": "New mutual publicity restriction.", "favours": null }
+  ],
+  "totals": { "substantive": 3, "clarifying": 0, "editorial": 0 }
+}
+```
+
+### Output — delta summary (markdown rendering)
+
+```markdown
+# Delta — NDA v2 (2026-06-10) → v3 (2026-06-19, from Novex)
+**Totals: 3 substantive · 0 clarifying · 0 editorial**
+
+## Substantive
+| # | Where (A→B) | Change |
+|---|---|---|
+| D1 | §5 → §5 | Term extended **3 → 5 years**. Before: "three (3) years…" · After: "five (5) years…" · Favours: Novex. |
+| D2 | §7 → §7 | Liability cap **halved (2x → 1x fees)** and **confidentiality breaches carved out of the cap entirely**. Favours: Novex. |
+| D3 | — → §10 | **New clause**: mutual publicity restriction (no use of names without written consent). Mutual. |
+
+Unchanged where it matters: §9 governing law (New York) identical in both versions.
+```
+
+Normalisations shown: number words normalised for comparison (`three (3)` ↔ `5 (five)`); the two distinct effects inside one clause edit (cap level + carve-out) reported as one `modified` change with both effects in the note; `favours` stated only where the direction is objective.
+
+---
+
+## Document structure
+
+```
+delta-summary v1
+├── meta        { a, b, sameDocument, sides?, ignored[] }   — mandatory
+├── changes[]   { id, kind, significance, refA, refB,
+│                 before, after, note, favours? }           — mandatory (may be empty)
+└── totals      { substantive, clarifying, editorial }      — mandatory, must recompute
+```
+
+---
+
+## Code tables
+
+### Change kind (`changes[].kind`)
+
+| Code | Meaning |
+|---|---|
+| `added` | text in B with no counterpart in A (`refA: null`) |
+| `deleted` | text in A with no counterpart in B (`refB: null`) |
+| `modified` | aligned unit whose content changed |
+| `moved` | same text, new location/number — refs differ, texts identical |
+
+### Significance (`changes[].significance`)
+
+| Code | Meaning |
+|---|---|
+| `substantive` | changes a right, obligation, amount, date, scope, party or remedy |
+| `clarifying` | same legal/business meaning, clearer or tighter wording |
+| `editorial` | typo, formatting, cross-reference or numbering only |
+
+---
+
+## Comparison rules
+
+- **Align by content, not number** — a renumbered clause is `moved`, not deleted-and-added; diff the content of aligned pairs only.
+- **Quote verbatim** — `before`/`after` are exact source text (ellipses allowed for length); the `note` is the only place for paraphrase.
+- **Doubt escalates** — uncertain between clarifying and substantive ⇒ substantive; uncertain whether meaning changed ⇒ report the change.
+- **`favours` is optional and evidence-based** — only when parties' sides were supplied and the direction is objective; otherwise omit, never guess.
+- **Recompute `totals`** from the changes array; the totals line and the array must agree.
+
+---
+
+## Validation checklist
+
+- [ ] Both versions confirmed as the same document; version labels recorded
+- [ ] Renumbering and moves separated from content changes; no silent renumbering
+- [ ] Every change has kind, significance, both anchors (null only for added/deleted), verbatim before/after, and a neutral one-line note
+- [ ] Substantive-vs-clarifying doubt resolved upward; editorial changes counted (listed only on request)
+- [ ] `favours` present only where sides were supplied and the effect is objectively directional
+- [ ] Totals recomputed and matching the change list; unchanged critical terms called out where the user asked
+
+*Last updated: 2026-07-05 — for acceptability judgements on substantive changes, chain this output into the contextual-document-review skill.*
+
+> **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
+
+---
+
+### Step 5: Build a Structured Document Summary (Layered, Cited)
+
+**Type:** Skill  
+**Region:** universal  
+**Skill ID:** `7b012f38-0381-48d7-bbd4-ffb57f4b1636`
+
+Convert any business document into a layered, citation-anchored summary — one-line gist, abstract, key points with source refs, a facts register (parties, dates, amounts, obligations) and open questions
+
+
+**Full skill instructions — Build a Structured Document Summary (Layered, Cited):**
+
+# Build a Structured Document Summary (Layered, Cited)
+
+## Skill: Convert a business document into a layered, citation-anchored summary
+
+**Region:** Global (jurisdiction-neutral; worked example is US-flavoured)
+**Category:** Document Intelligence (summarisation)
+**Does:** Takes any business document (report, memo, contract, filing, policy) and produces a **layered summary** — a one-line gist, a short abstract, key points each anchored to the source, a facts register (parties, dates, amounts, obligations, defined terms), and an open-questions list — so a reader can absorb the document at the depth they need and verify every claim against the source.
+**Standard:** house schema `doc-summary v1` (JSON + markdown rendering)
+
+> A summary **compresses; it never adds**. Every key point and every register entry must carry a **source anchor** (page, section, or clause). If the document is ambiguous or a passage is unreadable (bad OCR, missing pages), the AI records an open question rather than guessing. The summary reports what the document says — it is not advice and not a substitute for reading controlling language.
+
+---
+
+## When this applies
+
+- Triaging inbound documents: which of these needs a full read, by whom, by when.
+- Building a searchable record of a document set (deal room, matter file, board pack).
+- Producing the "source layer" that downstream skills (executive summary, contextual review) tailor to a specific reader.
+
+---
+
+## Input data required
+
+| Group | Fields |
+|---|---|
+| Document | full text (PDF text layer, OCR output, or pasted); title; date; author/issuer if shown |
+| Anchor scheme | what to cite: page numbers, section/clause numbers, or paragraph counts — confirm which the source supports |
+| Scope (optional) | sections to include/exclude; maximum abstract length; audience hint |
+
+If the document arrives without page or section markers, number the paragraphs sequentially and cite `¶n` — never emit an uncited key point.
+
+---
+
+## Conversion procedure
+
+1. **Read the source** — accept PDF-extracted text, OCR output, or pasted text. Note the anchor scheme available (pages, sections/clauses, or fall back to `¶n`).
+2. **Classify the document** — type (report, contract, memo, filing, policy, correspondence), issuer, date, and status (draft/final/executed). Ask if the type is unclear; it drives which register rows apply.
+3. **Extract the facts register** — every party/entity with its role, every date with its meaning (effective, deadline, period covered), every amount with its currency and what it measures, every obligation with who owes it to whom, and every defined term actually used later in the document. One row per fact, each with an anchor.
+4. **Draft the layers top-down** — L0 one-line gist (≤ 25 words), L1 abstract (≤ 150 words, prose), L2 key points (5–12 bullets, each one claim + one anchor, ordered as the document runs).
+5. **Record open questions** — ambiguities, unreadable passages, internal contradictions (e.g. a total that doesn't match its parts), and references to documents not provided.
+6. **Emit the output** — the JSON object per the schema below, then the markdown rendering. **Validate** against the checklist.
+
+---
+
+## Source → summary field map
+
+| From the source | → Field |
+|---|---|
+| Title page / header | `doc.title`, `doc.type`, `doc.date`, `doc.issuer`, `doc.status` |
+| Whole document | `layers.l0` (gist), `layers.l1` (abstract) |
+| Each substantive claim | `layers.l2[]` → `{ point, ref }` |
+| Named entities & roles | `register.parties[]` → `{ name, role, ref }` |
+| Dates & deadlines | `register.dates[]` → `{ date, meaning, ref }` |
+| Monetary figures | `register.amounts[]` → `{ value, currency, measures, ref }` |
+| Duties & commitments | `register.obligations[]` → `{ who, owes, toWhom, due, ref }` |
+| Defined terms | `register.definedTerms[]` → `{ term, definition, ref }` |
+| Gaps / conflicts | `openQuestions[]` → `{ question, ref }` |
+
+---
+
+## Worked example (end-to-end)
+
+### Input — extracted text of an internal audit report (excerpt)
+
+```
+INTERNAL AUDIT REPORT IA-2025-14 — ACCOUNTS PAYABLE PROCESS
+Meridian Fixtures LLC — Issued November 3, 2025 — FINAL
+
+1. SCOPE. Audit of the AP cycle for the period January 1 – June 30, 2025,
+covering invoice intake, three-way match, and payment release at the
+Columbus, OH shared-services center.
+
+2. FINDINGS.
+2.1 (High) 41 of 60 sampled invoices over $10,000 were paid without a
+completed three-way match; exceptions totaled $2,314,900.
+2.2 (Medium) Vendor master changes are made by the same two clerks who
+release payments; no independent review since March 2025.
+
+3. MANAGEMENT ACTION. The VP Finance (owner: R. Ostrowski) commits to
+restore match enforcement by January 31, 2026 and to segregate vendor
+master duties by December 15, 2025.
+```
+
+### After extraction + normalization (intermediate)
+
+```json
+{
+  "doc": { "title": "Internal Audit Report IA-2025-14 — Accounts Payable Process",
+           "type": "audit report", "issuer": "Meridian Fixtures LLC — Internal Audit",
+           "date": "2025-11-03", "status": "final" },
+  "layers": {
+    "l0": "AP audit finds three-way-match enforcement broken and vendor-master duties unsegregated; fixes committed by Dec 15, 2025 and Jan 31, 2026.",
+    "l1": "Internal Audit reviewed Meridian Fixtures' accounts-payable cycle for January–June 2025 at the Columbus shared-services center. It reports one high-severity finding — 41 of 60 sampled invoices over $10,000 (totaling $2,314,900) were paid without a completed three-way match — and one medium finding: the two clerks who release payments also maintain the vendor master with no independent review since March 2025. Management (VP Finance) commits to restore match enforcement by January 31, 2026 and segregate vendor-master duties by December 15, 2025.",
+    "l2": [
+      { "point": "Scope: AP cycle Jan 1 – Jun 30, 2025 at the Columbus, OH shared-services center.", "ref": "§1" },
+      { "point": "High finding: 41/60 sampled invoices > $10,000 paid without completed three-way match; exceptions total $2,314,900.", "ref": "§2.1" },
+      { "point": "Medium finding: vendor-master changes made by the same two clerks who release payments; no independent review since March 2025.", "ref": "§2.2" },
+      { "point": "Management action: match enforcement restored by 2026-01-31; vendor-master duties segregated by 2025-12-15 (owner: VP Finance, R. Ostrowski).", "ref": "§3" }
+    ]
+  },
+  "register": {
+    "parties": [
+      { "name": "Meridian Fixtures LLC", "role": "audited entity", "ref": "header" },
+      { "name": "R. Ostrowski, VP Finance", "role": "action owner", "ref": "§3" }
+    ],
+    "dates": [
+      { "date": "2025-11-03", "meaning": "report issued", "ref": "header" },
+      { "date": "2025-01-01/2025-06-30", "meaning": "period audited", "ref": "§1" },
+      { "date": "2025-12-15", "meaning": "deadline — segregate vendor-master duties", "ref": "§3" },
+      { "date": "2026-01-31", "meaning": "deadline — restore match enforcement", "ref": "§3" }
+    ],
+    "amounts": [
+      { "value": 2314900, "currency": "USD", "measures": "un-matched invoice exceptions in sample", "ref": "§2.1" },
+      { "value": 10000, "currency": "USD", "measures": "invoice threshold sampled", "ref": "§2.1" }
+    ],
+    "obligations": [
+      { "who": "VP Finance", "owes": "restore three-way-match enforcement", "toWhom": "Audit Committee", "due": "2026-01-31", "ref": "§3" },
+      { "who": "VP Finance", "owes": "segregate vendor-master duties", "toWhom": "Audit Committee", "due": "2025-12-15", "ref": "§3" }
+    ],
+    "definedTerms": []
+  },
+  "openQuestions": [
+    { "question": "Report does not state whether any of the $2,314,900 in unmatched payments resulted in loss or duplicate payment.", "ref": "§2.1" }
+  ]
+}
+```
+
+### Output — markdown rendering
+
+```markdown
+# Summary — Internal Audit Report IA-2025-14 (AP Process) · final · 2025-11-03
+
+**Gist:** AP audit finds three-way-match enforcement broken and vendor-master
+duties unsegregated; fixes committed by Dec 15, 2025 and Jan 31, 2026.
+
+**Abstract:** Internal Audit reviewed Meridian Fixtures' accounts-payable cycle …
+(as `layers.l1` above)
+
+**Key points**
+1. Scope: AP cycle Jan 1 – Jun 30, 2025, Columbus shared-services center. *(§1)*
+2. High: 41/60 sampled invoices > $10,000 paid without three-way match — $2,314,900. *(§2.1)*
+3. Medium: vendor-master changes unsegregated from payment release since Mar 2025. *(§2.2)*
+4. Actions: enforcement by 2026-01-31; segregation by 2025-12-15 — VP Finance. *(§3)*
+
+**Register:** 2 parties · 4 dates · 2 amounts · 2 obligations
+**Open questions:** 1 — loss impact of unmatched payments not stated. *(§2.1)*
+```
+
+Normalisations shown: `November 3, 2025` → `2025-11-03`; `$2,314,900` → `2314900` + `"USD"`; period text → ISO interval; severity labels carried verbatim from the source.
+
+---
+
+## Document structure
+
+```
+doc-summary v1
+├── doc            (title, type, issuer, date, status)      — mandatory
+├── layers
+│   ├── l0         one-line gist, ≤ 25 words                — mandatory
+│   ├── l1         abstract, ≤ 150 words                    — mandatory
+│   └── l2[]       key points, 5–12, each { point, ref }    — mandatory
+├── register
+│   ├── parties[]  { name, role, ref }                      — mandatory (may be empty)
+│   ├── dates[]    { date, meaning, ref }                   — mandatory (may be empty)
+│   ├── amounts[]  { value, currency, measures, ref }       — mandatory (may be empty)
+│   ├── obligations[] { who, owes, toWhom, due, ref }       — include for contracts, policies, action-bearing reports
+│   └── definedTerms[] { term, definition, ref }            — include when the document defines terms
+└── openQuestions[] { question, ref }                       — mandatory (may be empty)
+```
+
+---
+
+## Code tables
+
+### Document types (`doc.type`)
+
+| Code | Meaning |
+|---|---|
+| `report` | audit, financial, technical or research report |
+| `contract` | executed or draft agreement |
+| `memo` | internal memorandum or briefing note |
+| `filing` | document filed with a court, agency or regulator |
+| `policy` | internal policy, procedure or handbook |
+| `correspondence` | letters, formal email chains |
+
+### Anchor scheme (`ref`)
+
+| Form | Use when |
+|---|---|
+| `p. 12` | source has page numbers |
+| `§2.1` / `cl. 7(b)` | source has numbered sections or clauses |
+| `¶14` | neither — number paragraphs sequentially yourself |
+| `header` | fact taken from the title block |
+
+---
+
+## Summarisation rules
+
+- **Compression only** — every statement in every layer must be traceable to the source; no outside knowledge, no inference beyond arithmetic.
+- **Layer budgets** — L0 ≤ 25 words; L1 ≤ 150 words; L2 5–12 points, one claim per point, one anchor per point.
+- **Recompute, don't copy** — if the source states a total and its components, recompute; a mismatch becomes an open question, never a silent correction.
+- **Dates** `YYYY-MM-DD` (intervals `start/end`); **amounts** as numbers with an ISO 4217 currency code; names verbatim from the source.
+- **Neutral register** — report severity/risk labels the document itself uses; do not add your own ratings (that is the contextual-review skill's job).
+
+---
+
+## Validation checklist
+
+- [ ] Document type, issuer, date and status identified — or the user was asked
+- [ ] Every L2 key point and every register row carries a source anchor
+- [ ] L0/L1/L2 within their word and count budgets; L1 consistent with L2 (no claim in the abstract missing from the key points' coverage)
+- [ ] All parties, dates, amounts and obligations found in the source appear in the register, normalised (ISO dates, numeric amounts + currency)
+- [ ] Any total recomputed; mismatches, unreadable passages and missing referenced documents logged under `openQuestions`
+- [ ] Nothing in the summary goes beyond what the document says
+
+*Last updated: 2026-07-05 — verify the house `doc-summary` schema version before relying on field names downstream.*
+
+> **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
+
+---
+
+### Step 6: Build an Executive Summary (BLUF One-Pager)
+
+**Type:** Skill  
+**Region:** universal  
+**Skill ID:** `92ce2078-f274-4331-a872-998299cb0db7`
+
+Convert a long report and its decision context into a one-page BLUF executive summary — bottom line, 3–5 findings with so-whats, recommendations with owners, dated decision asks, and risks — every figure recomputed
+
+
+**Full skill instructions — Build an Executive Summary (BLUF One-Pager):**
+
+# Build an Executive Summary (BLUF One-Pager)
+
+## Skill: Convert a long document into a one-page, decision-oriented executive summary
+
+**Region:** Global (jurisdiction-neutral; BLUF conventions US-origin, worked example US-flavoured)
+**Category:** Document Intelligence (executive communication)
+**Does:** Takes a long document (report, study, proposal, assessment) plus the decision context, and produces a **one-page executive summary** in BLUF (bottom line up front) form — the bottom line, the situation in two sentences, 3–5 findings each with a "so what", recommendations with owners, explicit decision asks with deadlines, and the key risks — so an executive can decide without reading the source.
+**Standard:** house schema `exec-summary v1` · US BLUF / one-page memo conventions
+
+> An executive summary **decides the order; the source decides the facts**. Every finding, figure and risk must come from the source document (recomputed, never copied blind); the AI adds structure and salience, not new claims. If the source supports no clear bottom line, or the decision being asked for is not stated, the AI must ask — an executive summary without a decision ask is a book report.
+
+---
+
+## When this applies
+
+- Preparing a board, C-suite or steering-committee pre-read from a long report.
+- Turning a consultant study, audit report or assessment into the memo that gets a decision made.
+- The cover page for anything longer than ~5 pages that ends in "please approve / choose / fund".
+
+---
+
+## Input data required
+
+| Group | Fields |
+|---|---|
+| Source | the full document text (or its `doc-summary v1` output from the document-summary skill) |
+| Decision context | who decides; what decision is being asked for; when it is needed |
+| Constraints (optional) | word limit if stricter than one page; house template; figures that must appear |
+
+If the decision being sought is not stated in the source and not supplied by the user, **ask** — do not invent an ask.
+
+---
+
+## Conversion procedure
+
+1. **Read the source** — the full document (PDF text/pasted) or a prior structured summary. Note the anchor scheme (page/section) for the appendix pointers.
+2. **Fix the decision frame** — decider, decision, deadline. Confirm with the user if any of the three is missing.
+3. **Extract candidate findings** — every conclusion the source draws, with its supporting figure(s) and anchor. Recompute any derived number (totals, percentages, deltas) from the source's own components.
+4. **Select and rank** — keep the 3–5 findings that bear on the decision; rank by impact on it. For each, write the finding (fact) and the *so-what* (why the decider cares) as separate sentences.
+5. **Draft the page top-down** — BLUF (≤ 35 words: recommendation + headline number + deadline), situation (≤ 2 sentences), findings, recommendations (each with an owner), decision asks (imperative, dated), risks & caveats (top 2–3, including what the source itself flags as uncertain).
+6. **Emit the output** — the one-page markdown memo per the structure below, then **validate** length and traceability against the checklist.
+
+---
+
+## Source → executive summary field map
+
+| From the source / context | → Section |
+|---|---|
+| Decider, decision, deadline (user-supplied) | header `To / Decision / Needed by` |
+| Core recommendation + headline figure | `BLUF` |
+| Background the decider must have | `Situation` (≤ 2 sentences) |
+| Decision-bearing conclusions + figures | `Findings 1–5` (fact + so-what, with source anchor) |
+| Proposed actions | `Recommendations` (verb, owner, date) |
+| What is being asked of the decider | `Decision asks` (numbered, dated) |
+| Stated uncertainties, assumptions, exposure | `Risks & caveats` |
+| Everything else | `Appendix pointer` (source section refs only) |
+
+---
+
+## Worked example (end-to-end)
+
+### Input — decision context + excerpts of a 38-page state sales-tax nexus study
+
+```
+Decision context: To the CFO, Harbor Peak Outfitters, Inc. Decision: approve
+multi-state sales-tax registration plan and budget. Needed by: 2026-07-31.
+
+Source excerpts (Nexus Study, June 2026, 38 pp.):
+p.4  FY2025 remote sales: $18.4M across 41 states; company is registered
+     and collecting only in WA (home state).
+p.9  Economic-nexus thresholds ($100k sales or 200 transactions in most
+     states) exceeded in 17 states in FY2025.
+p.12 Estimated uncollected tax exposure for the 17 states, FY2024–FY2025:
+     $1,410,000 plus interest; penalties typically 25% if discovered on
+     audit vs. generally waived under voluntary disclosure (VDA).
+p.21 Registration + automation cost estimate: $96,000 one-time,
+     $84,000/yr ongoing.
+p.30 Recommended sequence: VDAs in the 6 states with >$100k exposure;
+     prospective registration in the other 11 by 2026-10-01.
+p.33 Caveat: exposure model assumes product taxability mapping is correct
+     in 4 apparel states; not yet validated.
+```
+
+### After extraction + normalization (intermediate)
+
+```json
+{
+  "frame": { "to": "CFO, Harbor Peak Outfitters, Inc.",
+             "decision": "approve multi-state registration plan and budget",
+             "neededBy": "2026-07-31" },
+  "findings": [
+    { "fact": "Economic-nexus thresholds exceeded in 17 states in FY2025 (remote sales $18.4M / 41 states; registered only in WA).",
+      "soWhat": "Company is currently non-compliant in 17 states.", "ref": "pp. 4, 9" },
+    { "fact": "Uncollected-tax exposure FY2024–FY2025 estimated at $1,410,000 plus interest.",
+      "soWhat": "Audit discovery adds ~25% penalties (~$352,500); VDAs generally waive them.", "ref": "p. 12" },
+    { "fact": "Remediation costs $96,000 one-time and $84,000/yr.",
+      "soWhat": "≈ 6.8% of the exposure it retires — recomputed 96000 / 1410000 = 0.068.", "ref": "p. 21" }
+  ],
+  "asks": [
+    { "ask": "Approve VDAs in the 6 states with > $100,000 exposure", "by": "2026-07-31", "ref": "p. 30" },
+    { "ask": "Approve prospective registration in the remaining 11 states", "by": "2026-10-01", "ref": "p. 30" },
+    { "ask": "Approve budget: $96,000 one-time + $84,000/yr", "by": "2026-07-31", "ref": "p. 21" }
+  ],
+  "risks": [
+    { "risk": "Exposure model assumes unvalidated product-taxability mapping in 4 apparel states — figure may move.", "ref": "p. 33" }
+  ]
+}
+```
+
+### Output — one-page executive summary (markdown)
+
+```markdown
+# Executive Summary — Multi-State Sales-Tax Nexus Remediation
+**To:** CFO, Harbor Peak Outfitters, Inc. · **Decision:** approve registration
+plan & budget · **Needed by:** 2026-07-31
+
+**Bottom line:** Register in 17 states now — via VDA in the 6 largest —
+to cap a $1.41M uncollected-tax exposure before audit adds ~$350k in
+penalties. Cost: $96k one-time + $84k/yr.
+
+**Situation.** FY2025 remote sales were $18.4M across 41 states while the
+company collects sales tax only in Washington. A June 2026 nexus study
+(38 pp.) quantified where that creates liability.
+
+**Findings**
+1. Economic-nexus thresholds were exceeded in 17 states in FY2025 — the
+   company is non-compliant there today. *(pp. 4, 9)*
+2. Exposure for FY2024–25 is $1.41M plus interest; on audit, penalties of
+   ~25% (≈ $352.5k) typically apply, but are generally waived under
+   voluntary disclosure. *(p. 12)*
+3. Full remediation costs $96k one-time + $84k/yr — about 6.8% of the
+   exposure it retires. *(p. 21)*
+
+**Recommendations.** Run VDAs in the 6 states with > $100k exposure
+(owner: Tax Director, start on approval); register prospectively in the
+other 11 by 2026-10-01 (owner: Controller).
+
+**Decision asks**
+1. Approve the 6-state VDA program — by 2026-07-31.
+2. Approve prospective registration in 11 states — effective by 2026-10-01.
+3. Approve $96k one-time + $84k/yr budget — by 2026-07-31.
+
+**Risks & caveats.** Exposure assumes product-taxability mapping in 4
+apparel states that the study has not yet validated *(p. 33)*; the $1.41M
+figure may move in either direction.
+
+*Detail: nexus analysis pp. 6–15 · cost model pp. 19–23 · sequencing p. 30.*
+```
+
+Normalisations shown: penalty figure **recomputed** (1,410,000 × 0.25 = 352,500 — the source states only "25%"); cost ratio recomputed (96,000 ÷ 1,410,000 = 6.8%); all asks dated; every finding carries its page anchor.
+
+---
+
+## Document structure
+
+```
+exec-summary v1 (one page, in order)
+├── Header          To / Decision / Needed by                 — mandatory
+├── BLUF            ≤ 35 words: recommendation + number + date — mandatory, first
+├── Situation       ≤ 2 sentences of context                  — mandatory
+├── Findings        3–5, each fact + so-what + anchor         — mandatory
+├── Recommendations verb + owner + date each                  — mandatory
+├── Decision asks   numbered, imperative, dated               — mandatory
+├── Risks & caveats top 2–3, incl. source's own caveats       — mandatory
+└── Appendix pointer source-section refs only                 — optional
+```
+
+---
+
+## Code tables
+
+### So-what framings (pick the one the finding actually supports)
+
+| Code | The finding matters because it changes… |
+|---|---|
+| `exposure` | money or legal risk the org already carries |
+| `cost` | what the proposed action costs or saves |
+| `deadline` | when acting stops being optional |
+| `capability` | what the org can or cannot do |
+| `compliance` | a duty owed to a regulator or counterparty |
+
+### Length budgets
+
+| Section | Budget |
+|---|---|
+| whole page | ≤ 400 words |
+| BLUF | ≤ 35 words |
+| Situation | ≤ 2 sentences |
+| each finding | ≤ 45 words |
+| each ask | one imperative sentence + date |
+
+---
+
+## Calculation rules
+
+- **Recompute every derived figure** from the source's components (penalties, ratios, deltas, totals); show the arithmetic in a closing note. A printed figure that fails recomputation goes to *Risks & caveats*, not silently into the page.
+- **One headline number in the BLUF** — the one the decision turns on; round for readability ($1,410,000 → "$1.41M") but keep the exact figure in the findings.
+- Dates `YYYY-MM-DD`; money with explicit unit ($ / $k / $M used consistently).
+- Every finding and risk carries a source anchor; asks carry the anchor of the section that proposed them.
+
+---
+
+## Validation checklist
+
+- [ ] Decider, decision and deadline confirmed (asked if missing) and shown in the header
+- [ ] BLUF is first, ≤ 35 words, and contains a recommendation, the headline number and a date
+- [ ] 3–5 findings, each a source-anchored fact plus an explicit so-what; nothing in the page is absent from the source
+- [ ] Every derived figure recomputed and the arithmetic noted; discrepancies surfaced as caveats
+- [ ] Every recommendation has an owner and date; every decision ask is imperative and dated
+- [ ] Source's own uncertainties appear under risks; total length within one page (≤ 400 words)
+
+*Last updated: 2026-07-05 — verify the house `exec-summary` schema version and any client memo template before use.*
+
+> **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
+
+---
+
+### Step 7: Build a Decisions & Actions Register from Meeting Minutes
+
+**Type:** Skill  
+**Region:** universal  
+**Skill ID:** `8689c67d-3022-42a7-9cd7-b61ae51fd446`
+
+Convert meeting minutes, notes or a transcript into a decisions-and-actions register — every decision with its mover and dissents, every action with owner, deadline and status, all anchored to the source
+
+
+**Full skill instructions — Build a Decisions & Actions Register from Meeting Minutes:**
+
+# Build a Decisions & Actions Register from Meeting Minutes
+
+## Skill: Convert minutes, notes or a transcript into a structured decisions-and-actions register
+
+**Region:** Global (jurisdiction-neutral)
+**Category:** Document Intelligence (governance records)
+**Does:** Takes meeting minutes, informal notes or a transcript and produces a **decisions & actions register** — every decision with its exact wording, who moved it, the outcome and any dissents; every action with an owner, deadline and status; and every open item carried forward — each row anchored to the source — so nothing agreed in the room dies in the document.
+**Standard:** house schema `minutes-register v1` (JSON + markdown rendering)
+
+> The register records **what the document says was agreed — nothing more**. A decision without a stated outcome is an open item, not a decision; an action without a named owner or date is recorded with `owner: unassigned` / `due: none stated` and flagged, never filled in. Verbatim wording is kept for decisions; the AI's own words appear only in the one-line gloss.
+
+---
+
+## When this applies
+
+- After any governance or working meeting: board, committee, project steering, ops reviews.
+- Consolidating a quarter of minutes into one live register of open actions.
+- Reconciling "what we think we agreed" against what the minutes actually record.
+
+---
+
+## Input data required
+
+| Group | Fields |
+|---|---|
+| Source | the minutes / notes / transcript text; meeting body, date; attendee list if shown |
+| Prior register (optional) | last meeting's open actions — enables carry-forward status updates |
+| Anchor scheme | agenda-item numbers, page numbers, or timestamp (transcripts); else `¶n` |
+
+If attendance is not recorded and an action's owner is only a first name shared by two attendees, **ask** — never pick one.
+
+---
+
+## Conversion procedure
+
+1. **Read the source** — identify body, date, attendees (present/apologies), and the anchor scheme.
+2. **Sweep for decisions** — resolutions, approvals, rejections, deferrals: capture the operative wording verbatim, the mover/sponsor if named, the outcome (see code table), and any recorded dissent or abstention by name.
+3. **Sweep for actions** — every commitment to do something: verb, owner, deadline, and the agenda item it arose under. Include actions embedded in narrative ("X agreed to circulate…"), not just bulleted ones.
+4. **Update carry-forwards** — if a prior register was supplied, match its open actions by content, and set status from what this meeting's source says (`done`, `in-progress`, `overdue`, `dropped` — with the anchor that says so). Unmentioned prior actions stay `open — not discussed`, flagged.
+5. **Collect open items** — questions raised but not resolved, decisions explicitly deferred (with their target meeting if stated).
+6. **Emit the output** — register JSON then the markdown rendering, decisions first, then actions sorted by due date; **validate** against the checklist.
+
+---
+
+## Source → register field map
+
+| From the source | → Field |
+|---|---|
+| Body, date, attendees | `meeting{}` |
+| Each resolution/approval | `decisions[]` → `{ id, wording (verbatim), gloss, mover, outcome, dissents[], ref }` |
+| Each commitment | `actions[]` → `{ id, action, owner, due, arisingFrom, status, ref }` |
+| Prior open actions | `actions[]` with `carriedForward: true` and updated `status` |
+| Unresolved questions / deferrals | `openItems[]` → `{ item, deferredTo, ref }` |
+
+---
+
+## Worked example (end-to-end)
+
+### Input — operations committee minutes (excerpt)
+
+```
+Ops Committee — Meridian Fixtures LLC — 2026-08-12
+Present: J. Alvarez (chair), R. Ostrowski, T. Nguyen, S. Patel. Apologies: M. Roy.
+
+Item 2 — AP remediation (IA-2025-14). R. Ostrowski reported vendor-master
+duties were segregated on 2026-07-30 (ahead of the 2025-12-15... [sic] the
+revised 2026-08-01 target). The committee APPROVED closure of finding 2.2.
+T. Nguyen dissented, noting no independent test yet. Ostrowski to commission
+an independent test of the new controls by 2026-09-30.
+
+Item 4 — Warehouse lease. Renewal terms not yet received from the landlord;
+decision deferred to the September meeting. Patel to chase the broker this week.
+```
+
+### After extraction + normalization (intermediate)
+
+```json
+{
+  "meeting": { "body": "Ops Committee — Meridian Fixtures LLC", "date": "2026-08-12",
+               "present": ["J. Alvarez (chair)", "R. Ostrowski", "T. Nguyen", "S. Patel"],
+               "apologies": ["M. Roy"] },
+  "decisions": [
+    { "id": "DEC-1", "wording": "APPROVED closure of finding 2.2",
+      "gloss": "IA-2025-14 vendor-master segregation finding closed.",
+      "mover": "R. Ostrowski", "outcome": "approved",
+      "dissents": ["T. Nguyen — no independent test yet"], "ref": "Item 2" }
+  ],
+  "actions": [
+    { "id": "ACT-1", "action": "Commission independent test of new vendor-master controls",
+      "owner": "R. Ostrowski", "due": "2026-09-30", "arisingFrom": "DEC-1",
+      "status": "open", "ref": "Item 2" },
+    { "id": "ACT-2", "action": "Chase broker for warehouse lease renewal terms",
+      "owner": "S. Patel", "due": "2026-08-19 (\"this week\" — inferred from meeting date, flagged)",
+      "arisingFrom": "Item 4", "status": "open", "ref": "Item 4" }
+  ],
+  "openItems": [
+    { "item": "Warehouse lease renewal decision", "deferredTo": "September meeting", "ref": "Item 4" }
+  ],
+  "flags": [
+    "Item 2 cites conflicting prior target dates (2025-12-15 vs revised 2026-08-01) — source kept verbatim, discrepancy noted.",
+    "ACT-2 due date inferred from 'this week'; confirm."
+  ]
+}
+```
+
+### Output — register (markdown rendering)
+
+```markdown
+# Decisions & Actions — Ops Committee · 2026-08-12
+Present: Alvarez (chair), Ostrowski, Nguyen, Patel · Apologies: Roy
+
+## Decisions
+| # | Decision (verbatim) | Mover | Outcome | Dissent | Ref |
+|---|---|---|---|---|---|
+| DEC-1 | "APPROVED closure of finding 2.2" — IA-2025-14 vendor-master finding closed | Ostrowski | approved | Nguyen (no independent test yet) | Item 2 |
+
+## Actions (by due date)
+| # | Action | Owner | Due | Status | Ref |
+|---|---|---|---|---|---|
+| ACT-2 | Chase broker for lease renewal terms | Patel | 2026-08-19 ⚠ inferred from "this week" | open | Item 4 |
+| ACT-1 | Commission independent test of vendor-master controls | Ostrowski | 2026-09-30 | open | Item 2 |
+
+## Open items
+- Warehouse lease renewal decision — deferred to September meeting. *(Item 4)*
+
+## Flags
+- Item 2 cites conflicting prior target dates (2025-12-15 vs 2026-08-01) — verify against IA-2025-14 register.
+- ACT-2 due date inferred — confirm with owner.
+```
+
+Normalisations shown: decision wording kept **verbatim** with the AI's gloss separate; `"this week"` converted to a date but **flagged as inferred**; the source's internal date conflict surfaced as a flag, not silently resolved.
+
+---
+
+## Document structure
+
+```
+minutes-register v1
+├── meeting     { body, date, present[], apologies[] }              — mandatory
+├── decisions[] { id, wording, gloss, mover, outcome, dissents[], ref } — mandatory (may be empty)
+├── actions[]   { id, action, owner, due, arisingFrom, status,
+│                 carriedForward?, ref }                            — mandatory (may be empty)
+├── openItems[] { item, deferredTo, ref }                           — mandatory (may be empty)
+└── flags[]     inferred values, conflicts, unassigned owners       — mandatory (may be empty)
+```
+
+---
+
+## Code tables
+
+### Decision outcome (`decisions[].outcome`)
+
+| Code | Meaning |
+|---|---|
+| `approved` / `rejected` | resolved as recorded |
+| `approved-with-conditions` | conditions listed in the gloss |
+| `deferred` | goes to `openItems` too, with target meeting |
+| `noted` | received without a resolution |
+
+### Action status (`actions[].status`)
+
+| Code | Meaning |
+|---|---|
+| `open` | agreed this meeting, not yet due-passed |
+| `in-progress` / `done` / `dropped` | as the source states for carry-forwards |
+| `overdue` | due date before meeting date and not reported done |
+| `open — not discussed` | prior action unmentioned this meeting — flagged |
+
+---
+
+## Register rules
+
+- **Verbatim decisions** — operative wording is quoted exactly; paraphrase lives only in `gloss`.
+- **No invented owners or dates** — `unassigned` / `none stated` + a flag beats a guess; inferred dates (e.g. "this week") are computed from the meeting date and always flagged.
+- **Dissents by name** — recorded abstentions and dissents are part of the decision row, never dropped.
+- **Carry-forward is content-matched** — prior actions matched by what they say, not by id; every prior open action gets a status this cycle, even if only `open — not discussed`.
+- Dates `YYYY-MM-DD`; ids `DEC-n` / `ACT-n` sequential within the meeting.
+
+---
+
+## Validation checklist
+
+- [ ] Meeting body, date and attendance captured; owner ambiguity resolved by asking, not picking
+- [ ] Every approval/rejection/deferral in the source appears as a decision with verbatim wording, outcome and any dissents; deferred items mirrored in open items
+- [ ] Every commitment — including narrative ones — appears as an action with owner, due date (or `none stated` + flag) and anchor
+- [ ] Prior open actions all carry a current status; inferred dates and source conflicts flagged, never silently normalised
+- [ ] Ids sequential; actions sorted by due date; every row anchored
+
+*Last updated: 2026-07-05 — where minutes are a statutory record, keep the register alongside, never in place of, the approved minutes.*
+
+> **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
+
+---
+
+### Step 8: Build a Plain-Language Rewrite Plan
+
+**Type:** Skill  
+**Region:** universal  
+**Skill ID:** `2147ae28-135b-42bb-8156-46bb15582bfb`
+
+Convert a document and its reader profile into a plain-language rewrite plan — jargon register with replacements, sentence and structure findings, readability metrics recomputed, and rewritten passages
+
+
+**Full skill instructions — Build a Plain-Language Rewrite Plan:**
+
+# Build a Plain-Language Rewrite Plan
+
+## Skill: Convert a document and its reader profile into a measured plain-language rewrite plan
+
+**Region:** Global (jurisdiction-neutral; cite your local plain-language standard — US Plain Writing Act guidance, EU Clear Writing, local equivalents)
+**Category:** Document Intelligence (plain language)
+**Does:** Takes a document plus the profile of its intended reader and produces a **rewrite plan** — readability metrics recomputed from the text, a jargon register with plain replacements, sentence- and structure-level findings each with location and rewritten text, and before/after metrics for every rewritten passage — so the owner can apply (or reject) each fix individually without meaning drift.
+**Standard:** house schema `plain-rewrite v1` · plain-language conventions (short sentences, active voice, defined terms, reader-first ordering)
+
+> Plain language changes the **words, never the substance**. Every rewrite must preserve meaning — amounts, dates, conditions, and legally operative terms survive verbatim or with an explicit gloss; where a term of art cannot be replaced (statutory wording, defined contract terms), the plan says so and glosses it instead. Metrics are **recomputed by counting**, not estimated. The plan proposes; the document owner decides.
+
+---
+
+## When this applies
+
+- Customer, employee or citizen communications drafted by specialists (legal, IT, finance) for non-specialists.
+- Notices with a mandated plain-language duty (consumer disclosures, privacy notices, public-sector documents).
+- The rewrite pass after the contextual-review skill's `plain-language` lens flags a draft.
+
+---
+
+## Input data required
+
+| Group | Fields |
+|---|---|
+| Document | full text; its purpose (what the reader must understand or do) |
+| Reader profile | who reads it, expected education/expertise, language proficiency notes |
+| Standard (optional) | the plain-language standard to apply and any target metric (e.g. average sentence ≤ 20 words) |
+| Protected text (optional) | passages that must stay verbatim (statutory wording, defined terms) |
+
+If the purpose is not stated, **ask** — "plainer" is only measurable against what the reader must do with the text.
+
+---
+
+## Conversion procedure
+
+1. **Read the source** — text plus reader profile; mark protected passages.
+2. **Measure the baseline** — by counting: total words, sentences, average and maximum sentence length, count of passive constructions, count of jargon/abbreviation tokens (first-use undefined), paragraph lengths. Show the counts, not just scores.
+3. **Build the jargon register** — every term the profiled reader cannot be assumed to know: term, where it appears, plain replacement **or** `keep + gloss` for terms of art.
+4. **Write findings** — one per defect (see finding-type table), each with location, the issue, and the **complete rewritten text** — never "simplify this".
+5. **Re-measure each rewrite** — word count and sentence lengths before/after per passage; confirm every amount, date, condition and obligation in the original survives in the rewrite (list them per passage as a meaning-check).
+6. **Emit the output** — metrics table, jargon register, findings with rewrites, and the meaning-check; **validate** against the checklist.
+
+---
+
+## Source → rewrite-plan field map
+
+| From the inputs | → Field |
+|---|---|
+| Reader profile + purpose | `context{}` |
+| Counted text statistics | `metrics.baseline{}` |
+| Each unknown-to-reader term | `jargon[]` → `{ term, refs[], action: replace/gloss, replacement }` |
+| Each defect | `findings[]` → `{ id, type, ref, issue, rewrite, metricsBefore, metricsAfter }` |
+| Operative content per rewritten passage | `findings[].meaningCheck[]` (amounts, dates, conditions preserved) |
+| Protected passages | `protected[]` (listed, untouched) |
+
+---
+
+## Worked example (end-to-end)
+
+### Input — benefits-enrolment notice (excerpt) + profile
+
+```
+Reader profile: all employees, mixed backgrounds, no HR/insurance knowledge;
+must act (enrol) by a deadline. Standard: average sentence ≤ 20 words.
+Protected text: plan name "GroupFlex Select".
+
+Source ¶4:
+"Pursuant to the eligibility provisions applicable to the GroupFlex Select
+plan, failure to effectuate enrolment via the HRIS self-service portal prior
+to November 15, 2026 will result in the forfeiture of the opportunity to
+obtain coverage until the subsequent open-enrolment period, absent a
+qualifying life event (QLE) as defined under applicable regulations."
+```
+
+### After extraction + normalization (intermediate)
+
+```json
+{
+  "context": { "reader": "all employees, no insurance background", "purpose": "enrol by deadline",
+               "target": "avg sentence ≤ 20 words" },
+  "metrics": { "baseline": { "passage": "¶4", "words": 55, "sentences": 1, "avgSentence": 55,
+               "passives": 0, "undefinedTerms": ["effectuate enrolment", "HRIS", "forfeiture", "QLE"] } },
+  "jargon": [
+    { "term": "HRIS self-service portal", "refs": ["¶4"], "action": "replace", "replacement": "the HR website" },
+    { "term": "qualifying life event (QLE)", "refs": ["¶4"], "action": "gloss",
+      "replacement": "a qualifying life event — a big change like marriage, a new child, or losing other coverage" },
+    { "term": "GroupFlex Select", "refs": ["¶4"], "action": "keep", "replacement": null }
+  ]
+}
+```
+
+### Output — rewrite plan (markdown rendering)
+
+```markdown
+# Plain-Language Rewrite Plan — Benefits Enrolment Notice
+**Reader:** all employees, no insurance background · **Purpose:** enrol by deadline
+**Baseline ¶4:** 1 sentence, 55 words (target avg ≤ 20) · 4 undefined terms
+
+## Jargon register
+| Term | Action | Plain version |
+|---|---|---|
+| HRIS self-service portal | replace | the HR website |
+| qualifying life event (QLE) | gloss | keep, add: "a big change like marriage, a new child, or losing other coverage" |
+| GroupFlex Select | keep (protected) | — |
+
+## Findings
+**F1 · sentence-length + jargon · ¶4.** One 55-word sentence hides the deadline
+and the consequence. Rewrite:
+
+> Enrol in GroupFlex Select on the HR website by **November 15, 2026**.
+> If you miss this date, you cannot get coverage until the next
+> open-enrolment period. The only exception is a qualifying life event —
+> a big change like marriage, a new child, or losing other coverage.
+
+Metrics: 55 → 47 words, 1 → 3 sentences, avg 55 → 15.7 words/sentence ✓
+Meaning check: deadline 2026-11-15 ✓ · consequence (no coverage until next
+open enrolment) ✓ · QLE exception ✓ · plan name verbatim ✓
+```
+
+Normalisations shown: metrics **counted** (55 words / 1 sentence → avg 55; rewrite 47/3 → 15.7); protected term untouched; the QLE term of art kept and glossed rather than replaced; every operative element ticked through the meaning check.
+
+---
+
+## Document structure
+
+```
+plain-rewrite v1
+├── context     { reader, purpose, standard/target }        — mandatory
+├── metrics     { baseline per passage or whole doc }       — mandatory, counted
+├── jargon[]    { term, refs, action, replacement }         — mandatory (may be empty)
+├── findings[]  { id, type, ref, issue, rewrite,
+│                 metricsBefore, metricsAfter, meaningCheck } — mandatory
+└── protected[] passages listed and untouched               — mandatory (may be empty)
+```
+
+---
+
+## Code tables
+
+### Finding type (`findings[].type`)
+
+| Code | Defect |
+|---|---|
+| `sentence-length` | sentence far above target; split |
+| `passive-voice` | actor hidden; state who does what |
+| `jargon` | term the profiled reader cannot know |
+| `nominalisation` | "effectuate enrolment" → "enrol" |
+| `buried-action` | what the reader must do isn't first |
+| `structure` | wall-of-text; needs headings/lists |
+
+### Jargon action (`jargon[].action`)
+
+| Code | Use when |
+|---|---|
+| `replace` | a plain equivalent carries the full meaning |
+| `gloss` | term of art must stay; add a plain explanation at first use |
+| `keep` | protected text or already-defined term |
+
+---
+
+## Rewrite rules
+
+- **Meaning is invariant** — every amount, date, condition, obligation and exception in the original appears in the rewrite; the per-passage meaning check lists each one. A rewrite that drops a condition is a defect, not a simplification.
+- **Metrics are counts** — words and sentences counted, averages computed and shown to one decimal; no estimated readability scores without the underlying counts.
+- **Action first** — what the reader must do, and by when, leads the rewritten passage.
+- **One finding, one complete rewrite** — ready to paste; the owner accepts or rejects per finding.
+- Protected passages and statutory wording are never rewritten — glossed alongside instead.
+
+---
+
+## Validation checklist
+
+- [ ] Reader profile and purpose confirmed (asked if missing); target metric stated
+- [ ] Baseline metrics counted and shown; every rewritten passage re-measured before/after
+- [ ] Jargon register covers every term the profiled reader can't know, each with replace/gloss/keep
+- [ ] Every finding contains complete rewritten text with its location; no "make clearer" instructions
+- [ ] Meaning check per rewrite: all amounts, dates, conditions, exceptions preserved; protected text untouched
+- [ ] Rewrites open with the reader's required action and deadline where one exists
+
+*Last updated: 2026-07-05 — verify the applicable plain-language standard (e.g. US Plain Writing Act guidance, EU Clear Writing) with the document owner.*
+
+> **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
+
+---
+
+### Step 9: Build a Regulatory-Change Impact Brief
+
+**Type:** Skill  
+**Region:** universal  
+**Skill ID:** `c46d6376-034d-40f1-bbe3-f573b211fcda`
+
+Convert a new rule, act or amendment (Federal Register, EUR-Lex, UK SI, or any gazette text) into an impact brief — applicability test, obligations table with effective and compliance dates, and an affected-policy map
+
+
+**Full skill instructions — Build a Regulatory-Change Impact Brief:**
+
+# Build a Regulatory-Change Impact Brief
+
+## Skill: Convert a new rule or amendment into an applicability-tested impact brief
+
+**Region:** Global (multi-jurisdiction — US Federal Register, EU EUR-Lex, UK SIs, or any official-gazette text)
+**Category:** Document Intelligence (regulatory change)
+**Does:** Takes the text of a new or amended rule (a US Federal Register document, an EU regulation/directive from EUR-Lex, a UK statutory instrument, or any jurisdiction's gazette text) plus the organisation's profile, and produces an **impact brief** — instrument identification, an applicability test answered against the profile, an obligations table with every effective/compliance/transition date, and a map of affected internal policies — so compliance knows *whether it applies, what it requires, and by when*.
+**Standard:** house schema `reg-impact v1` (JSON + markdown rendering)
+
+> The brief works from the **supplied rule text only** — the AI must not fill gaps from memory of the rule, and must pin every obligation and date to a pinpoint citation (§/article/recital). Applicability answers are `in-scope / out-of-scope / needs-facts`, each tied to a scope provision and a profile fact; where the profile lacks the fact, the brief asks rather than assumes. The output is triage for counsel/compliance — not legal advice.
+
+---
+
+## When this applies
+
+- Horizon scanning: a new rule lands and someone must decide in a day whether it matters.
+- Building the compliance plan once a rule is confirmed in scope (obligations → owners → dates).
+- The same procedure runs on any jurisdiction's instrument — only the identification step and citation grammar change (see code tables).
+
+---
+
+## Input data required
+
+| Group | Fields |
+|---|---|
+| Instrument | the rule text (or the operative excerpts) with its official identifiers; publication source and date |
+| Organisation profile | jurisdictions of operation; sector/activities; relevant size thresholds (employees, revenue, balance sheet); entity types; existing licences/registrations |
+| Policy inventory (optional) | list of internal policies/procedures with one-line scope each — enables the affected-policy map |
+
+If only a summary or press release is supplied, **stop and ask for the rule text** — a brief built on a summary inherits its omissions.
+
+---
+
+## Conversion procedure
+
+1. **Identify the instrument** — jurisdiction, type (see code table), official citation, issuing body, publication date and source. Record whether it is final/adopted or a proposal — a proposal's brief must say so in the header.
+2. **Extract the dates** — publication, entry into force, applicability/compliance date(s), transposition deadline (directives), transition/grandfathering windows. One row per date with its pinpoint citation; compute intervals (e.g. "180 days after publication") explicitly and show the arithmetic.
+3. **Extract the scope provisions** — who/what is covered, exclusions, thresholds. Decompose into individually answerable applicability questions.
+4. **Run the applicability test** — answer each question from the organisation profile: `in-scope`, `out-of-scope`, or `needs-facts` (state exactly which fact is missing). The overall verdict is the conjunction, stated conservatively.
+5. **Build the obligations table** — one row per distinct duty: what must be done, who inside the rule it binds, the trigger/deadline, the pinpoint citation, and (if a policy inventory was supplied) which internal policy it touches.
+6. **Emit the output** — header verdict first, then dates, applicability detail, obligations, affected-policy map, and open questions; **validate** against the checklist.
+
+---
+
+## Source → brief field map
+
+| From the inputs | → Field |
+|---|---|
+| Identifiers, body, publication | `instrument{}` (incl. `status: final/proposal`) |
+| Each date provision | `dates[]` → `{ event, date, basis, ref }` |
+| Each scope/exclusion/threshold provision | `applicability.questions[]` → `{ question, ref, answer, profileFact }` |
+| Conjunction of answers | `applicability.verdict` |
+| Each duty | `obligations[]` → `{ duty, boundParty, deadline, ref, policiesTouched[] }` |
+| Profile gaps | `openQuestions[]` |
+
+---
+
+## Worked example (end-to-end)
+
+### Input — organisation profile + a US Federal Register final rule (fictional, excerpted)
+
+```
+Profile: Harbor Peak Outfitters, Inc. — US online retailer; 640 employees;
+FY2025 revenue $92M; not a financial institution; operates a consumer
+loyalty program with stored payment credentials; existing policies:
+P-07 Incident Response, P-11 Vendor Management, P-14 Privacy Notice.
+
+Rule text (excerpts): "Consumer Data Incident Reporting Rule", Agency: FTC.
+90 FR 41220, published 2026-06-15. Final rule.
+  § 402.2 Scope. This part applies to any person that collects or maintains
+  covered consumer data of more than 250,000 US consumers annually, other
+  than financial institutions subject to [separate rule].
+  § 402.4(a) A covered person shall report a qualifying data incident to the
+  Commission within 72 hours of determination.
+  § 402.4(c) A covered person shall maintain a written incident-response
+  program reasonably designed to detect qualifying incidents.
+  § 402.6 Effective date. This part is effective 60 days after publication;
+  compliance with § 402.4(c) is required within 180 days after the
+  effective date.
+```
+
+### After extraction + normalization (intermediate)
+
+```json
+{
+  "instrument": { "jurisdiction": "US", "type": "federal-register-final-rule",
+                  "title": "Consumer Data Incident Reporting Rule", "citation": "90 FR 41220",
+                  "body": "FTC", "published": "2026-06-15", "status": "final" },
+  "dates": [
+    { "event": "publication", "date": "2026-06-15", "basis": "90 FR 41220", "ref": "header" },
+    { "event": "effective", "date": "2026-08-14", "basis": "60 days after publication: 2026-06-15 + 60d", "ref": "§402.6" },
+    { "event": "compliance — §402.4(c) IR program", "date": "2027-02-10", "basis": "180 days after effective: 2026-08-14 + 180d", "ref": "§402.6" }
+  ],
+  "applicability": {
+    "questions": [
+      { "question": "Collects/maintains covered data of > 250,000 US consumers annually?", "ref": "§402.2",
+        "answer": "needs-facts", "profileFact": "loyalty program exists; consumer count not in profile" },
+      { "question": "Financial institution (excluded)?", "ref": "§402.2", "answer": "in-scope (not excluded)",
+        "profileFact": "profile: not a financial institution" }
+    ],
+    "verdict": "likely in-scope — pending consumer-count confirmation"
+  },
+  "obligations": [
+    { "duty": "Report qualifying incidents to FTC within 72h of determination", "boundParty": "covered person",
+      "deadline": "from 2026-08-14 (effective date)", "ref": "§402.4(a)", "policiesTouched": ["P-07 Incident Response"] },
+    { "duty": "Maintain written incident-response program designed to detect qualifying incidents", "boundParty": "covered person",
+      "deadline": "by 2027-02-10", "ref": "§402.4(c)", "policiesTouched": ["P-07 Incident Response", "P-11 Vendor Management"] }
+  ],
+  "openQuestions": [
+    "Annual count of US consumers whose covered data is maintained — needed to settle §402.2 scope.",
+    "Definition of 'qualifying data incident' (§402.3, not supplied) — request full rule text."
+  ]
+}
+```
+
+### Output — impact brief (markdown rendering)
+
+```markdown
+# Regulatory Impact Brief — FTC Consumer Data Incident Reporting Rule (90 FR 41220)
+**Status: FINAL · Verdict: LIKELY IN-SCOPE** — pending one fact (consumer count).
+Published 2026-06-15 · Effective **2026-08-14** · IR-program compliance **2027-02-10**
+
+## Applicability
+| Scope question (ref) | Answer | Basis |
+|---|---|---|
+| > 250k US consumers' covered data annually? (§402.2) | **needs-facts** | loyalty program suggests yes; count unconfirmed |
+| Financial-institution exclusion? (§402.2) | not excluded | profile: not a financial institution |
+
+## Obligations
+| Duty | Deadline | Ref | Policies touched |
+|---|---|---|---|
+| Report qualifying incidents to FTC within 72h of determination | from 2026-08-14 | §402.4(a) | P-07 |
+| Written incident-response program detecting qualifying incidents | by 2027-02-10 | §402.4(c) | P-07, P-11 |
+
+## Open questions
+1. Annual US-consumer count — settles scope. 2. §402.3 definitions not supplied — obtain full text.
+
+*Dates recomputed: effective = 2026-06-15 + 60d = 2026-08-14; compliance = 2026-08-14 + 180d = 2027-02-10.*
+```
+
+Normalisations shown: relative dates **computed and shown** (+60d, +180d); the missing definitions section becomes an open question, not a from-memory gloss; the scope threshold the profile can't answer yields `needs-facts`, and the verdict stays conservative.
+
+---
+
+## Document structure
+
+```
+reg-impact v1
+├── instrument      { jurisdiction, type, title, citation, body,
+│                     published, status }                       — mandatory
+├── dates[]         { event, date, basis (arithmetic shown), ref } — mandatory
+├── applicability   { questions[], verdict }                    — mandatory
+├── obligations[]   { duty, boundParty, deadline, ref,
+│                     policiesTouched[] }                       — mandatory (may be empty if out-of-scope)
+├── policyMap       derived view: policy → obligations          — when inventory supplied
+└── openQuestions[]                                             — mandatory (may be empty)
+```
+
+---
+
+## Code tables
+
+### Instrument type by jurisdiction (`instrument.type`)
+
+| Jurisdiction | Types | Identifier / citation form |
+|---|---|---|
+| US | `federal-register-final-rule`, `federal-register-proposed-rule` (NPRM), `agency-guidance` | `NN FR NNNNN`; codified `NN CFR Part NNN` |
+| EU | `regulation` (directly applicable), `directive` (needs national transposition — record the deadline), `delegated/implementing-act` | CELEX / OJ reference, e.g. `Regulation (EU) 2026/NNN` |
+| UK | `statutory-instrument`, `act-commencement`, `regulator-rules` (e.g. handbook instrument) | `SI 2026/NNN` |
+| other | `gazette-instrument` | jurisdiction's official citation, recorded verbatim |
+
+### Date events (`dates[].event`)
+
+| Event | Notes |
+|---|---|
+| `publication` | gazette/OJ/FR date |
+| `entry-into-force` / `effective` | compute relative formulas; show arithmetic |
+| `applicability` | EU regulations often split force vs. application |
+| `transposition-deadline` | directives only — national law may add stricter/earlier duties |
+| `compliance` | per-obligation, may differ by provision |
+| `transition-ends` | grandfathering windows |
+
+### Applicability answer
+
+| Code | Meaning |
+|---|---|
+| `in-scope` | profile fact satisfies the provision — both cited |
+| `out-of-scope` | exclusion/threshold met — cited |
+| `needs-facts` | profile lacks the fact — named explicitly |
+
+---
+
+## Calculation rules
+
+- **Every relative date computed** ("60 days after publication") with the arithmetic shown; day-count conventions taken from the rule text, and flagged if the text is silent.
+- **Verdict is conservative** — one `needs-facts` on a conjunctive scope test caps the verdict at "likely"; the brief never declares out-of-scope on a missing fact.
+- **One duty per obligations row** — a provision imposing three duties yields three rows, each with its own deadline and citation.
+- Directives (EU): record both the transposition deadline and a note that national implementing law governs the final obligations.
+- Proposals: header must carry `status: PROPOSAL` and the comment deadline as a date row.
+
+---
+
+## Validation checklist
+
+- [ ] Full rule text (not a summary) supplied; instrument type, citation, body, status identified per the jurisdiction's form
+- [ ] All dates extracted, relative dates recomputed with arithmetic shown; transposition/transition rows present where the type requires
+- [ ] Scope decomposed into single-provision questions; every answer cites both the provision and the profile fact (or names the missing fact)
+- [ ] Verdict follows conservatively from the answers; no scope conclusion rests on facts the profile doesn't contain
+- [ ] Every obligation has one duty, a bound party, a deadline, a pinpoint citation, and policy mapping where an inventory was supplied
+- [ ] Nothing sourced from memory of the rule; gaps in supplied text logged as open questions; brief framed as triage for counsel/compliance
+
+*Last updated: 2026-07-05 — rule texts amend; confirm you hold the current consolidated text before relying on the brief.*
+
+> **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
+
+---
+
+### Step 10: Cross-filing reconciliation
+
+**Type:** Custom
+
+Reconcile shared figures and identifiers across every output produced above so the Healthcare Data Exchange filings agree with one another (e.g. invoice totals vs. the VAT return, gross pay vs. social-security bases, ledger vs. statutory accounts). Recompute every derived total — never trust a printed figure. Surface any discrepancy to the user before continuing.
+
+> **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
+
+---
+
+### Step 11: Validate & submit
+
+**Type:** Custom
+
+Run each output through its skill's own validation checklist. For each filing, state the submission channel and statutory deadline, list the pre-submission checks the user must perform in the official portal, and confirm with the user before they file.
+
+---
+
+*Generated by FinchContext Regional Agent Builder · Schema version 1*

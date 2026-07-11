@@ -1,0 +1,295 @@
+{
+  "category": "payments-banking",
+  "skills": [
+    {
+      "uuid": "ea6cb420-c8f3-49e6-a928-020e4f435b3a",
+      "name": "Build a Bacs Standard 18 Payment File",
+      "description": "Convert a payment run into a Bacs Standard 18 file — user header/contra/data records, Service User Number, transaction codes (99/17/01/0C/Z), amounts in pence, and the 3-day processing cycle",
+      "tags": [
+        "payments",
+        "bacs",
+        "standard-18",
+        "uk",
+        "bacstel-ip",
+        "direct-credit",
+        "fixed-width",
+        "build",
+        "convert"
+      ],
+      "region": "uk",
+      "file": "payments-banking/skills/build-bacs-standard18-file.md"
+    },
+    {
+      "uuid": "c5f90648-2707-4497-9664-97c70afe3854",
+      "name": "Build a BECS (ABA) Direct Entry File",
+      "description": "Convert a payment or direct-debit run into an Australian ABA (BECS/Direct Entry) file — 120-character Type 0/1/7 records, BSB and account addressing, transaction codes, amounts in cents, file totals, and a worked example",
+      "tags": [
+        "payments",
+        "becs",
+        "aba",
+        "direct-entry",
+        "bank-file",
+        "australia",
+        "convert"
+      ],
+      "region": "australia",
+      "file": "payments-banking/skills/build-becs-aba-file.md"
+    },
+    {
+      "uuid": "8f0cd9ff-4ba1-420b-9037-4669271695b2",
+      "name": "Build a CNAB 240 Payment / Collection File",
+      "description": "Convert a payment or boleto-collection batch into a FEBRABAN CNAB 240 file — 240-position header/batch/segment/trailer records, segments A/B/J/O/P/Q, amounts in centavos, trailer reconciliation, and a worked example",
+      "tags": [
+        "payments",
+        "cnab-240",
+        "febraban",
+        "bank-file",
+        "boleto",
+        "brazil",
+        "convert"
+      ],
+      "region": "brazil",
+      "file": "payments-banking/skills/build-cnab240-file.md"
+    },
+    {
+      "uuid": "b95b8309-c6d1-4c4a-9d38-7c2c3d62bb68",
+      "name": "Build a CPA-005 EFT Payment File",
+      "description": "Convert a payment batch into the Canadian CPA Standard 005 EFT file — logical records A/C/D/Z, transaction codes, institution/transit/account, amounts in cents, Julian due dates, and originator data",
+      "tags": [
+        "payments",
+        "cpa-005",
+        "eft",
+        "canada",
+        "payments-canada",
+        "fixed-width",
+        "build",
+        "convert"
+      ],
+      "region": "canada",
+      "file": "payments-banking/skills/build-cpa005-eft-file.md"
+    },
+    {
+      "uuid": "cd1d6109-9645-4b09-908a-eebef609ac02",
+      "name": "Build a Fedwire ISO 20022 Funds Transfer (pacs.008)",
+      "description": "Convert a wire instruction into a Fedwire pacs.008 customer credit transfer XML — USABA clearing members, UETR and remittance that sums to the settlement amount",
+      "tags": [
+        "fedwire",
+        "iso-20022",
+        "united-states",
+        "payments",
+        "pacs-008",
+        "wire-transfer",
+        "xml",
+        "build"
+      ],
+      "region": "us",
+      "file": "payments-banking/skills/build-fedwire-pacs008.md"
+    },
+    {
+      "uuid": "cb932688-2bdc-4407-82b3-ba3eb69b3cd9",
+      "name": "Build an ISO 20022 pain.001 Credit Transfer XML",
+      "description": "Convert a payment batch into a pain.001.001.09 customer credit transfer initiation XML — group header/payment info/transaction blocks, IBAN/BIC, SEPA vs cross-border usage, charge bearer, control-sum rules, and a worked SEPA example",
+      "tags": [
+        "pain.001",
+        "iso 20022",
+        "sepa",
+        "credit transfer",
+        "payments",
+        "global",
+        "xml",
+        "iban",
+        "bic",
+        "build",
+        "convert",
+        "bank file"
+      ],
+      "region": "universal",
+      "file": "payments-banking/skills/build-iso20022-pain001.md"
+    },
+    {
+      "uuid": "8460a7cd-ebd5-4232-b707-d4061d0df70e",
+      "name": "Build an NPCI NACH Debit File",
+      "description": "Convert a recurring-collection batch into an NPCI NACH (ACH Debit) fixed-width input file — header/detail/trailer records, UMRN mandates, destination IFSC, amounts in paise, control totals, and a worked example",
+      "tags": [
+        "payments",
+        "nach",
+        "npci",
+        "ach-debit",
+        "bank-file",
+        "india",
+        "convert"
+      ],
+      "region": "india",
+      "file": "payments-banking/skills/build-nach-mandate-file.md"
+    },
+    {
+      "uuid": "98972a22-d6f2-4681-9f71-599bf0e4ae04",
+      "name": "Build a NACHA ACH Payment File",
+      "description": "Convert a payment batch into a NACHA-formatted ACH file — 94-character fixed records (1/5/6/7/8/9), PPD/CCD/WEB SEC codes, routing-number check digit, batch/file control totals, and balanced vs unbalanced files",
+      "tags": [
+        "payments",
+        "nacha",
+        "ach",
+        "us",
+        "bank-file",
+        "ppd",
+        "ccd",
+        "fixed-width",
+        "build",
+        "convert"
+      ],
+      "region": "us",
+      "file": "payments-banking/skills/build-nacha-ach-file.md"
+    },
+    {
+      "uuid": "49d6e9b0-bc5c-4440-8a2f-976dce28cffd",
+      "name": "Build a Positive Pay Check-Issue File",
+      "description": "Convert a check run into the bank positive-pay issue file — issued/void/stop records with zero-padded numbers and recomputed control totals — plus bank-variant layout mapping",
+      "tags": [
+        "positive-pay",
+        "banking",
+        "united-states",
+        "treasury",
+        "check-fraud",
+        "csv",
+        "build"
+      ],
+      "region": "us",
+      "file": "payments-banking/skills/build-positive-pay-issue-file.md"
+    },
+    {
+      "uuid": "c8961fb7-948a-4b0c-8ab1-514ca3b2cdaf",
+      "name": "Build a SEPA Direct Debit pain.008 XML",
+      "description": "Convert collection instructions into a pain.008 SEPA direct debit XML — creditor identifier, mandate data, FRST/RCUR/OOFF/FNAL sequence types, pre-notification rules, and a worked example",
+      "tags": [
+        "pain.008",
+        "iso 20022",
+        "sepa",
+        "direct debit",
+        "mandate",
+        "payments",
+        "global",
+        "xml",
+        "build",
+        "convert",
+        "creditor identifier"
+      ],
+      "region": "universal",
+      "file": "payments-banking/skills/build-sepa-direct-debit-pain008.md"
+    },
+    {
+      "uuid": "0a8fb4c5-43d4-4689-afb3-3ab74aecc223",
+      "name": "Build a Swiss QR-Bill Payment Part",
+      "description": "Convert invoice data into the Swiss QR Code data record — QR-IBAN/QRR pairing, a recomputed recursive mod-10 reference check digit and the exact line-order payload",
+      "tags": [
+        "qr-bill",
+        "switzerland",
+        "payments",
+        "qr-iban",
+        "swiss-payment-standards",
+        "build"
+      ],
+      "region": "switzerland",
+      "file": "payments-banking/skills/build-swiss-qr-bill.md"
+    },
+    {
+      "uuid": "4944854b-acd6-437c-9446-a93c248119c2",
+      "name": "Parse a BAI2 Bank Balance/Transaction Report",
+      "description": "Convert a raw BAI2 cash-management file into a reconciled statement dataset — balances, decoded type codes and transaction detail — with every 49/98/99 control total recomputed",
+      "tags": [
+        "bai2",
+        "banking",
+        "united-states",
+        "treasury",
+        "cash-management",
+        "parse"
+      ],
+      "region": "us",
+      "file": "payments-banking/skills/parse-bai2-statement.md"
+    },
+    {
+      "uuid": "758456d8-c507-4377-ab8f-77c073608bed",
+      "name": "Parse a camt.052 Intraday Account Report",
+      "description": "Convert an ISO 20022 camt.052 intraday report into a cash-position dataset — sequence handling, OPBD/ITBD balance checks, booked vs pending entries matched to pain.001 payments",
+      "tags": [
+        "banking",
+        "camt.052",
+        "iso-20022",
+        "intraday",
+        "treasury",
+        "cash-position",
+        "parse"
+      ],
+      "region": "universal",
+      "file": "payments-banking/skills/parse-camt052-intraday.md"
+    },
+    {
+      "uuid": "564cfd4b-9d74-494f-9d2a-53a8cdff961e",
+      "name": "Parse a camt.053 Bank Statement into Reconciliation Data",
+      "description": "Parse an ISO 20022 camt.053 end-of-day statement into postable cash-application data — statement/entry/transaction-details hierarchy, bank-transaction-code domain/family/subfamily, references, balance types (OPBD/CLBD), and a worked example",
+      "tags": [
+        "camt.053",
+        "iso 20022",
+        "bank statement",
+        "reconciliation",
+        "cash application",
+        "banking",
+        "global",
+        "xml",
+        "parse",
+        "convert"
+      ],
+      "region": "universal",
+      "file": "payments-banking/skills/parse-camt053-statement.md"
+    },
+    {
+      "uuid": "97a2a788-da21-4f00-89dd-ca01943f51de",
+      "name": "Parse a camt.054 Debit/Credit Notification",
+      "description": "Convert an ISO 20022 camt.054 into structured notification data — each debit/credit entry with amounts, dates, references and remittance — to break a batch booking into its transactions",
+      "tags": [
+        "camt.054",
+        "iso20022",
+        "global",
+        "notification",
+        "reconciliation",
+        "parse"
+      ],
+      "region": "universal",
+      "file": "payments-banking/skills/parse-camt054-notification.md"
+    },
+    {
+      "uuid": "8f5fd069-d1c3-4df8-8eba-5776deffb1f7",
+      "name": "Parse an MT940 Statement into Reconciliation Data",
+      "description": "Parse a SWIFT MT940 customer statement into structured reconciliation data — :20:/:25:/:28C:/:60F:/:61:/:86: tags, transaction-type codes, balance continuity checks, and a worked example",
+      "tags": [
+        "mt940",
+        "swift",
+        "bank statement",
+        "reconciliation",
+        "cash application",
+        "banking",
+        "global",
+        "parse",
+        "convert",
+        "treasury"
+      ],
+      "region": "universal",
+      "file": "payments-banking/skills/parse-mt940-statement.md"
+    },
+    {
+      "uuid": "2899c26a-8964-443b-9a71-b525dd399230",
+      "name": "Parse a pain.002 Payment Status Report",
+      "description": "Convert an ISO 20022 pain.002 into structured payment-status data — group/payment/transaction status and ISO reason codes — to match accepted vs rejected items against the original pain.001/pain.008",
+      "tags": [
+        "pain.002",
+        "iso20022",
+        "global",
+        "payment-status",
+        "reconciliation",
+        "parse"
+      ],
+      "region": "universal",
+      "file": "payments-banking/skills/parse-pain002-status.md"
+    }
+  ]
+}

@@ -38,7 +38,7 @@
       "name": "KDV beyannamesi (KDV1) hazırla ve e-Beyanname ile gönder",
       "skillId": "05cc5e06-149b-4b7d-be68-6b63a4f85b4e",
       "region": "turkey",
-      "skillFile": "vat/skills/build-kdv-beyannamesi.md",
+      "skillFile": "indirect-tax-trade/skills/build-kdv-beyannamesi.md",
       "description": "Convert a period's sales and purchase data into the Turkish KDV1 VAT return prepared in the Beyanname Düzenleme Programı (BDP) and filed via e-Beyanname — matrah per rate (20%/10%/1%) with hesaplanan KDV, indirilecek KDV plus önceki dönemden devreden KDV, istisna/ihracat/tevkifat sections, and the ödenecek KDV versus sonraki döneme devreden KDV settlement with a worked example."
     },
     {

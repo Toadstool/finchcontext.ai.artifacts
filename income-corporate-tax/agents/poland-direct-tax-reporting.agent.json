@@ -1,0 +1,75 @@
+{
+  "schemaVersion": 1,
+  "generatedBy": "FinchContext Regional Agent Builder",
+  "uuid": "d7f04b60-dcc3-5798-a2c0-12d6d5a515a1",
+  "region": "poland",
+  "process": "direct-tax-reporting",
+  "name": "Poland Corporate Tax & Statutory Reporting Agent",
+  "description": "Complex, multi-step Corporate Tax & Statutory Reporting process for Poland: the annual close — corporate/income-tax returns and withholding, plus statutory financial statements, disclosures and statistics filings. Orchestrates 5 skills end to end with intake, cross-filing reconciliation and submission gates.",
+  "skillStepCount": 5,
+  "steps": [
+    {
+      "order": 1,
+      "type": "custom",
+      "title": "Intake & scope",
+      "instruction": "Collect the source data for the Poland Corporate Tax & Statutory Reporting cycle (PDFs, CSVs, ledger/payroll exports, JSON). Confirm the legal entity, identifiers (tax / registration numbers) and the period in scope, then confirm which of these outputs are required this cycle: Budowa pliku XML IFT-2R (podatek u źródła od zagranicznych osób prawnych); Budowa rocznych informacji płatnika PIT (PIT-11 / PIT-4R / PIT-8AR / IFT-1R XML); Budowa miesięcznego sprawozdania GUS DG-1; Budowa rocznego sprawozdania GUS Z-06 (zatrudnienie i wynagrodzenia); Budowa ustrukturyzowanego sprawozdania finansowego (e-Sprawozdanie Finansowe / JPK_SF)."
+    },
+    {
+      "order": 2,
+      "type": "skill",
+      "name": "Budowa pliku XML IFT-2R (podatek u źródła od zagranicznych osób prawnych)",
+      "skillId": "c4b7087d-b96b-4de3-be63-685a2f93c318",
+      "region": "poland",
+      "skillFile": "income-corporate-tax/skills/build-ift-2r-xml.md",
+      "description": "Przekształć wypłaty na rzecz zagranicznych osób prawnych (odsetki, należności licencyjne, dywidendy, usługi niematerialne) oraz pobrany podatek u źródła w roczną informację IFT-2R w formacie XML składaną przez płatnika do KAS przez e-Deklaracje — jedna informacja na odbiorcę, państwo rezydencji i zagraniczny identyfikator, stawka ustawowa lub umowna i zwolnienia (certyfikat rezydencji), zaokrąglenie do pełnych złotych i uzgodnienie z CIT-10Z; wariant IFT-2R(12) od 2026"
+    },
+    {
+      "order": 3,
+      "type": "skill",
+      "name": "Budowa rocznych informacji płatnika PIT (PIT-11 / PIT-4R / PIT-8AR / IFT-1R XML)",
+      "skillId": "3dacbfeb-e9d3-49eb-a020-bcc4434bbf09",
+      "region": "poland",
+      "skillFile": "income-corporate-tax/skills/build-pit-11-pit-4r-xml.md",
+      "description": "Przekształć roczne dane płacowo-zaliczkowe w informacje płatnika w formacie XML — PIT-11 (przychody i zaliczki per podatnik), PIT-4R (roczne zestawienie zaliczek wg skali), PIT-8AR (zryczałtowany podatek) i IFT-1R (przychody nierezydentów) — składane do KAS przez e-Deklaracje; jedna PIT-11 na podatnika z podziałem na źródła i koszty, uzgodnienie PIT-11 z PIT-4R, zaokrąglenie do pełnych złotych oraz terminy (31 stycznia / koniec lutego)"
+    },
+    {
+      "order": 4,
+      "type": "skill",
+      "name": "Budowa miesięcznego sprawozdania GUS DG-1",
+      "skillId": "ff29eade-ed57-4ecf-a4ba-140718c9f9e7",
+      "region": "poland",
+      "skillFile": "reporting-audit/skills/build-gus-dg1-report.md",
+      "description": "Przekształć miesięczne dane operacyjne — przychody/obrót, produkcję sprzedaną, zatrudnienie i wynagrodzenia, nowe zamówienia, inwestycje i wybrane ceny — w sprawozdanie DG-1 (meldunek o działalności gospodarczej) składane elektronicznie przez Portal Sprawozdawczy GUS; działalność klasyfikowana wg PKD 2025, kwoty w tysiącach złotych, routing działów zależny od PKD, jawne zera dla pozycji zerowych oraz spójność międzymiesięczna i z rocznymi sprawozdaniami (SP, F-01)"
+    },
+    {
+      "order": 5,
+      "type": "skill",
+      "name": "Budowa rocznego sprawozdania GUS Z-06 (zatrudnienie i wynagrodzenia)",
+      "skillId": "b0725b8d-c8aa-4b76-87fb-2e75341387fc",
+      "region": "poland",
+      "skillFile": "reporting-audit/skills/build-gus-z06-report.md",
+      "description": "Przekształć roczne dane o pracy — pracujących i przeciętne zatrudnienie, czas pracy, wynagrodzenia brutto wg składników oraz osoby wg kategorii — w sprawozdanie Z-06 (o pracujących, wynagrodzeniach i czasie pracy) składane elektronicznie przez Portal Sprawozdawczy GUS; rozróżnienie pracujących i przeciętnego zatrudnienia (przeliczenie na etaty), przeciętne zatrudnienie liczone metodą GUS, składniki wynagrodzeń, godziny przepracowane i nieprzepracowane, kwoty w tysiącach złotych oraz uzgodnienie z DG-1 i listą płac"
+    },
+    {
+      "order": 6,
+      "type": "skill",
+      "name": "Budowa ustrukturyzowanego sprawozdania finansowego (e-Sprawozdanie Finansowe / JPK_SF)",
+      "skillId": "f7e3d6a1-44b9-4f0e-8c2a-9b1d5e0c3a72",
+      "region": "poland",
+      "skillFile": "reporting-audit/skills/build-jpk-sf-xml.md",
+      "description": "Przekształć roczne dane księgowe w ustrukturyzowane e-Sprawozdanie Finansowe w formacie XML zgodne ze strukturami logicznymi Ministerstwa Finansów — dobór wariantu wg typu jednostki (inna/mała/mikro), Wprowadzenie, Bilans (Aktywa = Pasywa), Rachunek zysków i strat, Zestawienie zmian w kapitale, Rachunek przepływów, Dodatkowe informacje, dane porównawcze, podpis elektroniczny i wysyłka do KRS (RDF) lub Szefa KAS, z przykładem"
+    },
+    {
+      "order": 7,
+      "type": "custom",
+      "title": "Cross-filing reconciliation",
+      "instruction": "Reconcile shared figures and identifiers across every output produced above so the Corporate Tax & Statutory Reporting filings agree with one another (e.g. invoice totals vs. the VAT return, gross pay vs. social-security bases, ledger vs. statutory accounts). Recompute every derived total — never trust a printed figure. Surface any discrepancy to the user before continuing."
+    },
+    {
+      "order": 8,
+      "type": "custom",
+      "title": "Validate & submit",
+      "instruction": "Run each output through its skill's own validation checklist. For each filing, state the submission channel and statutory deadline, list the pre-submission checks the user must perform in the official portal, and confirm with the user before they file."
+    }
+  ]
+}

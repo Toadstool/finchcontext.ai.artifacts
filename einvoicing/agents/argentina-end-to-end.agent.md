@@ -15,7 +15,7 @@ Complex, multi-step End-to-End Compliance process for Argentina: the whole-of-en
 
 **Type:** Custom
 
-Collect the source data for the Argentina End-to-End Compliance cycle (PDFs, CSVs, ledger/payroll exports, JSON). Confirm the legal entity, identifiers (tax / registration numbers) and the period in scope, then confirm which of these outputs are required this cycle: Build Factura Electrónica with CAE (ARCA WSFEv1); Build Libro de Sueldos Digital (LSD) Import File; Build F.931 / SICOSS Social Security Declaration; Build SIRE Retenciones/Percepciones File; Build Libro IVA Digital Import Files.
+Collect the source data for the Argentina End-to-End Compliance cycle (PDFs, CSVs, ledger/payroll exports, JSON). Confirm the legal entity, identifiers (tax / registration numbers) and the period in scope, then confirm which of these outputs are required this cycle: Build Factura Electrónica with CAE (ARCA WSFEv1); Build SIRE Retenciones/Percepciones File; Build Libro IVA Digital Import Files; Build F.931 / SICOSS Social Security Declaration; Build Libro de Sueldos Digital (LSD) Import File.
 
 > **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
 
@@ -36,7 +36,52 @@ Convert a sale into the factura electrónica via the ARCA (ex-AFIP) web service 
 
 ---
 
-### Step 3: Build Libro de Sueldos Digital (LSD) Import File
+### Step 3: Build SIRE Retenciones/Percepciones File
+
+**Type:** Skill  
+**Region:** argentina  
+**Skill ID:** `b51e6612-8192-477e-9066-59dcc012f002`
+
+Convert withholding data into the SIRE (Sistema Integral de Retenciones Electrónicas) file for ARCA — retenciones and percepciones of IVA and Ganancias and the resulting certificados
+
+
+[View skill details →](/ai-artifacts/income-corporate-tax/skills/build-sire-retenciones.html)
+
+> **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
+
+---
+
+### Step 4: Build Libro IVA Digital Import Files
+
+**Type:** Skill  
+**Region:** argentina  
+**Skill ID:** `57b97b74-9928-4f13-82a8-e98750179539`
+
+Convert sales and purchase ledgers into the Libro IVA Digital import files for the ARCA portal — comprobantes emitidos and recibidos with alícuotas de IVA — the digital VAT books that replace the manual libros
+
+
+[View skill details →](/ai-artifacts/indirect-tax-trade/skills/build-libro-iva-digital.html)
+
+> **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
+
+---
+
+### Step 5: Build F.931 / SICOSS Social Security Declaration
+
+**Type:** Skill  
+**Region:** argentina  
+**Skill ID:** `335260ff-88d9-479b-ad1e-7d616449e03f`
+
+Convert payroll into the F.931 / SICOSS declaración jurada de aportes y contribuciones de seguridad social via the SICOSS / Declaración en Línea — aportes (jubilación, obra social) and contribuciones patronales
+
+
+[View skill details →](/ai-artifacts/payroll/skills/build-f931-sicoss.html)
+
+> **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
+
+---
+
+### Step 6: Build Libro de Sueldos Digital (LSD) Import File
 
 **Type:** Skill  
 **Region:** argentina  
@@ -46,51 +91,6 @@ Convert payroll into the Libro de Sueldos Digital import file submitted to ARCA 
 
 
 [View skill details →](/ai-artifacts/payroll/skills/build-libro-sueldos-digital.html)
-
-> **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
-
----
-
-### Step 4: Build F.931 / SICOSS Social Security Declaration
-
-**Type:** Skill  
-**Region:** argentina  
-**Skill ID:** `335260ff-88d9-479b-ad1e-7d616449e03f`
-
-Convert payroll into the F.931 / SICOSS declaración jurada de aportes y contribuciones de seguridad social via the SICOSS / Declaración en Línea — aportes (jubilación, obra social) and contribuciones patronales
-
-
-[View skill details →](/ai-artifacts/social-security/skills/build-f931-sicoss.html)
-
-> **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
-
----
-
-### Step 5: Build SIRE Retenciones/Percepciones File
-
-**Type:** Skill  
-**Region:** argentina  
-**Skill ID:** `b51e6612-8192-477e-9066-59dcc012f002`
-
-Convert withholding data into the SIRE (Sistema Integral de Retenciones Electrónicas) file for ARCA — retenciones and percepciones of IVA and Ganancias and the resulting certificados
-
-
-[View skill details →](/ai-artifacts/tax/skills/build-sire-retenciones.html)
-
-> **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
-
----
-
-### Step 6: Build Libro IVA Digital Import Files
-
-**Type:** Skill  
-**Region:** argentina  
-**Skill ID:** `57b97b74-9928-4f13-82a8-e98750179539`
-
-Convert sales and purchase ledgers into the Libro IVA Digital import files for the ARCA portal — comprobantes emitidos and recibidos with alícuotas de IVA — the digital VAT books that replace the manual libros
-
-
-[View skill details →](/ai-artifacts/vat/skills/build-libro-iva-digital.html)
 
 > **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
 

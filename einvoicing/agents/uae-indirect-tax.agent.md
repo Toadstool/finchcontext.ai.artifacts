@@ -60,7 +60,7 @@ Collect the source data for the United Arab Emirates Indirect Tax & E-Invoicing 
 حوّل بيانات ضريبة القيمة المضافة على المبيعات والمشتريات إلى إقرار VAT 201 عبر بوابة الهيئة الاتحادية للضرائب (إمارات تاكس) — التوريدات الخاضعة للنسبة الأساسية 5% موزّعة حسب الإمارة، والتوريدات صفرية النسبة والمعفاة، والاحتساب العكسي والواردات (المعبّأة تلقائياً من الجمارك)، وضريبة المدخلات القابلة للاسترداد مع التوزيع النسبي، وصافي الضريبة المستحقة أو القابلة للاسترداد، مع مثال
 
 
-[View skill details →](/ai-artifacts/vat/skills/file-vat-return-emaratax.html)
+[View skill details →](/ai-artifacts/indirect-tax-trade/skills/file-vat-return-emaratax.html)
 
 > **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
 

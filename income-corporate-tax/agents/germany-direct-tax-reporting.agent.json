@@ -1,0 +1,66 @@
+{
+  "schemaVersion": 1,
+  "generatedBy": "FinchContext Regional Agent Builder",
+  "uuid": "1c91eb62-dfef-5b24-8f1d-4f3f11d7c42a",
+  "region": "germany",
+  "process": "direct-tax-reporting",
+  "name": "Germany Corporate Tax & Statutory Reporting Agent",
+  "description": "Complex, multi-step Corporate Tax & Statutory Reporting process for Germany: the annual close — corporate/income-tax returns and withholding, plus statutory financial statements, disclosures and statistics filings. Orchestrates 4 skills end to end with intake, cross-filing reconciliation and submission gates.",
+  "skillStepCount": 4,
+  "steps": [
+    {
+      "order": 1,
+      "type": "custom",
+      "title": "Intake & scope",
+      "instruction": "Collect the source data for the Germany Corporate Tax & Statutory Reporting cycle (PDFs, CSVs, ledger/payroll exports, JSON). Confirm the legal entity, identifiers (tax / registration numbers) and the period in scope, then confirm which of these outputs are required this cycle: Steueroptimierungsplan erstellen (JSON); Gewerbesteuererklärung als ELSTER-XML erzeugen; Offenlegung im Bundesanzeiger erzeugen (XBRL); E-Bilanz (XBRL) nach § 5b EStG erzeugen."
+    },
+    {
+      "order": 2,
+      "type": "skill",
+      "name": "Steueroptimierungsplan erstellen (JSON)",
+      "skillId": "5f5bc7be-af63-4e63-a506-9d9157638be3",
+      "region": "germany",
+      "skillFile": "income-corporate-tax/skills/build-germany-tax-optimization-plan.md",
+      "description": "Wandelt das Einkommens- und Vermögensprofil eines Steuerpflichtigen in einen priorisierten Steueroptimierungsplan (JSON) um — legale Hebel (Rürup, bAV, Spekulationsfrist, §35a) mit EStG-Fundstelle, geschätzter Ersparnis und Frist."
+    },
+    {
+      "order": 3,
+      "type": "skill",
+      "name": "Gewerbesteuererklärung als ELSTER-XML erzeugen",
+      "skillId": "6983e98b-eb43-4b81-a86f-a70d4405dca0",
+      "region": "germany",
+      "skillFile": "income-corporate-tax/skills/build-gewerbesteuer-xml.md",
+      "description": "Convert trade-income data into the German Gewerbesteuererklärung — §8 add-backs, §9 reductions, the 3.5% Messbetrag and trade tax at the municipal Hebesatz — for ELSTER"
+    },
+    {
+      "order": 4,
+      "type": "skill",
+      "name": "Offenlegung im Bundesanzeiger erzeugen (XBRL)",
+      "skillId": "53d3cf30-f5ef-4af1-ab88-71bbbaaab224",
+      "region": "germany",
+      "skillFile": "reporting-audit/skills/generate-bundesanzeiger-offenlegung-xbrl.md",
+      "description": "Konvertieren Sie den Jahresabschluss eines Unternehmens in die Offenlegung als XBRL/XML nach der Taxonomie des Digitalen Finanzberichts (DiFin) — Bilanz, Gewinn- und Verlustrechnung und Anhang, Stammdaten und Geschäftsjahr, größenabhängige Erleichterungen — eingereicht zur Veröffentlichung über die Unternehmensregister-/Bundesanzeiger-Meldung (company-data filing seit 2022), mit durchgearbeitetem Beispiel"
+    },
+    {
+      "order": 5,
+      "type": "skill",
+      "name": "E-Bilanz (XBRL) nach § 5b EStG erzeugen",
+      "skillId": "315eb26e-768f-4eff-8715-1c5c450f2af0",
+      "region": "germany",
+      "skillFile": "reporting-audit/skills/generate-e-bilanz-xbrl.md",
+      "description": "Wandeln Sie die steuerliche Bilanz und Gewinn- und Verlustrechnung in eine E-Bilanz im XBRL-Format nach der HGB-Kerntaxonomie um, übermittelt per ELSTER/ERiC — GCD-Stammdaten, Bilanz (Aktiva/Passiva), GuV, Überleitungsrechnung (bei Handelsbilanz), Befüllung aller Mussfelder (leere als NIL), geforderte Granularität und Davon-Positionen, Bilanzsumme-Abgleich und ERiC-Validierung, mit Beispiel"
+    },
+    {
+      "order": 6,
+      "type": "custom",
+      "title": "Cross-filing reconciliation",
+      "instruction": "Reconcile shared figures and identifiers across every output produced above so the Corporate Tax & Statutory Reporting filings agree with one another (e.g. invoice totals vs. the VAT return, gross pay vs. social-security bases, ledger vs. statutory accounts). Recompute every derived total — never trust a printed figure. Surface any discrepancy to the user before continuing."
+    },
+    {
+      "order": 7,
+      "type": "custom",
+      "title": "Validate & submit",
+      "instruction": "Run each output through its skill's own validation checklist. For each filing, state the submission channel and statutory deadline, list the pre-submission checks the user must perform in the official portal, and confirm with the user before they file."
+    }
+  ]
+}

@@ -15,7 +15,7 @@ Complex, multi-step Indirect Tax & E-Invoicing process for Czech Republic: the r
 
 **Type:** Custom
 
-Collect the source data for the Czech Republic Indirect Tax & E-Invoicing cycle (PDFs, CSVs, ledger/payroll exports, JSON). Confirm the legal entity, identifiers (tax / registration numbers) and the period in scope, then confirm which of these outputs are required this cycle: Vygenerovat fakturu ISDOC ve formátu XML; Vytvoření výkazu Intrastat (XML); Vytvoření přiznání k DPH (DPHDP3) ve formátu XML; Vytvoření kontrolního hlášení (DPHKH1) ve formátu XML; Vytvořit souhrnné hlášení (Souhrnné hlášení XML).
+Collect the source data for the Czech Republic Indirect Tax & E-Invoicing cycle (PDFs, CSVs, ledger/payroll exports, JSON). Confirm the legal entity, identifiers (tax / registration numbers) and the period in scope, then confirm which of these outputs are required this cycle: Vygenerovat fakturu ISDOC ve formátu XML; Vytvoření přiznání k DPH (DPHDP3) ve formátu XML; Vytvoření kontrolního hlášení (DPHKH1) ve formátu XML; Vytvoření výkazu Intrastat (XML); Vytvořit souhrnné hlášení (Souhrnné hlášení XML).
 
 > **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
 
@@ -36,22 +36,7 @@ Převeďte běžná fakturační data na platnou českou XML fakturu ISDOC 6.0.1
 
 ---
 
-### Step 3: Vytvoření výkazu Intrastat (XML)
-
-**Type:** Skill  
-**Region:** czech  
-**Skill ID:** `2587c8a7-6dc1-4e09-8b50-fbc33914da5f`
-
-Převeďte vnitrounijní pohyby zboží na český výkaz pro Intrastat ve formátu XML pro InstatOnline / InstatDesk Celní správy (statistiku zpracovává ČSÚ) — samostatné výkazy pro přijetí a odeslání, kódy KN (CN8), partnerský stát a země původu, kód transakce, čistá hmotnost a doplňková měrná jednotka, fakturovaná a statistická hodnota v Kč, prahy a zjednodušení, s příkladem (lhůta 12. pracovní den)
-
-
-[View skill details →](/ai-artifacts/intrastat/skills/build-intrastat-cz-xml.html)
-
-> **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
-
----
-
-### Step 4: Vytvoření přiznání k DPH (DPHDP3) ve formátu XML
+### Step 3: Vytvoření přiznání k DPH (DPHDP3) ve formátu XML
 
 **Type:** Skill  
 **Region:** czech  
@@ -60,13 +45,13 @@ Převeďte vnitrounijní pohyby zboží na český výkaz pro Intrastat ve form�
 Převeďte evidenci DPH na české přiznání k DPH (DPHDP3) ve formátu XML pro EPO / MOJE daně — řádky pro tuzemská plnění v základní a snížené sazbě, pořízení z EU a reverse charge, nárok na odpočet (plný/poměrný/krácený koeficientem), výpočet daňové povinnosti (ř.64) nebo nadměrného odpočtu (ř.65), zosúladenie s kontrolním a souhrnným hlášením, s příkladem (schéma dphdp3_epo2.xsd)
 
 
-[View skill details →](/ai-artifacts/vat/skills/build-dphdp3-xml.html)
+[View skill details →](/ai-artifacts/indirect-tax-trade/skills/build-dphdp3-xml.html)
 
 > **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
 
 ---
 
-### Step 5: Vytvoření kontrolního hlášení (DPHKH1) ve formátu XML
+### Step 4: Vytvoření kontrolního hlášení (DPHKH1) ve formátu XML
 
 **Type:** Skill  
 **Region:** czech  
@@ -75,7 +60,22 @@ Převeďte evidenci DPH na české přiznání k DPH (DPHDP3) ve formátu XML pr
 Převeďte transakční evidenci DPH na české kontrolní hlášení (DPHKH1) ve formátu XML pro EPO / MOJE daně — oddíly A.1–A.5 a B.1–B.3 podle prahu 10 000 Kč, identifikace odběratele/dodavatele (DIČ), evidenční číslo daňového dokladu, DUZP, základ a daň podle sazby, kontrolní součty oddílu C a zosúladenie s přiznáním DPHDP3, s příkladem (schéma dphkh1_epo2.xsd)
 
 
-[View skill details →](/ai-artifacts/vat/skills/build-dphkh1-xml.html)
+[View skill details →](/ai-artifacts/indirect-tax-trade/skills/build-dphkh1-xml.html)
+
+> **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
+
+---
+
+### Step 5: Vytvoření výkazu Intrastat (XML)
+
+**Type:** Skill  
+**Region:** czech  
+**Skill ID:** `2587c8a7-6dc1-4e09-8b50-fbc33914da5f`
+
+Převeďte vnitrounijní pohyby zboží na český výkaz pro Intrastat ve formátu XML pro InstatOnline / InstatDesk Celní správy (statistiku zpracovává ČSÚ) — samostatné výkazy pro přijetí a odeslání, kódy KN (CN8), partnerský stát a země původu, kód transakce, čistá hmotnost a doplňková měrná jednotka, fakturovaná a statistická hodnota v Kč, prahy a zjednodušení, s příkladem (lhůta 12. pracovní den)
+
+
+[View skill details →](/ai-artifacts/indirect-tax-trade/skills/build-intrastat-cz-xml.html)
 
 > **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
 
@@ -90,7 +90,7 @@ Převeďte transakční evidenci DPH na české kontrolní hlášení (DPHKH1) v
 Převeďte záznamy o plněních v rámci EU na XML souhrnného hlášení (EC Sales List) pro elektronické podání přes EPO / MOJE daně Finanční správy — identifikace plátce a DIČ, řádky podle pořizovatele s kódem plnění, DIČ odběratele v jiném členském státě, počet plnění a úhrn hodnot, kontrola na přiznání k DPH, a vyřešený příklad
 
 
-[View skill details →](/ai-artifacts/vat/skills/build-souhrnne-hlaseni-xml.html)
+[View skill details →](/ai-artifacts/indirect-tax-trade/skills/build-souhrnne-hlaseni-xml.html)
 
 > **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
 

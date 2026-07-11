@@ -1,0 +1,75 @@
+{
+  "schemaVersion": 1,
+  "generatedBy": "FinchContext Regional Agent Builder",
+  "uuid": "3ea35d95-6356-5bd2-9f40-c4ea0d476ac9",
+  "region": "israel",
+  "process": "end-to-end",
+  "name": "Israel End-to-End Compliance Agent",
+  "description": "Complex, multi-step End-to-End Compliance process for Israel: the whole-of-entity compliance calendar — every mandated filing the market requires, run as one coordinated, cross-checked process. Orchestrates 5 skills end to end with intake, cross-filing reconciliation and submission gates.",
+  "skillStepCount": 5,
+  "steps": [
+    {
+      "order": 1,
+      "type": "custom",
+      "title": "Intake & scope",
+      "instruction": "Collect the source data for the Israel End-to-End Compliance cycle (PDFs, CSVs, ledger/payroll exports, JSON). Confirm the legal entity, identifiers (tax / registration numbers) and the period in scope, then confirm which of these outputs are required this cycle: Build an Israel Personal Tax-Optimization Plan (JSON); Build the Israeli VAT Return & PCN874 File; Build the Israeli Employer Payroll Report (Form 102); Build the Form 126 Payroll Reconciliation; Build the Uniform Format File (BKMVDATA)."
+    },
+    {
+      "order": 2,
+      "type": "skill",
+      "name": "Build an Israel Personal Tax-Optimization Plan (JSON)",
+      "skillId": "de31ed94-25da-4478-b7c7-a436d7eff5f9",
+      "region": "israel",
+      "skillFile": "income-corporate-tax/skills/build-israel-tax-optimization-plan.md",
+      "description": "Convert a Israel taxpayer's income and asset profile into a prioritized tax-optimization plan (JSON) — legal levers with their statutory basis, estimated saving, eligibility and deadline."
+    },
+    {
+      "order": 3,
+      "type": "skill",
+      "name": "Build the Israeli VAT Return & PCN874 File",
+      "skillId": "feab7ce1-fdf9-4ec7-9f03-d8007048e1dd",
+      "region": "israel",
+      "skillFile": "indirect-tax-trade/skills/build-vat-return-pcn874.md",
+      "description": "Convert a VAT ledger into the Israeli periodic VAT return totals and the PCN874 detailed transaction file for Shaam — output tax, equipment vs other input tax, net VAT, and PCN874 control reconciliation at the period's rate"
+    },
+    {
+      "order": 4,
+      "type": "skill",
+      "name": "Build the Israeli Employer Payroll Report (Form 102)",
+      "skillId": "a1ddc055-fec8-4998-9daf-9b8aa86c5d0b",
+      "region": "israel",
+      "skillFile": "payroll/skills/build-form-102-employer-report.md",
+      "description": "Convert monthly payroll into the Israeli Form 102 employer report — income tax withheld net of credit points and Bituach Leumi/health across the reduced and full bands, feeding the annual Form 126"
+    },
+    {
+      "order": 5,
+      "type": "skill",
+      "name": "Build the Form 126 Payroll Reconciliation",
+      "skillId": "d69a3efd-e5d8-41b6-94a7-9ff9c986f656",
+      "region": "israel",
+      "skillFile": "payroll/skills/build-form-126.md",
+      "description": "Convert a year's payroll into the Israeli Form 126 annual withholding reconciliation — per-employee income tax, National Insurance and health tax — reconciled to the monthly Form 102"
+    },
+    {
+      "order": 6,
+      "type": "skill",
+      "name": "Build the Uniform Format File (BKMVDATA)",
+      "skillId": "64569c59-a2c3-43ee-b5b3-98a3607def2f",
+      "region": "israel",
+      "skillFile": "reporting-audit/skills/build-uniform-format-file.md",
+      "description": "Convert accounting records into the Israel Tax Authority uniform-structure export (מבנה אחיד 1.31) — BKMVDATA records plus the INI index — produced on demand for a tax audit"
+    },
+    {
+      "order": 7,
+      "type": "custom",
+      "title": "Cross-filing reconciliation",
+      "instruction": "Reconcile shared figures and identifiers across every output produced above so the End-to-End Compliance filings agree with one another (e.g. invoice totals vs. the VAT return, gross pay vs. social-security bases, ledger vs. statutory accounts). Recompute every derived total — never trust a printed figure. Surface any discrepancy to the user before continuing."
+    },
+    {
+      "order": 8,
+      "type": "custom",
+      "title": "Validate & submit",
+      "instruction": "Run each output through its skill's own validation checklist. For each filing, state the submission channel and statutory deadline, list the pre-submission checks the user must perform in the official portal, and confirm with the user before they file."
+    }
+  ]
+}

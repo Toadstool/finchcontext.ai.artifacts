@@ -1,0 +1,75 @@
+{
+  "schemaVersion": 1,
+  "generatedBy": "FinchContext Regional Agent Builder",
+  "uuid": "ffeeb22a-d3e3-5d20-84aa-d4ef90db917d",
+  "region": "switzerland",
+  "process": "end-to-end",
+  "name": "Switzerland End-to-End Compliance Agent",
+  "description": "Complex, multi-step End-to-End Compliance process for Switzerland: the whole-of-entity compliance calendar — every mandated filing the market requires, run as one coordinated, cross-checked process. Orchestrates 5 skills end to end with intake, cross-filing reconciliation and submission gates.",
+  "skillStepCount": 5,
+  "steps": [
+    {
+      "order": 1,
+      "type": "custom",
+      "title": "Intake & scope",
+      "instruction": "Collect the source data for the Switzerland End-to-End Compliance cycle (PDFs, CSVs, ledger/payroll exports, JSON). Confirm the legal entity, identifiers (tax / registration numbers) and the period in scope, then confirm which of these outputs are required this cycle: Build a Switzerland Personal Tax-Optimization Plan (JSON); Build the Swiss VAT Return (MWST-Abrechnung); Build the Swiss VAT Annual Reconciliation; Build a Swiss QR-Bill Payment Part; Build the Swiss Payroll Declaration (swissdec ELM / Lohnausweis)."
+    },
+    {
+      "order": 2,
+      "type": "skill",
+      "name": "Build a Switzerland Personal Tax-Optimization Plan (JSON)",
+      "skillId": "6ed94f05-9a6c-4277-ba2c-79957df0cb7c",
+      "region": "switzerland",
+      "skillFile": "income-corporate-tax/skills/build-switzerland-tax-optimization-plan.md",
+      "description": "Convert a Switzerland taxpayer's income and asset profile into a prioritized tax-optimization plan (JSON) — legal levers with their statutory basis, estimated saving, eligibility and deadline."
+    },
+    {
+      "order": 3,
+      "type": "skill",
+      "name": "Build the Swiss VAT Return (MWST-Abrechnung)",
+      "skillId": "abd7f12f-9077-446a-a1ce-4b1c9b56eeb2",
+      "region": "switzerland",
+      "skillFile": "indirect-tax-trade/skills/build-mwst-abrechnung.md",
+      "description": "Convert a VAT ledger into the Swiss MWST-Abrechnung figure set for ESTV SuisseTax — Ziffer 200-900 mapping, effective vs Saldosteuersatz method, post-2024 rates (8.1/2.6/3.8%), Bezugsteuer and input-tax reconciliation"
+    },
+    {
+      "order": 4,
+      "type": "skill",
+      "name": "Build the Swiss VAT Annual Reconciliation",
+      "skillId": "4e804a14-df6f-4d33-bf3a-588cb59dfabb",
+      "region": "switzerland",
+      "skillFile": "indirect-tax-trade/skills/build-vat-annual-reconciliation.md",
+      "description": "Convert the year's VAT returns and accounts into the Swiss annual reconciliation (Umsatz- und Bezugsteuerabstimmung / Finalisierung) — turnover and input-tax differences and the net correction — for ESTV"
+    },
+    {
+      "order": 5,
+      "type": "skill",
+      "name": "Build a Swiss QR-Bill Payment Part",
+      "skillId": "0a8fb4c5-43d4-4689-afb3-3ab74aecc223",
+      "region": "switzerland",
+      "skillFile": "payments-banking/skills/build-swiss-qr-bill.md",
+      "description": "Convert invoice data into the Swiss QR Code data record — QR-IBAN/QRR pairing, a recomputed recursive mod-10 reference check digit and the exact line-order payload"
+    },
+    {
+      "order": 6,
+      "type": "skill",
+      "name": "Build the Swiss Payroll Declaration (swissdec ELM / Lohnausweis)",
+      "skillId": "99b57c89-da2e-4e51-8f8e-5c84c5695b03",
+      "region": "switzerland",
+      "skillFile": "payroll/skills/build-swissdec-elm-lohnmeldung.md",
+      "description": "Convert a payroll register into the Swiss swissdec ELM salary declaration and per-employee Lohnausweis — AHV/IV/EO and ALV bases, BVG, Quellensteuer by cantonal tariff, and cross-recipient reconciliation"
+    },
+    {
+      "order": 7,
+      "type": "custom",
+      "title": "Cross-filing reconciliation",
+      "instruction": "Reconcile shared figures and identifiers across every output produced above so the End-to-End Compliance filings agree with one another (e.g. invoice totals vs. the VAT return, gross pay vs. social-security bases, ledger vs. statutory accounts). Recompute every derived total — never trust a printed figure. Surface any discrepancy to the user before continuing."
+    },
+    {
+      "order": 8,
+      "type": "custom",
+      "title": "Validate & submit",
+      "instruction": "Run each output through its skill's own validation checklist. For each filing, state the submission channel and statutory deadline, list the pre-submission checks the user must perform in the official portal, and confirm with the user before they file."
+    }
+  ]
+}

@@ -15,7 +15,7 @@ Complex, multi-step Indirect Tax & E-Invoicing process for France: the recurring
 
 **Type:** Custom
 
-Collect the source data for the France Indirect Tax & E-Invoicing cycle (PDFs, CSVs, ledger/payroll exports, JSON). Confirm the legal entity, identifiers (tax / registration numbers) and the period in scope, then confirm which of these outputs are required this cycle: Générer une facture électronique pour routage via PDP (UBL 2.1 / CII — EN 16931); Générer les données d'e-reporting de transaction et de paiement (DGFiP via PDP); Générer le XML de facture Factur-X (EN 16931); Générer l'enquête statistique EMEBI (DEBWEB2); Générer l'état récapitulatif TVA (ERTVA — DEBWEB2 / EMEBI-XML); Générer la déclaration de TVA CA3 (EDI-TVA).
+Collect the source data for the France Indirect Tax & E-Invoicing cycle (PDFs, CSVs, ledger/payroll exports, JSON). Confirm the legal entity, identifiers (tax / registration numbers) and the period in scope, then confirm which of these outputs are required this cycle: Générer une facture électronique pour routage via PDP (UBL 2.1 / CII — EN 16931); Générer les données d'e-reporting de transaction et de paiement (DGFiP via PDP); Générer le XML de facture Factur-X (EN 16931); Générer l'état récapitulatif TVA (ERTVA — DEBWEB2 / EMEBI-XML); Générer la déclaration de TVA CA3 (EDI-TVA); Générer l'enquête statistique EMEBI (DEBWEB2).
 
 > **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
 
@@ -66,22 +66,7 @@ Convertissez des données de facture ordinaires en charge utile XML UN/CEFACT CI
 
 ---
 
-### Step 5: Générer l'enquête statistique EMEBI (DEBWEB2)
-
-**Type:** Skill  
-**Region:** france  
-**Skill ID:** `c5dbf7c1-1285-4bc1-a960-e052514be8c6`
-
-Convertissez les mouvements de biens intra-UE en enquête mensuelle statistique sur les échanges de biens (EMEBI, ex-DEB) — l'Intrastat français — pour dépôt auprès de la Douane (DGDDI) via le portail DEBWEB2 — sens (expédition/introduction), nomenclature NC8, valeur, masse nette, régime, pays partenaire et code nature de transaction, et un exemple complet
-
-
-[View skill details →](/ai-artifacts/intrastat/skills/generate-emebi-statistical-survey.html)
-
-> **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
-
----
-
-### Step 6: Générer l'état récapitulatif TVA (ERTVA — DEBWEB2 / EMEBI-XML)
+### Step 5: Générer l'état récapitulatif TVA (ERTVA — DEBWEB2 / EMEBI-XML)
 
 **Type:** Skill  
 **Region:** france  
@@ -90,13 +75,13 @@ Convertissez les mouvements de biens intra-UE en enquête mensuelle statistique 
 Transformez les livraisons intracommunautaires B2B (biens et prestations de services taxables chez le preneur) en état récapitulatif TVA (ERTVA), déposé auprès de la Douane (DGDDI) via le portail DEBWEB2 au format EMEBI-XML — numéro de TVA intracommunautaire du client, code régime (21 biens, 30 services B2B, triangulaire), montant fiscal en euros, dépôt mensuel sans seuil, distinct de l'enquête statistique EMEBI, avec rapprochement aux lignes intracommunautaires exonérées de la CA3
 
 
-[View skill details →](/ai-artifacts/vat/skills/build-ertva-recapitulative.html)
+[View skill details →](/ai-artifacts/indirect-tax-trade/skills/build-ertva-recapitulative.html)
 
 > **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
 
 ---
 
-### Step 7: Générer la déclaration de TVA CA3 (EDI-TVA)
+### Step 6: Générer la déclaration de TVA CA3 (EDI-TVA)
 
 **Type:** Skill  
 **Region:** france  
@@ -105,7 +90,22 @@ Transformez les livraisons intracommunautaires B2B (biens et prestations de serv
 Transformez les données de TVA en déclaration CA3 (régime réel normal) transmise à la DGFiP via le canal EDI-TVA (EDIFACT) par un partenaire EDI — TVA collectée par taux (20 %, 10 %, 5,5 %, 2,1 %), autoliquidation des acquisitions intracommunautaires, TVA déductible (immobilisations / autres biens et services), coefficient de déduction, résultat (TVA nette due ou crédit de TVA) et un exemple complet
 
 
-[View skill details →](/ai-artifacts/vat/skills/generate-ca3-edi-tva.html)
+[View skill details →](/ai-artifacts/indirect-tax-trade/skills/generate-ca3-edi-tva.html)
+
+> **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
+
+---
+
+### Step 7: Générer l'enquête statistique EMEBI (DEBWEB2)
+
+**Type:** Skill  
+**Region:** france  
+**Skill ID:** `c5dbf7c1-1285-4bc1-a960-e052514be8c6`
+
+Convertissez les mouvements de biens intra-UE en enquête mensuelle statistique sur les échanges de biens (EMEBI, ex-DEB) — l'Intrastat français — pour dépôt auprès de la Douane (DGDDI) via le portail DEBWEB2 — sens (expédition/introduction), nomenclature NC8, valeur, masse nette, régime, pays partenaire et code nature de transaction, et un exemple complet
+
+
+[View skill details →](/ai-artifacts/indirect-tax-trade/skills/generate-emebi-statistical-survey.html)
 
 > **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
 
