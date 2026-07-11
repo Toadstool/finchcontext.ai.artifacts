@@ -15,7 +15,7 @@
         "build"
       ],
       "region": "us",
-      "file": "escheat/build-escheat-due-diligence-batch.md"
+      "file": "escheat/skills/build-escheat-due-diligence-batch.md"
     },
     {
       "uuid": "78ef0e17-b291-43dc-8739-21b8afbc3152",
@@ -30,7 +30,7 @@
         "build"
       ],
       "region": "us",
-      "file": "escheat/build-naupa2-unclaimed-property.md"
+      "file": "escheat/skills/build-naupa2-unclaimed-property.md"
     }
   ]
 }

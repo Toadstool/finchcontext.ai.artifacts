@@ -30,7 +30,7 @@ Collect the source data for the United Kingdom Annual Statutory Close cycle (PDF
 Convert a payroll run into the HMRC PAYE Real Time Information Full Payment Submission (FPS) GovTalk XML (HMRC-PAYE-RTI-FPS) — envelope with IRmark and EmpRefs, per-employee pay/tax/NIC reported this period and year-to-date, NI category and LEL/PT/UEL bands, tax code basis, student-loan and statutory payments, starter/leaver handling, and a worked example sent on or before payday
 
 
-[View skill details →](/ai-artifacts/paye-rti/build-rti-fps-xml.html)
+[View skill details →](/ai-artifacts/paye-rti/skills/build-rti-fps-xml.html)
 
 > **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
 
@@ -45,7 +45,7 @@ Convert a payroll run into the HMRC PAYE Real Time Information Full Payment Subm
 Convert an employer's period-level adjustments into the Employer Payment Summary (EPS) — the GovTalk XML that reports amounts reducing the PAYE liability (statutory-pay recovery, CIS deductions suffered, apprenticeship levy) and signals nil payments — sent to HMRC alongside the per-payday FPS, with a worked example
 
 
-[View skill details →](/ai-artifacts/paye-rti/build-rti-eps-xml.html)
+[View skill details →](/ai-artifacts/paye-rti/skills/build-rti-eps-xml.html)
 
 > **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
 
@@ -60,7 +60,7 @@ Convert an employer's period-level adjustments into the Employer Payment Summary
 Convert employee benefits data into HMRC P11D and P11D(b) submission XML — benefit cash equivalents (cars, fuel, loans, medical), Class 1A NIC, payrolling interaction, and the 6 July deadline
 
 
-[View skill details →](/ai-artifacts/paye-rti/build-p11d-expenses-benefits.html)
+[View skill details →](/ai-artifacts/paye-rti/skills/build-p11d-expenses-benefits.html)
 
 > **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
 
@@ -75,7 +75,7 @@ Convert employee benefits data into HMRC P11D and P11D(b) submission XML — ben
 Assemble a company's statutory accounts into iXBRL for online filing to Companies House — tagged against the FRC taxonomy (FRS 105/102/full), CRN entity context, GBP facts, full vs filleted small/micro accounts, comparatives, reconciliation to signed accounts (and the CT600 package), filed by the deadline, with a worked example.
 
 
-[View skill details →](/ai-artifacts/companies-house/file-companies-house-ixbrl-accounts.html)
+[View skill details →](/ai-artifacts/companies-house/skills/file-companies-house-ixbrl-accounts.html)
 
 > **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
 
@@ -90,7 +90,7 @@ Assemble a company's statutory accounts into iXBRL for online filing to Companie
 Convert statutory accounts and tax computations into the HMRC Company Tax Return package — the CT600 form plus iXBRL accounts (FRC taxonomy) and iXBRL computations (CT computational taxonomy) — covering PCTCT from accounting profit, capital allowances and losses, the main/small-profits rate and marginal relief across financial-year boundaries, R&D and supplementary pages, CT600↔computations↔accounts reconciliation, and a worked example
 
 
-[View skill details →](/ai-artifacts/corporation-tax/generate-ct600-and-ixbrl-accounts.html)
+[View skill details →](/ai-artifacts/corporation-tax/skills/generate-ct600-and-ixbrl-accounts.html)
 
 > **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
 
@@ -105,7 +105,7 @@ Convert statutory accounts and tax computations into the HMRC Company Tax Return
 Convert a company's registered details into the confirmation statement (CS01) — the annual check that the Companies House record is up to date (registered office, officers, shareholders, SIC codes, statement of capital, and People with Significant Control) — for online/structured submission, with a worked example
 
 
-[View skill details →](/ai-artifacts/companies-house/file-companies-house-confirmation-statement.html)
+[View skill details →](/ai-artifacts/companies-house/skills/file-companies-house-confirmation-statement.html)
 
 > **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
 

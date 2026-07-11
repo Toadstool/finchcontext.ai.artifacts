@@ -20,7 +20,7 @@
       "name": "Build Single Touch Payroll (STP) Phase 2 Pay Event",
       "skillId": "247d75cf-f55c-446d-85b7-4723e96160a8",
       "region": "australia",
-      "skillFile": "payroll/build-stp-pay-event.md",
+      "skillFile": "payroll/skills/build-stp-pay-event.md",
       "description": "Convert a pay run into a Single Touch Payroll Phase 2 pay event reported to the ATO via SBR2 — YTD gross with the STP2 disaggregation of gross, PAYG withholding and super, keyed by ABN/WPN, BMS ID and payee TFN"
     },
     {
@@ -29,7 +29,7 @@
       "name": "Build the TFN Declaration Report",
       "skillId": "108c754b-d3b6-42b7-a0f9-8da2fc3d8528",
       "region": "australia",
-      "skillFile": "payroll/build-tfn-declaration.md",
+      "skillFile": "payroll/skills/build-tfn-declaration.md",
       "description": "Convert new-employee TFN declaration data into the ATO electronic TFN declaration report XML — payee TFN/exemption codes, residency status, tax-free threshold, STSL debt, and basis of payment, aligned with STP Phase 2"
     },
     {
@@ -38,7 +38,7 @@
       "name": "Build a SuperStream Contribution Message",
       "skillId": "a46c691b-c6b3-4d68-9509-a1f58376f9e6",
       "region": "australia",
-      "skillFile": "super/build-superstream-contribution.md",
+      "skillFile": "super/skills/build-superstream-contribution.md",
       "description": "Convert employer superannuation-guarantee and other contributions into the SuperStream contribution data message (SBR/ISO 20022-based MIG) sent with the matching payment to APRA funds (USI) and SMSFs (ABN+ESA) via a clearing house, linked by the Payment Reference Number"
     },
     {

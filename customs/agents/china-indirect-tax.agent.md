@@ -30,7 +30,7 @@ Collect the source data for the China Indirect Tax & E-Invoicing cycle (PDFs, CS
 Convert shipment data into the China customs declaration (报关单 / 进出口货物报关单) dataset lodged through the China International Trade Single Window (中国国际贸易单一窗口) to the General Administration of Customs (海关总署 / GACC), mapping header parties (统一社会信用代码), 监管方式, 成交方式 (FOB/CIF/CFR), freight/insurance and commodity items with 10-digit HS codes (商品编号)
 
 
-[View skill details →](/ai-artifacts/customs/build-customs-declaration-single-window.html)
+[View skill details →](/ai-artifacts/customs/skills/build-customs-declaration-single-window.html)
 
 > **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
 
@@ -45,7 +45,7 @@ Convert shipment data into the China customs declaration (报关单 / 进出口�
 Convert ordinary sale data into the fully digitalized e-fapiao (全电发票 / 数电发票) issuance dataset submitted through the national e-invoice service platform (电子发票服务平台) under Golden Tax IV (金税四期) — special vs general VAT e-fapiao (增值税专用/普通发票), seller/buyer 统一社会信用代码, line items with tax-classification code, VAT rate (13%/9%/6%), per-line 税额 and the platform-assigned 20-digit 发票号码, for the State Taxation Administration (STA)
 
 
-[View skill details →](/ai-artifacts/einvoicing/build-fully-digitalized-e-fapiao-data.html)
+[View skill details →](/ai-artifacts/einvoicing/skills/build-fully-digitalized-e-fapiao-data.html)
 
 > **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
 
@@ -60,7 +60,7 @@ Convert ordinary sale data into the fully digitalized e-fapiao (全电发票 / �
 Convert a period's sales and purchase ledgers into the VAT return (增值税纳税申报表) dataset — main form (主表) plus schedules (附列资料) — filed via the electronic tax bureau (电子税务局), mapping output VAT (销项税额), creditable input VAT (进项税额), 上期留抵, 进项税额转出, surtaxes and the net 应纳税额 for monthly/quarterly filing to the State Taxation Administration (STA)
 
 
-[View skill details →](/ai-artifacts/vat/build-vat-filing-data.html)
+[View skill details →](/ai-artifacts/vat/skills/build-vat-filing-data.html)
 
 > **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
 

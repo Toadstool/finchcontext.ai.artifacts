@@ -30,7 +30,7 @@ Collect the source data for the United States Payroll & Workforce Compliance cyc
 Convert employee-benefit-plan data into a Form 5500 / 5500-SF EFAST2 filing — plan and sponsor identity, participant counts and the financial schedules — for EFAST2 submission
 
 
-[View skill details →](/ai-artifacts/employee-benefits/build-5500-efast2-xml.html)
+[View skill details →](/ai-artifacts/employee-benefits/skills/build-5500-efast2-xml.html)
 
 > **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
 
@@ -45,7 +45,7 @@ Convert employee-benefit-plan data into a Form 5500 / 5500-SF EFAST2 filing — 
 Convert a retirement-plan census into the Form 8955-SSA dataset — code A additions, code D deletions for paid-out participants and recomputed vested benefits — filed with the 5500
 
 
-[View skill details →](/ai-artifacts/employee-benefits/build-8955-ssa.html)
+[View skill details →](/ai-artifacts/employee-benefits/skills/build-8955-ssa.html)
 
 > **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
 
@@ -60,7 +60,7 @@ Convert a retirement-plan census into the Form 8955-SSA dataset — code A addit
 Convert annual FUTA wage data into a Form 940 (Employer's Annual Federal Unemployment Tax Return) 94x MeF XML — $7,000 wage base, 6.0% rate with 5.4% credit (net 0.6%), Schedule A multi-state and credit-reduction states, deposit threshold, deadlines, and a worked example
 
 
-[View skill details →](/ai-artifacts/employment-tax/build-940-mef-xml.html)
+[View skill details →](/ai-artifacts/employment-tax/skills/build-940-mef-xml.html)
 
 > **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
 
@@ -75,7 +75,7 @@ Convert annual FUTA wage data into a Form 940 (Employer's Annual Federal Unemplo
 Convert a quarter's payroll figures into a Form 941 (Employer's Quarterly Federal Tax Return) 94x MeF XML — line mapping, Social Security 12.4% / Medicare 2.9% / Additional Medicare 0.9%, deposit reconciliation, Schedule B vs Line 16, signature options, deadlines, and a worked example
 
 
-[View skill details →](/ai-artifacts/employment-tax/build-941-mef-xml.html)
+[View skill details →](/ai-artifacts/employment-tax/skills/build-941-mef-xml.html)
 
 > **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
 
@@ -90,7 +90,7 @@ Convert a quarter's payroll figures into a Form 941 (Employer's Quarterly Federa
 Convert annual payroll or nonpayroll-withholding figures into a Form 943 (agricultural), 944 (small-employer annual), or 945 (nonpayroll/backup withholding) 94x MeF XML — form selection, SS/Medicare for 943/944, income-tax + backup withholding for 945, deposit reconciliation, 943-A/945-A liability schedules, deadlines, and a worked 945 example
 
 
-[View skill details →](/ai-artifacts/employment-tax/build-943-944-945-mef-xml.html)
+[View skill details →](/ai-artifacts/employment-tax/skills/build-943-944-945-mef-xml.html)
 
 > **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
 
@@ -105,7 +105,7 @@ Convert annual payroll or nonpayroll-withholding figures into a Form 943 (agricu
 Convert an HR census into the EEOC EEO-1 Component 1 upload — establishment x job category x sex x race/ethnicity counts from the Q4 snapshot, with recomputed control totals
 
 
-[View skill details →](/ai-artifacts/payroll/build-eeo1-component1-upload.html)
+[View skill details →](/ai-artifacts/payroll/skills/build-eeo1-component1-upload.html)
 
 > **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
 
@@ -120,7 +120,7 @@ Convert an HR census into the EEOC EEO-1 Component 1 upload — establishment x 
 Convert OSHA recordkeeping logs into the Injury Tracking Application submission — 300A counts recomputed from the Form 300 log, PII-stripped case detail where in scope — due March 2
 
 
-[View skill details →](/ai-artifacts/payroll/build-osha-ita-300a-csv.html)
+[View skill details →](/ai-artifacts/payroll/skills/build-osha-ita-300a-csv.html)
 
 > **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
 
@@ -135,7 +135,7 @@ Convert OSHA recordkeeping logs into the Injury Tracking Application submission 
 Convert quarterly per-employee payroll into a state unemployment-insurance wage-detail file in the ICESA fixed-width layout — A/B/E/S/T/F record sequence, state account number, taxable-wage-base capping and excess wages, cents formatting, reconciliation, and a worked example (state-specific — confirm the target state's spec)
 
 
-[View skill details →](/ai-artifacts/payroll/build-suta-sui-wage-icesa.html)
+[View skill details →](/ai-artifacts/payroll/skills/build-suta-sui-wage-icesa.html)
 
 > **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
 
@@ -150,7 +150,7 @@ Convert quarterly per-employee payroll into a state unemployment-insurance wage-
 Convert annual payroll data into the EFW2 512-byte fixed-width file for SSA Business Services Online — record sequence (RA/RE/RW/RO/RS/RT/RU/RF), key W-2 box mapping, cents-formatting and reconciliation rules, deadlines, and a worked example
 
 
-[View skill details →](/ai-artifacts/payroll/build-w2-efw2.html)
+[View skill details →](/ai-artifacts/payroll/skills/build-w2-efw2.html)
 
 > **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
 
@@ -165,7 +165,7 @@ Convert annual payroll data into the EFW2 512-byte fixed-width file for SSA Busi
 Convert original and corrected W-2 figures into the SSA EFW2C fixed-width file — previously-reported/correct pairs, recomputed RCT totals and the 941-X follow-on flags
 
 
-[View skill details →](/ai-artifacts/payroll/build-w2c-efw2c.html)
+[View skill details →](/ai-artifacts/payroll/skills/build-w2c-efw2c.html)
 
 > **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
 
@@ -180,7 +180,7 @@ Convert original and corrected W-2 figures into the SSA EFW2C fixed-width file �
 Convert a weekly register into the WH-347 certified payroll dataset — classifications checked against the wage determination, recomputed overtime and net, and the Statement of Compliance
 
 
-[View skill details →](/ai-artifacts/payroll/build-wh347-certified-payroll.html)
+[View skill details →](/ai-artifacts/payroll/skills/build-wh347-certified-payroll.html)
 
 > **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
 
@@ -195,7 +195,7 @@ Convert a weekly register into the WH-347 certified payroll dataset — classifi
 Convert a newly hired or rehired employee's W-4 dataset into a state new-hire report (CSV or fixed-width) submitted to the state workforce/new-hire reporting agency and forwarded to the National Directory of New Hires, satisfying the federal mandate to report within ~20 days of hire, with a worked example.
 
 
-[View skill details →](/ai-artifacts/payroll/file-new-hire-report.html)
+[View skill details →](/ai-artifacts/payroll/skills/file-new-hire-report.html)
 
 > **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
 

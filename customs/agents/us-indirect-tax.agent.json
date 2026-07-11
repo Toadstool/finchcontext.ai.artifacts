@@ -20,7 +20,7 @@
       "name": "Build an AES/EEI Export Filing (ACE AESDirect)",
       "skillId": "0fa11e18-6fa4-4abc-af31-f539100e3cb6",
       "region": "us",
-      "skillFile": "customs/build-aes-eei-filing.md",
+      "skillFile": "customs/skills/build-aes-eei-filing.md",
       "description": "Convert export shipment documents into the Electronic Export Information dataset for ACE AESDirect — parties, Schedule B lines, recomputed values and license codes — filed pre-departure for the ITN"
     },
     {
@@ -29,7 +29,7 @@
       "name": "Build a CBP Entry Summary Dataset (Form 7501)",
       "skillId": "c33bcd43-3dc0-4768-94b6-bd44afd4679e",
       "region": "us",
-      "skillFile": "customs/build-cbp-entry-summary-7501.md",
+      "skillFile": "customs/skills/build-cbp-entry-summary-7501.md",
       "description": "Convert import invoice and arrival data into the CBP Form 7501 entry-summary dataset — HTS lines, entered values, and recomputed duty, MPF and HMF — organized by 7501 blocks for ABI filing"
     },
     {
@@ -38,7 +38,7 @@
       "name": "Build an Importer Security Filing (ISF 10+2)",
       "skillId": "0b931a58-3f7a-44eb-9da2-769653c14600",
       "region": "us",
-      "skillFile": "customs/build-isf-10-2.md",
+      "skillFile": "customs/skills/build-isf-10-2.md",
       "description": "Convert booking and supplier data into the ISF-10 dataset keyed to the lowest bill of lading — all ten elements plus the recomputed 24-hours-before-lading deadline"
     },
     {
@@ -47,7 +47,7 @@
       "name": "Build a State Sales & Use Tax Return Dataset",
       "skillId": "4c59e703-1220-4d8f-b654-ebb278b78f8e",
       "region": "us",
-      "skillFile": "sales-tax/build-state-sales-tax-return.md",
+      "skillFile": "sales-tax/skills/build-state-sales-tax-return.md",
       "description": "Convert sales data into a state sales/use tax return dataset (JSON) — economic-nexus determination, taxability, district/local rate stacking, marketplace-facilitator deductions, multi-jurisdiction tax, and self-assessed use tax"
     },
     {

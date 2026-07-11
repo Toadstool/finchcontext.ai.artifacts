@@ -20,7 +20,7 @@
       "name": "ELStAM An-/Abmeldung als ELSTER-XML erstellen",
       "skillId": "d149ccd2-eeef-422e-aa57-e81710af819b",
       "region": "germany",
-      "skillFile": "payroll/build-elstam-anmeldung-xml.md",
+      "skillFile": "payroll/skills/build-elstam-anmeldung-xml.md",
       "description": "Erstellen Sie aus Arbeitnehmer-Identifikationsmerkmalen die ELStAM An-/Abmeldung (elektronische Lohnsteuerabzugsmerkmale) als ELSTER-XML über ERiC für die ELStAM-Datenbank der Finanzverwaltung — Steuer-Identifikationsnummer und Geburtsdatum, Haupt-/Nebenarbeitgeber, Referenzdatum, Anmeldung bei Eintritt und Abmeldung bei Austritt, Abruf der monatlichen Änderungslisten, mit Beispiel"
     },
     {
@@ -29,7 +29,7 @@
       "name": "Lohnsteuer-Anmeldung erzeugen (ELSTER XML)",
       "skillId": "059b6b7e-5990-485e-beb3-d17b43684544",
       "region": "germany",
-      "skillFile": "payroll/generate-lohnsteuer-anmeldung-xml.md",
+      "skillFile": "payroll/skills/generate-lohnsteuer-anmeldung-xml.md",
       "description": "Konvertieren Sie die im Zeitraum einbehaltene Lohnsteuer in die Lohnsteuer-Anmeldung — die Steueranmeldung des Arbeitgebers — als ELSTER-XML, das über ERiC an das Finanzamt übermittelt wird — Steuernummer, Anmeldungszeitraum (Monat/Quartal), Lohnsteuer, Solidaritätszuschlag, Kirchensteuer und pauschale Lohnsteuer, Summenbildung und ein durchgearbeitetes Beispiel"
     },
     {
@@ -38,7 +38,7 @@
       "name": "Beitragsnachweis-Datensatz (DSBD) an die Einzugsstelle erstellen",
       "skillId": "7604320d-9eae-4b5d-9cdf-08c595c7d621",
       "region": "germany",
-      "skillFile": "social-security/build-beitragsnachweis-datensatz.md",
+      "skillFile": "social-security/skills/build-beitragsnachweis-datensatz.md",
       "description": "Wandeln Sie die monatlichen Entgeltsummen in einen Beitragsnachweis (Datensatz DSBD) für die Krankenkasse als Einzugsstelle um — Beitragsgruppenschlüssel (KV/RV/AV/PV), Beiträge je Beitragsgruppe bis zur Beitragsbemessungsgrenze, PV-Zuschlag für Kinderlose, Umlagen U1/U2 und Insolvenzgeldumlage, Fälligkeit am drittletzten Bankarbeitstag sowie Ist-/Schätzbeitrag — mit Abgleich zu den DEÜV-Meldungen (Satzversion BW02 v13 ab 1.1.2026)"
     },
     {
@@ -47,7 +47,7 @@
       "name": "DEÜV-SV-Meldung (Datensatz DSME/DBME) erstellen",
       "skillId": "d0706826-d491-4343-b9d5-57659c1fa67c",
       "region": "germany",
-      "skillFile": "social-security/build-deuev-sv-meldung-datensatz.md",
+      "skillFile": "social-security/skills/build-deuev-sv-meldung-datensatz.md",
       "description": "Erstellen Sie aus Stamm- und Entgeltdaten die DEÜV-Sozialversicherungsmeldung (SV-Meldung) als Datensatz DSME/DBME für die GKV-Datenstelle (SV-Meldeportal) — Meldegrund (An-/Abmeldung, Jahresmeldung), Beitragsgruppen-, Personengruppen- und Tätigkeitsschlüssel, beitragspflichtiges Entgelt bis zur Beitragsbemessungsgrenze, Wegfall des KENNZRK ab 1.1.2025, verschlüsselte Übermittlung und ein Beispiel"
     },
     {

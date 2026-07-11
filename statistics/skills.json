@@ -19,7 +19,7 @@
         "ico"
       ],
       "region": "czech",
-      "file": "statistics/build-csu-danteweb-report.md"
+      "file": "statistics/skills/build-csu-danteweb-report.md"
     },
     {
       "uuid": "fd13cac8-44b2-4441-abad-c23aea3d1c0a",
@@ -40,7 +40,7 @@
         "statistics"
       ],
       "region": "japan",
-      "file": "statistics/build-estat-statistics.md"
+      "file": "statistics/skills/build-estat-statistics.md"
     },
     {
       "uuid": "ff29eade-ed57-4ecf-a4ba-140718c9f9e7",
@@ -59,7 +59,7 @@
         "statystyka"
       ],
       "region": "poland",
-      "file": "statistics/build-gus-dg1-report.md"
+      "file": "statistics/skills/build-gus-dg1-report.md"
     },
     {
       "uuid": "b0725b8d-c8aa-4b76-87fb-2e75341387fc",
@@ -80,7 +80,7 @@
         "statystyka"
       ],
       "region": "poland",
-      "file": "statistics/build-gus-z06-report.md"
+      "file": "statistics/skills/build-gus-z06-report.md"
     },
     {
       "uuid": "dd7cf973-2791-41a6-9d49-32e64e89baea",
@@ -100,7 +100,7 @@
         "build"
       ],
       "region": "hungary",
-      "file": "statistics/build-ksh-elektra-osap.md"
+      "file": "statistics/skills/build-ksh-elektra-osap.md"
     },
     {
       "uuid": "da0531d3-d904-4a3b-b82b-59d70e2a68ef",
@@ -120,7 +120,7 @@
         "statistika"
       ],
       "region": "slovakia",
-      "file": "statistics/build-susr-statistical-report.md"
+      "file": "statistics/skills/build-susr-statistical-report.md"
     }
   ]
 }

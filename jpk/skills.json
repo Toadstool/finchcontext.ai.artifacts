@@ -20,7 +20,7 @@
         "kas"
       ],
       "region": "poland",
-      "file": "jpk/build-jpk-kr-pd-xml.md"
+      "file": "jpk/skills/build-jpk-kr-pd-xml.md"
     },
     {
       "uuid": "954d9491-6a0b-4e9a-95cb-1dd92c4077d9",
@@ -43,7 +43,7 @@
         "kas"
       ],
       "region": "poland",
-      "file": "jpk/build-jpk-st-kr-xml.md"
+      "file": "jpk/skills/build-jpk-st-kr-xml.md"
     },
     {
       "uuid": "a1d9f6c3-2b84-4e7a-9c15-7f0e3d8b2a46",
@@ -64,7 +64,7 @@
         "kas"
       ],
       "region": "poland",
-      "file": "jpk/build-jpk-v7m-xml.md"
+      "file": "jpk/skills/build-jpk-v7m-xml.md"
     }
   ]
 }

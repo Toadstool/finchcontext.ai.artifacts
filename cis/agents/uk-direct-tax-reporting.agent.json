@@ -20,7 +20,7 @@
       "name": "Build CIS300 Monthly Return (Construction Industry Scheme) XML",
       "skillId": "a251d823-b869-4fa2-ad71-aacffe4bab51",
       "region": "uk",
-      "skillFile": "cis/build-cis300-return-xml.md",
+      "skillFile": "cis/skills/build-cis300-return-xml.md",
       "description": "Convert subcontractor payment and deduction records into the HMRC Construction Industry Scheme CIS300 monthly return GovTalk XML — IRmark/EmpRefs envelope, per-subcontractor gross payment, materials and deduction at 20%/30%/0% (verified/unverified/gross), verification numbers, monthly declarations, mandatory nil returns from 6 April 2026, and a worked example due by the 19th"
     },
     {
@@ -29,7 +29,7 @@
       "name": "File Companies House Confirmation Statement (CS01)",
       "skillId": "88b1171f-263d-4a5a-9983-9bc99b478d83",
       "region": "uk",
-      "skillFile": "companies-house/file-companies-house-confirmation-statement.md",
+      "skillFile": "companies-house/skills/file-companies-house-confirmation-statement.md",
       "description": "Convert a company's registered details into the confirmation statement (CS01) — the annual check that the Companies House record is up to date (registered office, officers, shareholders, SIC codes, statement of capital, and People with Significant Control) — for online/structured submission, with a worked example"
     },
     {
@@ -38,7 +38,7 @@
       "name": "File Companies House Accounts (iXBRL)",
       "skillId": "eddb9483-f0ba-414c-b79b-fb29e1552efb",
       "region": "uk",
-      "skillFile": "companies-house/file-companies-house-ixbrl-accounts.md",
+      "skillFile": "companies-house/skills/file-companies-house-ixbrl-accounts.md",
       "description": "Assemble a company's statutory accounts into iXBRL for online filing to Companies House — tagged against the FRC taxonomy (FRS 105/102/full), CRN entity context, GBP facts, full vs filleted small/micro accounts, comparatives, reconciliation to signed accounts (and the CT600 package), filed by the deadline, with a worked example."
     },
     {
@@ -47,7 +47,7 @@
       "name": "Build Company Tax Return (CT600 + iXBRL Accounts)",
       "skillId": "7e2c5a90-4b16-4f8d-93a7-6c0e1d8b5f23",
       "region": "uk",
-      "skillFile": "corporation-tax/generate-ct600-and-ixbrl-accounts.md",
+      "skillFile": "corporation-tax/skills/generate-ct600-and-ixbrl-accounts.md",
       "description": "Convert statutory accounts and tax computations into the HMRC Company Tax Return package — the CT600 form plus iXBRL accounts (FRC taxonomy) and iXBRL computations (CT computational taxonomy) — covering PCTCT from accounting profit, capital allowances and losses, the main/small-profits rate and marginal relief across financial-year boundaries, R&D and supplementary pages, CT600↔computations↔accounts reconciliation, and a worked example"
     },
     {
@@ -56,7 +56,7 @@
       "name": "Build the Insurance Premium Tax Return (IPT100)",
       "skillId": "f733bdd5-4f26-41ad-8b83-7c9133962206",
       "region": "uk",
-      "skillFile": "insurance/build-ipt-return.md",
+      "skillFile": "insurance/skills/build-ipt-return.md",
       "description": "Convert premium ledgers into the HMRC Insurance Premium Tax return (IPT100) — standard (12%) and higher (20%) rate splits, exempt premiums, cash vs special accounting scheme, adjustments, net IPT payable, and a worked example"
     },
     {
@@ -65,7 +65,7 @@
       "name": "Build a Solvency UK Return (PRA XBRL Instance)",
       "skillId": "0a1b8368-306d-47e0-aa1f-5925039fa09f",
       "region": "uk",
-      "skillFile": "insurance/build-solvency-uk-qrt-xbrl.md",
+      "skillFile": "insurance/skills/build-solvency-uk-qrt-xbrl.md",
       "description": "Convert a UK insurer's balance sheet, own funds and capital figures into a Solvency UK / National Specific Template XBRL return (Bank of England taxonomy) for BEEDS/RegData — retained QRTs plus NS.xx templates, SCR/MCR reconciliation, and a worked example"
     },
     {
@@ -74,7 +74,7 @@
       "name": "Register Trust on the Trust Registration Service (TRS)",
       "skillId": "ecd9b5a4-6ac7-43d5-b417-ef457d84e5ff",
       "region": "uk",
-      "skillFile": "trusts/register-trust-trs.md",
+      "skillFile": "trusts/skills/register-trust-trs.md",
       "description": "Assemble a trust's particulars — trustees, settlor, beneficiaries and assets — into a Trust Registration Service (TRS) registration / update submission for HMRC's online service under the 5MLD beneficial-ownership rules — lead trustee declaration, NINO/UTR/CRN identifiers, taxable/non-taxable deadlines (5 Oct / 31 Jan or 90 days), with a worked example."
     },
     {

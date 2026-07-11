@@ -17,7 +17,7 @@
         "convert"
       ],
       "region": "uk",
-      "file": "paye-rti/build-p11d-expenses-benefits.md"
+      "file": "paye-rti/skills/build-p11d-expenses-benefits.md"
     },
     {
       "uuid": "238497ee-740e-4535-b36f-6be14193f0ba",
@@ -38,7 +38,7 @@
         "xml"
       ],
       "region": "uk",
-      "file": "paye-rti/build-rti-eps-xml.md"
+      "file": "paye-rti/skills/build-rti-eps-xml.md"
     },
     {
       "uuid": "ee08e425-6514-432b-95b3-4a33b80a8f62",
@@ -60,7 +60,7 @@
         "convert"
       ],
       "region": "uk",
-      "file": "paye-rti/build-rti-fps-xml.md"
+      "file": "paye-rti/skills/build-rti-fps-xml.md"
     }
   ]
 }

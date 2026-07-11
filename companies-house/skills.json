@@ -20,7 +20,7 @@
         "annual"
       ],
       "region": "uk",
-      "file": "companies-house/file-companies-house-confirmation-statement.md"
+      "file": "companies-house/skills/file-companies-house-confirmation-statement.md"
     },
     {
       "uuid": "eddb9483-f0ba-414c-b79b-fb29e1552efb",
@@ -38,7 +38,7 @@
         "file"
       ],
       "region": "uk",
-      "file": "companies-house/file-companies-house-ixbrl-accounts.md"
+      "file": "companies-house/skills/file-companies-house-ixbrl-accounts.md"
     }
   ]
 }

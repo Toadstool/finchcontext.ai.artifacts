@@ -19,7 +19,7 @@
         "build"
       ],
       "region": "uk",
-      "file": "mtd/build-mtd-itsa-final-declaration-json.md"
+      "file": "mtd/skills/build-mtd-itsa-final-declaration-json.md"
     },
     {
       "uuid": "f39dd8d9-ef58-4d3c-a796-7d7d428201de",
@@ -40,7 +40,7 @@
         "convert"
       ],
       "region": "uk",
-      "file": "mtd/build-mtd-itsa-quarterly-update-json.md"
+      "file": "mtd/skills/build-mtd-itsa-quarterly-update-json.md"
     },
     {
       "uuid": "0af5ece9-8e36-4b2c-bfae-cc105debcbbe",
@@ -61,7 +61,7 @@
         "period key"
       ],
       "region": "uk",
-      "file": "mtd/build-mtd-vat-return-json.md"
+      "file": "mtd/skills/build-mtd-vat-return-json.md"
     }
   ]
 }

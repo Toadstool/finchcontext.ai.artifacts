@@ -20,7 +20,7 @@
         "convert"
       ],
       "region": "germany",
-      "file": "social-security/build-beitragsnachweis-datensatz.md"
+      "file": "social-security/skills/build-beitragsnachweis-datensatz.md"
     },
     {
       "uuid": "905621c3-f4d2-4f59-af88-227358cc957e",
@@ -40,7 +40,7 @@
         "vylucene doby"
       ],
       "region": "czech",
-      "file": "social-security/build-cssz-eldp-xml.md"
+      "file": "social-security/skills/build-cssz-eldp-xml.md"
     },
     {
       "uuid": "ac1db4e4-a1dc-4572-ae85-61f1f2b0c739",
@@ -61,7 +61,7 @@
         "convert"
       ],
       "region": "czech",
-      "file": "social-security/build-cssz-onz-xml.md"
+      "file": "social-security/skills/build-cssz-onz-xml.md"
     },
     {
       "uuid": "da88d605-0124-4505-9362-6ee310fd8125",
@@ -80,7 +80,7 @@
         "mzdy"
       ],
       "region": "czech",
-      "file": "social-security/build-cssz-pvpoj-xml.md"
+      "file": "social-security/skills/build-cssz-pvpoj-xml.md"
     },
     {
       "uuid": "d0706826-d491-4343-b9d5-57659c1fa67c",
@@ -100,7 +100,7 @@
         "gkv"
       ],
       "region": "germany",
-      "file": "social-security/build-deuev-sv-meldung-datensatz.md"
+      "file": "social-security/skills/build-deuev-sv-meldung-datensatz.md"
     },
     {
       "uuid": "1b9ee593-a76c-401b-aa41-12f93324cd17",
@@ -116,7 +116,7 @@
         "build"
       ],
       "region": "belgium",
-      "file": "social-security/build-dmfa-declaration.md"
+      "file": "social-security/skills/build-dmfa-declaration.md"
     },
     {
       "uuid": "2c687b5e-70e7-4f25-9f8d-b2175374f40a",
@@ -136,7 +136,7 @@
         "cotisations"
       ],
       "region": "france",
-      "file": "social-security/build-dsn-mensuelle-neodes.md"
+      "file": "social-security/skills/build-dsn-mensuelle-neodes.md"
     },
     {
       "uuid": "335260ff-88d9-479b-ad1e-7d616449e03f",
@@ -154,7 +154,7 @@
         "build"
       ],
       "region": "argentina",
-      "file": "social-security/build-f931-sicoss.md"
+      "file": "social-security/skills/build-f931-sicoss.md"
     },
     {
       "uuid": "3d7a9e21-6c84-4b0f-95a2-8d1c4f7e3b06",
@@ -174,7 +174,7 @@
         "ber"
       ],
       "region": "hungary",
-      "file": "social-security/build-nav-08-xml.md"
+      "file": "social-security/skills/build-nav-08-xml.md"
     },
     {
       "uuid": "bc10fd72-2b83-4e7d-b22d-b9d7bf24296e",
@@ -194,7 +194,7 @@
         "convert"
       ],
       "region": "hungary",
-      "file": "social-security/build-nav-t1041-xml.md"
+      "file": "social-security/skills/build-nav-t1041-xml.md"
     },
     {
       "uuid": "bc291da4-fcb6-480c-bf31-d3b19a22c021",
@@ -215,7 +215,7 @@
         "paie"
       ],
       "region": "france",
-      "file": "social-security/build-pasrau-declaration.md"
+      "file": "social-security/skills/build-pasrau-declaration.md"
     },
     {
       "uuid": "7c429424-3876-494c-bd5a-d3644d2cdc41",
@@ -237,7 +237,7 @@
         "payroll"
       ],
       "region": "japan",
-      "file": "social-security/build-roudou-hoken-egov.md"
+      "file": "social-security/skills/build-roudou-hoken-egov.md"
     },
     {
       "uuid": "33b8bc3b-dc05-41c3-b26e-6346f95dfee8",
@@ -257,7 +257,7 @@
         "社会保険料"
       ],
       "region": "japan",
-      "file": "social-security/build-shakai-hoken-egov.md"
+      "file": "social-security/skills/build-shakai-hoken-egov.md"
     },
     {
       "uuid": "de64be03-1c7c-4d90-8cdb-1a12e59f1961",
@@ -277,7 +277,7 @@
         "xml"
       ],
       "region": "slovakia",
-      "file": "social-security/build-socpoist-mvp-xml.md"
+      "file": "social-security/skills/build-socpoist-mvp-xml.md"
     },
     {
       "uuid": "af90439f-ac28-4008-a2ce-1eb41f41975e",
@@ -297,7 +297,7 @@
         "convert"
       ],
       "region": "slovakia",
-      "file": "social-security/build-socpoist-rlfo-xml.md"
+      "file": "social-security/skills/build-socpoist-rlfo-xml.md"
     },
     {
       "uuid": "79f1ebd6-5e36-439b-85e5-cdfdbd6a844c",
@@ -317,7 +317,7 @@
         "build"
       ],
       "region": "slovakia",
-      "file": "social-security/build-socpoist-vpp-xml.md"
+      "file": "social-security/skills/build-socpoist-vpp-xml.md"
     },
     {
       "uuid": "d3961603-4046-479c-b8bc-dd94db9e07c0",
@@ -337,7 +337,7 @@
         "build"
       ],
       "region": "czech",
-      "file": "social-security/build-zp-hoz-xml.md"
+      "file": "social-security/skills/build-zp-hoz-xml.md"
     },
     {
       "uuid": "820a83b1-0d36-4983-ae6b-38d0c0af6737",
@@ -358,7 +358,7 @@
         "ico"
       ],
       "region": "czech",
-      "file": "social-security/build-zp-pppz-xml.md"
+      "file": "social-security/skills/build-zp-pppz-xml.md"
     }
   ]
 }

@@ -30,7 +30,7 @@ Collect the source data for the United Arab Emirates Healthcare Data Exchange cy
 حوّل زيارة سريرية وبيانات الفوترة إلى ملف مطالبة DHA eClaim بصيغة XML — المطالبة الصحية الإلكترونية التي يقدّمها مزوّدو دبي عبر منصة eClaimLink التابعة لهيئة الصحة بدبي (DHA) — معرّفات المرسِل والمستلِم، وبيانات المنتفع والهوية الإماراتية، وتشخيصات ICD-10-CM، وأنشطة بأكواد CPT/HCPCS والأدوية، والموافقة المسبقة، ومطابقتها مع إشعار الدفع، مع مثال
 
 
-[View skill details →](/ai-artifacts/healthcare/build-dha-eclaim-xml.html)
+[View skill details →](/ai-artifacts/healthcare/skills/build-dha-eclaim-xml.html)
 
 > **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
 
@@ -45,7 +45,7 @@ Collect the source data for the United Arab Emirates Healthcare Data Exchange cy
 حوّل زيارة سريرية إلى ملف Claim.Submission بصيغة XML وفق قاموس بيانات شفافية التابع لدائرة الصحة بأبوظبي للإرسال عبر منصة شفافية/رعاية — معرّفات المرسِل والمستلِم (ترخيص المزوّد، الدافع)، بيانات المطالبة (المنتفع، رقم الهوية الإماراتية، الإجمالي/حصة المريض/الصافي)، تشخيصات ICD-10-CM، أنشطة بأكواد CPT/HCPCS وأكواد الأدوية والخدمات، الموافقة المسبقة، مع مثال جاهز ومطابقته مع إشعار الدفع (Remittance.Advice)
 
 
-[View skill details →](/ai-artifacts/healthcare/build-doh-shafafiya-xml.html)
+[View skill details →](/ai-artifacts/healthcare/skills/build-doh-shafafiya-xml.html)
 
 > **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
 
@@ -60,7 +60,7 @@ Collect the source data for the United Arab Emirates Healthcare Data Exchange cy
 حوّل وصفة طبية سريرية إلى ملف الوصفة الطبية الإلكترونية بصيغة XML ضمن منظومة eClaimLink التابعة لهيئة الصحة بدبي (DHA) — رأس الوصفة وتوجيهها، وبيانات المنتفع والدافع والهوية الإماراتية، والطبيب الواصف برقم ترخيص DHA، والتشخيصات بترميز ICD-10-CM، وأسطر الأدوية بكود دواء دبي (DDC) مع الجرعة والتكرار والمدة والكمية، وعدد السجلات، مع مثال يُربط لاحقاً بمطالبة الصيدلية
 
 
-[View skill details →](/ai-artifacts/healthcare/build-eprescription-eclaim.html)
+[View skill details →](/ai-artifacts/healthcare/skills/build-eprescription-eclaim.html)
 
 > **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
 

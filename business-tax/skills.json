@@ -20,7 +20,7 @@
         "convert"
       ],
       "region": "us",
-      "file": "business-tax/build-1065-mef-xml.md"
+      "file": "business-tax/skills/build-1065-mef-xml.md"
     },
     {
       "uuid": "fb5b742f-d38b-42fd-80d5-5d8a7f3c4476",
@@ -41,7 +41,7 @@
         "convert"
       ],
       "region": "us",
-      "file": "business-tax/build-1120-mef-xml.md"
+      "file": "business-tax/skills/build-1120-mef-xml.md"
     },
     {
       "uuid": "887cf023-d337-45aa-968a-33118ef97437",
@@ -58,7 +58,7 @@
         "build"
       ],
       "region": "us",
-      "file": "business-tax/build-1120s-mef-xml.md"
+      "file": "business-tax/skills/build-1120s-mef-xml.md"
     },
     {
       "uuid": "038ee6a0-a178-45db-8ef8-8fe737781aa4",
@@ -73,7 +73,7 @@
         "build"
       ],
       "region": "us",
-      "file": "business-tax/build-delaware-franchise-report.md"
+      "file": "business-tax/skills/build-delaware-franchise-report.md"
     },
     {
       "uuid": "d8e00448-aac8-4d64-93e9-130bd360744c",
@@ -89,7 +89,7 @@
         "parse"
       ],
       "region": "us",
-      "file": "business-tax/parse-schedule-k1.md"
+      "file": "business-tax/skills/parse-schedule-k1.md"
     }
   ]
 }

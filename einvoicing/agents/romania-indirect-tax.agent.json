@@ -20,7 +20,7 @@
       "name": "Build a RO e-Factura UBL 2.1 Invoice XML (ANAF)",
       "skillId": "acf0e419-f6a2-441c-bf1d-de745001e677",
       "region": "romania",
-      "skillFile": "einvoicing/build-ro-efactura-ubl-xml.md",
+      "skillFile": "einvoicing/skills/build-ro-efactura-ubl-xml.md",
       "description": "Convert invoice data into a CIUS-RO UBL 2.1 Invoice XML for upload to the ANAF RO e-Factura system via SPV — EN 16931 + CIUS-RO business rules, CompanyID with RO VAT prefix, county CountrySubentityCode, TaxTotal/TaxSubtotal with TVA rates and LegalMonetaryTotal"
     },
     {
@@ -29,7 +29,7 @@
       "name": "Build a RO e-Transport Declaration XML (ANAF)",
       "skillId": "60ba2333-7dfa-4598-a655-c78bd213a3e8",
       "region": "romania",
-      "skillFile": "logistics/build-ro-etransport.md",
+      "skillFile": "logistics/skills/build-ro-etransport.md",
       "description": "Convert a road shipment of high-fiscal-risk goods into the Romanian RO e-Transport declaration XML sent to ANAF SPV to obtain the UIT code — declaration type, CN/NC goods codes, sender/recipient, transport vehicle and transporter CUI, route, gross weight, value and validity window"
     },
     {
@@ -38,7 +38,7 @@
       "name": "Build the D300 VAT Return XML (Decont de TVA)",
       "skillId": "61a76704-d262-44ef-a1bc-7bd45c5a19a2",
       "region": "romania",
-      "skillFile": "vat/build-d300-vat-return.md",
+      "skillFile": "vat/skills/build-d300-vat-return.md",
       "description": "Convert a VAT ledger into the Romanian D300 (Decont de TVA) XML for ANAF — output and input TVA by rate, intra-EU acquisitions and reverse-charge rows, official rand numbering, sold TVA de plata / de recuperat, and consistency with e-Factura and SAF-T"
     },
     {

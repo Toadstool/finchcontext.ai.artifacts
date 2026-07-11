@@ -30,7 +30,7 @@ Collect the source data for the United States Federal Business Income Tax cycle 
 Convert partnership books and per-partner allocations into a Form 1065 (U.S. Return of Partnership Income) Partnership MeF XML with Schedule K and per-partner Schedule K-1 — distributive-share allocation (ΣK-1 = K), separately-stated items, tax-basis capital accounts, M-1/M-3, BBA representative, deadlines, and a worked example
 
 
-[View skill details →](/ai-artifacts/business-tax/build-1065-mef-xml.html)
+[View skill details →](/ai-artifacts/business-tax/skills/build-1065-mef-xml.html)
 
 > **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
 
@@ -45,7 +45,7 @@ Convert partnership books and per-partner allocations into a Form 1065 (U.S. Ret
 Convert a Schedule K-1 (1065/1120-S) into structured JSON — every box and code pair, resolved STMT statements including 199A, and a recomputed capital-account roll-forward
 
 
-[View skill details →](/ai-artifacts/business-tax/parse-schedule-k1.html)
+[View skill details →](/ai-artifacts/business-tax/skills/parse-schedule-k1.html)
 
 > **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
 
@@ -60,7 +60,7 @@ Convert a Schedule K-1 (1065/1120-S) into structured JSON — every box and code
 Convert C-corporation financials into a Form 1120 (U.S. Corporation Income Tax Return) Business MeF XML — income/deduction lines, Schedules C/J/K/L/M-1 or M-3, 21% tax computation, balance-sheet and book-to-tax reconciliation, e-file mandate thresholds, deadlines, and a worked example
 
 
-[View skill details →](/ai-artifacts/business-tax/build-1120-mef-xml.html)
+[View skill details →](/ai-artifacts/business-tax/skills/build-1120-mef-xml.html)
 
 > **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
 
@@ -75,7 +75,7 @@ Convert C-corporation financials into a Form 1120 (U.S. Corporation Income Tax R
 Convert an S-corporation's books into Form 1120-S MeF XML — ordinary business income, Schedule K totals and per-shareholder K-1 allocations — for an authorized e-file provider
 
 
-[View skill details →](/ai-artifacts/business-tax/build-1120s-mef-xml.html)
+[View skill details →](/ai-artifacts/business-tax/skills/build-1120s-mef-xml.html)
 
 > **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
 
@@ -90,7 +90,7 @@ Convert an S-corporation's books into Form 1120-S MeF XML — ordinary business 
 Convert a nonprofit's books into the Form 990 MeF XML — revenue, three-column functional expenses, balance sheet and Schedule A public-support test, all recomputed
 
 
-[View skill details →](/ai-artifacts/exempt-orgs/build-990-mef-xml.html)
+[View skill details →](/ai-artifacts/exempt-orgs/skills/build-990-mef-xml.html)
 
 > **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
 
@@ -105,7 +105,7 @@ Convert a nonprofit's books into the Form 990 MeF XML — revenue, three-column 
 Convert cap-table and balance-sheet data into the Delaware annual report dataset — franchise tax computed under both methods with the lower selected — due March 1
 
 
-[View skill details →](/ai-artifacts/business-tax/build-delaware-franchise-report.html)
+[View skill details →](/ai-artifacts/business-tax/skills/build-delaware-franchise-report.html)
 
 > **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
 

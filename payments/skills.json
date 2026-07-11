@@ -17,7 +17,7 @@
         "convert"
       ],
       "region": "uk",
-      "file": "payments/build-bacs-standard18-file.md"
+      "file": "payments/skills/build-bacs-standard18-file.md"
     },
     {
       "uuid": "c5f90648-2707-4497-9664-97c70afe3854",
@@ -33,7 +33,7 @@
         "convert"
       ],
       "region": "australia",
-      "file": "payments/build-becs-aba-file.md"
+      "file": "payments/skills/build-becs-aba-file.md"
     },
     {
       "uuid": "8f0cd9ff-4ba1-420b-9037-4669271695b2",
@@ -49,7 +49,7 @@
         "convert"
       ],
       "region": "brazil",
-      "file": "payments/build-cnab240-file.md"
+      "file": "payments/skills/build-cnab240-file.md"
     },
     {
       "uuid": "b95b8309-c6d1-4c4a-9d38-7c2c3d62bb68",
@@ -66,7 +66,7 @@
         "convert"
       ],
       "region": "canada",
-      "file": "payments/build-cpa005-eft-file.md"
+      "file": "payments/skills/build-cpa005-eft-file.md"
     },
     {
       "uuid": "cd1d6109-9645-4b09-908a-eebef609ac02",
@@ -83,7 +83,7 @@
         "build"
       ],
       "region": "us",
-      "file": "payments/build-fedwire-pacs008.md"
+      "file": "payments/skills/build-fedwire-pacs008.md"
     },
     {
       "uuid": "cb932688-2bdc-4407-82b3-ba3eb69b3cd9",
@@ -104,7 +104,7 @@
         "bank file"
       ],
       "region": "universal",
-      "file": "payments/build-iso20022-pain001.md"
+      "file": "payments/skills/build-iso20022-pain001.md"
     },
     {
       "uuid": "8460a7cd-ebd5-4232-b707-d4061d0df70e",
@@ -120,7 +120,7 @@
         "convert"
       ],
       "region": "india",
-      "file": "payments/build-nach-mandate-file.md"
+      "file": "payments/skills/build-nach-mandate-file.md"
     },
     {
       "uuid": "98972a22-d6f2-4681-9f71-599bf0e4ae04",
@@ -139,7 +139,7 @@
         "convert"
       ],
       "region": "us",
-      "file": "payments/build-nacha-ach-file.md"
+      "file": "payments/skills/build-nacha-ach-file.md"
     },
     {
       "uuid": "c8961fb7-948a-4b0c-8ab1-514ca3b2cdaf",
@@ -159,7 +159,7 @@
         "creditor identifier"
       ],
       "region": "universal",
-      "file": "payments/build-sepa-direct-debit-pain008.md"
+      "file": "payments/skills/build-sepa-direct-debit-pain008.md"
     },
     {
       "uuid": "0a8fb4c5-43d4-4689-afb3-3ab74aecc223",
@@ -174,7 +174,7 @@
         "build"
       ],
       "region": "switzerland",
-      "file": "payments/build-swiss-qr-bill.md"
+      "file": "payments/skills/build-swiss-qr-bill.md"
     },
     {
       "uuid": "2899c26a-8964-443b-9a71-b525dd399230",
@@ -189,7 +189,7 @@
         "parse"
       ],
       "region": "universal",
-      "file": "payments/parse-pain002-status.md"
+      "file": "payments/skills/parse-pain002-status.md"
     }
   ]
 }

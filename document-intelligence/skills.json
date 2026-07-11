@@ -15,7 +15,7 @@
         "build"
       ],
       "region": "universal",
-      "file": "document-intelligence/build-board-briefing-pack.md"
+      "file": "document-intelligence/skills/build-board-briefing-pack.md"
     },
     {
       "uuid": "d060c69b-4601-4e89-a0db-c85566c0f60d",
@@ -31,7 +31,7 @@
         "build"
       ],
       "region": "universal",
-      "file": "document-intelligence/build-contextual-document-review.md"
+      "file": "document-intelligence/skills/build-contextual-document-review.md"
     },
     {
       "uuid": "4b4036ea-65a6-4d6f-af4c-f03424b42ce0",
@@ -47,7 +47,7 @@
         "build"
       ],
       "region": "universal",
-      "file": "document-intelligence/build-document-delta-summary.md"
+      "file": "document-intelligence/skills/build-document-delta-summary.md"
     },
     {
       "uuid": "7b012f38-0381-48d7-bbd4-ffb57f4b1636",
@@ -63,7 +63,7 @@
         "build"
       ],
       "region": "universal",
-      "file": "document-intelligence/build-document-summary.md"
+      "file": "document-intelligence/skills/build-document-summary.md"
     },
     {
       "uuid": "92ce2078-f274-4331-a872-998299cb0db7",
@@ -79,7 +79,7 @@
         "build"
       ],
       "region": "universal",
-      "file": "document-intelligence/build-executive-summary.md"
+      "file": "document-intelligence/skills/build-executive-summary.md"
     },
     {
       "uuid": "8689c67d-3022-42a7-9cd7-b61ae51fd446",
@@ -95,7 +95,7 @@
         "build"
       ],
       "region": "universal",
-      "file": "document-intelligence/build-minutes-decisions-actions-register.md"
+      "file": "document-intelligence/skills/build-minutes-decisions-actions-register.md"
     },
     {
       "uuid": "2147ae28-135b-42bb-8156-46bb15582bfb",
@@ -111,7 +111,7 @@
         "build"
       ],
       "region": "universal",
-      "file": "document-intelligence/build-plain-language-rewrite-plan.md"
+      "file": "document-intelligence/skills/build-plain-language-rewrite-plan.md"
     },
     {
       "uuid": "c46d6376-034d-40f1-bbe3-f573b211fcda",
@@ -128,7 +128,7 @@
         "build"
       ],
       "region": "universal",
-      "file": "document-intelligence/build-regulatory-change-impact-brief.md"
+      "file": "document-intelligence/skills/build-regulatory-change-impact-brief.md"
     }
   ]
 }

@@ -20,7 +20,7 @@
         "convert"
       ],
       "region": "mexico",
-      "file": "accounting/build-contabilidad-electronica-xml.md"
+      "file": "accounting/skills/build-contabilidad-electronica-xml.md"
     },
     {
       "uuid": "66f95d46-a674-48b5-b3f6-1675871d06c9",
@@ -40,7 +40,7 @@
         "convert"
       ],
       "region": "turkey",
-      "file": "accounting/build-e-defter-gib.md"
+      "file": "accounting/skills/build-e-defter-gib.md"
     },
     {
       "uuid": "91c27c54-66ef-475c-8e44-e52ad6188ac0",
@@ -56,7 +56,7 @@
         "build"
       ],
       "region": "brazil",
-      "file": "accounting/build-sped-ecd.md"
+      "file": "accounting/skills/build-sped-ecd.md"
     }
   ]
 }

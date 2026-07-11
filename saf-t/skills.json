@@ -20,7 +20,7 @@
         "convert"
       ],
       "region": "romania",
-      "file": "saf-t/build-saft-d406-assets.md"
+      "file": "saf-t/skills/build-saft-d406-assets.md"
     },
     {
       "uuid": "eaec00aa-cc2f-4bab-be8a-ffea4c5f9df6",
@@ -42,7 +42,7 @@
         "convert"
       ],
       "region": "romania",
-      "file": "saf-t/build-saft-d406-stocks.md"
+      "file": "saf-t/skills/build-saft-d406-stocks.md"
     },
     {
       "uuid": "7f089117-50c7-4709-a79a-36d1e73b1b5b",
@@ -62,7 +62,7 @@
         "convert"
       ],
       "region": "romania",
-      "file": "saf-t/build-saft-d406.md"
+      "file": "saf-t/skills/build-saft-d406.md"
     },
     {
       "uuid": "2b8bff0a-8fc7-4b4b-a006-c61302d97788",
@@ -78,7 +78,7 @@
         "build"
       ],
       "region": "norway",
-      "file": "saf-t/build-saft-financial.md"
+      "file": "saf-t/skills/build-saft-financial.md"
     },
     {
       "uuid": "352f123d-b80e-4c50-b1a2-4444007eac7c",
@@ -99,7 +99,7 @@
         "convert"
       ],
       "region": "portugal",
-      "file": "saf-t/build-saft-pt-billing.md"
+      "file": "saf-t/skills/build-saft-pt-billing.md"
     },
     {
       "uuid": "bd4effc2-1fe6-4895-918e-8dfed38bf15c",
@@ -118,7 +118,7 @@
         "convert"
       ],
       "region": "portugal",
-      "file": "saf-t/build-saft-pt.md"
+      "file": "saf-t/skills/build-saft-pt.md"
     }
   ]
 }

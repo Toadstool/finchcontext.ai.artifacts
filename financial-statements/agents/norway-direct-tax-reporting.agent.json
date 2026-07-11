@@ -20,7 +20,7 @@
       "name": "Build the Annual Accounts Filing (Regnskapsregisteret)",
       "skillId": "9e4c8683-a2b7-4f91-baed-e981d05d7933",
       "region": "norway",
-      "skillFile": "financial-statements/build-regnskapsregisteret-arsregnskap.md",
+      "skillFile": "financial-statements/skills/build-regnskapsregisteret-arsregnskap.md",
       "description": "Convert adopted Norwegian annual accounts into the Regnskapsregisteret filing dataset — register layouts, recomputed result chain and balance equality, adoption metadata — via Altinn"
     },
     {
@@ -29,7 +29,7 @@
       "name": "Build a Norway Personal Tax-Optimization Plan (JSON)",
       "skillId": "23925329-a757-4ec9-a7f4-0c70402ee031",
       "region": "norway",
-      "skillFile": "tax-optimization/build-norway-tax-optimization-plan.md",
+      "skillFile": "tax-optimization/skills/build-norway-tax-optimization-plan.md",
       "description": "Convert a Norway taxpayer's income and asset profile into a prioritized tax-optimization plan (JSON) — legal levers with their statutory basis, estimated saving, eligibility and deadline."
     },
     {
@@ -38,7 +38,7 @@
       "name": "Build the Norwegian Company Tax Return (Skattemelding)",
       "skillId": "b71016b6-a2e4-48f7-8831-1e80f0bd76bf",
       "region": "norway",
-      "skillFile": "tax/build-skattemelding-company.md",
+      "skillFile": "tax/skills/build-skattemelding-company.md",
       "description": "Convert an AS's books into the new company skattemelding dataset — næringsspesifikasjon, saldo depreciation, temporary-difference roll and a recomputed taxable-income walk at 22%"
     },
     {

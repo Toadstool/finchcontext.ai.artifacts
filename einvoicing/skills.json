@@ -20,7 +20,7 @@
         "convert"
       ],
       "region": "turkey",
-      "file": "einvoicing/build-e-arsiv-fatura-xml.md"
+      "file": "einvoicing/skills/build-e-arsiv-fatura-xml.md"
     },
     {
       "uuid": "2e80580b-b41c-40cf-944e-5e8c3b0428f3",
@@ -38,7 +38,7 @@
         "build"
       ],
       "region": "indonesia",
-      "file": "einvoicing/build-e-faktur-pajak-xml.md"
+      "file": "einvoicing/skills/build-e-faktur-pajak-xml.md"
     },
     {
       "uuid": "c409e4c1-8aaf-45e0-ad2a-dd52a2c1cb4e",
@@ -59,7 +59,7 @@
         "convert"
       ],
       "region": "turkey",
-      "file": "einvoicing/build-e-fatura-ubl-tr-xml.md"
+      "file": "einvoicing/skills/build-e-fatura-ubl-tr-xml.md"
     },
     {
       "uuid": "8a853d4a-1c44-45ce-bd4b-1692a7ab7664",
@@ -78,7 +78,7 @@
         "build"
       ],
       "region": "taiwan",
-      "file": "einvoicing/build-egui-uniform-invoice.md"
+      "file": "einvoicing/skills/build-egui-uniform-invoice.md"
     },
     {
       "uuid": "495bc2ae-4125-4b13-8870-5c8be0552df9",
@@ -98,7 +98,7 @@
         "convert"
       ],
       "region": "european-union",
-      "file": "einvoicing/build-en16931-peppol-bis-invoice-xml.md"
+      "file": "einvoicing/skills/build-en16931-peppol-bis-invoice-xml.md"
     },
     {
       "uuid": "428e9113-cc3b-40bf-9908-8b90ef27dbac",
@@ -117,7 +117,7 @@
         "build"
       ],
       "region": "korea",
-      "file": "einvoicing/build-etax-invoice-xml.md"
+      "file": "einvoicing/skills/build-etax-invoice-xml.md"
     },
     {
       "uuid": "e0b99cb1-6788-4078-8283-991482263b22",
@@ -136,7 +136,7 @@
         "convert"
       ],
       "region": "argentina",
-      "file": "einvoicing/build-factura-electronica-cae.md"
+      "file": "einvoicing/skills/build-factura-electronica-cae.md"
     },
     {
       "uuid": "2dfdb870-5e46-41a7-bcce-d98045571be1",
@@ -157,7 +157,7 @@
         "xml"
       ],
       "region": "france",
-      "file": "einvoicing/build-france-einvoice-ubl-for-pdp.md"
+      "file": "einvoicing/skills/build-france-einvoice-ubl-for-pdp.md"
     },
     {
       "uuid": "2a56ab1e-f6d5-45ab-912e-c47d588d0bea",
@@ -178,7 +178,7 @@
         "ctc"
       ],
       "region": "france",
-      "file": "einvoicing/build-france-ereporting-transaction-data.md"
+      "file": "einvoicing/skills/build-france-ereporting-transaction-data.md"
     },
     {
       "uuid": "6f93c62b-729a-48d6-90a5-86d27a62bcf1",
@@ -195,7 +195,7 @@
         "build"
       ],
       "region": "china",
-      "file": "einvoicing/build-fully-digitalized-e-fapiao-data.md"
+      "file": "einvoicing/skills/build-fully-digitalized-e-fapiao-data.md"
     },
     {
       "uuid": "b9b77411-e17b-4689-bdad-6be5b78be7fa",
@@ -215,7 +215,7 @@
         "convert"
       ],
       "region": "singapore",
-      "file": "einvoicing/build-invoicenow-peppol-invoice.md"
+      "file": "einvoicing/skills/build-invoicenow-peppol-invoice.md"
     },
     {
       "uuid": "97c50254-a89c-439d-834a-4839ec1ae267",
@@ -233,7 +233,7 @@
         "convert"
       ],
       "region": "malaysia",
-      "file": "einvoicing/build-myinvois-einvoice.md"
+      "file": "einvoicing/skills/build-myinvois-einvoice.md"
     },
     {
       "uuid": "0c9efe43-d9e9-4496-adf3-f68e32291291",
@@ -252,7 +252,7 @@
         "convert"
       ],
       "region": "australia",
-      "file": "einvoicing/build-peppol-a-nz-einvoice.md"
+      "file": "einvoicing/skills/build-peppol-a-nz-einvoice.md"
     },
     {
       "uuid": "d493d2b4-4c5e-46a2-8c11-a645631309f3",
@@ -275,7 +275,7 @@
         "convert"
       ],
       "region": "belgium",
-      "file": "einvoicing/build-peppol-be-invoice.md"
+      "file": "einvoicing/skills/build-peppol-be-invoice.md"
     },
     {
       "uuid": "acf0e419-f6a2-441c-bf1d-de745001e677",
@@ -296,7 +296,7 @@
         "convert"
       ],
       "region": "romania",
-      "file": "einvoicing/build-ro-efactura-ubl-xml.md"
+      "file": "einvoicing/skills/build-ro-efactura-ubl-xml.md"
     },
     {
       "uuid": "ece5ca77-ce27-48cc-aeb7-5f47252d12d9",
@@ -318,7 +318,7 @@
         "convert"
       ],
       "region": "spain",
-      "file": "einvoicing/build-ticketbai-xml.md"
+      "file": "einvoicing/skills/build-ticketbai-xml.md"
     },
     {
       "uuid": "9cc22413-6775-4cbe-b0f8-5ca039c84efa",
@@ -339,7 +339,7 @@
         "build"
       ],
       "region": "uae",
-      "file": "einvoicing/build-uae-einvoice-pint-ae-5corner.md"
+      "file": "einvoicing/skills/build-uae-einvoice-pint-ae-5corner.md"
     },
     {
       "uuid": "46b46b3e-c66b-4b5f-89e1-e795a6b9770c",
@@ -360,7 +360,7 @@
         "convert"
       ],
       "region": "spain",
-      "file": "einvoicing/build-verifactu-registro-alta-xml.md"
+      "file": "einvoicing/skills/build-verifactu-registro-alta-xml.md"
     },
     {
       "uuid": "abea1197-c3bb-432f-848c-6e09a8581827",
@@ -381,7 +381,7 @@
         "xml"
       ],
       "region": "saudi-arabia",
-      "file": "einvoicing/build-zatca-fatoorah-xml.md"
+      "file": "einvoicing/skills/build-zatca-fatoorah-xml.md"
     },
     {
       "uuid": "73826844-cf28-464c-98a5-1b915bcff387",
@@ -402,7 +402,7 @@
         "generate"
       ],
       "region": "mexico",
-      "file": "einvoicing/generate-cfdi-40-xml.md"
+      "file": "einvoicing/skills/generate-cfdi-40-xml.md"
     },
     {
       "uuid": "5a44189b-6f98-40e8-8e85-fa54e2247db1",
@@ -423,7 +423,7 @@
         "generate"
       ],
       "region": "mexico",
-      "file": "einvoicing/generate-cfdi-retenciones-xml.md"
+      "file": "einvoicing/skills/generate-cfdi-retenciones-xml.md"
     },
     {
       "uuid": "48154920-bba4-4cb2-b718-d0500406ce8d",
@@ -444,7 +444,7 @@
         "convert"
       ],
       "region": "italy",
-      "file": "einvoicing/generate-cross-border-td-sdi-xml.md"
+      "file": "einvoicing/skills/generate-cross-border-td-sdi-xml.md"
     },
     {
       "uuid": "1a950c8c-7be3-4419-8187-b7dd49cadf2f",
@@ -465,7 +465,7 @@
         "financna sprava"
       ],
       "region": "slovakia",
-      "file": "einvoicing/generate-en16931-ubl-xml.md"
+      "file": "einvoicing/skills/generate-en16931-ubl-xml.md"
     },
     {
       "uuid": "7002e985-bc93-40bb-85ea-9670a2778d21",
@@ -485,7 +485,7 @@
         "convert"
       ],
       "region": "spain",
-      "file": "einvoicing/generate-facturae-xml.md"
+      "file": "einvoicing/skills/generate-facturae-xml.md"
     },
     {
       "uuid": "4eaac6af-d523-4c96-9090-7579a3af758a",
@@ -506,7 +506,7 @@
         "dgfip"
       ],
       "region": "france",
-      "file": "einvoicing/generate-facturx-xml.md"
+      "file": "einvoicing/skills/generate-facturx-xml.md"
     },
     {
       "uuid": "dcdd61e3-e7be-4e58-873e-d51acee6c929",
@@ -526,7 +526,7 @@
         "convert"
       ],
       "region": "italy",
-      "file": "einvoicing/generate-fatturapa-xml.md"
+      "file": "einvoicing/skills/generate-fatturapa-xml.md"
     },
     {
       "uuid": "c3cda8a3-75ee-46c5-9ba2-685307257ce6",
@@ -547,7 +547,7 @@
         "nic"
       ],
       "region": "india",
-      "file": "einvoicing/generate-gst-einvoice-irn-json.md"
+      "file": "einvoicing/skills/generate-gst-einvoice-irn-json.md"
     },
     {
       "uuid": "94874fa6-e7b9-4156-8cce-d61cdc16bc14",
@@ -568,7 +568,7 @@
         "dic"
       ],
       "region": "czech",
-      "file": "einvoicing/generate-isdoc-xml.md"
+      "file": "einvoicing/skills/generate-isdoc-xml.md"
     },
     {
       "uuid": "3663e86b-e2f2-4508-9191-504a838102aa",
@@ -588,7 +588,7 @@
         "convert"
       ],
       "region": "brazil",
-      "file": "einvoicing/generate-nfe-xml.md"
+      "file": "einvoicing/skills/generate-nfe-xml.md"
     },
     {
       "uuid": "350aa3d7-ddf5-4a04-a45e-26b2c4feb818",
@@ -609,7 +609,7 @@
         "convert"
       ],
       "region": "brazil",
-      "file": "einvoicing/generate-nfse-padrao-nacional-xml.md"
+      "file": "einvoicing/skills/generate-nfse-padrao-nacional-xml.md"
     },
     {
       "uuid": "25aedaee-2bb4-4cb6-b7b1-a49cb18df0b8",
@@ -630,7 +630,7 @@
         "xml"
       ],
       "region": "uae",
-      "file": "einvoicing/generate-pint-ae-invoice-xml.md"
+      "file": "einvoicing/skills/generate-pint-ae-invoice-xml.md"
     },
     {
       "uuid": "e2589a4f-ce85-4714-9943-ad419c48b52e",
@@ -651,7 +651,7 @@
         "kosit"
       ],
       "region": "germany",
-      "file": "einvoicing/generate-xrechnung-xml.md"
+      "file": "einvoicing/skills/generate-xrechnung-xml.md"
     }
   ]
 }

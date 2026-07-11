@@ -15,7 +15,7 @@
         "build"
       ],
       "region": "india",
-      "file": "tax-audit/build-form-3cd-json.md"
+      "file": "tax-audit/skills/build-form-3cd-json.md"
     },
     {
       "uuid": "67a0c2e2-9c6f-4b30-93f9-75e7eb36b7ec",
@@ -35,7 +35,7 @@
         "convert"
       ],
       "region": "us",
-      "file": "tax-audit/build-irs-idr-response-index.md"
+      "file": "tax-audit/skills/build-irs-idr-response-index.md"
     }
   ]
 }

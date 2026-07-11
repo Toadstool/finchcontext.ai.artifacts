@@ -21,7 +21,7 @@
         "convert"
       ],
       "region": "us",
-      "file": "healthcare-edi/build-270-271-eligibility-edi.md"
+      "file": "healthcare-edi/skills/build-270-271-eligibility-edi.md"
     },
     {
       "uuid": "ec02eb0e-9680-4f93-9d7c-375d0980ec84",
@@ -38,7 +38,7 @@
         "parse"
       ],
       "region": "us",
-      "file": "healthcare-edi/build-276-277-claim-status-edi.md"
+      "file": "healthcare-edi/skills/build-276-277-claim-status-edi.md"
     },
     {
       "uuid": "17076c1a-4728-47ca-a02e-7ede39b53829",
@@ -54,7 +54,7 @@
         "parse"
       ],
       "region": "us",
-      "file": "healthcare-edi/build-278-prior-authorization-edi.md"
+      "file": "healthcare-edi/skills/build-278-prior-authorization-edi.md"
     },
     {
       "uuid": "1db3ce21-0713-4d72-a992-aeb4ee778ae5",
@@ -69,7 +69,7 @@
         "build"
       ],
       "region": "us",
-      "file": "healthcare-edi/build-820-premium-payment-edi.md"
+      "file": "healthcare-edi/skills/build-820-premium-payment-edi.md"
     },
     {
       "uuid": "59df132a-a42b-4729-bb5d-7dd7686d6c58",
@@ -90,7 +90,7 @@
         "convert"
       ],
       "region": "us",
-      "file": "healthcare-edi/build-834-enrollment-edi.md"
+      "file": "healthcare-edi/skills/build-834-enrollment-edi.md"
     },
     {
       "uuid": "3f07631f-a7ba-4a60-9790-df22f863d0a6",
@@ -112,7 +112,7 @@
         "convert"
       ],
       "region": "us",
-      "file": "healthcare-edi/build-837-claim-edi.md"
+      "file": "healthcare-edi/skills/build-837-claim-edi.md"
     },
     {
       "uuid": "64d9e6e7-e87d-4b54-8927-14be3db11d45",
@@ -133,7 +133,7 @@
         "convert"
       ],
       "region": "us",
-      "file": "healthcare-edi/build-aca-1095c-air-xml.md"
+      "file": "healthcare-edi/skills/build-aca-1095c-air-xml.md"
     },
     {
       "uuid": "e3fa51f7-1809-4145-b4ec-a8a8f87f8101",
@@ -153,7 +153,7 @@
         "convert"
       ],
       "region": "us",
-      "file": "healthcare-edi/build-script-eprescribe.md"
+      "file": "healthcare-edi/skills/build-script-eprescribe.md"
     },
     {
       "uuid": "77d14ce2-3c78-40a1-b488-e140a2715a65",
@@ -175,7 +175,7 @@
         "parse"
       ],
       "region": "us",
-      "file": "healthcare-edi/parse-835-remittance-edi.md"
+      "file": "healthcare-edi/skills/parse-835-remittance-edi.md"
     },
     {
       "uuid": "9bda8a41-34de-4bb8-afe5-bcb995720cfb",
@@ -191,7 +191,7 @@
         "parse"
       ],
       "region": "us",
-      "file": "healthcare-edi/parse-999-277ca-acknowledgment.md"
+      "file": "healthcare-edi/skills/parse-999-277ca-acknowledgment.md"
     }
   ]
 }

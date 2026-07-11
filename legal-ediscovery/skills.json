@@ -19,7 +19,7 @@
         "convert"
       ],
       "region": "us",
-      "file": "legal-ediscovery/build-concordance-dat-load-file.md"
+      "file": "legal-ediscovery/skills/build-concordance-dat-load-file.md"
     },
     {
       "uuid": "5a5aeb28-4fa7-4fa6-9946-ae60ce65c2d8",
@@ -39,7 +39,7 @@
         "preservation"
       ],
       "region": "us",
-      "file": "legal-ediscovery/build-custodian-esi-source-map.md"
+      "file": "legal-ediscovery/skills/build-custodian-esi-source-map.md"
     },
     {
       "uuid": "2ef13298-613a-4062-abfb-f0cf3a26d9c0",
@@ -55,7 +55,7 @@
         "convert"
       ],
       "region": "australia",
-      "file": "legal-ediscovery/build-default-document-protocol-load-file.md"
+      "file": "legal-ediscovery/skills/build-default-document-protocol-load-file.md"
     },
     {
       "uuid": "5c248d8e-b4ff-423f-8fec-b1b0337f02a8",
@@ -76,7 +76,7 @@
         "build"
       ],
       "region": "germany",
-      "file": "legal-ediscovery/build-dsgvo-ediscovery-impact-assessment.md"
+      "file": "legal-ediscovery/skills/build-dsgvo-ediscovery-impact-assessment.md"
     },
     {
       "uuid": "eff1a3ed-5c6d-417d-90bc-4a9fef620411",
@@ -96,7 +96,7 @@
         "convert"
       ],
       "region": "us",
-      "file": "legal-ediscovery/build-edrm-xml-package.md"
+      "file": "legal-ediscovery/skills/build-edrm-xml-package.md"
     },
     {
       "uuid": "f1301980-2c05-4a90-b3be-0cbe84a34808",
@@ -115,7 +115,7 @@
         "build"
       ],
       "region": "uk",
-      "file": "legal-ediscovery/build-extended-disclosure-models-draft.md"
+      "file": "legal-ediscovery/skills/build-extended-disclosure-models-draft.md"
     },
     {
       "uuid": "f15b1d78-dbd6-440a-b64b-7cf61b394565",
@@ -135,7 +135,7 @@
         "tar"
       ],
       "region": "us",
-      "file": "legal-ediscovery/build-frcp-26f-esi-protocol.md"
+      "file": "legal-ediscovery/skills/build-frcp-26f-esi-protocol.md"
     },
     {
       "uuid": "32206a1c-4831-47bf-a7ed-06bf425657c4",
@@ -156,7 +156,7 @@
         "bmf"
       ],
       "region": "germany",
-      "file": "legal-ediscovery/build-gobd-index-xml.md"
+      "file": "legal-ediscovery/skills/build-gobd-index-xml.md"
     },
     {
       "uuid": "362d21f3-199e-44d7-99ca-33b4f0c150ed",
@@ -176,7 +176,7 @@
         "escalation"
       ],
       "region": "us",
-      "file": "legal-ediscovery/build-hold-compliance-report.md"
+      "file": "legal-ediscovery/skills/build-hold-compliance-report.md"
     },
     {
       "uuid": "70cb1b5d-82f1-4d2e-aaed-e1817951bb7b",
@@ -192,7 +192,7 @@
         "convert"
       ],
       "region": "canada",
-      "file": "legal-ediscovery/build-ledes-1998b-billing-canada.md"
+      "file": "legal-ediscovery/skills/build-ledes-1998b-billing-canada.md"
     },
     {
       "uuid": "86d5239f-b803-4ded-934f-0ca9d39da375",
@@ -208,7 +208,7 @@
         "convert"
       ],
       "region": "india",
-      "file": "legal-ediscovery/build-ledes-1998b-billing-india.md"
+      "file": "legal-ediscovery/skills/build-ledes-1998b-billing-india.md"
     },
     {
       "uuid": "b02b9765-54af-40f9-b087-9e3778f0751d",
@@ -228,7 +228,7 @@
         "convert"
       ],
       "region": "us",
-      "file": "legal-ediscovery/build-ledes-1998b-invoice.md"
+      "file": "legal-ediscovery/skills/build-ledes-1998b-invoice.md"
     },
     {
       "uuid": "5bc1043d-f6d1-4d1a-88e1-05be9b6e4646",
@@ -246,7 +246,7 @@
         "build"
       ],
       "region": "uk",
-      "file": "legal-ediscovery/build-ledes-1998b-uk-invoice.md"
+      "file": "legal-ediscovery/skills/build-ledes-1998b-uk-invoice.md"
     },
     {
       "uuid": "3e52d1d1-639f-4af7-8515-4083020d4203",
@@ -269,7 +269,7 @@
         "build"
       ],
       "region": "us",
-      "file": "legal-ediscovery/build-legal-hold-notice-schema.md"
+      "file": "legal-ediscovery/skills/build-legal-hold-notice-schema.md"
     },
     {
       "uuid": "b322042d-4c29-4c7d-96ae-d4955283eecb",
@@ -288,7 +288,7 @@
         "build"
       ],
       "region": "uk",
-      "file": "legal-ediscovery/build-pd31b-edq-form.md"
+      "file": "legal-ediscovery/skills/build-pd31b-edq-form.md"
     },
     {
       "uuid": "7cc6a956-f986-4b7c-b992-ed659f102168",
@@ -311,7 +311,7 @@
         "build"
       ],
       "region": "us",
-      "file": "legal-ediscovery/build-privacy-review-log.md"
+      "file": "legal-ediscovery/skills/build-privacy-review-log.md"
     },
     {
       "uuid": "1f6b2a90-3c29-4f78-8f7e-a2c5c0002a53",
@@ -330,7 +330,7 @@
         "production"
       ],
       "region": "us",
-      "file": "legal-ediscovery/build-privilege-log.md"
+      "file": "legal-ediscovery/skills/build-privilege-log.md"
     },
     {
       "uuid": "00ac59d5-c8bb-461c-88d8-10949447e831",
@@ -350,7 +350,7 @@
         "validation"
       ],
       "region": "us",
-      "file": "legal-ediscovery/build-production-qc-report.md"
+      "file": "legal-ediscovery/skills/build-production-qc-report.md"
     },
     {
       "uuid": "1b36a60d-9ef2-443e-ab66-c5b55941558c",
@@ -369,7 +369,7 @@
         "rolling production"
       ],
       "region": "us",
-      "file": "legal-ediscovery/build-production-transmittal-letter.md"
+      "file": "legal-ediscovery/skills/build-production-transmittal-letter.md"
     },
     {
       "uuid": "c7f27868-34ea-40ce-b73c-d27a7e5eb9e1",
@@ -389,7 +389,7 @@
         "convert"
       ],
       "region": "us",
-      "file": "legal-ediscovery/build-redaction-instruction-set.md"
+      "file": "legal-ediscovery/skills/build-redaction-instruction-set.md"
     },
     {
       "uuid": "f4f0a111-8629-44a0-8376-01852cd1bb7e",
@@ -405,7 +405,7 @@
         "convert"
       ],
       "region": "canada",
-      "file": "legal-ediscovery/build-sedona-affidavit-of-documents.md"
+      "file": "legal-ediscovery/skills/build-sedona-affidavit-of-documents.md"
     },
     {
       "uuid": "803d28ee-a903-48c7-8d6e-436e7ba3e2af",
@@ -425,7 +425,7 @@
         "defensibility"
       ],
       "region": "us",
-      "file": "legal-ediscovery/build-tar-validation-report.md"
+      "file": "legal-ediscovery/skills/build-tar-validation-report.md"
     },
     {
       "uuid": "72145b80-19ec-453b-ae24-b5e1c581e7cc",
@@ -446,7 +446,7 @@
         "redaction"
       ],
       "region": "us",
-      "file": "legal-ediscovery/detect-pii-phi-in-document.md"
+      "file": "legal-ediscovery/skills/detect-pii-phi-in-document.md"
     },
     {
       "uuid": "bcd80beb-b0a7-463e-b438-bb3f6e804e24",
@@ -465,7 +465,7 @@
         "manifest"
       ],
       "region": "us",
-      "file": "legal-ediscovery/generate-bates-number-plan.md"
+      "file": "legal-ediscovery/skills/generate-bates-number-plan.md"
     },
     {
       "uuid": "69bfbbe5-7b30-4849-bd3d-1f21401a89a8",
@@ -485,7 +485,7 @@
         "custodian"
       ],
       "region": "us",
-      "file": "legal-ediscovery/generate-legal-hold-notice.md"
+      "file": "legal-ediscovery/skills/generate-legal-hold-notice.md"
     },
     {
       "uuid": "78e5a765-d173-4bc1-b030-3db09893103a",
@@ -504,7 +504,7 @@
         "generate"
       ],
       "region": "uk",
-      "file": "legal-ediscovery/generate-litigation-hold-uk.md"
+      "file": "legal-ediscovery/skills/generate-litigation-hold-uk.md"
     },
     {
       "uuid": "75afe2fb-c8e9-438a-aaf5-3bcd66c5deea",
@@ -524,7 +524,7 @@
         "qc"
       ],
       "region": "us",
-      "file": "legal-ediscovery/generate-review-coding-protocol.md"
+      "file": "legal-ediscovery/skills/generate-review-coding-protocol.md"
     }
   ]
 }

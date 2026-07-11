@@ -19,7 +19,7 @@
         "build"
       ],
       "region": "uae",
-      "file": "healthcare/build-dha-eclaim-xml.md"
+      "file": "healthcare/skills/build-dha-eclaim-xml.md"
     },
     {
       "uuid": "bee71cff-9a66-4d6c-a260-4887d1a9e0ce",
@@ -40,7 +40,7 @@
         "xml"
       ],
       "region": "france",
-      "file": "healthcare/build-dmp-vsm-cda.md"
+      "file": "healthcare/skills/build-dmp-vsm-cda.md"
     },
     {
       "uuid": "8768ca6b-b72c-428f-bcf1-02322a1ffac9",
@@ -61,7 +61,7 @@
         "رعاية"
       ],
       "region": "uae",
-      "file": "healthcare/build-doh-shafafiya-xml.md"
+      "file": "healthcare/skills/build-doh-shafafiya-xml.md"
     },
     {
       "uuid": "81011797-16fd-4475-8381-6d2119639299",
@@ -80,7 +80,7 @@
         "build"
       ],
       "region": "germany",
-      "file": "healthcare/build-eau-anfrage.md"
+      "file": "healthcare/skills/build-eau-anfrage.md"
     },
     {
       "uuid": "077744f3-f180-43c0-a38b-18105eff8989",
@@ -100,7 +100,7 @@
         "egeszsegugyi esemeny"
       ],
       "region": "hungary",
-      "file": "healthcare/build-eeszt-erecept-record.md"
+      "file": "healthcare/skills/build-eeszt-erecept-record.md"
     },
     {
       "uuid": "b070506e-9435-4d8e-8acd-26efd5b4888a",
@@ -119,7 +119,7 @@
         "build"
       ],
       "region": "hungary",
-      "file": "healthcare/build-eeszt-event-record.md"
+      "file": "healthcare/skills/build-eeszt-event-record.md"
     },
     {
       "uuid": "20cf4095-e60f-4774-aea1-36fb62bc86de",
@@ -140,7 +140,7 @@
         "build"
       ],
       "region": "uae",
-      "file": "healthcare/build-eprescription-eclaim.md"
+      "file": "healthcare/skills/build-eprescription-eclaim.md"
     },
     {
       "uuid": "aa01ac82-4b03-4ed6-a0bc-6e59117aad0d",
@@ -161,7 +161,7 @@
         "build"
       ],
       "region": "germany",
-      "file": "healthcare/build-erezept-fhir-bundle.md"
+      "file": "healthcare/skills/build-erezept-fhir-bundle.md"
     },
     {
       "uuid": "cb422609-2617-43b5-beeb-ded3f27328a3",
@@ -183,7 +183,7 @@
         "convert"
       ],
       "region": "france",
-      "file": "healthcare/build-fse-b2-sesam-vitale.md"
+      "file": "healthcare/skills/build-fse-b2-sesam-vitale.md"
     },
     {
       "uuid": "8f57fd1d-b61d-4838-b125-e9f7e6b3b528",
@@ -204,7 +204,7 @@
         "健康保険"
       ],
       "region": "japan",
-      "file": "healthcare/build-iryo-receipt-uke.md"
+      "file": "healthcare/skills/build-iryo-receipt-uke.md"
     },
     {
       "uuid": "4fa27fb5-75fc-46f5-9d13-ac59ded60662",
@@ -223,7 +223,7 @@
         "build"
       ],
       "region": "hungary",
-      "file": "healthcare/build-neak-reimbursement-claim.md"
+      "file": "healthcare/skills/build-neak-reimbursement-claim.md"
     },
     {
       "uuid": "2e4808dc-7a66-4aac-95d5-ae2711bbdd85",
@@ -244,7 +244,7 @@
         "convert"
       ],
       "region": "poland",
-      "file": "healthcare/build-nfz-medical-event-cda.md"
+      "file": "healthcare/skills/build-nfz-medical-event-cda.md"
     },
     {
       "uuid": "2bbd28a0-702b-40ea-8751-f4c252ce7cee",
@@ -265,7 +265,7 @@
         "convert"
       ],
       "region": "poland",
-      "file": "healthcare/build-nfz-zla-record.md"
+      "file": "healthcare/skills/build-nfz-zla-record.md"
     },
     {
       "uuid": "aa953634-13b2-4dc9-87f6-52a592495d78",
@@ -284,7 +284,7 @@
         "build"
       ],
       "region": "uk",
-      "file": "healthcare/build-nhs-eps-prescription-message.md"
+      "file": "healthcare/skills/build-nhs-eps-prescription-message.md"
     },
     {
       "uuid": "af89e4df-c0ec-46a9-b05a-d1377d4735bb",
@@ -305,7 +305,7 @@
         "parse"
       ],
       "region": "france",
-      "file": "healthcare/parse-noemie-retour.md"
+      "file": "healthcare/skills/parse-noemie-retour.md"
     }
   ]
 }

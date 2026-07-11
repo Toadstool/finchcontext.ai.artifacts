@@ -20,7 +20,7 @@
       "name": "Build the Modelo 200 Corporate Tax Return",
       "skillId": "e944e230-5987-44b3-8ded-39a025ec1760",
       "region": "spain",
-      "skillFile": "corporate-tax/build-modelo-200.md",
+      "skillFile": "corporate-tax/skills/build-modelo-200.md",
       "description": "Convert annual accounts and tax adjustments into the AEAT Modelo 200 (Impuesto sobre Sociedades) return dataset — resultado contable to base imponible bridge, ajustes extracontables, tipo de gravamen, deducciones, retenciones y pagos fraccionados"
     },
     {
@@ -29,7 +29,7 @@
       "name": "Build Cuentas Anuales XBRL (Registro Mercantil)",
       "skillId": "21d2ef23-39d1-444e-96bf-2e8539210561",
       "region": "spain",
-      "skillFile": "financial-statements/build-cuentas-anuales-xbrl.md",
+      "skillFile": "financial-statements/skills/build-cuentas-anuales-xbrl.md",
       "description": "Convert annual accounts into the Cuentas Anuales XBRL instance (taxonomía PGC) for the depósito digital de cuentas at the Registro Mercantil — schemaRef, period/entity contexts, EUR unit and Balance / Pérdidas y Ganancias facts with the Activo = Patrimonio Neto + Pasivo balance check and prior-year comparatives"
     },
     {
@@ -38,7 +38,7 @@
       "name": "Build a Spain Personal Tax-Optimization Plan (JSON)",
       "skillId": "ef113ca3-ef60-4441-bd86-0ae8ff0bae0b",
       "region": "spain",
-      "skillFile": "tax-optimization/build-spain-tax-optimization-plan.md",
+      "skillFile": "tax-optimization/skills/build-spain-tax-optimization-plan.md",
       "description": "Convert a Spanish taxpayer’s income and asset profile into a prioritized tax-optimization plan (JSON) — legal levers (pension plans, Beckham regime, donations, reinvestment) with Ley 35/2006 basis, estimated saving and deadline."
     },
     {
@@ -47,7 +47,7 @@
       "name": "Build the Modelo 111 Quarterly Withholding Return",
       "skillId": "d3ff0f71-7bec-48c0-8a5a-3b37667ed55b",
       "region": "spain",
-      "skillFile": "tax/build-modelo-111.md",
+      "skillFile": "tax/skills/build-modelo-111.md",
       "description": "Convert quarterly payroll and professional-fee withholding into the AEAT Modelo 111 casilla dataset — trabajo and actividades blocks recomputed from the per-person ledger"
     },
     {
@@ -56,7 +56,7 @@
       "name": "Build the Modelo 190 Annual Withholding Summary",
       "skillId": "764b0d28-e1ab-421c-b6af-606fa7dbd475",
       "region": "spain",
-      "skillFile": "tax/build-modelo-190.md",
+      "skillFile": "tax/skills/build-modelo-190.md",
       "description": "Convert the year's per-perceptor withholding ledger into the AEAT Modelo 190 fixed-width file — clave/subclave records reconciled to the four Modelo 111 quarters"
     },
     {

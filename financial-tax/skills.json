@@ -15,7 +15,7 @@
         "convert"
       ],
       "region": "italy",
-      "file": "financial-tax/build-ftt-tobin-declaration.md"
+      "file": "financial-tax/skills/build-ftt-tobin-declaration.md"
     },
     {
       "uuid": "32a01981-ba03-4f0f-8746-9e084be884b6",
@@ -31,7 +31,7 @@
         "convert"
       ],
       "region": "france",
-      "file": "financial-tax/build-ttf-declaration.md"
+      "file": "financial-tax/skills/build-ttf-declaration.md"
     }
   ]
 }

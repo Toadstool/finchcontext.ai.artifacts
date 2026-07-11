@@ -30,7 +30,7 @@ Collect the source data for the Thailand End-to-End Compliance cycle (PDFs, CSVs
 Convert monthly payroll into the Thai P.N.D.1 withholding return — PIT withheld on the projected-annual method, Social Security 5%/5% to the ceiling, and the remittance total for Revenue Department e-Filing
 
 
-[View skill details →](/ai-artifacts/payroll/build-pnd1-withholding-return.html)
+[View skill details →](/ai-artifacts/payroll/skills/build-pnd1-withholding-return.html)
 
 > **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
 
@@ -45,7 +45,7 @@ Convert monthly payroll into the Thai P.N.D.1 withholding return — PIT withhel
 Convert payroll into the Thai SSO monthly contribution return (ส.ป.ส.1-10) — capped wages and the 5% employee/employer contributions — for the SSO e-Service
 
 
-[View skill details →](/ai-artifacts/payroll/build-sso-contribution.html)
+[View skill details →](/ai-artifacts/payroll/skills/build-sso-contribution.html)
 
 > **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
 
@@ -60,7 +60,7 @@ Convert payroll into the Thai SSO monthly contribution return (ส.ป.ส.1-10)
 Convert a Thailand taxpayer's income and asset profile into a prioritized tax-optimization plan (JSON) — legal levers with their statutory basis, estimated saving, eligibility and deadline.
 
 
-[View skill details →](/ai-artifacts/tax-optimization/build-thailand-tax-optimization-plan.html)
+[View skill details →](/ai-artifacts/tax-optimization/skills/build-thailand-tax-optimization-plan.html)
 
 > **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
 
@@ -75,7 +75,7 @@ Convert a Thailand taxpayer's income and asset profile into a prioritized tax-op
 Convert payments to suppliers into the Thai P.N.D.3 (individuals) and P.N.D.53 (juristic persons) withholding returns — payee, income type, rate and tax withheld — for RD e-Filing
 
 
-[View skill details →](/ai-artifacts/tax/build-pnd3-pnd53.html)
+[View skill details →](/ai-artifacts/tax/skills/build-pnd3-pnd53.html)
 
 > **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
 
@@ -90,7 +90,7 @@ Convert payments to suppliers into the Thai P.N.D.3 (individuals) and P.N.D.53 (
 Convert the monthly sales and purchase tax reports into the Thai P.P.30 (ภ.พ.30) dataset for Revenue Department e-Filing — output vs input tax at 7%, zero-rated vs exempt, P.P.36 self-assessment and excess-credit carry-forward
 
 
-[View skill details →](/ai-artifacts/vat/build-pp30-return.html)
+[View skill details →](/ai-artifacts/vat/skills/build-pp30-return.html)
 
 > **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
 

@@ -19,7 +19,7 @@
         "siren"
       ],
       "region": "france",
-      "file": "ubo/build-rbe-declaration-inpi.md"
+      "file": "ubo/skills/build-rbe-declaration-inpi.md"
     },
     {
       "uuid": "2c3b8350-478d-4655-83a1-a8c70117b078",
@@ -39,7 +39,7 @@
         "profil zaufany"
       ],
       "region": "poland",
-      "file": "ubo/file-crbr-ubo-xml.md"
+      "file": "ubo/skills/file-crbr-ubo-xml.md"
     },
     {
       "uuid": "ff3f91ce-4029-4436-9c13-0858b8a87cdd",
@@ -58,7 +58,7 @@
         "verifikacny dokument"
       ],
       "region": "slovakia",
-      "file": "ubo/file-rpvs-ubo.md"
+      "file": "ubo/skills/file-rpvs-ubo.md"
     },
     {
       "uuid": "8f991a00-d93b-487d-a051-7e0eda77e2be",
@@ -77,7 +77,7 @@
         "file"
       ],
       "region": "uae",
-      "file": "ubo/file-ubo-declaration.md"
+      "file": "ubo/skills/file-ubo-declaration.md"
     }
   ]
 }

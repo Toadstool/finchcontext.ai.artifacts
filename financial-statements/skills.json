@@ -15,7 +15,7 @@
         "convert"
       ],
       "region": "singapore",
-      "file": "financial-statements/build-acra-xbrl.md"
+      "file": "financial-statements/skills/build-acra-xbrl.md"
     },
     {
       "uuid": "381ea8a8-53a6-4ee7-a8f9-2a7c0db8de96",
@@ -34,7 +34,7 @@
         "build"
       ],
       "region": "italy",
-      "file": "financial-statements/build-bilancio-xbrl.md"
+      "file": "financial-statements/skills/build-bilancio-xbrl.md"
     },
     {
       "uuid": "19049030-cb37-45c1-898f-64abf793b1a3",
@@ -50,7 +50,7 @@
         "build"
       ],
       "region": "sweden",
-      "file": "financial-statements/build-bolagsverket-arsredovisning-ixbrl.md"
+      "file": "financial-statements/skills/build-bolagsverket-arsredovisning-ixbrl.md"
     },
     {
       "uuid": "789096f3-390b-47f1-81c3-799649442072",
@@ -70,7 +70,7 @@
         "lei"
       ],
       "region": "czech",
-      "file": "financial-statements/build-cnb-esef-xhtml.md"
+      "file": "financial-statements/skills/build-cnb-esef-xhtml.md"
     },
     {
       "uuid": "21d2ef23-39d1-444e-96bf-2e8539210561",
@@ -90,7 +90,7 @@
         "convert"
       ],
       "region": "spain",
-      "file": "financial-statements/build-cuentas-anuales-xbrl.md"
+      "file": "financial-statements/skills/build-cuentas-anuales-xbrl.md"
     },
     {
       "uuid": "f7e3d6a1-44b9-4f0e-8c2a-9b1d5e0c3a72",
@@ -110,7 +110,7 @@
         "ministerstwo finansow"
       ],
       "region": "poland",
-      "file": "financial-statements/build-jpk-sf-xml.md"
+      "file": "financial-statements/skills/build-jpk-sf-xml.md"
     },
     {
       "uuid": "8acd97b8-9e67-4bde-b119-fc3a4698f4b1",
@@ -126,7 +126,7 @@
         "convert"
       ],
       "region": "india",
-      "file": "financial-statements/build-mca-aoc4-xbrl.md"
+      "file": "financial-statements/skills/build-mca-aoc4-xbrl.md"
     },
     {
       "uuid": "356dc979-cead-4091-816d-4682d94df53f",
@@ -147,7 +147,7 @@
         "xhtml"
       ],
       "region": "hungary",
-      "file": "financial-statements/build-mnb-esef-xhtml.md"
+      "file": "financial-statements/skills/build-mnb-esef-xhtml.md"
     },
     {
       "uuid": "3c297636-0319-4e44-9a5f-6e12d655b0de",
@@ -163,7 +163,7 @@
         "build"
       ],
       "region": "belgium",
-      "file": "financial-statements/build-nbb-cbso-annual-accounts.md"
+      "file": "financial-statements/skills/build-nbb-cbso-annual-accounts.md"
     },
     {
       "uuid": "24bd230d-0e21-422d-ac68-2d7d4a8674d0",
@@ -186,7 +186,7 @@
         "xml"
       ],
       "region": "slovakia",
-      "file": "financial-statements/build-nbs-esef-xhtml.md"
+      "file": "financial-statements/skills/build-nbs-esef-xhtml.md"
     },
     {
       "uuid": "9e4c8683-a2b7-4f91-baed-e981d05d7933",
@@ -201,7 +201,7 @@
         "build"
       ],
       "region": "norway",
-      "file": "financial-statements/build-regnskapsregisteret-arsregnskap.md"
+      "file": "financial-statements/skills/build-regnskapsregisteret-arsregnskap.md"
     },
     {
       "uuid": "111d684e-82c6-4c21-acc5-85a0106cbd36",
@@ -222,7 +222,7 @@
         "beszamolo"
       ],
       "region": "hungary",
-      "file": "financial-statements/file-obr-ebeszamolo.md"
+      "file": "financial-statements/skills/file-obr-ebeszamolo.md"
     },
     {
       "uuid": "1872de6d-1cf7-4c05-886a-43d0771c7221",
@@ -242,7 +242,7 @@
         "suvaha"
       ],
       "region": "slovakia",
-      "file": "financial-statements/file-ruz-financial-statements.md"
+      "file": "financial-statements/skills/file-ruz-financial-statements.md"
     },
     {
       "uuid": "c63e8bf6-bb75-4474-aa63-a16e52e6070f",
@@ -261,7 +261,7 @@
         "ico"
       ],
       "region": "czech",
-      "file": "financial-statements/file-sbirka-listin-statements.md"
+      "file": "financial-statements/skills/file-sbirka-listin-statements.md"
     },
     {
       "uuid": "53d3cf30-f5ef-4af1-ab88-71bbbaaab224",
@@ -282,7 +282,7 @@
         "xml"
       ],
       "region": "germany",
-      "file": "financial-statements/generate-bundesanzeiger-offenlegung-xbrl.md"
+      "file": "financial-statements/skills/generate-bundesanzeiger-offenlegung-xbrl.md"
     },
     {
       "uuid": "315eb26e-768f-4eff-8715-1c5c450f2af0",
@@ -302,7 +302,7 @@
         "finanzverwaltung"
       ],
       "region": "germany",
-      "file": "financial-statements/generate-e-bilanz-xbrl.md"
+      "file": "financial-statements/skills/generate-e-bilanz-xbrl.md"
     }
   ]
 }

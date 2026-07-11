@@ -20,7 +20,7 @@
       "name": "Build CBAM Quarterly Report (Transitional Registry XML)",
       "skillId": "03d9fe31-7d1c-4a0e-846f-8c35807a9bb4",
       "region": "european-union",
-      "skillFile": "customs/build-cbam-quarterly-report-xml.md",
+      "skillFile": "customs/skills/build-cbam-quarterly-report-xml.md",
       "description": "Convert data on imports of CBAM-covered goods (steel, aluminium, cement, fertilisers, hydrogen, electricity) and their embedded direct/indirect emissions into the CBAM quarterly report XML uploaded to the Transitional Registry — CN code, country of origin, quantity, installation, emissions and carbon price — under Regulation (EU) 2023/956"
     },
     {
@@ -29,7 +29,7 @@
       "name": "Build an EUDR Due Diligence Statement",
       "skillId": "38b49b2d-8e81-402c-bc89-16c63445bd6b",
       "region": "european-union",
-      "skillFile": "customs/build-eudr-dds.md",
+      "skillFile": "customs/skills/build-eudr-dds.md",
       "description": "Convert supply-chain and plot-geolocation data into the EUDR Due Diligence Statement payload for the EU Information System (TRACES) — Annex I HS scoping, GeoJSON points/polygons, and upstream DDS references"
     },
     {
@@ -38,7 +38,7 @@
       "name": "Build EN 16931 / Peppol BIS Billing 3.0 e-Invoice (UBL)",
       "skillId": "495bc2ae-4125-4b13-8870-5c8be0552df9",
       "region": "european-union",
-      "skillFile": "einvoicing/build-en16931-peppol-bis-invoice-xml.md",
+      "skillFile": "einvoicing/skills/build-en16931-peppol-bis-invoice-xml.md",
       "description": "Convert ordinary invoice data into an EN 16931-compliant UBL 2.1 Invoice in the Peppol BIS Billing 3.0 profile — CustomizationID/ProfileID, seller/buyer Peppol endpoints, per-category VAT breakdown and document totals — the EU core invoice standard (Directive 2014/55/EU) routed over the Peppol network and basis for ViDA digital reporting"
     },
     {
@@ -47,7 +47,7 @@
       "name": "Build the VAT IOSS Monthly Return",
       "skillId": "2546db39-230f-486b-bb43-2dcd0d9bb767",
       "region": "european-union",
-      "skillFile": "vat/build-vat-ioss-return-xml.md",
+      "skillFile": "vat/skills/build-vat-ioss-return-xml.md",
       "description": "Convert marketplace/order exports for imported low-value consignments into the monthly IOSS VAT return — per-Member-State rates, ECB month-end FX, and prior-period correction deltas"
     },
     {
@@ -56,7 +56,7 @@
       "name": "Build VAT One Stop Shop (Union scheme) Return",
       "skillId": "190421f3-5c26-4fda-8e45-539e144ae2de",
       "region": "european-union",
-      "skillFile": "vat/build-vat-oss-union-return-xml.md",
+      "skillFile": "vat/skills/build-vat-oss-union-return-xml.md",
       "description": "Convert intra-EU B2C distance sales of goods and services into the VAT One Stop Shop (Union scheme) quarterly return — VAT due per Member State of consumption and per rate type in EUR, with prior-period corrections — filed through the Member State of Identification under the EU VAT e-commerce package"
     },
     {

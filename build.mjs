@@ -232,8 +232,8 @@ function copyDirSync(src, dest) {
 }
 
 // The library is category-first: a skill's `file` is already the root-relative
-// "<category>/<skill>.md", so its page is that path with .md → .html (no region
-// segment). Region is metadata, not part of the URL.
+// "<category>/skills/<skill>.md", so its page is that path with .md → .html (no
+// region segment). Region is metadata, not part of the URL.
 function htmlPathFor(file) {
   return file.replace(/\.md$/, ".html");
 }
@@ -811,6 +811,15 @@ function htaccessRedirects(agents) {
   L.push(`  RewriteRule ^(${regionAlt})/(.+\\.html)$ /ai-artifacts/$2 [R=301,L]`);
   L.push("  # Old region landing pages now resolve to the library home.");
   L.push(`  RewriteRule ^(${regionAlt})/?$ /ai-artifacts/ [R=301,L]`);
+  L.push("  # ── Skills-subfolder migration redirects ──────────────────────────────");
+  L.push("  # Skill pages moved from /ai-artifacts/<category>/<skill>.html to");
+  L.push("  # /ai-artifacts/<category>/<skill>s-subfolder (<category>/skills/<skill>.html).");
+  L.push("  # Only the old flat path (one segment before the file, and no such file on");
+  L.push("  # disk anymore) is rewritten; the category landing (index.html, a real file)");
+  L.push("  # and the already-nested new paths (two segments) are left untouched.");
+  L.push("  RewriteCond %{REQUEST_FILENAME} !-f");
+  L.push("  RewriteCond %{REQUEST_FILENAME} !-d");
+  L.push("  RewriteRule ^([^/]+)/([^/]+\\.html)$ /ai-artifacts/$1/skills/$2 [R=301,L]");
   return L.join("\n");
 }
 

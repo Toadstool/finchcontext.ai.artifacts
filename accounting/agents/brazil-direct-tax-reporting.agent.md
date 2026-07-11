@@ -30,7 +30,7 @@ Collect the source data for the Brazil Corporate Tax & Statutory Reporting cycle
 Convert the chart of accounts, balances and journal into the SPED ECD pipe-delimited file (blocks 0, I, J, 9) — entries balanced, balances rolled forward, statements tied out for the PVA
 
 
-[View skill details →](/ai-artifacts/accounting/build-sped-ecd.html)
+[View skill details →](/ai-artifacts/accounting/skills/build-sped-ecd.html)
 
 > **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
 
@@ -45,7 +45,7 @@ Convert the chart of accounts, balances and journal into the SPED ECD pipe-delim
 Convert débitos consolidated from eSocial (S-1299) and EFD-Reinf (R-2099 / R-4099) — reconciled with créditos, compensações and suspensões — into the DCTFWeb declaration for the período and generate the DARF for payment, processed via e-CAC / Portal DCTFWeb (SERPRO)
 
 
-[View skill details →](/ai-artifacts/tax/build-dctfweb.html)
+[View skill details →](/ai-artifacts/tax/skills/build-dctfweb.html)
 
 > **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
 
@@ -60,7 +60,7 @@ Convert débitos consolidated from eSocial (S-1299) and EFD-Reinf (R-2099 / R-40
 Convert the ECD accounting result and e-Lalur adjustments into the SPED ECF file — lucro real chain, 30% loss trava, IRPJ/CSLL recomputed and reconciled to DARF estimates
 
 
-[View skill details →](/ai-artifacts/tax/build-sped-ecf.html)
+[View skill details →](/ai-artifacts/tax/skills/build-sped-ecf.html)
 
 > **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
 

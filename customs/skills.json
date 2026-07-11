@@ -15,7 +15,7 @@
         "build"
       ],
       "region": "us",
-      "file": "customs/build-aes-eei-filing.md"
+      "file": "customs/skills/build-aes-eei-filing.md"
     },
     {
       "uuid": "03d9fe31-7d1c-4a0e-846f-8c35807a9bb4",
@@ -35,7 +35,7 @@
         "build"
       ],
       "region": "european-union",
-      "file": "customs/build-cbam-quarterly-report-xml.md"
+      "file": "customs/skills/build-cbam-quarterly-report-xml.md"
     },
     {
       "uuid": "c33bcd43-3dc0-4768-94b6-bd44afd4679e",
@@ -51,7 +51,7 @@
         "build"
       ],
       "region": "us",
-      "file": "customs/build-cbp-entry-summary-7501.md"
+      "file": "customs/skills/build-cbp-entry-summary-7501.md"
     },
     {
       "uuid": "142ddcad-3b2d-4d0c-8eea-c2bab01a88f2",
@@ -68,7 +68,7 @@
         "build"
       ],
       "region": "uk",
-      "file": "customs/build-cds-declaration.md"
+      "file": "customs/skills/build-cds-declaration.md"
     },
     {
       "uuid": "f6da3ad2-d9da-44e3-b8e2-7b7908b8abb5",
@@ -86,7 +86,7 @@
         "build"
       ],
       "region": "china",
-      "file": "customs/build-customs-declaration-single-window.md"
+      "file": "customs/skills/build-customs-declaration-single-window.md"
     },
     {
       "uuid": "38b49b2d-8e81-402c-bc89-16c63445bd6b",
@@ -103,7 +103,7 @@
         "build"
       ],
       "region": "european-union",
-      "file": "customs/build-eudr-dds.md"
+      "file": "customs/skills/build-eudr-dds.md"
     },
     {
       "uuid": "0b931a58-3f7a-44eb-9da2-769653c14600",
@@ -119,7 +119,7 @@
         "build"
       ],
       "region": "us",
-      "file": "customs/build-isf-10-2.md"
+      "file": "customs/skills/build-isf-10-2.md"
     },
     {
       "uuid": "e2182dde-469f-4440-8235-763bb2f6407b",
@@ -137,7 +137,7 @@
         "build"
       ],
       "region": "south-africa",
-      "file": "customs/build-sars-customs-declaration.md"
+      "file": "customs/skills/build-sars-customs-declaration.md"
     },
     {
       "uuid": "8119e7be-a8b9-4234-9775-66389747257f",
@@ -156,7 +156,7 @@
         "hs code"
       ],
       "region": "universal",
-      "file": "customs/build-wco-sad-declaration.md"
+      "file": "customs/skills/build-wco-sad-declaration.md"
     }
   ]
 }

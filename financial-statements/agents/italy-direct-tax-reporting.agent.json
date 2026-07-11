@@ -20,7 +20,7 @@
       "name": "Build Bilancio d'Esercizio XBRL (Registro delle Imprese)",
       "skillId": "381ea8a8-53a6-4ee7-a8f9-2a7c0db8de96",
       "region": "italy",
-      "skillFile": "financial-statements/build-bilancio-xbrl.md",
+      "skillFile": "financial-statements/skills/build-bilancio-xbrl.md",
       "description": "Convert annual financial statements into the Bilancio d'esercizio XBRL instance (tassonomia XBRL Italia, itcc-ci — Stato Patrimoniale, Conto Economico, Nota Integrativa, Rendiconto Finanziario) for deposit at the Registro delle Imprese via InfoCamere (DIRE / Webtelemaco)"
     },
     {
@@ -29,7 +29,7 @@
       "name": "Build the Italian FTT (Tobin Tax) Declaration",
       "skillId": "9a11a8ca-daa6-47b1-8255-6637ad3bcbfd",
       "region": "italy",
-      "skillFile": "financial-tax/build-ftt-tobin-declaration.md",
+      "skillFile": "financial-tax/skills/build-ftt-tobin-declaration.md",
       "description": "Convert in-scope transactions into the Italian FTT return (Modello FTT) — share-transfer component (0.1%/0.2%) on net daily balances, derivative fixed tariffs, HFT component, exemptions, and a worked example"
     },
     {
@@ -38,7 +38,7 @@
       "name": "Build an Italy Personal Tax-Optimization Plan (JSON)",
       "skillId": "d84c2df2-bd2e-4235-9852-696caf53a1b4",
       "region": "italy",
-      "skillFile": "tax-optimization/build-italy-tax-optimization-plan.md",
+      "skillFile": "tax-optimization/skills/build-italy-tax-optimization-plan.md",
       "description": "Convert an Italian taxpayer’s income and asset profile into a prioritized tax-optimization plan (JSON) — legal levers (regime forfettario, cedolare secca, previdenza, impatriati) with TUIR basis, estimated saving and deadline."
     },
     {
@@ -47,7 +47,7 @@
       "name": "Build F24 Delega di Pagamento (Telematico)",
       "skillId": "a586ece1-c72e-4385-a889-48b463680596",
       "region": "italy",
-      "skillFile": "tax/build-f24-delega-pagamento.md",
+      "skillFile": "tax/skills/build-f24-delega-pagamento.md",
       "description": "Convert tax and contribution amounts due into the F24 delega di pagamento (modello F24 telematico) with the correct codici tributo / causali contributo, transmitted via Entratel/Fisconline for unified payment of imposte and contributi and the compensazione of crediti"
     },
     {
@@ -56,7 +56,7 @@
       "name": "Build the Modello 770 Withholding Return",
       "skillId": "96c8549f-a9a8-43df-99d2-3a25ca98ff5a",
       "region": "italy",
-      "skillFile": "tax/build-modello-770.md",
+      "skillFile": "tax/skills/build-modello-770.md",
       "description": "Convert the year's withholding ledger and F24 payments into the Modello 770 quadri (ST, SV, SX) — every period × codice tributo row balanced and reconciled to the CU certifications"
     },
     {

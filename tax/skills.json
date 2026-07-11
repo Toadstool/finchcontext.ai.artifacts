@@ -17,7 +17,7 @@
         "build"
       ],
       "region": "australia",
-      "file": "tax/build-bas-gst.md"
+      "file": "tax/skills/build-bas-gst.md"
     },
     {
       "uuid": "938a5ae3-6d30-41ec-be8a-885763220efe",
@@ -34,7 +34,7 @@
         "build"
       ],
       "region": "universal",
-      "file": "tax/build-cbc-oecd-xml.md"
+      "file": "tax/skills/build-cbc-oecd-xml.md"
     },
     {
       "uuid": "bda2016c-a04a-40d3-b107-4a17006959b5",
@@ -54,7 +54,7 @@
         "build"
       ],
       "region": "european-union",
-      "file": "tax/build-cbcr-dac4-xml.md"
+      "file": "tax/skills/build-cbcr-dac4-xml.md"
     },
     {
       "uuid": "7fc530ad-102d-45b4-a284-484f84c7fba6",
@@ -69,7 +69,7 @@
         "build"
       ],
       "region": "china",
-      "file": "tax/build-cit-annual-reconciliation.md"
+      "file": "tax/skills/build-cit-annual-reconciliation.md"
     },
     {
       "uuid": "453ec50d-1b32-41c3-bad3-c18fc77640bc",
@@ -89,7 +89,7 @@
         "docrefid"
       ],
       "region": "universal",
-      "file": "tax/build-crs-oecd-xml.md"
+      "file": "tax/skills/build-crs-oecd-xml.md"
     },
     {
       "uuid": "6b55522f-187d-4b60-929e-acd7b5dacbf6",
@@ -108,7 +108,7 @@
         "build"
       ],
       "region": "european-union",
-      "file": "tax/build-dac6-mdr-cross-border-arrangement-xml.md"
+      "file": "tax/skills/build-dac6-mdr-cross-border-arrangement-xml.md"
     },
     {
       "uuid": "02f6c791-a70e-4016-ab03-1e816c34891f",
@@ -127,7 +127,7 @@
         "build"
       ],
       "region": "european-union",
-      "file": "tax/build-dac7-dpi-platform-operator-xml.md"
+      "file": "tax/skills/build-dac7-dpi-platform-operator-xml.md"
     },
     {
       "uuid": "bb1904f8-7d1a-4d1f-9d55-f22520a4d953",
@@ -143,7 +143,7 @@
         "build"
       ],
       "region": "france",
-      "file": "tax/build-das2.md"
+      "file": "tax/skills/build-das2.md"
     },
     {
       "uuid": "96394665-07f0-4ead-a08a-fde3c52ab43e",
@@ -163,7 +163,7 @@
         "build"
       ],
       "region": "brazil",
-      "file": "tax/build-dctfweb.md"
+      "file": "tax/skills/build-dctfweb.md"
     },
     {
       "uuid": "51d1406e-c3d4-4b11-80f6-4eefbcf913d9",
@@ -182,7 +182,7 @@
         "build"
       ],
       "region": "indonesia",
-      "file": "tax/build-e-bupot-unifikasi-xml.md"
+      "file": "tax/skills/build-e-bupot-unifikasi-xml.md"
     },
     {
       "uuid": "a586ece1-c72e-4385-a889-48b463680596",
@@ -201,7 +201,7 @@
         "build"
       ],
       "region": "italy",
-      "file": "tax/build-f24-delega-pagamento.md"
+      "file": "tax/skills/build-f24-delega-pagamento.md"
     },
     {
       "uuid": "c1637a53-20ea-4ea1-bc34-4737350104ff",
@@ -217,7 +217,7 @@
         "build"
       ],
       "region": "australia",
-      "file": "tax/build-fbt-return.md"
+      "file": "tax/skills/build-fbt-return.md"
     },
     {
       "uuid": "3bb936a7-f44a-49b6-bf95-5dbe618c9c9f",
@@ -235,7 +235,7 @@
         "convert"
       ],
       "region": "india",
-      "file": "tax/build-form16.md"
+      "file": "tax/skills/build-form16.md"
     },
     {
       "uuid": "6983e98b-eb43-4b81-a86f-a70d4405dca0",
@@ -251,7 +251,7 @@
         "build"
       ],
       "region": "germany",
-      "file": "tax/build-gewerbesteuer-xml.md"
+      "file": "tax/skills/build-gewerbesteuer-xml.md"
     },
     {
       "uuid": "728cf1b7-65f2-448f-abba-5b35b2200e84",
@@ -268,7 +268,7 @@
         "convert"
       ],
       "region": "singapore",
-      "file": "tax/build-gst-f5-return.md"
+      "file": "tax/skills/build-gst-f5-return.md"
     },
     {
       "uuid": "771912a5-f7df-4d70-9945-3f26bb768a41",
@@ -286,7 +286,7 @@
         "build"
       ],
       "region": "canada",
-      "file": "tax/build-gst-hst-return.md"
+      "file": "tax/skills/build-gst-hst-return.md"
     },
     {
       "uuid": "4a569b66-c141-4665-b9c2-60a1adaca414",
@@ -306,7 +306,7 @@
         "xml"
       ],
       "region": "japan",
-      "file": "tax/build-houjinzei-etax-xml.md"
+      "file": "tax/skills/build-houjinzei-etax-xml.md"
     },
     {
       "uuid": "33b67d4b-c80a-41a9-b92d-89ed2babd497",
@@ -327,7 +327,7 @@
         "tax"
       ],
       "region": "japan",
-      "file": "tax/build-houtei-chosho-xml.md"
+      "file": "tax/skills/build-houtei-chosho-xml.md"
     },
     {
       "uuid": "8a3d93fb-0c2b-4169-b020-6cdcc8148c3b",
@@ -344,7 +344,7 @@
         "build"
       ],
       "region": "china",
-      "file": "tax/build-iit-withholding-filing.md"
+      "file": "tax/skills/build-iit-withholding-filing.md"
     },
     {
       "uuid": "2ffb1090-5f09-45a6-b06a-f42c33963fcc",
@@ -359,7 +359,7 @@
         "build"
       ],
       "region": "sweden",
-      "file": "tax/build-ink2-sru.md"
+      "file": "tax/skills/build-ink2-sru.md"
     },
     {
       "uuid": "94abdcdd-4815-463e-8b47-be6539b7caca",
@@ -376,7 +376,7 @@
         "build"
       ],
       "region": "south-africa",
-      "file": "tax/build-itr14-corporate.md"
+      "file": "tax/skills/build-itr14-corporate.md"
     },
     {
       "uuid": "96c8549f-a9a8-43df-99d2-3a25ca98ff5a",
@@ -392,7 +392,7 @@
         "build"
       ],
       "region": "italy",
-      "file": "tax/build-modello-770.md"
+      "file": "tax/skills/build-modello-770.md"
     },
     {
       "uuid": "d3ff0f71-7bec-48c0-8a5a-3b37667ed55b",
@@ -408,7 +408,7 @@
         "build"
       ],
       "region": "spain",
-      "file": "tax/build-modelo-111.md"
+      "file": "tax/skills/build-modelo-111.md"
     },
     {
       "uuid": "764b0d28-e1ab-421c-b6af-606fa7dbd475",
@@ -424,7 +424,7 @@
         "build"
       ],
       "region": "spain",
-      "file": "tax/build-modelo-190.md"
+      "file": "tax/skills/build-modelo-190.md"
     },
     {
       "uuid": "22641293-1613-4b0f-ac34-cb891a54d0e1",
@@ -444,7 +444,7 @@
         "convert"
       ],
       "region": "turkey",
-      "file": "tax/build-muhtasar-prim-hizmet-beyannamesi.md"
+      "file": "tax/skills/build-muhtasar-prim-hizmet-beyannamesi.md"
     },
     {
       "uuid": "450bc98f-e2ce-4cd6-b054-b57eb428c309",
@@ -460,7 +460,7 @@
         "build"
       ],
       "region": "canada",
-      "file": "tax/build-nr4-xml.md"
+      "file": "tax/skills/build-nr4-xml.md"
     },
     {
       "uuid": "d1237584-e846-4d71-941c-420b266f8ff7",
@@ -480,7 +480,7 @@
         "top-up tax"
       ],
       "region": "universal",
-      "file": "tax/build-pillar2-globe-information-return.md"
+      "file": "tax/skills/build-pillar2-globe-information-return.md"
     },
     {
       "uuid": "77debaa2-5795-4365-a428-33eea1770721",
@@ -496,7 +496,7 @@
         "build"
       ],
       "region": "thailand",
-      "file": "tax/build-pnd3-pnd53.md"
+      "file": "tax/skills/build-pnd3-pnd53.md"
     },
     {
       "uuid": "4a9d2f61-7c38-4e05-8b1a-9f3e6d0c7245",
@@ -516,7 +516,7 @@
         "地方消費税"
       ],
       "region": "japan",
-      "file": "tax/build-shohizei-etax-xml.md"
+      "file": "tax/skills/build-shohizei-etax-xml.md"
     },
     {
       "uuid": "b51e6612-8192-477e-9066-59dcc012f002",
@@ -534,7 +534,7 @@
         "build"
       ],
       "region": "argentina",
-      "file": "tax/build-sire-retenciones.md"
+      "file": "tax/skills/build-sire-retenciones.md"
     },
     {
       "uuid": "b71016b6-a2e4-48f7-8831-1e80f0bd76bf",
@@ -549,7 +549,7 @@
         "build"
       ],
       "region": "norway",
-      "file": "tax/build-skattemelding-company.md"
+      "file": "tax/skills/build-skattemelding-company.md"
     },
     {
       "uuid": "cd4efbf1-740c-481f-a3ed-98698ccf8437",
@@ -566,7 +566,7 @@
         "build"
       ],
       "region": "brazil",
-      "file": "tax/build-sped-ecf.md"
+      "file": "tax/skills/build-sped-ecf.md"
     },
     {
       "uuid": "3e202405-62f0-4c7d-89a5-1d50d3400402",
@@ -584,7 +584,7 @@
         "build"
       ],
       "region": "indonesia",
-      "file": "tax/build-spt-tahunan-badan.md"
+      "file": "tax/skills/build-spt-tahunan-badan.md"
     },
     {
       "uuid": "ccf64486-3f6f-4360-863a-8fe9e6d4d5a3",
@@ -602,7 +602,7 @@
         "build"
       ],
       "region": "canada",
-      "file": "tax/build-t2-corporation-internet-filing.md"
+      "file": "tax/skills/build-t2-corporation-internet-filing.md"
     },
     {
       "uuid": "16eee4da-90a3-4835-805d-fd6d2f6ad714",
@@ -621,7 +621,7 @@
         "build"
       ],
       "region": "canada",
-      "file": "tax/build-t5-investment-income-xml.md"
+      "file": "tax/skills/build-t5-investment-income-xml.md"
     },
     {
       "uuid": "b1bff7c0-48a2-46af-a122-ee718c607cbd",
@@ -638,7 +638,7 @@
         "build"
       ],
       "region": "australia",
-      "file": "tax/build-taxable-payments-annual-report.md"
+      "file": "tax/skills/build-taxable-payments-annual-report.md"
     },
     {
       "uuid": "e81b49b8-fbc7-4a17-a129-35f7da24fa96",
@@ -657,7 +657,7 @@
         "build"
       ],
       "region": "korea",
-      "file": "tax/build-withholding-tax-filing.md"
+      "file": "tax/skills/build-withholding-tax-filing.md"
     },
     {
       "uuid": "4d2fdc2e-527b-40ad-8567-7791fada9763",
@@ -677,7 +677,7 @@
         "tax"
       ],
       "region": "saudi-arabia",
-      "file": "tax/build-withholding-tax-return-zatca.md"
+      "file": "tax/skills/build-withholding-tax-return-zatca.md"
     },
     {
       "uuid": "0528ba09-09dd-46d9-810c-50012e35ef10",
@@ -697,7 +697,7 @@
         "build"
       ],
       "region": "korea",
-      "file": "tax/build-yearend-tax-settlement.md"
+      "file": "tax/skills/build-yearend-tax-settlement.md"
     },
     {
       "uuid": "5d360d76-254b-456f-a901-3104e8e60bc6",
@@ -716,7 +716,7 @@
         "tax"
       ],
       "region": "saudi-arabia",
-      "file": "tax/build-zakat-declaration.md"
+      "file": "tax/skills/build-zakat-declaration.md"
     },
     {
       "uuid": "bb819117-2dae-443f-899b-46ddc32f303c",
@@ -732,7 +732,7 @@
         "parse"
       ],
       "region": "universal",
-      "file": "tax/parse-crs-status-message.md"
+      "file": "tax/skills/parse-crs-status-message.md"
     }
   ]
 }

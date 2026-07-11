@@ -30,7 +30,7 @@ Collect the source data for the Romania Audit & Assurance cycle (PDFs, CSVs, led
 Convert a fixed-asset register and depreciation data into the Romanian SAF-T D406 Assets (D406A) AuditFile XML for ANAF — Assets MasterFiles and AssetTransactions with acquisition cost roll-forward, depreciation method/life, accumulated depreciation and net book value; the on-request assets module validated by DUKIntegrator, with a worked example
 
 
-[View skill details →](/ai-artifacts/saf-t/build-saft-d406-assets.html)
+[View skill details →](/ai-artifacts/saf-t/skills/build-saft-d406-assets.html)
 
 > **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
 
@@ -45,7 +45,7 @@ Convert a fixed-asset register and depreciation data into the Romanian SAF-T D40
 Convert warehouse/inventory movement data into the Romanian SAF-T D406 Stocks (D406T) AuditFile XML for ANAF — Products MasterFiles and MovementOfGoods with receipts/issues/transfers, quantities, unit prices and control totals; the on-request stocks module validated by DUKIntegrator, with a worked example
 
 
-[View skill details →](/ai-artifacts/saf-t/build-saft-d406-stocks.html)
+[View skill details →](/ai-artifacts/saf-t/skills/build-saft-d406-stocks.html)
 
 > **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
 
@@ -60,7 +60,7 @@ Convert warehouse/inventory movement data into the Romanian SAF-T D406 Stocks (D
 Convert accounting, ledger and invoice data into the Romanian SAF-T (D406) informative declaration XML for ANAF — OECD-based Header, MasterFiles (accounts, customers, suppliers, TaxTable, products), GeneralLedgerEntries and SourceDocuments, with monthly/quarterly cadence and nomenclature codes
 
 
-[View skill details →](/ai-artifacts/saf-t/build-saft-d406.html)
+[View skill details →](/ai-artifacts/saf-t/skills/build-saft-d406.html)
 
 > **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
 

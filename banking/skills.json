@@ -15,7 +15,7 @@
         "build"
       ],
       "region": "us",
-      "file": "banking/build-positive-pay-issue-file.md"
+      "file": "banking/skills/build-positive-pay-issue-file.md"
     },
     {
       "uuid": "4944854b-acd6-437c-9446-a93c248119c2",
@@ -30,7 +30,7 @@
         "parse"
       ],
       "region": "us",
-      "file": "banking/parse-bai2-statement.md"
+      "file": "banking/skills/parse-bai2-statement.md"
     },
     {
       "uuid": "758456d8-c507-4377-ab8f-77c073608bed",
@@ -46,7 +46,7 @@
         "parse"
       ],
       "region": "universal",
-      "file": "banking/parse-camt052-intraday.md"
+      "file": "banking/skills/parse-camt052-intraday.md"
     },
     {
       "uuid": "564cfd4b-9d74-494f-9d2a-53a8cdff961e",
@@ -65,7 +65,7 @@
         "convert"
       ],
       "region": "universal",
-      "file": "banking/parse-camt053-statement.md"
+      "file": "banking/skills/parse-camt053-statement.md"
     },
     {
       "uuid": "97a2a788-da21-4f00-89dd-ca01943f51de",
@@ -80,7 +80,7 @@
         "parse"
       ],
       "region": "universal",
-      "file": "banking/parse-camt054-notification.md"
+      "file": "banking/skills/parse-camt054-notification.md"
     },
     {
       "uuid": "8f5fd069-d1c3-4df8-8eba-5776deffb1f7",
@@ -99,7 +99,7 @@
         "treasury"
       ],
       "region": "universal",
-      "file": "banking/parse-mt940-statement.md"
+      "file": "banking/skills/parse-mt940-statement.md"
     }
   ]
 }

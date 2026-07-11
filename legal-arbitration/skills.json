@@ -19,7 +19,7 @@
         "build"
       ],
       "region": "uae",
-      "file": "legal-arbitration/build-difc-diac-disclosure-index.md"
+      "file": "legal-arbitration/skills/build-difc-diac-disclosure-index.md"
     },
     {
       "uuid": "547b8f73-010d-4eb9-bc79-7fb2f2887c16",
@@ -39,7 +39,7 @@
         "build"
       ],
       "region": "uae",
-      "file": "legal-arbitration/build-ledes-billing-uae.md"
+      "file": "legal-arbitration/skills/build-ledes-billing-uae.md"
     }
   ]
 }

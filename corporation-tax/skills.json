@@ -20,7 +20,7 @@
         "edi"
       ],
       "region": "france",
-      "file": "corporation-tax/build-liasse-fiscale-edi-tdfc.md"
+      "file": "corporation-tax/skills/build-liasse-fiscale-edi-tdfc.md"
     },
     {
       "uuid": "7e2c5a90-4b16-4f8d-93a7-6c0e1d8b5f23",
@@ -40,7 +40,7 @@
         "convert"
       ],
       "region": "uk",
-      "file": "corporation-tax/generate-ct600-and-ixbrl-accounts.md"
+      "file": "corporation-tax/skills/generate-ct600-and-ixbrl-accounts.md"
     }
   ]
 }

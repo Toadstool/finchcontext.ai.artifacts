@@ -15,7 +15,7 @@
         "convert"
       ],
       "region": "us",
-      "file": "insurance/build-acord-xml.md"
+      "file": "insurance/skills/build-acord-xml.md"
     },
     {
       "uuid": "6824b206-7d1d-46bc-a569-dfb567ae354f",
@@ -32,7 +32,7 @@
         "convert"
       ],
       "region": "european-union",
-      "file": "insurance/build-ifrs17-esef-tagging.md"
+      "file": "insurance/skills/build-ifrs17-esef-tagging.md"
     },
     {
       "uuid": "f733bdd5-4f26-41ad-8b83-7c9133962206",
@@ -48,7 +48,7 @@
         "convert"
       ],
       "region": "uk",
-      "file": "insurance/build-ipt-return.md"
+      "file": "insurance/skills/build-ipt-return.md"
     },
     {
       "uuid": "245d8758-e88b-4d8a-978f-820b5e930946",
@@ -64,7 +64,7 @@
         "convert"
       ],
       "region": "us",
-      "file": "insurance/build-naic-annual-statement.md"
+      "file": "insurance/skills/build-naic-annual-statement.md"
     },
     {
       "uuid": "cd103116-8bb1-4272-ba66-40c8941ffe4e",
@@ -81,7 +81,7 @@
         "convert"
       ],
       "region": "european-union",
-      "file": "insurance/build-solvency-ii-qrt-xbrl.md"
+      "file": "insurance/skills/build-solvency-ii-qrt-xbrl.md"
     },
     {
       "uuid": "0a1b8368-306d-47e0-aa1f-5925039fa09f",
@@ -99,7 +99,7 @@
         "convert"
       ],
       "region": "uk",
-      "file": "insurance/build-solvency-uk-qrt-xbrl.md"
+      "file": "insurance/skills/build-solvency-uk-qrt-xbrl.md"
     },
     {
       "uuid": "1f05c761-42d4-4747-8e5f-da89d606ba2e",
@@ -116,7 +116,7 @@
         "convert"
       ],
       "region": "germany",
-      "file": "insurance/build-versicherungsteuer-anmeldung.md"
+      "file": "insurance/skills/build-versicherungsteuer-anmeldung.md"
     }
   ]
 }

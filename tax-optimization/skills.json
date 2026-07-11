@@ -19,7 +19,7 @@
         "cir 92"
       ],
       "region": "belgium",
-      "file": "tax-optimization/build-belgium-tax-optimization-plan.md"
+      "file": "tax-optimization/skills/build-belgium-tax-optimization-plan.md"
     },
     {
       "uuid": "04c483de-be6c-4bc5-b235-2ddc45eafde3",
@@ -39,7 +39,7 @@
         "cgi"
       ],
       "region": "france",
-      "file": "tax-optimization/build-france-tax-optimization-plan.md"
+      "file": "tax-optimization/skills/build-france-tax-optimization-plan.md"
     },
     {
       "uuid": "5f5bc7be-af63-4e63-a506-9d9157638be3",
@@ -59,7 +59,7 @@
         "estg"
       ],
       "region": "germany",
-      "file": "tax-optimization/build-germany-tax-optimization-plan.md"
+      "file": "tax-optimization/skills/build-germany-tax-optimization-plan.md"
     },
     {
       "uuid": "41acdcc5-cb60-44e1-b30f-af4509deff98",
@@ -78,7 +78,7 @@
         "law 4172 2013"
       ],
       "region": "greece",
-      "file": "tax-optimization/build-greece-tax-optimization-plan.md"
+      "file": "tax-optimization/skills/build-greece-tax-optimization-plan.md"
     },
     {
       "uuid": "35c08ea3-0219-4c92-bb83-9f2fac4deb52",
@@ -95,7 +95,7 @@
         "personal"
       ],
       "region": "ireland",
-      "file": "tax-optimization/build-ireland-tax-optimization-plan.md"
+      "file": "tax-optimization/skills/build-ireland-tax-optimization-plan.md"
     },
     {
       "uuid": "de31ed94-25da-4478-b7c7-a436d7eff5f9",
@@ -112,7 +112,7 @@
         "personal"
       ],
       "region": "israel",
-      "file": "tax-optimization/build-israel-tax-optimization-plan.md"
+      "file": "tax-optimization/skills/build-israel-tax-optimization-plan.md"
     },
     {
       "uuid": "d84c2df2-bd2e-4235-9852-696caf53a1b4",
@@ -132,7 +132,7 @@
         "tuir"
       ],
       "region": "italy",
-      "file": "tax-optimization/build-italy-tax-optimization-plan.md"
+      "file": "tax-optimization/skills/build-italy-tax-optimization-plan.md"
     },
     {
       "uuid": "5bea5be6-04a9-4e32-867e-0d2c5ccd60ca",
@@ -151,7 +151,7 @@
         "build"
       ],
       "region": "japan",
-      "file": "tax-optimization/build-japan-tax-optimization-plan.md"
+      "file": "tax-optimization/skills/build-japan-tax-optimization-plan.md"
     },
     {
       "uuid": "1949a90c-7087-4e7e-99ed-b3221685b081",
@@ -171,7 +171,7 @@
         "wet ib 2001"
       ],
       "region": "netherlands",
-      "file": "tax-optimization/build-netherlands-tax-optimization-plan.md"
+      "file": "tax-optimization/skills/build-netherlands-tax-optimization-plan.md"
     },
     {
       "uuid": "23925329-a757-4ec9-a7f4-0c70402ee031",
@@ -188,7 +188,7 @@
         "personal"
       ],
       "region": "norway",
-      "file": "tax-optimization/build-norway-tax-optimization-plan.md"
+      "file": "tax-optimization/skills/build-norway-tax-optimization-plan.md"
     },
     {
       "uuid": "ebabbde7-fe74-4ae7-9a76-1445d89b0776",
@@ -208,7 +208,7 @@
         "cirs"
       ],
       "region": "portugal",
-      "file": "tax-optimization/build-portugal-tax-optimization-plan.md"
+      "file": "tax-optimization/skills/build-portugal-tax-optimization-plan.md"
     },
     {
       "uuid": "ef113ca3-ef60-4441-bd86-0ae8ff0bae0b",
@@ -227,7 +227,7 @@
         "ley 35 2006"
       ],
       "region": "spain",
-      "file": "tax-optimization/build-spain-tax-optimization-plan.md"
+      "file": "tax-optimization/skills/build-spain-tax-optimization-plan.md"
     },
     {
       "uuid": "8fc224ee-63d7-4800-a8b2-0d77fb5bad63",
@@ -244,7 +244,7 @@
         "personal"
       ],
       "region": "sweden",
-      "file": "tax-optimization/build-sweden-tax-optimization-plan.md"
+      "file": "tax-optimization/skills/build-sweden-tax-optimization-plan.md"
     },
     {
       "uuid": "6ed94f05-9a6c-4277-ba2c-79957df0cb7c",
@@ -261,7 +261,7 @@
         "personal"
       ],
       "region": "switzerland",
-      "file": "tax-optimization/build-switzerland-tax-optimization-plan.md"
+      "file": "tax-optimization/skills/build-switzerland-tax-optimization-plan.md"
     },
     {
       "uuid": "ea80fa57-7712-47c6-aca6-806c6ad0d159",
@@ -278,7 +278,7 @@
         "personal"
       ],
       "region": "taiwan",
-      "file": "tax-optimization/build-taiwan-tax-optimization-plan.md"
+      "file": "tax-optimization/skills/build-taiwan-tax-optimization-plan.md"
     },
     {
       "uuid": "6c8a8b0d-50af-4cd1-8a52-04d00984e481",
@@ -295,7 +295,7 @@
         "personal"
       ],
       "region": "thailand",
-      "file": "tax-optimization/build-thailand-tax-optimization-plan.md"
+      "file": "tax-optimization/skills/build-thailand-tax-optimization-plan.md"
     }
   ]
 }

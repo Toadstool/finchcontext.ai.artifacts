@@ -36,16 +36,22 @@ live together in one folder.
 ```
 <category>/
   skills.json              ← manifest of every skill in this category (all regions)
-  <skill-name>.md          ← the skill itself
+  skills/
+    <skill-name>.md        ← the skill itself
   agents.json              ← manifest of the agents homed in this category (generated)
   agents/
     <region>-<process>.agent.json   ← an agent: a multi-step process over ≥3 skills (generated)
     <region>-<process>.agent.md     ← human-readable rendering of the agent (generated)
 ```
 
-- **Category** folders group related skills (e.g. `ksef`, `employment-tax`, `healthcare-edi`, `vat`). They are the library's primary axis and the URL segment for the published pages (`/ai-artifacts/<category>/<skill>.html`).
+Each category folder holds its skills and agents in two sibling subfolders —
+`skills/` (hand-authored `.md` skills) and `agents/` (generated) — with the
+`skills.json` and `agents.json` manifests at the category root. A category
+without a generated agent has no `agents/` folder.
+
+- **Category** folders group related skills (e.g. `ksef`, `employment-tax`, `healthcare-edi`, `vat`). They are the library's primary axis and the URL segment for the published pages (`/ai-artifacts/<category>/skills/<skill>.html`).
 - **Region** is a `region` field on every skill (and agent), whose valid values match the keys in `REGION_NAMES` in `build.mjs` (e.g. `us`, `poland`, `uk`). It drives page labels, the web app's markets, and agent grouping — but is never a path segment.
-- **Skill file names** use lowercase kebab-case and describe the action: `generate-ksef-fa2-xml.md`, `build-941-mef-xml.md`. A skill's `file` in the manifest is the root-relative `<category>/<skill-name>.md`. Where the same file name would collide across regions, the region slug is appended (`build-ledes-1998b-billing-canada.md`).
+- **Skill file names** use lowercase kebab-case and describe the action: `generate-ksef-fa2-xml.md`, `build-941-mef-xml.md`. A skill's `file` in the manifest is the root-relative `<category>/skills/<skill-name>.md`. Where the same file name would collide across regions, the region slug is appended (`build-ledes-1998b-billing-canada.md`).
 - **Agents** are not hand-authored — each category's `agents/` tree and `agents.json` are generated from the skills by `build-agents.mjs` (see [Agents](#agents)). An agent is homed under its **primary category** (the first, in sorted order, of the categories its skills touch) and named `<region>-<process>`. The repo-root `AGENTS.md` indexes them all.
 
 ---
@@ -211,7 +217,7 @@ skills across every region:
       "description": "<One sentence: what input → what output, naming the target format>",
       "tags": ["<lowercase tag>", "..."],
       "region": "<region-key>",
-      "file": "<category>/<skill-name>.md"
+      "file": "<category>/skills/<skill-name>.md"
     }
   ]
 }
@@ -226,7 +232,7 @@ skills across every region:
 | `description` | One sentence. Lead with the conversion: "Convert X into Y — describe key aspects". Under 200 chars. |
 | `tags` | Lowercase, hyphen-separated. Include: target format/standard, region ISO key, topic area, and at least one action verb. First tag is shown as the card's category label in the UI. |
 | `region` | The market the skill targets — a key from `REGION_NAMES` in `build.mjs` (e.g. `us`, `germany`, `universal`). |
-| `file` | Root-relative `<category>/<skill-name>.md` (the category matches the containing folder). Use kebab-case. |
+| `file` | Root-relative `<category>/skills/<skill-name>.md` (the category matches the containing folder). Use kebab-case. |
 
 ---
 
@@ -434,10 +440,10 @@ The `build.mjs` script generates the static `/ai-artifacts/` website from the sk
 2. For each skill, parses the `.md` file and renders HTML with `marked`.
 3. Embeds the raw markdown as a JavaScript string (`window.__SKILL_SOURCE__`) so the page's **Copy Skill**, **Run in Claude**, and **Run in ChatGPT** buttons work without a server.
 4. Extracts the H1 (for `HowTo` schema), H2 steps (for `HowToStep` schema), and the `description` from `skills.json` (for `TechArticle` schema).
-5. Emits `dist/<category>/<skill-name>.html`, `dist/<category>/index.html`, `dist/index.html`, `dist/sitemap.xml`, `dist/llms.txt`, and a single combined `dist/catalog.json` — every skill and agent (each tagged with its `region`), lean-fielded and minified — which the web app fetches once.
+5. Emits `dist/<category>/skills/<skill-name>.html`, `dist/<category>/index.html`, `dist/index.html`, `dist/sitemap.xml`, `dist/llms.txt`, and a single combined `dist/catalog.json` — every skill and agent (each tagged with its `region`), lean-fielded and minified — which the web app fetches once.
 6. Emits `dist/.htaccess` with **301 redirects from the old region-first URLs** (`/ai-artifacts/<region>/<category>/<skill>.html`) to the new category-first ones, so existing links and search results keep resolving.
 
-The static HTML pages are the canonical public URLs for each skill (`https://finchcontext.com/ai-artifacts/<category>/<skill-name>.html`). The raw `.md` files are also served at `/ai-artifacts/<category>/<file>` and fetched at runtime by the web app.
+The static HTML pages are the canonical public URLs for each skill (`https://finchcontext.com/ai-artifacts/<category>/skills/<skill-name>.html`). The raw `.md` files are also served at `/ai-artifacts/<category>/skills/<file>` and fetched at runtime by the web app.
 
 ---
 

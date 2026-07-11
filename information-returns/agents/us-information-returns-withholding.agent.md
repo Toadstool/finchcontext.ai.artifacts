@@ -30,7 +30,7 @@ Collect the source data for the United States Information Returns & Withholding 
 Convert a payee W-9/W-8 form into a validated withholding determination — completeness checks, treaty-claim evaluation, the applied rate and the 1099-vs-1042-S routing with expiry date
 
 
-[View skill details →](/ai-artifacts/information-returns/validate-w8-w9-withholding.html)
+[View skill details →](/ai-artifacts/information-returns/skills/validate-w8-w9-withholding.html)
 
 > **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
 
@@ -45,7 +45,7 @@ Convert a payee W-9/W-8 form into a validated withholding determination — comp
 Convert a firm's organizational, official, and filing details into a complete IRIS IR-Application-for-TCC worksheet — firm block, roles, transmission method, Responsible Officials and Contacts with their minimums, forms, and the ID.me/e-signature out-of-band steps (a new IRIS TCC is required and a FIRE TCC does not carry over)
 
 
-[View skill details →](/ai-artifacts/information-returns/build-iris-tcc-application-worksheet.html)
+[View skill details →](/ai-artifacts/information-returns/skills/build-iris-tcc-application-worksheet.html)
 
 > **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
 
@@ -60,7 +60,7 @@ Convert a firm's organizational, official, and filing details into a complete IR
 Convert a payee list into an IRS e-Services Bulk TIN Matching request — semicolon-delimited TIN Type/TIN/Name/Account lines (≤100,000 records), TIN normalization, name-to-TIN-kind rules, and interpretation of the response match-indicator codes to catch mismatches before filing 1099s and avoid CP2100/B-notices
 
 
-[View skill details →](/ai-artifacts/information-returns/build-bulk-tin-matching-request.html)
+[View skill details →](/ai-artifacts/information-returns/skills/build-bulk-tin-matching-request.html)
 
 > **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
 
@@ -75,7 +75,7 @@ Convert a payee list into an IRS e-Services Bulk TIN Matching request — semico
 Convert payee payment data into an IRIS-ready information-return file for the 1099 series — the IRIS Taxpayer Portal CSV (≤250/file) or A2A XML, the 10-return e-file threshold, issuer/recipient/amount/state field mapping, deadlines, and a worked 1099-NEC example (FIRE/Publication 1220 retires after TY2026)
 
 
-[View skill details →](/ai-artifacts/information-returns/build-1099-iris-csv.html)
+[View skill details →](/ai-artifacts/information-returns/skills/build-1099-iris-csv.html)
 
 > **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
 
@@ -90,7 +90,7 @@ Convert payee payment data into an IRIS-ready information-return file for the 10
 Map 1099 state income and withholding onto the IRIS CSV state block for the Combined Federal/State Filing program — state code, payer state ID, state income and tax withheld, multi-state splits, and flagging non-participating or direct-filing states so the IRS forwards data to participating states
 
 
-[View skill details →](/ai-artifacts/information-returns/build-cfsf-state-1099-csv.html)
+[View skill details →](/ai-artifacts/information-returns/skills/build-cfsf-state-1099-csv.html)
 
 > **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
 
@@ -105,7 +105,7 @@ Map 1099 state income and withholding onto the IRIS CSV state block for the Comb
 Convert a previously filed 1099 and its error into an IRIS corrected-return CSV — classify one-step (Type 1, wrong amount/code) vs two-step (Type 2, wrong TIN/name/payer) corrections, set the corrected indicator, carry forward unchanged identifiers, and emit the void-then-replace pair where the recipient could not be matched (corrections route through IRIS, not FIRE)
 
 
-[View skill details →](/ai-artifacts/information-returns/correct-1099-iris-csv.html)
+[View skill details →](/ai-artifacts/information-returns/skills/correct-1099-iris-csv.html)
 
 > **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
 
@@ -120,7 +120,7 @@ Convert a previously filed 1099 and its error into an IRIS corrected-return CSV 
 Convert an existing IRS Publication 1220 fixed-width FIRE file into IRIS Taxpayer Portal CSV files — un-imputing implied-decimal money fields, splitting by A-record Type of Return into one CSV per form, mapping amount codes to numbered boxes, and dropping the T/C/K/F records IRIS no longer uses (FIRE retires after TY2026)
 
 
-[View skill details →](/ai-artifacts/information-returns/migrate-publication-1220-to-iris-csv.html)
+[View skill details →](/ai-artifacts/information-returns/skills/migrate-publication-1220-to-iris-csv.html)
 
 > **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
 
@@ -135,7 +135,7 @@ Convert an existing IRS Publication 1220 fixed-width FIRE file into IRIS Taxpaye
 Convert US-source payments to foreign persons into a Form 1042-S IRIS CSV — income code, chapter 3 vs chapter 4 indicators, exemption/status codes, treaty and withholding rates, gross-income and withholding amounts, and Form 1042 reconciliation (1042-S e-filing moves to IRIS as FIRE retires after TY2026)
 
 
-[View skill details →](/ai-artifacts/information-returns/build-1042-s-iris.html)
+[View skill details →](/ai-artifacts/information-returns/skills/build-1042-s-iris.html)
 
 > **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
 
@@ -150,7 +150,7 @@ Convert US-source payments to foreign persons into a Form 1042-S IRIS CSV — in
 Convert US-source FDAP payments to foreign persons into the IRS Form 1042-S electronic file XML — income and exemption codes, chapter 3 vs chapter 4 withholding, treaty rates, recipient TIN rules, and 1042 reconciliation
 
 
-[View skill details →](/ai-artifacts/information-returns/build-1042-s-xml.html)
+[View skill details →](/ai-artifacts/information-returns/skills/build-1042-s-xml.html)
 
 > **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
 

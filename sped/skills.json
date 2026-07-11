@@ -19,7 +19,7 @@
         "build"
       ],
       "region": "brazil",
-      "file": "sped/build-sped-efd-contribuicoes.md"
+      "file": "sped/skills/build-sped-efd-contribuicoes.md"
     },
     {
       "uuid": "65e3b905-8be2-4017-ba23-ee5101dd6965",
@@ -39,7 +39,7 @@
         "build"
       ],
       "region": "brazil",
-      "file": "sped/build-sped-efd-icms-ipi.md"
+      "file": "sped/skills/build-sped-efd-icms-ipi.md"
     }
   ]
 }

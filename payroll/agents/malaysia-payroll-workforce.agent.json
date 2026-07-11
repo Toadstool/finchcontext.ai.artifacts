@@ -20,7 +20,7 @@
       "name": "Build the CP39 Monthly Tax Deduction File (PCB)",
       "skillId": "ffd93512-8809-4b7d-887c-dde487586dc9",
       "region": "malaysia",
-      "skillFile": "payroll/build-cp39-mtd-file.md",
+      "skillFile": "payroll/skills/build-cp39-mtd-file.md",
       "description": "Convert monthly payroll into the LHDN e-Data PCB/CP39 submission — per-employee PCB and CP38 amounts with validated identifiers and the remittance total"
     },
     {
@@ -29,7 +29,7 @@
       "name": "Build the EPF Form A Contribution File",
       "skillId": "2a628cb0-1b99-47be-8be6-2264bbf77645",
       "region": "malaysia",
-      "skillFile": "payroll/build-epf-form-a.md",
+      "skillFile": "payroll/skills/build-epf-form-a.md",
       "description": "Convert monthly payroll into the KWSP/EPF Form A CSV — EPF-liable wages and Third Schedule banded employee/employer shares per member, with the remittance total"
     },
     {
@@ -38,7 +38,7 @@
       "name": "Build the SOCSO/EIS Contribution File",
       "skillId": "ed02ff6c-7f8f-4da4-b161-48103143cd31",
       "region": "malaysia",
-      "skillFile": "payroll/build-socso-eis-contribution.md",
+      "skillFile": "payroll/skills/build-socso-eis-contribution.md",
       "description": "Convert monthly payroll into the PERKESO ASSIST submission — SOCSO and EIS schedule amounts per employee with categories, wage ceiling, and the remittance total"
     },
     {

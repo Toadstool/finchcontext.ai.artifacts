@@ -16,7 +16,7 @@
         "build"
       ],
       "region": "us",
-      "file": "fincen/build-8300-bsa-efile.md"
+      "file": "fincen/skills/build-8300-bsa-efile.md"
     },
     {
       "uuid": "81402784-e1a8-409b-a897-edefa5aa00b9",
@@ -35,7 +35,7 @@
         "file"
       ],
       "region": "us",
-      "file": "fincen/build-boi-foreign-fincen.md"
+      "file": "fincen/skills/build-boi-foreign-fincen.md"
     },
     {
       "uuid": "089e1843-7c05-4894-ab76-95b7ce279eef",
@@ -52,7 +52,7 @@
         "build"
       ],
       "region": "us",
-      "file": "fincen/build-ctr-bsa-xml.md"
+      "file": "fincen/skills/build-ctr-bsa-xml.md"
     },
     {
       "uuid": "c9d2c460-1ed1-4a79-961b-439bc4a8bc92",
@@ -73,7 +73,7 @@
         "convert"
       ],
       "region": "us",
-      "file": "fincen/build-fbar-114-batch-xml.md"
+      "file": "fincen/skills/build-fbar-114-batch-xml.md"
     },
     {
       "uuid": "d510c634-7807-43d2-8a04-ffcbd22e29b2",
@@ -90,7 +90,7 @@
         "build"
       ],
       "region": "us",
-      "file": "fincen/build-sar-bsa-xml.md"
+      "file": "fincen/skills/build-sar-bsa-xml.md"
     }
   ]
 }

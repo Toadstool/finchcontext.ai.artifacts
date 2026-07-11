@@ -15,7 +15,7 @@
         "build"
       ],
       "region": "us",
-      "file": "legal-disputes/build-early-data-assessment-report.md"
+      "file": "legal-disputes/skills/build-early-data-assessment-report.md"
     },
     {
       "uuid": "3e1274b7-9977-4d8a-ac47-6c12246425ab",
@@ -31,7 +31,7 @@
         "build"
       ],
       "region": "us",
-      "file": "legal-disputes/build-interview-memo.md"
+      "file": "legal-disputes/skills/build-interview-memo.md"
     },
     {
       "uuid": "1a0c3753-1c99-4cd3-93cc-27a90835ca82",
@@ -47,7 +47,7 @@
         "build"
       ],
       "region": "us",
-      "file": "legal-disputes/build-investigation-chronology.md"
+      "file": "legal-disputes/skills/build-investigation-chronology.md"
     },
     {
       "uuid": "84a4b189-82bc-47b2-be15-cb346b793476",
@@ -63,7 +63,7 @@
         "build"
       ],
       "region": "us",
-      "file": "legal-disputes/build-investigation-plan.md"
+      "file": "legal-disputes/skills/build-investigation-plan.md"
     },
     {
       "uuid": "edd9687f-e8b3-4aea-ab20-77ecebb04dd6",
@@ -79,7 +79,7 @@
         "build"
       ],
       "region": "us",
-      "file": "legal-disputes/build-rfi-response-tracker.md"
+      "file": "legal-disputes/skills/build-rfi-response-tracker.md"
     },
     {
       "uuid": "e4511fc7-d2a4-4304-8e3f-200cc2f2feee",
@@ -95,7 +95,7 @@
         "build"
       ],
       "region": "us",
-      "file": "legal-disputes/build-second-request-compliance-tracker.md"
+      "file": "legal-disputes/skills/build-second-request-compliance-tracker.md"
     },
     {
       "uuid": "1b3edcb7-1e24-4a8a-9de3-086c1f1ec1df",
@@ -111,7 +111,7 @@
         "build"
       ],
       "region": "us",
-      "file": "legal-disputes/build-subpoena-response-index.md"
+      "file": "legal-disputes/skills/build-subpoena-response-index.md"
     },
     {
       "uuid": "c42b92bd-05d7-43c2-9c58-70d4747e2cae",
@@ -128,7 +128,7 @@
         "summarize"
       ],
       "region": "us",
-      "file": "legal-disputes/summarize-court-filing.md"
+      "file": "legal-disputes/skills/summarize-court-filing.md"
     },
     {
       "uuid": "f2a291af-9cd9-4d81-94f6-1c3c5f41f537",
@@ -144,7 +144,7 @@
         "summarize"
       ],
       "region": "us",
-      "file": "legal-disputes/summarize-deposition-transcript.md"
+      "file": "legal-disputes/skills/summarize-deposition-transcript.md"
     }
   ]
 }

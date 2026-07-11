@@ -15,7 +15,7 @@
         "build"
       ],
       "region": "us",
-      "file": "data-protection/build-consumer-rights-request-log.md"
+      "file": "data-protection/skills/build-consumer-rights-request-log.md"
     },
     {
       "uuid": "57e021bb-74e0-4075-8144-c56c43d1fd36",
@@ -31,7 +31,7 @@
         "build"
       ],
       "region": "european-union",
-      "file": "data-protection/build-data-map-inventory.md"
+      "file": "data-protection/skills/build-data-map-inventory.md"
     },
     {
       "uuid": "40f493e1-310e-4b5d-b3fa-8b098f8a91b6",
@@ -47,7 +47,7 @@
         "build"
       ],
       "region": "european-union",
-      "file": "data-protection/build-dpia.md"
+      "file": "data-protection/skills/build-dpia.md"
     },
     {
       "uuid": "4b09592d-3983-44a6-990e-bfa031a1f406",
@@ -63,7 +63,7 @@
         "build"
       ],
       "region": "uk",
-      "file": "data-protection/build-dsar-response-log.md"
+      "file": "data-protection/skills/build-dsar-response-log.md"
     },
     {
       "uuid": "941cb8d9-70fc-4356-92dc-d19ed3380d24",
@@ -79,7 +79,7 @@
         "build"
       ],
       "region": "european-union",
-      "file": "data-protection/build-gdpr-breach-notification.md"
+      "file": "data-protection/skills/build-gdpr-breach-notification.md"
     },
     {
       "uuid": "b71ef75f-2f39-4a3f-9365-53eb455a0e6a",
@@ -95,7 +95,7 @@
         "build"
       ],
       "region": "european-union",
-      "file": "data-protection/build-ropa-register.md"
+      "file": "data-protection/skills/build-ropa-register.md"
     }
   ]
 }

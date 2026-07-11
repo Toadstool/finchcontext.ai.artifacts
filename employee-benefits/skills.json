@@ -16,7 +16,7 @@
         "build"
       ],
       "region": "us",
-      "file": "employee-benefits/build-5500-efast2-xml.md"
+      "file": "employee-benefits/skills/build-5500-efast2-xml.md"
     },
     {
       "uuid": "3dd7e015-e3b3-46b6-9313-25bde95eded0",
@@ -31,7 +31,7 @@
         "build"
       ],
       "region": "us",
-      "file": "employee-benefits/build-8955-ssa.md"
+      "file": "employee-benefits/skills/build-8955-ssa.md"
     }
   ]
 }

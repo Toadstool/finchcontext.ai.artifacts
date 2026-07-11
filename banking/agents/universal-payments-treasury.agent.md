@@ -30,7 +30,7 @@ Collect the source data for the Universal Payments & Treasury cycle (PDFs, CSVs,
 Convert an ISO 20022 camt.052 intraday report into a cash-position dataset — sequence handling, OPBD/ITBD balance checks, booked vs pending entries matched to pain.001 payments
 
 
-[View skill details →](/ai-artifacts/banking/parse-camt052-intraday.html)
+[View skill details →](/ai-artifacts/banking/skills/parse-camt052-intraday.html)
 
 > **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
 
@@ -45,7 +45,7 @@ Convert an ISO 20022 camt.052 intraday report into a cash-position dataset — s
 Parse an ISO 20022 camt.053 end-of-day statement into postable cash-application data — statement/entry/transaction-details hierarchy, bank-transaction-code domain/family/subfamily, references, balance types (OPBD/CLBD), and a worked example
 
 
-[View skill details →](/ai-artifacts/banking/parse-camt053-statement.html)
+[View skill details →](/ai-artifacts/banking/skills/parse-camt053-statement.html)
 
 > **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
 
@@ -60,7 +60,7 @@ Parse an ISO 20022 camt.053 end-of-day statement into postable cash-application 
 Convert an ISO 20022 camt.054 into structured notification data — each debit/credit entry with amounts, dates, references and remittance — to break a batch booking into its transactions
 
 
-[View skill details →](/ai-artifacts/banking/parse-camt054-notification.html)
+[View skill details →](/ai-artifacts/banking/skills/parse-camt054-notification.html)
 
 > **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
 
@@ -75,7 +75,7 @@ Convert an ISO 20022 camt.054 into structured notification data — each debit/c
 Parse a SWIFT MT940 customer statement into structured reconciliation data — :20:/:25:/:28C:/:60F:/:61:/:86: tags, transaction-type codes, balance continuity checks, and a worked example
 
 
-[View skill details →](/ai-artifacts/banking/parse-mt940-statement.html)
+[View skill details →](/ai-artifacts/banking/skills/parse-mt940-statement.html)
 
 > **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
 
@@ -90,7 +90,7 @@ Parse a SWIFT MT940 customer statement into structured reconciliation data — :
 Convert a payment batch into a pain.001.001.09 customer credit transfer initiation XML — group header/payment info/transaction blocks, IBAN/BIC, SEPA vs cross-border usage, charge bearer, control-sum rules, and a worked SEPA example
 
 
-[View skill details →](/ai-artifacts/payments/build-iso20022-pain001.html)
+[View skill details →](/ai-artifacts/payments/skills/build-iso20022-pain001.html)
 
 > **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
 
@@ -105,7 +105,7 @@ Convert a payment batch into a pain.001.001.09 customer credit transfer initiati
 Convert collection instructions into a pain.008 SEPA direct debit XML — creditor identifier, mandate data, FRST/RCUR/OOFF/FNAL sequence types, pre-notification rules, and a worked example
 
 
-[View skill details →](/ai-artifacts/payments/build-sepa-direct-debit-pain008.html)
+[View skill details →](/ai-artifacts/payments/skills/build-sepa-direct-debit-pain008.html)
 
 > **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
 
@@ -120,7 +120,7 @@ Convert collection instructions into a pain.008 SEPA direct debit XML — credit
 Convert an ISO 20022 pain.002 into structured payment-status data — group/payment/transaction status and ISO reason codes — to match accepted vs rejected items against the original pain.001/pain.008
 
 
-[View skill details →](/ai-artifacts/payments/parse-pain002-status.html)
+[View skill details →](/ai-artifacts/payments/skills/parse-pain002-status.html)
 
 > **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
 

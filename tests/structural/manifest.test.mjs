@@ -88,7 +88,7 @@ describe("cross-manifest invariants", () => {
 // Hygiene: not just "present and unique" but well-shaped — the things that
 // quietly degrade the published site / search payload if they drift.
 const ALLOWED_SKILL_KEYS = new Set(["uuid", "name", "description", "tags", "region", "file"]);
-const KEBAB_PATH_RE = /^[a-z0-9]+(?:-[a-z0-9]+)*\/[a-z0-9]+(?:-[a-z0-9]+)*\.md$/;
+const KEBAB_PATH_RE = /^[a-z0-9]+(?:-[a-z0-9]+)*\/skills\/[a-z0-9]+(?:-[a-z0-9]+)*\.md$/;
 
 describe("manifest hygiene", () => {
   const skills = allSkills();
@@ -107,7 +107,7 @@ describe("manifest hygiene", () => {
     expect(offenders).toEqual([]);
   });
 
-  it("file paths are kebab-case 'category/name.md'", () => {
+  it("file paths are kebab-case 'category/skills/name.md'", () => {
     const bad = skills.filter((s) => !KEBAB_PATH_RE.test(s.file)).map((s) => s.relPath);
     expect(bad).toEqual([]);
   });
