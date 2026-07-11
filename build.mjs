@@ -513,18 +513,16 @@ function pageTemplate({ title, description, keywords, canonical, region, regionN
   };
 
   // Breadcrumb trail (mirrors the visible nav) → BreadcrumbList, so search
-  // engines get the page's place in the hierarchy, including its category and
-  // the skill/agent name as the final crumb. Skills and agents are both
-  // category-first now: the section crumb is always "Skills" → this library's
-  // category index (/ai-artifacts/), then the category crumb links to the page
+  // engines get the page's place in the hierarchy. The trail is
+  // Home › <category> › <skill/agent name>: the category crumb links to the page
   // that lists this item's siblings (/ai-artifacts/<category>/, which also lists
   // the category's agents), then the item name. Every skill and agent page is
   // homed under a generated category page, so every "back to category" step
-  // resolves. (The SPA marketing hub, /<slug>, is still exposed separately as the
-  // SoftwareApplication's isPartOf collection.)
+  // resolves. (The full category index lives at /ai-artifacts/ and is reachable
+  // from the header "Skills" nav; the SPA marketing hub, /<slug>, is still
+  // exposed separately as the SoftwareApplication's isPartOf collection.)
   const crumbTrail = [
     { name: "Home", item: appHome(region) },
-    { name: "Skills", item: `${BASE}/` },
     ...(categoryPageHref
       ? [{ name: categoryPageLabel, item: categoryPageHref }]
       : []),
@@ -577,8 +575,6 @@ ${siteHeader(region)}
     <main class="skill-main">
       <nav class="skill-breadcrumb" aria-label="Breadcrumb">
         <a href="${esc(appHome(region))}">Home</a>
-        <span aria-hidden="true">›</span>
-        <a href="${BASE}/">Skills</a>
         <span aria-hidden="true">›</span>
         ${categoryPageHref
           ? `<a href="${esc(categoryPageHref)}">${esc(categoryPageLabel)}</a>
@@ -728,8 +724,6 @@ ${siteHeader(null)}
     <main class="skill-main">
       <nav class="skill-breadcrumb" aria-label="Breadcrumb">
         <a href="${SITE}/">Home</a>
-        <span aria-hidden="true">›</span>
-        <a href="${BASE}/">Skills</a>
         <span aria-hidden="true">›</span>
         <span class="skill-breadcrumb__current">${esc(categoryLabel)}</span>
       </nav>
