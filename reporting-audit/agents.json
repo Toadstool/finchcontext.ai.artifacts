@@ -15,6 +15,21 @@
       "file": "reporting-audit/agents/hungary-direct-tax-reporting.agent.json",
       "doc": "reporting-audit/agents/hungary-direct-tax-reporting.agent.md",
       "fullDoc": "reporting-audit/agents/hungary-direct-tax-reporting.agent.full.md"
+    },
+    {
+      "uuid": "326a94ee-a3a6-5527-9ec1-6ff7f88f6e84",
+      "process": "audit-fieldwork",
+      "region": "universal",
+      "name": "Universal Audit & Assurance Fieldwork Agent",
+      "description": "Complex, multi-step Audit & Assurance Fieldwork process for Universal: the external-audit fieldwork cycle — the PBC request list that opens the engagement, the ISA 320 materiality memo, lead schedules tied to the trial balance, the ISA 530 monetary-unit sampling plan, ISA 505 external confirmations, and the ISA 450 summary of uncorrected misstatements evaluated against the materiality the cycle started with. Orchestrates 6 skills end to end with intake, cross-filing reconciliation and submission gates.",
+      "skillStepCount": 6,
+      "stepCount": 9,
+      "categorySlugs": [
+        "reporting-audit"
+      ],
+      "file": "reporting-audit/agents/universal-audit-fieldwork.agent.json",
+      "doc": "reporting-audit/agents/universal-audit-fieldwork.agent.md",
+      "fullDoc": "reporting-audit/agents/universal-audit-fieldwork.agent.full.md"
     }
   ]
 }

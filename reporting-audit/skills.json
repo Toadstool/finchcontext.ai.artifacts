@@ -483,6 +483,22 @@
       "file": "reporting-audit/skills/build-ksh-elektra-osap.md"
     },
     {
+      "uuid": "a7e4431c-e6a5-43a6-9958-0aec408db820",
+      "name": "Build an ISA 320 Materiality Calculation Memo",
+      "description": "Convert draft financial statements and the team's benchmark choices into an ISA 320 materiality memo — normalised benchmark bridge, overall/performance/clearly-trivial levels recomputed, component and specific materiality, and a revision block, with a worked example",
+      "tags": [
+        "audit",
+        "isa-320",
+        "materiality",
+        "planning",
+        "assurance",
+        "universal",
+        "build"
+      ],
+      "region": "universal",
+      "file": "reporting-audit/skills/build-materiality-calculation-memo.md"
+    },
+    {
       "uuid": "8acd97b8-9e67-4bde-b119-fc3a4698f4b1",
       "name": "Build the MCA AOC-4 XBRL Financial Statements",
       "description": "Convert annual accounts into the MCA AOC-4 XBRL instance (C&I or Ind-AS taxonomy) for the Indian Registrar of Companies — balance sheet/P&L/notes tagging, CIN context, balance-sheet reconciliation, MCA21 validation, and a worked example",
@@ -720,6 +736,22 @@
       ],
       "region": "slovakia",
       "file": "reporting-audit/skills/build-susr-statistical-report.md"
+    },
+    {
+      "uuid": "f711d390-e122-446f-97f2-6ac2030bd56c",
+      "name": "Build an ISA 450 Summary of Uncorrected Misstatements",
+      "description": "Convert accumulated audit misstatements into an ISA 450 SUM — factual/judgemental/projected items, prior-year turnaround under both iron-curtain and rollover methods, aggregation against materiality with breach and proximity flags, with a worked example",
+      "tags": [
+        "audit",
+        "isa-450",
+        "misstatements",
+        "completion",
+        "assurance",
+        "universal",
+        "build"
+      ],
+      "region": "universal",
+      "file": "reporting-audit/skills/build-uncorrected-misstatements-summary.md"
     },
     {
       "uuid": "64569c59-a2c3-43ee-b5b3-98a3607def2f",
