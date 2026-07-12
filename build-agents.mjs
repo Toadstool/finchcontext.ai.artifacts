@@ -565,6 +565,24 @@ const REGION_OVERRIDES = {
         ],
       },
       {
+        key: "audit-fieldwork",
+        title: "Audit & Assurance Fieldwork",
+        blurb:
+          "the external-audit fieldwork cycle — the PBC request list that opens the " +
+          "engagement, the ISA 320 materiality memo, lead schedules tied to the " +
+          "trial balance, the ISA 530 monetary-unit sampling plan, ISA 505 external " +
+          "confirmations, and the ISA 450 summary of uncorrected misstatements " +
+          "evaluated against the materiality the cycle started with",
+        files: [
+          "reporting-audit/skills/build-pbc-request-list.md",
+          "reporting-audit/skills/build-materiality-calculation-memo.md",
+          "reporting-audit/skills/build-audit-lead-schedule.md",
+          "reporting-audit/skills/build-audit-sampling-plan.md",
+          "reporting-audit/skills/build-external-confirmation-request.md",
+          "reporting-audit/skills/build-uncorrected-misstatements-summary.md",
+        ],
+      },
+      {
         key: "transfer-pricing",
         title: "Transfer Pricing & BEPS Documentation",
         blurb:
