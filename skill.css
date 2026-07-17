@@ -25,12 +25,16 @@
 
 /* Base typography — matches the web app's global body (App.css) so the shared
    header, footer and page chrome render identically to the main site. Inter is
-   loaded only for the logo wordmark (see .header__logo-name/-sub). */
+   loaded in the page <head> and used site-wide, with Segoe UI / Arial as
+   fallbacks while the webfont loads. */
 body {
-  font-family: 'Segoe UI', Arial, sans-serif;
+  font-family: 'Inter', 'Segoe UI', Arial, sans-serif;
   color: var(--text-dark);
   background: var(--white);
   line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
 }
 
 a {
