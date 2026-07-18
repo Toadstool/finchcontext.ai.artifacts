@@ -17,6 +17,20 @@ const TODAY = new Date().toISOString().slice(0, 10);
 const CSS_VERSION = createHash("sha256").update(readFileSync("skill.css")).digest("hex").slice(0, 8);
 const CSS_HREF = `${BASE}/skill.css?v=${CSS_VERSION}`;
 
+// Feedback widget script, cache-busted the same way as the stylesheet.
+const FEEDBACK_JS_VERSION = createHash("sha256").update(readFileSync("feedback.js")).digest("hex").slice(0, 8);
+const FEEDBACK_JS_HREF = `${BASE}/feedback.js?v=${FEEDBACK_JS_VERSION}`;
+
+// EmailJS configuration for the feedback widget. These are the same public
+// client-side keys the web app ships (see finchcontext.web/.env — VITE_* vars,
+// which Vite inlines into the browser bundle), so the static skill/agent pages
+// deliver feedback through the identical EmailJS service and business template.
+// They are public by design; overridable via env for other deployments.
+const EMAILJS_SERVICE_ID = process.env.VITE_EMAILJS_SERVICE_ID || "service_qaakndi";
+const EMAILJS_TEMPLATE_ID = process.env.VITE_EMAILJS_BUSINESS_TEMPLATE_ID || "template_dwpx3c8";
+const EMAILJS_PUBLIC_KEY = process.env.VITE_EMAILJS_PUBLIC_KEY || "Rr68cHDtkGNKxB07g";
+const CONTACT_EMAIL = process.env.VITE_CONTACT_EMAIL || "finch.krk@gmail.com";
+
 // Regions that map to a selectable market in the web app. Mirrors ALL_REGIONS
 // (including the cross-border "universal") in the finchcontext.web repo; keep in
 // sync. The market is the region slug itself.
@@ -88,7 +102,58 @@ function siteFooter(region) {
           <a class="site-footer__link" href="${esc(base)}/imprint">Legal Notice</a>
         </nav>
       </div>
-    </footer>`;
+    </footer>
+${feedbackWidget()}`;
+}
+
+// Floating feedback widget, rendered on every static page (skill, agent,
+// category and index). The button opens a popup where a visitor can write a
+// message and optionally leave their email; feedback.js sends it through the
+// same EmailJS service/business template the web app uses, and automatically
+// includes the URL of the page the feedback was given on. Config travels on
+// data- attributes so the logic can live in one cached external script.
+function feedbackWidget() {
+  return `    <div class="feedback-widget"
+      data-service="${esc(EMAILJS_SERVICE_ID)}"
+      data-template="${esc(EMAILJS_TEMPLATE_ID)}"
+      data-user="${esc(EMAILJS_PUBLIC_KEY)}"
+      data-to="${esc(CONTACT_EMAIL)}">
+      <button type="button" class="feedback-widget__fab" aria-label="Give feedback" title="Give feedback">
+        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+        </svg>
+        <span class="feedback-widget__fab-label">Feedback</span>
+      </button>
+      <div class="feedback-widget__panel" role="dialog" aria-label="Share your feedback" hidden>
+        <div class="feedback-widget__header">
+          <h2 class="feedback-widget__title">Share your feedback</h2>
+          <button type="button" class="feedback-widget__close" aria-label="Close">
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+            </svg>
+          </button>
+        </div>
+        <div class="feedback-widget__body">
+          <form class="feedback-widget__form">
+            <p class="feedback-widget__sub">Found a bug, have an idea, or just want to tell us something? We read every message.</p>
+            <label class="feedback-widget__label" for="feedback-message">Your feedback</label>
+            <textarea id="feedback-message" class="feedback-widget__textarea" rows="4" required placeholder="Tell us what's on your mind…"></textarea>
+            <label class="feedback-widget__label" for="feedback-email">Email (optional)</label>
+            <input id="feedback-email" type="email" class="feedback-widget__input" placeholder="you@example.com — so we can reply" />
+            <p class="feedback-widget__error" role="alert" hidden>Something went wrong. Please try again.</p>
+            <button type="submit" class="feedback-widget__submit">Send feedback</button>
+          </form>
+        </div>
+        <div class="feedback-widget__success" hidden>
+          <svg viewBox="0 0 64 64" fill="none" aria-hidden="true">
+            <circle cx="32" cy="32" r="30" fill="var(--teal-pale)" />
+            <path d="M20 32l10 10 14-16" stroke="var(--teal-mid)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+          <p class="feedback-widget__success-text">Thanks for your feedback! We really appreciate you taking the time.</p>
+        </div>
+      </div>
+    </div>
+    <script src="${FEEDBACK_JS_HREF}" defer></script>`;
 }
 
 // Human-readable region names, keyed by the folder / skills.json "region" value.
@@ -1032,6 +1097,7 @@ writeFileSync(join(OUT, "index.html"), indexTemplate(groups));
 writeFileSync(join(OUT, "sitemap.xml"), sitemapXml(sitemapUrls));
 writeFileSync(join(OUT, "llms.txt"), llmsTxt(groups));
 copyFileSync("skill.css", join(OUT, "skill.css"));
+copyFileSync("feedback.js", join(OUT, "feedback.js"));
 // Apache rules for the static skill library. Inject the region→category 301
 // redirects (generated from the built agents) before the "serve real files"
 // block so old region-first URLs keep resolving.
