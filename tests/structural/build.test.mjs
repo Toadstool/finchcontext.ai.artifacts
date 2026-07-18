@@ -382,8 +382,9 @@ describe("per-page SEO payload", () => {
     // The source is inlined into a <script>; build.mjs escapes "<" to "\\u003c"
     // so a "</script>" inside a skill can't break out of the tag. We assert (a)
     // the embedded value round-trips to the original markdown byte-for-byte, and
-    // (b) the page has exactly the two expected </script> closers (JSON-LD +
-    // the inline script) — a breakout would change that count.
+    // (b) the page has exactly the three expected </script> closers (JSON-LD +
+    // the inline copy script + the feedback-widget script) — a breakout would
+    // change that count.
     const offenders = [];
     for (const s of allSkills()) {
       const html = readFileSync(pageFor(s), "utf8");
@@ -391,7 +392,7 @@ describe("per-page SEO payload", () => {
       const source = embeddedSource(html);
       if (source !== md) offenders.push(`${s.relPath}: source does not round-trip`);
       const closers = (html.match(/<\/script>/g) || []).length;
-      if (closers !== 2) offenders.push(`${s.relPath}: ${closers} </script> tags (expected 2)`);
+      if (closers !== 3) offenders.push(`${s.relPath}: ${closers} </script> tags (expected 3)`);
     }
     expect(offenders).toEqual([]);
   });
