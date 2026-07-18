@@ -106,14 +106,58 @@ function siteFooter(region) {
 ${feedbackWidget()}`;
 }
 
+// Self-contained styles for the feedback widget, inlined into every page next
+// to the widget markup. Kept independent of skill.css (with literal colours, not
+// CSS variables) on purpose: the stylesheet is cache-busted by a filename query
+// (skill.css?v=hash), but the FTP host serves it from a path-keyed cache that
+// ignores the query string, so a freshly deployed skill.css can be shadowed by a
+// stale copy — which would leave this widget unstyled. Shipping its CSS with the
+// (always-fresh) HTML makes the widget render correctly regardless of that.
+function feedbackStyles() {
+  return `    <style>
+      .feedback-widget { position: fixed; right: 1.25rem; bottom: 1.25rem; z-index: 999; }
+      .feedback-widget [hidden] { display: none !important; }
+      .feedback-widget__fab { display: inline-flex; align-items: center; gap: 0.5rem; border: none; border-radius: 999px; padding: 0.7rem 1.2rem; background: linear-gradient(135deg, #2ecac4 0%, #ff8c6b 100%); color: #fff; font: inherit; font-weight: 600; cursor: pointer; box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1); transition: transform 0.12s ease, box-shadow 0.12s ease; }
+      .feedback-widget__fab:hover { transform: translateY(-1px); box-shadow: 0 6px 24px rgba(0, 0, 0, 0.16); }
+      .feedback-widget__fab svg { width: 20px; height: 20px; flex-shrink: 0; }
+      .feedback-widget__panel { width: min(360px, calc(100vw - 2.5rem)); background: #fff; border-radius: 16px; box-shadow: 0 10px 40px rgba(0, 0, 0, 0.18); border: 1px solid #d8ecea; overflow: hidden; }
+      .feedback-widget__header { display: flex; align-items: center; justify-content: space-between; gap: 0.75rem; padding: 1rem 1.1rem; background: linear-gradient(135deg, #2ecac4 0%, #ff8c6b 100%); color: #fff; }
+      .feedback-widget__title { margin: 0; font-size: 1.05rem; font-weight: 700; }
+      .feedback-widget__close { display: inline-flex; align-items: center; justify-content: center; width: 30px; height: 30px; border: none; border-radius: 50%; background: rgba(255, 255, 255, 0.18); color: #fff; cursor: pointer; transition: background 0.12s ease; }
+      .feedback-widget__close:hover { background: rgba(255, 255, 255, 0.32); }
+      .feedback-widget__close svg { width: 18px; height: 18px; }
+      .feedback-widget__body, .feedback-widget__success { padding: 1.1rem; }
+      .feedback-widget__sub { margin: 0 0 0.9rem; font-size: 0.88rem; line-height: 1.5; color: #3a5e5c; }
+      .feedback-widget__label { display: block; margin-bottom: 0.35rem; font-size: 0.82rem; font-weight: 600; color: #0d2e2c; }
+      .feedback-widget__textarea, .feedback-widget__input { width: 100%; border: 1px solid #d8ecea; border-radius: 10px; padding: 0.65rem 0.8rem; font: inherit; font-size: 0.9rem; color: #0d2e2c; background: #f2fafa; resize: vertical; transition: border-color 0.12s ease, box-shadow 0.12s ease; }
+      .feedback-widget__textarea { margin-bottom: 0.9rem; }
+      .feedback-widget__input { margin-bottom: 1rem; }
+      .feedback-widget__textarea:focus, .feedback-widget__input:focus { outline: none; border-color: #2ecac4; box-shadow: 0 0 0 3px rgba(46, 202, 196, 0.18); }
+      .feedback-widget__error { margin: 0 0 0.8rem; font-size: 0.85rem; color: #c0392b; }
+      .feedback-widget__submit { width: 100%; border: none; border-radius: 999px; padding: 0.7rem 1.4rem; background: linear-gradient(135deg, #2ecac4 0%, #ff8c6b 100%); color: #fff; font: inherit; font-weight: 600; cursor: pointer; box-shadow: 0 2px 8px rgba(0, 0, 0, 0.07); transition: transform 0.12s ease, box-shadow 0.12s ease, opacity 0.12s ease; }
+      .feedback-widget__submit:hover:not(:disabled) { transform: translateY(-1px); box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1); }
+      .feedback-widget__submit:disabled { opacity: 0.55; cursor: not-allowed; }
+      .feedback-widget__success { text-align: center; }
+      .feedback-widget__success svg { width: 56px; height: 56px; margin-bottom: 0.6rem; }
+      .feedback-widget__success-text { margin: 0; font-size: 0.92rem; line-height: 1.5; color: #3a5e5c; }
+      @media (max-width: 600px) {
+        .feedback-widget { right: 1rem; bottom: 1rem; }
+        .feedback-widget__fab-label { display: none; }
+        .feedback-widget__fab { padding: 0.8rem; }
+      }
+    </style>`;
+}
+
 // Floating feedback widget, rendered on every static page (skill, agent,
 // category and index). The button opens a popup where a visitor can write a
 // message and optionally leave their email; feedback.js sends it through the
 // same EmailJS service/business template the web app uses, and automatically
 // includes the URL of the page the feedback was given on. Config travels on
-// data- attributes so the logic can live in one cached external script.
+// data- attributes so the logic can live in one cached external script. Styles
+// are inlined (feedbackStyles) so the widget never depends on skill.css caching.
 function feedbackWidget() {
-  return `    <div class="feedback-widget"
+  return `${feedbackStyles()}
+    <div class="feedback-widget"
       data-service="${esc(EMAILJS_SERVICE_ID)}"
       data-template="${esc(EMAILJS_TEMPLATE_ID)}"
       data-user="${esc(EMAILJS_PUBLIC_KEY)}"
@@ -146,8 +190,8 @@ function feedbackWidget() {
         </div>
         <div class="feedback-widget__success" hidden>
           <svg viewBox="0 0 64 64" fill="none" aria-hidden="true">
-            <circle cx="32" cy="32" r="30" fill="var(--teal-pale)" />
-            <path d="M20 32l10 10 14-16" stroke="var(--teal-mid)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+            <circle cx="32" cy="32" r="30" fill="#e6faf9" />
+            <path d="M20 32l10 10 14-16" stroke="#2ecac4" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
           </svg>
           <p class="feedback-widget__success-text">Thanks for your feedback! We really appreciate you taking the time.</p>
         </div>
