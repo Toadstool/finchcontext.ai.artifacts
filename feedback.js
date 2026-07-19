@@ -68,9 +68,10 @@
           company: "Site Feedback",
           industry: "Feedback widget",
           size: "",
-          // Keep the page URL inside the message body too, so it is captured
-          // regardless of which fields the email template renders.
-          needs: message + "\n\n— Sent from: " + pageUrl,
+          // Lead the message body with the page URL so it always appears in the
+          // email description, regardless of which fields the template renders;
+          // also pass it as page_url for templates that reference it directly.
+          needs: "Page URL: " + pageUrl + "\n\n" + message,
           page_url: pageUrl,
           reply_to: email || cfg.to,
           from_email: email || "Not provided",
