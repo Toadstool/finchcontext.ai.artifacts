@@ -18,8 +18,15 @@ const CSS_VERSION = createHash("sha256").update(readFileSync("skill.css")).diges
 const CSS_HREF = `${BASE}/skill.css?v=${CSS_VERSION}`;
 
 // Feedback widget script, cache-busted the same way as the stylesheet.
+// Fingerprint the filename itself (feedback.<hash>.js) rather than appending a
+// ?v= query. The FTP host serves assets from a path-keyed cache that ignores
+// query strings, so a query-busted feedback.js can be shadowed by a stale copy
+// after deploy — the same failure that left the widget unstyled. A content hash
+// in the filename changes the path whenever the script changes, guaranteeing
+// browsers fetch the current version.
 const FEEDBACK_JS_VERSION = createHash("sha256").update(readFileSync("feedback.js")).digest("hex").slice(0, 8);
-const FEEDBACK_JS_HREF = `${BASE}/feedback.js?v=${FEEDBACK_JS_VERSION}`;
+const FEEDBACK_JS_NAME = `feedback.${FEEDBACK_JS_VERSION}.js`;
+const FEEDBACK_JS_HREF = `${BASE}/${FEEDBACK_JS_NAME}`;
 
 // EmailJS configuration for the feedback widget. These are the same public
 // client-side keys the web app ships (see finchcontext.web/.env — VITE_* vars,
@@ -1141,7 +1148,7 @@ writeFileSync(join(OUT, "index.html"), indexTemplate(groups));
 writeFileSync(join(OUT, "sitemap.xml"), sitemapXml(sitemapUrls));
 writeFileSync(join(OUT, "llms.txt"), llmsTxt(groups));
 copyFileSync("skill.css", join(OUT, "skill.css"));
-copyFileSync("feedback.js", join(OUT, "feedback.js"));
+copyFileSync("feedback.js", join(OUT, FEEDBACK_JS_NAME));
 // Apache rules for the static skill library. Inject the region→category 301
 // redirects (generated from the built agents) before the "serve real files"
 // block so old region-first URLs keep resolving.
