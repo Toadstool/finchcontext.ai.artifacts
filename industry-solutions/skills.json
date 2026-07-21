@@ -184,6 +184,74 @@
       "file": "industry-solutions/skills/build-contextual-document-review.md"
     },
     {
+      "uuid": "ad30903b-8f9c-4c1e-a200-dcd3156eef58",
+      "name": "Build Corpus Document Digests (Batch Map Summaries)",
+      "description": "Convert one batch of corpus documents into fixed-schema per-document digest records (JSONL) — gist, taxonomy topics, anchored key facts and a parties/dates/amounts register — with batch counts that reconcile to the manifest",
+      "tags": [
+        "document-intelligence",
+        "corpus",
+        "digest",
+        "summarization",
+        "batch",
+        "jsonl",
+        "global",
+        "build"
+      ],
+      "region": "universal",
+      "file": "industry-solutions/skills/build-corpus-document-digests.md"
+    },
+    {
+      "uuid": "17a8ca8d-e0ce-4c75-b97f-007d5954f2a5",
+      "name": "Build a Corpus Inventory & Map-Reduce Summarization Plan",
+      "description": "Convert a raw document-corpus listing — up to millions of files — into a map-reduce processing plan: dedupe and tier rules, batch/shard layout, digest contract, coverage ledger and recomputed workload model",
+      "tags": [
+        "document-intelligence",
+        "corpus",
+        "map-reduce",
+        "summarization",
+        "inventory",
+        "planning",
+        "global",
+        "build"
+      ],
+      "region": "universal",
+      "file": "industry-solutions/skills/build-corpus-inventory-plan.md"
+    },
+    {
+      "uuid": "507d211c-73b6-48b2-afc0-3fd8a7c8b2c6",
+      "name": "Answer Questions Across a Document Corpus (Grounded Q&A Brief)",
+      "description": "Convert a question plus retrieved corpus evidence into a grounded answer brief — direct answer, docId-and-anchor evidence table, coverage statement, conflicts and a confidence rating — answered from the corpus only",
+      "tags": [
+        "document-intelligence",
+        "corpus",
+        "question-answering",
+        "retrieval",
+        "citations",
+        "grounding",
+        "global",
+        "answer"
+      ],
+      "region": "universal",
+      "file": "industry-solutions/skills/build-corpus-qa-brief.md"
+    },
+    {
+      "uuid": "7da59f11-cd77-4294-914d-0ab319290c8b",
+      "name": "Build a Corpus Rollup Synthesis (Hierarchical Reduce)",
+      "description": "Convert per-document digest shards into a corpus-level synthesis — themes with doc counts and exemplar citations, entity and obligation tables, timeline, contradictions register — with coverage reconciled to the plan ledger",
+      "tags": [
+        "document-intelligence",
+        "corpus",
+        "rollup",
+        "synthesis",
+        "reduce",
+        "reconciliation",
+        "global",
+        "build"
+      ],
+      "region": "universal",
+      "file": "industry-solutions/skills/build-corpus-rollup-synthesis.md"
+    },
+    {
       "uuid": "0ea72abf-c8b0-4561-909d-ce2c9041881a",
       "name": "إنشاء مطالبة صحية لدبي (eClaimLink) بصيغة XML",
       "description": "حوّل زيارة سريرية وبيانات الفوترة إلى ملف مطالبة DHA eClaim بصيغة XML — المطالبة الصحية الإلكترونية التي يقدّمها مزوّدو دبي عبر منصة eClaimLink التابعة لهيئة الصحة بدبي (DHA) — معرّفات المرسِل والمستلِم، وبيانات المنتفع والهوية الإماراتية، وتشخيصات ICD-10-CM، وأنشطة بأكواد CPT/HCPCS والأدوية، والموافقة المسبقة، ومطابقتها مع إشعار الدفع، مع مثال",

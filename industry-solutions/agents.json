@@ -77,6 +77,21 @@
       "fullDoc": "industry-solutions/agents/uk-healthcare.agent.full.md"
     },
     {
+      "uuid": "c2260a6a-6e61-5a4f-ab4f-f734b8b22c47",
+      "process": "corpus-intelligence",
+      "region": "universal",
+      "name": "Universal Corpus Summarization & Q&A Agent",
+      "description": "Complex, multi-step Corpus Summarization & Q&A process for Universal: the corpus-scale document-intelligence pipeline — inventory a large document corpus (thousands to millions of files) and cut the map-reduce plan, digest every batch into fixed-schema per-document records, roll the shards up into a corpus synthesis whose coverage reconciles to the plan ledger, and answer any question over the corpus with cited, coverage-qualified answer briefs. Orchestrates 4 skills end to end with intake, cross-filing reconciliation and submission gates.",
+      "skillStepCount": 4,
+      "stepCount": 7,
+      "categorySlugs": [
+        "industry-solutions"
+      ],
+      "file": "industry-solutions/agents/universal-corpus-intelligence.agent.json",
+      "doc": "industry-solutions/agents/universal-corpus-intelligence.agent.md",
+      "fullDoc": "industry-solutions/agents/universal-corpus-intelligence.agent.full.md"
+    },
+    {
       "uuid": "71c82956-1ad4-54eb-9990-249e1c693006",
       "process": "document-intelligence",
       "region": "universal",
@@ -96,9 +111,9 @@
       "process": "healthcare",
       "region": "universal",
       "name": "Universal Healthcare Data Exchange Agent",
-      "description": "Complex, multi-step Healthcare Data Exchange process for Universal: healthcare transaction processing — claims, eligibility, prescriptions and enrolment in the market's mandated formats. Orchestrates 8 skills end to end with intake, cross-filing reconciliation and submission gates.",
-      "skillStepCount": 8,
-      "stepCount": 11,
+      "description": "Complex, multi-step Healthcare Data Exchange process for Universal: healthcare transaction processing — claims, eligibility, prescriptions and enrolment in the market's mandated formats. Orchestrates 12 skills end to end with intake, cross-filing reconciliation and submission gates.",
+      "skillStepCount": 12,
+      "stepCount": 15,
       "categorySlugs": [
         "industry-solutions"
       ],
