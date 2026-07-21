@@ -565,6 +565,23 @@ const REGION_OVERRIDES = {
         ],
       },
       {
+        key: "corpus-intelligence",
+        title: "Corpus Summarization & Q&A",
+        blurb:
+          "the corpus-scale document-intelligence pipeline — inventory a large " +
+          "document corpus (thousands to millions of files) and cut the map-reduce " +
+          "plan, digest every batch into fixed-schema per-document records, roll " +
+          "the shards up into a corpus synthesis whose coverage reconciles to the " +
+          "plan ledger, and answer any question over the corpus with cited, " +
+          "coverage-qualified answer briefs",
+        files: [
+          "industry-solutions/skills/build-corpus-inventory-plan.md",
+          "industry-solutions/skills/build-corpus-document-digests.md",
+          "industry-solutions/skills/build-corpus-rollup-synthesis.md",
+          "industry-solutions/skills/build-corpus-qa-brief.md",
+        ],
+      },
+      {
         key: "audit-fieldwork",
         title: "Audit & Assurance Fieldwork",
         blurb:
