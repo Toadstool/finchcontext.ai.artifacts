@@ -7,11 +7,11 @@ on:
     branches: ["*"]
 
 jobs:
-  # Build first: a failing build fails CI before any test runs. The built site
-  # is uploaded as an artifact so deploy ships exactly what was built/validated.
-  # Only deploy (main pushes) consumes the artifact, so PR/branch runs skip the
-  # upload — dist is ~1,400 files, and uploading it on every run at the default
-  # 90-day retention is what exhausted the Actions artifact-storage quota.
+  # Build first: a failing build fails CI before any test runs. The build is
+  # deterministic (node build.mjs from the checked-out commit), so deploy
+  # rebuilds dist/ itself instead of receiving it as a workflow artifact —
+  # uploading the ~1,400-file dist on every run is what exhausted the Actions
+  # artifact-storage quota and blocked deploys entirely.
   build:
     runs-on: ubuntu-latest
     steps:
@@ -22,14 +22,6 @@ jobs:
       - run: npm ci
       - name: Build static skill pages
         run: npm run build
-      - name: Upload built site
-        if: github.ref == 'refs/heads/main' && github.event_name == 'push'
-        uses: actions/upload-artifact@v4
-        with:
-          name: dist
-          path: dist/
-          # Deploy downloads it minutes later in the same run; a week is ample.
-          retention-days: 7
 
   # Layer 1 — structural integrity (Vitest): manifests, content shape, build.
   test-structural:
@@ -67,11 +59,16 @@ jobs:
     needs: [build, test-structural, test-examples]
     runs-on: ubuntu-latest
     steps:
-      - name: Download built site
-        uses: actions/download-artifact@v4
+      # Rebuild the site from the same commit the gating jobs validated. The
+      # build is deterministic, so this ships exactly what was tested without
+      # round-tripping dist/ through quota-limited artifact storage.
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
         with:
-          name: dist
-          path: dist/
+          node-version: 20
+      - run: npm ci
+      - name: Build static skill pages
+        run: npm run build
 
       - name: Deploy to home.pl (FTP)
         uses: SamKirkland/FTP-Deploy-Action@v4.3.4
