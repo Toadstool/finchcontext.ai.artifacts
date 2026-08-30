@@ -540,7 +540,12 @@ const REGION_OVERRIDES = {
     // risk-compliance-legal is also replaced: universal's only legal-domain skills
     // are the document-intelligence library, which deserves its own named agent
     // rather than the generic risk/compliance/legal label.
-    replaces: ["direct-tax-reporting", "risk-compliance-legal"],
+    // payments-treasury is replaced too: the cross-border cash cycle is three
+    // distinct cycles with three different owners (the treasury analyst positions
+    // cash, the AP manager runs the disbursement, the AR/cash-application team
+    // clears receipts and reconciles the ledger). One 16-skill bundle would sit at
+    // the wrong altitude; these three each reconcile their own outputs.
+    replaces: ["direct-tax-reporting", "risk-compliance-legal", "payments-treasury"],
     agents: [
       {
         key: "document-intelligence",
@@ -623,6 +628,59 @@ const REGION_OVERRIDES = {
           "income-corporate-tax/skills/build-crs-oecd-xml.md",
           "income-corporate-tax/skills/build-cbc-oecd-xml.md",
           "income-corporate-tax/skills/parse-crs-status-message.md",
+        ],
+      },
+      {
+        key: "cash-position-forecasting",
+        title: "Cash Positioning & Liquidity Forecasting",
+        blurb:
+          "the treasury analyst's daily and weekly liquidity cycle — the intraday " +
+          "bank report that opens the day, the consolidated FX-converted group cash " +
+          "position with its funding and sweep actions, and the 13-week rolling " +
+          "forecast whose opening balance is that same position",
+        files: [
+          "payments-banking/skills/parse-camt052-intraday.md",
+          "payments-banking/skills/build-daily-cash-position.md",
+          "payments-banking/skills/build-13-week-cash-forecast.md",
+        ],
+      },
+      {
+        key: "payments-treasury",
+        title: "Payment Run & Disbursement Controls",
+        blurb:
+          "the accounts-payable disbursement cycle — the payment proposal built from " +
+          "the AP open items, beneficiary bank details screened for checksum and " +
+          "bank-change fraud before anything is released, the credit-transfer and " +
+          "direct-debit files in the market's clearing formats, the status report " +
+          "that says what the bank accepted, and the exception register that turns " +
+          "the rejects into repairs and master-data changes",
+        files: [
+          "payments-banking/skills/build-payment-run-proposal.md",
+          "payments-banking/skills/validate-payee-bank-details.md",
+          "payments-banking/skills/build-iso20022-pain001.md",
+          "payments-banking/skills/build-sepa-direct-debit-pain008.md",
+          "payments-banking/skills/parse-pain002-status.md",
+          "payments-banking/skills/build-payment-exception-register.md",
+        ],
+      },
+      {
+        key: "cash-application-reconciliation",
+        title: "Cash Application & Bank Reconciliation",
+        blurb:
+          "the receipts half of the cash cycle — end-of-day statements and " +
+          "debit/credit notifications parsed into postable entries, the customer's " +
+          "remittance advice normalised into invoice allocations, receipts matched " +
+          "to open AR through a deterministic rule ladder, the book-to-bank " +
+          "reconciliation that must agree without a plug line, and the bank fee " +
+          "analysis that checks what the bank charged for all of it",
+        files: [
+          "payments-banking/skills/parse-camt053-statement.md",
+          "payments-banking/skills/parse-mt940-statement.md",
+          "payments-banking/skills/parse-camt054-notification.md",
+          "payments-banking/skills/parse-remittance-advice.md",
+          "payments-banking/skills/build-cash-application-matching.md",
+          "payments-banking/skills/build-bank-reconciliation-statement.md",
+          "payments-banking/skills/build-bank-fee-analysis.md",
         ],
       },
     ],

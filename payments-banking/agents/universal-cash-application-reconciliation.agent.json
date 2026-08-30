@@ -1,0 +1,93 @@
+{
+  "schemaVersion": 1,
+  "generatedBy": "FinchContext Regional Agent Builder",
+  "uuid": "d45bd7ab-190a-51f6-a149-5abd8c106a2b",
+  "region": "universal",
+  "process": "cash-application-reconciliation",
+  "name": "Universal Cash Application & Bank Reconciliation Agent",
+  "description": "Complex, multi-step Cash Application & Bank Reconciliation process for Universal: the receipts half of the cash cycle — end-of-day statements and debit/credit notifications parsed into postable entries, the customer's remittance advice normalised into invoice allocations, receipts matched to open AR through a deterministic rule ladder, the book-to-bank reconciliation that must agree without a plug line, and the bank fee analysis that checks what the bank charged for all of it. Orchestrates 7 skills end to end with intake, cross-filing reconciliation and submission gates.",
+  "skillStepCount": 7,
+  "steps": [
+    {
+      "order": 1,
+      "type": "custom",
+      "title": "Intake & scope",
+      "instruction": "Collect the source data for the Universal Cash Application & Bank Reconciliation cycle (PDFs, CSVs, ledger/payroll exports, JSON). Confirm the legal entity, identifiers (tax / registration numbers) and the period in scope, then confirm which of these outputs are required this cycle: Parse a camt.053 Bank Statement into Reconciliation Data; Parse an MT940 Statement into Reconciliation Data; Parse a camt.054 Debit/Credit Notification; Parse a Remittance Advice into Invoice Allocations; Build a Cash Application File from Bank Entries; Build a Book-to-Bank Reconciliation Statement; Build a Bank Fee Analysis from a Billing Statement."
+    },
+    {
+      "order": 2,
+      "type": "skill",
+      "name": "Parse a camt.053 Bank Statement into Reconciliation Data",
+      "skillId": "564cfd4b-9d74-494f-9d2a-53a8cdff961e",
+      "region": "universal",
+      "skillFile": "payments-banking/skills/parse-camt053-statement.md",
+      "description": "Parse an ISO 20022 camt.053 end-of-day statement into postable cash-application data — statement/entry/transaction-details hierarchy, bank-transaction-code domain/family/subfamily, references, balance types (OPBD/CLBD), and a worked example"
+    },
+    {
+      "order": 3,
+      "type": "skill",
+      "name": "Parse an MT940 Statement into Reconciliation Data",
+      "skillId": "8f5fd069-d1c3-4df8-8eba-5776deffb1f7",
+      "region": "universal",
+      "skillFile": "payments-banking/skills/parse-mt940-statement.md",
+      "description": "Parse a SWIFT MT940 customer statement into structured reconciliation data — :20:/:25:/:28C:/:60F:/:61:/:86: tags, transaction-type codes, balance continuity checks, and a worked example"
+    },
+    {
+      "order": 4,
+      "type": "skill",
+      "name": "Parse a camt.054 Debit/Credit Notification",
+      "skillId": "97a2a788-da21-4f00-89dd-ca01943f51de",
+      "region": "universal",
+      "skillFile": "payments-banking/skills/parse-camt054-notification.md",
+      "description": "Convert an ISO 20022 camt.054 into structured notification data — each debit/credit entry with amounts, dates, references and remittance — to break a batch booking into its transactions"
+    },
+    {
+      "order": 5,
+      "type": "skill",
+      "name": "Parse a Remittance Advice into Invoice Allocations",
+      "skillId": "aaa5dc11-ae88-4c0f-a29b-312c6e43ad06",
+      "region": "universal",
+      "skillFile": "payments-banking/skills/parse-remittance-advice.md",
+      "description": "Convert a remittance advice in any shape — X12 820, EDIFACT REMADV, ISO 20022 RmtInf, PDF, spreadsheet or email prose — into normalized invoice-level allocations with coded deductions and an exact sum check against the payment"
+    },
+    {
+      "order": 6,
+      "type": "skill",
+      "name": "Build a Cash Application File from Bank Entries",
+      "skillId": "f96e0386-0ca1-4d89-a92a-cd24cd117e63",
+      "region": "universal",
+      "skillFile": "payments-banking/skills/build-cash-application-matching.md",
+      "description": "Match bank statement receipts to open AR invoices through a deterministic rule ladder — remittance-driven, subset and tolerance matching, coded residuals, on-account overpayments — and emit postable clearing lines plus an unapplied register"
+    },
+    {
+      "order": 7,
+      "type": "skill",
+      "name": "Build a Book-to-Bank Reconciliation Statement",
+      "skillId": "31780ade-f996-4941-87eb-e2b0970f353e",
+      "region": "universal",
+      "skillFile": "payments-banking/skills/build-bank-reconciliation-statement.md",
+      "description": "Reconcile the GL cash ledger to the bank statement — matched items, outstanding payments, deposits in transit, unrecorded bank items with proposed journals, aged reconciling items — and prove the two adjusted balances agree, with no plug line"
+    },
+    {
+      "order": 8,
+      "type": "skill",
+      "name": "Build a Bank Fee Analysis from a Billing Statement",
+      "skillId": "d02861a0-f816-4bc7-807e-4dfb982a898b",
+      "region": "universal",
+      "skillFile": "payments-banking/skills/build-bank-fee-analysis.md",
+      "description": "Convert a camt.086 or account-analysis billing statement plus the contracted rate card into a per-service fee dataset — recomputed charges, price, duplicate and waiver variances, earnings-credit shortfall and a claim schedule with evidence"
+    },
+    {
+      "order": 9,
+      "type": "custom",
+      "title": "Cross-filing reconciliation",
+      "instruction": "Reconcile shared figures and identifiers across every output produced above so the Cash Application & Bank Reconciliation filings agree with one another (e.g. invoice totals vs. the VAT return, gross pay vs. social-security bases, ledger vs. statutory accounts). Recompute every derived total — never trust a printed figure. Surface any discrepancy to the user before continuing."
+    },
+    {
+      "order": 10,
+      "type": "custom",
+      "title": "Validate & submit",
+      "instruction": "Run each output through its skill's own validation checklist. For each filing, state the submission channel and statutory deadline, list the pre-submission checks the user must perform in the official portal, and confirm with the user before they file."
+    }
+  ]
+}

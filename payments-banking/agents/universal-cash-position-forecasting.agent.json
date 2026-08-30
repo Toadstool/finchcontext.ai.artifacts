@@ -1,0 +1,57 @@
+{
+  "schemaVersion": 1,
+  "generatedBy": "FinchContext Regional Agent Builder",
+  "uuid": "47d822ec-27aa-5cc0-b333-3b1bf4698956",
+  "region": "universal",
+  "process": "cash-position-forecasting",
+  "name": "Universal Cash Positioning & Liquidity Forecasting Agent",
+  "description": "Complex, multi-step Cash Positioning & Liquidity Forecasting process for Universal: the treasury analyst's daily and weekly liquidity cycle — the intraday bank report that opens the day, the consolidated FX-converted group cash position with its funding and sweep actions, and the 13-week rolling forecast whose opening balance is that same position. Orchestrates 3 skills end to end with intake, cross-filing reconciliation and submission gates.",
+  "skillStepCount": 3,
+  "steps": [
+    {
+      "order": 1,
+      "type": "custom",
+      "title": "Intake & scope",
+      "instruction": "Collect the source data for the Universal Cash Positioning & Liquidity Forecasting cycle (PDFs, CSVs, ledger/payroll exports, JSON). Confirm the legal entity, identifiers (tax / registration numbers) and the period in scope, then confirm which of these outputs are required this cycle: Parse a camt.052 Intraday Account Report; Build a Daily Group Cash Position; Build a 13-Week Rolling Cash Flow Forecast."
+    },
+    {
+      "order": 2,
+      "type": "skill",
+      "name": "Parse a camt.052 Intraday Account Report",
+      "skillId": "758456d8-c507-4377-ab8f-77c073608bed",
+      "region": "universal",
+      "skillFile": "payments-banking/skills/parse-camt052-intraday.md",
+      "description": "Convert an ISO 20022 camt.052 intraday report into a cash-position dataset — sequence handling, OPBD/ITBD balance checks, booked vs pending entries matched to pain.001 payments"
+    },
+    {
+      "order": 3,
+      "type": "skill",
+      "name": "Build a Daily Group Cash Position",
+      "skillId": "a1fa8fed-4c4e-417c-b447-9ed8dd1b5f40",
+      "region": "universal",
+      "skillFile": "payments-banking/skills/build-daily-cash-position.md",
+      "description": "Consolidate parsed bank reports (camt.052/053, BAI2, MT940) into one dated, FX-converted group cash position — per-account balances, committed flows, target variances and the day's funding, sweep and investment actions"
+    },
+    {
+      "order": 4,
+      "type": "skill",
+      "name": "Build a 13-Week Rolling Cash Flow Forecast",
+      "skillId": "4e8992ca-7bd5-4616-a240-a1e87b40aa73",
+      "region": "universal",
+      "skillFile": "payments-banking/skills/build-13-week-cash-forecast.md",
+      "description": "Convert AP open items, AR ageing, payroll, tax and debt schedules into a direct-method 13-week cash forecast — weekly buckets by category, rolled closing balances, minimum-cash and facility headroom tests, and variance against the prior forecast"
+    },
+    {
+      "order": 5,
+      "type": "custom",
+      "title": "Cross-filing reconciliation",
+      "instruction": "Reconcile shared figures and identifiers across every output produced above so the Cash Positioning & Liquidity Forecasting filings agree with one another (e.g. invoice totals vs. the VAT return, gross pay vs. social-security bases, ledger vs. statutory accounts). Recompute every derived total — never trust a printed figure. Surface any discrepancy to the user before continuing."
+    },
+    {
+      "order": 6,
+      "type": "custom",
+      "title": "Validate & submit",
+      "instruction": "Run each output through its skill's own validation checklist. For each filing, state the submission channel and statutory deadline, list the pre-submission checks the user must perform in the official portal, and confirm with the user before they file."
+    }
+  ]
+}
