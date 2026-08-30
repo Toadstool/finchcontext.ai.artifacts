@@ -2,13 +2,43 @@
   "category": "payments-banking",
   "agents": [
     {
+      "uuid": "d45bd7ab-190a-51f6-a149-5abd8c106a2b",
+      "process": "cash-application-reconciliation",
+      "region": "universal",
+      "name": "Universal Cash Application & Bank Reconciliation Agent",
+      "description": "Complex, multi-step Cash Application & Bank Reconciliation process for Universal: the receipts half of the cash cycle — end-of-day statements and debit/credit notifications parsed into postable entries, the customer's remittance advice normalised into invoice allocations, receipts matched to open AR through a deterministic rule ladder, the book-to-bank reconciliation that must agree without a plug line, and the bank fee analysis that checks what the bank charged for all of it. Orchestrates 7 skills end to end with intake, cross-filing reconciliation and submission gates.",
+      "skillStepCount": 7,
+      "stepCount": 10,
+      "categorySlugs": [
+        "payments-banking"
+      ],
+      "file": "payments-banking/agents/universal-cash-application-reconciliation.agent.json",
+      "doc": "payments-banking/agents/universal-cash-application-reconciliation.agent.md",
+      "fullDoc": "payments-banking/agents/universal-cash-application-reconciliation.agent.full.md"
+    },
+    {
+      "uuid": "47d822ec-27aa-5cc0-b333-3b1bf4698956",
+      "process": "cash-position-forecasting",
+      "region": "universal",
+      "name": "Universal Cash Positioning & Liquidity Forecasting Agent",
+      "description": "Complex, multi-step Cash Positioning & Liquidity Forecasting process for Universal: the treasury analyst's daily and weekly liquidity cycle — the intraday bank report that opens the day, the consolidated FX-converted group cash position with its funding and sweep actions, and the 13-week rolling forecast whose opening balance is that same position. Orchestrates 3 skills end to end with intake, cross-filing reconciliation and submission gates.",
+      "skillStepCount": 3,
+      "stepCount": 6,
+      "categorySlugs": [
+        "payments-banking"
+      ],
+      "file": "payments-banking/agents/universal-cash-position-forecasting.agent.json",
+      "doc": "payments-banking/agents/universal-cash-position-forecasting.agent.md",
+      "fullDoc": "payments-banking/agents/universal-cash-position-forecasting.agent.full.md"
+    },
+    {
       "uuid": "8d469ac3-e78f-599f-a2d6-56a93e12a060",
       "process": "payments-treasury",
       "region": "universal",
-      "name": "Universal Payments & Treasury Agent",
-      "description": "Complex, multi-step Payments & Treasury process for Universal: treasury disbursement — building bank-ready payment and collection files in the market's clearing formats. Orchestrates 7 skills end to end with intake, cross-filing reconciliation and submission gates.",
-      "skillStepCount": 7,
-      "stepCount": 10,
+      "name": "Universal Payment Run & Disbursement Controls Agent",
+      "description": "Complex, multi-step Payment Run & Disbursement Controls process for Universal: the accounts-payable disbursement cycle — the payment proposal built from the AP open items, beneficiary bank details screened for checksum and bank-change fraud before anything is released, the credit-transfer and direct-debit files in the market's clearing formats, the status report that says what the bank accepted, and the exception register that turns the rejects into repairs and master-data changes. Orchestrates 6 skills end to end with intake, cross-filing reconciliation and submission gates.",
+      "skillStepCount": 6,
+      "stepCount": 9,
       "categorySlugs": [
         "payments-banking"
       ],

@@ -1,10 +1,10 @@
-# Agent: Universal Payments & Treasury Agent
+# Agent: Universal Payment Run & Disbursement Controls Agent
 
-Complex, multi-step Payments & Treasury process for Universal: treasury disbursement — building bank-ready payment and collection files in the market's clearing formats. Orchestrates 7 skills end to end with intake, cross-filing reconciliation and submission gates.
+Complex, multi-step Payment Run & Disbursement Controls process for Universal: the accounts-payable disbursement cycle — the payment proposal built from the AP open items, beneficiary bank details screened for checksum and bank-change fraud before anything is released, the credit-transfer and direct-debit files in the market's clearing formats, the status report that says what the bank accepted, and the exception register that turns the rejects into repairs and master-data changes. Orchestrates 6 skills end to end with intake, cross-filing reconciliation and submission gates.
 
 **Region:** Universal  
-**Process:** Payments & Treasury  
-**Skill steps:** 7  
+**Process:** Payment Run & Disbursement Controls  
+**Skill steps:** 6  
 **Agent ID:** `8d469ac3-e78f-599f-a2d6-56a93e12a060`
 
 ---
@@ -15,13 +15,43 @@ Complex, multi-step Payments & Treasury process for Universal: treasury disburse
 
 **Type:** Custom
 
-Collect the source data for the Universal Payments & Treasury cycle (PDFs, CSVs, ledger/payroll exports, JSON). Confirm the legal entity, identifiers (tax / registration numbers) and the period in scope, then confirm which of these outputs are required this cycle: Build an ISO 20022 pain.001 Credit Transfer XML; Build a SEPA Direct Debit pain.008 XML; Parse a camt.052 Intraday Account Report; Parse a camt.053 Bank Statement into Reconciliation Data; Parse a camt.054 Debit/Credit Notification; Parse an MT940 Statement into Reconciliation Data; Parse a pain.002 Payment Status Report.
+Collect the source data for the Universal Payment Run & Disbursement Controls cycle (PDFs, CSVs, ledger/payroll exports, JSON). Confirm the legal entity, identifiers (tax / registration numbers) and the period in scope, then confirm which of these outputs are required this cycle: Build a Payment Run Proposal from AP Open Items; Validate Payee Bank Details Before a Payment Run; Build an ISO 20022 pain.001 Credit Transfer XML; Build a SEPA Direct Debit pain.008 XML; Parse a pain.002 Payment Status Report; Build a Payment Exception and Returns Register.
 
 > **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
 
 ---
 
-### Step 2: Build an ISO 20022 pain.001 Credit Transfer XML
+### Step 2: Build a Payment Run Proposal from AP Open Items
+
+**Type:** Skill  
+**Region:** universal  
+**Skill ID:** `63507f82-eed0-422c-80c6-39357606155b`
+
+Convert an AP open-item ledger into an approved payment proposal — due-date and discount selection with annualised return, duplicate-payment detection, credit netting, method routing and the control totals the payment file must reproduce
+
+
+[View skill details →](/ai-artifacts/payments-banking/skills/build-payment-run-proposal.html)
+
+> **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
+
+---
+
+### Step 3: Validate Payee Bank Details Before a Payment Run
+
+**Type:** Skill  
+**Region:** universal  
+**Skill ID:** `bac95c2a-7b58-4c02-a0b1-07bc5d8c1b3c`
+
+Screen a payee master or payment proposal for IBAN mod-97, BIC, ABA checksum, sort-code, BSB and transit failures plus bank-change fraud controls — emitting a pass/warn/hold/fail register with remediation and the value blocked
+
+
+[View skill details →](/ai-artifacts/payments-banking/skills/validate-payee-bank-details.html)
+
+> **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
+
+---
+
+### Step 4: Build an ISO 20022 pain.001 Credit Transfer XML
 
 **Type:** Skill  
 **Region:** universal  
@@ -36,7 +66,7 @@ Convert a payment batch into a pain.001.001.09 customer credit transfer initiati
 
 ---
 
-### Step 3: Build a SEPA Direct Debit pain.008 XML
+### Step 5: Build a SEPA Direct Debit pain.008 XML
 
 **Type:** Skill  
 **Region:** universal  
@@ -51,67 +81,7 @@ Convert collection instructions into a pain.008 SEPA direct debit XML — credit
 
 ---
 
-### Step 4: Parse a camt.052 Intraday Account Report
-
-**Type:** Skill  
-**Region:** universal  
-**Skill ID:** `758456d8-c507-4377-ab8f-77c073608bed`
-
-Convert an ISO 20022 camt.052 intraday report into a cash-position dataset — sequence handling, OPBD/ITBD balance checks, booked vs pending entries matched to pain.001 payments
-
-
-[View skill details →](/ai-artifacts/payments-banking/skills/parse-camt052-intraday.html)
-
-> **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
-
----
-
-### Step 5: Parse a camt.053 Bank Statement into Reconciliation Data
-
-**Type:** Skill  
-**Region:** universal  
-**Skill ID:** `564cfd4b-9d74-494f-9d2a-53a8cdff961e`
-
-Parse an ISO 20022 camt.053 end-of-day statement into postable cash-application data — statement/entry/transaction-details hierarchy, bank-transaction-code domain/family/subfamily, references, balance types (OPBD/CLBD), and a worked example
-
-
-[View skill details →](/ai-artifacts/payments-banking/skills/parse-camt053-statement.html)
-
-> **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
-
----
-
-### Step 6: Parse a camt.054 Debit/Credit Notification
-
-**Type:** Skill  
-**Region:** universal  
-**Skill ID:** `97a2a788-da21-4f00-89dd-ca01943f51de`
-
-Convert an ISO 20022 camt.054 into structured notification data — each debit/credit entry with amounts, dates, references and remittance — to break a batch booking into its transactions
-
-
-[View skill details →](/ai-artifacts/payments-banking/skills/parse-camt054-notification.html)
-
-> **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
-
----
-
-### Step 7: Parse an MT940 Statement into Reconciliation Data
-
-**Type:** Skill  
-**Region:** universal  
-**Skill ID:** `8f5fd069-d1c3-4df8-8eba-5776deffb1f7`
-
-Parse a SWIFT MT940 customer statement into structured reconciliation data — :20:/:25:/:28C:/:60F:/:61:/:86: tags, transaction-type codes, balance continuity checks, and a worked example
-
-
-[View skill details →](/ai-artifacts/payments-banking/skills/parse-mt940-statement.html)
-
-> **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
-
----
-
-### Step 8: Parse a pain.002 Payment Status Report
+### Step 6: Parse a pain.002 Payment Status Report
 
 **Type:** Skill  
 **Region:** universal  
@@ -126,17 +96,32 @@ Convert an ISO 20022 pain.002 into structured payment-status data — group/paym
 
 ---
 
-### Step 9: Cross-filing reconciliation
+### Step 7: Build a Payment Exception and Returns Register
 
-**Type:** Custom
+**Type:** Skill  
+**Region:** universal  
+**Skill ID:** `ecd4cdec-16a7-4a69-97d2-ffe7e15e1658`
 
-Reconcile shared figures and identifiers across every output produced above so the Payments & Treasury filings agree with one another (e.g. invoice totals vs. the VAT return, gross pay vs. social-security bases, ledger vs. statutory accounts). Recompute every derived total — never trust a printed figure. Surface any discrepancy to the user before continuing.
+Merge pain.002 rejects, ACH returns and notifications of change, camt.054 reversals and bank reject listings into one exception register — normalized reasons, repair vs re-presentment class, master-data actions, owners and a population reconciliation
+
+
+[View skill details →](/ai-artifacts/payments-banking/skills/build-payment-exception-register.html)
 
 > **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
 
 ---
 
-### Step 10: Validate & submit
+### Step 8: Cross-filing reconciliation
+
+**Type:** Custom
+
+Reconcile shared figures and identifiers across every output produced above so the Payment Run & Disbursement Controls filings agree with one another (e.g. invoice totals vs. the VAT return, gross pay vs. social-security bases, ledger vs. statutory accounts). Recompute every derived total — never trust a printed figure. Surface any discrepancy to the user before continuing.
+
+> **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
+
+---
+
+### Step 9: Validate & submit
 
 **Type:** Custom
 
