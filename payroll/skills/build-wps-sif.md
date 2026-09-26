@@ -27,6 +27,7 @@ SCR  Salary Control Record   (one, trailer/summary for the file)
 ```
 
 ### EDR — Employee Detail Record
+
 | Field | Notes |
 |---|---|
 | Record type | `EDR` |
@@ -40,6 +41,7 @@ SCR  Salary Control Record   (one, trailer/summary for the file)
 | (Leave/notes) | days on leave, etc., per spec |
 
 ### SCR — Salary Control Record
+
 | Field | Notes |
 |---|---|
 | Record type | `SCR` |

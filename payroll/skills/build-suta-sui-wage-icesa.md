@@ -37,6 +37,7 @@ Each `E` opens an employer block; its `T` closes it with control totals; `F` end
 ## Key fields by record
 
 ### A — Transmitter
+
 | Field | Notes |
 |---|---|
 | Record identifier `A` | position 1 |
@@ -44,6 +45,7 @@ Each `E` opens an employer block; its `T` closes it with control totals; `F` end
 | Media/transmitter contact | name, phone, email |
 
 ### E — Employer
+
 | Field | Notes |
 |---|---|
 | Record identifier `E` | |
@@ -54,6 +56,7 @@ Each `E` opens an employer block; its `T` closes it with control totals; `F` end
 | Employer name, address | |
 
 ### S — Employee Wage (the core)
+
 | Field | Notes |
 |---|---|
 | Record identifier `S` | |
@@ -65,6 +68,7 @@ Each `E` opens an employer block; its `T` closes it with control totals; `F` end
 | Number of weeks worked / other state fields | **state-specific** (some require hours, weeks, officer/seasonal codes) |
 
 ### T — Total (per employer)
+
 | Field | Notes |
 |---|---|
 | Record identifier `T` | |

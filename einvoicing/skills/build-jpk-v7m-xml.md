@@ -70,6 +70,7 @@ JPK
 - `PelnaNazwa` — registered legal name. Use `OsobaFizyczna` (with `ImiePierwsze`, `Nazwisko`, `DataUrodzenia`) for individuals.
 
 ### Declaration positions (`PozycjeSzczegolowe`) — most-used
+
 | Position | Meaning |
 |---|---|
 | `P_19` / `P_20` | net base / VAT due on 23% (22%) domestic sales |

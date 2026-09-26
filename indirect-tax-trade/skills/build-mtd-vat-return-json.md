@@ -36,7 +36,7 @@
 | 2 | `vatDueAcquisitions` | decimal, 2 dp |
 | 3 | `totalVatDue` | **= Box 1 + Box 2** (computed), 2 dp |
 | 4 | `vatReclaimedCurrPeriod` | decimal, 2 dp |
-| 5 | `netVatDue` | **= |Box 3 − Box 4|** (computed), 2 dp, non-negative |
+| 5 | `netVatDue` | **= \|Box 3 − Box 4\|** (computed), 2 dp, non-negative |
 | 6 | `totalValueSalesExVAT` | whole pounds (0 dp) |
 | 7 | `totalValuePurchasesExVAT` | whole pounds (0 dp) |
 | 8 | `totalValueGoodsSuppliedExVAT` | whole pounds (0 dp) |

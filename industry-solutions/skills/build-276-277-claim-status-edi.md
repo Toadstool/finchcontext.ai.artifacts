@@ -41,7 +41,7 @@
 | Claim trace number (yours) | `2200D TRN*1*<trace>` |
 | Payer claim control number | `2200D REF*1K*<ICN>` |
 | Billed amount | `2200D AMT*T3*<amount>` |
-| Service date(s) | `2200D DTP*472*D8|RD8*<date>` |
+| Service date(s) | `2200D DTP*472*D8\|RD8*<date>` |
 
 ---
 

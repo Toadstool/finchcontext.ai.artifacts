@@ -1,4 +1,5 @@
 # FOIA Request Guide
+
 ## Skill: Filing and Managing FOIA Requests
 
 ---
@@ -8,6 +9,7 @@
 **Name:** FOIA Request Guide  
 **Region:** United States  
 **Category:** FOIA (Freedom of Information Act)  
+**Does:** Turns a description of the records sought into a complete FOIA request letter addressed to the right agency, then tracks it through the statutory response, appeal and litigation deadlines  
 **Applies to:** Individuals, journalists, researchers, businesses, and attorneys seeking federal agency records
 
 ---
@@ -206,6 +208,16 @@ FOIA covers only federal agencies. For state and local records:
 
 ---
 
+## Resources
+
+- FOIA.gov — central portal, agency contacts, submitted request tracking
+- OGIS (Office of Government Information Services): ogis.archives.gov
+- DOJ FOIA Guide (comprehensive legal reference): justice.gov/oip/doj-guide-freedom-information-act
+- Reporters Committee for Freedom of the Press: rcfp.org/open-government-guide
+- MuckRock (request filing and tracking platform): muckrock.com
+
+---
+
 ## Compliance and Validation Checklist
 
 - [ ] Identified the correct federal agency and FOIA office
@@ -218,16 +230,6 @@ FOIA covers only federal agencies. For state and local records:
 - [ ] Reviewed any production for over-redaction and exemption citations
 - [ ] Filed administrative appeal within deadline if response is adverse
 - [ ] Considered OGIS mediation for stalled or disputed requests
-
----
-
-## Resources
-
-- FOIA.gov — central portal, agency contacts, submitted request tracking
-- OGIS (Office of Government Information Services): ogis.archives.gov
-- DOJ FOIA Guide (comprehensive legal reference): justice.gov/oip/doj-guide-freedom-information-act
-- Reporters Committee for Freedom of the Press: rcfp.org/open-government-guide
-- MuckRock (request filing and tracking platform): muckrock.com
 
 ---
 
