@@ -31,7 +31,7 @@ For **sales/exports** to foreign customers without an Italian SdI address, the o
 | Foreign counterparty identity & country | `CedentePrestatore` (foreign `IdPaese` + `IdCodice`) |
 | Italian self-biller (you) | `CessionarioCommittente` (your Partita IVA) |
 | Original document date/number reference | `DatiGenerali` / `Data`, `Numero` |
-| Taxable base, Italian VAT rate or Natura | `DatiRiepilogo` (`AliquotaIVA`, `Imponibile`, `Imposta`, `Natura`) |
+| Taxable base, Italian VAT rate or Natura | `DatiRiepilogo` (`AliquotaIVA`, `ImponibileImporto`, `Imposta`, `Natura`) |
 | Esigibilità | `EsigibilitaIVA` |
 
 ---
@@ -57,8 +57,8 @@ p:FatturaElettronica versione="FPR12"
 
 ## Calculation rules
 
-- Convert the foreign-currency taxable base to EUR at the proper rate; report `Imponibile` in EUR.
-- `Imposta` = `Imponibile` × Italian `AliquotaIVA` (e.g. 22%) — self-assessed, not charged by the foreign supplier.
+- Convert the foreign-currency taxable base to EUR at the proper rate; report `ImponibileImporto` in EUR.
+- `Imposta` = `ImponibileImporto` × Italian `AliquotaIVA` (e.g. 22%) — self-assessed, not charged by the foreign supplier.
 - Reference the foreign document's own date/number in `DatiGeneraliDocumento`; the `Data` should fall within the integration deadline window.
 
 ---
@@ -111,7 +111,7 @@ p:FatturaElettronica versione="FPR12"
       </DettaglioLinee>
       <DatiRiepilogo>
         <AliquotaIVA>22.00</AliquotaIVA>
-        <Imponibile>2000.00</Imponibile>
+        <ImponibileImporto>2000.00</ImponibileImporto>
         <Imposta>440.00</Imposta>
         <EsigibilitaIVA>I</EsigibilitaIVA>
       </DatiRiepilogo>
@@ -129,7 +129,7 @@ The 440.00 self-assessed VAT is registered as both IVA a debito and IVA a credit
 - [ ] Correct TipoDocumento: **TD17** services, **TD18** intra-EU goods, **TD19** goods already in Italy / art.17 c.2
 - [ ] `CedentePrestatore` = the **foreign** party with non-IT `IdPaese`; `CessionarioCommittente` = **your** Partita IVA
 - [ ] `CodiceDestinatario` = `0000000` for self-billed integration/autofattura
-- [ ] Italian VAT self-assessed: `Imposta` = `Imponibile` × Italian rate (reverse charge), not the foreign tax
+- [ ] Italian VAT self-assessed: `Imposta` = `ImponibileImporto` × Italian rate (reverse charge), not the foreign tax
 - [ ] Non-taxable/exempt operations carry the correct **Natura** instead of an `Imposta`
 - [ ] `EsigibilitaIVA` set (typically `I`); foreign-currency base converted to EUR
 - [ ] Sent to SdI within the deadline (sales 12 days; purchase integration by the 15th of the following month)
@@ -137,4 +137,4 @@ The 440.00 self-assessed VAT is registered as both IVA a debito and IVA a credit
 
 ---
 
-*Last updated: 2026-06-04 — confirm the active tracciato/schema version, codici, and Agenzia delle Entrate / SdI requirements against the current specifications before use.*
+*Last updated: 2026-09-27 — confirm the active tracciato/schema version, codici, and Agenzia delle Entrate / SdI requirements against the current specifications before use.*

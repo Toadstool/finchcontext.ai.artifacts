@@ -85,7 +85,7 @@ Block 15C Insurable earnings by pay period (most recent first):
   PP2  (2025-05-11) ............... 2,884.62
   PP3  (2025-04-27) ............... 2,884.62
   ...  (up to 27 biweekly periods)
-Block 15B Total insurable earnings . 27,500.00
+Block 15B Total insurable earnings . 77,884.74
 
 Block 17A Vacation pay ............. 1,730.77  (paid on separation)
 Block 18  Comments ................. Position eliminated.
@@ -106,4 +106,4 @@ Block 18  Comments ................. Position eliminated.
 
 ---
 
-*Last updated: 2026-06-04 — confirm the active schema version, field codes, and CRA portal requirements against the current Canada Revenue Agency specifications before use.*
+*Last updated: 2026-09-27 — confirm the active schema version, field codes, and CRA portal requirements against the current Canada Revenue Agency specifications before use.*

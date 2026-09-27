@@ -162,7 +162,7 @@ NAIC code 12345, FEIN 81-2345678, Sample Mutual Insurance Co, domicile OH, 2025 
 </AnnualStatement>
 ```
 
-Checks shown: admitted assets 115,000,000 = liabilities 85,000,000 + surplus 30,000,000; net income = 70,000,000 − 41,000,000 − 6,000,000 − 18,000,000 + 4,200,000 − 3,000,000 = 6,200,000; Schedule T (52,000,000 + 18,000,000) = 70,000,000, matching premiums earned in this simplified example — Schedule T strictly ties to *direct premiums written* on the Underwriting & Investment Exhibit, a figure distinct from premiums earned whenever the unearned premium reserve changes during the period.
+Checks shown: admitted assets 115,000,000 = liabilities 85,000,000 + surplus 30,000,000; net income = 70,000,000 − 41,000,000 − 6,000,000 − 18,000,000 + 4,200,000 − 3,000,000 = 6,200,000; Schedule T (52,000,000 + 18,000,000) = 70,000,000 direct premiums written.
 
 ---
 
@@ -178,4 +178,4 @@ Checks shown: admitted assets 115,000,000 = liabilities 85,000,000 + surplus 30,
 
 ---
 
-*Last updated: 2026-09-27 — NAIC Annual Statement blanks, line numbers and SSAP guidance change every filing year; confirm the current NAIC Annual Statement Instructions, the correct blank type, and your state's filing requirements before use.*
+*Last updated: 2026-06-20 — NAIC Annual Statement blanks, line numbers and SSAP guidance change every filing year; confirm the current NAIC Annual Statement Instructions, the correct blank type, and your state's filing requirements before use.*

@@ -98,10 +98,10 @@ Note: `Ch3TaxRate`/`Ch4TaxRate` are expressed as the percentage applied (e.g. `1
 | `01` | Interest paid by US obligors — general |
 | `06` | Dividends paid by US corporations — general |
 | `12` | Other royalties (e.g. copyright, software, recordings) |
-| `15` | Scholarship or fellowship grants |
-| `16` | Compensation for independent personal services |
-| `17` | Compensation for dependent personal services |
-| `19` | Compensation during studying and training |
+| `16` | Scholarship or fellowship grants |
+| `17` | Compensation for independent personal services |
+| `18` | Compensation for dependent personal services |
+| `20` | Compensation during studying and training |
 | `29` | Deposit interest |
 | `40` | Other income |
 | `51` | Other income — distributions |
@@ -243,4 +243,4 @@ Normalisations shown: EIN `98-7654321` → `987654321` (hyphen stripped); recipi
 
 ---
 
-*Last updated: 2026-09-27 — verify the current IRIS Form 1042-S XML schema element names, the income/exemption/chapter-3/chapter-4 status and LOB code lists, the 10-return e-file threshold, and the Form 1042 reconciliation against the current IRS instructions and Publication 1187 before use.*
+*Last updated: 2026-06-13 — verify the current IRIS Form 1042-S XML schema element names, the income/exemption/chapter-3/chapter-4 status and LOB code lists, the 10-return e-file threshold, and the Form 1042 reconciliation against the current IRS instructions and Publication 1187 before use.*

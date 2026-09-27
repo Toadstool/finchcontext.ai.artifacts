@@ -49,7 +49,7 @@
 | VAT due on intra-Community acquisitions (reverse charge) | `55` |
 | VAT due under other reverse-charge (cocontractant) | `56` |
 | VAT due on imports with deferral (ET 14000) | `57` |
-| Corrections to output VAT (credit notes received side) | `61`/`62` |
+| Corrections to output VAT (credit notes received side) | `61`/`63` |
 | Total output VAT due (54+55+56+57+61+63) | `XX`→ feeds grid `71` |
 | Purchases of goods/services (base) | `81` |
 | Purchases of fixed assets (capital goods, base) | `83` |
@@ -175,7 +175,7 @@ Mandatory: `Declarant/VATNumber`, `Period`, and the `Data` grids; either `Month`
 ### Input — quarterly VAT ledger (Q1 2026)
 
 ```
-Declarant: Voorbeeld Diensten BV, VAT BE 0888.222.333
+Declarant: Voorbeeld Diensten BV, VAT BE 0888.222.367
 Address: Kerkstraat 12, 9000 Gent, BE
 Period: Quarter 1, 2026
 Domestic sales at 21%: base 50000.00, output VAT 10500.00
@@ -189,7 +189,7 @@ Purchases of capital goods: base 5000.00, input VAT 1050.00
 
 ```json
 {
-  "declarant": { "vat": "BE0888222333", "name": "Voorbeeld Diensten BV",
+  "declarant": { "vat": "BE0888222367", "name": "Voorbeeld Diensten BV",
                  "street": "Kerkstraat 12", "post": "9000", "city": "Gent", "country": "BE" },
   "period": { "quarter": "1", "year": "2026" },
   "grids": {
@@ -213,7 +213,7 @@ Derivation: grid 54 = 50000×21% + 10000×6% = 10500.00 + 600.00 = 11100.00. Gri
                     VATDeclarationsNbr="1">
   <ns2:VATDeclaration SequenceNumber="1">
     <ns2:Declarant>
-      <VATNumber>0888222333</VATNumber>
+      <VATNumber>0888222367</VATNumber>
       <Name>Voorbeeld Diensten BV</Name>
       <Street>Kerkstraat 12</Street>
       <PostCode>9000</PostCode>
@@ -241,7 +241,7 @@ Derivation: grid 54 = 50000×21% + 10000×6% = 10500.00 + 600.00 = 11100.00. Gri
 </ns2:VATConsignment>
 ```
 
-Normalisations shown: VAT `BE 0888.222.333` → bare `0888222333` in `VATNumber`; quarterly period → `Quarter` `1` + `Year` `2026` (no `Month`); amounts to 2dp dot-decimal, non-negative; grid 54 recomputed `50000×21% + 10000×6% = 11100.00`; grid 55 reverse-charge `8000×21% = 1680.00`; grid 59 deductible `4200 + 1050 + 1680 = 6930.00`; balance to pay grid 71 `12780.00 − 6930.00 = 5850.00`. Because the result is payable, grid `72` is absent and `Restitution` is `false`. Upload to Intervat and sign there by the 20th of the month following Q1 (20 April 2026).
+Normalisations shown: VAT `BE 0888.222.367` → bare `0888222367` in `VATNumber`; quarterly period → `Quarter` `1` + `Year` `2026` (no `Month`); amounts to 2dp dot-decimal, non-negative; grid 54 recomputed `50000×21% + 10000×6% = 11100.00`; grid 55 reverse-charge `8000×21% = 1680.00`; grid 59 deductible `4200 + 1050 + 1680 = 6930.00`; balance to pay grid 71 `12780.00 − 6930.00 = 5850.00`. Because the result is payable, grid `72` is absent and `Restitution` is `false`. Upload to Intervat and sign there by the 20th of the month following Q1 (20 April 2026).
 
 ---
 
@@ -260,4 +260,4 @@ Normalisations shown: VAT `BE 0888.222.333` → bare `0888222333` in `VATNumber`
 
 ---
 
-*Last updated: 2026-06-13 — verify the active Intervat schema (VATConsignment) namespace/version, the official grid numbers and coherence rules, and the filing deadline against the current FOD Financiën / SPF Finances Intervat documentation before use.*
+*Last updated: 2026-09-27 — verify the active Intervat schema (VATConsignment) namespace/version, the official grid numbers and coherence rules, and the filing deadline against the current FOD Financiën / SPF Finances Intervat documentation before use.*

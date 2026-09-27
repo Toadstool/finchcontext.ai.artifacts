@@ -65,7 +65,7 @@
 
 ```
 进/出口: 出口    申报日期: 2026-05-20    海关编号: (GACC-assigned on acceptance)
-境内发货人: 上海示例科技有限公司 (统一社会信用代码 91310115MA1K3XYZ7A)
+境内发货人: 上海示例科技有限公司 (统一社会信用代码 91310115MA1K3XYW7Q)
 境外收货人: EXAMPLE TRADING LLC
 申报单位: 上海示例报关有限公司
 进出境关别: 上海浦东海关    运输方式: 航空运输    提运单号: 020-12345678
@@ -96,4 +96,4 @@ Entered/imported into the 单一窗口 报关单 application and lodged to GACC;
 
 ---
 
-*Last updated: 2026-06-04 — confirm the active schema version, field codes, and portal/API requirements against the current State Taxation Administration (STA) specifications before use.*
+*Last updated: 2026-09-27 — confirm the active schema version, field codes, and portal/API requirements against the current General Administration of Customs (海关总署 / GACC) specifications before use.*

@@ -127,7 +127,7 @@ AuditFile
 |---|---|
 | `3` | Output VAT, standard rate (25%) |
 | `1` | Input VAT, standard rate (deductible) |
-| `5` | Output VAT, reduced rate (15% food) |
+| `31` | Output VAT, reduced rate (15% food) |
 | `0` | No VAT treatment |
 
 ---

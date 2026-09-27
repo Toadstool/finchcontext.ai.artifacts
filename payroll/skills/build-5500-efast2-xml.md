@@ -93,7 +93,7 @@ Assets: BOY 5,000,000; contributions 600,000; benefits paid 250,000; earnings 35
 </Form5500SF>
 ```
 
-*Normalisation notes:* small plan (85 participants < 100) → **5500-SF**; assets roll forward: 5,000,000 + 600,000 + 350,000 − 250,000 = **5,700,000**; EIN is 9 digits, PN is the 3-digit plan number.
+*Normalisation notes:* small plan (80 participants at the beginning of the plan year < 100) → **5500-SF**; assets roll forward: 5,000,000 + 600,000 + 350,000 − 250,000 = **5,700,000**; EIN is 9 digits, PN is the 3-digit plan number.
 
 ---
 
@@ -142,4 +142,4 @@ Form 5500 / 5500-SF
 - [ ] Large plan: Schedule H and IQPA audit attached
 - [ ] XML well-formed and validated against the EFAST2 schema before submission
 
-*Last updated: 2026-06-26 — verify the Form 5500 series schema, small-plan thresholds and schedule requirements against efast.dol.gov before filing.*
+*Last updated: 2026-09-27 — verify the Form 5500 series schema, small-plan thresholds and schedule requirements against efast.dol.gov before filing.*

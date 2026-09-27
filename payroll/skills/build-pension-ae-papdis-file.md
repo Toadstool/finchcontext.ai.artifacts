@@ -42,7 +42,7 @@ Per employee row (selected columns):
 ```
 Scheme NEST, employer EMP12345, run 2026-06-30 (monthly)
   E001, QQ123456C, Jane Smith, pensionable £2,200.00
-    Employee £110.00, Employer £66.00, basis NPA
+    Employee £88.00, Employer £66.00, basis NPA
     AEAssessmentCode = Eligible, AEEventCode = (none, ongoing)
 ```
 Uploaded to the pension provider's PAPDIS interface for the pay reference period.
@@ -58,4 +58,4 @@ Uploaded to the pension provider's PAPDIS interface for the pay reference period
 - [ ] Scheme/employer identifiers match the provider's records
 
 ---
-*Last updated: 2026-09-27 — confirm the current schema/version, identifiers, rounding, and deadline against current authority (gov.uk/tpr / pension provider) guidance before use.*
+*Last updated: 2026-06-04 — confirm the current schema/version, identifiers, rounding, and deadline against current authority (gov.uk/tpr / pension provider) guidance before use.*

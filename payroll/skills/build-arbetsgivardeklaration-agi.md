@@ -125,7 +125,7 @@ Normalisations shown: contribution basis = cash + benefits; arbetsgivaravgifter 
 - [ ] HU totals = sum of the IU records (pay, benefits, withheld tax, contributions)
 - [ ] Skattekonto liability = total withheld tax + total contributions
 - [ ] Amounts whole SEK
-- [ ] Filed and paid by the 12th/26th of the relevant month via Skatteverket
+- [ ] Filed and paid by the 12th (the 17th in January and August) of the month after the pay month via Skatteverket
 
 ---
 

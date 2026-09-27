@@ -128,4 +128,4 @@ Normalisation shown: $2,500.00 → `0000250000` and $3,250.50 → `0000325050` c
 
 ---
 
-*Last updated: 2026-09-26 — ABA/Direct Entry field positions and optional fields vary by bank and are governed by AusPayNet BECS procedures; confirm your bank's ABA file specification and current BECS rules before use.*
+*Last updated: 2026-09-27 — ABA/Direct Entry field positions and optional fields vary by bank and are governed by AusPayNet BECS procedures; confirm your bank's ABA file specification and current BECS rules before use.*

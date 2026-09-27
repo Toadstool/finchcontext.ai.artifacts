@@ -7,7 +7,7 @@
 **Does:** Takes a bank's **pain.002** status report (the acknowledgement/rejection response to a pain.001 or pain.008) and produces a structured dataset — group/payment/transaction status, ISO reason codes, and the original references — so the originator can match accepted vs rejected items and act on rejections.
 **Standard:** ISO 20022 `pain.002.001` Customer Payment Status Report
 
-> The AI parses the bank's status report; it does **not** transmit anything. Use it to reconcile the response against the original pain.001 (see `payments/build-iso20022-pain001.md`) or pain.008 (see `payments/build-sepa-direct-debit-pain008.md`). Status and reason codes follow the ISO 20022 external code lists — map rejections to a remediation action.
+> The AI parses the bank's status report; it does **not** transmit anything. Use it to reconcile the response against the original pain.001 (see `payments-banking/skills/build-iso20022-pain001.md`) or pain.008 (see `payments-banking/skills/build-sepa-direct-debit-pain008.md`). Status and reason codes follow the ISO 20022 external code lists — map rejections to a remediation action.
 
 ---
 

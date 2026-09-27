@@ -53,7 +53,7 @@
 ### Input — benefit registers (pasted; FBT year ended 31 March 2026)
 
 ```
-Employer: Harbour Logistics Pty Ltd, ABN 51 004 085 616
+Employer: Harbour Logistics Pty Ltd, ABN 53 004 085 616
 Car (statutory): Toyota Kluger, base value 52,000, available 365 days,
   employee (T. Nguyen) contribution 1,000. GST credit claimed on purchase.
 Loan benefit: 60,000 interest-free loan to M. Rossi all year;
@@ -65,7 +65,7 @@ Meal entertainment (50/50 method): total spend 18,000, GST-creditable.
 
 ```json
 {
-  "employer": {"abn": "51004085616", "name": "Harbour Logistics Pty Ltd"},
+  "employer": {"abn": "53004085616", "name": "Harbour Logistics Pty Ltd"},
   "fbtYear": "2025-04-01/2026-03-31",
   "benefits": [
     {"category": "car_statutory", "employee": "T. Nguyen", "baseValue": 52000,
@@ -78,10 +78,10 @@ Meal entertainment (50/50 method): total spend 18,000, GST-creditable.
   "aggregates": {"type1": 18400.00, "type2": 5262.00},
   "grossUp": {"type1Factor": 2.0802, "type2Factor": 1.8868, "rate": 0.47},
   "computed": {
-    "taxableAmount": 48203.34,
-    "taxPayable": 22655.57,
+    "taxableAmount": 48204.02,
+    "taxPayable": 22655.89,
     "instalments": 20000.00,
-    "balance": 2655.57
+    "balance": 2655.89
   },
   "rfba": [
     {"employee": "T. Nguyen", "individualTotal": 9400.00, "rfba": 17735.92},
@@ -94,7 +94,7 @@ Meal entertainment (50/50 method): total spend 18,000, GST-creditable.
 
 ```
 FBT RETURN — year ended 31 March 2026
-Employer: 51 004 085 616  HARBOUR LOGISTICS PTY LTD
+Employer: 53 004 085 616  HARBOUR LOGISTICS PTY LTD
 
 Item 23 — details of fringe benefits provided:
   A Cars (statutory formula): 1 benefit · taxable value 9,400
@@ -103,7 +103,7 @@ Item 23 — details of fringe benefits provided:
 
 14A Type 1 aggregate amount:        18,400
 14B Type 2 aggregate amount:         5,262
-15  Fringe benefits taxable amount: 48,203  (= 18,400 × 2.0802 + 5,262 × 1.8868)
+15  Fringe benefits taxable amount: 48,204  (= 18,400 × 2.0802 + 5,262 × 1.8868)
 16  Amount of tax payable:          22,656  (= 15 × 47%)
 18  Instalments credited:           20,000
 20  Balance payable:                 2,656
@@ -171,4 +171,4 @@ FBT return
 
 ---
 
-*Last updated: 2026-07-04 — verify the year's gross-up factors, FBT rate, benchmark interest rate, RFBA threshold, and lodgment dates against the current ATO publications.*
+*Last updated: 2026-09-27 — verify the year's gross-up factors, FBT rate, benchmark interest rate, RFBA threshold, and lodgment dates against the current ATO publications.*

@@ -7,7 +7,7 @@
 **Does:** Takes employee benefit-in-kind data and produces the **HMRC P11D and P11D(b) submission XML** (Government Gateway / Expenses & Benefits service) — per-employee cash equivalents of benefits and the employer's Class 1A NIC declaration.
 **Standard:** HMRC PAYE Expenses & Benefits online submission (`IRenvelope`, P11D message), tax year YYYY-YY.
 
-> The AI builds the submission payload. Authentication credentials and the Government Gateway transport are added by your filing tool. P11D/P11D(b) are due by **6 July** after the tax year; Class 1A NIC is payable by 22 July (electronic). From April 2026 payrolling of most benefits becomes mandatory — confirm which benefits still require a P11D for the year you file.
+> The AI builds the submission payload. Authentication credentials and the Government Gateway transport are added by your filing tool. P11D/P11D(b) are due by **6 July** after the tax year; Class 1A NIC is payable by 22 July (electronic). From April 2027 payrolling of most benefits becomes mandatory — confirm which benefits still require a P11D for the year you file.
 
 ---
 
@@ -15,7 +15,7 @@
 
 - An employer reports taxable **benefits in kind** and expenses not payrolled, per employee, for a tax year, and declares the **Class 1A NIC** on those benefits (P11D(b)).
 - Benefits **payrolled in real time** through RTI are excluded from the P11D but still count toward Class 1A on the P11D(b).
-- Not for cash earnings (those go through the FPS — see `paye-rti/build-rti-fps-xml.md`).
+- Not for cash earnings (those go through the FPS — see `payroll/skills/build-rti-fps-xml.md`).
 
 ---
 
@@ -181,4 +181,4 @@ Normalisations shown: car benefit recomputed `30000 × 25% = 7500.00`; car fuel 
 
 ---
 
-*Last updated: 2026-09-27 — verify the tax year's car-benefit percentages, fuel multiplier, Class 1A NIC rate, mandatory-payrolling rules (from April 2026), and the current HMRC P11D schema before use.*
+*Last updated: 2026-09-27 — verify the tax year's car-benefit percentages, fuel multiplier, Class 1A NIC rate, mandatory-payrolling rules (from April 2027), and the current HMRC P11D schema before use.*

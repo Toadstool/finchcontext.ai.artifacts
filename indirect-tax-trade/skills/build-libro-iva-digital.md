@@ -49,7 +49,7 @@ REGINFO_CV_VENTAS_ALICUOTAS.txt → un registro por alícuota de cada comprobant
 REGINFO_CV_COMPRAS_CBTE.txt / REGINFO_CV_COMPRAS_ALICUOTAS.txt → análogo para compras
 ```
 
-Códigos de alícuota: 3 = 0%, 4 = 10.5%, 5 = 21%, 6 = 27%, 8 = 5%, 9 = 2.5%. Los importes van **sin separadores de miles**, con la cantidad de decimales que define el diseño (los registros completos usan importes enteros en centavos según el diseño vigente).
+Códigos de alícuota: 0003 = 0%, 0004 = 10.5%, 0005 = 21%, 0006 = 27%, 0008 = 5%, 0009 = 2.5%. Los importes van **sin separadores de miles**, con la cantidad de decimales que define el diseño (los registros completos usan importes enteros en centavos según el diseño vigente).
 
 ---
 

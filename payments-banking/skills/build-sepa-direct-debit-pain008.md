@@ -120,7 +120,7 @@ Document
 ]
 ```
 
-Creditor: *StreamCo GmbH*, IBAN `DE21500500009876543210`, BIC `MARKDEF1100`, CI `DE74ZZZ09999999999`, collect `2026-06-20`.
+Creditor: *StreamCo GmbH*, IBAN `DE21500500009876543210`, BIC `MARKDEF1100`, CI `DE98ZZZ09999999999`, collect `2026-06-20`.
 
 ### Output — pain.008.001.08 XML
 
@@ -170,7 +170,7 @@ Creditor: *StreamCo GmbH*, IBAN `DE21500500009876543210`, BIC `MARKDEF1100`, CI 
         <Id>
           <PrvtId>
             <Othr>
-              <Id>DE74ZZZ09999999999</Id>
+              <Id>DE98ZZZ09999999999</Id>
               <SchmeNm>
                 <Prtry>SEPA</Prtry>
               </SchmeNm>
@@ -252,4 +252,4 @@ Normalization notes: amounts `29.99` kept to 2 decimals; CtrlSum 29.99 + 29.99 =
 
 ---
 
-*Last updated: 2026-09-27 — confirm the active pain.008 version, SEPA SDD Core/B2B rulebook lead times, and your bank's submission cut-offs before use.*
+*Last updated: 2026-06-12 — confirm the active pain.008 version, SEPA SDD Core/B2B rulebook lead times, and your bank's submission cut-offs before use.*

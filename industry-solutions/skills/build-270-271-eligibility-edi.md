@@ -83,7 +83,7 @@ HL*3*2*22*0~
 TRN*1*93175-012547*9877281234~              Trace number
 NM1*IL*1*DOE*JANE****MI*MEMBER123~          Subscriber + member ID
 DMG*D8*19850115*F~
-DTP*307*D8*20250531~                         Eligibility date
+DTP*291*D8*20250531~                         Eligibility date
 EQ*30~                                        Service type: health benefit plan coverage
 SE*13*0001~
 ```
@@ -105,4 +105,4 @@ SE*13*0001~
 
 ---
 
-*Last updated: 2026-09-27 — verify loop/segment usage, service-type and eligibility/benefit code sets, and real-time/CORE connectivity rules against the current ASC X12 005010X279A1 (270/271) TR3 and the payer companion guide before use.*
+*Last updated: 2026-05-31 — verify loop/segment usage, service-type and eligibility/benefit code sets, and real-time/CORE connectivity rules against the current ASC X12 005010X279A1 (270/271) TR3 and the payer companion guide before use.*

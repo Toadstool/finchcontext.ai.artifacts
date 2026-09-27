@@ -79,8 +79,8 @@ JPK
 | `P_13` | net base of 0% sales |
 | `P_37` | total taxable base (sum of bases) |
 | `P_38` | **total output VAT (podatek należny)** |
-| `P_42` / `P_43` | net / input VAT on fixed-asset purchases |
-| `P_44` / `P_45` | net / input VAT on other purchases |
+| `P_40` / `P_41` | net / input VAT on fixed-asset purchases |
+| `P_42` / `P_43` | net / input VAT on other purchases |
 | `P_48` | **total input VAT (podatek naliczony)** |
 | `P_51` | amount of VAT to pay (`kwota do zapłaty`) |
 | `P_53` | excess of input over output VAT |
@@ -155,8 +155,8 @@ JPK
       <P_20>2300</P_20>
       <P_37>10000</P_37>
       <P_38>2300</P_38>
-      <P_44>4000</P_44>
-      <P_45>920</P_45>
+      <P_42>4000</P_42>
+      <P_43>920</P_43>
       <P_48>920</P_48>
       <P_51>1380</P_51>
     </PozycjeSzczegolowe>

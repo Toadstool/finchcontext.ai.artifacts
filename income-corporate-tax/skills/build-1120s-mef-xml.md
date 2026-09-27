@@ -153,4 +153,4 @@ Return
 - [ ] Every item's K-1 allocations sum exactly to the Schedule K total
 - [ ] XML well-formed and validated against the tax-year MeF 1120-S schema before transmission via an authorized e-file provider
 
-*Last updated: 2026-09-27 — verify the Form 1120-S MeF schema version, element names and Schedule K/K-1 line items for the tax year against irs.gov before transmitting.*
+*Last updated: 2026-06-26 — verify the Form 1120-S MeF schema version, element names and Schedule K/K-1 line items for the tax year against irs.gov before transmitting.*

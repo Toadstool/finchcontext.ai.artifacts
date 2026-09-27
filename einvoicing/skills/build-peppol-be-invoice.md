@@ -385,4 +385,4 @@ Normalisations shown: VAT `BE 0888.222.367` → `BE0888222367` (dots stripped); 
 
 ---
 
-*Last updated: 2026-06-13 — verify the active Peppol BIS Billing 3.0 CustomizationID/ProfileID, the EAS/scheme code (0208), the Belgian B2B mandate scope and exemptions, and the Hermes fallback rules against the current OpenPeppol release and FOD Financiën / SPF Finances guidance before use.*
+*Last updated: 2026-09-27 — verify the active Peppol BIS Billing 3.0 CustomizationID/ProfileID, the EAS/scheme code (0208), the Belgian B2B mandate scope and exemptions, and the Hermes fallback rules against the current OpenPeppol release and FOD Financiën / SPF Finances guidance before use.*

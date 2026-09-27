@@ -310,4 +310,4 @@ Normalisation shown: date `2026-06-12` → `12-06-2026`; time → `10:15:00`; ra
 
 ---
 
-*Last updated: 2026-06-12 — verify the active TicketBAI schema version and the specific Diputación Foral (Bizkaia/Gipuzkoa/Araba) requirements against the current specification before use.*
+*Last updated: 2026-09-27 — verify the active TicketBAI schema version and the specific Diputación Foral (Bizkaia/Gipuzkoa/Araba) requirements against the current specification before use.*

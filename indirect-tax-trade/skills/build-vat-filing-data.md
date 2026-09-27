@@ -60,7 +60,7 @@
 ## Worked example (general taxpayer, monthly outline)
 
 ```
-纳税人识别号: 91310115MA1K3XYZ7A     一般纳税人     所属期: 2026-05
+纳税人识别号: 91310115MA1K3XYW7Q     一般纳税人     所属期: 2026-05
 
 销项 (附列资料一):
   销售额@13%  =  800000.00  → 销项税额 104000.00
@@ -97,4 +97,4 @@ Emitted as the 增值税及附加税费申报表 dataset and filed through the �
 
 ---
 
-*Last updated: 2026-06-04 — confirm the active schema version, field codes, and portal/API requirements against the current State Taxation Administration (STA) specifications before use.*
+*Last updated: 2026-09-27 — confirm the active schema version, field codes, and portal/API requirements against the current State Taxation Administration (STA) specifications before use.*

@@ -79,7 +79,7 @@ cfdi:Comprobante  (Version=4.0, Fecha, TipoDeComprobante, Moneda, SubTotal, Tota
   Total="11600.00" TipoDeComprobante="I" Exportacion="01"
   MetodoPago="PUE" LugarExpedicion="64000">
   <cfdi:Emisor Rfc="AAA010101AAA" Nombre="ACME SA DE CV" RegimenFiscal="601"/>
-  <cfdi:Receptor Rfc="BBB010101BBB" Nombre="CLIENTE EJEMPLO SA DE CV"
+  <cfdi:Receptor Rfc="BBB010101BB7" Nombre="CLIENTE EJEMPLO SA DE CV"
     DomicilioFiscalReceptor="06000" RegimenFiscalReceptor="601" UsoCFDI="G03"/>
   <cfdi:Conceptos>
     <cfdi:Concepto ClaveProdServ="81111500" ClaveUnidad="E48" Cantidad="1"

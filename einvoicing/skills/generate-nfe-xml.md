@@ -84,13 +84,13 @@ Authorization response wraps it as `nfeProc` = `NFe` + `protNFe`.
 <?xml version="1.0" encoding="UTF-8"?>
 <nfeProc xmlns="http://www.portalfiscal.inf.br/nfe" versao="4.00">
   <NFe>
-    <infNFe Id="NFe35250612345678000195550010000001231000001236" versao="4.00">
+    <infNFe Id="NFe35260612345678000195550010000001231000001230" versao="4.00">
       <ide>
         <cUF>35</cUF><cNF>00000123</cNF><natOp>Venda de mercadoria</natOp>
         <mod>55</mod><serie>1</serie><nNF>123</nNF>
         <dhEmi>2026-06-04T10:15:00-03:00</dhEmi><tpNF>1</tpNF><idDest>1</idDest>
         <cMunFG>3550308</cMunFG><tpImp>1</tpImp><tpEmis>1</tpEmis>
-        <cDV>6</cDV><tpAmb>1</tpAmb><finNFe>1</finNFe><indFinal>0</indFinal><indPres>0</indPres>
+        <cDV>0</cDV><tpAmb>1</tpAmb><finNFe>1</finNFe><indFinal>0</indFinal><indPres>0</indPres>
       </ide>
       <emit>
         <CNPJ>12345678000195</CNPJ><xNome>Comercio Exemplo LTDA</xNome>
@@ -129,7 +129,7 @@ Authorization response wraps it as `nfeProc` = `NFe` + `protNFe`.
   <protNFe versao="4.00">
     <infProt>
       <tpAmb>1</tpAmb><verAplic>SP_NFE_PL_009</verAplic>
-      <chNFe>35250612345678000195550010000001231000001236</chNFe>
+      <chNFe>35260612345678000195550010000001231000001230</chNFe>
       <dhRecbto>2026-06-04T10:15:07-03:00</dhRecbto>
       <nProt>135260000000123</nProt><digVal>...</digVal>
       <cStat>100</cStat><xMotivo>Autorizado o uso da NF-e</xMotivo>
@@ -152,4 +152,4 @@ Authorization response wraps it as `nfeProc` = `NFe` + `protNFe`.
 
 ---
 
-*Last updated: 2026-06-04 — confirm the active layout version, field codes, and SEFAZ/Receita Federal requirements against the current specifications before use.*
+*Last updated: 2026-09-27 — confirm the active layout version, field codes, and SEFAZ/Receita Federal requirements against the current specifications before use.*

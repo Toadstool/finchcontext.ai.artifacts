@@ -46,7 +46,7 @@
 | `ext` | `urn:oasis:names:specification:ubl:schema:xsd:CommonExtensionComponents-2` |
 
 - `cbc:ProfileID` = `reporting:1.0`
-- `cbc:InvoiceTypeCode` = `388` with `name` set to the 6-digit subtype (e.g. `0100000` Standard, `0200000` Simplified — first positions flag B2B/B2C, third-party, nominal, exports, summary, self-billed).
+- `cbc:InvoiceTypeCode` = `388` with `name` set to the 7-digit subtype (e.g. `0100000` Standard, `0200000` Simplified — first positions flag B2B/B2C, third-party, nominal, exports, summary, self-billed).
 
 ---
 
@@ -164,7 +164,7 @@ The QR is a **base64-encoded TLV** string; for cleared Standard invoices the cry
     <cbc:ID>1</cbc:ID>
     <cbc:InvoicedQuantity unitCode="PCE">10</cbc:InvoicedQuantity>
     <cbc:LineExtensionAmount currencyID="SAR">10000.00</cbc:LineExtensionAmount>
-    <cac:TaxTotal><cbc:TaxAmount currencyID="SAR">1500.00</cbc:TaxAmount><cbc:RoundingAmount currencyID="SAR">0.00</cbc:RoundingAmount></cac:TaxTotal>
+    <cac:TaxTotal><cbc:TaxAmount currencyID="SAR">1500.00</cbc:TaxAmount><cbc:RoundingAmount currencyID="SAR">11500.00</cbc:RoundingAmount></cac:TaxTotal>
     <cac:Item><cbc:Name>Office chair</cbc:Name>
       <cac:ClassifiedTaxCategory><cbc:ID>S</cbc:ID><cbc:Percent>15</cbc:Percent><cac:TaxScheme><cbc:ID>VAT</cbc:ID></cac:TaxScheme></cac:ClassifiedTaxCategory>
     </cac:Item>
@@ -177,7 +177,7 @@ The QR is a **base64-encoded TLV** string; for cleared Standard invoices the cry
 
 ## Validation checklist
 
-- [ ] `cbc:ProfileID` = `reporting:1.0`; `InvoiceTypeCode` `388` with correct 6-digit subtype `name`
+- [ ] `cbc:ProfileID` = `reporting:1.0`; `InvoiceTypeCode` `388` with correct 7-digit subtype `name`
 - [ ] `cbc:UUID` present and unique; **ICV** increments per solution unit
 - [ ] **PIH** carries the base64 hash of the previous invoice (base64 of "0"-hash for the first)
 - [ ] Seller VAT number (15 digits) and CRN present; buyer details for **Standard** invoices

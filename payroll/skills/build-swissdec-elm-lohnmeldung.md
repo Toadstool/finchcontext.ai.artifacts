@@ -39,7 +39,7 @@
 |---|---|---|
 | Employee AHV-Nr | `EmployeeSV-AS-Number` | 756.xxxx.xxxx.xx |
 | Gross salary | Lohnausweis box 1 | Bruttolohn |
-| AHV/IV/EO + ALV deductions | Lohnausweis box 9 | AHV/IV/EO/ALV-Beiträge |
+| AHV/IV/EO + ALV + NBUV deductions | Lohnausweis box 9 | AHV/IV/EO/ALV/NBUV-Beiträge |
 | BVG (occupational pension) | Lohnausweis box 10 | Berufliche Vorsorge |
 | Benefits in kind / car | boxes 2–7 | Gehaltsnebenleistungen |
 | Net salary | box 11 | Nettolohn |
@@ -78,7 +78,7 @@
 - **AHV/IV/EO deduction** = AHV gross × employee rate (verify current %); no upper ceiling.
 - **ALV deduction** = min(AHV gross, ALV ceiling) × ALV employee rate; apply the solidarity rate above the ceiling if in force.
 - **Quellensteuer** = source-tax base × the cantonal tariff rate for the employee's code; settled monthly with the canton.
-- **Net salary** (Lohnausweis box 11, Nettolohn) = gross − AHV/IV/EO/ALV − BVG + reimbursed expenses; Quellensteuer (box 12) is disclosed separately and does not reduce box 11 (expenses are not salary).
+- **Net salary** (Lohnausweis box 11, Nettolohn) = gross (box 8) − AHV/IV/EO/ALV/NBUV (box 9) − BVG (box 10); Quellensteuer (box 12) and reimbursed expenses (box 13) are shown separately and do not enter box 11 (expenses are not salary).
 - **Reconciliation**: the sum of per-employee bases must equal each institution's declared total (AHV, ALV, BVG, accident); never copy a printed total.
 
 ---
@@ -122,7 +122,7 @@
 }
 ```
 
-Normalisations shown: social-security deductions recomputed on the AHV/ALV bases; ALV base capped at the ceiling; Quellensteuer applied via the cantonal tariff; net = gross − contributions − source tax. Rates shown are illustrative — confirm the current year.
+Normalisations shown: social-security deductions recomputed on the AHV/ALV bases; ALV base capped at the ceiling; Quellensteuer applied via the cantonal tariff; net (box 11) = 8,000.00 − 512.00 − 400.00 = 7,088.00, with source tax shown separately in box 12. Rates shown are illustrative — confirm the current year.
 
 ---
 
@@ -133,7 +133,7 @@ Normalisations shown: social-security deductions recomputed on the AHV/ALV bases
 - [ ] Current-year social-security rates used (employer/employee split correct)
 - [ ] BVG taken from the fund certificate; UVG/accident handled
 - [ ] Quellensteuer applied only to in-scope employees with the correct cantonal tariff code
-- [ ] Lohnausweis boxes 1–15 populated; net (box 11) = gross − contributions − BVG + reimbursed expenses (Quellensteuer, box 12, shown separately and not deducted from box 11)
+- [ ] Lohnausweis boxes 1–15 populated; net (box 11) = gross (box 8) − contributions (box 9) − BVG (box 10); Quellensteuer (box 12) and expenses (box 13) shown separately, not in box 11
 - [ ] Per-employee bases reconcile to the AHV / ALV / BVG / accident institution totals in the ELM declaration
 - [ ] Declaration transmitted via a swissdec-certified system (ELM); Lohnausweis issued for the tax year
 

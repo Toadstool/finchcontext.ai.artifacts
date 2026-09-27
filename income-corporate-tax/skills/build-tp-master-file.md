@@ -128,4 +128,4 @@ Master File (OECD Annex I)
 - [ ] Consolidated financials and APAs/rulings included
 - [ ] Consistent with the Local Files and CbCR; meets local content/threshold/deadline rules
 
-*Last updated: 2026-09-27 — verify local Master File requirements (content, thresholds, deadlines) against the relevant tax authority and the latest OECD Transfer Pricing Guidelines before relying on it.*
+*Last updated: 2026-06-26 — verify local Master File requirements (content, thresholds, deadlines) against the relevant tax authority and the latest OECD Transfer Pricing Guidelines before relying on it.*

@@ -93,7 +93,7 @@ One T4 slip and its place in the return for tax year 2025:
           <empe_eip_amt>1077.48</empe_eip_amt>       <!-- Box 18 -->
           <itx_ddct_amt>11800.00</itx_ddct_amt>      <!-- Box 22 -->
           <ei_insu_ern_amt>65700.00</ei_insu_ern_amt><!-- Box 24 -->
-          <cpp_qpp_ern_amt>68500.00</cpp_qpp_ern_amt><!-- Box 26 -->
+          <cpp_qpp_ern_amt>71300.00</cpp_qpp_ern_amt><!-- Box 26 -->
         </T4_AMT>
         <OTH_INFO>
           <rpp_cntrb_amt></rpp_cntrb_amt>
@@ -129,4 +129,4 @@ One T4 slip and its place in the return for tax year 2025:
 
 ---
 
-*Last updated: 2026-06-04 — confirm the active schema version, field codes, and CRA portal requirements against the current Canada Revenue Agency specifications before use.*
+*Last updated: 2026-09-27 — confirm the active schema version, field codes, and CRA portal requirements against the current Canada Revenue Agency specifications before use.*
