@@ -90,7 +90,7 @@ LEGEND (B record, representative):
   name/address blocks follow
 
 A  2026 ...  Payer EIN 123456789  Payer "ACME LLC"  Type of Return "NE"  Amount Codes "14"
-B  2026   2 987654321 ... Payment1=000001500000 Payment4=000000000000 ... "BETA CONSULTING LLC" "7 MARKET ST" "DALLAS" "TX" "75201"
+B  2026   1 987654321 ... Payment1=000001500000 Payment4=000000000000 ... "BETA CONSULTING LLC" "7 MARKET ST" "DALLAS" "TX" "75201"
 B  2026   2 123456789 ... Payment1=000000420000 Payment4=000000000000 ... "JANE DOE" "42 ELM ST" "DENVER" "CO" "80202"
 C  ...  payer totals (dropped)
 F  ...  end of transmission (dropped)
@@ -101,17 +101,17 @@ F  ...  end of transmission (dropped)
 - Form selected from A-record Type of Return `NE` → **1099-NEC** CSV template.
 - Amount Codes `1` and `4` → `Box1` (nonemployee comp) and `Box4` (fed tax withheld).
 - `000001500000` ÷ 100 → `15000.00`; `000000420000` ÷ 100 → `4200.00`; `000000000000` → `0.00`.
-- TIN type `2` → `SSN` for the individual, the company TIN typed per its B record.
+- TIN type `1` → `EIN` for the company's B record; TIN type `2` → `SSN` for the individual's B record.
 
 ### Output — IRIS 1099-NEC Taxpayer Portal CSV
 
 ```csv
 IssuerTIN,IssuerName,IssuerCity,IssuerState,IssuerZip,RecipientTINType,RecipientTIN,RecipientName,RecipientAddress,RecipientCity,RecipientState,RecipientZip,AccountNumber,Box1,Box4,CorrectedInd
-12-3456789,Acme LLC,Austin,TX,78701,EIN,98-7654321,Beta Consulting LLC,7 Market St,Dallas,TX,75201,A1001,15000.00,0.00,
-12-3456789,Acme LLC,Austin,TX,78701,SSN,123-45-6789,Jane Doe,42 Elm St,Denver,CO,80202,A1002,4200.00,0.00,
+123456789,Acme LLC,Austin,TX,78701,EIN,987654321,Beta Consulting LLC,7 Market St,Dallas,TX,75201,A1001,15000.00,0.00,
+123456789,Acme LLC,Austin,TX,78701,SSN,123456789,Jane Doe,42 Elm St,Denver,CO,80202,A1002,4200.00,0.00,
 ```
 
-Transformations shown: implied-decimal `000001500000` → `15000.00`; 1220 TIN type `2` → `SSN`; A-record `NE` → the 1099-NEC template; Amount Codes `1`/`4` → `Box1`/`Box4`; T/C/F records dropped. If the original file mixed forms (e.g. an A record with Type of Return `6` for 1099-MISC after the NEC block), emit a **separate** 1099-MISC CSV — never combine form types in one IRIS CSV.
+Transformations shown: implied-decimal `000001500000` → `15000.00`; 1220 TIN type `1` → `EIN` (Beta Consulting LLC) and `2` → `SSN` (Jane Doe); A-record `NE` → the 1099-NEC template; Amount Codes `1`/`4` → `Box1`/`Box4`; T/C/F records dropped. If the original file mixed forms (e.g. an A record with Type of Return `6` for 1099-MISC after the NEC block), emit a **separate** 1099-MISC CSV — never combine form types in one IRIS CSV.
 
 ---
 
@@ -181,4 +181,4 @@ Confirm both tables against the current Publication 1220 — codes are tax-year 
 
 ---
 
-*Last updated: 2026-06-12 — FIRE retires after TY2026 and IRIS rejects Publication 1220 files. Confirm exact 1220 record byte positions, Type-of-Return and Amount-Code tables against the current Publication 1220, and map onto the official IRIS CSV template headers for each form and tax year before use.*
+*Last updated: 2026-09-27 — FIRE retires after TY2026 and IRIS rejects Publication 1220 files. Confirm exact 1220 record byte positions, Type-of-Return and Amount-Code tables against the current Publication 1220, and map onto the official IRIS CSV template headers for each form and tax year before use.*

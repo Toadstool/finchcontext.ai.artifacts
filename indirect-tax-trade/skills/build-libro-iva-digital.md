@@ -67,7 +67,7 @@ Códigos de alícuota: 0003 = 0%, 0004 = 10.5%, 0005 = 21%, 0006 = 27%, 0008 = 5
 
 ```
 # REGINFO_CV_VENTAS_CBTE.txt  (campos separados aquí solo para lectura)
-20260604 | 001 | 00003 | 00000000000000000145 | 80 | 30712345678 | CLIENTE SA          | 121000.00 | 0.00 | 0.00 | 0.00 | 0.00 | 1 | PES | 1.000000 | 21000.00 | 0.00
+20260604 | 001 | 00003 | 00000000000000000145 | 80 | 30712345671 | CLIENTE SA          | 121000.00 | 0.00 | 0.00 | 0.00 | 0.00 | 1 | PES | 1.000000 | 21000.00 | 0.00
 
 # REGINFO_CV_VENTAS_ALICUOTAS.txt
 001 | 00003 | 00000000000000000145 | 100000.00 | 0005 | 21000.00
@@ -90,4 +90,4 @@ Base gravada 100.000,00 × 21% = 21.000,00 de IVA → importe total 121.000,00. 
 
 ---
 
-*Last updated: 2026-06-04 — confirm the active schema version, field codes, and ARCA/AFIP requirements against the current specifications before use.*
+*Last updated: 2026-09-27 — confirm the active schema version, field codes, and ARCA/AFIP requirements against the current specifications before use.*

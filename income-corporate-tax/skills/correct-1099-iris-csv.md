@@ -69,8 +69,10 @@ Recipient TIN + name were correct → **Type 1 (one-step)**. A single corrected 
 
 ```csv
 IssuerTIN,IssuerName,IssuerCity,IssuerState,IssuerZip,RecipientTINType,RecipientTIN,RecipientName,RecipientAddress,RecipientCity,RecipientState,RecipientZip,AccountNumber,Box1,Box4,CorrectedInd
-12-3456789,Acme LLC,Austin,TX,78701,EIN,98-7654321,Beta Consulting LLC,7 Market St,Dallas,TX,75201,A1001,13500.00,0.00,1
+123456789,Acme LLC,Austin,TX,78701,EIN,987654321,Beta Consulting LLC,7 Market St,Dallas,TX,75201,A1001,13500.00,0.00,1
 ```
+
+Transformations shown: `IssuerTIN`/`RecipientTIN` hyphens stripped to 9 digits (`12-3456789` → `123456789`, `98-7654321` → `987654321`), matching the IRIS CSV TIN rule.
 
 Had this instead been a **wrong TIN** (Type 2), the output would be two rows — first the original identifiers with `Box1` = `0.00` and `CorrectedInd` set (voiding it), then a second row with the **correct** TIN and `Box1` = `15000.00` — submitted together as the correction.
 
@@ -117,4 +119,4 @@ Had this instead been a **wrong TIN** (Type 2), the output would be two rows —
 
 ---
 
-*Last updated: 2026-06-12 — corrections route through IRIS after FIRE's TY2026 shutdown. Confirm the corrected-indicator value, one-step/two-step handling, and template headers against the current IRS IRIS guidance and Publication 1220 Part C for your form and tax year before use.*
+*Last updated: 2026-09-27 — corrections route through IRIS after FIRE's TY2026 shutdown. Confirm the corrected-indicator value, one-step/two-step handling, and template headers against the current IRS IRIS guidance and Publication 1220 Part C for your form and tax year before use.*

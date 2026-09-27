@@ -135,7 +135,7 @@ CPA-005 AFT FILE  (each logical record = 1464 characters)
 
 | Component | Width | Notes |
 |---|---|---|
-| Institution number | 3 | e.g. `001` RBC, `002` BMO, `003` Scotiabank, `004` TD, `006` National Bank, `010` CIBC, `016` HSBC, `815` Desjardins |
+| Institution number | 3 | e.g. `001` BMO, `002` Scotiabank, `003` RBC, `004` TD, `006` National Bank, `010` CIBC, `016` HSBC, `815` Desjardins |
 | Transit (branch) number | 5 | the branch's MICR transit |
 | Account number | ≤12 | right-justified, zero-filled to field width |
 

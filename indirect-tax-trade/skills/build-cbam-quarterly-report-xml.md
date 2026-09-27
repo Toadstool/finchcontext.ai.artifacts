@@ -7,7 +7,7 @@
 **Does:** Takes data on imports of CBAM-covered goods (cement, iron & steel, aluminium, fertilisers, hydrogen, electricity) and their **embedded emissions**, and produces the **CBAM quarterly report** uploaded to the **CBAM Transitional Registry** as the **XML import file** (the registry's communication template) lodged by the reporting declarant.
 **Standard:** Regulation (EU) 2023/956 + Implementing Reg. (EU) 2023/1773 · CBAM Transitional Registry XML schema
 
-> During the **transitional period**, importers (reporting declarants) file a **quarterly CBAM report within one month** of quarter-end declaring imported quantities and embedded direct/indirect emissions per good, by CN code and country of origin. The definitive regime (certificates) phases in from 2026. This skill builds the registry's **XML** upload; values can also be keyed manually. Confirm the current schema/version and the emissions-determination rules before generating.
+> During the **transitional period**, importers (reporting declarants) file a **quarterly CBAM report within one month** of quarter-end declaring imported quantities and embedded direct/indirect emissions per good, by CN code and country of origin. The transitional period ran until 31 December 2025 (the last quarterly report covers Q4 2025, due 31 January 2026); from 1 January 2026 the definitive regime (annual CBAM declaration and certificates) applies. This skill builds the registry's **XML** upload; values can also be keyed manually. Confirm the current schema/version and the emissions-determination rules before generating.
 
 ---
 
@@ -63,7 +63,7 @@ QReport (registry communication template)
 
 ```xml
 <QReport xmlns="urn:eu:cbam:transitional-registry">
-  <ReportingPeriod><Year>2026</Year><Quarter>1</Quarter></ReportingPeriod>
+  <ReportingPeriod><Year>2025</Year><Quarter>4</Quarter></ReportingPeriod>
   <Declarant><EORI>DE1234567890123</EORI><Name>Import GmbH</Name></Declarant>
   <ImportedGoods>
     <CNCode>72081000</CNCode>
