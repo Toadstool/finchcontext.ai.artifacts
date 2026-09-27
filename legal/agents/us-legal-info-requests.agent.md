@@ -29,7 +29,6 @@ Collect the source data for the United States Information Requests & Disclosure 
 
 Filing and managing federal FOIA requests — agency identification, request drafting, fee waivers, exemptions, appeals, and litigation under 5 U.S.C. § 552
 
-
 [View skill details →](/ai-artifacts/legal/skills/foia-request-guide.html)
 
 > **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
@@ -43,7 +42,6 @@ Filing and managing federal FOIA requests — agency identification, request dra
 **Skill ID:** `8ca37221-1b40-43cb-8c4a-89db82ff606c`
 
 Convert consumer privacy requests into a multi-state rights-request log — request type (access/delete/correct/opt-out/appeal), governing statute and deadline, verification, exemptions and response, and a worked example
-
 
 [View skill details →](/ai-artifacts/risk-compliance-privacy/skills/build-consumer-rights-request-log.html)
 
@@ -59,7 +57,6 @@ Convert consumer privacy requests into a multi-state rights-request log — requ
 
 Convert a regulator's information requests into a response tracker — request item, owner, due date, status, responsive documents, objections and production reference, and a worked example
 
-
 [View skill details →](/ai-artifacts/legal/skills/build-rfi-response-tracker.html)
 
 > **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
@@ -73,7 +70,6 @@ Convert a regulator's information requests into a response tracker — request i
 **Skill ID:** `1b3edcb7-1e24-4a8a-9de3-086c1f1ec1df`
 
 Convert a subpoena's document categories into a response index — category, scope/objection, search performed, responsive set, privilege withholds and production reference, and a worked example
-
 
 [View skill details →](/ai-artifacts/legal/skills/build-subpoena-response-index.html)
 

@@ -29,7 +29,6 @@ Collect the source data for the Australia Payroll & Workforce Compliance cycle (
 
 Convert a pay run into a Single Touch Payroll Phase 2 pay event reported to the ATO via SBR2 — YTD gross with the STP2 disaggregation of gross, PAYG withholding and super, keyed by ABN/WPN, BMS ID and payee TFN
 
-
 [View skill details →](/ai-artifacts/payroll/skills/build-stp-pay-event.html)
 
 > **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
@@ -44,7 +43,6 @@ Convert a pay run into a Single Touch Payroll Phase 2 pay event reported to the 
 
 Convert employer superannuation-guarantee and other contributions into the SuperStream contribution data message (SBR/ISO 20022-based MIG) sent with the matching payment to APRA funds (USI) and SMSFs (ABN+ESA) via a clearing house, linked by the Payment Reference Number
 
-
 [View skill details →](/ai-artifacts/payroll/skills/build-superstream-contribution.html)
 
 > **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
@@ -58,7 +56,6 @@ Convert employer superannuation-guarantee and other contributions into the Super
 **Skill ID:** `108c754b-d3b6-42b7-a0f9-8da2fc3d8528`
 
 Convert new-employee TFN declaration data into the ATO electronic TFN declaration report XML — payee TFN/exemption codes, residency status, tax-free threshold, STSL debt, and basis of payment, aligned with STP Phase 2
-
 
 [View skill details →](/ai-artifacts/payroll/skills/build-tfn-declaration.html)
 

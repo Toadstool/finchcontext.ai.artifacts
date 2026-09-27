@@ -7,7 +7,6 @@ Complex, multi-step Transfer Pricing & BEPS Documentation process for Universal:
 **Skill steps:** 3  
 **Agent ID:** `933245ba-a5fb-55a0-874d-801b20682924`
 
-
 This is the complete, self-contained agent: every skill step below includes the skill's full instructions inline, so you can paste this whole document into Claude or ChatGPT, add your data, and run the process end to end.
 
 ---
@@ -31,7 +30,6 @@ Collect the source data for the Universal Transfer Pricing & BEPS Documentation 
 **Skill ID:** `b1d2c5b2-d9a4-4b4e-9802-d8dfefe9b3b3`
 
 Convert group data into a structured OECD Master File — organisational structure, value drivers, intangibles ownership, intercompany financing and the consolidated position (Annex I)
-
 
 **Full skill instructions — Build a Transfer Pricing Master File (BEPS Action 13):**
 
@@ -178,7 +176,6 @@ Master File (OECD Annex I)
 **Skill ID:** `cf4c04b7-5abc-4439-a29d-ff03b015235b`
 
 Convert intercompany and benchmarking data into a structured OECD Local File — controlled transactions, functional analysis, method selection and the arm's-length range (Annex II)
-
 
 **Full skill instructions — Build a Transfer Pricing Local File (BEPS Action 13):**
 
@@ -333,7 +330,6 @@ Local File (OECD Annex II)
 **Skill ID:** `d1237584-e846-4d71-941c-420b266f8ff7`
 
 Convert MNE constituent-entity data into the OECD GIR XML — jurisdictional ETR and top-up tax computation, safe-harbour elections, corporate-structure section, first filings due 30 June 2026, and a worked example
-
 
 **Full skill instructions — Build the Pillar Two GloBE Information Return (GIR):**
 

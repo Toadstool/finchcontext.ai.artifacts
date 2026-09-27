@@ -7,7 +7,6 @@ Complex, multi-step Risk, Compliance & Legal process for United Arab Emirates: t
 **Skill steps:** 5  
 **Agent ID:** `4101c62b-70b3-55e7-8f8b-4802aba0c928`
 
-
 This is the complete, self-contained agent: every skill step below includes the skill's full instructions inline, so you can paste this whole document into Claude or ChatGPT, add your data, and run the process end to end.
 
 ---
@@ -31,7 +30,6 @@ Collect the source data for the United Arab Emirates Risk, Compliance & Legal cy
 **Skill ID:** `5df627fc-0589-46a8-82d1-b23c3faccbc8`
 
 حوّل مجموعة من المستندات إلى فهرس إفصاح للتحكيم في مركز دبي المالي العالمي (DIFC-LCIA) أو مركز دبي للتحكيم الدولي (DIAC) — مستندات بصيغة PDF/A للأرشفة مع ملف CSV للبيانات الوصفية وفق قواعد IBA لأخذ الأدلة لعام 2020 (المادة 3): معرّف المستند والتاريخ والمؤلف والمستلم والوصف الدقيق والصلة والأهمية والحيازة والسيطرة، وسجل الامتياز/السرية (المادة 9)، واللغة والترجمة وقيمة التجزئة، مع مثال
-
 
 **Full skill instructions — إنشاء فهرس الإفصاح للتحكيم (DIFC-LCIA / DIAC) بصيغة PDF/A وملف CSV:**
 
@@ -117,7 +115,6 @@ The PDF/A set plus the metadata CSV is exchanged per the production order / Redf
 **Skill ID:** `547b8f73-010d-4eb9-bc79-7fb2f2887c16`
 
 حوّل ساعات العمل والمصروفات القانونية في الإمارات إلى فاتورة LEDES 1998B — ملف نصي مفصول بالشرطة العمودية بترتيب حقول ثابت ولجنة LEDES، مع أكواد UTBMS للمهام والأنشطة والمصروفات، وأسطر الأتعاب والمصروفات وحسابها، وإجمالي الفاتورة، وثبات العملة (دولار أمريكي أو درهم)، وبيانات القائم بالعمل ومعرّفات العميل والقضية، لاستخدام الإدارات القانونية للشركات ومكاتب المحاماة، مع مثال
-
 
 **Full skill instructions — إنشاء فاتورة قانونية بصيغة LEDES 1998B (UTBMS، بالدولار/الدرهم):**
 
@@ -205,7 +202,6 @@ The file is uploaded to the client's e-billing system for review and payment.
 **Skill ID:** `08e9fa43-3e4a-4153-8091-ec3327262aa4`
 
 حوّل بيانات حالة الاشتباه إلى بلاغ goAML بصيغة XML — بلاغ معاملة مشبوهة (STR) أو نشاط مشبوه (SAR) — يُقدَّم لوحدة المعلومات المالية (FIU) في مصرف الإمارات المركزي عبر منصة goAML — تحديد نوع البلاغ، وكتلة المعاملات بأطرافها ومبالغها بالدرهم أو كتلة النشاط، وتحديد الأشخاص والحسابات والكيانات بالكامل (الهوية الإماراتية/الجواز)، وصياغة أسباب الاشتباه، وعدم التنبيه، والتحقق من المخطط، مع مثال
-
 
 **Full skill instructions — إنشاء بلاغ المعاملات المشبوهة (STR/SAR) بصيغة goAML:**
 
@@ -306,7 +302,6 @@ Emitted as the goAML STR XML and uploaded to the FIU goAML portal.
 
 حوّل بيانات الأنشطة ذات الصلة والدخل إلى إخطار وتقرير قواعد الجوهر الاقتصادي (ESR) عبر بوابة وزارة المالية — تفاصيل المرخَّص له والسنة المالية والنشاط ذي الصلة، ودخل النشاط، وأنشطة توليد الدخل الأساسية (CIGAs)، ومؤشرات الجوهر من الموظفين والمقار والنفقات في الإمارات، والإدارة والتوجيه عبر اجتماعات مجلس الإدارة، والإعفاءات، مع مثال ومراعاة المهل والقرار الوزاري رقم 100 لسنة 2020
 
-
 **Full skill instructions — تقديم إخطار وتقرير قواعد الجوهر الاقتصادي (ESR):**
 
 # File UAE Economic Substance Notification & Report (ESR templates)
@@ -391,7 +386,6 @@ Filed on the MoF ESR Portal within the deadlines for the financial year.
 **Skill ID:** `8f991a00-d93b-487d-a051-7e0eda77e2be`
 
 حوّل هيكل الملكية والسيطرة إلى إقرار المالك المستفيد الحقيقي (UBO) لدى السجل التجاري أو سلطة المنطقة الحرة وفق قرار مجلس الوزراء رقم 109 لسنة 2023 — سجل المستفيدين الحقيقيين، وسجل الشركاء والمساهمين، وسجل المديرين بالوكالة، وتتبّع الشخص الطبيعي الذي يملك أو يسيطر على 25% أو أكثر، والهوية الإماراتية أو الجواز، وأساس وتواريخ الانتفاع، مع مثال ومراعاة مهلة الإخطار بالتغييرات
-
 
 **Full skill instructions — تقديم إقرار المالك المستفيد الحقيقي (UBO):**
 

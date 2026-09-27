@@ -7,7 +7,6 @@ Complex, multi-step Corporate Tax & Statutory Reporting process for Brazil: the 
 **Skill steps:** 3  
 **Agent ID:** `7d8d9fe6-7b18-5ac6-a5a7-791308ec3e09`
 
-
 This is the complete, self-contained agent: every skill step below includes the skill's full instructions inline, so you can paste this whole document into Claude or ChatGPT, add your data, and run the process end to end.
 
 ---
@@ -31,7 +30,6 @@ Collect the source data for the Brazil Corporate Tax & Statutory Reporting cycle
 **Skill ID:** `96394665-07f0-4ead-a08a-fde3c52ab43e`
 
 Convert débitos consolidated from eSocial (S-1299) and EFD-Reinf (R-2099 / R-4099) — reconciled with créditos, compensações and suspensões — into the DCTFWeb declaration for the período and generate the DARF for payment, processed via e-CAC / Portal DCTFWeb (SERPRO)
-
 
 **Full skill instructions — Build DCTFWeb Declaration (eSocial + EFD-Reinf → DARF):**
 
@@ -150,7 +148,6 @@ Transmitida no Portal DCTFWeb (e-CAC / SERPRO); o sistema gera o **DARF** corres
 **Skill ID:** `cd4efbf1-740c-481f-a3ed-98698ccf8437`
 
 Convert the ECD accounting result and e-Lalur adjustments into the SPED ECF file — lucro real chain, 30% loss trava, IRPJ/CSLL recomputed and reconciled to DARF estimates
-
 
 **Full skill instructions — Build the SPED ECF (IRPJ/CSLL Annual Return):**
 
@@ -334,7 +331,6 @@ ECF (.txt, |field|…| records)
 **Skill ID:** `91c27c54-66ef-475c-8e44-e52ad6188ac0`
 
 Convert the chart of accounts, balances and journal into the SPED ECD pipe-delimited file (blocks 0, I, J, 9) — entries balanced, balances rolled forward, statements tied out for the PVA
-
 
 **Full skill instructions — Build the SPED ECD (Escrituração Contábil Digital):**
 

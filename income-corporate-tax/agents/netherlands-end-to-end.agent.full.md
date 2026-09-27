@@ -7,7 +7,6 @@ Complex, multi-step End-to-End Compliance process for Netherlands: the whole-of-
 **Skill steps:** 5  
 **Agent ID:** `a2bbf662-564b-5d26-b9ba-042ad8ca39c3`
 
-
 This is the complete, self-contained agent: every skill step below includes the skill's full instructions inline, so you can paste this whole document into Claude or ChatGPT, add your data, and run the process end to end.
 
 ---
@@ -31,7 +30,6 @@ Collect the source data for the Netherlands End-to-End Compliance cycle (PDFs, C
 **Skill ID:** `1949a90c-7087-4e7e-99ed-b3221685b081`
 
 Convert a Dutch taxpayer’s income and asset profile into a prioritized tax-optimization plan (JSON) — legal levers (30%/27% ruling, lijfrente, box-3 allocation, mortgage interest) with Wet IB 2001 basis, estimated saving and deadline.
-
 
 **Full skill instructions — Build a Netherlands Personal Tax-Optimization Plan (JSON):**
 
@@ -226,7 +224,6 @@ Mandatory: `taxpayer`, at least one `recommendations[]`, `summary.total_estimate
 
 Convert accounts and tax adjustments into the Dutch VPB (vennootschapsbelasting) return — taxable profit, participation exemption, loss relief and the two-bracket tax — for SBR filing
 
-
 **Full skill instructions — Build the VPB Corporate Income Tax Return:**
 
 # Build the VPB Corporate Income Tax Return (Aangifte Vennootschapsbelasting)
@@ -377,7 +374,6 @@ VPB return
 **Skill ID:** `09c29ec5-99b2-4d37-9936-0f17e39ed1b2`
 
 Convert a VAT ledger into the Dutch BTW-aangifte SBR/XBRL dataset for Digipoort — rubriek 1a-5g mapping, reverse-charge and intra-EU rubrieken, KOR small-business scheme, and ICP consistency
-
 
 **Full skill instructions — Build the Dutch VAT Return (BTW-aangifte):**
 
@@ -590,7 +586,6 @@ Normalisations shown: rate `21%` → btw recomputed `21% × 100,000 = 21,000`; `
 
 Convert intra-EU supplies into the Dutch ICP declaration (Opgaaf ICP) — per-customer EU VAT number, value and goods/services/triangulation indicator — reconciled to rubriek 3b
 
-
 **Full skill instructions — Build the ICP Declaration (EC Sales List):**
 
 # Build the ICP Declaration (EC Sales List)
@@ -731,7 +726,6 @@ ICP declaration
 **Skill ID:** `bc763210-fae8-412a-93df-6421dc8079e7`
 
 Convert payroll into the Dutch loonaangifte XML for the Belastingdienst — collectieve totals plus nominatieve per-employee records keyed by BSN, loonheffingen, sector/premium codes, and correction records
-
 
 **Full skill instructions — Build the Loonaangifte Payroll Declaration:**
 

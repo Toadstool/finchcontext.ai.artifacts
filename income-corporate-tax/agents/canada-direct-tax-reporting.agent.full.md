@@ -7,7 +7,6 @@ Complex, multi-step Corporate Tax & Statutory Reporting process for Canada: the 
 **Skill steps:** 4  
 **Agent ID:** `d9836ce1-a204-561a-a357-c62b20243f12`
 
-
 This is the complete, self-contained agent: every skill step below includes the skill's full instructions inline, so you can paste this whole document into Claude or ChatGPT, add your data, and run the process end to end.
 
 ---
@@ -31,7 +30,6 @@ Collect the source data for the Canada Corporate Tax & Statutory Reporting cycle
 **Skill ID:** `771912a5-f7df-4d70-9945-3f26bb768a41`
 
 Convert sales/purchase data into the GST/HST return (form GST34) filed via CRA GST/HST NETFILE — line 101 sales, 103 tax collected, 106 input tax credits and 109 net tax — accounting for place-of-supply HST rates by province
-
 
 **Full skill instructions — Build the GST/HST Return (Form GST34) for CRA NETFILE:**
 
@@ -153,7 +151,6 @@ Line 115  Amount owing (109 - 112) ..............  16,500.00
 **Skill ID:** `450bc98f-e2ce-4cd6-b054-b57eb428c309`
 
 Convert non-resident payment records into the CRA NR4 return XML — slips with income/exemption codes, recomputed Part XIII withholding and summary totals tied to remittances
-
 
 **Full skill instructions — Build the NR4 Non-Resident Withholding Return XML:**
 
@@ -376,7 +373,6 @@ Submission
 
 Convert corporate financial statements into the T2 return for CRA Corporation Internet Filing — GIFI-coded balance sheet and income statement (Schedules 100/125), Schedule 1 reconciliation, CCA and the small-business deduction — transmitted as certified-software output
 
-
 **Full skill instructions — Build a T2 Corporation Income Tax Return (Corporation Internet Filing):**
 
 # Build a T2 Corporation Income Tax Return (Corporation Internet Filing)
@@ -476,7 +472,6 @@ Part I tax after SBD + provincial:          (per rates) ...
 **Skill ID:** `16eee4da-90a3-4835-805d-fd6d2f6ad714`
 
 Convert investment income into the T5 information return XML filed via CRA Internet File Transfer — eligible/other-than-eligible dividends with gross-up and dividend tax credit, Canadian-source interest, and the T5 Summary box totals
-
 
 **Full skill instructions — Build a T5 Statement of Investment Income Return (XML):**
 

@@ -7,7 +7,6 @@ Complex, multi-step Indirect Tax & E-Invoicing process for Italy: the recurring 
 **Skill steps:** 4  
 **Agent ID:** `993036ee-7d39-5159-8778-46d8e39acbc0`
 
-
 This is the complete, self-contained agent: every skill step below includes the skill's full instructions inline, so you can paste this whole document into Claude or ChatGPT, add your data, and run the process end to end.
 
 ---
@@ -31,7 +30,6 @@ Collect the source data for the Italy Indirect Tax & E-Invoicing cycle (PDFs, CS
 **Skill ID:** `48154920-bba4-4cb2-b718-d0500406ce8d`
 
 Convert estero (cross-border) purchases/sales with non-established counterparties into a FatturaPA XML using TipoDocumento TD17/TD18/TD19 (integrazione/autofattura) transmitted through the SdI — the reverse-charge reporting obligation that replaced the esterometro, with the correct Natura and esigibilità handling
-
 
 **Full skill instructions — Generate Cross-Border SdI XML (TD17 / TD18 / TD19):**
 
@@ -187,7 +185,6 @@ The 440.00 self-assessed VAT is registered as both IVA a debito and IVA a credit
 **Skill ID:** `dcdd61e3-e7be-4e58-873e-d51acee6c929`
 
 Convert ordinary invoice data into the FatturaPA FatturaElettronica XML (tracciato 1.2.x) transmitted through the Sistema di Interscambio (SdI) for B2B/B2C (FPR12) and B2G (FPA12) — CedentePrestatore/CessionarioCommittente, CodiceDestinatario or PEC, DettaglioLinee, DatiRiepilogo with aliquota IVA and Natura codes, TipoDocumento TD01
-
 
 **Full skill instructions — Generate FatturaPA Electronic Invoice XML (SdI):**
 
@@ -357,7 +354,6 @@ File name `IT01234567890_00001.xml`; transmitted to SdI (via PEC, web upload, SD
 
 Convert intra-EU movements of goods and services into the elenchi riepilogativi INTRASTAT (modelli INTRA-1 for cessioni/services rendered, INTRA-2 for acquisti/services received) submitted telematically to the Agenzia delle Dogane e dei Monopoli for fiscal and statistical reporting
 
-
 **Full skill instructions — Build INTRASTAT Elenchi Riepilogativi (INTRA-1 / INTRA-2):**
 
 # Build INTRASTAT Elenchi Riepilogativi (INTRA-1 / INTRA-2)
@@ -483,7 +479,6 @@ Transmitted to the Agenzia delle Dogane by the 25th of June; the same supply als
 **Skill ID:** `a10ea8b4-2220-4500-964c-819c49e05cac`
 
 Convert a period's VAT settlement figures into the Comunicazione delle Liquidazioni Periodiche IVA (LIPE) XML per the Agenzia delle Entrate IVP tracciato, transmitted telematically to report each periodic liquidazione (IVA a debito / a credito) by quarter
-
 
 **Full skill instructions — Build LIPE — Comunicazione Liquidazioni Periodiche IVA XML:**
 

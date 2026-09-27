@@ -7,7 +7,6 @@ Complex, multi-step Indirect Tax & E-Invoicing process for Romania: the recurrin
 **Skill steps:** 6  
 **Agent ID:** `e7792a7e-56ab-52fd-8ddd-c9dedc4701cd`
 
-
 This is the complete, self-contained agent: every skill step below includes the skill's full instructions inline, so you can paste this whole document into Claude or ChatGPT, add your data, and run the process end to end.
 
 ---
@@ -31,7 +30,6 @@ Collect the source data for the Romania Indirect Tax & E-Invoicing cycle (PDFs, 
 **Skill ID:** `acf0e419-f6a2-441c-bf1d-de745001e677`
 
 Convert invoice data into a CIUS-RO UBL 2.1 Invoice XML for upload to the ANAF RO e-Factura system via SPV — EN 16931 + CIUS-RO business rules, CompanyID with RO VAT prefix, county CountrySubentityCode, TaxTotal/TaxSubtotal with TVA rates and LegalMonetaryTotal
-
 
 **Full skill instructions — Build a RO e-Factura UBL 2.1 Invoice XML (ANAF):**
 
@@ -376,7 +374,6 @@ Normalisations shown: `RO12345678` kept on `PartyTaxScheme/CompanyID`, bare `123
 
 Convert a fixed-asset register and depreciation data into the Romanian SAF-T D406 Assets (D406A) AuditFile XML for ANAF — Assets MasterFiles and AssetTransactions with acquisition cost roll-forward, depreciation method/life, accumulated depreciation and net book value; the on-request assets module validated by DUKIntegrator, with a worked example
 
-
 **Full skill instructions — Build the SAF-T D406 Assets (D406A) On-Demand XML:**
 
 # Build the SAF-T D406 Assets (D406A) On-Demand XML
@@ -614,7 +611,6 @@ Normalisations shown: CUI kept digits-only (`12345678`); amounts `120.000,00` �
 
 Convert warehouse/inventory movement data into the Romanian SAF-T D406 Stocks (D406T) AuditFile XML for ANAF — Products MasterFiles and MovementOfGoods with receipts/issues/transfers, quantities, unit prices and control totals; the on-request stocks module validated by DUKIntegrator, with a worked example
 
-
 **Full skill instructions — Build the SAF-T D406 Stocks (D406T) On-Demand XML:**
 
 # Build the SAF-T D406 Stocks (D406T) On-Demand XML
@@ -849,7 +845,6 @@ Normalisations shown: CUI digits-only; quantities `1.000` → `1000`; values `1.
 **Skill ID:** `7f089117-50c7-4709-a79a-36d1e73b1b5b`
 
 Convert accounting, ledger and invoice data into the Romanian SAF-T (D406) informative declaration XML for ANAF — OECD-based Header, MasterFiles (accounts, customers, suppliers, TaxTable, products), GeneralLedgerEntries and SourceDocuments, with monthly/quarterly cadence and nomenclature codes
-
 
 **Full skill instructions — Build the SAF-T D406 Informative Declaration XML:**
 
@@ -1227,7 +1222,6 @@ Normalisations shown: CUI `RO12345678` → `12345678` in `TaxRegistrationNumber`
 
 Convert a VAT ledger into the Romanian D300 (Decont de TVA) XML for ANAF — output and input TVA by rate, intra-EU acquisitions and reverse-charge rows, official rand numbering, sold TVA de plata / de recuperat, and consistency with e-Factura and SAF-T
 
-
 **Full skill instructions — Build the D300 VAT Return XML (Decont de TVA):**
 
 # Build a VAT Ledger into the D300 VAT Return XML
@@ -1449,7 +1443,6 @@ Normalisations shown: amounts rounded to whole lei (no decimals); domestic 19% s
 **Skill ID:** `60ba2333-7dfa-4598-a655-c78bd213a3e8`
 
 Convert a road shipment of high-fiscal-risk goods into the Romanian RO e-Transport declaration XML sent to ANAF SPV to obtain the UIT code — declaration type, CN/NC goods codes, sender/recipient, transport vehicle and transporter CUI, route, gross weight, value and validity window
-
 
 **Full skill instructions — Build a RO e-Transport Declaration XML (ANAF):**
 

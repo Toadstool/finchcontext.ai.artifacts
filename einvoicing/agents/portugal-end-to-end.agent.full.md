@@ -7,7 +7,6 @@ Complex, multi-step End-to-End Compliance process for Portugal: the whole-of-ent
 **Skill steps:** 5  
 **Agent ID:** `fb7e5570-98e1-5d6b-bcb0-5f4f91311077`
 
-
 This is the complete, self-contained agent: every skill step below includes the skill's full instructions inline, so you can paste this whole document into Claude or ChatGPT, add your data, and run the process end to end.
 
 ---
@@ -31,7 +30,6 @@ Collect the source data for the Portugal End-to-End Compliance cycle (PDFs, CSVs
 **Skill ID:** `352f123d-b80e-4c50-b1a2-4444007eac7c`
 
 Convert a month's issued invoices into the SAF-T (PT) billing AuditFile XML communicated to the Portuguese tax authority (AT) — Header (TaxAccountingBasis F), MasterFiles (customers, products, IVA tax table) and SalesInvoices with ATCUD, document hash, special-regime flags and per-rate totals; schema v1.04_01, with a worked example
-
 
 **Full skill instructions — Build the Monthly SAF-T (PT) Billing File (AT):**
 
@@ -301,7 +299,6 @@ Normalisations shown: NIF kept 9 digits (`501234567`); amounts `1.000,00` → `1
 **Skill ID:** `bd4effc2-1fe6-4895-918e-8dfed38bf15c`
 
 Convert invoicing and accounting data into the Portuguese SAF-T (PT) XML for the AT — Header, MasterFiles, GeneralLedgerEntries and SourceDocuments, ATCUD series codes, document hash chain, and taxonomy codes
-
 
 **Full skill instructions — Build the SAF-T (PT) File:**
 
@@ -647,7 +644,6 @@ Normalisations shown: `TaxAccountingBasis` `F` (billing-only SAF-T, so `GeneralL
 
 Convert a Portuguese taxpayer’s income and asset profile into a prioritized tax-optimization plan (JSON) — legal levers (regime simplificado, PPR, IFICI, deduções à coleta) with CIRS basis, estimated saving and deadline.
 
-
 **Full skill instructions — Build a Portugal Personal Tax-Optimization Plan (JSON):**
 
 # Build a Portugal Personal Tax-Optimization Plan (JSON)
@@ -839,7 +835,6 @@ Mandatory: `taxpayer`, at least one `recommendations[]`, `summary.total_estimate
 **Skill ID:** `8b9c4211-36d4-43ba-b185-5fe13be94231`
 
 Convert monthly payroll into the Declaração Mensal de Remunerações (DMR) XML for the AT — entity NIF, per-employee rendimento codes, IRS withholding and sobretaxa, location codes, and reconciliation
-
 
 **Full skill instructions — Build the DMR Monthly Remuneration Declaration:**
 
@@ -1057,7 +1052,6 @@ Normalisations shown: employer NIF `501 234 567` → `501234567`; beneficiary NI
 **Skill ID:** `05db0344-417b-45d7-9399-f25a1b4b1024`
 
 Convert a trial balance and engagement scope for a Portuguese statutory audit (Certificação Legal das Contas by a ROC/SROC) into a combined PBC request list and lead-schedule pack (CSV + JSON) — document requests mapped to SNC/IFRS captions and assertions, with current/prior balances, movements and a materiality focus flag; ISA/OROC aligned with a worked example
-
 
 **Full skill instructions — Build a ROC Statutory-Audit PBC & Lead-Schedule Pack:**
 

@@ -7,7 +7,6 @@ Complex, multi-step Healthcare Data Exchange process for United Kingdom: healthc
 **Skill steps:** 3  
 **Agent ID:** `cfa7794f-ca44-5a01-973d-6a8b7816d60d`
 
-
 This is the complete, self-contained agent: every skill step below includes the skill's full instructions inline, so you can paste this whole document into Claude or ChatGPT, add your data, and run the process end to end.
 
 ---
@@ -31,7 +30,6 @@ Collect the source data for the United Kingdom Healthcare Data Exchange cycle (P
 **Skill ID:** `f733bdd5-4f26-41ad-8b83-7c9133962206`
 
 Convert premium ledgers into the HMRC Insurance Premium Tax return (IPT100) — standard (12%) and higher (20%) rate splits, exempt premiums, cash vs special accounting scheme, adjustments, net IPT payable, and a worked example
-
 
 **Full skill instructions — Build the Insurance Premium Tax Return (IPT100):**
 
@@ -192,7 +190,6 @@ Checks shown: standard-rate tax 4,000,000 × 12% = 480,000; higher-rate tax 250,
 
 Assemble a prescriber's medication order into an Electronic Prescription Service (EPS) message for submission to the NHS Spine — dm+d medicine coding, prescriber/patient/dispenser routing, HL7 V3 / FHIR R4 resources under SCCI0052, with a worked example.
 
-
 **Full skill instructions — Build NHS EPS Prescription Message (HL7/FHIR):**
 
 # Build NHS EPS Prescription Message (HL7/FHIR)
@@ -269,7 +266,6 @@ Submitted to the NHS Spine via the EPS (FHIR) API; the dispenser downloads it at
 **Skill ID:** `0a1b8368-306d-47e0-aa1f-5925039fa09f`
 
 Convert a UK insurer's balance sheet, own funds and capital figures into a Solvency UK / National Specific Template XBRL return (Bank of England taxonomy) for BEEDS/RegData — retained QRTs plus NS.xx templates, SCR/MCR reconciliation, and a worked example
-
 
 **Full skill instructions — Build a Solvency UK Return (PRA XBRL Instance):**
 

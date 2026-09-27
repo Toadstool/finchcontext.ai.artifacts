@@ -7,7 +7,6 @@ Complex, multi-step Indirect Tax & E-Invoicing process for India: the recurring 
 **Skill steps:** 6  
 **Agent ID:** `e5969ddc-535e-5cd3-b416-bd817eba0d87`
 
-
 This is the complete, self-contained agent: every skill step below includes the skill's full instructions inline, so you can paste this whole document into Claude or ChatGPT, add your data, and run the process end to end.
 
 ---
@@ -31,7 +30,6 @@ Collect the source data for the India Indirect Tax & E-Invoicing cycle (PDFs, CS
 **Skill ID:** `c3cda8a3-75ee-46c5-9ba2-685307257ce6`
 
 Convert ordinary B2B/SEZ/export invoice data into the NIC e-invoice JSON (GST INV-01 schema) submitted to the Invoice Registration Portal (IRP) to obtain a 64-character IRN and signed QR code — GSTIN and state codes, document details, item list with HSN/SAC and UQC, CGST/SGST vs IGST by supply type, value details, intra/inter-state tax rules, and a worked request/response example with the returned IRN and signed QR
-
 
 **Full skill instructions — Generate GST E-Invoice IRN JSON (NIC INV-01):**
 
@@ -172,7 +170,6 @@ Print the **IRN** and embed the **SignedQRCode** on the physical/PDF invoice.
 **Skill ID:** `9dfa03bc-0fa1-444f-8fbe-6980917ee27f`
 
 Convert consignment and transport data into the NIC E-Way Bill JSON for the e-Way Bill portal (ewaybillgst.gov.in) — Part A supplier/recipient, document, HSN, taxable value and IGST vs CGST+SGST, Part B transporter ID, transport mode, distance and vehicle, the consignment-value > ₹50,000 threshold, validity at roughly one day per 200 km, and a worked request/response example returning the EWB number and validity
-
 
 **Full skill instructions — Build E-Way Bill (EWB) JSON:**
 
@@ -328,7 +325,6 @@ Carry the EWB number with the consignment; update Part B on any vehicle change.
 
 Convert a period's sales data into the GSTR-1 offline-utility JSON for the GST portal (gst.gov.in) — sectioned into b2b, b2cl, b2cs, cdnr, exp, hsn, nil and doc_issue, with gstin and fp (MMYYYY), recipient-wise invoices, inter/intra-state tax split (iamt vs camt+samt), B2CL vs B2CS classification, HSN-wise summary, e-invoice auto-population reconciliation, and a worked example filed monthly or quarterly under QRMP
 
-
 **Full skill instructions — Build GSTR-1 JSON (Outward Supplies Return):**
 
 # Build GSTR-1 JSON (Outward Supplies Return)
@@ -471,7 +467,6 @@ Upload via the offline tool or GSP/API; the portal validates and returns a summa
 
 Convert summary GST figures into the GSTR-3B offline-utility JSON for the GST portal — Table 3.1 outward and inward reverse-charge supplies, Table 3.2 inter-state to unregistered/composition/UIN, Table 4 eligible ITC reconciled to GSTR-2B, Table 5 exempt/non-GST inward, and Table 6.1 tax payment with IGST-first set-off, net cash per head, interest and late fee, and a worked example filed monthly or quarterly under QRMP
 
-
 **Full skill instructions — Build GSTR-3B JSON (Summary Return):**
 
 # Build GSTR-3B JSON (Summary Return)
@@ -612,7 +607,6 @@ Upload via the offline tool or GSP/API; the portal validates, offsets the liabil
 **Skill ID:** `dd234855-057c-4794-882f-0f58b7d3f800`
 
 Convert the year's GST data into the GSTR-9 offline-utility JSON — table-wise mapping from GSTR-1/3B, ITC tables 6-8, prior-year amendments tables 10-13, late-fee, and the gstin/fp/gt fields
-
 
 **Full skill instructions — Build the GSTR-9 Annual Return JSON:**
 
@@ -867,7 +861,6 @@ Normalisations and checks shown: FY 2024-25 → `fp` `032025`; turnover `₹5.20
 **Skill ID:** `d51a23bf-5183-449e-8169-8749cf2a2af6`
 
 Convert a GSTR-2B JSON and purchase register into an ITC reconciliation report (JSON) — invoice-level matching, mismatch categories, ineligible ITC under section 17(5), vendor follow-up list, and GSTR-3B Table 4 figures
-
 
 **Full skill instructions — Reconcile GSTR-2B Against the Purchase Register:**
 

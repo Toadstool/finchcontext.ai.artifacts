@@ -7,7 +7,6 @@ Complex, multi-step Annual Statutory Close process for United Kingdom: the UK ye
 **Skill steps:** 6  
 **Agent ID:** `8fbadd14-bbc6-52b4-8b04-25a34d68ed30`
 
-
 This is the complete, self-contained agent: every skill step below includes the skill's full instructions inline, so you can paste this whole document into Claude or ChatGPT, add your data, and run the process end to end.
 
 ---
@@ -31,7 +30,6 @@ Collect the source data for the United Kingdom Annual Statutory Close cycle (PDF
 **Skill ID:** `ee08e425-6514-432b-95b3-4a33b80a8f62`
 
 Convert a payroll run into the HMRC PAYE Real Time Information Full Payment Submission (FPS) GovTalk XML (HMRC-PAYE-RTI-FPS) — envelope with IRmark and EmpRefs, per-employee pay/tax/NIC reported this period and year-to-date, NI category and LEL/PT/UEL bands, tax code basis, student-loan and statutory payments, starter/leaver handling, and a worked example sent on or before payday
-
 
 **Full skill instructions — Build PAYE RTI Full Payment Submission (FPS) XML:**
 
@@ -131,7 +129,6 @@ Wrapped in the GovTalkMessage with IRmark and submitted to HMRC on or before pay
 
 Convert an employer's period-level adjustments into the Employer Payment Summary (EPS) — the GovTalk XML that reports amounts reducing the PAYE liability (statutory-pay recovery, CIS deductions suffered, apprenticeship levy) and signals nil payments — sent to HMRC alongside the per-payday FPS, with a worked example
 
-
 **Full skill instructions — Build PAYE RTI Employer Payment Summary (EPS XML):**
 
 # Build PAYE RTI Employer Payment Summary (EPS XML)
@@ -226,7 +223,6 @@ Wrapped in the GovTalkMessage with IRmark and submitted to HMRC by the 19th.
 **Skill ID:** `e8d64bdd-0891-4b7a-b501-001f630f352b`
 
 Convert employee benefits data into HMRC P11D and P11D(b) submission XML — benefit cash equivalents (cars, fuel, loans, medical), Class 1A NIC, payrolling interaction, and the 6 July deadline
-
 
 **Full skill instructions — Build P11D and P11D(b) Benefits Returns:**
 
@@ -427,7 +423,6 @@ Normalisations shown: car benefit recomputed `30000 × 25% = 7500.00`; car fuel 
 
 Assemble a company's statutory accounts into iXBRL for online filing to Companies House — tagged against the FRC taxonomy (FRS 105/102/full), CRN entity context, GBP facts, full vs filleted small/micro accounts, comparatives, reconciliation to signed accounts (and the CT600 package), filed by the deadline, with a worked example.
 
-
 **Full skill instructions — File Companies House Accounts (iXBRL):**
 
 # File Companies House Accounts (iXBRL)
@@ -506,7 +501,6 @@ Uploaded to Companies House online by the **filing deadline** (9 months after AR
 **Skill ID:** `7e2c5a90-4b16-4f8d-93a7-6c0e1d8b5f23`
 
 Convert statutory accounts and tax computations into the HMRC Company Tax Return package — the CT600 form plus iXBRL accounts (FRC taxonomy) and iXBRL computations (CT computational taxonomy) — covering PCTCT from accounting profit, capital allowances and losses, the main/small-profits rate and marginal relief across financial-year boundaries, R&D and supplementary pages, CT600↔computations↔accounts reconciliation, and a worked example
-
 
 **Full skill instructions — Build Company Tax Return (CT600 + iXBRL Accounts):**
 
@@ -595,7 +589,6 @@ Submitted as the CT600 + iXBRL accounts + iXBRL computations to HMRC Corporation
 **Skill ID:** `88b1171f-263d-4a5a-9983-9bc99b478d83`
 
 Convert a company's registered details into the confirmation statement (CS01) — the annual check that the Companies House record is up to date (registered office, officers, shareholders, SIC codes, statement of capital, and People with Significant Control) — for online/structured submission, with a worked example
-
 
 **Full skill instructions — File Companies House Confirmation Statement (CS01):**
 

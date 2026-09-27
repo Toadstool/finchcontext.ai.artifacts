@@ -29,7 +29,6 @@ Collect the source data for the Netherlands End-to-End Compliance cycle (PDFs, C
 
 Convert a Dutch taxpayer’s income and asset profile into a prioritized tax-optimization plan (JSON) — legal levers (30%/27% ruling, lijfrente, box-3 allocation, mortgage interest) with Wet IB 2001 basis, estimated saving and deadline.
 
-
 [View skill details →](/ai-artifacts/income-corporate-tax/skills/build-netherlands-tax-optimization-plan.html)
 
 > **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
@@ -43,7 +42,6 @@ Convert a Dutch taxpayer’s income and asset profile into a prioritized tax-opt
 **Skill ID:** `ca952220-0fba-4dab-a91e-aa9a259fd871`
 
 Convert accounts and tax adjustments into the Dutch VPB (vennootschapsbelasting) return — taxable profit, participation exemption, loss relief and the two-bracket tax — for SBR filing
-
 
 [View skill details →](/ai-artifacts/income-corporate-tax/skills/build-vpb-return.html)
 
@@ -59,7 +57,6 @@ Convert accounts and tax adjustments into the Dutch VPB (vennootschapsbelasting)
 
 Convert a VAT ledger into the Dutch BTW-aangifte SBR/XBRL dataset for Digipoort — rubriek 1a-5g mapping, reverse-charge and intra-EU rubrieken, KOR small-business scheme, and ICP consistency
 
-
 [View skill details →](/ai-artifacts/indirect-tax-trade/skills/build-btw-aangifte.html)
 
 > **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
@@ -74,7 +71,6 @@ Convert a VAT ledger into the Dutch BTW-aangifte SBR/XBRL dataset for Digipoort 
 
 Convert intra-EU supplies into the Dutch ICP declaration (Opgaaf ICP) — per-customer EU VAT number, value and goods/services/triangulation indicator — reconciled to rubriek 3b
 
-
 [View skill details →](/ai-artifacts/indirect-tax-trade/skills/build-icp-opgaaf.html)
 
 > **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
@@ -88,7 +84,6 @@ Convert intra-EU supplies into the Dutch ICP declaration (Opgaaf ICP) — per-cu
 **Skill ID:** `bc763210-fae8-412a-93df-6421dc8079e7`
 
 Convert payroll into the Dutch loonaangifte XML for the Belastingdienst — collectieve totals plus nominatieve per-employee records keyed by BSN, loonheffingen, sector/premium codes, and correction records
-
 
 [View skill details →](/ai-artifacts/payroll/skills/build-loonaangifte.html)
 

@@ -2,11 +2,10 @@
 
 Complex, multi-step Corporate Tax & Statutory Reporting process for Norway: the annual close — corporate/income-tax returns and withholding, plus statutory financial statements, disclosures and statistics filings. Orchestrates 3 skills end to end with intake, cross-filing reconciliation and submission gates.
 
-**Region:** norway  
+**Region:** Norway  
 **Process:** Corporate Tax & Statutory Reporting  
 **Skill steps:** 3  
 **Agent ID:** `29d9e980-3909-5f9f-aeeb-9e4ad902d2d8`
-
 
 This is the complete, self-contained agent: every skill step below includes the skill's full instructions inline, so you can paste this whole document into Claude or ChatGPT, add your data, and run the process end to end.
 
@@ -31,7 +30,6 @@ Collect the source data for the Norway Corporate Tax & Statutory Reporting cycle
 **Skill ID:** `23925329-a757-4ec9-a7f4-0c70402ee031`
 
 Convert a Norway taxpayer's income and asset profile into a prioritized tax-optimization plan (JSON) — legal levers with their statutory basis, estimated saving, eligibility and deadline.
-
 
 **Full skill instructions — Build a Norway Personal Tax-Optimization Plan (JSON):**
 
@@ -212,7 +210,6 @@ Mandatory: `taxpayer`, at least one `recommendations[]`, `summary.total_estimate
 
 Convert an AS's books into the new company skattemelding dataset — næringsspesifikasjon, saldo depreciation, temporary-difference roll and a recomputed taxable-income walk at 22%
 
-
 **Full skill instructions — Build the Norwegian Company Tax Return (Skattemelding):**
 
 # Build the Norwegian Company Tax Return (Skattemelding)
@@ -392,7 +389,6 @@ Skattemelding (company)
 **Skill ID:** `9e4c8683-a2b7-4f91-baed-e981d05d7933`
 
 Convert adopted Norwegian annual accounts into the Regnskapsregisteret filing dataset — register layouts, recomputed result chain and balance equality, adoption metadata — via Altinn
-
 
 **Full skill instructions — Build the Annual Accounts Filing (Regnskapsregisteret):**
 

@@ -29,7 +29,6 @@ Collect the source data for the India Indirect Tax & E-Invoicing cycle (PDFs, CS
 
 Convert ordinary B2B/SEZ/export invoice data into the NIC e-invoice JSON (GST INV-01 schema) submitted to the Invoice Registration Portal (IRP) to obtain a 64-character IRN and signed QR code — GSTIN and state codes, document details, item list with HSN/SAC and UQC, CGST/SGST vs IGST by supply type, value details, intra/inter-state tax rules, and a worked request/response example with the returned IRN and signed QR
 
-
 [View skill details →](/ai-artifacts/einvoicing/skills/generate-gst-einvoice-irn-json.html)
 
 > **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
@@ -43,7 +42,6 @@ Convert ordinary B2B/SEZ/export invoice data into the NIC e-invoice JSON (GST IN
 **Skill ID:** `9dfa03bc-0fa1-444f-8fbe-6980917ee27f`
 
 Convert consignment and transport data into the NIC E-Way Bill JSON for the e-Way Bill portal (ewaybillgst.gov.in) — Part A supplier/recipient, document, HSN, taxable value and IGST vs CGST+SGST, Part B transporter ID, transport mode, distance and vehicle, the consignment-value > ₹50,000 threshold, validity at roughly one day per 200 km, and a worked request/response example returning the EWB number and validity
-
 
 [View skill details →](/ai-artifacts/indirect-tax-trade/skills/build-eway-bill-json.html)
 
@@ -59,7 +57,6 @@ Convert consignment and transport data into the NIC E-Way Bill JSON for the e-Wa
 
 Convert a period's sales data into the GSTR-1 offline-utility JSON for the GST portal (gst.gov.in) — sectioned into b2b, b2cl, b2cs, cdnr, exp, hsn, nil and doc_issue, with gstin and fp (MMYYYY), recipient-wise invoices, inter/intra-state tax split (iamt vs camt+samt), B2CL vs B2CS classification, HSN-wise summary, e-invoice auto-population reconciliation, and a worked example filed monthly or quarterly under QRMP
 
-
 [View skill details →](/ai-artifacts/indirect-tax-trade/skills/build-gstr1-json.html)
 
 > **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
@@ -73,7 +70,6 @@ Convert a period's sales data into the GSTR-1 offline-utility JSON for the GST p
 **Skill ID:** `0e9bba77-e57f-41de-b7a5-ae9191f698e3`
 
 Convert summary GST figures into the GSTR-3B offline-utility JSON for the GST portal — Table 3.1 outward and inward reverse-charge supplies, Table 3.2 inter-state to unregistered/composition/UIN, Table 4 eligible ITC reconciled to GSTR-2B, Table 5 exempt/non-GST inward, and Table 6.1 tax payment with IGST-first set-off, net cash per head, interest and late fee, and a worked example filed monthly or quarterly under QRMP
-
 
 [View skill details →](/ai-artifacts/indirect-tax-trade/skills/build-gstr3b-json.html)
 
@@ -89,7 +85,6 @@ Convert summary GST figures into the GSTR-3B offline-utility JSON for the GST po
 
 Convert the year's GST data into the GSTR-9 offline-utility JSON — table-wise mapping from GSTR-1/3B, ITC tables 6-8, prior-year amendments tables 10-13, late-fee, and the gstin/fp/gt fields
 
-
 [View skill details →](/ai-artifacts/indirect-tax-trade/skills/build-gstr9-json.html)
 
 > **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
@@ -103,7 +98,6 @@ Convert the year's GST data into the GSTR-9 offline-utility JSON — table-wise 
 **Skill ID:** `d51a23bf-5183-449e-8169-8749cf2a2af6`
 
 Convert a GSTR-2B JSON and purchase register into an ITC reconciliation report (JSON) — invoice-level matching, mismatch categories, ineligible ITC under section 17(5), vendor follow-up list, and GSTR-3B Table 4 figures
-
 
 [View skill details →](/ai-artifacts/indirect-tax-trade/skills/reconcile-gstr2b-itc.html)
 

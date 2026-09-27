@@ -7,7 +7,6 @@ Complex, multi-step Payroll & Workforce Compliance process for Japan: the pay-cy
 **Skill steps:** 3  
 **Agent ID:** `7cfcac03-49bd-5e77-9640-94da79800221`
 
-
 This is the complete, self-contained agent: every skill step below includes the skill's full instructions inline, so you can paste this whole document into Claude or ChatGPT, add your data, and run the process end to end.
 
 ---
@@ -31,7 +30,6 @@ Collect the source data for the Japan Payroll & Workforce Compliance cycle (PDFs
 **Skill ID:** `16a4ad76-32d0-4e5f-aa09-e27f58aeaa08`
 
 年末調整の結果を、従業員ごとの給与所得の源泉徴収票（国税・e-Tax）と市区町村への給与支払報告書（地方税・eLTAX、個人別明細書＋総括表）に変換します — 提出者の法人番号、従業員のマイナンバー、1月1日時点の住所による市区町村への振り分け、各種所得控除、復興特別所得税（×102.1%）、課税所得の1,000円未満切り捨て、合計表・総括表と明細の整合、1月31日提出期限に対応した作成例を含みます
-
 
 **Full skill instructions — 年末調整による源泉徴収票・給与支払報告書を生成:**
 
@@ -122,7 +120,6 @@ Emitted as the 源泉徴収票 (e-Tax XML) + 法定調書合計表, and the 給�
 
 年間の賃金総額を労働保険の年度更新申告書（確定保険料・概算保険料）に変換し、GビズID認証によりe-Gov電子申請（API XML／CSV）として厚生労働省・労働局へ提出する形式を組み立てます — 労災保険（業種別料率）と雇用保険（一般／農林水産・建設）の賃金区分、労働保険番号（14桁）・法人番号、一般拠出金、概算と確定の差額精算、延納（最大3分割）、円の端数切り捨て、6月1日〜7月10日の申告・納付に対応した作成例を含みます
 
-
 **Full skill instructions — 労働保険 年度更新（e-Gov）を生成:**
 
 # Build Japanese Labour-Insurance Annual Declaration (労働保険 e-Gov)
@@ -212,7 +209,6 @@ Emitted as the e-Gov 年度更新 declaration (XML/CSV) and filed with payment b
 **Skill ID:** `33b8bc3b-dc05-41c3-b26e-6346f95dfee8`
 
 従業員データを社会保険（健康保険・厚生年金保険）の届出（資格取得届・資格喪失届・算定基礎届・月額変更届・賞与支払届）に変換し、e-Gov電子申請（GビズID）または届書作成プログラムのCSV/XMLで日本年金機構へ提出します — 事業所整理記号、基礎年金番号/マイナンバーによる従業員特定、報酬の等級表からの標準報酬月額の決定、資格取得は5日以内、被扶養者、計算例を含みます
-
 
 **Full skill instructions — 社会保険の届出（e-Gov）を生成:**
 

@@ -7,7 +7,6 @@ Complex, multi-step Corporate Tax & Statutory Reporting process for Singapore: t
 **Skill steps:** 3  
 **Agent ID:** `80c347a1-5441-5c73-a975-2da83ef67dd9`
 
-
 This is the complete, self-contained agent: every skill step below includes the skill's full instructions inline, so you can paste this whole document into Claude or ChatGPT, add your data, and run the process end to end.
 
 ---
@@ -31,7 +30,6 @@ Collect the source data for the Singapore Corporate Tax & Statutory Reporting cy
 **Skill ID:** `f800ea2d-8894-4824-bbfd-16b50a852b2c`
 
 Convert accounts and tax adjustments into the IRAS Form C-S return — chargeable income, partial exemption and 17% tax payable — for myTax Portal e-Filing
-
 
 **Full skill instructions — Build the Form C-S Corporate Income Tax Return:**
 
@@ -198,7 +196,6 @@ Form C-S return
 **Skill ID:** `728cf1b7-65f2-448f-abba-5b35b2200e84`
 
 Convert sales and purchase data into the IRAS GST F5 return boxes (JSON) — standard/zero-rated/exempt supplies, taxable purchases, output and input tax, net GST, imports under schemes, and reverse charge
-
 
 **Full skill instructions — Build the GST F5 Return:**
 
@@ -381,7 +378,6 @@ Normalisations shown: dates to `YYYY-MM-DD`; Box 4 recomputed `500000 + 80000 + 
 **Skill ID:** `839a6b37-62ed-41d2-a467-fc13009a9b5f`
 
 Convert financial statements into the ACRA Simplified/Full XBRL format (BizFinx/Seamless Filing) for ACRA — minimum required elements, UEN context, balance-sheet reconciliation, validation, and a worked example
-
 
 **Full skill instructions — Build ACRA Simplified XBRL Financial Statements:**
 

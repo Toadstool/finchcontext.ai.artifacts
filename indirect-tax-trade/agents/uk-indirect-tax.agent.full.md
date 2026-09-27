@@ -7,7 +7,6 @@ Complex, multi-step Indirect Tax & E-Invoicing process for United Kingdom: the r
 **Skill steps:** 6  
 **Agent ID:** `b76cf9e2-f9d0-5f4e-998b-3e75d0d390e7`
 
-
 This is the complete, self-contained agent: every skill step below includes the skill's full instructions inline, so you can paste this whole document into Claude or ChatGPT, add your data, and run the process end to end.
 
 ---
@@ -31,7 +30,6 @@ Collect the source data for the United Kingdom Indirect Tax & E-Invoicing cycle 
 **Skill ID:** `142ddcad-3b2d-4d0c-8eea-c2bab01a88f2`
 
 Convert commercial shipment documents into a CDS declaration data-element set (groups 1–8) — EORIs, procedure and commodity codes, valuation, and recomputed duty and import VAT
-
 
 **Full skill instructions — Build a UK CDS Customs Declaration:**
 
@@ -221,7 +219,6 @@ CDS declaration
 
 Assemble a business's B2B supplies of goods moved from Northern Ireland to VAT-registered EU customers into the EC Sales List (form VAT101) for HMRC's online / CSV/XML submission — customer country code, XI/EU VAT number and value, NI-only scope under the Windsor Framework, with a worked example.
 
-
 **Full skill instructions — Build EC Sales List VAT101 — Northern Ireland (XML/Online):**
 
 # Build EC Sales List VAT101 — Northern Ireland (XML/Online)
@@ -296,7 +293,6 @@ Submitted via the HMRC EC Sales List online service / CSV upload by the **21st**
 **Skill ID:** `77f6114a-7d3e-45be-bfd5-5731765a678a`
 
 Assemble a business's movements of goods between Northern Ireland and the EU into the Intrastat supplementary declaration for HMRC's uktradeinfo service / CSV upload — 8-digit CN commodity codes, partner Member State, net mass and GBP values, NI-only scope and 2025 thresholds (Arrivals £500k / Dispatches £250k), with a worked example due by the 21st.
-
 
 **Full skill instructions — Build Intrastat Declaration — Northern Ireland (INSTAT CSV/Online):**
 
@@ -376,7 +372,6 @@ Submitted via the uktradeinfo online service / CSV upload by the **21st**.
 
 Assemble a taxpayer's finalised year-end figures, adjustments and other income into the End of Period Statement / Final Declaration crystallisation submission for HMRC's Making Tax Digital for Income Tax REST API — annual adjustments, finalDeclaration-intent calculation and calculationId, GBP rounding, NINO/UTR identifiers, due by 31 January, with a worked example.
 
-
 **Full skill instructions — Build MTD ITSA Final Declaration (JSON):**
 
 # Build MTD ITSA Final Declaration (JSON)
@@ -451,7 +446,6 @@ Submitted to the MTD ITSA crystallisation endpoint for the tax year, due **31 Ja
 **Skill ID:** `f39dd8d9-ef58-4d3c-a796-7d7d428201de`
 
 Convert a business's cumulative income and expenses into the JSON body for HMRC's Making Tax Digital for Income Tax (MTD ITSA) quarterly update API — per business source (self-employment / UK & foreign property), standard or calendar quarter periods, category breakdown or consolidated expenses, GBP 2-decimal rules, cumulative year-to-date basis, fraud-prevention headers, mandatory from 6 April 2026 for qualifying income over £50,000, with a worked example
-
 
 **Full skill instructions — Build MTD for Income Tax Quarterly Update (JSON):**
 
@@ -543,7 +537,6 @@ Submitted to the MTD ITSA quarterly-update endpoint for the business's `business
 
 Convert the nine VAT-return box figures into the JSON body for HMRC's Making Tax Digital VAT API (POST /organisations/vat/{vrn}/returns) — field mapping, computed boxes (totalVatDue, netVatDue), decimal/whole-pound rules, periodKey and finalised handling, and a worked example
 
-
 **Full skill instructions — Build MTD VAT Return JSON (HMRC API):**
 
 # Build MTD VAT Return JSON (HMRC API)
@@ -584,7 +577,7 @@ Convert the nine VAT-return box figures into the JSON body for HMRC's Making Tax
 | 2 | `vatDueAcquisitions` | decimal, 2 dp |
 | 3 | `totalVatDue` | **= Box 1 + Box 2** (computed), 2 dp |
 | 4 | `vatReclaimedCurrPeriod` | decimal, 2 dp |
-| 5 | `netVatDue` | **= |Box 3 − Box 4|** (computed), 2 dp, non-negative |
+| 5 | `netVatDue` | **= \|Box 3 − Box 4\|** (computed), 2 dp, non-negative |
 | 6 | `totalValueSalesExVAT` | whole pounds (0 dp) |
 | 7 | `totalValuePurchasesExVAT` | whole pounds (0 dp) |
 | 8 | `totalValueGoodsSuppliedExVAT` | whole pounds (0 dp) |

@@ -29,7 +29,6 @@ Collect the source data for the Australia Corporate Tax & Statutory Reporting cy
 
 Convert accounting data into the Business Activity Statement lodged with the ATO via SBR — GST (G1/1A/1B), PAYG withholding (W1/W2) and PAYG instalments (T7) labels and the net amount payable or refundable
 
-
 [View skill details →](/ai-artifacts/income-corporate-tax/skills/build-bas-gst.html)
 
 > **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
@@ -44,7 +43,6 @@ Convert accounting data into the Business Activity Statement lodged with the ATO
 
 Convert benefit registers into the ATO FBT return — statutory valuations, Type 1/Type 2 gross-up, tax payable, and per-employee RFBA amounts for Single Touch Payroll
 
-
 [View skill details →](/ai-artifacts/income-corporate-tax/skills/build-fbt-return.html)
 
 > **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
@@ -58,7 +56,6 @@ Convert benefit registers into the ATO FBT return — statutory valuations, Type
 **Skill ID:** `b1bff7c0-48a2-46af-a122-ee718c607cbd`
 
 Convert contractor payment data into the Taxable Payments Annual Report lodged with the ATO — one payee record per contractor with ABN, gross amount paid (incl. GST), GST component and any no-ABN tax withheld — for TPRS-covered industries by 28 August
-
 
 [View skill details →](/ai-artifacts/income-corporate-tax/skills/build-taxable-payments-annual-report.html)
 

@@ -29,7 +29,6 @@ Collect the source data for the Argentina End-to-End Compliance cycle (PDFs, CSV
 
 Convert a sale into the factura electrónica via the ARCA (ex-AFIP) web service WSFEv1, obtaining the CAE (Código de Autorización Electrónico) — CUIT, tipo de comprobante A/B/C, punto de venta, IVA 21%/10.5%, and the CAE plus vencimiento returned
 
-
 [View skill details →](/ai-artifacts/einvoicing/skills/build-factura-electronica-cae.html)
 
 > **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
@@ -43,7 +42,6 @@ Convert a sale into the factura electrónica via the ARCA (ex-AFIP) web service 
 **Skill ID:** `b51e6612-8192-477e-9066-59dcc012f002`
 
 Convert withholding data into the SIRE (Sistema Integral de Retenciones Electrónicas) file for ARCA — retenciones and percepciones of IVA and Ganancias and the resulting certificados
-
 
 [View skill details →](/ai-artifacts/income-corporate-tax/skills/build-sire-retenciones.html)
 
@@ -59,7 +57,6 @@ Convert withholding data into the SIRE (Sistema Integral de Retenciones Electró
 
 Convert sales and purchase ledgers into the Libro IVA Digital import files for the ARCA portal — comprobantes emitidos and recibidos with alícuotas de IVA — the digital VAT books that replace the manual libros
 
-
 [View skill details →](/ai-artifacts/indirect-tax-trade/skills/build-libro-iva-digital.html)
 
 > **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
@@ -74,7 +71,6 @@ Convert sales and purchase ledgers into the Libro IVA Digital import files for t
 
 Convert payroll into the F.931 / SICOSS declaración jurada de aportes y contribuciones de seguridad social via the SICOSS / Declaración en Línea — aportes (jubilación, obra social) and contribuciones patronales
 
-
 [View skill details →](/ai-artifacts/payroll/skills/build-f931-sicoss.html)
 
 > **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
@@ -88,7 +84,6 @@ Convert payroll into the F.931 / SICOSS declaración jurada de aportes y contrib
 **Skill ID:** `fd2761b6-66b7-4429-80bb-3a24d21da4a1`
 
 Convert payroll into the Libro de Sueldos Digital import file submitted to ARCA — conceptos remunerativos and no remunerativos producing the F.1357 — the digital payroll book
-
 
 [View skill details →](/ai-artifacts/payroll/skills/build-libro-sueldos-digital.html)
 

@@ -7,7 +7,6 @@ Complex, multi-step Risk, Compliance & Legal process for United Kingdom: the ris
 **Skill steps:** 6  
 **Agent ID:** `a8227b3d-d634-562b-a7c3-52b7c48dc908`
 
-
 This is the complete, self-contained agent: every skill step below includes the skill's full instructions inline, so you can paste this whole document into Claude or ChatGPT, add your data, and run the process end to end.
 
 ---
@@ -31,7 +30,6 @@ Collect the source data for the United Kingdom Risk, Compliance & Legal cycle (P
 **Skill ID:** `f1301980-2c05-4a90-b3be-0cbe84a34808`
 
 Assemble the agreed Issues for Disclosure and proposed search parameters into a draft Extended Disclosure order under CPR PD57AD — assigning a Disclosure Model (A–E) per issue, recording custodians, sources, date ranges and search terms in the Disclosure Review Document, with proportionality and costs, and a worked example for the CMC.
-
 
 **Full skill instructions — Build Extended Disclosure Order Draft (PD57AD Models A–E):**
 
@@ -114,7 +112,6 @@ Filed with the DRD ahead of the CMC; the court orders the Models adopted.
 
 Assemble a UK law firm's recorded time and disbursement entries into a LEDES 1998B pipe-delimited electronic billing file for a client's e-billing system — UTBMS task/activity/expense codes, F/E line types, GBP 2-decimal amounts and INVOICE_TOTAL reconciliation, with a worked example.
 
-
 **Full skill instructions — Build LEDES 1998B Billing File — UK Solicitor (Fixed-Layout):**
 
 # Build LEDES 1998B Billing File — UK Solicitor (Fixed-Layout)
@@ -193,7 +190,6 @@ Invoice total £3,120.00 reconciles to line totals; uploaded to the client's e-b
 **Skill ID:** `b322042d-4c29-4c7d-96ae-d4955283eecb`
 
 Assemble a party's inventory of electronically stored information into a completed Electronic Documents Questionnaire in the form annexed to CPR Practice Direction 31B — data sources, custodians, preservation, proposed search scope and exchange format, with a statement of truth, served ahead of the CMC, with a worked example.
-
 
 **Full skill instructions — Build Electronic Documents Questionnaire (PD31B EDQ):**
 
@@ -274,7 +270,6 @@ Served on the other party and filed ahead of the CMC.
 **Skill ID:** `78e5a765-d173-4bc1-b030-3db09893103a`
 
 Assemble the matter facts and custodian list into a structured litigation hold (preservation) notice directing custodians and IT to preserve relevant documents and suspend auto-deletion, aligned with the document-preservation duties under CPR PD57AD (Business & Property Courts) and PD31A, with acknowledgment tracking and a worked example.
-
 
 **Full skill instructions — Generate UK Litigation Hold Notice (PD57AD-aligned):**
 
@@ -357,7 +352,6 @@ Issued to all custodians and IT with acknowledgment tracking.
 **Skill ID:** `4b09592d-3983-44a6-990e-bfa031a1f406`
 
 Convert a subject access request into a response workflow and disclosure log — identity verification, search scope, per-document disclose/redact/withhold decisions, exemptions applied and the one-month deadline, and a worked example
-
 
 **Full skill instructions — Build a DSAR Response & Disclosure Log:**
 
@@ -490,7 +484,6 @@ Checks shown: the one-month due date `2026-03-04` runs from the valid (identity-
 **Skill ID:** `62663b10-256f-4bdd-a2cc-86b0a944a1fd`
 
 Assemble a firm's prudential and financial data into a regulatory return as XBRL for the FCA RegData platform or Bank of England BEEDS portal — COREP/FINREP/PRA templates against the EBA Taxonomy 3.x DPM, LEI context, GBP facts, filing indicators and EBA validation rules, with a worked example.
-
 
 **Full skill instructions — Generate FCA RegData / BoE BEEDS Return (XBRL):**
 

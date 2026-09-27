@@ -7,7 +7,6 @@ Complex, multi-step Litigation Support & Case Summaries process for United State
 **Skill steps:** 3  
 **Agent ID:** `6f61e583-9810-5ae3-a226-940d9f832fdc`
 
-
 This is the complete, self-contained agent: every skill step below includes the skill's full instructions inline, so you can paste this whole document into Claude or ChatGPT, add your data, and run the process end to end.
 
 ---
@@ -31,7 +30,6 @@ Collect the source data for the United States Litigation Support & Case Summarie
 **Skill ID:** `f2a291af-9cd9-4d81-94f6-1c3c5f41f537`
 
 Convert a US deposition transcript into the standard litigation-support summary — topical entries with page:line cites, a candidate-admissions and contradictions index, exhibit index, and objection log
-
 
 **Full skill instructions — Summarize a Deposition Transcript (Page:Line-Cited):**
 
@@ -240,7 +238,6 @@ deposition summary
 
 Convert a US court filing or opinion into a structured summary — caption, posture, claims/holdings with pinpoint cites, relief, and a deadline register computed only from counsel-confirmed rule inputs
 
-
 **Full skill instructions — Summarize a Court Filing or Opinion (US):**
 
 # Summarize a Court Filing or Opinion (US)
@@ -443,7 +440,6 @@ filing-summary v1
 **Skill ID:** `1a0c3753-1c99-4cd3-93cc-27a90835ca82`
 
 Convert reviewed facts and documents into a sourced investigation chronology — date, event, actors, Bates/source citation, issue tag, hot-doc and conflict flags, and a worked example
-
 
 **Full skill instructions — Build an Investigation Chronology / Timeline:**
 

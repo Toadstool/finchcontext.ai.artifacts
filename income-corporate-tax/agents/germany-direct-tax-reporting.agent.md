@@ -29,7 +29,6 @@ Collect the source data for the Germany Corporate Tax & Statutory Reporting cycl
 
 Wandelt das Einkommens- und Vermögensprofil eines Steuerpflichtigen in einen priorisierten Steueroptimierungsplan (JSON) um — legale Hebel (Rürup, bAV, Spekulationsfrist, §35a) mit EStG-Fundstelle, geschätzter Ersparnis und Frist.
 
-
 [View skill details →](/ai-artifacts/income-corporate-tax/skills/build-germany-tax-optimization-plan.html)
 
 > **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
@@ -43,7 +42,6 @@ Wandelt das Einkommens- und Vermögensprofil eines Steuerpflichtigen in einen pr
 **Skill ID:** `6983e98b-eb43-4b81-a86f-a70d4405dca0`
 
 Convert trade-income data into the German Gewerbesteuererklärung — §8 add-backs, §9 reductions, the 3.5% Messbetrag and trade tax at the municipal Hebesatz — for ELSTER
-
 
 [View skill details →](/ai-artifacts/income-corporate-tax/skills/build-gewerbesteuer-xml.html)
 
@@ -59,7 +57,6 @@ Convert trade-income data into the German Gewerbesteuererklärung — §8 add-ba
 
 Konvertieren Sie den Jahresabschluss eines Unternehmens in die Offenlegung als XBRL/XML nach der Taxonomie des Digitalen Finanzberichts (DiFin) — Bilanz, Gewinn- und Verlustrechnung und Anhang, Stammdaten und Geschäftsjahr, größenabhängige Erleichterungen — eingereicht zur Veröffentlichung über die Unternehmensregister-/Bundesanzeiger-Meldung (company-data filing seit 2022), mit durchgearbeitetem Beispiel
 
-
 [View skill details →](/ai-artifacts/reporting-audit/skills/generate-bundesanzeiger-offenlegung-xbrl.html)
 
 > **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
@@ -73,7 +70,6 @@ Konvertieren Sie den Jahresabschluss eines Unternehmens in die Offenlegung als X
 **Skill ID:** `315eb26e-768f-4eff-8715-1c5c450f2af0`
 
 Wandeln Sie die steuerliche Bilanz und Gewinn- und Verlustrechnung in eine E-Bilanz im XBRL-Format nach der HGB-Kerntaxonomie um, übermittelt per ELSTER/ERiC — GCD-Stammdaten, Bilanz (Aktiva/Passiva), GuV, Überleitungsrechnung (bei Handelsbilanz), Befüllung aller Mussfelder (leere als NIL), geforderte Granularität und Davon-Positionen, Bilanzsumme-Abgleich und ERiC-Validierung, mit Beispiel
-
 
 [View skill details →](/ai-artifacts/reporting-audit/skills/generate-e-bilanz-xbrl.html)
 

@@ -29,7 +29,6 @@ Collect the source data for the Universal Payment Run & Disbursement Controls cy
 
 Convert an AP open-item ledger into an approved payment proposal — due-date and discount selection with annualised return, duplicate-payment detection, credit netting, method routing and the control totals the payment file must reproduce
 
-
 [View skill details →](/ai-artifacts/payments-banking/skills/build-payment-run-proposal.html)
 
 > **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
@@ -43,7 +42,6 @@ Convert an AP open-item ledger into an approved payment proposal — due-date an
 **Skill ID:** `bac95c2a-7b58-4c02-a0b1-07bc5d8c1b3c`
 
 Screen a payee master or payment proposal for IBAN mod-97, BIC, ABA checksum, sort-code, BSB and transit failures plus bank-change fraud controls — emitting a pass/warn/hold/fail register with remediation and the value blocked
-
 
 [View skill details →](/ai-artifacts/payments-banking/skills/validate-payee-bank-details.html)
 
@@ -59,7 +57,6 @@ Screen a payee master or payment proposal for IBAN mod-97, BIC, ABA checksum, so
 
 Convert a payment batch into a pain.001.001.09 customer credit transfer initiation XML — group header/payment info/transaction blocks, IBAN/BIC, SEPA vs cross-border usage, charge bearer, control-sum rules, and a worked SEPA example
 
-
 [View skill details →](/ai-artifacts/payments-banking/skills/build-iso20022-pain001.html)
 
 > **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
@@ -73,7 +70,6 @@ Convert a payment batch into a pain.001.001.09 customer credit transfer initiati
 **Skill ID:** `c8961fb7-948a-4b0c-8ab1-514ca3b2cdaf`
 
 Convert collection instructions into a pain.008 SEPA direct debit XML — creditor identifier, mandate data, FRST/RCUR/OOFF/FNAL sequence types, pre-notification rules, and a worked example
-
 
 [View skill details →](/ai-artifacts/payments-banking/skills/build-sepa-direct-debit-pain008.html)
 
@@ -89,7 +85,6 @@ Convert collection instructions into a pain.008 SEPA direct debit XML — credit
 
 Convert an ISO 20022 pain.002 into structured payment-status data — group/payment/transaction status and ISO reason codes — to match accepted vs rejected items against the original pain.001/pain.008
 
-
 [View skill details →](/ai-artifacts/payments-banking/skills/parse-pain002-status.html)
 
 > **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
@@ -103,7 +98,6 @@ Convert an ISO 20022 pain.002 into structured payment-status data — group/paym
 **Skill ID:** `ecd4cdec-16a7-4a69-97d2-ffe7e15e1658`
 
 Merge pain.002 rejects, ACH returns and notifications of change, camt.054 reversals and bank reject listings into one exception register — normalized reasons, repair vs re-presentment class, master-data actions, owners and a population reconciliation
-
 
 [View skill details →](/ai-artifacts/payments-banking/skills/build-payment-exception-register.html)
 

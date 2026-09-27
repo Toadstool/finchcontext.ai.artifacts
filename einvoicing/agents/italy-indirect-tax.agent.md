@@ -29,7 +29,6 @@ Collect the source data for the Italy Indirect Tax & E-Invoicing cycle (PDFs, CS
 
 Convert estero (cross-border) purchases/sales with non-established counterparties into a FatturaPA XML using TipoDocumento TD17/TD18/TD19 (integrazione/autofattura) transmitted through the SdI — the reverse-charge reporting obligation that replaced the esterometro, with the correct Natura and esigibilità handling
 
-
 [View skill details →](/ai-artifacts/einvoicing/skills/generate-cross-border-td-sdi-xml.html)
 
 > **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
@@ -43,7 +42,6 @@ Convert estero (cross-border) purchases/sales with non-established counterpartie
 **Skill ID:** `dcdd61e3-e7be-4e58-873e-d51acee6c929`
 
 Convert ordinary invoice data into the FatturaPA FatturaElettronica XML (tracciato 1.2.x) transmitted through the Sistema di Interscambio (SdI) for B2B/B2C (FPR12) and B2G (FPA12) — CedentePrestatore/CessionarioCommittente, CodiceDestinatario or PEC, DettaglioLinee, DatiRiepilogo with aliquota IVA and Natura codes, TipoDocumento TD01
-
 
 [View skill details →](/ai-artifacts/einvoicing/skills/generate-fatturapa-xml.html)
 
@@ -59,7 +57,6 @@ Convert ordinary invoice data into the FatturaPA FatturaElettronica XML (traccia
 
 Convert intra-EU movements of goods and services into the elenchi riepilogativi INTRASTAT (modelli INTRA-1 for cessioni/services rendered, INTRA-2 for acquisti/services received) submitted telematically to the Agenzia delle Dogane e dei Monopoli for fiscal and statistical reporting
 
-
 [View skill details →](/ai-artifacts/indirect-tax-trade/skills/build-intrastat-elenchi.html)
 
 > **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
@@ -73,7 +70,6 @@ Convert intra-EU movements of goods and services into the elenchi riepilogativi 
 **Skill ID:** `a10ea8b4-2220-4500-964c-819c49e05cac`
 
 Convert a period's VAT settlement figures into the Comunicazione delle Liquidazioni Periodiche IVA (LIPE) XML per the Agenzia delle Entrate IVP tracciato, transmitted telematically to report each periodic liquidazione (IVA a debito / a credito) by quarter
-
 
 [View skill details →](/ai-artifacts/indirect-tax-trade/skills/build-lipe-comunicazione-liquidazioni-iva-xml.html)
 

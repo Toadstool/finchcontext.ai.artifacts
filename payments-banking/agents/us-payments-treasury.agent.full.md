@@ -7,7 +7,6 @@ Complex, multi-step Payments & Treasury process for United States: treasury disb
 **Skill steps:** 4  
 **Agent ID:** `5534704b-61ce-5b02-b10d-85bc55141e10`
 
-
 This is the complete, self-contained agent: every skill step below includes the skill's full instructions inline, so you can paste this whole document into Claude or ChatGPT, add your data, and run the process end to end.
 
 ---
@@ -31,7 +30,6 @@ Collect the source data for the United States Payments & Treasury cycle (PDFs, C
 **Skill ID:** `cd1d6109-9645-4b09-908a-eebef609ac02`
 
 Convert a wire instruction into a Fedwire pacs.008 customer credit transfer XML — USABA clearing members, UETR and remittance that sums to the settlement amount
-
 
 **Full skill instructions — Build a Fedwire ISO 20022 Funds Transfer (pacs.008):**
 
@@ -226,7 +224,6 @@ Document (pacs.008.001.08)
 **Skill ID:** `98972a22-d6f2-4681-9f71-599bf0e4ae04`
 
 Convert a payment batch into a NACHA-formatted ACH file — 94-character fixed records (1/5/6/7/8/9), PPD/CCD/WEB SEC codes, routing-number check digit, batch/file control totals, and balanced vs unbalanced files
-
 
 **Full skill instructions — Build a NACHA ACH Payment File:**
 
@@ -441,7 +438,6 @@ Normalisations shown: `$1,250.00` → `0000125000` (cents, no point, 10-digit ze
 
 Convert a check run into the bank positive-pay issue file — issued/void/stop records with zero-padded numbers and recomputed control totals — plus bank-variant layout mapping
 
-
 **Full skill instructions — Build a Positive Pay Check-Issue File:**
 
 # Build a Positive Pay Check-Issue File
@@ -584,7 +580,6 @@ account number left-zero-filled; payee limited to 40 chars.
 **Skill ID:** `4944854b-acd6-437c-9446-a93c248119c2`
 
 Convert a raw BAI2 cash-management file into a reconciled statement dataset — balances, decoded type codes and transaction detail — with every 49/98/99 control total recomputed
-
 
 **Full skill instructions — Parse a BAI2 Bank Balance/Transaction Report:**
 

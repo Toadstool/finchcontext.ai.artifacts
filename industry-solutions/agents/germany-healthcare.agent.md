@@ -29,7 +29,6 @@ Collect the source data for the Germany Healthcare Data Exchange cycle (PDFs, CS
 
 Erstellen Sie aus einem Fehlzeit-Ereignis den eAU-Arbeitgeberabruf — eine strukturierte Abrufanfrage, die der Arbeitgeber über das Entgeltabrechnungs-/DEÜV-Verfahren via KIM/TI an die Krankenkasse sendet, um den Datensatz der elektronischen Arbeitsunfähigkeitsbescheinigung (eAU) abzurufen — Versichertennummer, Betriebsnummer, Beginn/Ende der Arbeitsunfähigkeit, Erstbescheinigung/Folgebescheinigung, Abruf pro Fehlzeit, mit Beispiel
 
-
 [View skill details →](/ai-artifacts/industry-solutions/skills/build-eau-anfrage.html)
 
 > **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
@@ -44,7 +43,6 @@ Erstellen Sie aus einem Fehlzeit-Ereignis den eAU-Arbeitgeberabruf — eine stru
 
 Wandeln Sie eine Verordnung in ein HL7-FHIR-Bundle nach den gematik/KBV-eRezept-Profilen um, das über die Telematikinfrastruktur (TI) an den E-Rezept-Fachdienst übermittelt wird — Composition, MedicationRequest, Medication (PZN), Patient (KVNR), Practitioner (LANR), Organization (BSNR) und Coverage (IK), Aut-idem-Kennzeichen, qualifizierte elektronische Signatur (QES), Workflow 160 (GKV), mit Beispiel
 
-
 [View skill details →](/ai-artifacts/industry-solutions/skills/build-erezept-fhir-bundle.html)
 
 > **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
@@ -58,7 +56,6 @@ Wandeln Sie eine Verordnung in ein HL7-FHIR-Bundle nach den gematik/KBV-eRezept-
 **Skill ID:** `1f05c761-42d4-4747-8e5f-da89d606ba2e`
 
 Convert insurer premium data into the German Versicherungsteuer-Anmeldung as ELSTER XML (via ERiC to the BZSt) — 19% standard and reduced rates, exempt premiums, Feuerschutzsteuer interaction, self-assessed tax, and a worked example
-
 
 [View skill details →](/ai-artifacts/industry-solutions/skills/build-versicherungsteuer-anmeldung.html)
 

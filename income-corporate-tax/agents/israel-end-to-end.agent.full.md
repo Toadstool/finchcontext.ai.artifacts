@@ -2,11 +2,10 @@
 
 Complex, multi-step End-to-End Compliance process for Israel: the whole-of-entity compliance calendar — every mandated filing the market requires, run as one coordinated, cross-checked process. Orchestrates 5 skills end to end with intake, cross-filing reconciliation and submission gates.
 
-**Region:** israel  
+**Region:** Israel  
 **Process:** End-to-End Compliance  
 **Skill steps:** 5  
 **Agent ID:** `3ea35d95-6356-5bd2-9f40-c4ea0d476ac9`
-
 
 This is the complete, self-contained agent: every skill step below includes the skill's full instructions inline, so you can paste this whole document into Claude or ChatGPT, add your data, and run the process end to end.
 
@@ -31,7 +30,6 @@ Collect the source data for the Israel End-to-End Compliance cycle (PDFs, CSVs, 
 **Skill ID:** `de31ed94-25da-4478-b7c7-a436d7eff5f9`
 
 Convert a Israel taxpayer's income and asset profile into a prioritized tax-optimization plan (JSON) — legal levers with their statutory basis, estimated saving, eligibility and deadline.
-
 
 **Full skill instructions — Build an Israel Personal Tax-Optimization Plan (JSON):**
 
@@ -211,7 +209,6 @@ Mandatory: `taxpayer`, at least one `recommendations[]`, `summary.total_estimate
 
 Convert a VAT ledger into the Israeli periodic VAT return totals and the PCN874 detailed transaction file for Shaam — output tax, equipment vs other input tax, net VAT, and PCN874 control reconciliation at the period's rate
 
-
 **Full skill instructions — Build the Israeli VAT Return & PCN874 File:**
 
 # Build the Israeli VAT Return & PCN874 File
@@ -367,7 +364,6 @@ Normalisations shown: output tax recomputed (18% × 1,000,000 = 180,000) using t
 
 Convert monthly payroll into the Israeli Form 102 employer report — income tax withheld net of credit points and Bituach Leumi/health across the reduced and full bands, feeding the annual Form 126
 
-
 **Full skill instructions — Build the Israeli Employer Payroll Report (Form 102):**
 
 # Build the Israeli Employer Payroll Report (Form 102)
@@ -510,7 +506,6 @@ Normalisations shown: income tax reduced by credit points; NI/health split acros
 
 Convert a year's payroll into the Israeli Form 126 annual withholding reconciliation — per-employee income tax, National Insurance and health tax — reconciled to the monthly Form 102
 
-
 **Full skill instructions — Build the Form 126 Payroll Reconciliation:**
 
 # Build the Form 126 Annual Payroll Withholding Reconciliation
@@ -652,7 +647,6 @@ Form 126
 **Skill ID:** `64569c59-a2c3-43ee-b5b3-98a3607def2f`
 
 Convert accounting records into the Israel Tax Authority uniform-structure export (מבנה אחיד 1.31) — BKMVDATA records plus the INI index — produced on demand for a tax audit
-
 
 **Full skill instructions — Build the Uniform Format File (BKMVDATA):**
 

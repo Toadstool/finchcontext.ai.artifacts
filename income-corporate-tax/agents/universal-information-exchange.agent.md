@@ -29,7 +29,6 @@ Collect the source data for the Universal Global Information Exchange (AEOI) cyc
 
 Convert reportable-account data into the OECD CRS XML schema v3 — reporting FI/account-holder/controlling-person blocks, TIN rules per jurisdiction, nil reporting, and corrections (DocRefId/CorrDocRefId)
 
-
 [View skill details →](/ai-artifacts/income-corporate-tax/skills/build-crs-oecd-xml.html)
 
 > **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
@@ -44,7 +43,6 @@ Convert reportable-account data into the OECD CRS XML schema v3 — reporting FI
 
 Convert group per-jurisdiction data into the OECD CbC XML Schema v2.0 report — Table 1 summaries, Table 2 entities with activity codes, DocRefId discipline, and GloBE/Master File consistency
 
-
 [View skill details →](/ai-artifacts/income-corporate-tax/skills/build-cbc-oecd-xml.html)
 
 > **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
@@ -58,7 +56,6 @@ Convert group per-jurisdiction data into the OECD CbC XML Schema v2.0 report —
 **Skill ID:** `bb819117-2dae-443f-899b-46ddc32f303c`
 
 Convert an OECD CRS Status Message XML into a validation-error triage report — file vs record errors resolved to DocRefIds with an OECD2/OECD3 correction plan
-
 
 [View skill details →](/ai-artifacts/income-corporate-tax/skills/parse-crs-status-message.html)
 

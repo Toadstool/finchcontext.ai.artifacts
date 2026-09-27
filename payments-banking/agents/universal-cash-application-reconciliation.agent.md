@@ -29,7 +29,6 @@ Collect the source data for the Universal Cash Application & Bank Reconciliation
 
 Parse an ISO 20022 camt.053 end-of-day statement into postable cash-application data — statement/entry/transaction-details hierarchy, bank-transaction-code domain/family/subfamily, references, balance types (OPBD/CLBD), and a worked example
 
-
 [View skill details →](/ai-artifacts/payments-banking/skills/parse-camt053-statement.html)
 
 > **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
@@ -43,7 +42,6 @@ Parse an ISO 20022 camt.053 end-of-day statement into postable cash-application 
 **Skill ID:** `8f5fd069-d1c3-4df8-8eba-5776deffb1f7`
 
 Parse a SWIFT MT940 customer statement into structured reconciliation data — :20:/:25:/:28C:/:60F:/:61:/:86: tags, transaction-type codes, balance continuity checks, and a worked example
-
 
 [View skill details →](/ai-artifacts/payments-banking/skills/parse-mt940-statement.html)
 
@@ -59,7 +57,6 @@ Parse a SWIFT MT940 customer statement into structured reconciliation data — :
 
 Convert an ISO 20022 camt.054 into structured notification data — each debit/credit entry with amounts, dates, references and remittance — to break a batch booking into its transactions
 
-
 [View skill details →](/ai-artifacts/payments-banking/skills/parse-camt054-notification.html)
 
 > **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
@@ -73,7 +70,6 @@ Convert an ISO 20022 camt.054 into structured notification data — each debit/c
 **Skill ID:** `aaa5dc11-ae88-4c0f-a29b-312c6e43ad06`
 
 Convert a remittance advice in any shape — X12 820, EDIFACT REMADV, ISO 20022 RmtInf, PDF, spreadsheet or email prose — into normalized invoice-level allocations with coded deductions and an exact sum check against the payment
-
 
 [View skill details →](/ai-artifacts/payments-banking/skills/parse-remittance-advice.html)
 
@@ -89,7 +85,6 @@ Convert a remittance advice in any shape — X12 820, EDIFACT REMADV, ISO 20022 
 
 Match bank statement receipts to open AR invoices through a deterministic rule ladder — remittance-driven, subset and tolerance matching, coded residuals, on-account overpayments — and emit postable clearing lines plus an unapplied register
 
-
 [View skill details →](/ai-artifacts/payments-banking/skills/build-cash-application-matching.html)
 
 > **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
@@ -104,7 +99,6 @@ Match bank statement receipts to open AR invoices through a deterministic rule l
 
 Reconcile the GL cash ledger to the bank statement — matched items, outstanding payments, deposits in transit, unrecorded bank items with proposed journals, aged reconciling items — and prove the two adjusted balances agree, with no plug line
 
-
 [View skill details →](/ai-artifacts/payments-banking/skills/build-bank-reconciliation-statement.html)
 
 > **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
@@ -118,7 +112,6 @@ Reconcile the GL cash ledger to the bank statement — matched items, outstandin
 **Skill ID:** `d02861a0-f816-4bc7-807e-4dfb982a898b`
 
 Convert a camt.086 or account-analysis billing statement plus the contracted rate card into a per-service fee dataset — recomputed charges, price, duplicate and waiver variances, earnings-credit shortfall and a claim schedule with evidence
-
 
 [View skill details →](/ai-artifacts/payments-banking/skills/build-bank-fee-analysis.html)
 

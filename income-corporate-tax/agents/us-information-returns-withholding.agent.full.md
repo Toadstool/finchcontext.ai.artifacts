@@ -7,7 +7,6 @@ Complex, multi-step Information Returns & Withholding process for United States:
 **Skill steps:** 9  
 **Agent ID:** `cfd3246d-6243-542f-af0c-496a1cdf7174`
 
-
 This is the complete, self-contained agent: every skill step below includes the skill's full instructions inline, so you can paste this whole document into Claude or ChatGPT, add your data, and run the process end to end.
 
 ---
@@ -31,7 +30,6 @@ Collect the source data for the United States Information Returns & Withholding 
 **Skill ID:** `140377ef-3d0b-49cd-9c45-c48edbb3de3c`
 
 Convert a payee W-9/W-8 form into a validated withholding determination — completeness checks, treaty-claim evaluation, the applied rate and the 1099-vs-1042-S routing with expiry date
-
 
 **Full skill instructions — Validate W-9/W-8 Forms & Determine Withholding:**
 
@@ -198,7 +196,6 @@ Validation record
 **Skill ID:** `6b0feb17-6385-444a-961f-259068df2d8a`
 
 Convert a firm's organizational, official, and filing details into a complete IRIS IR-Application-for-TCC worksheet — firm block, roles, transmission method, Responsible Officials and Contacts with their minimums, forms, and the ID.me/e-signature out-of-band steps (a new IRIS TCC is required and a FIRE TCC does not carry over)
-
 
 **Full skill instructions — Build IRIS Transmitter Control Code (TCC) Application Worksheet:**
 
@@ -424,7 +421,6 @@ Mandatory: `firm`, `roles`, `transmissionMethod`, `responsibleOfficials`, `conta
 
 Convert a payee list into an IRS e-Services Bulk TIN Matching request — semicolon-delimited TIN Type/TIN/Name/Account lines (≤100,000 records), TIN normalization, name-to-TIN-kind rules, and interpretation of the response match-indicator codes to catch mismatches before filing 1099s and avoid CP2100/B-notices
 
-
 **Full skill instructions — Build IRS Bulk TIN Matching Request File:**
 
 # Build an IRS Bulk TIN Matching Request File
@@ -554,7 +550,6 @@ Transformations shown: TIN type set per payee (`1`/`2`/`3`); hyphens stripped (`
 
 Convert payee payment data into an IRIS-ready information-return file for the 1099 series — the IRIS Taxpayer Portal CSV (≤250/file) or A2A XML, the 10-return e-file threshold, issuer/recipient/amount/state field mapping, deadlines, and a worked 1099-NEC example (FIRE/Publication 1220 retires after TY2026)
 
-
 **Full skill instructions — Build IRS 1099 E-File (IRIS CSV / A2A XML):**
 
 # Build IRS 1099 E-File (IRIS CSV / A2A XML)
@@ -671,7 +666,6 @@ Confirm the current year's dates; weekend/holiday dates roll to the next busines
 **Skill ID:** `5c1ac2c4-415f-4a19-9566-6880e70beda0`
 
 Map 1099 state income and withholding onto the IRIS CSV state block for the Combined Federal/State Filing program — state code, payer state ID, state income and tax withheld, multi-state splits, and flagging non-participating or direct-filing states so the IRS forwards data to participating states
-
 
 **Full skill instructions — Build Combined Federal/State Filing (CF/SF) 1099 CSV:**
 
@@ -798,7 +792,6 @@ Treat this as a starting point; CF/SF membership and direct-filing rules change 
 **Skill ID:** `87114723-e5bf-49d0-b11f-8d03488496d5`
 
 Convert a previously filed 1099 and its error into an IRIS corrected-return CSV — classify one-step (Type 1, wrong amount/code) vs two-step (Type 2, wrong TIN/name/payer) corrections, set the corrected indicator, carry forward unchanged identifiers, and emit the void-then-replace pair where the recipient could not be matched (corrections route through IRIS, not FIRE)
-
 
 **Full skill instructions — Build IRS 1099 Correction (IRIS CSV):**
 
@@ -934,7 +927,6 @@ Had this instead been a **wrong TIN** (Type 2), the output would be two rows —
 **Skill ID:** `b83de7ff-f060-4c8f-bdfb-64f0a1b83e60`
 
 Convert an existing IRS Publication 1220 fixed-width FIRE file into IRIS Taxpayer Portal CSV files — un-imputing implied-decimal money fields, splitting by A-record Type of Return into one CSV per form, mapping amount codes to numbered boxes, and dropping the T/C/K/F records IRIS no longer uses (FIRE retires after TY2026)
-
 
 **Full skill instructions — Migrate Publication 1220 (FIRE) File to IRIS CSV:**
 
@@ -1135,7 +1127,6 @@ Confirm both tables against the current Publication 1220 — codes are tax-year 
 
 Convert US-source payments to foreign persons into a Form 1042-S IRIS CSV — income code, chapter 3 vs chapter 4 indicators, exemption/status codes, treaty and withholding rates, gross-income and withholding amounts, and Form 1042 reconciliation (1042-S e-filing moves to IRIS as FIRE retires after TY2026)
 
-
 **Full skill instructions — Build IRS Form 1042-S E-File (IRIS):**
 
 # Build IRS Form 1042-S E-File (IRIS)
@@ -1290,7 +1281,6 @@ Transformations shown: royalties → income code `12`; treaty 0% → `TaxRate` `
 **Skill ID:** `12157d32-a518-4f8f-89aa-3899eeeeaa98`
 
 Convert US-source FDAP payments to foreign persons into the IRS Form 1042-S electronic file XML — income and exemption codes, chapter 3 vs chapter 4 withholding, treaty rates, recipient TIN rules, and 1042 reconciliation
-
 
 **Full skill instructions — Build Form 1042-S E-File XML:**
 

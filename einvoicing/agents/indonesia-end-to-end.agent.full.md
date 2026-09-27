@@ -7,7 +7,6 @@ Complex, multi-step End-to-End Compliance process for Indonesia: the whole-of-en
 **Skill steps:** 5  
 **Agent ID:** `dc15228f-0282-5e69-b088-cccb21d99e8c`
 
-
 This is the complete, self-contained agent: every skill step below includes the skill's full instructions inline, so you can paste this whole document into Claude or ChatGPT, add your data, and run the process end to end.
 
 ---
@@ -31,7 +30,6 @@ Collect the source data for the Indonesia End-to-End Compliance cycle (PDFs, CSV
 **Skill ID:** `2e80580b-b41c-40cf-944e-5e8c3b0428f3`
 
 Convert a PKP's taxable sale into the Faktur Pajak elektronik (e-Faktur) record uploaded via DJP e-Faktur / Coretax DJP — seller/buyer NPWP and NITKU, kode dan nomor seri faktur pajak, DPP and PPN under the current 12% statutory / 11-12 DPP-base rate mechanism, PPnBM, header reconciliation, and the approval code and QR returned on validation.
-
 
 **Full skill instructions — Build e-Faktur (Faktur Pajak elektronik) XML:**
 
@@ -142,7 +140,6 @@ After upload to e-Faktur / Coretax DJP the document is approved and returns the 
 
 Convert withholding-tax data into e-Bupot Unifikasi electronic bukti potong for PPh Pasal 23, 26, 4 ayat (2) and 15 and roll them into the consolidated SPT Masa PPh Unifikasi filed via DJP / Coretax — kode objek pajak, penghasilan bruto, tarif, PPh dipotong, the higher non-NPWP rate, P3B treaty handling, and SKB/DTP facilities.
 
-
 **Full skill instructions — Build e-Bupot Unifikasi (bukti potong) XML:**
 
 # Build e-Bupot Unifikasi (Bukti Potong) XML
@@ -252,7 +249,6 @@ Recorded in e-Bupot Unifikasi / Coretax DJP, which issues the bukti potong numbe
 **Skill ID:** `3e202405-62f0-4c7d-89a5-1d50d3400402`
 
 Convert a company's annual financials and koreksi fiskal into the SPT Tahunan PPh Badan formulir 1771 corporate return filed as e-SPT / e-Form via DJP / Coretax — penghasilan neto fiskal, kompensasi kerugian, penghasilan kena pajak, PPh terutang at the 22% rate or Pasal 31E / 0,5% facility, kredit pajak PPh 22/23/24/25, and the PPh Pasal 29 / 28A settlement.
-
 
 **Full skill instructions — Build SPT Tahunan PPh Badan (Formulir 1771):**
 
@@ -370,7 +366,6 @@ Generated as the 1771 e-Form / e-SPT and submitted via DJP / Coretax DJP; the Pa
 
 Convert a PKP's monthly output and input VAT into the SPT Masa PPN formulir 1111 return filed via DJP / Coretax — faktur keluaran (PPN keluaran) in A1/A2, creditable and non-creditable faktur masukan (PPN masukan) in B1/B2/B3, the induk 1111 kurang/lebih bayar settlement, and kompensasi or restitusi handling.
 
-
 **Full skill instructions — Build SPT Masa PPN (Formulir 1111):**
 
 # Build SPT Masa PPN (Formulir 1111)
@@ -478,7 +473,6 @@ Prepopulated and filed through e-Faktur / Coretax DJP; the kurang bayar is paid 
 **Skill ID:** `06e404ac-7796-4260-94cb-228360983a86`
 
 Convert monthly payroll into the BPJS contribution file for BPJS Ketenagakerjaan (JHT, JP, JKK, JKM) and BPJS Kesehatan submitted via SIPP Online and e-Dabu — reported upah with JP and Kesehatan wage ceilings, JKK risk-class rates, and the iuran split between tenaga kerja and pemberi kerja reconciled to the virtual-account total.
-
 
 **Full skill instructions — Build BPJS Contribution File (Ketenagakerjaan & Kesehatan):**
 

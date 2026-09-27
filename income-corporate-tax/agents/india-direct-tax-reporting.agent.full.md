@@ -7,7 +7,6 @@ Complex, multi-step Corporate Tax & Statutory Reporting process for India: the a
 **Skill steps:** 4  
 **Agent ID:** `e5113039-88e0-5224-9460-f6a61f637b48`
 
-
 This is the complete, self-contained agent: every skill step below includes the skill's full instructions inline, so you can paste this whole document into Claude or ChatGPT, add your data, and run the process end to end.
 
 ---
@@ -31,7 +30,6 @@ Collect the source data for the India Corporate Tax & Statutory Reporting cycle 
 **Skill ID:** `3bb936a7-f44a-49b6-bf95-5dbe618c9c9f`
 
 Convert annual payroll and investment-proof data into Form 16 Part B figures (JSON) — gross salary 17(1)/(2)/(3), section 10 exemptions, Chapter VI-A deductions, old vs new regime tax, and TDS reconciliation with Form 24Q
-
 
 **Full skill instructions — Build Form 16 Part B From Payroll Data:**
 
@@ -223,7 +221,6 @@ Normalisations shown: gross salary summed `1200000 + 0 + 0`; new-regime standard
 
 Convert a quarter's TDS deduction data into the quarterly TDS return (Form 24Q salaries / 26Q non-salary) prepared in the RPU and validated through the FVU to produce the uploadable .fvu file filed at Protean/TIN — TAN and deductor details, challan (CD) records with BSR code and deposit date, deductee (DD) records with PAN, section codes and TDS, Section 206AA higher rate for missing PAN, challan-to-deductee reconciliation, and a worked example
 
-
 **Full skill instructions — Build TDS Return (Form 24Q/26Q) FVU File:**
 
 # Build TDS Return (Form 24Q / 26Q) FVU File
@@ -329,7 +326,6 @@ Run the file through the **FVU**; on success it produces `<TAN>_<FY>_<Q>_26Q.fvu
 **Skill ID:** `713a248b-6a25-491e-ad41-29fded6ab595`
 
 Convert books, GST and TDS data into the clause-by-clause Form 3CA/3CB-3CD JSON for the e-filing portal — clause 20(b)/21/26/31/34/44 computed and cross-checked, with flags for the CA
-
 
 **Full skill instructions — Build the Form 3CD Tax Audit Report JSON:**
 
@@ -567,7 +563,6 @@ form3CD JSON
 **Skill ID:** `8acd97b8-9e67-4bde-b119-fc3a4698f4b1`
 
 Convert annual accounts into the MCA AOC-4 XBRL instance (C&I or Ind-AS taxonomy) for the Indian Registrar of Companies — balance sheet/P&L/notes tagging, CIN context, balance-sheet reconciliation, MCA21 validation, and a worked example
-
 
 **Full skill instructions — Build the MCA AOC-4 XBRL Financial Statements:**
 

@@ -7,7 +7,6 @@ Complex, multi-step Contracts & M&A process for United States: the transactional
 **Skill steps:** 5  
 **Agent ID:** `9bfea8d4-f889-5732-96dd-9750daa6256f`
 
-
 This is the complete, self-contained agent: every skill step below includes the skill's full instructions inline, so you can paste this whole document into Claude or ChatGPT, add your data, and run the process end to end.
 
 ---
@@ -31,7 +30,6 @@ Collect the source data for the United States Contracts & M&A cycle (PDFs, CSVs,
 **Skill ID:** `0009b44d-131a-492d-b67b-f1a1151536b3`
 
 Convert a contract into a structured metadata abstract — parties, term/renewal/notice, value, and key clauses (assignment, change of control, indemnity, limitation of liability, IP, governing law) with clause references, and a worked example
-
 
 **Full skill instructions — Build a Contract Abstract (Metadata Summary):**
 
@@ -171,7 +169,6 @@ Checks shown: each present clause carries its section reference (`§14.2`, `§11
 **Skill ID:** `7cf1c389-598e-4ab1-8360-7dea7ea286be`
 
 Convert a contract and a review playbook into a clause-by-clause issues list — deviation from standard, risk rating, preferred/fallback position and a redline-ready note per issue, and a worked example
-
 
 **Full skill instructions — Build a Playbook-Based Contract Review Issues List:**
 
@@ -315,7 +312,6 @@ Checks shown: the uncapped liability and non-US governing law are flagged `dealb
 
 Convert executed contracts into an obligations register — obligation, obligated party, clause reference, trigger/due date, deliverable, penalty/SLA and status, and a worked example
 
-
 **Full skill instructions — Build a Contract Obligation & Milestone Register:**
 
 # Build a Contract Obligation & Milestone Register
@@ -436,7 +432,6 @@ Checks shown: one row per obligation; each cites a clause (`§7.2`, `§5`, `§12
 
 Convert a data room into a due-diligence index and red-flag issues list — documents by workstream (corporate, commercial, IP, employment, data/privacy, litigation), severity, impact and follow-ups, and a worked example
 
-
 **Full skill instructions — Build an M&A Due Diligence Index & Red-Flag List:**
 
 # Build an M&A Due Diligence Index & Red-Flag List
@@ -554,7 +549,6 @@ Checks shown: one row per data-room document, each tagged to a workstream; the c
 **Skill ID:** `8d1ac891-462e-48c7-ada0-da7aa5ad9afc`
 
 Convert diligence findings into disclosure schedules keyed to the reps & warranties — schedule per rep, exceptions with supporting-document references, explicit None entries and cross-references, and a worked example
-
 
 **Full skill instructions — Build M&A Disclosure Schedules:**
 

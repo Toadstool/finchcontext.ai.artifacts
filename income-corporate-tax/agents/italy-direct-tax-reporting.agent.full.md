@@ -7,7 +7,6 @@ Complex, multi-step Corporate Tax & Statutory Reporting process for Italy: the a
 **Skill steps:** 5  
 **Agent ID:** `14abda8c-0564-5711-a2ad-bd29728d137d`
 
-
 This is the complete, self-contained agent: every skill step below includes the skill's full instructions inline, so you can paste this whole document into Claude or ChatGPT, add your data, and run the process end to end.
 
 ---
@@ -31,7 +30,6 @@ Collect the source data for the Italy Corporate Tax & Statutory Reporting cycle 
 **Skill ID:** `a586ece1-c72e-4385-a889-48b463680596`
 
 Convert tax and contribution amounts due into the F24 delega di pagamento (modello F24 telematico) with the correct codici tributo / causali contributo, transmitted via Entratel/Fisconline for unified payment of imposte and contributi and the compensazione of crediti
-
 
 **Full skill instructions — Build F24 Delega di Pagamento (Telematico):**
 
@@ -147,7 +145,6 @@ Transmitted via Entratel/Fisconline; €10 000,00 is debited from the indicated 
 **Skill ID:** `9a11a8ca-daa6-47b1-8255-6637ad3bcbfd`
 
 Convert in-scope transactions into the Italian FTT return (Modello FTT) — share-transfer component (0.1%/0.2%) on net daily balances, derivative fixed tariffs, HFT component, exemptions, and a worked example
-
 
 **Full skill instructions — Build the Italian FTT (Tobin Tax) Declaration:**
 
@@ -320,7 +317,6 @@ Checks shown: share tax = €500,000 × 0.2% (OTC) = €1,000.00; derivative tax
 **Skill ID:** `d84c2df2-bd2e-4235-9852-696caf53a1b4`
 
 Convert an Italian taxpayer’s income and asset profile into a prioritized tax-optimization plan (JSON) — legal levers (regime forfettario, cedolare secca, previdenza, impatriati) with TUIR basis, estimated saving and deadline.
-
 
 **Full skill instructions — Build an Italy Personal Tax-Optimization Plan (JSON):**
 
@@ -515,7 +511,6 @@ Mandatory: `taxpayer`, at least one `recommendations[]`, `summary.total_estimate
 
 Convert the year's withholding ledger and F24 payments into the Modello 770 quadri (ST, SV, SX) — every period × codice tributo row balanced and reconciled to the CU certifications
 
-
 **Full skill instructions — Build the Modello 770 Withholding Return:**
 
 # Build the Modello 770 Withholding Agents' Annual Return
@@ -708,7 +703,6 @@ Modello 770
 **Skill ID:** `381ea8a8-53a6-4ee7-a8f9-2a7c0db8de96`
 
 Convert annual financial statements into the Bilancio d'esercizio XBRL instance (tassonomia XBRL Italia, itcc-ci — Stato Patrimoniale, Conto Economico, Nota Integrativa, Rendiconto Finanziario) for deposit at the Registro delle Imprese via InfoCamere (DIRE / Webtelemaco)
-
 
 **Full skill instructions — Build Bilancio d'Esercizio XBRL (Registro delle Imprese):**
 

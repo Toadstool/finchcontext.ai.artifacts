@@ -29,7 +29,6 @@ Collect the source data for the Spain Indirect Tax & E-Invoicing cycle (PDFs, CS
 
 Convert an issued invoice into a TicketBAI XML for the Basque Country anti-fraud invoicing obligation (Haciendas Forales de Bizkaia, Gipuzkoa y Araba) — Cabecera/Sujetos, Factura with DesgloseIVA, HuellaTBai encadenamiento and Software block, ready for XAdES signature and the TBAI/QR identifier
 
-
 [View skill details →](/ai-artifacts/einvoicing/skills/build-ticketbai-xml.html)
 
 > **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
@@ -43,7 +42,6 @@ Convert an issued invoice into a TicketBAI XML for the Basque Country anti-fraud
 **Skill ID:** `46b46b3e-c66b-4b5f-89e1-e795a6b9770c`
 
 Convert an issued invoice into a VERI*FACTU RegistroAlta XML for the AEAT anti-fraud invoicing system (SIF, RD 1007/2023 / Orden HAC/1177/2024) — IDFactura, Desglose with CalificacionOperacion and CuotaRepercutida, Encadenamiento hash chain, SistemaInformatico, and the SHA-256 Huella
-
 
 [View skill details →](/ai-artifacts/einvoicing/skills/build-verifactu-registro-alta-xml.html)
 
@@ -59,7 +57,6 @@ Convert an issued invoice into a VERI*FACTU RegistroAlta XML for the AEAT anti-f
 
 Convert invoice data into the Spanish Facturae 3.2.2 electronic-invoice XML used for B2G submission through the FACe general entry point (and B2B) — FileHeader/Batch totals, SellerParty/BuyerParty TaxIdentification, DIR3 AdministrativeCentres, TaxesOutputs IVA and InvoiceTotals, ready for XAdES signature
 
-
 [View skill details →](/ai-artifacts/einvoicing/skills/generate-facturae-xml.html)
 
 > **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
@@ -73,7 +70,6 @@ Convert invoice data into the Spanish Facturae 3.2.2 electronic-invoice XML used
 **Skill ID:** `2e17e516-0371-43f2-a648-6e5c179a1f68`
 
 Convert a VAT ledger into the AEAT Modelo 303 periodic VAT self-assessment box (casillas) dataset — IVA devengado by rate, intra-EU and reverse-charge boxes, deductible input VAT, resultado a ingresar/compensar/devolver, and SII reconciliation
-
 
 [View skill details →](/ai-artifacts/indirect-tax-trade/skills/build-modelo-303.html)
 
@@ -89,7 +85,6 @@ Convert a VAT ledger into the AEAT Modelo 303 periodic VAT self-assessment box (
 
 Convert intra-EU transactions into the AEAT Modelo 349 recapitulative statement XML — clave de operación keys (E/A/T/S/I), per-counterparty NIF-IVA rows, periodo and rectificaciones, and Modelo 303 reconciliation
 
-
 [View skill details →](/ai-artifacts/indirect-tax-trade/skills/build-modelo-349.html)
 
 > **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
@@ -104,7 +99,6 @@ Convert intra-EU transactions into the AEAT Modelo 349 recapitulative statement 
 
 Convert issued-invoice records into the AEAT SII SuministroLRFacturasEmitidas XML — the near-real-time issued-invoice VAT ledger sent to the Agencia Tributaria within ~4 business days, with Cabecera/Titular, PeriodoLiquidacion, IDFactura, TipoFactura, ClaveRegimenEspecialOTrascendencia and DesgloseIVA CuotaRepercutida
 
-
 [View skill details →](/ai-artifacts/indirect-tax-trade/skills/build-sii-facturas-emitidas-xml.html)
 
 > **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
@@ -118,7 +112,6 @@ Convert issued-invoice records into the AEAT SII SuministroLRFacturasEmitidas XM
 **Skill ID:** `9c6b7127-f8aa-4f8a-8c1b-24614756478e`
 
 Convert received-invoice (purchase) records into the AEAT SII SuministroLRFacturasRecibidas XML — the near-real-time purchases VAT ledger due within ~4 business days of the FechaRegContable, with PeriodoLiquidacion, supplier IDFactura, DesgloseIVA CuotaSoportada and the CuotaDeducible (which may differ under prorrata)
-
 
 [View skill details →](/ai-artifacts/indirect-tax-trade/skills/build-sii-facturas-recibidas-xml.html)
 

@@ -7,7 +7,6 @@ Complex, multi-step Legal E-Discovery — Production & Delivery process for Unit
 **Skill steps:** 7  
 **Agent ID:** `b7dfdad3-2d49-559b-8823-1107693a00ac`
 
-
 This is the complete, self-contained agent: every skill step below includes the skill's full instructions inline, so you can paste this whole document into Claude or ChatGPT, add your data, and run the process end to end.
 
 ---
@@ -31,7 +30,6 @@ Collect the source data for the United States Legal E-Discovery — Production &
 **Skill ID:** `bcd80beb-b0a7-463e-b438-bb3f6e804e24`
 
 Convert a document set, prefix requirements, and confidentiality designations into a Bates numbering plan and per-document assignment manifest — fixed-width padding, sequential no-gap/no-reuse numbering, family contiguity, confidentiality endorsement, native slip-sheets, and load-file reconciliation, with a worked example
-
 
 **Full skill instructions — Generate Bates Number Plan:**
 
@@ -132,7 +130,6 @@ DOC000050  ACME0000451  ACME0000451  ACME0000451  ACME0000451  1(native slip) CO
 **Skill ID:** `803d28ee-a903-48c7-8d6e-436e7ba3e2af`
 
 Convert Technology-Assisted Review (predictive-coding) metrics into a defensibility validation report — methodology narrative, prevalence/richness, training and cutoff, recall with confidence interval, precision, elusion testing on the null set, and a defensibility statement scoped to the ESI protocol, per Da Silva Moore / Rio Tinto and Sedona guidance, with a worked example
-
 
 **Full skill instructions — Build TAR Validation Report:**
 
@@ -244,7 +241,6 @@ Conclusion: recall target (≥80%) met; low elusion rate supports completeness. 
 
 Convert a production volume + load files into a pre-delivery QC report — Bates continuity, three-way count reconciliation, load-file field/OPT-DAT validation, redaction completeness (image + scrubbed text), native-file hash integrity, privilege-log cross-reference, and confidentiality-designation completeness, with blocking pass/fail rules and a worked example
 
-
 **Full skill instructions — Build Production QC Report:**
 
 # Build Production QC Report
@@ -355,7 +351,6 @@ VOL003 (BETA0008001–0011200) QC:
 
 Convert production-volume metadata into an FRCP 34(b)(2)(E)-compliant production transmittal letter + optional inventory — Bates range tied to responsive RFPs, form of production, custodians/date range, confidentiality designations, redaction/privilege exceptions, FRE 502(d) clawback reservation, delivery terms, and count reconciliation, with a worked example
 
-
 **Full skill instructions — Build Production Transmittal Letter:**
 
 # Build Production Transmittal Letter
@@ -463,7 +458,6 @@ Delivery: Encrypted SFTP, password under separate cover
 **Skill ID:** `eff1a3ed-5c6d-417d-90bc-4a9fef620411`
 
 Convert a processed ESI document set into an EDRM XML v1.2 interchange package — Document/Tag/File/Relationship structure, native/text/image references with hashes, family and duplicate relationships, DocID join-key integrity, and a worked example for ingestion into Relativity/Nuix/Everlaw/Reveal
-
 
 **Full skill instructions — Build EDRM XML Load File (Interchange Package):**
 
@@ -603,7 +597,6 @@ Convert a processed ESI document set into an EDRM XML v1.2 interchange package �
 
 Convert a processed document set into Concordance DAT (delimited metadata) + Opticon OPT (image cross-reference) load files — default delimiters (¶/þ/®), Bates and family fields, DocBreak page boundaries, native/text paths, date-format rules, and a worked example for review-platform import
 
-
 **Full skill instructions — Build Concordance/Relativity Load File (DAT + OPT):**
 
 # Build Concordance/Relativity Load File (DAT + OPT)
@@ -727,7 +720,6 @@ ABC000004,VOL001,\IMAGES\001\ABC000004.tif,Y,,,1
 **Skill ID:** `96c84c5e-e44a-430a-86f4-30c0ffb75f8a`
 
 Convert served document requests, responses/objections and production volumes into a request-by-request FRCP 34 response and production log — positions, objections, produced Bates ranges with recomputed counts, coverage flags and completion status, with a worked example
-
 
 **Full skill instructions — Build an RFP Response & Production Log (FRCP 34):**
 

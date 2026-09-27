@@ -29,7 +29,6 @@ Collect the source data for the India Corporate Tax & Statutory Reporting cycle 
 
 Convert annual payroll and investment-proof data into Form 16 Part B figures (JSON) — gross salary 17(1)/(2)/(3), section 10 exemptions, Chapter VI-A deductions, old vs new regime tax, and TDS reconciliation with Form 24Q
 
-
 [View skill details →](/ai-artifacts/income-corporate-tax/skills/build-form16.html)
 
 > **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
@@ -43,7 +42,6 @@ Convert annual payroll and investment-proof data into Form 16 Part B figures (JS
 **Skill ID:** `b3c2775a-c17e-4163-818d-9c6fb092652d`
 
 Convert a quarter's TDS deduction data into the quarterly TDS return (Form 24Q salaries / 26Q non-salary) prepared in the RPU and validated through the FVU to produce the uploadable .fvu file filed at Protean/TIN — TAN and deductor details, challan (CD) records with BSR code and deposit date, deductee (DD) records with PAN, section codes and TDS, Section 206AA higher rate for missing PAN, challan-to-deductee reconciliation, and a worked example
-
 
 [View skill details →](/ai-artifacts/income-corporate-tax/skills/build-tds-return-26q-24q-fvu.html)
 
@@ -59,7 +57,6 @@ Convert a quarter's TDS deduction data into the quarterly TDS return (Form 24Q s
 
 Convert books, GST and TDS data into the clause-by-clause Form 3CA/3CB-3CD JSON for the e-filing portal — clause 20(b)/21/26/31/34/44 computed and cross-checked, with flags for the CA
 
-
 [View skill details →](/ai-artifacts/reporting-audit/skills/build-form-3cd-json.html)
 
 > **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
@@ -73,7 +70,6 @@ Convert books, GST and TDS data into the clause-by-clause Form 3CA/3CB-3CD JSON 
 **Skill ID:** `8acd97b8-9e67-4bde-b119-fc3a4698f4b1`
 
 Convert annual accounts into the MCA AOC-4 XBRL instance (C&I or Ind-AS taxonomy) for the Indian Registrar of Companies — balance sheet/P&L/notes tagging, CIN context, balance-sheet reconciliation, MCA21 validation, and a worked example
-
 
 [View skill details →](/ai-artifacts/reporting-audit/skills/build-mca-aoc4-xbrl.html)
 

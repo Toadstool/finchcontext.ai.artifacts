@@ -29,7 +29,6 @@ Collect the source data for the Singapore Corporate Tax & Statutory Reporting cy
 
 Convert accounts and tax adjustments into the IRAS Form C-S return — chargeable income, partial exemption and 17% tax payable — for myTax Portal e-Filing
 
-
 [View skill details →](/ai-artifacts/income-corporate-tax/skills/build-form-c-s.html)
 
 > **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
@@ -44,7 +43,6 @@ Convert accounts and tax adjustments into the IRAS Form C-S return — chargeabl
 
 Convert sales and purchase data into the IRAS GST F5 return boxes (JSON) — standard/zero-rated/exempt supplies, taxable purchases, output and input tax, net GST, imports under schemes, and reverse charge
 
-
 [View skill details →](/ai-artifacts/income-corporate-tax/skills/build-gst-f5-return.html)
 
 > **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
@@ -58,7 +56,6 @@ Convert sales and purchase data into the IRAS GST F5 return boxes (JSON) — sta
 **Skill ID:** `839a6b37-62ed-41d2-a467-fc13009a9b5f`
 
 Convert financial statements into the ACRA Simplified/Full XBRL format (BizFinx/Seamless Filing) for ACRA — minimum required elements, UEN context, balance-sheet reconciliation, validation, and a worked example
-
 
 [View skill details →](/ai-artifacts/reporting-audit/skills/build-acra-xbrl.html)
 

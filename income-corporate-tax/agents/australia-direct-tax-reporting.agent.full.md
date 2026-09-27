@@ -7,7 +7,6 @@ Complex, multi-step Corporate Tax & Statutory Reporting process for Australia: t
 **Skill steps:** 3  
 **Agent ID:** `750a8a66-b30e-5115-8db1-f65b5c21b9a8`
 
-
 This is the complete, self-contained agent: every skill step below includes the skill's full instructions inline, so you can paste this whole document into Claude or ChatGPT, add your data, and run the process end to end.
 
 ---
@@ -31,7 +30,6 @@ Collect the source data for the Australia Corporate Tax & Statutory Reporting cy
 **Skill ID:** `24a85680-7552-410b-baed-8a131636e846`
 
 Convert accounting data into the Business Activity Statement lodged with the ATO via SBR — GST (G1/1A/1B), PAYG withholding (W1/W2) and PAYG instalments (T7) labels and the net amount payable or refundable
-
 
 **Full skill instructions — Build Business Activity Statement (BAS):**
 
@@ -166,7 +164,6 @@ The SBR channel transports these label values as the BAS message; the labels (G1
 **Skill ID:** `c1637a53-20ea-4ea1-bc34-4737350104ff`
 
 Convert benefit registers into the ATO FBT return — statutory valuations, Type 1/Type 2 gross-up, tax payable, and per-employee RFBA amounts for Single Touch Payroll
-
 
 **Full skill instructions — Build the FBT Return (Fringe Benefits Tax):**
 
@@ -356,7 +353,6 @@ FBT return
 **Skill ID:** `b1bff7c0-48a2-46af-a122-ee718c607cbd`
 
 Convert contractor payment data into the Taxable Payments Annual Report lodged with the ATO — one payee record per contractor with ABN, gross amount paid (incl. GST), GST component and any no-ABN tax withheld — for TPRS-covered industries by 28 August
-
 
 **Full skill instructions — Build a Taxable Payments Annual Report (TPAR):**
 

@@ -29,7 +29,6 @@ Collect the source data for the United Kingdom Healthcare Data Exchange cycle (P
 
 Convert premium ledgers into the HMRC Insurance Premium Tax return (IPT100) — standard (12%) and higher (20%) rate splits, exempt premiums, cash vs special accounting scheme, adjustments, net IPT payable, and a worked example
 
-
 [View skill details →](/ai-artifacts/industry-solutions/skills/build-ipt-return.html)
 
 > **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
@@ -44,7 +43,6 @@ Convert premium ledgers into the HMRC Insurance Premium Tax return (IPT100) — 
 
 Assemble a prescriber's medication order into an Electronic Prescription Service (EPS) message for submission to the NHS Spine — dm+d medicine coding, prescriber/patient/dispenser routing, HL7 V3 / FHIR R4 resources under SCCI0052, with a worked example.
 
-
 [View skill details →](/ai-artifacts/industry-solutions/skills/build-nhs-eps-prescription-message.html)
 
 > **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
@@ -58,7 +56,6 @@ Assemble a prescriber's medication order into an Electronic Prescription Service
 **Skill ID:** `0a1b8368-306d-47e0-aa1f-5925039fa09f`
 
 Convert a UK insurer's balance sheet, own funds and capital figures into a Solvency UK / National Specific Template XBRL return (Bank of England taxonomy) for BEEDS/RegData — retained QRTs plus NS.xx templates, SCR/MCR reconciliation, and a worked example
-
 
 [View skill details →](/ai-artifacts/industry-solutions/skills/build-solvency-uk-qrt-xbrl.html)
 

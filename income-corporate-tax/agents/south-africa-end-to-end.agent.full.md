@@ -7,7 +7,6 @@ Complex, multi-step End-to-End Compliance process for South Africa: the whole-of
 **Skill steps:** 6  
 **Agent ID:** `98fdcc9c-caa7-5632-84b3-e9102597c6e1`
 
-
 This is the complete, self-contained agent: every skill step below includes the skill's full instructions inline, so you can paste this whole document into Claude or ChatGPT, add your data, and run the process end to end.
 
 ---
@@ -31,7 +30,6 @@ Collect the source data for the South Africa End-to-End Compliance cycle (PDFs, 
 **Skill ID:** `94abdcdd-4815-463e-8b47-be6539b7caca`
 
 Convert company financial statements into the ITR14 corporate income tax return on SARS eFiling — company particulars, the tax computation reconciling accounting profit to taxable income (capital allowances, the 80% assessed-loss limitation) and normal tax
-
 
 **Full skill instructions — Build an ITR14 Company Income Tax Return (SARS eFiling):**
 
@@ -134,7 +132,6 @@ Balance payable:                           9,900
 
 Convert import/export shipment data into the SARS Customs Clearance Declaration (SAD500 and continuation sheets) submitted via SARS EDI — Customs Procedure Code, tariff (HS) classification, customs value, duties and import VAT (15% on the ATV)
 
-
 **Full skill instructions — Build a SARS Customs Declaration (SAD500 / CCD):**
 
 # Build a SARS Customs Declaration (SAD500 / CCD)
@@ -229,7 +226,6 @@ Line 1: HS 8471.30  Portable computers  Origin: CN
 **Skill ID:** `64d097f9-c53d-465f-9551-63b6df941c07`
 
 Convert sales and purchase data into the VAT201 return submitted via SARS eFiling — output tax, input tax, the standard/zero-rated/exempt fields at VAT 15% and the diesel refund where applicable
-
 
 **Full skill instructions — Build the VAT201 Return (SARS eFiling):**
 
@@ -371,7 +367,6 @@ Payment uses the VAT Payment Reference Number (PRN) shown on the eFiling assessm
 
 Convert payroll into the monthly EMP201 declaration via SARS eFiling — PAYE, UIF (1%+1%) and SDL (1%) with the payment reference number (PRN)
 
-
 **Full skill instructions — Build the Monthly EMP201 Declaration (PAYE / UIF / SDL):**
 
 # Build the Monthly EMP201 Declaration (PAYE / UIF / SDL)
@@ -492,7 +487,6 @@ Due: on or before 7 June 2026
 **Skill ID:** `215743ca-c298-4e6b-b9b4-7ab79e5f155e`
 
 Convert annual/interim payroll into the EMP501 reconciliation with IRP5 / IT3(a) tax certificates generated or imported via e@syFile Employer — the structured import plus certificate source codes (e.g. 3601, 4102)
-
 
 **Full skill instructions — Build the EMP501 Reconciliation with IRP5 / IT3(a) Certificates:**
 
@@ -629,7 +623,6 @@ PeriodsWorked     |12
 **Skill ID:** `d26af674-587f-4589-bf91-e763c86d5dab`
 
 Convert a suspicious-activity case into a South African FIC goAML STR/SAR XML — reporting entity (rentity_id), reporting person, transactions with t_from/t_to parties and accounts, ZAR amounts, indicators, narrative, and a worked example
-
 
 **Full skill instructions — Build a FIC Suspicious Transaction Report (goAML XML):**
 

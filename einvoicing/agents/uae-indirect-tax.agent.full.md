@@ -7,7 +7,6 @@ Complex, multi-step Indirect Tax & E-Invoicing process for United Arab Emirates:
 **Skill steps:** 3  
 **Agent ID:** `ff3ca4b3-0ece-5249-907d-d714b1279697`
 
-
 This is the complete, self-contained agent: every skill step below includes the skill's full instructions inline, so you can paste this whole document into Claude or ChatGPT, add your data, and run the process end to end.
 
 ---
@@ -31,7 +30,6 @@ Collect the source data for the United Arab Emirates Indirect Tax & E-Invoicing 
 **Skill ID:** `9cc22413-6775-4cbe-b0f8-5ca039c84efa`
 
 وجّه فاتورة PINT AE عبر مزوّد خدمة معتمد (ASP) ضمن نموذج الزوايا الخمس للرقابة المستمرة على المعاملات (CTC) في الإمارات — تصل الوثيقة إلى مزوّد المشتري وإلى الهيئة الاتحادية للضرائب (FTA) بوصفها الزاوية الخامسة، وفق برنامج الفوترة الإلكترونية والقرارين الوزاريين رقم 243 و244 لسنة 2025 (مرحلة تجريبية في يوليو 2026 ومراحل إلزامية من يناير 2027)، مع معرّفات Peppol والمبالغ بالدرهم والتسوية مع إشعار FTA
-
 
 **Full skill instructions — توجيه فاتورة PINT AE عبر نموذج الزوايا الخمس (مزوّد خدمة معتمد):**
 
@@ -125,7 +123,6 @@ The supplier's accredited ASP transmits the PINT AE document to the buyer's ASP 
 **Skill ID:** `25aedaee-2bb4-4cb6-b7b1-a49cb18df0b8`
 
 حوّل بيانات الفاتورة العادية إلى ملف XML لفاتورة PINT AE (Peppol، UBL 2.1) وفق نموذج الزوايا الخمس (DCTCE) في الإمارات — معرّف التخصيص، ومعالجة رقم التسجيل الضريبي (TRN)، ورموز فئات ضريبة القيمة المضافة، وقواعد الحساب، ومثال متكامل جاهز للتحقّق عبر Schematron والتوجيه إلى الهيئة الاتحادية للضرائب (FTA) عبر مزوّد خدمة معتمد
-
 
 **Full skill instructions — إنشاء ملف XML لفاتورة PINT AE (نموذج الزوايا الخمس):**
 
@@ -288,7 +285,6 @@ Invoice
 **Skill ID:** `2b5e8c17-9a40-4d3f-86b2-1c7e0f4a9d68`
 
 حوّل بيانات ضريبة القيمة المضافة على المبيعات والمشتريات إلى إقرار VAT 201 عبر بوابة الهيئة الاتحادية للضرائب (إمارات تاكس) — التوريدات الخاضعة للنسبة الأساسية 5% موزّعة حسب الإمارة، والتوريدات صفرية النسبة والمعفاة، والاحتساب العكسي والواردات (المعبّأة تلقائياً من الجمارك)، وضريبة المدخلات القابلة للاسترداد مع التوزيع النسبي، وصافي الضريبة المستحقة أو القابلة للاسترداد، مع مثال
-
 
 **Full skill instructions — تقديم إقرار ضريبة القيمة المضافة (VAT 201) عبر إمارات تاكس:**
 

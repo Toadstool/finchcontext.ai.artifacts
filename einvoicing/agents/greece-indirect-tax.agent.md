@@ -29,7 +29,6 @@ Collect the source data for the Greece Indirect Tax & E-Invoicing cycle (PDFs, C
 
 Convert received purchase invoices into the AADE ExpensesClassificationsDoc XML — E3 and VAT-deduction codes per line, keyed by MARK, reconciled to the F2 input-VAT boxes
 
-
 [View skill details →](/ai-artifacts/einvoicing/skills/build-mydata-expenses-classification.html)
 
 > **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
@@ -44,7 +43,6 @@ Convert received purchase invoices into the AADE ExpensesClassificationsDoc XML 
 
 Convert invoice data into an AADE myDATA InvoicesDoc XML — invoice type codes, issuer/counterpart VAT (afm), invoice lines with vatCategory, income classification (E3) categories, summary totals, and MARK/UID handling
 
-
 [View skill details →](/ai-artifacts/einvoicing/skills/build-mydata-invoice.html)
 
 > **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
@@ -58,7 +56,6 @@ Convert invoice data into an AADE myDATA InvoicesDoc XML — invoice type codes,
 **Skill ID:** `13cd9fcc-45c7-4744-b61d-8f4c1c5eafd6`
 
 Convert sales/purchase ledgers into the AADE F2 periodic VAT return — per-rate outputs, deductible input VAT, intra-EU boxes, and the settlement, reconciled to the myDATA ledger
-
 
 [View skill details →](/ai-artifacts/indirect-tax-trade/skills/build-vat-return-f2.html)
 

@@ -7,7 +7,6 @@ Complex, multi-step Payroll & Workforce Compliance process for United States: th
 **Skill steps:** 12  
 **Agent ID:** `0135fb4b-6d41-5485-b385-04913962109a`
 
-
 This is the complete, self-contained agent: every skill step below includes the skill's full instructions inline, so you can paste this whole document into Claude or ChatGPT, add your data, and run the process end to end.
 
 ---
@@ -31,7 +30,6 @@ Collect the source data for the United States Payroll & Workforce Compliance cyc
 **Skill ID:** `b034364d-1480-4ff1-8a5a-deaf87046256`
 
 Convert employee-benefit-plan data into a Form 5500 / 5500-SF EFAST2 filing — plan and sponsor identity, participant counts and the financial schedules — for EFAST2 submission
-
 
 **Full skill instructions — Build Form 5500 / 5500-SF E-File (EFAST2 XML):**
 
@@ -192,7 +190,6 @@ Form 5500 / 5500-SF
 **Skill ID:** `3dd7e015-e3b3-46b6-9313-25bde95eded0`
 
 Convert a retirement-plan census into the Form 8955-SSA dataset — code A additions, code D deletions for paid-out participants and recomputed vested benefits — filed with the 5500
-
 
 **Full skill instructions — Build Form 8955-SSA (Separated Participants):**
 
@@ -366,7 +363,6 @@ Form 8955-SSA
 
 Convert annual FUTA wage data into a Form 940 (Employer's Annual Federal Unemployment Tax Return) 94x MeF XML — $7,000 wage base, 6.0% rate with 5.4% credit (net 0.6%), Schedule A multi-state and credit-reduction states, deposit threshold, deadlines, and a worked example
 
-
 **Full skill instructions — Build IRS Form 940 E-File (94x MeF XML):**
 
 # Build IRS Form 940 E-File (94x MeF XML)
@@ -478,7 +474,6 @@ Because Line 12 ($210) ≤ $500, no quarterly Line 16 breakdown is required and 
 **Skill ID:** `092cd98d-20fe-49ff-9385-6962990075d6`
 
 Convert a quarter's payroll figures into a Form 941 (Employer's Quarterly Federal Tax Return) 94x MeF XML — line mapping, Social Security 12.4% / Medicare 2.9% / Additional Medicare 0.9%, deposit reconciliation, Schedule B vs Line 16, signature options, deadlines, and a worked example
-
 
 **Full skill instructions — Build IRS Form 941 E-File (94x MeF XML):**
 
@@ -601,7 +596,6 @@ The figures are then emitted as the Form 941 element set inside the 94x MeF retu
 
 Convert annual payroll or nonpayroll-withholding figures into a Form 943 (agricultural), 944 (small-employer annual), or 945 (nonpayroll/backup withholding) 94x MeF XML — form selection, SS/Medicare for 943/944, income-tax + backup withholding for 945, deposit reconciliation, 943-A/945-A liability schedules, deadlines, and a worked 945 example
 
-
 **Full skill instructions — Build IRS Form 943/944/945 E-File (94x MeF XML):**
 
 # Build IRS Form 943/944/945 E-File (94x MeF XML)
@@ -711,7 +705,6 @@ The figures are emitted as the IRS945 (or IRS943 / IRS944) element set inside th
 **Skill ID:** `0c025b6a-21a1-4695-b80f-5e1c0974c0c0`
 
 Convert an HR census into the EEOC EEO-1 Component 1 upload — establishment x job category x sex x race/ethnicity counts from the Q4 snapshot, with recomputed control totals
-
 
 **Full skill instructions — Build the EEO-1 Component 1 Data File:**
 
@@ -877,7 +870,6 @@ EEO-1 Component 1 upload
 
 Convert OSHA recordkeeping logs into the Injury Tracking Application submission — 300A counts recomputed from the Form 300 log, PII-stripped case detail where in scope — due March 2
 
-
 **Full skill instructions — Build the OSHA ITA Injury Submission (300A/300/301):**
 
 # Build the OSHA ITA Injury & Illness Submission (300A/300/301)
@@ -1042,7 +1034,6 @@ ITA submission (per establishment)
 
 Convert quarterly per-employee payroll into a state unemployment-insurance wage-detail file in the ICESA fixed-width layout — A/B/E/S/T/F record sequence, state account number, taxable-wage-base capping and excess wages, cents formatting, reconciliation, and a worked example (state-specific — confirm the target state's spec)
 
-
 **Full skill instructions — Build State SUI/SUTA Wage File (ICESA Fixed-Width):**
 
 # Build State SUI/SUTA Wage File (ICESA Fixed-Width)
@@ -1084,6 +1075,7 @@ Each `E` opens an employer block; its `T` closes it with control totals; `F` end
 ## Key fields by record
 
 ### A — Transmitter
+
 | Field | Notes |
 |---|---|
 | Record identifier `A` | position 1 |
@@ -1091,6 +1083,7 @@ Each `E` opens an employer block; its `T` closes it with control totals; `F` end
 | Media/transmitter contact | name, phone, email |
 
 ### E — Employer
+
 | Field | Notes |
 |---|---|
 | Record identifier `E` | |
@@ -1101,6 +1094,7 @@ Each `E` opens an employer block; its `T` closes it with control totals; `F` end
 | Employer name, address | |
 
 ### S — Employee Wage (the core)
+
 | Field | Notes |
 |---|---|
 | Record identifier `S` | |
@@ -1112,6 +1106,7 @@ Each `E` opens an employer block; its `T` closes it with control totals; `F` end
 | Number of weeks worked / other state fields | **state-specific** (some require hours, weeks, officer/seasonal codes) |
 
 ### T — Total (per employer)
+
 | Field | Notes |
 |---|---|
 | Record identifier `T` | |
@@ -1175,7 +1170,6 @@ F  CountE=1 CountS=2 TotalGross=2100000
 **Skill ID:** `a3e9b7c1-2d4f-4e6a-8b1c-9f0d3a5e7c28`
 
 Convert annual payroll data into the EFW2 512-byte fixed-width file for SSA Business Services Online — record sequence (RA/RE/RW/RO/RS/RT/RU/RF), key W-2 box mapping, cents-formatting and reconciliation rules, deadlines, and a worked example
-
 
 **Full skill instructions — Build SSA W-2 EFW2 File (Publication 42-007):**
 
@@ -1322,7 +1316,6 @@ RF  NumberOfRW=1
 **Skill ID:** `59a1ef65-fc54-4602-8cc2-891d6eacfb37`
 
 Convert original and corrected W-2 figures into the SSA EFW2C fixed-width file — previously-reported/correct pairs, recomputed RCT totals and the 941-X follow-on flags
-
 
 **Full skill instructions — Build SSA W-2c Correction File (EFW2C):**
 
@@ -1489,7 +1482,6 @@ RCF  Final Record                (once, last)
 
 Convert a weekly register into the WH-347 certified payroll dataset — classifications checked against the wage determination, recomputed overtime and net, and the Statement of Compliance
 
-
 **Full skill instructions — Build a Certified Payroll Report (WH-347):**
 
 # Build a Certified Payroll Report (WH-347)
@@ -1646,7 +1638,6 @@ WH-347 weekly report
 **Skill ID:** `7acf13f5-a6a9-4683-9078-00096a722197`
 
 Convert a newly hired or rehired employee's W-4 dataset into a state new-hire report (CSV or fixed-width) submitted to the state workforce/new-hire reporting agency and forwarded to the National Directory of New Hires, satisfying the federal mandate to report within ~20 days of hire, with a worked example.
-
 
 **Full skill instructions — File New-Hire Report:**
 

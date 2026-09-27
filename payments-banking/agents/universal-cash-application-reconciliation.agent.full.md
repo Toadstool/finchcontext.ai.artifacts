@@ -7,7 +7,6 @@ Complex, multi-step Cash Application & Bank Reconciliation process for Universal
 **Skill steps:** 7  
 **Agent ID:** `d45bd7ab-190a-51f6-a149-5abd8c106a2b`
 
-
 This is the complete, self-contained agent: every skill step below includes the skill's full instructions inline, so you can paste this whole document into Claude or ChatGPT, add your data, and run the process end to end.
 
 ---
@@ -31,7 +30,6 @@ Collect the source data for the Universal Cash Application & Bank Reconciliation
 **Skill ID:** `564cfd4b-9d74-494f-9d2a-53a8cdff961e`
 
 Parse an ISO 20022 camt.053 end-of-day statement into postable cash-application data — statement/entry/transaction-details hierarchy, bank-transaction-code domain/family/subfamily, references, balance types (OPBD/CLBD), and a worked example
-
 
 **Full skill instructions — Parse a camt.053 Bank Statement into Reconciliation Data:**
 
@@ -256,7 +254,6 @@ Reconciliation check: 10000.00 + 1500.00 = 11500.00 = closing → `balances: tru
 
 Parse a SWIFT MT940 customer statement into structured reconciliation data — :20:/:25:/:28C:/:60F:/:61:/:86: tags, transaction-type codes, balance continuity checks, and a worked example
 
-
 **Full skill instructions — Parse an MT940 Statement into Reconciliation Data:**
 
 # Parse an MT940 Statement into Reconciliation Data
@@ -424,7 +421,6 @@ Normalization notes: `10000,00` → `10000.00`; value date `260611` → `2026-06
 
 Convert an ISO 20022 camt.054 into structured notification data — each debit/credit entry with amounts, dates, references and remittance — to break a batch booking into its transactions
 
-
 **Full skill instructions — Parse a camt.054 Debit/Credit Notification:**
 
 # Parse a camt.054 Debit/Credit Notification
@@ -582,7 +578,6 @@ BkToCstmrDbtCdtNtfctn
 **Skill ID:** `aaa5dc11-ae88-4c0f-a29b-312c6e43ad06`
 
 Convert a remittance advice in any shape — X12 820, EDIFACT REMADV, ISO 20022 RmtInf, PDF, spreadsheet or email prose — into normalized invoice-level allocations with coded deductions and an exact sum check against the payment
-
 
 **Full skill instructions — Parse a Remittance Advice into Invoice Allocations:**
 
@@ -829,7 +824,6 @@ Transformations shown explicitly: `EUR 228,730.00` → `228730.00`; `INV-4390` �
 **Skill ID:** `f96e0386-0ca1-4d89-a92a-cd24cd117e63`
 
 Match bank statement receipts to open AR invoices through a deterministic rule ladder — remittance-driven, subset and tolerance matching, coded residuals, on-account overpayments — and emit postable clearing lines plus an unapplied register
-
 
 **Full skill instructions — Build a Cash Application File from Bank Entries:**
 
@@ -1094,7 +1088,6 @@ Transformations shown explicitly: E3 `6 100.00 + 3 900.00 = 10 000.00` against a
 
 Reconcile the GL cash ledger to the bank statement — matched items, outstanding payments, deposits in transit, unrecorded bank items with proposed journals, aged reconciling items — and prove the two adjusted balances agree, with no plug line
 
-
 **Full skill instructions — Build a Book-to-Bank Reconciliation Statement:**
 
 # Build a Book-to-Bank Reconciliation Statement
@@ -1354,7 +1347,6 @@ Transformations shown explicitly: adjusted bank `456 542.95 + 9 985.00 − 105 7
 **Skill ID:** `d02861a0-f816-4bc7-807e-4dfb982a898b`
 
 Convert a camt.086 or account-analysis billing statement plus the contracted rate card into a per-service fee dataset — recomputed charges, price, duplicate and waiver variances, earnings-credit shortfall and a claim schedule with evidence
-
 
 **Full skill instructions — Build a Bank Fee Analysis from a Billing Statement:**
 

@@ -7,7 +7,6 @@ Complex, multi-step Corporate Tax & Statutory Reporting process for Poland: the 
 **Skill steps:** 5  
 **Agent ID:** `d7f04b60-dcc3-5798-a2c0-12d6d5a515a1`
 
-
 This is the complete, self-contained agent: every skill step below includes the skill's full instructions inline, so you can paste this whole document into Claude or ChatGPT, add your data, and run the process end to end.
 
 ---
@@ -31,7 +30,6 @@ Collect the source data for the Poland Corporate Tax & Statutory Reporting cycle
 **Skill ID:** `c4b7087d-b96b-4de3-be63-685a2f93c318`
 
 Przekształć wypłaty na rzecz zagranicznych osób prawnych (odsetki, należności licencyjne, dywidendy, usługi niematerialne) oraz pobrany podatek u źródła w roczną informację IFT-2R w formacie XML składaną przez płatnika do KAS przez e-Deklaracje — jedna informacja na odbiorcę, państwo rezydencji i zagraniczny identyfikator, stawka ustawowa lub umowna i zwolnienia (certyfikat rezydencji), zaokrąglenie do pełnych złotych i uzgodnienie z CIT-10Z; wariant IFT-2R(12) od 2026
-
 
 **Full skill instructions — Budowa pliku XML IFT-2R (podatek u źródła od zagranicznych osób prawnych):**
 
@@ -120,7 +118,6 @@ Emitted as IFT-2R XML, submitted to KAS via e-Deklaracje, and a copy delivered t
 
 Przekształć roczne dane płacowo-zaliczkowe w informacje płatnika w formacie XML — PIT-11 (przychody i zaliczki per podatnik), PIT-4R (roczne zestawienie zaliczek wg skali), PIT-8AR (zryczałtowany podatek) i IFT-1R (przychody nierezydentów) — składane do KAS przez e-Deklaracje; jedna PIT-11 na podatnika z podziałem na źródła i koszty, uzgodnienie PIT-11 z PIT-4R, zaokrąglenie do pełnych złotych oraz terminy (31 stycznia / koniec lutego)
 
-
 **Full skill instructions — Budowa rocznych informacji płatnika PIT (PIT-11 / PIT-4R / PIT-8AR / IFT-1R XML):**
 
 # Build Polish Payer Annual PIT Returns (PIT-11 / PIT-4R / PIT-8AR / IFT-1R XML)
@@ -206,7 +203,6 @@ Emitted as XML and submitted to KAS via e-Deklaracje; PIT-11 advances reconcile 
 
 Przekształć miesięczne dane operacyjne — przychody/obrót, produkcję sprzedaną, zatrudnienie i wynagrodzenia, nowe zamówienia, inwestycje i wybrane ceny — w sprawozdanie DG-1 (meldunek o działalności gospodarczej) składane elektronicznie przez Portal Sprawozdawczy GUS; działalność klasyfikowana wg PKD 2025, kwoty w tysiącach złotych, routing działów zależny od PKD, jawne zera dla pozycji zerowych oraz spójność międzymiesięczna i z rocznymi sprawozdaniami (SP, F-01)
 
-
 **Full skill instructions — Budowa miesięcznego sprawozdania GUS DG-1:**
 
 # Build the Polish Monthly Business Activity Report (GUS DG-1)
@@ -287,7 +283,6 @@ Submitted electronically via the GUS Portal Sprawozdawczy; figures reconcile acr
 
 Przekształć roczne dane o pracy — pracujących i przeciętne zatrudnienie, czas pracy, wynagrodzenia brutto wg składników oraz osoby wg kategorii — w sprawozdanie Z-06 (o pracujących, wynagrodzeniach i czasie pracy) składane elektronicznie przez Portal Sprawozdawczy GUS; rozróżnienie pracujących i przeciętnego zatrudnienia (przeliczenie na etaty), przeciętne zatrudnienie liczone metodą GUS, składniki wynagrodzeń, godziny przepracowane i nieprzepracowane, kwoty w tysiącach złotych oraz uzgodnienie z DG-1 i listą płac
 
-
 **Full skill instructions — Budowa rocznego sprawozdania GUS Z-06 (zatrudnienie i wynagrodzenia):**
 
 # Build the Polish Annual Labour Report (GUS Z-06)
@@ -367,7 +362,6 @@ Submitted electronically via the GUS Portal Sprawozdawczy; employment and wages 
 **Skill ID:** `f7e3d6a1-44b9-4f0e-8c2a-9b1d5e0c3a72`
 
 Przekształć roczne dane księgowe w ustrukturyzowane e-Sprawozdanie Finansowe w formacie XML zgodne ze strukturami logicznymi Ministerstwa Finansów — dobór wariantu wg typu jednostki (inna/mała/mikro), Wprowadzenie, Bilans (Aktywa = Pasywa), Rachunek zysków i strat, Zestawienie zmian w kapitale, Rachunek przepływów, Dodatkowe informacje, dane porównawcze, podpis elektroniczny i wysyłka do KRS (RDF) lub Szefa KAS, z przykładem
-
 
 **Full skill instructions — Budowa ustrukturyzowanego sprawozdania finansowego (e-Sprawozdanie Finansowe / JPK_SF):**
 

@@ -7,7 +7,6 @@ Complex, multi-step Payroll & Workforce Compliance process for Germany: the pay-
 **Skill steps:** 4  
 **Agent ID:** `900a1ea4-1958-5ffb-9c80-0e2814425a95`
 
-
 This is the complete, self-contained agent: every skill step below includes the skill's full instructions inline, so you can paste this whole document into Claude or ChatGPT, add your data, and run the process end to end.
 
 ---
@@ -31,7 +30,6 @@ Collect the source data for the Germany Payroll & Workforce Compliance cycle (PD
 **Skill ID:** `7604320d-9eae-4b5d-9cdf-08c595c7d621`
 
 Wandeln Sie die monatlichen Entgeltsummen in einen Beitragsnachweis (Datensatz DSBD) für die Krankenkasse als Einzugsstelle um — Beitragsgruppenschlüssel (KV/RV/AV/PV), Beiträge je Beitragsgruppe bis zur Beitragsbemessungsgrenze, PV-Zuschlag für Kinderlose, Umlagen U1/U2 und Insolvenzgeldumlage, Fälligkeit am drittletzten Bankarbeitstag sowie Ist-/Schätzbeitrag — mit Abgleich zu den DEÜV-Meldungen (Satzversion BW02 v13 ab 1.1.2026)
-
 
 **Full skill instructions — Beitragsnachweis-Datensatz (DSBD) an die Einzugsstelle erstellen:**
 
@@ -122,7 +120,6 @@ Transmitted as a DSBD dataset to the Einzugsstelle.
 **Skill ID:** `d0706826-d491-4343-b9d5-57659c1fa67c`
 
 Erstellen Sie aus Stamm- und Entgeltdaten die DEÜV-Sozialversicherungsmeldung (SV-Meldung) als Datensatz DSME/DBME für die GKV-Datenstelle (SV-Meldeportal) — Meldegrund (An-/Abmeldung, Jahresmeldung), Beitragsgruppen-, Personengruppen- und Tätigkeitsschlüssel, beitragspflichtiges Entgelt bis zur Beitragsbemessungsgrenze, Wegfall des KENNZRK ab 1.1.2025, verschlüsselte Übermittlung und ein Beispiel
-
 
 **Full skill instructions — DEÜV-SV-Meldung (Datensatz DSME/DBME) erstellen:**
 
@@ -229,7 +226,6 @@ Wrapped in the transmission envelope (DSKO/VOSZ … NCSZ), encrypted, and sent t
 
 Erstellen Sie aus Arbeitnehmer-Identifikationsmerkmalen die ELStAM An-/Abmeldung (elektronische Lohnsteuerabzugsmerkmale) als ELSTER-XML über ERiC für die ELStAM-Datenbank der Finanzverwaltung — Steuer-Identifikationsnummer und Geburtsdatum, Haupt-/Nebenarbeitgeber, Referenzdatum, Anmeldung bei Eintritt und Abmeldung bei Austritt, Abruf der monatlichen Änderungslisten, mit Beispiel
 
-
 **Full skill instructions — ELStAM An-/Abmeldung als ELSTER-XML erstellen:**
 
 # Build German ELStAM Employer Registration (An-/Abmeldung — ELSTER XML)
@@ -319,7 +315,6 @@ Transmitted as the ELStAM An-/Abmeldung via ELSTER/ERiC; retrieved features feed
 **Skill ID:** `059b6b7e-5990-485e-beb3-d17b43684544`
 
 Konvertieren Sie die im Zeitraum einbehaltene Lohnsteuer in die Lohnsteuer-Anmeldung — die Steueranmeldung des Arbeitgebers — als ELSTER-XML, das über ERiC an das Finanzamt übermittelt wird — Steuernummer, Anmeldungszeitraum (Monat/Quartal), Lohnsteuer, Solidaritätszuschlag, Kirchensteuer und pauschale Lohnsteuer, Summenbildung und ein durchgearbeitetes Beispiel
-
 
 **Full skill instructions — Lohnsteuer-Anmeldung erzeugen (ELSTER XML):**
 

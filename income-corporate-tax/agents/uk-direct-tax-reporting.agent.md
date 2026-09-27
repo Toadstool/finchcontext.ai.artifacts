@@ -29,7 +29,6 @@ Collect the source data for the United Kingdom Corporate Tax & Statutory Reporti
 
 Convert subcontractor payment and deduction records into the HMRC Construction Industry Scheme CIS300 monthly return GovTalk XML — IRmark/EmpRefs envelope, per-subcontractor gross payment, materials and deduction at 20%/30%/0% (verified/unverified/gross), verification numbers, monthly declarations, mandatory nil returns from 6 April 2026, and a worked example due by the 19th
 
-
 [View skill details →](/ai-artifacts/income-corporate-tax/skills/build-cis300-return-xml.html)
 
 > **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
@@ -43,7 +42,6 @@ Convert subcontractor payment and deduction records into the HMRC Construction I
 **Skill ID:** `7e2c5a90-4b16-4f8d-93a7-6c0e1d8b5f23`
 
 Convert statutory accounts and tax computations into the HMRC Company Tax Return package — the CT600 form plus iXBRL accounts (FRC taxonomy) and iXBRL computations (CT computational taxonomy) — covering PCTCT from accounting profit, capital allowances and losses, the main/small-profits rate and marginal relief across financial-year boundaries, R&D and supplementary pages, CT600↔computations↔accounts reconciliation, and a worked example
-
 
 [View skill details →](/ai-artifacts/income-corporate-tax/skills/generate-ct600-and-ixbrl-accounts.html)
 
@@ -59,7 +57,6 @@ Convert statutory accounts and tax computations into the HMRC Company Tax Return
 
 Assemble a trust's particulars — trustees, settlor, beneficiaries and assets — into a Trust Registration Service (TRS) registration / update submission for HMRC's online service under the 5MLD beneficial-ownership rules — lead trustee declaration, NINO/UTR/CRN identifiers, taxable/non-taxable deadlines (5 Oct / 31 Jan or 90 days), with a worked example.
 
-
 [View skill details →](/ai-artifacts/income-corporate-tax/skills/register-trust-trs.html)
 
 > **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
@@ -74,7 +71,6 @@ Assemble a trust's particulars — trustees, settlor, beneficiaries and assets �
 
 Convert a company's registered details into the confirmation statement (CS01) — the annual check that the Companies House record is up to date (registered office, officers, shareholders, SIC codes, statement of capital, and People with Significant Control) — for online/structured submission, with a worked example
 
-
 [View skill details →](/ai-artifacts/reporting-audit/skills/file-companies-house-confirmation-statement.html)
 
 > **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
@@ -88,7 +84,6 @@ Convert a company's registered details into the confirmation statement (CS01) �
 **Skill ID:** `eddb9483-f0ba-414c-b79b-fb29e1552efb`
 
 Assemble a company's statutory accounts into iXBRL for online filing to Companies House — tagged against the FRC taxonomy (FRS 105/102/full), CRN entity context, GBP facts, full vs filleted small/micro accounts, comparatives, reconciliation to signed accounts (and the CT600 package), filed by the deadline, with a worked example.
-
 
 [View skill details →](/ai-artifacts/reporting-audit/skills/file-companies-house-ixbrl-accounts.html)
 

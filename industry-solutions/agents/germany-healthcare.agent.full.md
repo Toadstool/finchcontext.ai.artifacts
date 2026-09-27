@@ -7,7 +7,6 @@ Complex, multi-step Healthcare Data Exchange process for Germany: healthcare tra
 **Skill steps:** 3  
 **Agent ID:** `65b3d792-2546-556f-a763-c7767cc07617`
 
-
 This is the complete, self-contained agent: every skill step below includes the skill's full instructions inline, so you can paste this whole document into Claude or ChatGPT, add your data, and run the process end to end.
 
 ---
@@ -31,7 +30,6 @@ Collect the source data for the Germany Healthcare Data Exchange cycle (PDFs, CS
 **Skill ID:** `81011797-16fd-4475-8381-6d2119639299`
 
 Erstellen Sie aus einem Fehlzeit-Ereignis den eAU-Arbeitgeberabruf — eine strukturierte Abrufanfrage, die der Arbeitgeber über das Entgeltabrechnungs-/DEÜV-Verfahren via KIM/TI an die Krankenkasse sendet, um den Datensatz der elektronischen Arbeitsunfähigkeitsbescheinigung (eAU) abzurufen — Versichertennummer, Betriebsnummer, Beginn/Ende der Arbeitsunfähigkeit, Erstbescheinigung/Folgebescheinigung, Abruf pro Fehlzeit, mit Beispiel
-
 
 **Full skill instructions — eAU-Arbeitgeberabruf erstellen:**
 
@@ -122,7 +120,6 @@ Sent as the eAU Arbeitgeberabruf over KIM/TI to the Krankenkasse; returned dates
 **Skill ID:** `aa01ac82-4b03-4ed6-a0bc-6e59117aad0d`
 
 Wandeln Sie eine Verordnung in ein HL7-FHIR-Bundle nach den gematik/KBV-eRezept-Profilen um, das über die Telematikinfrastruktur (TI) an den E-Rezept-Fachdienst übermittelt wird — Composition, MedicationRequest, Medication (PZN), Patient (KVNR), Practitioner (LANR), Organization (BSNR) und Coverage (IK), Aut-idem-Kennzeichen, qualifizierte elektronische Signatur (QES), Workflow 160 (GKV), mit Beispiel
-
 
 **Full skill instructions — eRezept-FHIR-Bundle (gematik-Profile) erzeugen:**
 
@@ -215,7 +212,6 @@ Signed FHIR Bundle posted to the E-Rezept-Fachdienst over TI; the pharmacy redee
 **Skill ID:** `1f05c761-42d4-4747-8e5f-da89d606ba2e`
 
 Convert insurer premium data into the German Versicherungsteuer-Anmeldung as ELSTER XML (via ERiC to the BZSt) — 19% standard and reduced rates, exempt premiums, Feuerschutzsteuer interaction, self-assessed tax, and a worked example
-
 
 **Full skill instructions — Build the German Insurance Tax Return (Versicherungsteuer-Anmeldung — ELSTER XML):**
 

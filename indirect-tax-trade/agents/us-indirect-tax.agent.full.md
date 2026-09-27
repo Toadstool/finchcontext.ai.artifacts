@@ -7,7 +7,6 @@ Complex, multi-step Indirect Tax & E-Invoicing process for United States: the re
 **Skill steps:** 4  
 **Agent ID:** `705ccaef-f26b-574e-9f7f-dba15ede9ffc`
 
-
 This is the complete, self-contained agent: every skill step below includes the skill's full instructions inline, so you can paste this whole document into Claude or ChatGPT, add your data, and run the process end to end.
 
 ---
@@ -31,7 +30,6 @@ Collect the source data for the United States Indirect Tax & E-Invoicing cycle (
 **Skill ID:** `0fa11e18-6fa4-4abc-af31-f539100e3cb6`
 
 Convert export shipment documents into the Electronic Export Information dataset for ACE AESDirect — parties, Schedule B lines, recomputed values and license codes — filed pre-departure for the ITN
-
 
 **Full skill instructions — Build an AES/EEI Export Filing (ACE AESDirect):**
 
@@ -209,7 +207,6 @@ EEI filing
 **Skill ID:** `c33bcd43-3dc0-4768-94b6-bd44afd4679e`
 
 Convert import invoice and arrival data into the CBP Form 7501 entry-summary dataset — HTS lines, entered values, and recomputed duty, MPF and HMF — organized by 7501 blocks for ABI filing
-
 
 **Full skill instructions — Build a CBP Entry Summary Dataset (Form 7501):**
 
@@ -410,7 +407,6 @@ Entry summary (7501)
 
 Convert booking and supplier data into the ISF-10 dataset keyed to the lowest bill of lading — all ten elements plus the recomputed 24-hours-before-lading deadline
 
-
 **Full skill instructions — Build an Importer Security Filing (ISF 10+2):**
 
 # Build an Importer Security Filing (ISF 10+2)
@@ -567,7 +563,6 @@ ISF-10
 **Skill ID:** `4c59e703-1220-4d8f-b654-ebb278b78f8e`
 
 Convert sales data into a state sales/use tax return dataset (JSON) — economic-nexus determination, taxability, district/local rate stacking, marketplace-facilitator deductions, multi-jurisdiction tax, and self-assessed use tax
-
 
 **Full skill instructions — Build a State Sales & Use Tax Return Dataset:**
 

@@ -7,7 +7,6 @@ Complex, multi-step Risk & Compliance process for United States: the financial-c
 **Skill steps:** 10  
 **Agent ID:** `d1c8d90f-c5d9-5cfe-9c82-83f2f5f63c01`
 
-
 This is the complete, self-contained agent: every skill step below includes the skill's full instructions inline, so you can paste this whole document into Claude or ChatGPT, add your data, and run the process end to end.
 
 ---
@@ -31,7 +30,6 @@ Collect the source data for the United States Risk & Compliance cycle (PDFs, CSV
 **Skill ID:** `4196b400-66bc-4509-b110-d7c78c554255`
 
 Screen a party list against the OFAC SDN and Consolidated Sanctions lists — ingest the official OFAC XML/CSV/SDN-Advanced files, normalize and fuzzy-match names against primary names and aliases (AKA/FKA), disambiguate with DOB/nationality/ID/vessel-IMO, apply the 50% Rule, and emit scored potential matches with block/reject/clear decisions and a worked example
-
 
 **Full skill instructions — Screen Against OFAC SDN / Consolidated Sanctions List:**
 
@@ -146,7 +144,6 @@ Secondary: DOB year matches (1970) → confidence raised
 **Skill ID:** `d510c634-7807-43d2-8a04-ffcbd22e29b2`
 
 Convert a suspicious-activity case file into a FinCEN SAR (Form 111) batch XML — subjects, activity classification codes, recomputed cumulative amounts and the Part V narrative — for BSA E-Filing
-
 
 **Full skill instructions — Build a FinCEN SAR Batch XML (Form 111):**
 
@@ -355,7 +352,6 @@ EFilingBatchXML
 
 Convert cash-transaction data into a FinCEN Currency Transaction Report (Form 112) batch XML — filing institution, persons and aggregated cash-in/out over $10,000 — for BSA E-Filing
 
-
 **Full skill instructions — Build a FinCEN CTR Batch XML (Form 112):**
 
 # Build a FinCEN CTR (Currency Transaction Report) Batch XML
@@ -522,7 +518,6 @@ EFilingBatchXML
 **Skill ID:** `f01c65d1-0bb0-4c49-a820-d4b1433055b3`
 
 Convert a large cash-receipt record into the Form 8300 BSA e-file — payer identity, treated-as-cash aggregation and payment breakdown — due 15 days after receipt
-
 
 **Full skill instructions — Build FinCEN Form 8300 E-File (Cash Payments over $10,000):**
 
@@ -733,7 +728,6 @@ EFilingBatchXML
 
 Convert foreign financial account data into a FinCEN Report 114 (FBAR) batch XML for the BSA E-Filing System — the $10,000 aggregate threshold, filer identity, financial-interest vs signature-authority accounts, max-value USD conversion, amended/late handling, deadlines (Apr 15 / auto Oct 15), and a worked example
 
-
 **Full skill instructions — Build FBAR Batch E-File (FinCEN 114 XML):**
 
 # Build FBAR Batch E-File (FinCEN 114 XML)
@@ -851,7 +845,6 @@ Aggregate $55,000 > $10,000 → FBAR required; both accounts reported under fina
 
 Convert beneficial-ownership data into a FinCEN Beneficial Ownership Information Report filed through the BOI E-Filing System. LOW confidence: the March 2025 interim final rule exempts US-formed entities, leaving only foreign reporting companies obligated, and the rule remains subject to litigation — verify current status before any filing.
 
-
 **Full skill instructions — File Beneficial Ownership Information Report (BOIR):**
 
 # File Beneficial Ownership Information Report (FinCEN BOIR)
@@ -943,7 +936,6 @@ Submitted through the FinCEN BOI E-Filing System as a BOIR — **only if** the f
 **Skill ID:** `16b6872f-90df-4e7a-a711-52d9cb90fa67`
 
 Convert account-holder data into the FATCA Report (Form 8966) XML for IDES — MessageSpec, ReportingFI GIIN, AccountReport with US TIN and balance, pooled and nil reports, and DocSpec DocRefId/CorrDocRefId corrections
-
 
 **Full skill instructions — Build the FATCA Form 8966 XML:**
 
@@ -1186,7 +1178,6 @@ Normalisations shown: U.S. TIN `123-45-6789` → `123456789`; reporting year `20
 
 Convert a US bank's balance-sheet and income figures into the FFIEC 031/041/051 Call Report XBRL for the CDR — MDRM data points (RCFD/RCON/RIAD), Schedules RC/RI/RC-R, balance-sheet and ratio reconciliation, edits, and a worked example
 
-
 **Full skill instructions — Build an FFIEC Call Report (XBRL):**
 
 # Build an FFIEC Call Report (XBRL)
@@ -1364,7 +1355,6 @@ Checks shown: total assets `RCON2170` 1,000,000,000 = total liabilities `RCON294
 
 Convert dormant-property records into the pre-report escheat artifacts — dormancy aging schedule, due-diligence letter batch and a reconciliation that ties to the NAUPA II report totals
 
-
 **Full skill instructions — Build Escheat Due-Diligence Letters & Dormancy Aging:**
 
 # Build Escheat Due-Diligence Letters & Dormancy Aging
@@ -1535,7 +1525,6 @@ Due-diligence batch
 **Skill ID:** `78ef0e17-b291-43dc-8739-21b8afbc3152`
 
 Convert dormant-account and outstanding-check data into NAUPA II state escheat files — dormancy and priority-rule routing, due-diligence drops, and SUMINFO totals equal to the remittance
-
 
 **Full skill instructions — Build a NAUPA II Unclaimed Property Report:**
 

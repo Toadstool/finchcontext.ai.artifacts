@@ -29,7 +29,6 @@ Collect the source data for the European Union Risk, Compliance & Legal cycle (P
 
 Convert a bank's own-funds, capital-ratio and financial-statement figures into an EBA COREP/FINREP XBRL instance (DPM taxonomy) — C 01.00/C 03.00 own funds & ratios, FINREP F 01.01/F 02.00, filing indicators, dimensional contexts, and a worked example
 
-
 [View skill details →](/ai-artifacts/risk-compliance-privacy/skills/build-corep-finrep-xbrl.html)
 
 > **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
@@ -43,7 +42,6 @@ Convert a bank's own-funds, capital-ratio and financial-statement figures into a
 **Skill ID:** `57e021bb-74e0-4075-8144-c56c43d1fd36`
 
 Convert system and process inputs into a personal data inventory — per system: data categories, lawful basis, flows (sources and recipients), third-country transfers and retention, and a worked example
-
 
 [View skill details →](/ai-artifacts/risk-compliance-privacy/skills/build-data-map-inventory.html)
 
@@ -59,7 +57,6 @@ Convert system and process inputs into a personal data inventory — per system:
 
 Convert ICT third-party contract data into the DORA Register of Information xBRL-CSV package (templates B_01–B_99) — providers, arrangements, functions, criticality and subcontracting chains with resolving keys
 
-
 [View skill details →](/ai-artifacts/risk-compliance-privacy/skills/build-dora-register-of-information.html)
 
 > **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
@@ -73,7 +70,6 @@ Convert ICT third-party contract data into the DORA Register of Information xBRL
 **Skill ID:** `40f493e1-310e-4b5d-b3fa-8b098f8a91b6`
 
 Convert a processing description into a GDPR DPIA — necessity and proportionality, risks to data subjects (likelihood x severity), mitigations, residual risk and the Article 36 prior-consultation trigger, and a worked example
-
 
 [View skill details →](/ai-artifacts/risk-compliance-privacy/skills/build-dpia.html)
 
@@ -89,7 +85,6 @@ Convert a processing description into a GDPR DPIA — necessity and proportional
 
 Convert derivative-contract data into an EMIR REFIT ISO 20022 report (auth.030 XML) for a trade repository — UTI/UPI, counterparty tables, action/event types, notional and valuation, margins, T+1, and a worked example
 
-
 [View skill details →](/ai-artifacts/risk-compliance-privacy/skills/build-emir-refit-report.html)
 
 > **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
@@ -103,7 +98,6 @@ Convert derivative-contract data into an EMIR REFIT ISO 20022 report (auth.030 X
 **Skill ID:** `941cb8d9-70fc-4356-92dc-d19ed3380d24`
 
 Convert breach facts into the GDPR Article 33 supervisory-authority notification and Article 34 data-subject notice — nature, categories and approximate numbers, consequences, measures, DPO contact and the 72-hour clock, and a worked example
-
 
 [View skill details →](/ai-artifacts/risk-compliance-privacy/skills/build-gdpr-breach-notification.html)
 
@@ -119,7 +113,6 @@ Convert breach facts into the GDPR Article 33 supervisory-authority notification
 
 Convert executed-trade data into an ESMA MiFIR transaction report (auth.016 ISO 20022 XML) — executing/buyer/seller identification (LEI or national ID/CONCAT), instrument, price, venue MIC, short-sale and waiver flags, T+1, and a worked example
 
-
 [View skill details →](/ai-artifacts/risk-compliance-privacy/skills/build-mifir-transaction-report.html)
 
 > **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
@@ -133,7 +126,6 @@ Convert executed-trade data into an ESMA MiFIR transaction report (auth.016 ISO 
 **Skill ID:** `b71ef75f-2f39-4a3f-9365-53eb455a0e6a`
 
 Convert processing data into a GDPR Article 30 ROPA register — controller/processor role, purposes, lawful basis, data-subject and data categories, recipients, third-country transfers and safeguards, retention and TOMs, and a worked example
-
 
 [View skill details →](/ai-artifacts/risk-compliance-privacy/skills/build-ropa-register.html)
 

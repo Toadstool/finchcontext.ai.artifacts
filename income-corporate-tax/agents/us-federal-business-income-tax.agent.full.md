@@ -7,7 +7,6 @@ Complex, multi-step Federal Business Income Tax process for United States: the a
 **Skill steps:** 6  
 **Agent ID:** `d86a6c6d-ba81-507d-a720-753340effe35`
 
-
 This is the complete, self-contained agent: every skill step below includes the skill's full instructions inline, so you can paste this whole document into Claude or ChatGPT, add your data, and run the process end to end.
 
 ---
@@ -31,7 +30,6 @@ Collect the source data for the United States Federal Business Income Tax cycle 
 **Skill ID:** `f0268e47-bed8-4df9-99fc-ba558378c76e`
 
 Convert partnership books and per-partner allocations into a Form 1065 (U.S. Return of Partnership Income) Partnership MeF XML with Schedule K and per-partner Schedule K-1 — distributive-share allocation (ΣK-1 = K), separately-stated items, tax-basis capital accounts, M-1/M-3, BBA representative, deadlines, and a worked example
-
 
 **Full skill instructions — Build IRS Form 1065 E-File (Partnership MeF XML):**
 
@@ -137,7 +135,6 @@ The figures are emitted as the IRS1065 element set inside the MeF ReturnData, wi
 **Skill ID:** `d8e00448-aac8-4d64-93e9-130bd360744c`
 
 Convert a Schedule K-1 (1065/1120-S) into structured JSON — every box and code pair, resolved STMT statements including 199A, and a recomputed capital-account roll-forward
-
 
 **Full skill instructions — Parse a Schedule K-1 into a Structured Dataset:**
 
@@ -329,7 +326,6 @@ K-1 dataset
 
 Convert C-corporation financials into a Form 1120 (U.S. Corporation Income Tax Return) Business MeF XML — income/deduction lines, Schedules C/J/K/L/M-1 or M-3, 21% tax computation, balance-sheet and book-to-tax reconciliation, e-file mandate thresholds, deadlines, and a worked example
 
-
 **Full skill instructions — Build IRS Form 1120 E-File (Business MeF XML):**
 
 # Build IRS Form 1120 E-File (Business MeF XML)
@@ -440,7 +436,6 @@ The figures are emitted as the IRS1120 element set inside the MeF ReturnData (Re
 **Skill ID:** `887cf023-d337-45aa-968a-33118ef97437`
 
 Convert an S-corporation's books into Form 1120-S MeF XML — ordinary business income, Schedule K totals and per-shareholder K-1 allocations — for an authorized e-file provider
-
 
 **Full skill instructions — Build IRS Form 1120-S E-File (Business MeF XML):**
 
@@ -612,7 +607,6 @@ Return
 **Skill ID:** `46d30570-91b2-42d6-b696-2abafc50da94`
 
 Convert a nonprofit's books into the Form 990 MeF XML — revenue, three-column functional expenses, balance sheet and Schedule A public-support test, all recomputed
-
 
 **Full skill instructions — Build IRS Form 990 E-File (Exempt Org MeF XML):**
 
@@ -824,7 +818,6 @@ Return (MeF)
 **Skill ID:** `038ee6a0-a178-45db-8ef8-8fe737781aa4`
 
 Convert cap-table and balance-sheet data into the Delaware annual report dataset — franchise tax computed under both methods with the lower selected — due March 1
-
 
 **Full skill instructions — Build the Delaware Annual Franchise Report:**
 

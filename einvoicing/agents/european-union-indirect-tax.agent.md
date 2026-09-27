@@ -29,7 +29,6 @@ Collect the source data for the European Union Indirect Tax & E-Invoicing cycle 
 
 Convert ordinary invoice data into an EN 16931-compliant UBL 2.1 Invoice in the Peppol BIS Billing 3.0 profile — CustomizationID/ProfileID, seller/buyer Peppol endpoints, per-category VAT breakdown and document totals — the EU core invoice standard (Directive 2014/55/EU) routed over the Peppol network and basis for ViDA digital reporting
 
-
 [View skill details →](/ai-artifacts/einvoicing/skills/build-en16931-peppol-bis-invoice-xml.html)
 
 > **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
@@ -43,7 +42,6 @@ Convert ordinary invoice data into an EN 16931-compliant UBL 2.1 Invoice in the 
 **Skill ID:** `03d9fe31-7d1c-4a0e-846f-8c35807a9bb4`
 
 Convert data on imports of CBAM-covered goods (steel, aluminium, cement, fertilisers, hydrogen, electricity) and their embedded direct/indirect emissions into the CBAM quarterly report XML uploaded to the Transitional Registry — CN code, country of origin, quantity, installation, emissions and carbon price — under Regulation (EU) 2023/956
-
 
 [View skill details →](/ai-artifacts/indirect-tax-trade/skills/build-cbam-quarterly-report-xml.html)
 
@@ -59,7 +57,6 @@ Convert data on imports of CBAM-covered goods (steel, aluminium, cement, fertili
 
 Convert supply-chain and plot-geolocation data into the EUDR Due Diligence Statement payload for the EU Information System (TRACES) — Annex I HS scoping, GeoJSON points/polygons, and upstream DDS references
 
-
 [View skill details →](/ai-artifacts/indirect-tax-trade/skills/build-eudr-dds.html)
 
 > **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
@@ -74,7 +71,6 @@ Convert supply-chain and plot-geolocation data into the EUDR Due Diligence State
 
 Convert marketplace/order exports for imported low-value consignments into the monthly IOSS VAT return — per-Member-State rates, ECB month-end FX, and prior-period correction deltas
 
-
 [View skill details →](/ai-artifacts/indirect-tax-trade/skills/build-vat-ioss-return-xml.html)
 
 > **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
@@ -88,7 +84,6 @@ Convert marketplace/order exports for imported low-value consignments into the m
 **Skill ID:** `190421f3-5c26-4fda-8e45-539e144ae2de`
 
 Convert intra-EU B2C distance sales of goods and services into the VAT One Stop Shop (Union scheme) quarterly return — VAT due per Member State of consumption and per rate type in EUR, with prior-period corrections — filed through the Member State of Identification under the EU VAT e-commerce package
-
 
 [View skill details →](/ai-artifacts/indirect-tax-trade/skills/build-vat-oss-union-return-xml.html)
 

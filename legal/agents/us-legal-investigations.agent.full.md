@@ -7,7 +7,6 @@ Complex, multi-step Internal Investigations & Regulatory Response process for Un
 **Skill steps:** 5  
 **Agent ID:** `70302475-7b2a-54a4-b786-11b3e73741f4`
 
-
 This is the complete, self-contained agent: every skill step below includes the skill's full instructions inline, so you can paste this whole document into Claude or ChatGPT, add your data, and run the process end to end.
 
 ---
@@ -31,7 +30,6 @@ Collect the source data for the United States Internal Investigations & Regulato
 **Skill ID:** `84a4b189-82bc-47b2-be15-cb346b793476`
 
 Convert allegation facts into a privileged internal investigation plan and scoping memo — issues, scope, custodians/data sources, interview list, Upjohn/privilege protocol, workstreams and timeline, and a worked example
-
 
 **Full skill instructions — Build an Internal Investigation Plan & Scoping Memo:**
 
@@ -179,7 +177,6 @@ The memo carries the privilege legend, states counsel direction, scopes preserva
 
 Convert reviewed facts and documents into a sourced investigation chronology — date, event, actors, Bates/source citation, issue tag, hot-doc and conflict flags, and a worked example
 
-
 **Full skill instructions — Build an Investigation Chronology / Timeline:**
 
 # Build an Investigation Chronology / Timeline
@@ -323,7 +320,6 @@ Checks shown: entries sorted ascending; every entry carries a `source` (Bates `A
 
 Convert interview notes into a privileged witness interview memo — Upjohn warning record, topics, factual summary, credibility notes, follow-ups and privilege designation, and a worked example
 
-
 **Full skill instructions — Build a Witness Interview Memo (Upjohn):**
 
 # Build a Witness Interview Memo (Upjohn)
@@ -465,7 +461,6 @@ The memo carries the privilege legend, records the **Upjohn** warning and acknow
 **Skill ID:** `e4511fc7-d2a4-4304-8e3f-200cc2f2feee`
 
 Convert an HSR Second Request into a compliance plan/tracker — specifications mapped to custodians/data sources/search terms, privilege workflow, rolling productions, substantial-compliance certification checklist, and a worked example
-
 
 **Full skill instructions — Build an HSR Second Request Compliance Tracker:**
 
@@ -615,7 +610,6 @@ Checks shown: each numbered specification (4, 11) is mapped to custodians/source
 **Skill ID:** `1b3edcb7-1e24-4a8a-9de3-086c1f1ec1df`
 
 Convert a subpoena's document categories into a response index — category, scope/objection, search performed, responsive set, privilege withholds and production reference, and a worked example
-
 
 **Full skill instructions — Build a Subpoena / Third-Party Request Response Index:**
 

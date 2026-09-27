@@ -29,7 +29,6 @@ Collect the source data for the United States Legal E-Discovery — Preservation
 
 Convert matter trigger facts and a custodian roster into a court-defensible litigation hold notice — scope (data types, date range, topics), affirmative preservation duties, modern/BYOD sources, central IT/system holds, acknowledgment tracking and reminders, meeting the FRCP 37(e) spoliation-avoidance standard
 
-
 [View skill details →](/ai-artifacts/legal/skills/generate-legal-hold-notice.html)
 
 > **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
@@ -43,7 +42,6 @@ Convert matter trigger facts and a custodian roster into a court-defensible liti
 **Skill ID:** `3e52d1d1-639f-4af7-8515-4083020d4203`
 
 Convert a custodian list and matter data into a structured litigation-hold record (Microsoft Purview eDiscovery hold JSON or EDRM custodian XML) with delivery-confirmation and acknowledgment audit trail for ingestion by hold-management platforms; the platform-interchange variant of the court-defensible prose notice (see generate-legal-hold-notice). Medium confidence.
-
 
 [View skill details →](/ai-artifacts/legal/skills/build-legal-hold-notice-schema.html)
 
@@ -59,7 +57,6 @@ Convert a custodian list and matter data into a structured litigation-hold recor
 
 Convert legal-hold system data into a custodian compliance and escalation report — acknowledgment aging, overdue and escalation queues, system-hold-vs-acknowledgment tracking, departed-employee at-risk flags, and a timestamped audit trail supporting an FRCP 37(e) reasonable-steps showing, with a worked example
 
-
 [View skill details →](/ai-artifacts/legal/skills/build-hold-compliance-report.html)
 
 > **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
@@ -73,7 +70,6 @@ Convert legal-hold system data into a custodian compliance and escalation report
 **Skill ID:** `5a5aeb28-4fa7-4fa6-9946-ae60ce65c2d8`
 
 Convert custodian-interview responses into a structured ESI source inventory (custodian × data-source × data-type × volume × retention × accessibility × priority) for the FRCP 26(f) meet-and-confer, collection scoping, and preservation certification — including not-reasonably-accessible flags and a worked example
-
 
 [View skill details →](/ai-artifacts/legal/skills/build-custodian-esi-source-map.html)
 
@@ -89,7 +85,6 @@ Convert custodian-interview responses into a structured ESI source inventory (cu
 
 Convert a case data-source inventory and agreed parameters into an FRCP Rule 26(f) ESI protocol — scope, preservation, sources/custodians (incl. not-reasonably-accessible), search methodology and validation (terms/TAR), de-duplication, form of production with metadata field list, FRE 502(d) clawback and privilege-log format, phasing, cost, and dispute resolution, with a worked example
 
-
 [View skill details →](/ai-artifacts/legal/skills/build-frcp-26f-esi-protocol.html)
 
 > **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
@@ -104,7 +99,6 @@ Convert a case data-source inventory and agreed parameters into an FRCP Rule 26(
 
 Convert collection statistics into an Early Data Assessment report — volume by custodian/source/date-range/file-type, de-dup/NIST/keyword cull funnel, projected review population and cost model, and a worked example
 
-
 [View skill details →](/ai-artifacts/legal/skills/build-early-data-assessment-report.html)
 
 > **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
@@ -118,7 +112,6 @@ Convert collection statistics into an Early Data Assessment report — volume by
 **Skill ID:** `37820f28-96eb-45b1-a659-3bbef2317b4e`
 
 Convert collection-tool exports and transfer logs into a hash-verified ESI collection manifest and chain-of-custody log — per-custodian source acquisitions, SHA-256 verification, transfer events, exceptions with dispositions, and recomputed totals, with a worked example
-
 
 [View skill details →](/ai-artifacts/legal/skills/build-collection-chain-of-custody-log.html)
 

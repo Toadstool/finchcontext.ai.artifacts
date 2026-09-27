@@ -7,7 +7,6 @@ Complex, multi-step Indirect Tax & E-Invoicing process for Greece: the recurring
 **Skill steps:** 3  
 **Agent ID:** `2401f967-9861-5a2a-b8f3-17205c9b6d44`
 
-
 This is the complete, self-contained agent: every skill step below includes the skill's full instructions inline, so you can paste this whole document into Claude or ChatGPT, add your data, and run the process end to end.
 
 ---
@@ -31,7 +30,6 @@ Collect the source data for the Greece Indirect Tax & E-Invoicing cycle (PDFs, C
 **Skill ID:** `b96e85cb-c2a3-4609-a46e-d7b423b70321`
 
 Convert received purchase invoices into the AADE ExpensesClassificationsDoc XML — E3 and VAT-deduction codes per line, keyed by MARK, reconciled to the F2 input-VAT boxes
-
 
 **Full skill instructions — Build a myDATA Expenses Classification:**
 
@@ -229,7 +227,6 @@ ExpensesClassificationsDoc
 **Skill ID:** `c09c9867-34d9-4c91-9602-8d7957951fe6`
 
 Convert invoice data into an AADE myDATA InvoicesDoc XML — invoice type codes, issuer/counterpart VAT (afm), invoice lines with vatCategory, income classification (E3) categories, summary totals, and MARK/UID handling
-
 
 **Full skill instructions — Build a myDATA Invoice Document:**
 
@@ -527,7 +524,6 @@ Normalisations shown: date `10/06/2026` → `2026-06-10`; invoiceType "services"
 **Skill ID:** `13cd9fcc-45c7-4744-b61d-8f4c1c5eafd6`
 
 Convert sales/purchase ledgers into the AADE F2 periodic VAT return — per-rate outputs, deductible input VAT, intra-EU boxes, and the settlement, reconciled to the myDATA ledger
-
 
 **Full skill instructions — Build the Greek Periodic VAT Return (F2):**
 

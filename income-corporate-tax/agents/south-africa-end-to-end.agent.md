@@ -29,7 +29,6 @@ Collect the source data for the South Africa End-to-End Compliance cycle (PDFs, 
 
 Convert company financial statements into the ITR14 corporate income tax return on SARS eFiling — company particulars, the tax computation reconciling accounting profit to taxable income (capital allowances, the 80% assessed-loss limitation) and normal tax
 
-
 [View skill details →](/ai-artifacts/income-corporate-tax/skills/build-itr14-corporate.html)
 
 > **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
@@ -43,7 +42,6 @@ Convert company financial statements into the ITR14 corporate income tax return 
 **Skill ID:** `e2182dde-469f-4440-8235-763bb2f6407b`
 
 Convert import/export shipment data into the SARS Customs Clearance Declaration (SAD500 and continuation sheets) submitted via SARS EDI — Customs Procedure Code, tariff (HS) classification, customs value, duties and import VAT (15% on the ATV)
-
 
 [View skill details →](/ai-artifacts/indirect-tax-trade/skills/build-sars-customs-declaration.html)
 
@@ -59,7 +57,6 @@ Convert import/export shipment data into the SARS Customs Clearance Declaration 
 
 Convert sales and purchase data into the VAT201 return submitted via SARS eFiling — output tax, input tax, the standard/zero-rated/exempt fields at VAT 15% and the diesel refund where applicable
 
-
 [View skill details →](/ai-artifacts/indirect-tax-trade/skills/build-vat201-efiling.html)
 
 > **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
@@ -73,7 +70,6 @@ Convert sales and purchase data into the VAT201 return submitted via SARS eFilin
 **Skill ID:** `d263a9f0-d640-4ad7-9d34-0e94ee311278`
 
 Convert payroll into the monthly EMP201 declaration via SARS eFiling — PAYE, UIF (1%+1%) and SDL (1%) with the payment reference number (PRN)
-
 
 [View skill details →](/ai-artifacts/payroll/skills/build-emp201-paye.html)
 
@@ -89,7 +85,6 @@ Convert payroll into the monthly EMP201 declaration via SARS eFiling — PAYE, U
 
 Convert annual/interim payroll into the EMP501 reconciliation with IRP5 / IT3(a) tax certificates generated or imported via e@syFile Employer — the structured import plus certificate source codes (e.g. 3601, 4102)
 
-
 [View skill details →](/ai-artifacts/payroll/skills/build-emp501-irp5-it3a.html)
 
 > **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
@@ -103,7 +98,6 @@ Convert annual/interim payroll into the EMP501 reconciliation with IRP5 / IT3(a)
 **Skill ID:** `d26af674-587f-4589-bf91-e763c86d5dab`
 
 Convert a suspicious-activity case into a South African FIC goAML STR/SAR XML — reporting entity (rentity_id), reporting person, transactions with t_from/t_to parties and accounts, ZAR amounts, indicators, narrative, and a worked example
-
 
 [View skill details →](/ai-artifacts/risk-compliance-privacy/skills/build-fic-goaml-str.html)
 

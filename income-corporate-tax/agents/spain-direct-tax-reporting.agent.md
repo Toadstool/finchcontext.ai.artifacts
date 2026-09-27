@@ -29,7 +29,6 @@ Collect the source data for the Spain Corporate Tax & Statutory Reporting cycle 
 
 Convert quarterly payroll and professional-fee withholding into the AEAT Modelo 111 casilla dataset — trabajo and actividades blocks recomputed from the per-person ledger
 
-
 [View skill details →](/ai-artifacts/income-corporate-tax/skills/build-modelo-111.html)
 
 > **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
@@ -43,7 +42,6 @@ Convert quarterly payroll and professional-fee withholding into the AEAT Modelo 
 **Skill ID:** `764b0d28-e1ab-421c-b6af-606fa7dbd475`
 
 Convert the year's per-perceptor withholding ledger into the AEAT Modelo 190 fixed-width file — clave/subclave records reconciled to the four Modelo 111 quarters
-
 
 [View skill details →](/ai-artifacts/income-corporate-tax/skills/build-modelo-190.html)
 
@@ -59,7 +57,6 @@ Convert the year's per-perceptor withholding ledger into the AEAT Modelo 190 fix
 
 Convert annual accounts and tax adjustments into the AEAT Modelo 200 (Impuesto sobre Sociedades) return dataset — resultado contable to base imponible bridge, ajustes extracontables, tipo de gravamen, deducciones, retenciones y pagos fraccionados
 
-
 [View skill details →](/ai-artifacts/income-corporate-tax/skills/build-modelo-200.html)
 
 > **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
@@ -74,7 +71,6 @@ Convert annual accounts and tax adjustments into the AEAT Modelo 200 (Impuesto s
 
 Convert a Spanish taxpayer’s income and asset profile into a prioritized tax-optimization plan (JSON) — legal levers (pension plans, Beckham regime, donations, reinvestment) with Ley 35/2006 basis, estimated saving and deadline.
 
-
 [View skill details →](/ai-artifacts/income-corporate-tax/skills/build-spain-tax-optimization-plan.html)
 
 > **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
@@ -88,7 +84,6 @@ Convert a Spanish taxpayer’s income and asset profile into a prioritized tax-o
 **Skill ID:** `21d2ef23-39d1-444e-96bf-2e8539210561`
 
 Convert annual accounts into the Cuentas Anuales XBRL instance (taxonomía PGC) for the depósito digital de cuentas at the Registro Mercantil — schemaRef, period/entity contexts, EUR unit and Balance / Pérdidas y Ganancias facts with the Activo = Patrimonio Neto + Pasivo balance check and prior-year comparatives
-
 
 [View skill details →](/ai-artifacts/reporting-audit/skills/build-cuentas-anuales-xbrl.html)
 

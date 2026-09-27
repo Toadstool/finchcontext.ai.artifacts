@@ -7,7 +7,6 @@ Complex, multi-step Risk, Compliance & Legal process for Canada: the risk & inte
 **Skill steps:** 3  
 **Agent ID:** `a4f249fb-7491-5cbe-aeee-01950160d3c1`
 
-
 This is the complete, self-contained agent: every skill step below includes the skill's full instructions inline, so you can paste this whole document into Claude or ChatGPT, add your data, and run the process end to end.
 
 ---
@@ -31,7 +30,6 @@ Collect the source data for the Canada Risk, Compliance & Legal cycle (PDFs, CSV
 **Skill ID:** `70cb1b5d-82f1-4d2e-aaed-e1817951bb7b`
 
 Convert Canadian law-firm time and disbursement entries into a LEDES 1998B pipe-delimited e-billing file — CAD amounts, GST/HST/PST handling, UTBMS task/activity/expense codes, invoice-total reconciliation, and a worked example
-
 
 **Full skill instructions — Build a LEDES 1998B Billing File — Canada:**
 
@@ -195,7 +193,6 @@ Checks shown: fee line 1 = 2.0 × 450.00 = 900.00; fee line 2 = 3.5 × 300.00 = 
 
 Convert a reviewed document set into an Affidavit of Documents schedule (Schedules A/B/C) aligned to the Sedona Canada Principles — producible vs privileged vs former-possession, privilege grounds, dispositions, and a worked example
 
-
 **Full skill instructions — Build a Sedona Canada Affidavit of Documents Schedule:**
 
 # Build a Sedona Canada Affidavit of Documents Schedule
@@ -340,7 +337,6 @@ Normalisation shown: each document placed in exactly one schedule; the Schedule 
 **Skill ID:** `ccd479f7-c49c-48dc-a266-19f8e5ac276f`
 
 Convert a suspicion case or large-cash transactions into a FINTRAC STR/LCTR batch report — reporting entity, transactions with starting/completing actions, conductors, CAD amounts, reasons for suspicion, and a worked example
-
 
 **Full skill instructions — Build a FINTRAC STR / LCTR Batch Report:**
 

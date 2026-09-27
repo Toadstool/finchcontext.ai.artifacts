@@ -7,7 +7,6 @@ Complex, multi-step Annual Statutory Close process for Belgium: the Belgian empl
 **Skill steps:** 3  
 **Agent ID:** `bfff0354-0eb9-57d8-8b80-c49e146fa41c`
 
-
 This is the complete, self-contained agent: every skill step below includes the skill's full instructions inline, so you can paste this whole document into Claude or ChatGPT, add your data, and run the process end to end.
 
 ---
@@ -31,7 +30,6 @@ Collect the source data for the Belgium Annual Statutory Close cycle (PDFs, CSVs
 **Skill ID:** `1b9ee593-a76c-401b-aa41-12f93324cd17`
 
 Convert quarterly payroll into the ONSS/RSZ DmfA XML — worker lines with remuneration and working-time codes, recomputed contributions and reductions, totals matching the ONSS invoice
-
 
 **Full skill instructions — Build the DmfA Quarterly Social Security Declaration:**
 
@@ -221,7 +219,6 @@ DmfA declaration
 
 Convert annual pay and fee data into the Belcotax-on-Web XML — 281.10 wage fiches reconciled to DmfA and précompte, 281.50 fee fiches per beneficiary with control totals
 
-
 **Full skill instructions — Build Belcotax-on-Web 281 Fiches (281.10/281.50):**
 
 # Build Belcotax-on-Web 281 Fiches (281.10 / 281.50)
@@ -404,7 +401,6 @@ Verzendingen (shipment)
 **Skill ID:** `3c297636-0319-4e44-9a5f-6e12d655b0de`
 
 Convert a trial balance into the NBB Central Balance Sheet Office annual accounts XBRL — rubriek mapping, balance and result controls, social balance tied to payroll
-
 
 **Full skill instructions — Build the NBB/CBSO Annual Accounts Filing:**
 

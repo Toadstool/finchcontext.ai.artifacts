@@ -29,7 +29,6 @@ Collect the source data for the United States Legal Document Review & Privilege 
 
 Convert a review platform's per-term search results into a negotiation-ready Search Term Hit Report — hits, unique hits, family-inclusive counts, over-broad flags with factual narrowing notes, consistency invariants and the resulting review population, with a worked example
 
-
 [View skill details →](/ai-artifacts/legal/skills/build-search-term-hit-report.html)
 
 > **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
@@ -43,7 +42,6 @@ Convert a review platform's per-term search results into a negotiation-ready Sea
 **Skill ID:** `75afe2fb-c8e9-438a-aaf5-3bcd66c5deea`
 
 Convert case facts and requests for production into a structured review coding protocol — responsiveness decision tree, issue-code taxonomy, hot-document criteria, privilege-escalation rules, confidentiality/PII tags, and QC sampling methodology — importable into Relativity/Everlaw/Nuix, with a worked example
-
 
 [View skill details →](/ai-artifacts/legal/skills/generate-review-coding-protocol.html)
 
@@ -59,7 +57,6 @@ Convert case facts and requests for production into a structured review coding p
 
 Convert document text into a structured PII/PHI entity-detection report — SSNs, financial accounts, DOB, medical-record numbers, biometrics, and contact data per HIPAA Safe Harbor (18 identifiers), NIST SP 800-122, CCPA, and FRCP 5.2 — with hashed values, offsets, jurisdiction flags, and redaction priority for downstream redaction
 
-
 [View skill details →](/ai-artifacts/legal/skills/detect-pii-phi-in-document.html)
 
 > **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
@@ -73,7 +70,6 @@ Convert document text into a structured PII/PHI entity-detection report — SSNs
 **Skill ID:** `7cc6a956-f986-4b7c-b992-ed659f102168`
 
 Convert document-review results and production specs into a cross-border privacy review log (CSV/JSON) recording per-document personal-data categories, data-subject jurisdiction, legal basis, minimization applied, and transfer mechanism, flagging documents needing minimization or transfer-mechanism justification before production to a foreign party under GDPR Art. 5(1)(c), CCPA, and HIPAA minimum-necessary. Medium confidence.
-
 
 [View skill details →](/ai-artifacts/legal/skills/build-privacy-review-log.html)
 
@@ -89,7 +85,6 @@ Convert document-review results and production specs into a cross-border privacy
 
 Convert PII/PHI detection results plus court redaction rules into a per-document redaction instruction set — text-pattern or coordinate targeting, FRCP 5.2 partial forms (last-4/year/initials), burn-in and text/metadata scrubbing, family/near-dup propagation, and a worked example importable into Relativity Redact/Nuix/Everlaw/DISCO
 
-
 [View skill details →](/ai-artifacts/legal/skills/build-redaction-instruction-set.html)
 
 > **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
@@ -103,7 +98,6 @@ Convert PII/PHI detection results plus court redaction rules into a per-document
 **Skill ID:** `1f6b2a90-3c29-4f78-8f7e-a2c5c0002a53`
 
 Convert withheld/redacted document metadata into an FRCP 26(b)(5)-compliant privilege log — document-by-document vs metadata vs categorical formats, AC/WP/CI/JDA basis coding, fact vs opinion work product, attorney identification, redacted vs withheld handling, and FRE 502 waiver safeguards, with a worked example
-
 
 [View skill details →](/ai-artifacts/legal/skills/build-privilege-log.html)
 

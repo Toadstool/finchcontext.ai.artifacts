@@ -7,7 +7,6 @@ Complex, multi-step Healthcare Data Exchange process for France: healthcare tran
 **Skill steps:** 3  
 **Agent ID:** `698e09a0-3638-5884-a15d-5956f957e3b6`
 
-
 This is the complete, self-contained agent: every skill step below includes the skill's full instructions inline, so you can paste this whole document into Claude or ChatGPT, add your data, and run the process end to end.
 
 ---
@@ -31,7 +30,6 @@ Collect the source data for the France Healthcare Data Exchange cycle (PDFs, CSV
 **Skill ID:** `bee71cff-9a66-4d6c-a260-4887d1a9e0ce`
 
 Transformez une synthèse patient en Volet de Synthèse Médicale (VSM) au format HL7 CDA R2 conforme au CI-SIS, identifié par l'INS qualifiée (matricule INS + OID), pour alimenter le Dossier Médical Partagé (DMP) dans Mon espace santé via l'ANS — en-tête recordTarget/author/custodian (RPPS, FINESS/SIRET, Pro Santé Connect/CPS), sections antécédents, allergies, problèmes (CIM-10/SNOMED), traitements (CIP/ATC), validation schematron CI-SIS et versionnement setId/versionNumber
-
 
 **Full skill instructions — Générer le Volet de Synthèse Médicale (VSM — CDA R2 / CI-SIS) pour le DMP:**
 
@@ -109,7 +107,6 @@ Validated against the CI-SIS VSM template and deposited into the patient's DMP i
 **Skill ID:** `cb422609-2617-43b5-beeb-ded3f27328a3`
 
 Convertissez un acte de soins en feuille de soins électronique (FSE) au format norme B2 inter-régime pour la télétransmission SESAM-Vitale à l'Assurance Maladie — identification de l'assuré (NIR + rang, caisse de rattachement) via la Carte Vitale, identification du PS (RPPS/FINESS/numéro AM), codage des actes (CCAM/NGAP), taux de remboursement, part AMO/AMC, ticket modérateur, participation forfaitaire et franchises, tiers payant et pièces SCOR, avec un exemple prêt pour le retour NOEMIE
-
 
 **Full skill instructions — Générer une feuille de soins électronique (FSE — norme B2 / SESAM-Vitale):**
 
@@ -197,7 +194,6 @@ participation forfaitaire 2,00 € retenue ; part AMC 7,00 € (tiers payant mut
 **Skill ID:** `af89e4df-c0ec-46a9-b05a-d1377d4735bb`
 
 Analysez un message de retour NOEMIE (norme NOEMIE 580 — retour signalement et paiement) reçu de l'Assurance Maladie pour produire des données de rapprochement (paiements, rejets/RSP, signalements) rapprochées des feuilles de soins électroniques (FSE) télétransmises en norme B2 — appariement par lot et numéro de facture (NIR, date de soins), décodage des codes rejet/RSP, rapprochement montant payé vs montant demandé, référence de virement pour le lettrage bancaire, et réémission des rejets
-
 
 **Full skill instructions — Analyser le retour NOEMIE (norme NOEMIE 580 — RSP):**
 

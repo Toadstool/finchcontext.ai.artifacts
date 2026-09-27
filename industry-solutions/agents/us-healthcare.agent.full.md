@@ -7,7 +7,6 @@ Complex, multi-step Healthcare Data Exchange process for United States: healthca
 **Skill steps:** 12  
 **Agent ID:** `90290d78-e963-5b79-9d71-058ed3b03e08`
 
-
 This is the complete, self-contained agent: every skill step below includes the skill's full instructions inline, so you can paste this whole document into Claude or ChatGPT, add your data, and run the process end to end.
 
 ---
@@ -31,7 +30,6 @@ Collect the source data for the United States Healthcare Data Exchange cycle (PD
 **Skill ID:** `bc65cbdf-c0a7-4ed0-9466-64567e7135d8`
 
 Build an ASC X12N 270 eligibility/benefit inquiry and parse the 271 response (005010X279A1) — source/receiver/subscriber/dependent hierarchy, NPI and member matching via DMG, EQ service-type codes, TRN trace round-trip, EB eligibility/benefit and AAA reject parsing, and a worked 270/271 example
-
 
 **Full skill instructions — Build Eligibility Inquiry/Response EDI (X12 270/271):**
 
@@ -156,7 +154,6 @@ SE*13*0001~
 
 Convert a claim follow-up worklist into an X12 276 status request (005010X212) and parse the 277's STC codes into a worked follow-up list — the step between the 837 and the 835
 
-
 **Full skill instructions — Build Claim Status Inquiry EDI (X12 276/277):**
 
 # Build Claim Status Inquiry/Response EDI (X12 276/277)
@@ -202,7 +199,7 @@ Convert a claim follow-up worklist into an X12 276 status request (005010X212) a
 | Claim trace number (yours) | `2200D TRN*1*<trace>` |
 | Payer claim control number | `2200D REF*1K*<ICN>` |
 | Billed amount | `2200D AMT*T3*<amount>` |
-| Service date(s) | `2200D DTP*472*D8|RD8*<date>` |
+| Service date(s) | `2200D DTP*472*D8\|RD8*<date>` |
 
 ---
 
@@ -344,7 +341,6 @@ ISA/GS (envelope — GS01 HR for 276, HN for 277)
 **Skill ID:** `17076c1a-4728-47ca-a02e-7ede39b53829`
 
 Convert an authorization request into an X12 278 services review (005010X217) and parse the response's HCR action codes and certification number for the 837
-
 
 **Full skill instructions — Build Prior Authorization EDI (X12 278):**
 
@@ -535,7 +531,6 @@ ISA/GS (GS01 HI)
 
 Convert a group premium remittance into an X12 820 payment order — member RMR lines and signed retro adjustments that sum exactly to the BPR payment, with the reassociation trace
 
-
 **Full skill instructions — Build Premium Payment EDI (X12 820):**
 
 # Build Premium Payment EDI (X12 820)
@@ -716,7 +711,6 @@ ISA/GS envelopes
 
 Convert member eligibility changes into an ASC X12N 834 Benefit Enrollment and Maintenance transaction (005010X220A1) — sponsor/payer identification, INS maintenance types (add/change/terminate/reinstate) and relationship codes, HD coverage and effective dates, full-file vs change-file handling, and a worked example
 
-
 **Full skill instructions — Build Benefit Enrollment EDI (X12 834):**
 
 # Build Benefit Enrollment EDI (X12 834)
@@ -845,7 +839,6 @@ SE*19*0001~                                      19 segments, ST and SE inclusiv
 **Skill ID:** `3f07631f-a7ba-4a60-9790-df22f863d0a6`
 
 Convert a patient encounter into an ASC X12N 837 health care claim (837P 005010X222A1 / 837I X223A2 / 837D X224A2) — ISA/GS/ST envelope, hierarchical billing/subscriber/claim/service loops, NPI/ICD-10-CM/CPT-HCPCS mapping, diagnosis pointers, charge reconciliation, COB, and a worked 837P example
-
 
 **Full skill instructions — Build Health Care Claim EDI (X12 837):**
 
@@ -982,7 +975,6 @@ IEA*1*000000001~
 
 Convert an ALE's health-coverage-offer data into the IRS AIR XML pair (Manifest + Form Data) for Forms 1094-C and 1095-C — Authoritative Transmittal, monthly full-time counts, Line 14/15/16 offer/contribution/safe-harbor codes, self-insured Part III, manifest checksum/count matching, deadlines, and a worked example
 
-
 **Full skill instructions — Build ACA 1094-C/1095-C E-File (IRS AIR XML):**
 
 # Build ACA 1094-C/1095-C E-File (IRS AIR XML)
@@ -1096,7 +1088,6 @@ Emitted as the Manifest + Form Data XML pair and transmitted through the AIR cha
 **Skill ID:** `fa1f3e69-f420-44af-9247-b769ab46a6e2`
 
 Convert policy or claim (FNOL) data into an ACORD P&C/Surety XML message — SignonRq envelope, ClaimsNotificationAddRq / PolicyAddRq patterns, parties and coverages, ACORD code lists, and a worked example
-
 
 **Full skill instructions — Build an ACORD P&C Data Message (XML):**
 
@@ -1289,7 +1280,6 @@ Normalisation shown: loss date split into `LossDt` (`2026-02-14`) and `LossTime`
 **Skill ID:** `245d8758-e88b-4d8a-978f-820b5e930946`
 
 Convert a US insurer's statutory-basis financials into the NAIC Annual/Quarterly Statement dataset — Assets/Liabilities-Surplus/Statement of Income pages, Schedule T premium allocation, P&C vs Life vs Health blank, balance-sheet and surplus reconciliation, and a worked example
-
 
 **Full skill instructions — Build a NAIC Statutory Annual Statement Dataset:**
 
@@ -1487,7 +1477,6 @@ Checks shown: admitted assets 115,000,000 = liabilities 85,000,000 + surplus 30,
 
 Convert a prescription into an NCPDP SCRIPT XML transaction (NewRx, renewal, change, cancel, RxFill, ePA, EPCS) — patient/prescriber/pharmacy identifiers (NPI/DEA/SPI/NCPDP ID), NDC/RxNorm drug coding, coded quantity units, structured Sig, EPCS two-factor signing for controlled substances, Surescripts routing, and a worked NewRx example
 
-
 **Full skill instructions — Build E-Prescribing Transaction (NCPDP SCRIPT):**
 
 # Build E-Prescribing Transaction (NCPDP SCRIPT)
@@ -1614,7 +1603,6 @@ MedicationPrescribed:
 
 Parse an ASC X12N 835 remittance advice (005010X221A1) into postable A/R data — BPR/TRN payment reassociation, CLP claim and SVC service-line payments, CAS adjustments by group code (CO/PR/OA/PI/CR) and CARC/RARC, PLB provider-level adjustments, reconciliation rules, and a worked posting example
 
-
 **Full skill instructions — Parse Health Care Remittance EDI (X12 835):**
 
 # Parse Health Care Remittance EDI (X12 835)
@@ -1733,7 +1721,6 @@ Parsed result → **post $100 payment** to claim PATCTL001, **bill patient $25**
 **Skill ID:** `9bda8a41-34de-4bb8-afe5-bcb995720cfb`
 
 Convert 999 and 277CA acknowledgment EDI into a claim triage dataset — batch status, decoded category/status codes per claim and a fix-and-resubmit worklist reconciled to the 837
-
 
 **Full skill instructions — Parse X12 999/277CA Acknowledgments:**
 
