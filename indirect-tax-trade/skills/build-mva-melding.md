@@ -87,7 +87,7 @@
 
 ## Worked example (end-to-end)
 
-**Eksempel AS**, org.nr **999 888 777 MVA**, term 2 (Mar–Apr) 2026:
+**Eksempel AS**, org.nr **999 888 771 MVA**, term 2 (Mar–Apr) 2026:
 
 | Item | Base NOK | VAT NOK | Code |
 |---|---|---|---|
@@ -100,7 +100,7 @@ Settlement = (250,000 + 30,000 + 20,000) − (100,000 + 20,000) = **NOK 180,000 
 
 ```json
 {
-  "orgNumber": "999888777",
+  "orgNumber": "999888771",
   "term": { "year": 2026, "term": 2 },
   "currency": "NOK",
   "lines": [
@@ -129,4 +129,4 @@ Normalisations shown: output VAT recomputed (25% × 1,000,000 = 250,000; 15% × 
 
 ---
 
-*Last updated: 2026-06-24 — verify the current Skatteetaten standard VAT codes, rates, import/reverse-charge treatment and MVA-melding submission rules against the active Skatteetaten specification before use.*
+*Last updated: 2026-09-27 — verify the current Skatteetaten standard VAT codes, rates, import/reverse-charge treatment and MVA-melding submission rules against the active Skatteetaten specification before use.*

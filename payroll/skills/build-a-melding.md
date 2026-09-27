@@ -80,7 +80,7 @@
 
 ## Worked example (end-to-end)
 
-**Eksempel AS**, org.nr **999 888 777**, sone I, one employee **fødselsnummer 01018512345**, March 2026:
+**Eksempel AS**, org.nr **999 888 771**, sone I, one employee **fødselsnummer 01018512345**, March 2026:
 
 | Item | NOK |
 |---|---|
@@ -92,7 +92,7 @@
 
 ```json
 {
-  "orgNumber": "999888777",
+  "orgNumber": "999888771",
   "period": "2026-03",
   "currency": "NOK",
   "sone": "I",
@@ -128,4 +128,4 @@ Normalisations shown: arbeidsgiveravgift recomputed at the sone I rate (14.1% ×
 
 ---
 
-*Last updated: 2026-06-24 — verify the current a-ordningen a-melding income codes, arbeidsgiveravgift zone rates, forskuddstrekk rules and filing/payment dates against the active Skatteetaten specification before use.*
+*Last updated: 2026-09-27 — verify the current a-ordningen a-melding income codes, arbeidsgiveravgift zone rates, forskuddstrekk rules and filing/payment dates against the active Skatteetaten specification before use.*
