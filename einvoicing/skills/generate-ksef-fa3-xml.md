@@ -193,15 +193,22 @@ Faktura                       (FA(3) namespace from the current CRD publication)
 
 ### VAT rate (`P_12`) and VAT-summary suffix (`P_13_x` net / `P_14_x` VAT)
 
-| `P_12` | Meaning | Summary suffix |
+| `P_12` | Meaning | Summary fields (net / VAT) |
 |---|---|---|
-| `23` | 23% standard | `_1` |
-| `8` | 8% reduced | `_2` |
-| `5` | 5% reduced | `_3` |
-| `0` | 0% | `_4` |
-| `oo` | reverse charge | `_5` |
-| `zw` | exempt | `_6` |
-| `np` | not subject to VAT | `_7` |
+| `23` | 23% standard rate | `P_13_1` / `P_14_1` |
+| `8` | 8% first reduced rate | `P_13_2` / `P_14_2` |
+| `5` | 5% second reduced rate | `P_13_3` / `P_14_3` |
+| `4` | flat-rate taxi scheme (ryczałt dla taksówek) | `P_13_4` / `P_14_4` |
+| `0` | 0% — domestic supply (not WDT, not export) | `P_13_6_1` (net only) |
+| `0` | 0% — intra-Community supply of goods (WDT) | `P_13_6_2` (net only) |
+| `0` | 0% — export of goods | `P_13_6_3` (net only) |
+| `zw` | exempt | `P_13_7` (net only) |
+| `np` | not taxable in Poland (supply outside the country) | `P_13_8` (net only); services under art. 100 ust. 1 pkt 4 → `P_13_9` |
+| `oo` | domestic reverse charge — the buyer accounts for the VAT | `P_13_10` (net only) |
+
+OSS sales (special procedure, dział XII rozdział 6a) go to `P_13_5` / `P_14_5`, and margin-scheme sales (art. 119–120) to `P_13_11`. The summary fields follow the nature of the supply, not the rate code alone: a `0` line lands in `P_13_6_1`, `P_13_6_2` or `P_13_6_3` depending on whether it is a domestic supply, a WDT or an export.
+
+FA(3) keeps these summary fields but splits the ambiguous rate codes in `P_12` itself — `0 KR` (domestic), `0 WDT` and `0 EX` instead of a bare `0`, and `np I` / `np II` for the `P_13_8` and `P_13_9` cases. Confirm the exact enumeration against the current FA(3) XSD before emitting them.
 
 ### Invoice type (`RodzajFaktury`): `VAT` standard · `KOR` correcting · `ZAL` advance · `ROZ` settlement
 ### Payment method (`FormaPlatnosci`): `1` cash · `3` card · `5` offset · `6` transfer
