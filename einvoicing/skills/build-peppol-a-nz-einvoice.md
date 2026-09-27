@@ -35,7 +35,7 @@
 
 ```
 Invoice
-├── cbc:CustomizationID  (urn:cen.eu:en16931:2017#conformant#urn:fdc:peppol.eu:2017:poacc:billing:international:aunz:3.0)
+├── cbc:CustomizationID  (urn:cen.eu:en16931:2017#compliant#urn:fdc:peppol.eu:2017:poacc:billing:international:aunz:3.0)
 ├── cbc:ProfileID        (urn:fdc:peppol.eu:2017:poacc:billing:01:1.0)
 ├── cbc:ID / IssueDate / DueDate / InvoiceTypeCode / DocumentCurrencyCode (AUD)
 ├── cac:AccountingSupplierParty  (EndpointID schemeID="0151" = ABN; PartyTaxScheme GST)
@@ -63,7 +63,7 @@ GST category codes: `S` standard (10%), `Z` zero/GST-free, `E` exempt/input-taxe
 <Invoice xmlns="urn:oasis:names:specification:ubl:schema:xsd:Invoice-2"
   xmlns:cac="urn:oasis:names:specification:ubl:schema:xsd:CommonAggregateComponents-2"
   xmlns:cbc="urn:oasis:names:specification:ubl:schema:xsd:CommonBasicComponents-2">
-  <cbc:CustomizationID>urn:cen.eu:en16931:2017#conformant#urn:fdc:peppol.eu:2017:poacc:billing:international:aunz:3.0</cbc:CustomizationID>
+  <cbc:CustomizationID>urn:cen.eu:en16931:2017#compliant#urn:fdc:peppol.eu:2017:poacc:billing:international:aunz:3.0</cbc:CustomizationID>
   <cbc:ProfileID>urn:fdc:peppol.eu:2017:poacc:billing:01:1.0</cbc:ProfileID>
   <cbc:ID>INV-1001</cbc:ID>
   <cbc:IssueDate>2026-02-01</cbc:IssueDate>
@@ -107,4 +107,4 @@ GST category codes: `S` standard (10%), `Z` zero/GST-free, `E` exempt/input-taxe
 
 ---
 
-*Last updated: 2026-06-04 — confirm the active A-NZ Peppol BIS Billing version, ABN endpoint scheme, and schematron against the current ATO Peppol Authority specifications before use.*
+*Last updated: 2026-09-27 — confirm the active A-NZ Peppol BIS Billing version, ABN endpoint scheme, and schematron against the current ATO Peppol Authority specifications before use.*
