@@ -1,6 +1,6 @@
 # Testing the FinchContext skills library
 
-This repo is a **content library**: ~258 markdown skill-documents (across 24
+This repo is a **content library**: 513 markdown skill-documents (across 40
 regions) that turn ordinary source data into the exact regulatory file format a
 tax authority / e-invoicing system requires (JSON, UBL/PINT XML, goAML XML,
 iXBRL/ESEF, X12 EDI, CSV, PDF/A …), plus a Node build (`build.mjs`) that renders
@@ -92,7 +92,7 @@ These are real findings the suite tracks so they can't grow silently:
 **Why pytest:** the validation tooling for these filing formats is
 overwhelmingly Python — `xmlschema`/`lxml` (XSD), `saxonche` (Schematron via
 XSLT 3.0), Arelle (iXBRL/ESEF), `jsonschema` — and CI already runs Python.
-pytest's parametrization sweeps one assertion across all 258 examples at once.
+pytest's parametrization sweeps one assertion across all 513 examples at once.
 
 Location: `tests/examples/`. Helper `_extract.py` pulls fenced code blocks from
 each skill and distinguishes the **complete worked-example artifact** from
@@ -116,7 +116,7 @@ Two strictness tiers:
    or `XSD_MAP` (XML). Wired today:
 
    - **HMRC MTD VAT** — `SCHEMA_MAP` → `schemas/uk/mtd-vat-return.schema.json`.
-   - **10 US skills** across four self-contained validators (no licensed XSDs):
+   - **15 US skills** across self-contained validators (no licensed XSDs):
      - *JSON Schema* (`SCHEMA_MAP`, `schemas/us/`): OFAC SDN screening, the
        e-discovery production-QC report, the PII/PHI detection record, and the
        review-coding protocol.
@@ -129,16 +129,22 @@ Two strictness tiers:
        1998B e-billing (format id + 24-field pipe rows terminated by `[]`),
        the ASC X12 837 claim (ISA/GS/ST↔SE/GE/IEA envelope balance — SE/GE/IEA
        counts and control numbers reconcile), and the X12 834 enrollment and
-       270 eligibility transaction sets (ST↔SE inclusive segment count and
-       control-number echo — *this caught the 834 example's `SE` count being
-       off by one*). Each validator is negative-tested to confirm it rejects
-       malformed input.
+       270 eligibility, 820 premium-payment and 277CA claim-acknowledgment
+       transaction sets (ST↔SE inclusive segment count and control-number
+       echo — *this caught the 834, 820 and 277CA examples' `SE` counts being
+       wrong*), and the NACHA ACH file (94-character records in 1/5/6/8/9
+       order with all-9 blocking filler, entry/addenda counts, entry hash,
+       debit/credit totals, batch and block counts recomputed from the
+       entries, and every routing number passing the ABA check digit — *this
+       caught an example whose records were 83–93 characters wide and whose
+       RDFI routing number failed its own check digit*). Each validator is
+       negative-tested to confirm it rejects malformed input.
 
 ### Coverage ledger
 
-`test_coverage.py` asserts that **every one of the 258 skills** is either
-touched by a Layer 2 validator (60 today) or explicitly registered in
-`tests/examples/prose_only_examples.txt` (198 today) — skills whose worked
+`test_coverage.py` asserts that **every one of the 513 skills** is either
+touched by a Layer 2 validator (302 today) or explicitly registered in
+`tests/examples/prose_only_examples.txt` (211 today) — skills whose worked
 example is a prose outline or teaching fragment with nothing machine-checkable
 (e.g. the Czech DPHDP3 skill shows a line-by-line summary, not literal XML).
 Like Layer 1's `KNOWN_ORPHANS`, the ledger must match reality exactly: a new

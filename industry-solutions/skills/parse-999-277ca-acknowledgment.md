@@ -67,7 +67,7 @@ HL*5*3*PT~
 NM1*QC*1*DOE*JOHN~
 TRN*2*CLM-88102~
 STC*A3:562:85*20260618*U*180~
-SE*20*0001~
+SE*18*0001~
 ```
 
 ### Output — triage dataset
@@ -169,4 +169,4 @@ SE*20*0001~
 - [ ] Rejected claims carry a concrete fix and a timely-filing-aware resubmit deadline
 - [ ] Reconciliation counts recomputed and tied to the 837 submission
 
-*Last updated: 2026-07-04 — claim-status category/status code lists are maintained externally (X12/WPC) and revised; verify current lists and your payer's companion guide before triaging.*
+*Last updated: 2026-09-27 — claim-status category/status code lists are maintained externally (X12/WPC) and revised; verify current lists and your payer's companion guide before triaging.*

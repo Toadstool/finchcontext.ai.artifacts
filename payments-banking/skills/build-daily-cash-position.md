@@ -182,7 +182,7 @@ The EUR collection is **not** a committed flow today: its value date is tomorrow
       "targetVariance": 103980.45
     },
     {
-      "accountId": "GB29BARC20040199998765",
+      "accountId": "GB29BARC20040199349876",
       "bank": "Barclays",
       "bic": "BARCGB22",
       "currency": "GBP",
@@ -220,7 +220,7 @@ The EUR collection is **not** a committed flow today: its value date is tomorrow
     {
       "id": "PR-2608",
       "type": "disbursement",
-      "account": "GB29BARC20040199998765",
+      "account": "GB29BARC20040199349876",
       "currency": "GBP",
       "amount": -214806.40,
       "certainty": "committed",
@@ -260,7 +260,7 @@ The EUR collection is **not** a committed flow today: its value date is tomorrow
       "type": "fund",
       "priority": 1,
       "from": "DE89370400440532013000",
-      "to": "GB29BARC20040199998765",
+      "to": "GB29BARC20040199349876",
       "amount": 214807.00,
       "currency": "GBP",
       "reason": "Disbursement account must cover payment run PR-2608 before release.",
@@ -308,4 +308,4 @@ Transformations shown explicitly: `412 300.55 + (38 100.00 − 96 420.10)` → `
 
 ---
 
-*Last updated: 2026-08-30 — confirm each bank's intraday cut-off times and your own FX rate source before acting on a funding or sweep instruction produced from this position.*
+*Last updated: 2026-09-27 — confirm each bank's intraday cut-off times and your own FX rate source before acting on a funding or sweep instruction produced from this position.*

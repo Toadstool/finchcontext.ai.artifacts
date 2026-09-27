@@ -634,10 +634,10 @@ NM1*IL*1*PARK*RILEY~
 RMR*IK*GRP-4471**389.75~
 RMR*IK*GRP-4471-ADJ**-389.75~
 ADX*-389.75*52~
-SE*17*0001~
+SE*18*0001~
 ```
 
-*Normalisation notes:* BPR02 = 512.40 + 512.40 + 389.75 − 389.75 = **1,024.80 (recomputed)**; the retro-termed member carries a premium line **and** a negative adjustment line with `ADX` reason `52`; TRN02 matches the ACH trace so the carrier can reassociate cash; SE01 = 17 segments counted ST through SE inclusive.
+*Normalisation notes:* BPR02 = 512.40 + 512.40 + 389.75 − 389.75 = **1,024.80 (recomputed)**; the retro-termed member carries a premium line **and** a negative adjustment line with `ADX` reason `52`; TRN02 matches the ACH trace so the carrier can reassociate cash; SE01 = 18 segments counted ST through SE inclusive.
 
 ---
 
@@ -697,7 +697,7 @@ ISA/GS envelopes
 - [ ] Envelope counts/control numbers balanced (SE/GE/IEA)
 - [ ] Validated against the payer's 820 companion guide before transmission
 
-*Last updated: 2026-07-04 — verify the 005010X218 implementation guide and the carrier's companion guide (identifier qualifiers, adjustment codes) before transmitting.*
+*Last updated: 2026-09-27 — verify the 005010X218 implementation guide and the carrier's companion guide (identifier qualifiers, adjustment codes) before transmitting.*
 
 > **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
 
@@ -1793,7 +1793,7 @@ HL*5*3*PT~
 NM1*QC*1*DOE*JOHN~
 TRN*2*CLM-88102~
 STC*A3:562:85*20260618*U*180~
-SE*20*0001~
+SE*18*0001~
 ```
 
 ### Output — triage dataset
@@ -1895,7 +1895,7 @@ SE*20*0001~
 - [ ] Rejected claims carry a concrete fix and a timely-filing-aware resubmit deadline
 - [ ] Reconciliation counts recomputed and tied to the 837 submission
 
-*Last updated: 2026-07-04 — claim-status category/status code lists are maintained externally (X12/WPC) and revised; verify current lists and your payer's companion guide before triaging.*
+*Last updated: 2026-09-27 — claim-status category/status code lists are maintained externally (X12/WPC) and revised; verify current lists and your payer's companion guide before triaging.*
 
 > **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
 
