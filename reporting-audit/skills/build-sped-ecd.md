@@ -14,7 +14,7 @@
 ## When this applies
 
 - Legal entities under **lucro real** (mandatory), most under lucro presumido that distribute exempt profits above the presumption, and others per the current Instrução Normativa — filed **annually** per CNPJ.
-- The ECD is the source book the **ECF recovers** (see `tax/build-sped-ecf.md`): file the ECD first; the ECF's opening balances must match it.
+- The ECD is the source book the **ECF recovers** (see `income-corporate-tax/skills/build-sped-ecf.md`): file the ECD first; the ECF's opening balances must match it.
 
 ---
 

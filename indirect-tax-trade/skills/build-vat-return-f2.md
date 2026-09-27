@@ -7,7 +7,7 @@
 **Does:** Takes the period's sales and purchase data — ideally the myDATA-classified ledger — and produces the **F2 periodic VAT return** box dataset: outputs by rate, output VAT, inputs, deductible input VAT, and the settlement (credit carried / amount payable), ready to key into or upload at myAADE.
 **Schema version:** F2 (Φ2) periodic VAT declaration (box codes per the current AADE form)
 
-> Greece reconciles the F2 **against the myDATA ledger**: outputs must tie to the period's transmitted income documents and deductible input VAT to the expenses classifications (see `mydata/build-mydata-invoice.md` and `mydata/build-mydata-expenses-classification.md`). Filing cadence follows the books: **monthly** for double-entry, **quarterly** for simplified books; due the last working day of the month after the period. Box codes are stable in shape but renumber occasionally — verify against the current form before keying.
+> Greece reconciles the F2 **against the myDATA ledger**: outputs must tie to the period's transmitted income documents and deductible input VAT to the expenses classifications (see `einvoicing/skills/build-mydata-invoice.md` and `einvoicing/skills/build-mydata-expenses-classification.md`). Filing cadence follows the books: **monthly** for double-entry, **quarterly** for simplified books; due the last working day of the month after the period. Box codes are stable in shape but renumber occasionally — verify against the current form before keying.
 
 ---
 

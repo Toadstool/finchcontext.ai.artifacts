@@ -15,7 +15,7 @@
 
 - A group entity preparing the Local File component of its transfer-pricing documentation for a fiscal year.
 - Use it to organise controlled transactions, the functional analysis, the method selection and the economic (benchmarking) analysis into the OECD outline.
-- Pairs with the Master File (see `transfer-pricing/build-tp-master-file.md`) and the CbCR (see `european-union/tax/build-cbcr-dac4-xml.md`) in the three-tier documentation set.
+- Pairs with the Master File (see `income-corporate-tax/skills/build-tp-master-file.md`) and the CbCR (see `income-corporate-tax/skills/build-cbcr-dac4-xml.md`) in the three-tier documentation set.
 
 ---
 

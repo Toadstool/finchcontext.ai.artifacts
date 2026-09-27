@@ -15,7 +15,7 @@
 
 - An Irish VAT-registered trader completing the annual RTD that analyses the year's trade by VAT rate.
 - Use it to allocate sales, EU/non-EU acquisitions and purchases-for-resale and other deductible purchases into the RTD's rate columns.
-- Not for the periodic VAT3 return (see `vat/build-vat3-return.md`) — the RTD reconciles to it.
+- Not for the periodic VAT3 return (see `indirect-tax-trade/skills/build-vat3-return.md`) — the RTD reconciles to it.
 
 ---
 

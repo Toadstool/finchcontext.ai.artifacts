@@ -15,7 +15,7 @@
 
 - An Israeli employer reconciling the year's payroll withholding for all employees.
 - Use it to build the per-employee annual lines and reconcile them to the Form 102 monthly remittances.
-- Not for the monthly Form 102 (see `payroll/build-form-102-employer-report.md`).
+- Not for the monthly Form 102 (see `payroll/skills/build-form-102-employer-report.md`).
 
 ---
 

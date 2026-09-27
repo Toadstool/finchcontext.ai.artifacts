@@ -15,7 +15,7 @@
 
 - A Mexican employer determining its monthly/bimonthly IMSS, RCV and INFONAVIT obligations.
 - Use it to compute each worker's SBC and the employer/worker quotas across the branches, and the totals to pay via SUA.
-- Not for the CFDI de Nómina payroll receipt (see `payroll/generate-cfdi-nomina-xml.md`).
+- Not for the CFDI de Nómina payroll receipt (see `payroll/skills/generate-cfdi-nomina-xml.md`).
 
 ---
 

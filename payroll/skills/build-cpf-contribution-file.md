@@ -15,7 +15,7 @@
 
 - Every Singapore employer with employees who are Singapore Citizens or Permanent Residents must pay monthly CPF.
 - Use it to turn gross pay into the contribution amounts and community-fund deductions for CPF EZPay.
-- Not for foreign employees on work passes (no CPF; only the Foreign Worker Levy, out of scope) and not for IR8A year-end income reporting (see `payroll/build-ir8a-ais.md`).
+- Not for foreign employees on work passes (no CPF; only the Foreign Worker Levy, out of scope) and not for IR8A year-end income reporting (see `payroll/skills/build-ir8a-ais.md`).
 
 ---
 

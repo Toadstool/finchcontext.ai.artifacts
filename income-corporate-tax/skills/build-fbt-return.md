@@ -7,7 +7,7 @@
 **Does:** Takes the employer's benefit registers for the FBT year (cars, loans, expense payments, entertainment, car parking, LAFHA, residual benefits) and produces the **FBT return** item-by-item dataset — taxable values by category, Type 1/Type 2 gross-up split, fringe benefits taxable amount, and tax payable — plus the per-employee **reportable fringe benefits amounts (RFBA)** that must flow to Single Touch Payroll.
 **Schema version:** ATO FBT return (annual form; PLS/SBR lodgment); FBT year ending 31 March
 
-> FBT runs on its **own year (1 April – 31 March)** and its own arithmetic: taxable values are grossed up by **Type 1** (employer entitled to GST credits on the benefit) or **Type 2** factors, and taxed at the top-rate-equivalent FBT rate. The gross-up factors and rate move with the top marginal rate — take the current year's numbers from the ATO before computing. The return reconciles to payroll: employees whose individual fringe benefits total exceeds the RFBA threshold get a Type-2-grossed amount reported through STP (see `payroll/build-stp-pay-event.md`).
+> FBT runs on its **own year (1 April – 31 March)** and its own arithmetic: taxable values are grossed up by **Type 1** (employer entitled to GST credits on the benefit) or **Type 2** factors, and taxed at the top-rate-equivalent FBT rate. The gross-up factors and rate move with the top marginal rate — take the current year's numbers from the ATO before computing. The return reconciles to payroll: employees whose individual fringe benefits total exceeds the RFBA threshold get a Type-2-grossed amount reported through STP (see `payroll/skills/build-stp-pay-event.md`).
 
 ---
 

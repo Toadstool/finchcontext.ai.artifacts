@@ -14,7 +14,7 @@
 ## When this applies
 
 - Every Italian **sostituto d'imposta** (employer or client who withheld tax) certifying: employee income (*lavoro dipendente e assimilati*), self-employed/professional fees (*lavoro autonomo*), commissions (*provvigioni*), and *redditi diversi* subject to withholding.
-- The CU data feeds the percipiente's pre-filled return and must **reconcile to the year's F24 payments** and to the Modello 770 quadri (see `tax/build-modello-770.md`).
+- The CU data feeds the percipiente's pre-filled return and must **reconcile to the year's F24 payments** and to the Modello 770 quadri (see `income-corporate-tax/skills/build-modello-770.md`).
 
 ---
 

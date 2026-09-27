@@ -14,7 +14,7 @@
 ## When this applies
 
 - A new payee provides a TFN declaration and the employer reports the tax-affecting details to the ATO (electronically, where still required) and configures payroll withholding.
-- The same inputs drive the **STP Phase 2 tax treatment code** (see `payroll/build-stp-pay-event.md`).
+- The same inputs drive the **STP Phase 2 tax treatment code** (see `payroll/skills/build-stp-pay-event.md`).
 - Not for the pay/withholding amounts themselves (those flow through STP).
 
 ---

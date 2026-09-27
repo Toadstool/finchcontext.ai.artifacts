@@ -15,7 +15,7 @@
 
 - A Thai withholding agent reporting tax withheld on service fees, rent, professional fees, etc.
 - Use it to split payees into P.N.D.3 (individuals) and P.N.D.53 (juristic persons) and compute the withholding.
-- Not for payroll withholding on salaries (that is P.N.D.1, see `payroll/build-pnd1-withholding-return.md`).
+- Not for payroll withholding on salaries (that is P.N.D.1, see `payroll/skills/build-pnd1-withholding-return.md`).
 
 ---
 

@@ -7,7 +7,7 @@
 **Does:** Takes the taxable period's sales/service ledgers and produces the **SST-02** return dataset — taxable value and tax by rate for sales tax and by service group for service tax, exemptions, credit notes and the payable total — ready to file in the MySST portal.
 **Schema version:** SST-02 (MySST portal return; service-tax groups and rates per the current RMCD orders)
 
-> SST is **not a VAT**: there is no input-tax credit. Sales tax (5%/10%) is charged once by registered manufacturers/importers; service tax (6%/8% by group) by registered service providers — and the **rate depends on the service group**, several of which changed rate in recent budgets. The return covers a **2-month taxable period** and is due (with payment) by the **last day of the month following** the period's end. Verify current rates, group scopes and thresholds against the RMCD orders before filing; the MyInvois e-invoices for the period (see `einvoicing/build-myinvois-einvoice.md`) are the natural reconciliation source.
+> SST is **not a VAT**: there is no input-tax credit. Sales tax (5%/10%) is charged once by registered manufacturers/importers; service tax (6%/8% by group) by registered service providers — and the **rate depends on the service group**, several of which changed rate in recent budgets. The return covers a **2-month taxable period** and is due (with payment) by the **last day of the month following** the period's end. Verify current rates, group scopes and thresholds against the RMCD orders before filing; the MyInvois e-invoices for the period (see `einvoicing/skills/build-myinvois-einvoice.md`) are the natural reconciliation source.
 
 ---
 

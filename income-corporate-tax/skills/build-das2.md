@@ -15,7 +15,7 @@
 
 - A French business that paid fees, commissions, brokerage, rebates or benefits-in-kind to third parties (non-employees) during the year.
 - Use it to list each beneficiary and the amounts by nature, applying the reporting threshold.
-- Not for payroll (DSN salaries) or PASRAU withholding (see `social-security/build-pasrau-declaration.md`).
+- Not for payroll (DSN salaries) or PASRAU withholding (see `payroll/skills/build-pasrau-declaration.md`).
 
 ---
 

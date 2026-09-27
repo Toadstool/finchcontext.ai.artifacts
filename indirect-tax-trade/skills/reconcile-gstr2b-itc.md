@@ -15,7 +15,7 @@
 
 - A registered buyer reconciles purchases booked in its accounts against the ITC reflected in GSTR-2B for a tax period, before filing GSTR-3B.
 - Identifies invoices in books-not-in-2B (defer the claim), in-2B-not-in-books (book or query), and value/tax mismatches.
-- Not for generating GSTR-1 (supplier outward) or the GSTR-9 annual return (see `gst/build-gstr9-json.md`).
+- Not for generating GSTR-1 (supplier outward) or the GSTR-9 annual return (see `indirect-tax-trade/skills/build-gstr9-json.md`).
 
 ---
 

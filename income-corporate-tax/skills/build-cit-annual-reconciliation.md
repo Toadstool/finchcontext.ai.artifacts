@@ -15,7 +15,7 @@
 
 - A Chinese resident enterprise completing its annual CIT reconciliation (汇算清缴).
 - Use it to adjust accounting profit by the statutory increase/decrease items, apply losses and the rate, and net off quarterly prepayments.
-- Not for the IIT withholding declaration (see `tax/build-iit-withholding-filing.md`) or VAT (see `vat/build-vat-filing-data.md`).
+- Not for the IIT withholding declaration (see `income-corporate-tax/skills/build-iit-withholding-filing.md`) or VAT (see `indirect-tax-trade/skills/build-vat-filing-data.md`).
 
 ---
 

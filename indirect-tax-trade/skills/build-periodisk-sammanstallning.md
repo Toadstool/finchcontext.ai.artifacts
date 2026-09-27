@@ -15,7 +15,7 @@
 
 - A Swedish VAT-registered business making intra-Community supplies of goods (0%) or B2B services taxed in the customer's member state.
 - Use it to list each EU customer and the value supplied for the period.
-- Not for the momsdeklaration itself (see `vat/build-momsdeklaration.md`).
+- Not for the momsdeklaration itself (see `indirect-tax-trade/skills/build-momsdeklaration.md`).
 
 ---
 

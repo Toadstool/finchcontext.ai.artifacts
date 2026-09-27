@@ -14,7 +14,7 @@
 ## When this applies
 
 - Every sostituto d'imposta that withheld tax during the year: employers (IRPEF on wages, addizionali), clients of professionals (ritenute d'acconto), payers of dividends/interest (capital-income quadri), condominiums.
-- Prerequisite inputs: the year's **CU flusso** totals (see `payroll/build-certificazione-unica-xml.md`) and the **F24** payment history (see `build-f24-delega-pagamento.md`).
+- Prerequisite inputs: the year's **CU flusso** totals (see `payroll/skills/build-certificazione-unica-xml.md`) and the **F24** payment history (see `build-f24-delega-pagamento.md`).
 
 ---
 
