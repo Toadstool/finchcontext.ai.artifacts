@@ -216,7 +216,7 @@ Convert sales and purchase data into the IRAS GST F5 return boxes (JSON) — sta
 
 - A GST-registered business files its periodic **GST F5** (usually quarterly; some file monthly).
 - Use it to consolidate output tax on supplies and input tax on purchases into the 15 prescribed boxes.
-- Not for the e-invoice document itself (see `einvoicing/build-invoicenow-peppol-invoice.md`); not for GST F7 (correction) or F8 (final) — those reuse the same boxes with different context.
+- Not for the e-invoice document itself (see `einvoicing/skills/build-invoicenow-peppol-invoice.md`); not for GST F7 (correction) or F8 (final) — those reuse the same boxes with different context.
 
 ---
 

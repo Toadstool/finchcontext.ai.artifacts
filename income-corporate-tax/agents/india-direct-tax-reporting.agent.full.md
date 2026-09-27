@@ -345,7 +345,7 @@ Convert books, GST and TDS data into the clause-by-clause Form 3CA/3CB-3CD JSON 
 ## When this applies
 
 - Businesses with turnover above the section 44AB threshold (higher limit where cash transactions are ≤ 5%), professionals above the receipts limit, and presumptive-scheme opt-outs — audited annually, report filed by the CA on the portal and **accepted by the assessee** online.
-- The 3CD reconciles to the other filings this library covers: GSTR returns (clause 4 & 44), TDS returns (clause 34 ↔ `tds/build-tds-return-26q-24q-fvu.md`), and the books.
+- The 3CD reconciles to the other filings this library covers: GSTR returns (clause 4 & 44), TDS returns (clause 34 ↔ `income-corporate-tax/skills/build-tds-return-26q-24q-fvu.md`), and the books.
 
 ---
 

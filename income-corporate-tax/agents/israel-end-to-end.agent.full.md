@@ -525,7 +525,7 @@ Convert a year's payroll into the Israeli Form 126 annual withholding reconcilia
 
 - An Israeli employer reconciling the year's payroll withholding for all employees.
 - Use it to build the per-employee annual lines and reconcile them to the Form 102 monthly remittances.
-- Not for the monthly Form 102 (see `payroll/build-form-102-employer-report.md`).
+- Not for the monthly Form 102 (see `payroll/skills/build-form-102-employer-report.md`).
 
 ---
 
@@ -667,7 +667,7 @@ Convert accounting records into the Israel Tax Authority uniform-structure expor
 
 - An Israeli business with computerised bookkeeping that must be able to export its records in the uniform structure for a tax audit.
 - Use it to map the ledger, documents and inventory into the fixed record types (A100 opening, C100 documents, D110/D120 document lines, B100 journal entries, M100 inventory, Z900 closing).
-- Not for the periodic VAT return / PCN874 (see `vat/build-vat-return-pcn874.md`) or Form 126.
+- Not for the periodic VAT return / PCN874 (see `indirect-tax-trade/skills/build-vat-return-pcn874.md`) or Form 126.
 
 ---
 

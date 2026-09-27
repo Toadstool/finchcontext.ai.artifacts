@@ -17,335 +17,13 @@ This is the complete, self-contained agent: every skill step below includes the 
 
 **Type:** Custom
 
-Collect the source data for the United Kingdom Risk, Compliance & Legal cycle (PDFs, CSVs, ledger/payroll exports, JSON). Confirm the legal entity, identifiers (tax / registration numbers) and the period in scope, then confirm which of these outputs are required this cycle: Build Extended Disclosure Order Draft (PD57AD Models A–E); Build LEDES 1998B Billing File — UK Solicitor (Fixed-Layout); Build Electronic Documents Questionnaire (PD31B EDQ); Generate UK Litigation Hold Notice (PD57AD-aligned); Build a DSAR Response & Disclosure Log; Generate FCA RegData / BoE BEEDS Return (XBRL).
+Collect the source data for the United Kingdom Risk, Compliance & Legal cycle (PDFs, CSVs, ledger/payroll exports, JSON). Confirm the legal entity, identifiers (tax / registration numbers) and the period in scope, then confirm which of these outputs are required this cycle: Build a DSAR Response & Disclosure Log; Generate FCA RegData / BoE BEEDS Return (XBRL); Build Extended Disclosure Order Draft (PD57AD Models A–E); Build LEDES 1998B Billing File — UK Solicitor (Fixed-Layout); Build Electronic Documents Questionnaire (PD31B EDQ); Generate UK Litigation Hold Notice (PD57AD-aligned).
 
 > **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
 
 ---
 
-### Step 2: Build Extended Disclosure Order Draft (PD57AD Models A–E)
-
-**Type:** Skill  
-**Region:** uk  
-**Skill ID:** `f1301980-2c05-4a90-b3be-0cbe84a34808`
-
-Assemble the agreed Issues for Disclosure and proposed search parameters into a draft Extended Disclosure order under CPR PD57AD — assigning a Disclosure Model (A–E) per issue, recording custodians, sources, date ranges and search terms in the Disclosure Review Document, with proportionality and costs, and a worked example for the CMC.
-
-**Full skill instructions — Build Extended Disclosure Order Draft (PD57AD Models A–E):**
-
-# Build Extended Disclosure Order Draft (PD57AD Models A–E)
-
-## Skill: Assemble Issues for Disclosure and search params into an Extended Disclosure draft
-
-**Region:** United Kingdom
-**Category:** Legal / eDiscovery
-**Does:** Takes the agreed **Issues for Disclosure** and proposed search parameters and assembles a draft **Extended Disclosure order**, assigning a **Disclosure Model (A–E)** to each issue and recording search terms, sources and custodians, under **CPR PD57AD**.
-**Spec:** **CPR Practice Direction 57AD** — Disclosure in the Business & Property Courts; Disclosure Review Document (DRD) / Extended Disclosure Models A–E
-
-> Used in the Business & Property Courts disclosure regime. The draft order and DRD-style content below follow PD57AD and the DRD, not a verbatim schema.
-
----
-## When this applies
-- A claim in the **Business & Property Courts** subject to **PD57AD** (after Initial Disclosure, where Extended Disclosure is sought).
-- The parties have produced a **List of Issues for Disclosure** and are completing the **Disclosure Review Document (DRD)** before the CMC.
-- Each issue is matched to a Disclosure Model and (for Models C–E) to search parameters.
-
----
-## Structure (issues + search → Extended Disclosure draft)
-```
-For each Issue for Disclosure:
-  - Issue reference and short description
-  - Disclosure Model requested:
-      Model A — no search-based disclosure (known adverse docs only)
-      Model B — limited disclosure (key/known docs)
-      Model C — request-led search-based (specified requests)
-      Model D — narrow/broad search-based ("train of inquiry" optional)
-      Model E — wide search (exceptional; train of inquiry)
-  - For C–E: custodians, data sources, date ranges, keyword/concept
-    search terms, document types, technology (TAR/CAL) if used
-DRD Section 2: search/data summary, proportionality, costs estimate
-Draft order: models per issue, search methodology, timetable
-```
-
----
-## Data rules
-- **Model per issue** — every Issue for Disclosure assigned a Model (A–E); narrative justification for C–E.
-- **Known adverse documents** — duty to disclose persists under **all** models (PD57AD para 3.1(2)).
-- **Search parameters** — custodians, sources, date ranges and search terms defined proportionately; technology-assisted review noted where used.
-- **Proportionality / costs** — DRD records reasonableness factors and a costs estimate; over-broad searches challenged.
-- **Identifiers** — claim number, parties, court; consistency with the List of Issues.
-
----
-## Worked example (outline)
-```
-Claim BL-2026-000123, Acme Ltd v Beta plc
-  Issue 1 (existence of oral variation): Model C — 3 custodians,
-    Exchange + Teams, 2023-01..2024-06, terms ("variation" w/2 "supply") ...
-  Issue 2 (quantum of loss): Model B — known finance docs only
-  Issue 3 (notice of breach): Model D — 4 custodians, broad search, TAR
-  DRD costs estimate £85,000; draft order with per-issue models + timetable
-```
-Filed with the DRD ahead of the CMC; the court orders the Models adopted.
-
----
-## Validation checklist
-- [ ] Every **Issue for Disclosure** assigned a **Model A–E**
-- [ ] **Known adverse documents** duty acknowledged across all models
-- [ ] For **C–E**: custodians, sources, date ranges, search terms set out
-- [ ] **Proportionality** and **costs estimate** in the DRD
-- [ ] **TAR/CAL** methodology noted where used
-- [ ] Claim number / parties consistent with the List of Issues
-- [ ] Draft order and timetable ready for the CMC
-
----
-*Last updated: 2026-06-04 — confirm the current CPR PD57AD, Disclosure Review Document and Model definitions against current authority (justice.gov.uk, CPR PD57AD) guidance before use.*
-
-> **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
-
----
-
-### Step 3: Build LEDES 1998B Billing File — UK Solicitor (Fixed-Layout)
-
-**Type:** Skill  
-**Region:** uk  
-**Skill ID:** `5bc1043d-f6d1-4d1a-88e1-05be9b6e4646`
-
-Assemble a UK law firm's recorded time and disbursement entries into a LEDES 1998B pipe-delimited electronic billing file for a client's e-billing system — UTBMS task/activity/expense codes, F/E line types, GBP 2-decimal amounts and INVOICE_TOTAL reconciliation, with a worked example.
-
-**Full skill instructions — Build LEDES 1998B Billing File — UK Solicitor (Fixed-Layout):**
-
-# Build LEDES 1998B Billing File — UK Solicitor (Fixed-Layout)
-
-## Skill: Assemble UK solicitor time and expense into a LEDES 1998B file
-
-**Region:** United Kingdom
-**Category:** Legal / eDiscovery
-**Does:** Takes a UK law firm's recorded **time and disbursement** entries and assembles the **LEDES 1998B** electronic billing file for submission to a client's e-billing / matter-management system, coded with UTBMS task/activity codes and GBP amounts.
-**Spec:** **LEDES Oversight Committee (LOC)** — **LEDES 1998B** pipe-delimited fixed-layout, UTBMS task/activity/expense codes
-
-> A standard format for transmitting legal invoices to clients electronically. Field names below follow the LEDES 1998B layout, not a verbatim schema.
-
----
-## When this applies
-- A UK firm bills a corporate/insurer client that mandates **LEDES e-billing** (often litigation/eDiscovery matters).
-- One invoice (or multiple) per file; line items are fee (time) or expense (disbursement) entries.
-- Amounts in **GBP**; UK VAT shown where charged.
-
----
-## Structure (entries → LEDES 1998B)
-```
-Line 1 header: LEDES1998B[]
-Line 2 field names (pipe-delimited, terminated with [])
-  INVOICE_DATE|INVOICE_NUMBER|CLIENT_ID|LAW_FIRM_MATTER_ID|
-  INVOICE_TOTAL|BILLING_START_DATE|BILLING_END_DATE|
-  INVOICE_DESCRIPTION|LINE_ITEM_NUMBER|EXP/FEE/INV_ADJ_TYPE|
-  LINE_ITEM_NUMBER_OF_UNITS|LINE_ITEM_ADJUSTMENT_AMOUNT|
-  LINE_ITEM_TOTAL|LINE_ITEM_DATE|LINE_ITEM_TASK_CODE|
-  LINE_ITEM_EXPENSE_CODE|LINE_ITEM_ACTIVITY_CODE|TIMEKEEPER_ID|
-  LINE_ITEM_DESCRIPTION|LAW_FIRM_ID|LINE_ITEM_UNIT_COST|
-  TIMEKEEPER_NAME|TIMEKEEPER_CLASSIFICATION|CLIENT_MATTER_ID[]
-Data rows: one per line item, each ending []
-```
-
----
-## Data rules
-- **Delimiter** — pipe `|`; every record terminated with the `[]` end-of-line token.
-- **EXP/FEE type** — `F` for fee (time), `E` for expense (disbursement), `IF`/`IE` for adjustments.
-- **UTBMS codes** — task (Lxxx litigation), activity (Axxx) and expense (Exxx) codes per the agreed code set.
-- **GBP rounding** — monetary fields to **2 decimals**; INVOICE_TOTAL must equal the sum of LINE_ITEM_TOTAL.
-- **Dates** — `YYYYMMDD`; consistent invoice/billing period.
-- **Identifiers** — CLIENT_ID, LAW_FIRM_MATTER_ID/CLIENT_MATTER_ID, TIMEKEEPER_ID; INVOICE_NUMBER unique.
-
----
-## Worked example (outline)
-```
-LEDES1998B[]
-INVOICE_DATE|INVOICE_NUMBER|...|CLIENT_MATTER_ID[]
-20260531|INV-2026-044|ACME|M-1001|3120.00|20260501|20260531|May fees|1|F|3.00|0.00|975.00|20260512|L210|||TK-07|Review disclosure docs|FIRM01|325.00|J Smith|Associate|M-1001[]
-20260531|INV-2026-044|ACME|M-1001|3120.00|...|2|E|1.00|0.00|45.00|20260520|||E118|Court filing fee|FIRM01|45.00|||M-1001[]
-```
-Invoice total £3,120.00 reconciles to line totals; uploaded to the client's e-billing portal.
-
----
-## Validation checklist
-- [ ] Header `LEDES1998B[]` and field-name row present
-- [ ] Every record terminated with `[]`, pipe-delimited
-- [ ] **F/E** types correct; valid **UTBMS** task/activity/expense codes
-- [ ] Monetary fields 2 dp in **GBP**; INVOICE_TOTAL = sum of line totals
-- [ ] Dates in `YYYYMMDD`
-- [ ] Unique **INVOICE_NUMBER**; client/matter/timekeeper IDs consistent
-- [ ] VAT handled per client e-billing requirements
-
----
-*Last updated: 2026-06-04 — confirm the current LEDES 1998B layout, UTBMS code set and client e-billing rules against current authority (ledes.org) guidance before use.*
-
-> **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
-
----
-
-### Step 4: Build Electronic Documents Questionnaire (PD31B EDQ)
-
-**Type:** Skill  
-**Region:** uk  
-**Skill ID:** `b322042d-4c29-4c7d-96ae-d4955283eecb`
-
-Assemble a party's inventory of electronically stored information into a completed Electronic Documents Questionnaire in the form annexed to CPR Practice Direction 31B — data sources, custodians, preservation, proposed search scope and exchange format, with a statement of truth, served ahead of the CMC, with a worked example.
-
-**Full skill instructions — Build Electronic Documents Questionnaire (PD31B EDQ):**
-
-# Build Electronic Documents Questionnaire (PD31B EDQ)
-
-## Skill: Assemble a case ESI inventory into a completed PD31B EDQ
-
-**Region:** United Kingdom
-**Category:** Legal / eDiscovery
-**Does:** Takes a party's inventory of **electronically stored information (ESI)** and assembles the completed **Electronic Documents Questionnaire** in the form annexed to **CPR Practice Direction 31B**, describing the documents, sources, custodians, and proposed search and disclosure approach.
-**Spec:** **CPR Practice Direction 31B** — Electronic Documents Questionnaire (the form annexed to PD31B)
-
-> The EDQ is exchanged in larger cases to inform discussion of electronic disclosure. Section/field names below follow the PD31B questionnaire, not a verbatim schema.
-
----
-## When this applies
-- Multi-track cases (typically outside the Business & Property Courts disclosure pilot/PD57AD) where the parties must address electronic disclosure under **CPR 31**.
-- Ordered or agreed to be completed and served, usually **not less than 14 days before** the first Case Management Conference.
-- Must be verified by a **statement of truth** signed by a person with knowledge of the ESI.
-
----
-## Structure (ESI inventory → EDQ sections)
-```
-Section 1 — Scope and extent of the search proposed
-  date ranges, custodians, document types, keyword/concept searches
-Section 2 — Data sources
-  per source: type (email, file share, mobile, cloud, backup),
-  custodian, approx. volume, format, accessibility/cost
-Section 3 — Preservation
-  steps taken to preserve ESI; deleted/overwritten data
-Section 4 — Tools and formats
-  review platform, de-duplication, proposed exchange format (native/TIFF/load file)
-Section 5 — Difficulties / disproportionality
-  Statement of Truth (signed, dated)
-```
-
----
-## Data rules
-- **Proportionality** — searches and sources framed against CPR 31.7 reasonable-search / proportionality factors (value, complexity, significance).
-- **Custodians and sources** — each data source tied to named custodians, locations and approximate volumes.
-- **Exchange format** — proposed disclosure format (native + metadata, or image + load file) stated and ideally agreed.
-- **Identifiers** — claim number, parties, court; consistency with the case statements.
-- **Statement of truth** — current CPR wording; signatory and date completed.
-
----
-## Worked example (outline)
-```
-Claim no. BL-2026-000123, Claimant Acme Ltd v Beta plc
-  Search scope: 01/01/2023–31/12/2025; 4 custodians; keywords (12 terms)
-  Sources: Exchange mailboxes (~80 GB), shared drive (~40 GB), 2 laptops
-  Preservation: legal hold issued 2026-02; backups suspended
-  Format: native + extracted text + standard load file
-  Statement of Truth signed by Head of Legal, 2026-06-01
-```
-Served on the other party and filed ahead of the CMC.
-
----
-## Validation checklist
-- [ ] All **data sources** and **custodians** listed with volumes/formats
-- [ ] **Search scope** (dates, keywords, types) stated and proportionate
-- [ ] **Preservation** steps described
-- [ ] Proposed **exchange format** specified
-- [ ] Claim number / parties consistent
-- [ ] **Statement of truth** signed and dated
-- [ ] Completed/served per the CMC timetable (≈14 days before)
-
----
-*Last updated: 2026-06-04 — confirm the current form, CPR PD31B wording, and timetable against current authority (justice.gov.uk, CPR Part 31 / PD31B) guidance before use.*
-
-> **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
-
----
-
-### Step 5: Generate UK Litigation Hold Notice (PD57AD-aligned)
-
-**Type:** Skill  
-**Region:** uk  
-**Skill ID:** `78e5a765-d173-4bc1-b030-3db09893103a`
-
-Assemble the matter facts and custodian list into a structured litigation hold (preservation) notice directing custodians and IT to preserve relevant documents and suspend auto-deletion, aligned with the document-preservation duties under CPR PD57AD (Business & Property Courts) and PD31A, with acknowledgment tracking and a worked example.
-
-**Full skill instructions — Generate UK Litigation Hold Notice (PD57AD-aligned):**
-
-# Generate UK Litigation Hold Notice (PD57AD-aligned)
-
-## Skill: Assemble matter facts and custodians into a UK litigation hold notice
-
-**Region:** United Kingdom
-**Category:** Legal / eDiscovery
-**Does:** Takes the matter facts and a custodian list and assembles a structured **litigation hold (preservation) notice** that directs custodians and IT to preserve relevant documents, aligned with the document-preservation duties under **CPR PD57AD** (Business & Property Courts) and PD31A.
-**Spec:** **CPR PD57AD** (Disclosure) / PD31A — duty to preserve documents; structured hold notice (custodian, trigger, in-scope data, IT instructions, acknowledgment)
-
-> A hold notice suspends routine deletion and instructs preservation once litigation is contemplated. Section names below follow standard hold-notice practice and the PD57AD preservation duty, not a prescribed form.
-
----
-## When this applies
-- Litigation is **contemplated or commenced** in the Business & Property Courts (PD57AD) or other courts (PD31A duty to preserve).
-- A party/legal team must instruct named **custodians** and **IT** to preserve potentially relevant documents and suspend auto-deletion.
-- Re-issued/refreshed periodically; lifted only by a formal release notice.
-
----
-## Structure (matter + custodians → hold notice)
-```
-1. Header: matter name/ref, date issued, issued by (solicitor/in-house)
-2. Trigger / background: nature of dispute, key dates, why preservation arises
-3. Scope: in-scope subject matter, relevant date range, parties/topics
-4. In-scope data types & sources:
-   email, documents, messaging (Teams/Slack/WhatsApp), shared drives,
-   cloud, mobile devices, databases, backups, physical documents
-5. Custodian instructions: do not delete/alter; preserve in place
-6. IT instructions: suspend auto-delete/retention purge, journaling,
-   hold backups, image leavers' devices
-7. Acknowledgment: each custodian confirms receipt and compliance
-8. Contact / questions; reminder of consequences (sanctions)
-```
-
----
-## Data rules
-- **Trigger date** — preservation duty arises when litigation is reasonably contemplated; the notice records the trigger and date.
-- **Scope** — subject matter and date range defined to be reasonable and proportionate (CPR 31.7 / PD57AD principles).
-- **Custodians** — each named individual/role listed; acknowledgments tracked.
-- **IT actions** — explicit instruction to suspend routine destruction (retention policies, mailbox cleanup, backup rotation) for in-scope data.
-- **Audit trail** — issue/acknowledgment/refresh/release dates retained to evidence compliance and defend against spoliation.
-
----
-## Worked example (outline)
-```
-Matter: Acme Ltd v Beta plc (BL-2026-000123), issued 2026-02-10 by Head of Legal
-Trigger: letter before claim received 2026-02-05
-Scope: supply contract dispute; date range 01/01/2023–present
-Custodians: 6 (Sales Director, 2 account managers, finance, 2 IT)
-Data: Exchange mailboxes, Teams chats, shared drive folder /Acme,
-      2 laptops, ERP order records
-IT: suspend 90-day mailbox purge + backup rotation for custodians
-Acknowledgments: tracked; refresh due 2026-08-10
-```
-Issued to all custodians and IT with acknowledgment tracking.
-
----
-## Validation checklist
-- [ ] **Trigger** and issue date recorded
-- [ ] **Scope** (subject matter + date range) defined and proportionate
-- [ ] All **custodians** named with acknowledgment tracking
-- [ ] **Data types/sources** itemised (incl. messaging, mobile, backups)
-- [ ] Explicit **IT instructions** to suspend auto-deletion
-- [ ] Consequences of non-compliance stated
-- [ ] **Refresh/release** process and audit trail in place
-
----
-*Last updated: 2026-06-04 — confirm the current CPR PD57AD / PD31A preservation duties and practice against current authority (justice.gov.uk, CPR) guidance before use.*
-
-> **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
-
----
-
-### Step 6: Build a DSAR Response & Disclosure Log
+### Step 2: Build a DSAR Response & Disclosure Log
 
 **Type:** Skill  
 **Region:** uk  
@@ -477,7 +155,7 @@ Checks shown: the one-month due date `2026-03-04` runs from the valid (identity-
 
 ---
 
-### Step 7: Generate FCA RegData / BoE BEEDS Return (XBRL)
+### Step 3: Generate FCA RegData / BoE BEEDS Return (XBRL)
 
 **Type:** Skill  
 **Region:** uk  
@@ -547,6 +225,328 @@ Submitted as an XBRL instance via RegData (FCA) or BEEDS (BoE) by the remittance
 
 ---
 *Last updated: 2026-06-04 — confirm the current schema/version, taxonomy, identifiers and remittance dates against current authority (fca.org.uk, bankofengland.co.uk, EBA) guidance before use.*
+
+> **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
+
+---
+
+### Step 4: Build Extended Disclosure Order Draft (PD57AD Models A–E)
+
+**Type:** Skill  
+**Region:** uk  
+**Skill ID:** `f1301980-2c05-4a90-b3be-0cbe84a34808`
+
+Assemble the agreed Issues for Disclosure and proposed search parameters into a draft Extended Disclosure order under CPR PD57AD — assigning a Disclosure Model (A–E) per issue, recording custodians, sources, date ranges and search terms in the Disclosure Review Document, with proportionality and costs, and a worked example for the CMC.
+
+**Full skill instructions — Build Extended Disclosure Order Draft (PD57AD Models A–E):**
+
+# Build Extended Disclosure Order Draft (PD57AD Models A–E)
+
+## Skill: Assemble Issues for Disclosure and search params into an Extended Disclosure draft
+
+**Region:** United Kingdom
+**Category:** Legal / eDiscovery
+**Does:** Takes the agreed **Issues for Disclosure** and proposed search parameters and assembles a draft **Extended Disclosure order**, assigning a **Disclosure Model (A–E)** to each issue and recording search terms, sources and custodians, under **CPR PD57AD**.
+**Spec:** **CPR Practice Direction 57AD** — Disclosure in the Business & Property Courts; Disclosure Review Document (DRD) / Extended Disclosure Models A–E
+
+> Used in the Business & Property Courts disclosure regime. The draft order and DRD-style content below follow PD57AD and the DRD, not a verbatim schema.
+
+---
+## When this applies
+- A claim in the **Business & Property Courts** subject to **PD57AD** (after Initial Disclosure, where Extended Disclosure is sought).
+- The parties have produced a **List of Issues for Disclosure** and are completing the **Disclosure Review Document (DRD)** before the CMC.
+- Each issue is matched to a Disclosure Model and (for Models C–E) to search parameters.
+
+---
+## Structure (issues + search → Extended Disclosure draft)
+```
+For each Issue for Disclosure:
+  - Issue reference and short description
+  - Disclosure Model requested:
+      Model A — no search-based disclosure (known adverse docs only)
+      Model B — limited disclosure (key/known docs)
+      Model C — request-led search-based (specified requests)
+      Model D — narrow/broad search-based ("train of inquiry" optional)
+      Model E — wide search (exceptional; train of inquiry)
+  - For C–E: custodians, data sources, date ranges, keyword/concept
+    search terms, document types, technology (TAR/CAL) if used
+DRD Section 2: search/data summary, proportionality, costs estimate
+Draft order: models per issue, search methodology, timetable
+```
+
+---
+## Data rules
+- **Model per issue** — every Issue for Disclosure assigned a Model (A–E); narrative justification for C–E.
+- **Known adverse documents** — duty to disclose persists under **all** models (PD57AD para 3.1(2)).
+- **Search parameters** — custodians, sources, date ranges and search terms defined proportionately; technology-assisted review noted where used.
+- **Proportionality / costs** — DRD records reasonableness factors and a costs estimate; over-broad searches challenged.
+- **Identifiers** — claim number, parties, court; consistency with the List of Issues.
+
+---
+## Worked example (outline)
+```
+Claim BL-2026-000123, Acme Ltd v Beta plc
+  Issue 1 (existence of oral variation): Model C — 3 custodians,
+    Exchange + Teams, 2023-01..2024-06, terms ("variation" w/2 "supply") ...
+  Issue 2 (quantum of loss): Model B — known finance docs only
+  Issue 3 (notice of breach): Model D — 4 custodians, broad search, TAR
+  DRD costs estimate £85,000; draft order with per-issue models + timetable
+```
+Filed with the DRD ahead of the CMC; the court orders the Models adopted.
+
+---
+## Validation checklist
+- [ ] Every **Issue for Disclosure** assigned a **Model A–E**
+- [ ] **Known adverse documents** duty acknowledged across all models
+- [ ] For **C–E**: custodians, sources, date ranges, search terms set out
+- [ ] **Proportionality** and **costs estimate** in the DRD
+- [ ] **TAR/CAL** methodology noted where used
+- [ ] Claim number / parties consistent with the List of Issues
+- [ ] Draft order and timetable ready for the CMC
+
+---
+*Last updated: 2026-06-04 — confirm the current CPR PD57AD, Disclosure Review Document and Model definitions against current authority (justice.gov.uk, CPR PD57AD) guidance before use.*
+
+> **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
+
+---
+
+### Step 5: Build LEDES 1998B Billing File — UK Solicitor (Fixed-Layout)
+
+**Type:** Skill  
+**Region:** uk  
+**Skill ID:** `5bc1043d-f6d1-4d1a-88e1-05be9b6e4646`
+
+Assemble a UK law firm's recorded time and disbursement entries into a LEDES 1998B pipe-delimited electronic billing file for a client's e-billing system — UTBMS task/activity/expense codes, F/E line types, GBP 2-decimal amounts and INVOICE_TOTAL reconciliation, with a worked example.
+
+**Full skill instructions — Build LEDES 1998B Billing File — UK Solicitor (Fixed-Layout):**
+
+# Build LEDES 1998B Billing File — UK Solicitor (Fixed-Layout)
+
+## Skill: Assemble UK solicitor time and expense into a LEDES 1998B file
+
+**Region:** United Kingdom
+**Category:** Legal / eDiscovery
+**Does:** Takes a UK law firm's recorded **time and disbursement** entries and assembles the **LEDES 1998B** electronic billing file for submission to a client's e-billing / matter-management system, coded with UTBMS task/activity codes and GBP amounts.
+**Spec:** **LEDES Oversight Committee (LOC)** — **LEDES 1998B** pipe-delimited fixed-layout, UTBMS task/activity/expense codes
+
+> A standard format for transmitting legal invoices to clients electronically. Field names below follow the LEDES 1998B layout, not a verbatim schema.
+
+---
+## When this applies
+- A UK firm bills a corporate/insurer client that mandates **LEDES e-billing** (often litigation/eDiscovery matters).
+- One invoice (or multiple) per file; line items are fee (time) or expense (disbursement) entries.
+- Amounts in **GBP**; UK VAT shown where charged.
+
+---
+## Structure (entries → LEDES 1998B)
+```
+Line 1 header: LEDES1998B[]
+Line 2 field names (pipe-delimited, terminated with [])
+  INVOICE_DATE|INVOICE_NUMBER|CLIENT_ID|LAW_FIRM_MATTER_ID|
+  INVOICE_TOTAL|BILLING_START_DATE|BILLING_END_DATE|
+  INVOICE_DESCRIPTION|LINE_ITEM_NUMBER|EXP/FEE/INV_ADJ_TYPE|
+  LINE_ITEM_NUMBER_OF_UNITS|LINE_ITEM_ADJUSTMENT_AMOUNT|
+  LINE_ITEM_TOTAL|LINE_ITEM_DATE|LINE_ITEM_TASK_CODE|
+  LINE_ITEM_EXPENSE_CODE|LINE_ITEM_ACTIVITY_CODE|TIMEKEEPER_ID|
+  LINE_ITEM_DESCRIPTION|LAW_FIRM_ID|LINE_ITEM_UNIT_COST|
+  TIMEKEEPER_NAME|TIMEKEEPER_CLASSIFICATION|CLIENT_MATTER_ID[]
+Data rows: one per line item, each ending []
+```
+
+---
+## Data rules
+- **Delimiter** — pipe `|`; every record terminated with the `[]` end-of-line token.
+- **EXP/FEE type** — `F` for fee (time), `E` for expense (disbursement), `IF`/`IE` for adjustments.
+- **UTBMS codes** — task (Lxxx litigation), activity (Axxx) and expense (Exxx) codes per the agreed code set.
+- **GBP rounding** — monetary fields to **2 decimals**; INVOICE_TOTAL must equal the sum of LINE_ITEM_TOTAL.
+- **Dates** — `YYYYMMDD`; consistent invoice/billing period.
+- **Identifiers** — CLIENT_ID, LAW_FIRM_MATTER_ID/CLIENT_MATTER_ID, TIMEKEEPER_ID; INVOICE_NUMBER unique.
+
+---
+## Worked example (outline)
+```
+LEDES1998B[]
+INVOICE_DATE|INVOICE_NUMBER|...|CLIENT_MATTER_ID[]
+20260531|INV-2026-044|ACME|M-1001|3120.00|20260501|20260531|May fees|1|F|3.00|0.00|975.00|20260512|L210|||TK-07|Review disclosure docs|FIRM01|325.00|J Smith|Associate|M-1001[]
+20260531|INV-2026-044|ACME|M-1001|3120.00|...|2|E|1.00|0.00|45.00|20260520|||E118|Court filing fee|FIRM01|45.00|||M-1001[]
+```
+Invoice total £3,120.00 reconciles to line totals; uploaded to the client's e-billing portal.
+
+---
+## Validation checklist
+- [ ] Header `LEDES1998B[]` and field-name row present
+- [ ] Every record terminated with `[]`, pipe-delimited
+- [ ] **F/E** types correct; valid **UTBMS** task/activity/expense codes
+- [ ] Monetary fields 2 dp in **GBP**; INVOICE_TOTAL = sum of line totals
+- [ ] Dates in `YYYYMMDD`
+- [ ] Unique **INVOICE_NUMBER**; client/matter/timekeeper IDs consistent
+- [ ] VAT handled per client e-billing requirements
+
+---
+*Last updated: 2026-06-04 — confirm the current LEDES 1998B layout, UTBMS code set and client e-billing rules against current authority (ledes.org) guidance before use.*
+
+> **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
+
+---
+
+### Step 6: Build Electronic Documents Questionnaire (PD31B EDQ)
+
+**Type:** Skill  
+**Region:** uk  
+**Skill ID:** `b322042d-4c29-4c7d-96ae-d4955283eecb`
+
+Assemble a party's inventory of electronically stored information into a completed Electronic Documents Questionnaire in the form annexed to CPR Practice Direction 31B — data sources, custodians, preservation, proposed search scope and exchange format, with a statement of truth, served ahead of the CMC, with a worked example.
+
+**Full skill instructions — Build Electronic Documents Questionnaire (PD31B EDQ):**
+
+# Build Electronic Documents Questionnaire (PD31B EDQ)
+
+## Skill: Assemble a case ESI inventory into a completed PD31B EDQ
+
+**Region:** United Kingdom
+**Category:** Legal / eDiscovery
+**Does:** Takes a party's inventory of **electronically stored information (ESI)** and assembles the completed **Electronic Documents Questionnaire** in the form annexed to **CPR Practice Direction 31B**, describing the documents, sources, custodians, and proposed search and disclosure approach.
+**Spec:** **CPR Practice Direction 31B** — Electronic Documents Questionnaire (the form annexed to PD31B)
+
+> The EDQ is exchanged in larger cases to inform discussion of electronic disclosure. Section/field names below follow the PD31B questionnaire, not a verbatim schema.
+
+---
+## When this applies
+- Multi-track cases (typically outside the Business & Property Courts disclosure pilot/PD57AD) where the parties must address electronic disclosure under **CPR 31**.
+- Ordered or agreed to be completed and served, usually **not less than 14 days before** the first Case Management Conference.
+- Must be verified by a **statement of truth** signed by a person with knowledge of the ESI.
+
+---
+## Structure (ESI inventory → EDQ sections)
+```
+Section 1 — Scope and extent of the search proposed
+  date ranges, custodians, document types, keyword/concept searches
+Section 2 — Data sources
+  per source: type (email, file share, mobile, cloud, backup),
+  custodian, approx. volume, format, accessibility/cost
+Section 3 — Preservation
+  steps taken to preserve ESI; deleted/overwritten data
+Section 4 — Tools and formats
+  review platform, de-duplication, proposed exchange format (native/TIFF/load file)
+Section 5 — Difficulties / disproportionality
+  Statement of Truth (signed, dated)
+```
+
+---
+## Data rules
+- **Proportionality** — searches and sources framed against CPR 31.7 reasonable-search / proportionality factors (value, complexity, significance).
+- **Custodians and sources** — each data source tied to named custodians, locations and approximate volumes.
+- **Exchange format** — proposed disclosure format (native + metadata, or image + load file) stated and ideally agreed.
+- **Identifiers** — claim number, parties, court; consistency with the case statements.
+- **Statement of truth** — current CPR wording; signatory and date completed.
+
+---
+## Worked example (outline)
+```
+Claim no. BL-2026-000123, Claimant Acme Ltd v Beta plc
+  Search scope: 01/01/2023–31/12/2025; 4 custodians; keywords (12 terms)
+  Sources: Exchange mailboxes (~80 GB), shared drive (~40 GB), 2 laptops
+  Preservation: legal hold issued 2026-02; backups suspended
+  Format: native + extracted text + standard load file
+  Statement of Truth signed by Head of Legal, 2026-06-01
+```
+Served on the other party and filed ahead of the CMC.
+
+---
+## Validation checklist
+- [ ] All **data sources** and **custodians** listed with volumes/formats
+- [ ] **Search scope** (dates, keywords, types) stated and proportionate
+- [ ] **Preservation** steps described
+- [ ] Proposed **exchange format** specified
+- [ ] Claim number / parties consistent
+- [ ] **Statement of truth** signed and dated
+- [ ] Completed/served per the CMC timetable (≈14 days before)
+
+---
+*Last updated: 2026-06-04 — confirm the current form, CPR PD31B wording, and timetable against current authority (justice.gov.uk, CPR Part 31 / PD31B) guidance before use.*
+
+> **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
+
+---
+
+### Step 7: Generate UK Litigation Hold Notice (PD57AD-aligned)
+
+**Type:** Skill  
+**Region:** uk  
+**Skill ID:** `78e5a765-d173-4bc1-b030-3db09893103a`
+
+Assemble the matter facts and custodian list into a structured litigation hold (preservation) notice directing custodians and IT to preserve relevant documents and suspend auto-deletion, aligned with the document-preservation duties under CPR PD57AD (Business & Property Courts) and PD31A, with acknowledgment tracking and a worked example.
+
+**Full skill instructions — Generate UK Litigation Hold Notice (PD57AD-aligned):**
+
+# Generate UK Litigation Hold Notice (PD57AD-aligned)
+
+## Skill: Assemble matter facts and custodians into a UK litigation hold notice
+
+**Region:** United Kingdom
+**Category:** Legal / eDiscovery
+**Does:** Takes the matter facts and a custodian list and assembles a structured **litigation hold (preservation) notice** that directs custodians and IT to preserve relevant documents, aligned with the document-preservation duties under **CPR PD57AD** (Business & Property Courts) and PD31A.
+**Spec:** **CPR PD57AD** (Disclosure) / PD31A — duty to preserve documents; structured hold notice (custodian, trigger, in-scope data, IT instructions, acknowledgment)
+
+> A hold notice suspends routine deletion and instructs preservation once litigation is contemplated. Section names below follow standard hold-notice practice and the PD57AD preservation duty, not a prescribed form.
+
+---
+## When this applies
+- Litigation is **contemplated or commenced** in the Business & Property Courts (PD57AD) or other courts (PD31A duty to preserve).
+- A party/legal team must instruct named **custodians** and **IT** to preserve potentially relevant documents and suspend auto-deletion.
+- Re-issued/refreshed periodically; lifted only by a formal release notice.
+
+---
+## Structure (matter + custodians → hold notice)
+```
+1. Header: matter name/ref, date issued, issued by (solicitor/in-house)
+2. Trigger / background: nature of dispute, key dates, why preservation arises
+3. Scope: in-scope subject matter, relevant date range, parties/topics
+4. In-scope data types & sources:
+   email, documents, messaging (Teams/Slack/WhatsApp), shared drives,
+   cloud, mobile devices, databases, backups, physical documents
+5. Custodian instructions: do not delete/alter; preserve in place
+6. IT instructions: suspend auto-delete/retention purge, journaling,
+   hold backups, image leavers' devices
+7. Acknowledgment: each custodian confirms receipt and compliance
+8. Contact / questions; reminder of consequences (sanctions)
+```
+
+---
+## Data rules
+- **Trigger date** — preservation duty arises when litigation is reasonably contemplated; the notice records the trigger and date.
+- **Scope** — subject matter and date range defined to be reasonable and proportionate (CPR 31.7 / PD57AD principles).
+- **Custodians** — each named individual/role listed; acknowledgments tracked.
+- **IT actions** — explicit instruction to suspend routine destruction (retention policies, mailbox cleanup, backup rotation) for in-scope data.
+- **Audit trail** — issue/acknowledgment/refresh/release dates retained to evidence compliance and defend against spoliation.
+
+---
+## Worked example (outline)
+```
+Matter: Acme Ltd v Beta plc (BL-2026-000123), issued 2026-02-10 by Head of Legal
+Trigger: letter before claim received 2026-02-05
+Scope: supply contract dispute; date range 01/01/2023–present
+Custodians: 6 (Sales Director, 2 account managers, finance, 2 IT)
+Data: Exchange mailboxes, Teams chats, shared drive folder /Acme,
+      2 laptops, ERP order records
+IT: suspend 90-day mailbox purge + backup rotation for custodians
+Acknowledgments: tracked; refresh due 2026-08-10
+```
+Issued to all custodians and IT with acknowledgment tracking.
+
+---
+## Validation checklist
+- [ ] **Trigger** and issue date recorded
+- [ ] **Scope** (subject matter + date range) defined and proportionate
+- [ ] All **custodians** named with acknowledgment tracking
+- [ ] **Data types/sources** itemised (incl. messaging, mobile, backups)
+- [ ] Explicit **IT instructions** to suspend auto-deletion
+- [ ] Consequences of non-compliance stated
+- [ ] **Refresh/release** process and audit trail in place
+
+---
+*Last updated: 2026-06-04 — confirm the current CPR PD57AD / PD31A preservation duties and practice against current authority (justice.gov.uk, CPR) guidance before use.*
 
 > **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
 

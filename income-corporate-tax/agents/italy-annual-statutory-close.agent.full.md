@@ -49,7 +49,7 @@ Convert payroll year-end and freelance-payment data into the Certificazione Unic
 ## When this applies
 
 - Every Italian **sostituto d'imposta** (employer or client who withheld tax) certifying: employee income (*lavoro dipendente e assimilati*), self-employed/professional fees (*lavoro autonomo*), commissions (*provvigioni*), and *redditi diversi* subject to withholding.
-- The CU data feeds the percipiente's pre-filled return and must **reconcile to the year's F24 payments** and to the Modello 770 quadri (see `tax/build-modello-770.md`).
+- The CU data feeds the percipiente's pre-filled return and must **reconcile to the year's F24 payments** and to the Modello 770 quadri (see `income-corporate-tax/skills/build-modello-770.md`).
 
 ---
 
@@ -243,7 +243,7 @@ Convert the year's withholding ledger and F24 payments into the Modello 770 quad
 ## When this applies
 
 - Every sostituto d'imposta that withheld tax during the year: employers (IRPEF on wages, addizionali), clients of professionals (ritenute d'acconto), payers of dividends/interest (capital-income quadri), condominiums.
-- Prerequisite inputs: the year's **CU flusso** totals (see `payroll/build-certificazione-unica-xml.md`) and the **F24** payment history (see `build-f24-delega-pagamento.md`).
+- Prerequisite inputs: the year's **CU flusso** totals (see `payroll/skills/build-certificazione-unica-xml.md`) and the **F24** payment history (see `build-f24-delega-pagamento.md`).
 
 ---
 

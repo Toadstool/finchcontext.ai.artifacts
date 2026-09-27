@@ -15,41 +15,13 @@ Complex, multi-step Risk, Compliance & Legal process for Germany: the risk & int
 
 **Type:** Custom
 
-Collect the source data for the Germany Risk, Compliance & Legal cycle (PDFs, CSVs, ledger/payroll exports, JSON). Confirm the legal entity, identifiers (tax / registration numbers) and the period in scope, then confirm which of these outputs are required this cycle: DSGVO-eDiscovery-Rechtmäßigkeitsbewertung erstellen; GoBD-Z3-Datenexport (index.xml) erstellen; DAC7-Plattformmeldung (PStTG) als DIP-XML erzeugen; Verdachtsmeldung (STR) als goAML-XML einreichen.
+Collect the source data for the Germany Risk, Compliance & Legal cycle (PDFs, CSVs, ledger/payroll exports, JSON). Confirm the legal entity, identifiers (tax / registration numbers) and the period in scope, then confirm which of these outputs are required this cycle: DAC7-Plattformmeldung (PStTG) als DIP-XML erzeugen; Verdachtsmeldung (STR) als goAML-XML einreichen; DSGVO-eDiscovery-Rechtmäßigkeitsbewertung erstellen; GoBD-Z3-Datenexport (index.xml) erstellen.
 
 > **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
 
 ---
 
-### Step 2: DSGVO-eDiscovery-Rechtmäßigkeitsbewertung erstellen
-
-**Type:** Skill  
-**Region:** germany  
-**Skill ID:** `5c248d8e-b4ff-423f-8fec-b1b0337f02a8`
-
-Wandeln Sie ein US-/UK-Discovery-Ersuchen samt deutschem Datenbestand in eine strukturierte DSGVO-Rechtmäßigkeitsbewertung (JSON/PDF) um — Rechtsgrundlage nach Art. 6 mit Abwägung, Übermittlungsmechanismus nach Kapitel V einschließlich der Ausnahmen nach Art. 49 (insb. 49(1)(e) Rechtsansprüche), Datenminimierung, Custodian-Umfang, Betroffenenrechte und Löschkonzept (BDSG 2018). Mittlere Zuverlässigkeit; ersetzt keine Rechtsberatung
-
-[View skill details →](/ai-artifacts/legal/skills/build-dsgvo-ediscovery-impact-assessment.html)
-
-> **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
-
----
-
-### Step 3: GoBD-Z3-Datenexport (index.xml) erstellen
-
-**Type:** Skill  
-**Region:** germany  
-**Skill ID:** `32206a1c-4831-47bf-a7ed-06bf425657c4`
-
-Erstellen Sie aus Buchhaltungsdaten ein GoBD-Exportpaket (index.xml plus Originaldateien als ZIP) im IDEA-kompatiblen Beschreibungsstandard für den Z3-Datenzugriff (Datenträgerüberlassung) im Rahmen einer Betriebsprüfung und für die Litigation-Hold-Bereitschaft — exakte Tabellen-/Spaltenbeschreibung, Datentypen, Dezimalzeichen und Datumsformat, unveränderte Beträge in Euro, Abstimmbarkeit mit Bilanz/GuV und Umsatzsteuer, mit Beispiel (BMF-Schreiben 28.11.2019)
-
-[View skill details →](/ai-artifacts/legal/skills/build-gobd-index-xml.html)
-
-> **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
-
----
-
-### Step 4: DAC7-Plattformmeldung (PStTG) als DIP-XML erzeugen
+### Step 2: DAC7-Plattformmeldung (PStTG) als DIP-XML erzeugen
 
 **Type:** Skill  
 **Region:** germany  
@@ -63,7 +35,7 @@ Wandeln Sie Verkäufer- und Transaktionsdaten einer digitalen Plattform in die D
 
 ---
 
-### Step 5: Verdachtsmeldung (STR) als goAML-XML einreichen
+### Step 3: Verdachtsmeldung (STR) als goAML-XML einreichen
 
 **Type:** Skill  
 **Region:** germany  
@@ -72,6 +44,34 @@ Wandeln Sie Verkäufer- und Transaktionsdaten einer digitalen Plattform in die D
 Wandeln Sie einen Verdachtsfall in eine Verdachtsmeldung (Suspicious Transaction Report, STR) als goAML-XML für die deutsche FIU (Zentralstelle für Finanztransaktionsuntersuchungen) über das goAML-Portal um — meldende Stelle (rentity_id) und Geldwäschebeauftragter, Transaktionen mit Beträgen in Euro, beteiligte Personen (Geburtsdatum, Staatsangehörigkeit, Ausweis), Konten (IBAN/BIC), Verdachtsindikatoren und Sachverhalt, Ausführungsverbot und unverzügliche Meldung nach § 43 GwG, mit Beispiel
 
 [View skill details →](/ai-artifacts/risk-compliance-privacy/skills/file-goaml-verdachtsmeldung-xml.html)
+
+> **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
+
+---
+
+### Step 4: DSGVO-eDiscovery-Rechtmäßigkeitsbewertung erstellen
+
+**Type:** Skill  
+**Region:** germany  
+**Skill ID:** `5c248d8e-b4ff-423f-8fec-b1b0337f02a8`
+
+Wandeln Sie ein US-/UK-Discovery-Ersuchen samt deutschem Datenbestand in eine strukturierte DSGVO-Rechtmäßigkeitsbewertung (JSON/PDF) um — Rechtsgrundlage nach Art. 6 mit Abwägung, Übermittlungsmechanismus nach Kapitel V einschließlich der Ausnahmen nach Art. 49 (insb. 49(1)(e) Rechtsansprüche), Datenminimierung, Custodian-Umfang, Betroffenenrechte und Löschkonzept (BDSG 2018). Mittlere Zuverlässigkeit; ersetzt keine Rechtsberatung
+
+[View skill details →](/ai-artifacts/legal/skills/build-dsgvo-ediscovery-impact-assessment.html)
+
+> **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
+
+---
+
+### Step 5: GoBD-Z3-Datenexport (index.xml) erstellen
+
+**Type:** Skill  
+**Region:** germany  
+**Skill ID:** `32206a1c-4831-47bf-a7ed-06bf425657c4`
+
+Erstellen Sie aus Buchhaltungsdaten ein GoBD-Exportpaket (index.xml plus Originaldateien als ZIP) im IDEA-kompatiblen Beschreibungsstandard für den Z3-Datenzugriff (Datenträgerüberlassung) im Rahmen einer Betriebsprüfung und für die Litigation-Hold-Bereitschaft — exakte Tabellen-/Spaltenbeschreibung, Datentypen, Dezimalzeichen und Datumsformat, unveränderte Beträge in Euro, Abstimmbarkeit mit Bilanz/GuV und Umsatzsteuer, mit Beispiel (BMF-Schreiben 28.11.2019)
+
+[View skill details →](/ai-artifacts/legal/skills/build-gobd-index-xml.html)
 
 > **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
 

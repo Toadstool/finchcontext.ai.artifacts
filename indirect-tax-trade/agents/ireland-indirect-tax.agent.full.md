@@ -50,7 +50,7 @@ Convert a year's sales and purchases into the Irish RTD — supplies and acquisi
 
 - An Irish VAT-registered trader completing the annual RTD that analyses the year's trade by VAT rate.
 - Use it to allocate sales, EU/non-EU acquisitions and purchases-for-resale and other deductible purchases into the RTD's rate columns.
-- Not for the periodic VAT3 return (see `vat/build-vat3-return.md`) — the RTD reconciles to it.
+- Not for the periodic VAT3 return (see `indirect-tax-trade/skills/build-vat3-return.md`) — the RTD reconciles to it.
 
 ---
 
@@ -342,7 +342,7 @@ Convert intra-EU supplies into the Irish VIES statement — per-customer EU VAT 
 
 - An Irish VAT-registered trader making intra-Community supplies of goods or B2B services to VAT-registered customers in other EU member states.
 - Use it to list each customer and the value supplied for the period.
-- Not for the VAT3 return or the annual RTD (see `vat/build-rtd-return.md`).
+- Not for the VAT3 return or the annual RTD (see `indirect-tax-trade/skills/build-rtd-return.md`).
 
 ---
 

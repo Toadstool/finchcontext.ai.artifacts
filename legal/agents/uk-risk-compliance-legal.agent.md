@@ -15,69 +15,13 @@ Complex, multi-step Risk, Compliance & Legal process for United Kingdom: the ris
 
 **Type:** Custom
 
-Collect the source data for the United Kingdom Risk, Compliance & Legal cycle (PDFs, CSVs, ledger/payroll exports, JSON). Confirm the legal entity, identifiers (tax / registration numbers) and the period in scope, then confirm which of these outputs are required this cycle: Build Extended Disclosure Order Draft (PD57AD Models A–E); Build LEDES 1998B Billing File — UK Solicitor (Fixed-Layout); Build Electronic Documents Questionnaire (PD31B EDQ); Generate UK Litigation Hold Notice (PD57AD-aligned); Build a DSAR Response & Disclosure Log; Generate FCA RegData / BoE BEEDS Return (XBRL).
+Collect the source data for the United Kingdom Risk, Compliance & Legal cycle (PDFs, CSVs, ledger/payroll exports, JSON). Confirm the legal entity, identifiers (tax / registration numbers) and the period in scope, then confirm which of these outputs are required this cycle: Build a DSAR Response & Disclosure Log; Generate FCA RegData / BoE BEEDS Return (XBRL); Build Extended Disclosure Order Draft (PD57AD Models A–E); Build LEDES 1998B Billing File — UK Solicitor (Fixed-Layout); Build Electronic Documents Questionnaire (PD31B EDQ); Generate UK Litigation Hold Notice (PD57AD-aligned).
 
 > **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
 
 ---
 
-### Step 2: Build Extended Disclosure Order Draft (PD57AD Models A–E)
-
-**Type:** Skill  
-**Region:** uk  
-**Skill ID:** `f1301980-2c05-4a90-b3be-0cbe84a34808`
-
-Assemble the agreed Issues for Disclosure and proposed search parameters into a draft Extended Disclosure order under CPR PD57AD — assigning a Disclosure Model (A–E) per issue, recording custodians, sources, date ranges and search terms in the Disclosure Review Document, with proportionality and costs, and a worked example for the CMC.
-
-[View skill details →](/ai-artifacts/legal/skills/build-extended-disclosure-models-draft.html)
-
-> **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
-
----
-
-### Step 3: Build LEDES 1998B Billing File — UK Solicitor (Fixed-Layout)
-
-**Type:** Skill  
-**Region:** uk  
-**Skill ID:** `5bc1043d-f6d1-4d1a-88e1-05be9b6e4646`
-
-Assemble a UK law firm's recorded time and disbursement entries into a LEDES 1998B pipe-delimited electronic billing file for a client's e-billing system — UTBMS task/activity/expense codes, F/E line types, GBP 2-decimal amounts and INVOICE_TOTAL reconciliation, with a worked example.
-
-[View skill details →](/ai-artifacts/legal/skills/build-ledes-1998b-uk-invoice.html)
-
-> **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
-
----
-
-### Step 4: Build Electronic Documents Questionnaire (PD31B EDQ)
-
-**Type:** Skill  
-**Region:** uk  
-**Skill ID:** `b322042d-4c29-4c7d-96ae-d4955283eecb`
-
-Assemble a party's inventory of electronically stored information into a completed Electronic Documents Questionnaire in the form annexed to CPR Practice Direction 31B — data sources, custodians, preservation, proposed search scope and exchange format, with a statement of truth, served ahead of the CMC, with a worked example.
-
-[View skill details →](/ai-artifacts/legal/skills/build-pd31b-edq-form.html)
-
-> **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
-
----
-
-### Step 5: Generate UK Litigation Hold Notice (PD57AD-aligned)
-
-**Type:** Skill  
-**Region:** uk  
-**Skill ID:** `78e5a765-d173-4bc1-b030-3db09893103a`
-
-Assemble the matter facts and custodian list into a structured litigation hold (preservation) notice directing custodians and IT to preserve relevant documents and suspend auto-deletion, aligned with the document-preservation duties under CPR PD57AD (Business & Property Courts) and PD31A, with acknowledgment tracking and a worked example.
-
-[View skill details →](/ai-artifacts/legal/skills/generate-litigation-hold-uk.html)
-
-> **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
-
----
-
-### Step 6: Build a DSAR Response & Disclosure Log
+### Step 2: Build a DSAR Response & Disclosure Log
 
 **Type:** Skill  
 **Region:** uk  
@@ -91,7 +35,7 @@ Convert a subject access request into a response workflow and disclosure log —
 
 ---
 
-### Step 7: Generate FCA RegData / BoE BEEDS Return (XBRL)
+### Step 3: Generate FCA RegData / BoE BEEDS Return (XBRL)
 
 **Type:** Skill  
 **Region:** uk  
@@ -100,6 +44,62 @@ Convert a subject access request into a response workflow and disclosure log —
 Assemble a firm's prudential and financial data into a regulatory return as XBRL for the FCA RegData platform or Bank of England BEEDS portal — COREP/FINREP/PRA templates against the EBA Taxonomy 3.x DPM, LEI context, GBP facts, filing indicators and EBA validation rules, with a worked example.
 
 [View skill details →](/ai-artifacts/risk-compliance-privacy/skills/generate-fca-regdata-xbrl.html)
+
+> **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
+
+---
+
+### Step 4: Build Extended Disclosure Order Draft (PD57AD Models A–E)
+
+**Type:** Skill  
+**Region:** uk  
+**Skill ID:** `f1301980-2c05-4a90-b3be-0cbe84a34808`
+
+Assemble the agreed Issues for Disclosure and proposed search parameters into a draft Extended Disclosure order under CPR PD57AD — assigning a Disclosure Model (A–E) per issue, recording custodians, sources, date ranges and search terms in the Disclosure Review Document, with proportionality and costs, and a worked example for the CMC.
+
+[View skill details →](/ai-artifacts/legal/skills/build-extended-disclosure-models-draft.html)
+
+> **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
+
+---
+
+### Step 5: Build LEDES 1998B Billing File — UK Solicitor (Fixed-Layout)
+
+**Type:** Skill  
+**Region:** uk  
+**Skill ID:** `5bc1043d-f6d1-4d1a-88e1-05be9b6e4646`
+
+Assemble a UK law firm's recorded time and disbursement entries into a LEDES 1998B pipe-delimited electronic billing file for a client's e-billing system — UTBMS task/activity/expense codes, F/E line types, GBP 2-decimal amounts and INVOICE_TOTAL reconciliation, with a worked example.
+
+[View skill details →](/ai-artifacts/legal/skills/build-ledes-1998b-uk-invoice.html)
+
+> **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
+
+---
+
+### Step 6: Build Electronic Documents Questionnaire (PD31B EDQ)
+
+**Type:** Skill  
+**Region:** uk  
+**Skill ID:** `b322042d-4c29-4c7d-96ae-d4955283eecb`
+
+Assemble a party's inventory of electronically stored information into a completed Electronic Documents Questionnaire in the form annexed to CPR Practice Direction 31B — data sources, custodians, preservation, proposed search scope and exchange format, with a statement of truth, served ahead of the CMC, with a worked example.
+
+[View skill details →](/ai-artifacts/legal/skills/build-pd31b-edq-form.html)
+
+> **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
+
+---
+
+### Step 7: Generate UK Litigation Hold Notice (PD57AD-aligned)
+
+**Type:** Skill  
+**Region:** uk  
+**Skill ID:** `78e5a765-d173-4bc1-b030-3db09893103a`
+
+Assemble the matter facts and custodian list into a structured litigation hold (preservation) notice directing custodians and IT to preserve relevant documents and suspend auto-deletion, aligned with the document-preservation duties under CPR PD57AD (Business & Property Courts) and PD31A, with acknowledgment tracking and a worked example.
+
+[View skill details →](/ai-artifacts/legal/skills/generate-litigation-hold-uk.html)
 
 > **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
 

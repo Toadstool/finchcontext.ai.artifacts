@@ -859,11 +859,14 @@ for (const region of regions) {
   }
 
   // Build themed process agents where the bundle has >= MIN_SKILL_STEPS skills.
+  // Steps run in the process's domain order, then by file within each domain —
+  // a global sort by file would put e.g. legal/ before risk-compliance-privacy/
+  // and run the e-discovery steps ahead of the AML/regulatory ones.
   const built = [];
   for (const proc of PROCESSES) {
-    const skills = proc.domains
-      .flatMap((d) => byDomain.get(d) || [])
-      .sort((a, b) => a.file.localeCompare(b.file));
+    const skills = proc.domains.flatMap((d) =>
+      (byDomain.get(d) || []).slice().sort((a, b) => a.file.localeCompare(b.file))
+    );
     if (skills.length >= MIN_SKILL_STEPS) built.push({ proc, skills });
   }
 

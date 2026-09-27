@@ -160,7 +160,7 @@ Convert the ECD accounting result and e-Lalur adjustments into the SPED ECF file
 **Does:** Takes the year's accounting result (recovered from the ECD), the e-Lalur/e-Lacs adjustment schedule, and payment data, and produces the **ECF** pipe-delimited text file — the annual IRPJ/CSLL computation (blocks 0, C/E, L, M, N, Y, 9) — for validation and transmission through the SPED PVA.
 **Schema version:** ECF record layout (leiaute republished yearly; version declared in record 0000)
 
-> The ECF replaced the DIPJ: it is the corporate income tax return of every Brazilian legal entity. Its backbone is a chain the PVA enforces — **ECD accounting result → e-Lalur additions/exclusions (M300) → lucro real (N) → IRPJ/CSLL due → estimates already paid** — so every downstream figure is recomputed from the one above, never keyed independently. Build and file the **ECD first** (see `accounting/build-sped-ecd.md`); the ECF recovers it. Deadline: **last working day of July** of the following year (confirm the current calendar).
+> The ECF replaced the DIPJ: it is the corporate income tax return of every Brazilian legal entity. Its backbone is a chain the PVA enforces — **ECD accounting result → e-Lalur additions/exclusions (M300) → lucro real (N) → IRPJ/CSLL due → estimates already paid** — so every downstream figure is recomputed from the one above, never keyed independently. Build and file the **ECD first** (see `reporting-audit/skills/build-sped-ecd.md`); the ECF recovers it. Deadline: **last working day of July** of the following year (confirm the current calendar).
 
 ---
 
@@ -350,7 +350,7 @@ Convert the chart of accounts, balances and journal into the SPED ECD pipe-delim
 ## When this applies
 
 - Legal entities under **lucro real** (mandatory), most under lucro presumido that distribute exempt profits above the presumption, and others per the current Instrução Normativa — filed **annually** per CNPJ.
-- The ECD is the source book the **ECF recovers** (see `tax/build-sped-ecf.md`): file the ECD first; the ECF's opening balances must match it.
+- The ECD is the source book the **ECF recovers** (see `income-corporate-tax/skills/build-sped-ecf.md`): file the ECD first; the ECF's opening balances must match it.
 
 ---
 

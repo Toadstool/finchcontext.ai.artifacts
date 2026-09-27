@@ -49,7 +49,7 @@ Convert quarterly payroll into the ONSS/RSZ DmfA XML — worker lines with remun
 ## When this applies
 
 - Every Belgian employer, **quarterly**, for all workers (blue/white collar, students, apprentices) — normally via payroll software or a social secretariat; this skill builds the same batch content for review or direct filing.
-- The quarter's wage bases must reconcile to payroll and, annually, to the **281.10 fiches** (see `payroll/build-belcotax-281-xml.md`).
+- The quarter's wage bases must reconcile to payroll and, annually, to the **281.10 fiches** (see `payroll/skills/build-belcotax-281-xml.md`).
 
 ---
 

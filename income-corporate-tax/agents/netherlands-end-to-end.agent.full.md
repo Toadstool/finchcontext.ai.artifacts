@@ -605,7 +605,7 @@ Convert intra-EU supplies into the Dutch ICP declaration (Opgaaf ICP) — per-cu
 
 - A Dutch VAT-registered business that makes intra-Community supplies of goods (0% to another EU VAT-registered customer) or B2B services taxed in the customer's member state (reverse charge).
 - Use it to list each EU customer and the value supplied for the period.
-- Not for the VAT return itself (see `vat/build-btw-aangifte.md`) — the ICP supplements it.
+- Not for the VAT return itself (see `indirect-tax-trade/skills/build-btw-aangifte.md`) — the ICP supplements it.
 
 ---
 
