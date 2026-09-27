@@ -49,12 +49,14 @@ If a required field (BSB, account number, amount) is missing, **ask** — an ent
 | Record type `1` | pos 1 |
 | BSB (NNN-NNN) | pos 2–8 |
 | Account number | pos 9–17 |
+| Indicator (blank, or `N`/`W`/`X`/`Y`) | pos 18 |
 | Transaction code | pos 19–20 |
 | Amount (cents) | pos 21–30 (right-justified, zero-filled) |
 | Account title | pos 31–62 |
 | Lodgement reference | pos 63–80 |
 | Trace BSB + account | pos 81–96 |
 | Remitter name | pos 97–112 |
+| Withholding tax amount (cents; `00000000` if none) | pos 113–120 (right-justified, zero-filled) |
 
 ---
 
@@ -78,7 +80,7 @@ ABA file
 | `50` | General credit |
 | `53` | Pay (salary) |
 | `13` | Externally initiated debit |
-| `30` | Reversal |
+| `51`–`57` | Other credits: 51 Australian Government security interest, 52 family allowance, 54 pension, 55 allotment, 56 dividend, 57 debenture/note interest |
 
 ---
 
@@ -105,13 +107,13 @@ User: ACME PTY LTD, APCA 181924, bank CBA, description SALARIES, processing date
 ### Output — ABA file (illustrative; each line is a 120-char record)
 
 ```
-0                 01CBA       ACME PTY LTD              181924SALARIES   150226
-1062-000 12345678 500000250000J SMITH                         PAYRUN0226        062-001 11112222ACME PTY LTD
-1013-006 98765432 500000325050A LEE                           PAYRUN0226        062-001 11112222ACME PTY LTD
-7999-999            000575050000575050000000000000                        000002
+0                 01CBA       ACME PTY LTD              181924SALARIES    150226
+1062-000 12345678 500000250000J SMITH                         PAYRUN0226        062-001 11112222ACME PTY LTD    00000000
+1013-006 98765432 500000325050A LEE                           PAYRUN0226        062-001 11112222ACME PTY LTD    00000000
+7999-999            000057505000005750500000000000                        000002
 ```
 
-Normalisation shown: $2,500.00 → `000250000` and $3,250.50 → `000325050` cents (right-justified, zero-filled); Type 7 total credits `0000575050` = 250000 + 325050 cents and entry count `000002`; BSBs in `NNN-NNN` format; the Type 7 BSB field fixed as `999-999`.
+Normalisation shown: $2,500.00 → `0000250000` and $3,250.50 → `0000325050` cents (right-justified, zero-filled to 10 digits); withholding tax `00000000` (none); Type 7 total credits `0000575050` = 250000 + 325050 cents and entry count `000002`; BSBs in `NNN-NNN` format; the Type 7 BSB field fixed as `999-999`.
 
 ---
 
@@ -126,4 +128,4 @@ Normalisation shown: $2,500.00 → `000250000` and $3,250.50 → `000325050` cen
 
 ---
 
-*Last updated: 2026-06-20 — ABA/Direct Entry field positions and optional fields vary by bank and are governed by AusPayNet BECS procedures; confirm your bank's ABA file specification and current BECS rules before use.*
+*Last updated: 2026-09-26 — ABA/Direct Entry field positions and optional fields vary by bank and are governed by AusPayNet BECS procedures; confirm your bank's ABA file specification and current BECS rules before use.*
