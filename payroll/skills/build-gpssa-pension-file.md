@@ -2,7 +2,7 @@
 
 ## Skill: Convert UAE/GCC-national payroll into a GPSSA pension & social-security contribution file
 
-**Region:** United Arab Emirates
+**Region:** United Arab Emirates (الإمارات العربية المتحدة)
 **Category:** Social security / Payroll
 **Does:** Takes a month's payroll for **UAE and GCC nationals** and assembles the structured **GPSSA contribution file** — the per-employee pension and social-security contributions employers register and pay to the **General Pension and Social Security Authority (GPSSA)**, with collection typically settled through the banking channel (CBUAE).
 **Spec:** GPSSA — monthly pension/social-security **contribution file / register** (current version)

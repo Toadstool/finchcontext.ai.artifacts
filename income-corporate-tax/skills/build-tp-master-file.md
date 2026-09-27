@@ -15,7 +15,7 @@
 
 - A multinational group preparing the Master File component of its transfer-pricing documentation for a fiscal year.
 - Use it to organise the group's organisational structure, business description, intangibles, intercompany financing and financial position into the OECD outline.
-- Pairs with each entity's Local File (see `transfer-pricing/build-tp-local-file.md`) and the CbCR.
+- Pairs with each entity's Local File (see `income-corporate-tax/skills/build-tp-local-file.md`) and the CbCR.
 
 ---
 
@@ -128,4 +128,4 @@ Master File (OECD Annex I)
 - [ ] Consolidated financials and APAs/rulings included
 - [ ] Consistent with the Local Files and CbCR; meets local content/threshold/deadline rules
 
-*Last updated: 2026-06-26 — verify local Master File requirements (content, thresholds, deadlines) against the relevant tax authority and the latest OECD Transfer Pricing Guidelines before relying on it.*
+*Last updated: 2026-09-27 — verify local Master File requirements (content, thresholds, deadlines) against the relevant tax authority and the latest OECD Transfer Pricing Guidelines before relying on it.*

@@ -34,7 +34,8 @@ SCR  Salary Control Record   (one, trailer/summary for the file)
 | Employee unique ID | MOHRE labour card number / personal number (or Emirates ID per spec) |
 | Employee routing code | the bank/exchange routing code receiving the salary |
 | Employee account / IBAN | the worker's account (UAE IBAN) |
-| Pay start / end date | the salary period covered |
+| Pay start date | start of the salary period covered |
+| Pay end date | end of the salary period covered |
 | Number of days | days in the salary period for the employee |
 | **Fixed component** | fixed salary amount |
 | **Variable component** | variable pay (allowances/overtime) |
@@ -47,7 +48,8 @@ SCR  Salary Control Record   (one, trailer/summary for the file)
 | Record type | `SCR` |
 | Employer unique ID | MOHRE establishment / company ID |
 | Employer bank routing code | the paying bank routing code |
-| File creation date / time | |
+| File creation date | |
+| File creation time | |
 | Salary month / year | the period |
 | **Number of EDR records** | employee count |
 | **Total salary amount** | sum of all EDR (fixed + variable) |
@@ -89,4 +91,4 @@ SCR,<employerID>,<employerRouting>,20250601,053100,052025,2,9500.00
 
 ---
 
-*Last updated: 2026-05-31 — WPS SIF field layouts and timeframes are set by MOHRE/CBUAE (and free-zone authorities); confirm the current SIF specification, field order, validations, and submission timeframe with your routing agent and the applicable authority (mohre.gov.ae / centralbank.ae) before use.*
+*Last updated: 2026-09-27 — WPS SIF field layouts and timeframes are set by MOHRE/CBUAE (and free-zone authorities); confirm the current SIF specification, field order, validations, and submission timeframe with your routing agent and the applicable authority (mohre.gov.ae / centralbank.ae) before use.*

@@ -13,7 +13,7 @@
 
 ## When this applies
 
-- You are a VAT-registered business in a Phase 2 (Integration) wave issuing **Standard** (B2B/B2G) or **Simplified** (B2C) tax invoices, plus credit notes (`383`) and debit notes (`381`).
+- You are a VAT-registered business in a Phase 2 (Integration) wave issuing **Standard** (B2B/B2G) or **Simplified** (B2C) tax invoices, plus credit notes (`381`) and debit notes (`383`).
 - **Standard invoices** are submitted to the ZATCA **Clearance** API and must be cleared (returned stamped) before being handed to the buyer.
 - **Simplified invoices** are stamped locally and submitted to the **Reporting** API within 24 hours; the QR must be present on the printed/PDF copy.
 - Each invoice chains to the prior one via the **PIH**, forming a tamper-evident sequence per device/solution unit.
@@ -104,7 +104,7 @@ The QR is a **base64-encoded TLV** string; for cleared Standard invoices the cry
 - Group lines by VAT category + rate → `TaxSubtotal`: `TaxableAmount` = Σ nets; `TaxAmount` = taxable × rate (15% standard).
 - `cac:TaxTotal/cbc:TaxAmount` = Σ subtotal VAT; a second `TaxTotal` (no subtotals) carries the rounded total in `TaxCurrencyCode`.
 - `TaxInclusiveAmount` = `TaxExclusiveAmount` + VAT; `PayableAmount` = inclusive − prepaid.
-- **PIH:** for the first invoice of a chain use the base64 of `0` (`NWZlY2ViNjZmZmM4NmYzOGQ5NTI3ODZjNmQ2OTZj79...` is the SHA-256 of "0"); thereafter the base64 SHA-256 of the previous signed XML.
+- **PIH:** for the first invoice of a chain use the base64 of `0` (`NWZlY2ViNjZmZmM4NmYzOGQ5NTI3ODZjNmQ2OTZjNzljMmRiYzIzOWRkNGU5MWI0NjcyOWQ3M2EyN2ZiNTdlOQ==` is the SHA-256 of "0"); thereafter the base64 SHA-256 of the previous signed XML.
 - **ICV** increments by 1 per invoice per solution unit.
 
 ---
@@ -130,11 +130,11 @@ The QR is a **base64-encoded TLV** string; for cleared Standard invoices the cry
   </cac:AdditionalDocumentReference>
   <cac:AdditionalDocumentReference>
     <cbc:ID>PIH</cbc:ID>
-    <cac:Attachment><cbc:EmbeddedDocumentBinaryObject mimeCode="text/plain">NWZlY2ViNjZmZmM4NmYzOGQ5NTI3ODZjNmQ2OTZjOWM3MjEyNzM0M2JlYjEyMzQ1Njc4OTBhYmNkZWY=</cbc:EmbeddedDocumentBinaryObject></cac:Attachment>
+    <cac:Attachment><cbc:EmbeddedDocumentBinaryObject mimeCode="text/plain">NWZlY2ViNjZmZmM4NmYzOGQ5NTI3ODZjNmQ2OTZjNzljMmRiYzIzOWRkNGU5MWI0NjcyOWQ3M2EyN2ZiNTdlOQ==</cbc:EmbeddedDocumentBinaryObject></cac:Attachment>
   </cac:AdditionalDocumentReference>
   <cac:AdditionalDocumentReference>
     <cbc:ID>QR</cbc:ID>
-    <cac:Attachment><cbc:EmbeddedDocumentBinaryObject mimeCode="text/plain">ARRTYWxsYSBUcmFkaW5nIENvLgIPMzAxMTIyMzM0NDAwMDAzAxQyMDI2LTA2LTA0VDEwOjE1OjAwWgQHMTE1MDAuMDAFBjE1MDAuMDA=</cbc:EmbeddedDocumentBinaryObject></cac:Attachment>
+    <cac:Attachment><cbc:EmbeddedDocumentBinaryObject mimeCode="text/plain">ARFTYWxsYSBUcmFkaW5nIENvLgIPMzAxMTIyMzM0NDAwMDAzAxQyMDI2LTA2LTA0VDEwOjE1OjAwWgQIMTE1MDAuMDAFBzE1MDAuMDA=</cbc:EmbeddedDocumentBinaryObject></cac:Attachment>
   </cac:AdditionalDocumentReference>
   <cac:AccountingSupplierParty><cac:Party>
     <cac:PartyIdentification><cbc:ID schemeID="CRN">1010101010</cbc:ID></cac:PartyIdentification>
@@ -164,7 +164,7 @@ The QR is a **base64-encoded TLV** string; for cleared Standard invoices the cry
     <cbc:ID>1</cbc:ID>
     <cbc:InvoicedQuantity unitCode="PCE">10</cbc:InvoicedQuantity>
     <cbc:LineExtensionAmount currencyID="SAR">10000.00</cbc:LineExtensionAmount>
-    <cac:TaxTotal><cbc:TaxAmount currencyID="SAR">1500.00</cbc:TaxAmount><cbc:RoundingAmount currencyID="SAR">11500.00</cbc:RoundingAmount></cac:TaxTotal>
+    <cac:TaxTotal><cbc:TaxAmount currencyID="SAR">1500.00</cbc:TaxAmount><cbc:RoundingAmount currencyID="SAR">0.00</cbc:RoundingAmount></cac:TaxTotal>
     <cac:Item><cbc:Name>Office chair</cbc:Name>
       <cac:ClassifiedTaxCategory><cbc:ID>S</cbc:ID><cbc:Percent>15</cbc:Percent><cac:TaxScheme><cbc:ID>VAT</cbc:ID></cac:TaxScheme></cac:ClassifiedTaxCategory>
     </cac:Item>
@@ -189,4 +189,4 @@ The QR is a **base64-encoded TLV** string; for cleared Standard invoices the cry
 
 ---
 
-*Last updated: 2026-06-04 — confirm the active schema version, field codes, and ZATCA requirements against the current Zakat, Tax and Customs Authority specifications before use.*
+*Last updated: 2026-09-27 — confirm the active schema version, field codes, and ZATCA requirements against the current Zakat, Tax and Customs Authority specifications before use.*

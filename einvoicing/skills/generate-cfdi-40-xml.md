@@ -79,7 +79,7 @@ cfdi:Comprobante  (Version=4.0, Fecha, TipoDeComprobante, Moneda, SubTotal, Tota
   Total="11600.00" TipoDeComprobante="I" Exportacion="01"
   MetodoPago="PUE" LugarExpedicion="64000">
   <cfdi:Emisor Rfc="AAA010101AAA" Nombre="ACME SA DE CV" RegimenFiscal="601"/>
-  <cfdi:Receptor Rfc="XEXX010101000" Nombre="CLIENTE EJEMPLO SA DE CV"
+  <cfdi:Receptor Rfc="BBB010101BBB" Nombre="CLIENTE EJEMPLO SA DE CV"
     DomicilioFiscalReceptor="06000" RegimenFiscalReceptor="601" UsoCFDI="G03"/>
   <cfdi:Conceptos>
     <cfdi:Concepto ClaveProdServ="81111500" ClaveUnidad="E48" Cantidad="1"
@@ -126,4 +126,4 @@ The `tfd:TimbreFiscalDigital` (and its `UUID`/folio fiscal) is returned by the P
 
 ---
 
-*Last updated: 2026-06-04 — confirm the active CFDI/SAT schema version, catálogos, and PAC/portal requirements against the current SAT specifications before use.*
+*Last updated: 2026-09-27 — confirm the active CFDI/SAT schema version, catálogos, and PAC/portal requirements against the current SAT specifications before use.*

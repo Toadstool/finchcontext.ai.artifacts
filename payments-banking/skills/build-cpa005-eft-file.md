@@ -160,7 +160,7 @@ The trailer reports 1 credit transaction totalling 250000 cents, 0 debits.
 
 ```
 A000000001012345678900010260720051000000000000000000000000000000000000000000000000000000000000000000
-C000000002012345678900010002000000250000026075001123450001234567890000ACME PAY       JANE Q SAMPLE                 ACME PAYROLL                  PAYRUN-2026-06          0011234500009998887770000000000000000000000000
+C00000000201234567890001200000025000002607500112345000123456789ACME PAY       JANE Q SAMPLE                 ACME PAYROLL                  PAYRUN-2026-06          001123450009998887770000000000000000000000000
 Z000000003012345678900010000000000000000000000000000000025000000000001000000000000000000000000000000
 ```
 
@@ -189,4 +189,4 @@ Normalisations shown: `$2,500.00` → `0000250000` (cents, no separators); `2026
 
 ---
 
-*Last updated: 2026-06-13 — verify the CPA Standard 005 record layout, transaction-code list, and your financial institution's AFT/EFT file specification (record length, field positions, originator/data-centre numbers, cut-off times) before use.*
+*Last updated: 2026-09-27 — verify the CPA Standard 005 record layout, transaction-code list, and your financial institution's AFT/EFT file specification (record length, field positions, originator/data-centre numbers, cut-off times) before use.*

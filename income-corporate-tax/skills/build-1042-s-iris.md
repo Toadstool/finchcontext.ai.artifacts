@@ -76,8 +76,8 @@ US tax withheld: 0.00
 ### Output — IRIS 1042-S CSV
 
 ```csv
-WithholdingAgentTIN,WithholdingAgentName,WAChap3StatusCode,WAChap4StatusCode,IncomeCode,ChapterIndicator,TaxRate,ExemptionCode,RecipientName,RecipientCountryCode,RecipientForeignTIN,RecipientChap3StatusCode,RecipientChap4StatusCode,GrossIncome,FederalTaxWithheld,TotalWithholdingCredit,UniqueFormId
-12-3456789,Acme Media LLC,01,01,12,3,00.00,04,Jstor UK Ltd,GB,GB123456789,16,05,10000.00,0.00,0.00,0001
+WithholdingAgentTIN,WithholdingAgentName,WAChap3StatusCode,WAChap4StatusCode,IncomeCode,ChapterIndicator,TaxRate,ExemptionCode,RecipientName,RecipientCountryCode,RecipientTIN,RecipientForeignTIN,RecipientChap3StatusCode,RecipientChap4StatusCode,GrossIncome,FederalTaxWithheld,TotalWithholdingCredit,UniqueFormId
+12-3456789,Acme Media LLC,01,01,12,3,00.00,04,Jstor UK Ltd,GB,,GB123456789,16,05,10000.00,0.00,0.00,0001
 ```
 
 Transformations shown: royalties → income code `12`; treaty 0% → `TaxRate` `00.00` plus `ExemptionCode` `04`; amounts as 2-decimal dollars. A taxable dividend instead (income code `06`, 15% treaty rate) would carry `TaxRate` `15.00`, no exemption code, and `FederalTaxWithheld` = gross × 0.15.
@@ -93,8 +93,8 @@ Transformations shown: royalties → income code `12`; treaty 0% → `TaxRate` `
 | `01` | Interest paid by US obligors — general |
 | `06` | Dividends paid by US corporations — general |
 | `12` | Royalties — copyrights |
-| `16` | Scholarship or fellowship grants |
-| `17` | Compensation for independent personal services |
+| `15` | Scholarship or fellowship grants |
+| `16` | Compensation for independent personal services |
 
 ### Chapter 3 exemption code (subset)
 
@@ -137,4 +137,4 @@ Transformations shown: royalties → income code `12`; treaty 0% → `TaxRate` `
 
 ---
 
-*Last updated: 2026-06-12 — 1042-S electronic filing moves to IRIS as FIRE retires after TY2026. Confirm the IRIS 1042-S CSV template headers and the current-year income/exemption/status code tables against the IRS Form 1042-S instructions before use.*
+*Last updated: 2026-09-27 — 1042-S electronic filing moves to IRIS as FIRE retires after TY2026. Confirm the IRIS 1042-S CSV template headers and the current-year income/exemption/status code tables against the IRS Form 1042-S instructions before use.*

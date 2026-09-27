@@ -58,11 +58,11 @@ State block:     StateCode, StateIDNumber, StateIncome, StateTaxWithheld
 
 ```csv
 IssuerTIN,IssuerName,IssuerCity,IssuerState,IssuerZip,RecipientTINType,RecipientTIN,RecipientName,RecipientAddress,RecipientCity,RecipientState,RecipientZip,AccountNumber,Box1,Box4,StateCode,StateTaxWithheld
-12-3456789,Acme LLC,Austin,TX,78701,EIN,98-7654321,Beta Consulting LLC,7 Market St,Dallas,TX,75201,A1001,15000.00,0.00,TX,0.00
-12-3456789,Acme LLC,Austin,TX,78701,SSN,123-45-6789,Jane Doe,42 Elm St,Denver,CO,80202,A1002,4200.00,0.00,CO,0.00
+123456789,Acme LLC,Austin,TX,78701,EIN,987654321,Beta Consulting LLC,7 Market St,Dallas,TX,75201,A1001,15000.00,0.00,TX,0.00
+123456789,Acme LLC,Austin,TX,78701,SSN,123456789,Jane Doe,42 Elm St,Denver,CO,80202,A1002,4200.00,0.00,CO,0.00
 ```
 
-Amounts are decimal dollars-and-cents. Use the form's own box numbering — `Box1` on 1099-NEC is nonemployee compensation; on 1099-INT it is interest income. Always match the template for the exact form and year.
+Amounts are decimal dollars-and-cents. TINs are normalised to 9 digits with hyphens stripped (e.g. `12-3456789` → `123456789`, `123-45-6789` → `123456789`). Use the form's own box numbering — `Box1` on 1099-NEC is nonemployee compensation; on 1099-INT it is interest income. Always match the template for the exact form and year.
 
 ---
 
@@ -99,4 +99,4 @@ Confirm the current year's dates; weekend/holiday dates roll to the next busines
 
 ---
 
-*Last updated: 2026-05-26 — FIRE retires after TY2026; confirm the IRIS CSV template column headers, supported forms, A2A XML schema, and deadlines for your form and tax year against current IRS IRIS guidance and Publication 1220 before use.*
+*Last updated: 2026-09-27 — FIRE retires after TY2026; confirm the IRIS CSV template column headers, supported forms, A2A XML schema, and deadlines for your form and tax year against current IRS IRIS guidance and Publication 1220 before use.*

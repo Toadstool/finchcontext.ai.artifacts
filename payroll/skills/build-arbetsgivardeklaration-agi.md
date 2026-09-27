@@ -7,14 +7,14 @@
 **Does:** Takes a period's payroll register and produces the **arbetsgivardeklaration** with **individual (individnivå)** records — per-employee gross pay, benefits, preliminary tax (A-skatt) withheld and the basis for **arbetsgivaravgifter** (employer social contributions) — plus the employer-level summary (HU) for monthly submission to Skatteverket.
 **Standard:** Skatteverket arbetsgivardeklaration (AGI); employer summary record **HU** + individual records **IU**; filed monthly via *Mina sidor* / file upload.
 
-> Since 2019 the AGI reports **per employee every month** (not just an annual KU). Each individual record (IU) carries the employee's personnummer, cash pay, benefits, and withheld preliminary tax; the employer record (HU) totals the contribution basis and the **arbetsgivaravgifter** (standard ~31.42%, reduced rates for certain ages/groups — verify). Filed and paid by the **12th** (the 26th in some months) of the following month. Amounts are whole **SEK**.
+> Since 2019 the AGI reports **per employee every month** (not just an annual KU). Each individual record (IU) carries the employee's personnummer, cash pay, benefits, and withheld preliminary tax; the employer record (HU) totals the contribution basis and the **arbetsgivaravgifter** (standard ~31.42%, reduced rates for certain ages/groups — verify). Filed and paid by the **12th** (the 17th in January and August) of the following month. Amounts are whole **SEK**.
 
 ---
 
 ## When this applies
 
 - A Swedish employer registered as an *arbetsgivare* files the **AGI monthly**, including nil months once registered.
-- Due by the **12th** of the second month after the pay month (the 26th in Jan/Aug); the contribution and withheld tax are paid to the *skattekonto* by the same date.
+- Due by the **12th** of the month after the pay month (the 17th in January and August); the contribution and withheld tax are paid to the *skattekonto* by the same date.
 - Age-based reduced contribution rates apply (e.g. young workers / those over the threshold) — verify the current bands.
 - Excluded: payments to F-skatt holders (the recipient handles their own tax/contributions); pure expense reimbursements at the standard rate are not pay.
 
@@ -62,7 +62,7 @@
 | Pay month | Declaration due |
 |---|---|
 | March | 12 April |
-| July | 26 August |
+| July | 17 August |
 | December | 17 January |
 
 ---
@@ -129,4 +129,4 @@ Normalisations shown: contribution basis = cash + benefits; arbetsgivaravgifter 
 
 ---
 
-*Last updated: 2026-06-24 — verify the current Skatteverket AGI field (ruta) codes, arbetsgivaravgift rates and bands, and the monthly filing/payment dates against the active Skatteverket specification before use.*
+*Last updated: 2026-09-27 — verify the current Skatteverket AGI field (ruta) codes, arbetsgivaravgift rates and bands, and the monthly filing/payment dates against the active Skatteverket specification before use.*

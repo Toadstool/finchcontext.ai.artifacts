@@ -15,7 +15,7 @@
 
 - An S-corporation filing its annual federal income tax return and issuing K-1s to shareholders.
 - Use it to compute ordinary business income, separately stated items, and per-shareholder allocations by ownership percentage.
-- Not for a C-corporation (Form 1120, see `business-tax/build-1120-mef-xml.md`) or a partnership (Form 1065, see `business-tax/build-1065-mef-xml.md`).
+- Not for a C-corporation (Form 1120, see `income-corporate-tax/skills/build-1120-mef-xml.md`) or a partnership (Form 1065, see `income-corporate-tax/skills/build-1065-mef-xml.md`).
 
 ---
 
@@ -153,4 +153,4 @@ Return
 - [ ] Every item's K-1 allocations sum exactly to the Schedule K total
 - [ ] XML well-formed and validated against the tax-year MeF 1120-S schema before transmission via an authorized e-file provider
 
-*Last updated: 2026-06-26 — verify the Form 1120-S MeF schema version, element names and Schedule K/K-1 line items for the tax year against irs.gov before transmitting.*
+*Last updated: 2026-09-27 — verify the Form 1120-S MeF schema version, element names and Schedule K/K-1 line items for the tax year against irs.gov before transmitting.*

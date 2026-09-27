@@ -68,7 +68,7 @@ B987654321,30000,0
       "gradedSalary": 48200.00,
       "laborInsurance": { "total": 5784.00, "employee": 1156.80, "employer": 4048.80, "government": 578.40 },
       "laborPension": { "employer": 2892.00 },
-      "nhi": { "total": 2491.94, "employee": 747.58, "employer": 1495.16, "government": 249.20 }
+      "nhi": { "total": 4983.88, "employee": 1495.16, "employer": 2990.33, "government": 498.39 }
     }
   ],
   "totals": { "note": "summed across all employees per program" }
@@ -131,4 +131,4 @@ Insurance contribution
 - [ ] NHI computed with dependants factor and split 30/60/10
 - [ ] Unit totals reconcile to per-employee figures; filed with BLI and NHIA
 
-*Last updated: 2026-06-26 — verify the insured-salary grade table, labor-insurance and NHI rates and the contribution splits against the Bureau of Labor Insurance and NHI Administration before filing.*
+*Last updated: 2026-09-27 — verify the insured-salary grade table, labor-insurance and NHI rates and the contribution splits against the Bureau of Labor Insurance and NHI Administration before filing.*

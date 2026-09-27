@@ -7,7 +7,7 @@
 **Does:** Takes a C corporation's books (income, deductions, balance sheet, and reconciliations) and maps them onto the IRS Business Modernized e-File (MeF) XML schema for **Form 1120, *U.S. Corporation Income Tax Return***, plus its common schedules (C, J, K, L, M-1/M-2 or M-3).
 **System:** IRS Business MeF (Pub. 4163 / Pub. 4164)
 
-> The 1120 MeF schema set is **tax-year-specific** and large (the base form plus dozens of attachable forms/schedules as their own XSDs). Element names below follow Form 1120 line/schedule structure, not verbatim XSD element names — map onto the **current** TY schema. Large corporations (generally **≥ $10M assets / 250+ returns**) are **required** to e-file; transmission is through an approved MeF provider or A2A with an EFIN/ETIN.
+> The 1120 MeF schema set is **tax-year-specific** and large (the base form plus dozens of attachable forms/schedules as their own XSDs). Element names below follow Form 1120 line/schedule structure, not verbatim XSD element names — map onto the **current** TY schema. Large corporations (generally **≥ $10M assets / 10+ returns**) are **required** to e-file; transmission is through an approved MeF provider or A2A with an EFIN/ETIN.
 
 ---
 
@@ -93,4 +93,4 @@ The figures are emitted as the IRS1120 element set inside the MeF ReturnData (Re
 
 ---
 
-*Last updated: 2026-05-31 — 1120 MeF schemas and thresholds change yearly; confirm element names, the M-1/M-3 asset threshold, the current tax rate/credits, e-file mandate thresholds, and deadlines against current IRS Business MeF / Pub. 4163 guidance before use.*
+*Last updated: 2026-09-27 — 1120 MeF schemas and thresholds change yearly; confirm element names, the M-1/M-3 asset threshold, the current tax rate/credits, e-file mandate thresholds, and deadlines against current IRS Business MeF / Pub. 4163 guidance before use.*

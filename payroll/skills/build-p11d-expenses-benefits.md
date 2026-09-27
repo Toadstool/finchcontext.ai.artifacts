@@ -104,7 +104,7 @@ IRenvelope
 - **Car benefit** = `(ListPrice − capital contributions) × AppropriatePercentage × (available days / 365)` − employee private-use payments, to 2 dp.
 - **Car fuel benefit** = `fuel benefit multiplier × AppropriatePercentage × (available days / 365)` (nil if the employee reimburses all private fuel).
 - **Total benefits (employee)** = Σ of all section cash equivalents.
-- **Class 1A NIC** = total benefits liable to Class 1A × the Class 1A rate (**13.8%** — verify the rate for the year). Includes payrolled benefits liable to Class 1A.
+- **Class 1A NIC** = total benefits liable to Class 1A × the Class 1A rate (**15%** for 2025-26, up from 13.8% in 2024-25 — verify the rate for the year). Includes payrolled benefits liable to Class 1A.
 - Recompute every cash equivalent; flag mismatches with the source.
 
 ---
@@ -127,7 +127,7 @@ car benefit  = 30000 × 25% = 7500.00
 car fuel     = 27800 × 25% = 6950.00
 medical      = 600.00
 total benefits = 7500 + 6950 + 600 = 15050.00
-Class 1A NIC = 15050.00 × 13.8% = 2076.90
+Class 1A NIC = 15050.00 × 15% = 2257.50
 ```
 
 ### Output — P11D / P11D(b) XML
@@ -158,14 +158,14 @@ Class 1A NIC = 15050.00 × 13.8% = 2076.90
     </P11D>
     <P11Db>
       <TotalBenefits>15050.00</TotalBenefits>
-      <Class1ARate>13.8</Class1ARate>
-      <Class1ANICs>2076.90</Class1ANICs>
+      <Class1ARate>15</Class1ARate>
+      <Class1ANICs>2257.50</Class1ANICs>
     </P11Db>
   </P11D>
 </IRenvelope>
 ```
 
-Normalisations shown: car benefit recomputed `30000 × 25% = 7500.00`; car fuel `27800 × 25% = 6950.00`; total `15050.00`; Class 1A `15050.00 × 13.8% = 2076.90`.
+Normalisations shown: car benefit recomputed `30000 × 25% = 7500.00`; car fuel `27800 × 25% = 6950.00`; total `15050.00`; Class 1A `15050.00 × 15% = 2257.50`.
 
 ---
 
@@ -176,9 +176,9 @@ Normalisations shown: car benefit recomputed `30000 × 25% = 7500.00`; car fuel 
 - [ ] Car/car-fuel cash equivalents recomputed from list price × appropriate % × availability
 - [ ] Payrolled benefits excluded from per-employee P11D but included in Class 1A where liable
 - [ ] `TotalBenefits` per employee = Σ section cash equivalents
-- [ ] Class 1A NIC = total Class 1A benefits × current rate (verify 13.8%)
+- [ ] Class 1A NIC = total Class 1A benefits × current rate (verify 15% for 2025-26)
 - [ ] Submission validates against the current HMRC P11D schema; filed by 6 July
 
 ---
 
-*Last updated: 2026-06-13 — verify the tax year's car-benefit percentages, fuel multiplier, Class 1A NIC rate, mandatory-payrolling rules (from April 2026), and the current HMRC P11D schema before use.*
+*Last updated: 2026-09-27 — verify the tax year's car-benefit percentages, fuel multiplier, Class 1A NIC rate, mandatory-payrolling rules (from April 2026), and the current HMRC P11D schema before use.*

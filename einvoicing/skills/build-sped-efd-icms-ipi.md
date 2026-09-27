@@ -76,7 +76,7 @@ Layout note: numeric fields use comma `,` as decimal separator; dates are `ddmma
 ```
 |0000|019|0|01052026|31052026|COMERCIO EXEMPLO LTDA|12345678000195|SP|111111111111|3550308|||A|1|
 |0001|0|
-|0150|F001|FORNECEDOR EXEMPLO LTDA|1058|22333444000155||SP|352440|RUA A|100||CENTRO|
+|0150|F001|FORNECEDOR EXEMPLO LTDA|1058|22333444000181||SP|352440|RUA A|100||CENTRO|
 |0190|UN|UNIDADE|
 |0200|SKU-001|CADEIRA DE ESCRITORIO|||UN|00|94013000||0|18,00|||
 |0990|5|
@@ -88,7 +88,7 @@ Layout note: numeric fields use comma `,` as decimal separator; dates are `ddmma
 |E001|0|
 |E100|01052026|31052026|
 |E110|360,00|0,00|0,00|150,00|0,00|0,00|0,00|0,00|210,00|0,00|0,00|0,00|
-|E990|4|
+|E990|3|
 |9001|0|
 |9900|0000|1|
 |9900|C190|1|
@@ -113,4 +113,4 @@ The completed file is loaded into the PVA EFD ICMS/IPI, validated, signed (ICP-B
 
 ---
 
-*Last updated: 2026-06-04 — confirm the active layout version, field codes, and SEFAZ/Receita Federal requirements against the current specifications before use.*
+*Last updated: 2026-09-27 — confirm the active layout version, field codes, and SEFAZ/Receita Federal requirements against the current specifications before use.*
