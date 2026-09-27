@@ -98,7 +98,7 @@ Authorization response wraps it as `nfeProc` = `NFe` + `protNFe`.
         <IE>111111111111</IE><CRT>3</CRT>
       </emit>
       <dest>
-        <CNPJ>98765432000110</CNPJ><xNome>Cliente Atacado SA</xNome>
+        <CNPJ>98765432000198</CNPJ><xNome>Cliente Atacado SA</xNome>
         <enderDest><xLgr>Rua Comercio</xLgr><nro>50</nro><xMun>Campinas</xMun><UF>SP</UF><CEP>13010000</CEP><cMun>3509502</cMun></enderDest>
         <indIEDest>1</indIEDest><IE>222222222222</IE>
       </dest>

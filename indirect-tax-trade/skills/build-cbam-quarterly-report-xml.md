@@ -39,7 +39,7 @@ QReport (registry communication template)
 ├── ReportingPeriod (year, quarter)
 ├── Declarant (EORI, identification)
 └── ImportedGoods ...
-    ├── CNCode / CommodityCode / CountryOfOrigin / Quantity (net mass or MWh)
+    ├── CNCode / CommodityCategory / CountryOfOrigin / Quantity (net mass or MWh)
     ├── ProductionInstallation (operator, id, country, coordinates)
     └── EmissionsData
         ├── DirectEmissions (specific embedded, method, emission factor)
@@ -99,4 +99,4 @@ QReport (registry communication template)
 
 ---
 
-*Last updated: 2026-06-04 — confirm the active CBAM Transitional Registry XML schema, CN-code scope, default values, and the transitional-vs-definitive-regime rules against the current European Commission (DG TAXUD) specifications before use.*
+*Last updated: 2026-09-27 — confirm the active CBAM Transitional Registry XML schema, CN-code scope, default values, and the transitional-vs-definitive-regime rules against the current European Commission (DG TAXUD) specifications before use.*
