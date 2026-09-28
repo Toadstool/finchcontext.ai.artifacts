@@ -128,7 +128,7 @@ Assets: BOY 5,000,000; contributions 600,000; benefits paid 250,000; earnings 35
 </Form5500SF>
 ```
 
-*Normalisation notes:* small plan (85 participants < 100) → **5500-SF**; assets roll forward: 5,000,000 + 600,000 + 350,000 − 250,000 = **5,700,000**; EIN is 9 digits, PN is the 3-digit plan number.
+*Normalisation notes:* small plan (80 participants at the beginning of the plan year < 100) → **5500-SF**; assets roll forward: 5,000,000 + 600,000 + 350,000 − 250,000 = **5,700,000**; EIN is 9 digits, PN is the 3-digit plan number.
 
 ---
 
@@ -177,7 +177,7 @@ Form 5500 / 5500-SF
 - [ ] Large plan: Schedule H and IQPA audit attached
 - [ ] XML well-formed and validated against the EFAST2 schema before submission
 
-*Last updated: 2026-06-26 — verify the Form 5500 series schema, small-plan thresholds and schedule requirements against efast.dol.gov before filing.*
+*Last updated: 2026-09-27 — verify the Form 5500 series schema, small-plan thresholds and schedule requirements against efast.dol.gov before filing.*
 
 > **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
 
@@ -218,7 +218,7 @@ Convert a retirement-plan census into the Form 8955-SSA dataset — code A addit
 
 1. **Read the source.** Accept the census extract (CSV/JSON): SSN, name, separation date, vesting %, benefit form, vested accrued benefit (DB: annuity amount; DC: account balance), distribution date/amount if any, and the prior 8955-SSA entries. Ask for the plan number (3-digit PN) and sponsor EIN if missing.
 2. **Select code A entries** — separated in the reporting window, vested benefit not fully distributed by the filing cut-off.
-3. **Select code D entries** — previously reported participants who since took a full distribution (or were transferred out / died with benefits settled).
+3. **Select code D entries** — previously reported participants who since took a full distribution (or died with benefits settled).
 4. **Select code B / C entries** — previously reported with corrected benefit data (B) or moved to another plan (C — include the new plan's EIN/PN).
 5. **Encode the benefit** — annuity type and payment frequency codes (DB) or the defined-contribution total-account code with the balance (DC).
 6. **Recompute** the participant counts per code and the Part III line count.
@@ -349,7 +349,7 @@ Form 8955-SSA
 - [ ] Deadline (7th month after PYE; 5558 extension) stated; e-filed via an approved transmitter
 - [ ] Counts reconcile to the Form 5500 census
 
-*Last updated: 2026-07-04 — verify the current 8955-SSA instructions, the e-file channel (FIRE retirement/IRIS migration status) and code pairings before filing.*
+*Last updated: 2026-09-27 — verify the current 8955-SSA instructions, the e-file channel (FIRE retirement/IRIS migration status) and code pairings before filing.*
 
 > **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
 
@@ -657,7 +657,7 @@ Monthly liability OR semiweekly schedule (943-A / 945-A)
 - **943/944:** Social Security 12.4% (up to the annual wage base), Medicare 2.9% on all Medicare wages, Additional Medicare 0.9% on wages over $200,000 (employee-only). Same math as Form 941, summed for the **full year**.
 - **945:** **no** SS/Medicare — it reports only **federal income tax withheld** from nonpayroll payments plus **backup withholding** (the 24% withheld when a payee fails TIN/B-notice rules).
 - **Total tax must reconcile to deposits:** total tax vs. total deposits → balance due or overpayment.
-- **Liability schedule:** semiweekly depositors attach **Form 943-A** (for 943/944) or **Form 945-A** (for 945/944); the schedule total must equal the return's total tax. Monthly depositors use the month-by-month line.
+- **Liability schedule:** semiweekly depositors attach **Form 943-A** (for 943) or **Form 945-A** (for 944/945); the schedule total must equal the return's total tax. Monthly depositors use the month-by-month line.
 - Money is dollars-and-cents decimal amounts.
 
 ---
@@ -692,7 +692,7 @@ The figures are emitted as the IRS945 (or IRS943 / IRS944) element set inside th
 
 ---
 
-*Last updated: 2026-05-31 — 94x MeF schemas and the Social Security wage base change yearly; confirm element names, the current SS wage base, the 944 IRS-notification requirement, deposit schedules, signature options, and deadlines against current IRS 94x MeF / Pub. 4164 guidance before use.*
+*Last updated: 2026-09-27 — 94x MeF schemas and the Social Security wage base change yearly; confirm element names, the current SS wage base, the 944 IRS-notification requirement, deposit schedules, signature options, and deadlines against current IRS 94x MeF / Pub. 4164 guidance before use.*
 
 > **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
 
@@ -1130,17 +1130,17 @@ Grand totals: number of `E` and `S` records and total wages across the file.
 
 ## Worked example (one employer, two employees, Q1)
 
-State taxable wage base assumed $9,000/employee/year; Q1 gross = full quarter:
+State taxable wage base $7,000/employee/year (California's actual SUI wage base); Q1 gross = full quarter:
 
 ```
 E  Year=2025 Qtr=1 EIN=123456789 StateAcct=0001234-5 State=CA Name=ACME LLC
-  S  SSN=123456789 Name=DOE JANE     GrossQtr=1500000 UIWagesQtr=900000   (gross $15,000; UI capped at $9,000)
+  S  SSN=123456789 Name=DOE JANE     GrossQtr=1500000 UIWagesQtr=700000   (gross $15,000; UI capped at $7,000)
   S  SSN=987654321 Name=ROE RICHARD  GrossQtr= 600000 UIWagesQtr=600000   (gross $6,000; under base, all taxable)
-T  CountS=2 TotalGross=2100000 TotalUIWages=1500000 TotalExcess=600000
+T  CountS=2 TotalGross=2100000 TotalUIWages=1300000 TotalExcess=800000
 F  CountE=1 CountS=2 TotalGross=2100000
 ```
 
-(Jane's gross $15,000 = `1500000` cents but only the first $9,000 = `900000` is UI-taxable; her $6,000 over the base is excess. Each line is then written as a fixed-position ICESA record for the target state.)
+(Jane's gross $15,000 = `1500000` cents but only the first $7,000 = `700000` is UI-taxable; her $8,000 over the base is excess. Each line is then written as a fixed-position ICESA record for the target state.)
 
 ---
 
@@ -1157,7 +1157,7 @@ F  CountE=1 CountS=2 TotalGross=2100000
 
 ---
 
-*Last updated: 2026-05-31 — SUI wage reporting is per-state; confirm the target state's record layout, length, state-specific S-record fields, taxable wage base, accepted format/channel, and deadline against the current state workforce-agency specification before use.*
+*Last updated: 2026-09-27 — SUI wage reporting is per-state; confirm the target state's record layout, length, state-specific S-record fields, taxable wage base, accepted format/channel, and deadline against the current state workforce-agency specification before use.*
 
 > **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
 
@@ -1542,7 +1542,7 @@ Convert a weekly register into the WH-347 certified payroll dataset — classifi
 Project: Springfield Water Plant (Contract DOT-2026-114), Example Builders Inc,
 week no. 8 ending 2026-06-27. Wage determination: Electrician base 38.50 + fringe 9.25.
 Riley Park (SSN ...6789), Electrician: M8 T8 W8 T8 F10 (42 total, 2 OT),
-paid 38.50 base, fringe 9.25 in cash. Deductions: fed tax 310.00, FICA 152.03, state 74.00.
+paid 38.50 base, fringe 9.25 in cash. Deductions: fed tax 310.00, FICA 156.37, state 74.00.
 ```
 
 ### Output — WH-347 dataset
@@ -1561,8 +1561,8 @@ paid 38.50 base, fringe 9.25 in cash. Deductions: fed tax 310.00, FICA 152.03, s
         "straightTime": 1910.00,
         "overtime": 134.00,
         "grossThisProject": 2044.00,
-        "deductions": { "federalTax": 310.00, "fica": 152.03, "stateTax": 74.00, "total": 536.03 },
-        "net": 1507.97
+        "deductions": { "federalTax": 310.00, "fica": 156.37, "stateTax": 74.00, "total": 540.37 },
+        "net": 1503.63
       },
       "compliance": { "required": 47.75, "paid": 47.75, "meetsDetermination": true }
     }
@@ -1571,7 +1571,7 @@ paid 38.50 base, fringe 9.25 in cash. Deductions: fed tax 310.00, FICA 152.03, s
 }
 ```
 
-*Normalisation notes:* straight time = 40 × (38.50 + 9.25) = **1,910.00**; overtime = 2 × (1.5 × 38.50 + 9.25) = 2 × 67.00 = **134.00** — the 1.5 multiplier applies to the **base** rate only, cash fringe continues at 9.25 for OT hours; gross = 1,910.00 + 134.00 = **2,044.00**; net = 2,044.00 − 536.03 = **1,507.97**; compliance: paid 38.50 + 9.25 = 47.75 ≥ required 47.75 ✓.
+*Normalisation notes:* straight time = 40 × (38.50 + 9.25) = **1,910.00**; overtime = 2 × (1.5 × 38.50 + 9.25) = 2 × 67.00 = **134.00** — the 1.5 multiplier applies to the **base** rate only, cash fringe continues at 9.25 for OT hours; gross = 1,910.00 + 134.00 = **2,044.00**; FICA = 6.2% + 1.45% of 2,044.00 = 126.73 + 29.64 = **156.37** (cash fringe is taxable wages); net = 2,044.00 − 540.37 = **1,503.63**; compliance: paid 38.50 + 9.25 = 47.75 ≥ required 47.75 ✓.
 
 ---
 
@@ -1625,7 +1625,7 @@ WH-347 weekly report
 - [ ] Statement of Compliance election (4a/4b) matches how fringe was actually paid; exceptions listed
 - [ ] Submitted within 7 days of the pay date, week number consecutive
 
-*Last updated: 2026-07-04 — verify the current WH-347 form/instructions, the contract's wage determination (sam.gov) and the agency's e-submission channel before certifying.*
+*Last updated: 2026-09-27 — verify the current WH-347 form/instructions, the contract's wage determination (sam.gov) and the agency's e-submission channel before certifying.*
 
 > **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
 

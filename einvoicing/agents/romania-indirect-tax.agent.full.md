@@ -1189,7 +1189,7 @@ Jurnal vanzari, tranzactia T-2026-05-001, data 2026-05-15:
 </AuditFile>
 ```
 
-Normalisations shown: CUI `RO12345678` → `12345678` in `TaxRegistrationNumber`; dates kept `YYYY-MM-DD`; amounts `1.000,00` → `1000.00`; tax code mapped `19%` → `TaxCode 1`; closing balances recomputed (`4111` debit `0 + 1190.00 = 1190.00`); transaction balanced (debit `1190.00` = credit `1000.00 + 190.00`); control totals `NumberOfEntries 1`, `TotalDebit = TotalCredit = 1190.00`. This `AuditFile` is loaded into ANAF DUKIntegrator, which wraps it as the D406 PDF for submission.
+Normalisations shown: CUI `12345678` kept digits-only (no `RO` prefix) in `TaxRegistrationNumber`; dates kept `YYYY-MM-DD`; amounts `1.000,00` → `1000.00`; tax code mapped `19%` → `TaxCode 1`; closing balances recomputed (`4111` debit `0 + 1190.00 = 1190.00`); transaction balanced (debit `1190.00` = credit `1000.00 + 190.00`); control totals `NumberOfEntries 1`, `TotalDebit = TotalCredit = 1190.00`. This `AuditFile` is loaded into ANAF DUKIntegrator, which wraps it as the D406 PDF for submission.
 
 ---
 

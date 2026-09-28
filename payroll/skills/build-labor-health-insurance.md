@@ -15,7 +15,7 @@
 
 - A Taiwan employer computing monthly labor insurance, labor pension and NHI contributions for insured employees.
 - Use it to map each employee's pay to the insured-salary grade and compute the three programs' shares.
-- Not for withholding tax (see `payroll/build-withholding-tax-statement.md`).
+- Not for withholding tax (see `payroll/skills/build-withholding-tax-statement.md`).
 
 ---
 
@@ -25,7 +25,7 @@
 2. **Grade the salary.** Map each employee's monthly pay to the **insured-salary grade** (the next grade ≥ actual pay, capped at the ceiling).
 3. **Compute labor insurance** — graded salary × LI rate, split employee 20% / employer 70% / government 10% (ordinary-risk proportions).
 4. **Compute labor pension** — graded salary × 6%, paid by the employer (plus any voluntary employee 6%).
-5. **Compute NHI** — graded salary × NHI rate × dependants factor, split employee 30% / employer 60% / government 10%.
+5. **Compute NHI** — graded salary × NHI rate, split employee 30% / employer 60% / government 10%; the employee share × (1 + the employee's dependants, max 3), the employer and government shares × (1 + the NHIA's published average number of dependants).
 6. **Emit** the per-employee dataset and the unit totals.
 7. **Validate** with the checklist.
 
@@ -60,7 +60,7 @@ B987654321,30000,0
 {
   "employer": { "unitNo": "L123456789" },
   "period": "2026-03",
-  "rates": { "laborInsurance": 0.12, "nhi": 0.0517, "pension": 0.06 },
+  "rates": { "laborInsurance": 0.12, "nhi": 0.0517, "nhiAvgDependants": 0.56, "pension": 0.06 },
   "employees": [
     {
       "id": "A123456789",
@@ -68,7 +68,7 @@ B987654321,30000,0
       "gradedSalary": 48200.00,
       "laborInsurance": { "total": 5784.00, "employee": 1156.80, "employer": 4048.80, "government": 578.40 },
       "laborPension": { "employer": 2892.00 },
-      "nhi": { "total": 2491.94, "employee": 747.58, "employer": 1495.16, "government": 249.20 }
+      "nhi": { "total": 4216.36, "employee": 1495.16, "employer": 2332.46, "government": 388.74 }
     }
   ],
   "totals": { "note": "summed across all employees per program" }
@@ -79,7 +79,7 @@ B987654321,30000,0
 
 The intermediate is the contribution payload, keyed into (or uploaded to) the Bureau of Labor Insurance and NHI systems. Each employee carries the three programs' shares.
 
-*Normalisation notes:* pay 48,000 maps to graded salary **48,200** (next grade); LI = 48,200 × 12% split 20/70/10; pension = 48,200 × 6% (employer); NHI = 48,200 × 5.17% × (1 + dependants up to the cap) split 30/60/10. Confirm exact rates/grades.
+*Normalisation notes:* pay 48,000 maps to graded salary **48,200** (next grade); LI = 48,200 × 12% split 20/70/10; pension = 48,200 × 6% (employer); NHI employee = 48,200 × 5.17% × 30% × (1 + 1 dependant); employer = 48,200 × 5.17% × 60% × (1 + 0.56) and government = 48,200 × 5.17% × 10% × (1 + 0.56), where 0.56 is an illustrative average number of dependants (use the NHIA's current published figure). Confirm exact rates/grades.
 
 ---
 
@@ -89,7 +89,7 @@ The intermediate is the contribution payload, keyed into (or uploaded to) the Bu
 Insurance contribution
 ├── employer (unitNo)
 ├── period (YYYY-MM)
-├── rates { laborInsurance, nhi, pension }
+├── rates { laborInsurance, nhi, nhiAvgDependants, pension }
 ├── employees[]
 │   ├── id, pay, gradedSalary
 │   ├── laborInsurance { total, employee, employer, government }
@@ -117,7 +117,7 @@ Insurance contribution
 - **Graded salary** = the insured-salary grade ≥ actual pay (capped at the program ceiling).
 - **Labor insurance** = graded salary × LI rate, split 20/70/10.
 - **Labor pension** = graded salary × 6% (employer); optional employee voluntary 6%.
-- **NHI** = graded salary × NHI rate × (1 + number of dependants, capped), split 30/60/10.
+- **NHI** = graded salary × NHI rate × share (30/60/10): the employee share × (1 + number of dependants, capped at 3); the employer and government shares × (1 + the NHIA's published average number of dependants), not the employee's actual dependants.
 - Recompute every share from the grade table and current rates; never copy a printed contribution.
 
 ---
@@ -128,7 +128,7 @@ Insurance contribution
 - [ ] Each employee's pay mapped to the correct insured-salary grade (and ceiling)
 - [ ] Labor insurance split 20/70/10 at the current rate
 - [ ] Labor pension 6% (employer) computed; voluntary employee 6% where elected
-- [ ] NHI computed with dependants factor and split 30/60/10
+- [ ] NHI split 30/60/10; employee share × (1 + actual dependants, max 3), employer/government shares × (1 + published average dependants)
 - [ ] Unit totals reconcile to per-employee figures; filed with BLI and NHIA
 
-*Last updated: 2026-06-26 — verify the insured-salary grade table, labor-insurance and NHI rates and the contribution splits against the Bureau of Labor Insurance and NHI Administration before filing.*
+*Last updated: 2026-09-27 — verify the insured-salary grade table, labor-insurance and NHI rates and the contribution splits against the Bureau of Labor Insurance and NHI Administration before filing.*

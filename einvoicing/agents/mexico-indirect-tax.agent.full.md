@@ -114,7 +114,7 @@ cfdi:Comprobante  (Version=4.0, Fecha, TipoDeComprobante, Moneda, SubTotal, Tota
   Total="11600.00" TipoDeComprobante="I" Exportacion="01"
   MetodoPago="PUE" LugarExpedicion="64000">
   <cfdi:Emisor Rfc="AAA010101AAA" Nombre="ACME SA DE CV" RegimenFiscal="601"/>
-  <cfdi:Receptor Rfc="XEXX010101000" Nombre="CLIENTE EJEMPLO SA DE CV"
+  <cfdi:Receptor Rfc="BBB010101BB7" Nombre="CLIENTE EJEMPLO SA DE CV"
     DomicilioFiscalReceptor="06000" RegimenFiscalReceptor="601" UsoCFDI="G03"/>
   <cfdi:Conceptos>
     <cfdi:Concepto ClaveProdServ="81111500" ClaveUnidad="E48" Cantidad="1"
@@ -161,7 +161,7 @@ The `tfd:TimbreFiscalDigital` (and its `UUID`/folio fiscal) is returned by the P
 
 ---
 
-*Last updated: 2026-06-04 — confirm the active CFDI/SAT schema version, catálogos, and PAC/portal requirements against the current SAT specifications before use.*
+*Last updated: 2026-09-27 — confirm the active CFDI/SAT schema version, catálogos, and PAC/portal requirements against the current SAT specifications before use.*
 
 > **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
 
@@ -194,7 +194,7 @@ Convierta las retenciones en el XML del CFDI de Retenciones e Información de Pa
 
 - When you withhold tax and must issue a retención comprobante under one of the SAT-listed `CveRetenc` cases — e.g. payments to **residentes en el extranjero**, **dividendos**, **intereses**, **arrendamiento en fideicomiso**, **enajenación de acciones**, **premios**.
 - Use this schema (not a normal invoice) — the operation reports the period total, the amounts paid and the tax retained (ISR and/or IVA), plus a case-specific complemento when required.
-- For a **foreign resident** the `Receptor` is identified as `Nacionalidad="Extranjero"` with a `NumRegIdTrib` (foreign tax ID) and country, rather than an RFC.
+- For a **foreign resident** the `Receptor` is identified as `NacionalidadR="Extranjero"` with a `NumRegIdTribR` (foreign tax ID) and country, rather than an RFC.
 
 ---
 
@@ -290,7 +290,7 @@ When the `CveRetenc` requires it, add the case complemento (e.g. `dividendos:Div
 
 ---
 
-*Last updated: 2026-06-04 — confirm the active CFDI/SAT schema version, catálogos, and PAC/portal requirements against the current SAT specifications before use.*
+*Last updated: 2026-09-27 — confirm the active CFDI/SAT schema version, catálogos, and PAC/portal requirements against the current SAT specifications before use.*
 
 > **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
 

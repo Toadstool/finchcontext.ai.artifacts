@@ -107,10 +107,10 @@ User: ACME PTY LTD, APCA 181924, bank CBA, description SALARIES, processing date
 ### Output — ABA file (illustrative; each line is a 120-char record)
 
 ```
-0                 01CBA       ACME PTY LTD              181924SALARIES    150226
+0                 01CBA       ACME PTY LTD              181924SALARIES    150226                                        
 1062-000 12345678 500000250000J SMITH                         PAYRUN0226        062-001 11112222ACME PTY LTD    00000000
 1013-006 98765432 500000325050A LEE                           PAYRUN0226        062-001 11112222ACME PTY LTD    00000000
-7999-999            000057505000005750500000000000                        000002
+7999-999            000057505000005750500000000000                        000002                                        
 ```
 
 Normalisation shown: $2,500.00 → `0000250000` and $3,250.50 → `0000325050` cents (right-justified, zero-filled to 10 digits); withholding tax `00000000` (none); Type 7 total credits `0000575050` = 250000 + 325050 cents and entry count `000002`; BSBs in `NNN-NNN` format; the Type 7 BSB field fixed as `999-999`.
@@ -128,4 +128,4 @@ Normalisation shown: $2,500.00 → `0000250000` and $3,250.50 → `0000325050` c
 
 ---
 
-*Last updated: 2026-09-26 — ABA/Direct Entry field positions and optional fields vary by bank and are governed by AusPayNet BECS procedures; confirm your bank's ABA file specification and current BECS rules before use.*
+*Last updated: 2026-09-27 — ABA/Direct Entry field positions and optional fields vary by bank and are governed by AusPayNet BECS procedures; confirm your bank's ABA file specification and current BECS rules before use.*

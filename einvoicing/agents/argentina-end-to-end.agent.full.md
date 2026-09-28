@@ -105,13 +105,13 @@ Response `FECAEResponse/FeDetResp/FECAEDetResponse` returns `Resultado` (A=aprob
 
 ```xml
 <FECAESolicitar xmlns="http://ar.gov.afip.dif.FEV1/">
-  <Auth><Token>...</Token><Sign>...</Sign><Cuit>20304050607</Cuit></Auth>
+  <Auth><Token>...</Token><Sign>...</Sign><Cuit>20304050609</Cuit></Auth>
   <FeCAEReq>
     <FeCabReq><CantReg>1</CantReg><PtoVta>3</PtoVta><CbteTipo>1</CbteTipo></FeCabReq>
     <FeDetReq>
       <FECAEDetRequest>
         <Concepto>1</Concepto>
-        <DocTipo>80</DocTipo><DocNro>30712345678</DocNro>
+        <DocTipo>80</DocTipo><DocNro>30712345671</DocNro>
         <CbteDesde>145</CbteDesde><CbteHasta>145</CbteHasta><CbteFch>20260604</CbteFch>
         <ImpTotal>121000.00</ImpTotal>
         <ImpTotConc>0.00</ImpTotConc>
@@ -133,7 +133,7 @@ Response `FECAEResponse/FeDetResp/FECAEDetResponse` returns `Resultado` (A=aprob
 ```xml
 <!-- Respuesta -->
 <FECAEDetResponse>
-  <Concepto>1</Concepto><DocTipo>80</DocTipo><DocNro>30712345678</DocNro>
+  <Concepto>1</Concepto><DocTipo>80</DocTipo><DocNro>30712345671</DocNro>
   <CbteDesde>145</CbteDesde><CbteHasta>145</CbteHasta>
   <Resultado>A</Resultado>
   <CAE>74123456789012</CAE>
@@ -158,7 +158,7 @@ The CAE `74123456789012` and its vencimiento `2026-06-14` must be printed on the
 
 ---
 
-*Last updated: 2026-06-04 — confirm the active schema version, field codes, and ARCA/AFIP requirements against the current specifications before use.*
+*Last updated: 2026-09-27 — confirm the active schema version, field codes, and ARCA/AFIP requirements against the current specifications before use.*
 
 > **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
 

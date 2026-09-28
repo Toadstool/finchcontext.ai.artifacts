@@ -149,7 +149,7 @@ Notes: a batch is **single-SEC** — group entries by SEC code into separate `5`
 - **Entry hash** = sum of the first **8 digits** of each Entry Detail's RDFI routing number across the batch; keep the **rightmost 10 digits** (drop any overflow on the left). The File Control hash is the sum across all batches, same rule.
 - **Entry/Addenda Count** = count of `6` records + count of `7` records in the batch (Batch Control) or file (File Control).
 - **Total Debit / Total Credit Entry Dollar Amount** = sum of amounts on debit (27/37) entries and credit (22/32) entries respectively, in cents, right-justified zero-filled (12 digits batch, 12 digits file).
-- **Block Count** (File Control pos 2–6) = total physical records ÷ 10, rounded **up**; pad with all-`9` lines so the count is exact.
+- **Block Count** (File Control pos 8–13) = total physical records ÷ 10, rounded **up**; pad with all-`9` lines so the count is exact.
 - **Balanced file:** for an offset/balanced file, total debits must equal total credits; for an unbalanced credit-only file (Service Class 220) total debit = 0.
 - Always **recompute** every count, hash, and total from the entries — never copy a figure asserted in the source; flag any mismatch.
 

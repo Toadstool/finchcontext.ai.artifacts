@@ -378,7 +378,7 @@ Notes: a batch is **single-SEC** — group entries by SEC code into separate `5`
 - **Entry hash** = sum of the first **8 digits** of each Entry Detail's RDFI routing number across the batch; keep the **rightmost 10 digits** (drop any overflow on the left). The File Control hash is the sum across all batches, same rule.
 - **Entry/Addenda Count** = count of `6` records + count of `7` records in the batch (Batch Control) or file (File Control).
 - **Total Debit / Total Credit Entry Dollar Amount** = sum of amounts on debit (27/37) entries and credit (22/32) entries respectively, in cents, right-justified zero-filled (12 digits batch, 12 digits file).
-- **Block Count** (File Control pos 2–6) = total physical records ÷ 10, rounded **up**; pad with all-`9` lines so the count is exact.
+- **Block Count** (File Control pos 8–13) = total physical records ÷ 10, rounded **up**; pad with all-`9` lines so the count is exact.
 - **Balanced file:** for an offset/balanced file, total debits must equal total credits; for an unbalanced credit-only file (Service Class 220) total debit = 0.
 - Always **recompute** every count, hash, and total from the entries — never copy a figure asserted in the source; flag any mismatch.
 
@@ -621,7 +621,7 @@ Convert a raw BAI2 cash-management file into a reconciled statement dataset — 
 
 | BAI2 record / field | → dataset field |
 |---|---|
-| `01` sender, file date/time | `file.sender`, `file.createdAt` |
+| `01` sender, receiver, file date/time | `file.sender`, `file.receiver`, `file.createdAt` |
 | `02` originator, as-of date, currency | `group.bank`, `group.asOfDate`, `group.currency` |
 | `03` account number | `accounts[].accountNumber` |
 | `03` code 010 / 015 amounts | `accounts[].openingLedger`, `closingLedger` |
@@ -653,7 +653,7 @@ Convert a raw BAI2 cash-management file into a reconciled statement dataset — 
 ```json
 {
   "file": { "sender": "122099999", "receiver": "123456789", "createdAt": "2026-06-10T08:00" },
-  "group": { "bank": "123456789", "asOfDate": "2026-06-09", "currency": "USD" },
+  "group": { "bank": "122099999", "asOfDate": "2026-06-09", "currency": "USD" },
   "accounts": [
     {
       "accountNumber": "0975312468",
@@ -758,7 +758,7 @@ Convert a raw BAI2 cash-management file into a reconciled statement dataset — 
 - [ ] Opening + credits − debits reconciles to closing when full detail is present
 - [ ] Output dataset lists every account and transaction from the source, none dropped
 
-*Last updated: 2026-07-04 — verify code meanings against your bank's BAI2 implementation guide (banks extend the type-code list) and the current Cash Management Balance Reporting Specifications before relying on the mapping.*
+*Last updated: 2026-09-27 — verify code meanings against your bank's BAI2 implementation guide (banks extend the type-code list) and the current Cash Management Balance Reporting Specifications before relying on the mapping.*
 
 > **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
 

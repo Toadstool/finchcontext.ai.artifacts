@@ -79,8 +79,8 @@ JPK
 | `P_13` | net base of 0% sales |
 | `P_37` | total taxable base (sum of bases) |
 | `P_38` | **total output VAT (podatek należny)** |
-| `P_42` / `P_43` | net / input VAT on fixed-asset purchases |
-| `P_44` / `P_45` | net / input VAT on other purchases |
+| `P_40` / `P_41` | net / input VAT on fixed-asset purchases |
+| `P_42` / `P_43` | net / input VAT on other purchases |
 | `P_48` | **total input VAT (podatek naliczony)** |
 | `P_51` | amount of VAT to pay (`kwota do zapłaty`) |
 | `P_53` | excess of input over output VAT |
@@ -119,7 +119,7 @@ JPK
 
 **Records**
 - Sale: invoice `FV/2026/06/001` to NIP `5252445767`, net 10 000.00, VAT 2 300.00 (23%).
-- Purchase: invoice `Z/77` from NIP `7010001234`, net 4 000.00, input VAT 920.00.
+- Purchase: invoice `Z/77` from NIP `7010001246`, net 4 000.00, input VAT 920.00.
 - Declaration: output VAT 2 300, input VAT 920 ⇒ to pay 1 380.
 
 ```xml
@@ -139,7 +139,7 @@ JPK
 
   <Podmiot1 rola="Podatnik">
     <OsobaNiefizyczna>
-      <NIP>1234567890</NIP>
+      <NIP>1234567883</NIP>
       <PelnaNazwa>Przyklad Sp. z o.o.</PelnaNazwa>
     </OsobaNiefizyczna>
   </Podmiot1>
@@ -155,8 +155,8 @@ JPK
       <P_20>2300</P_20>
       <P_37>10000</P_37>
       <P_38>2300</P_38>
-      <P_44>4000</P_44>
-      <P_45>920</P_45>
+      <P_42>4000</P_42>
+      <P_43>920</P_43>
       <P_48>920</P_48>
       <P_51>1380</P_51>
     </PozycjeSzczegolowe>
@@ -181,7 +181,7 @@ JPK
 
     <ZakupWiersz>
       <LpZakupu>1</LpZakupu>
-      <NrDostawcy>7010001234</NrDostawcy>
+      <NrDostawcy>7010001246</NrDostawcy>
       <NazwaDostawcy>Dostawca Sp. z o.o.</NazwaDostawcy>
       <DowodZakupu>Z/77</DowodZakupu>
       <DataZakupu>2026-06-15</DataZakupu>
@@ -212,4 +212,4 @@ JPK
 
 ---
 
-*Last updated: 2026-06-07 — verify the field names, the JPK_V7M(2) schema version, GTU/procedure markers, and declaration field ranges against the current Ministerstwo Finansów / KAS JPK_V7M XSD before use.*
+*Last updated: 2026-09-27 — verify the field names, the JPK_V7M(2) schema version, GTU/procedure markers, and declaration field ranges against the current Ministerstwo Finansów / KAS JPK_V7M XSD before use.*

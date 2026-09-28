@@ -35,7 +35,7 @@
 
 | BAI2 record / field | → dataset field |
 |---|---|
-| `01` sender, file date/time | `file.sender`, `file.createdAt` |
+| `01` sender, receiver, file date/time | `file.sender`, `file.receiver`, `file.createdAt` |
 | `02` originator, as-of date, currency | `group.bank`, `group.asOfDate`, `group.currency` |
 | `03` account number | `accounts[].accountNumber` |
 | `03` code 010 / 015 amounts | `accounts[].openingLedger`, `closingLedger` |
@@ -67,7 +67,7 @@
 ```json
 {
   "file": { "sender": "122099999", "receiver": "123456789", "createdAt": "2026-06-10T08:00" },
-  "group": { "bank": "123456789", "asOfDate": "2026-06-09", "currency": "USD" },
+  "group": { "bank": "122099999", "asOfDate": "2026-06-09", "currency": "USD" },
   "accounts": [
     {
       "accountNumber": "0975312468",
@@ -172,4 +172,4 @@
 - [ ] Opening + credits − debits reconciles to closing when full detail is present
 - [ ] Output dataset lists every account and transaction from the source, none dropped
 
-*Last updated: 2026-07-04 — verify code meanings against your bank's BAI2 implementation guide (banks extend the type-code list) and the current Cash Management Balance Reporting Specifications before relying on the mapping.*
+*Last updated: 2026-09-27 — verify code meanings against your bank's BAI2 implementation guide (banks extend the type-code list) and the current Cash Management Balance Reporting Specifications before relying on the mapping.*

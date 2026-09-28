@@ -232,8 +232,8 @@ Notes: exempt operations use `Sujeta/Exenta/DetalleExenta` with a `CausaExencion
 ### Input — issued invoice (Bizkaia issuer, first invoice in chain)
 
 ```
-Issuer: COMERCIAL BILBAO SL — NIF A12345678 (Bizkaia)
-Customer: CLIENTE EJEMPLO SL — NIF B87654321
+Issuer: COMERCIAL BILBAO SL — NIF A12345674 (Bizkaia)
+Customer: CLIENTE EJEMPLO SL — NIF B87654323
 Invoice: serie TBAI / number 0001, issued 12-06-2026 at 10:15:00
 Line: "Servicio de consultoría", qty 1, unit 1000.00, total 1000.00
 VAT: 21% on base 1000.00  →  cuota 210.00
@@ -251,12 +251,12 @@ Chaining: none (this is the first invoice)
   </Cabecera>
   <Sujetos>
     <Emisor>
-      <NIF>A12345678</NIF>
+      <NIF>A12345674</NIF>
       <ApellidosNombreRazonSocial>COMERCIAL BILBAO SL</ApellidosNombreRazonSocial>
     </Emisor>
     <Destinatarios>
       <IDDestinatario>
-        <NIF>B87654321</NIF>
+        <NIF>B87654323</NIF>
         <ApellidosNombreRazonSocial>CLIENTE EJEMPLO SL</ApellidosNombreRazonSocial>
       </IDDestinatario>
     </Destinatarios>
@@ -310,7 +310,7 @@ Chaining: none (this is the first invoice)
     <Software>
       <LicenciaTBAI>TBAILIC-0001</LicenciaTBAI>
       <EntidadDesarrolladora>
-        <NIF>B99999999</NIF>
+        <NIF>B99999997</NIF>
       </EntidadDesarrolladora>
       <Nombre>FinchContext Facturacion &amp; TBAI</Nombre>
       <Version>1.0</Version>
@@ -320,7 +320,7 @@ Chaining: none (this is the first invoice)
   <!--
     XAdES enveloped <ds:Signature> (xmlns:ds="http://www.w3.org/2000/09/xmldsig#")
     is appended here as the last child of T:TicketBai.
-    The HuellaTBai (SHA-256), the TBAI identifier (TBAI-A12345678-120626-...-NNN)
+    The HuellaTBai (SHA-256), the TBAI identifier (TBAI-A12345674-120626-...-NNN)
     and the QR code are derived from this signed document AFTER signing.
   -->
 </T:TicketBai>
@@ -345,7 +345,7 @@ Normalisation shown: date `2026-06-12` → `12-06-2026`; time → `10:15:00`; ra
 
 ---
 
-*Last updated: 2026-06-12 — verify the active TicketBAI schema version and the specific Diputación Foral (Bizkaia/Gipuzkoa/Araba) requirements against the current specification before use.*
+*Last updated: 2026-09-27 — verify the active TicketBAI schema version and the specific Diputación Foral (Bizkaia/Gipuzkoa/Araba) requirements against the current specification before use.*
 
 > **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
 

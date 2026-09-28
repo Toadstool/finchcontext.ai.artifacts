@@ -59,7 +59,7 @@
 ```
 Withholding agent: Acme Media LLC, EIN 12-3456789 (Chap3 status 01, Chap4 status 01)
 Recipient: Jstor UK Ltd, United Kingdom (GB), foreign TIN GB123456789
-           (Chap3 status 16 - corporation, Chap4 status 05)
+           (Chap3 status 15 - corporation, Chap4 status 05)
 Income: royalties (income code 12), gross 10000.00
 Chapter 3 NRA withholding; US-UK treaty caps copyright royalties at 0% →
   tax rate 00.00, exemption code 04 (exempt under tax treaty)
@@ -77,7 +77,7 @@ US tax withheld: 0.00
 
 ```csv
 WithholdingAgentTIN,WithholdingAgentName,WAChap3StatusCode,WAChap4StatusCode,IncomeCode,ChapterIndicator,TaxRate,ExemptionCode,RecipientName,RecipientCountryCode,RecipientForeignTIN,RecipientChap3StatusCode,RecipientChap4StatusCode,GrossIncome,FederalTaxWithheld,TotalWithholdingCredit,UniqueFormId
-12-3456789,Acme Media LLC,01,01,12,3,00.00,04,Jstor UK Ltd,GB,GB123456789,16,05,10000.00,0.00,0.00,0001
+12-3456789,Acme Media LLC,01,01,12,3,00.00,04,Jstor UK Ltd,GB,GB123456789,15,05,10000.00,0.00,0.00,0001
 ```
 
 Transformations shown: royalties → income code `12`; treaty 0% → `TaxRate` `00.00` plus `ExemptionCode` `04`; amounts as 2-decimal dollars. A taxable dividend instead (income code `06`, 15% treaty rate) would carry `TaxRate` `15.00`, no exemption code, and `FederalTaxWithheld` = gross × 0.15.
@@ -137,4 +137,4 @@ Transformations shown: royalties → income code `12`; treaty 0% → `TaxRate` `
 
 ---
 
-*Last updated: 2026-06-12 — 1042-S electronic filing moves to IRIS as FIRE retires after TY2026. Confirm the IRIS 1042-S CSV template headers and the current-year income/exemption/status code tables against the IRS Form 1042-S instructions before use.*
+*Last updated: 2026-09-27 — 1042-S electronic filing moves to IRIS as FIRE retires after TY2026. Confirm the IRIS 1042-S CSV template headers and the current-year income/exemption/status code tables against the IRS Form 1042-S instructions before use.*

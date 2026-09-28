@@ -42,7 +42,7 @@ Convert ordinary sale data into the mandatory NTS electronic tax invoice (전자
 **Does:** Takes ordinary sale/invoice data and produces the **electronic tax invoice (전자세금계산서)** XML issued through the National Tax Service (국세청, NTS) e-tax system — e-세로 / HomeTax (홈택스) — carrying supplier and buyer business registration numbers, supply value, 10% VAT, and the issuance approval number (승인번호).
 **Standard:** NTS electronic tax invoice (전자세금계산서) XML — `TaxInvoice` document
 
-> Issuing electronic tax invoices is **mandatory** for all corporations and for individual businesses above the NTS supply-value threshold. Each invoice must be issued by the day after supply and transmitted to the NTS, which returns an **approval number (승인번호)**. The receiving party gets the invoice; the issuer reports it on the VAT return. Confirm the current XML schema, code tables, and thresholds against the NTS specification before use.
+> Issuing electronic tax invoices is **mandatory** for all corporations and for individual businesses above the NTS supply-value threshold. Each invoice must be issued at the time of supply (or by the 10th of the following month for monthly consolidated invoices) and transmitted to the NTS by the day after issuance, which returns an **approval number (승인번호)**. The receiving party gets the invoice; the issuer reports it on the VAT return. Confirm the current XML schema, code tables, and thresholds against the NTS specification before use.
 
 ---
 
@@ -110,7 +110,7 @@ Codes: `IssuingType` distinguishes 정발행 (supplier-issued), 역발행 (buyer
   </ExchangedDocument>
   <TaxInvoiceTradeSettlement>
     <InvoicerParty>                          <!-- 공급자 -->
-      <BusinessRegistrationID>1208800997</BusinessRegistrationID>  <!-- 사업자등록번호 -->
+      <BusinessRegistrationID>1208800995</BusinessRegistrationID>  <!-- 사업자등록번호 -->
       <Name>주식회사 가나다</Name>
       <CEOName>홍길동</CEOName>
       <Address>서울특별시 강남구 테헤란로 1</Address>
@@ -151,11 +151,11 @@ The signed XML is transmitted to the NTS via e-세로 / HomeTax (홈택스) or a
 - [ ] Each line: 거래일자, 품목, 수량, 단가, 공급가액, 세액
 - [ ] 세액 = 공급가액 × 10% for taxable lines; totals reconcile (공급가액 + 세액 = 합계금액)
 - [ ] Amounts in whole won (KRW), `YYYYMMDD` dates
-- [ ] Signed with the NTS-registered certificate (공동인증서); transmitted and **승인번호** received by the deadline (day after supply)
+- [ ] Signed with the NTS-registered certificate (공동인증서); transmitted and **승인번호** received by the deadline (the day after issuance)
 
 ---
 
-*Last updated: 2026-06-04 — confirm the active schema version, field codes, and NTS/HomeTax requirements against the current National Tax Service specifications before use.*
+*Last updated: 2026-09-27 — confirm the active schema version, field codes, and NTS/HomeTax requirements against the current National Tax Service specifications before use.*
 
 > **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
 

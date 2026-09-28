@@ -54,7 +54,7 @@ GovTalkMessage
 
 ```
 EmpRefs: 123/AB456, PeriodEnd 2025-05-05
-RecoverableAmountsYTD: SMP recovered 1,500.00 + NIC compensation 49.50
+RecoverableAmountsYTD: SMP recovered 1,500.00 + NIC compensation 45.00
 CISDeductionsSuffered YTD: 3,200.00
 ApprenticeshipLevy: not due (under £3m pay bill) 
 EmploymentAllowance: claimed
@@ -77,4 +77,4 @@ Wrapped in the GovTalkMessage with IRmark and submitted to HMRC by the 19th.
 
 ---
 
-*Last updated: 2026-05-31 — RTI schema, Employment Allowance, and Apprenticeship Levy parameters change each tax year; confirm the current EPS schema version, allowances/thresholds, and submission rules against current HMRC RTI guidance before use.*
+*Last updated: 2026-09-27 — RTI schema, Employment Allowance, and Apprenticeship Levy parameters change each tax year; confirm the current EPS schema version, allowances/thresholds, and submission rules against current HMRC RTI guidance before use.*

@@ -140,7 +140,7 @@ Vector Logistics  VL-2210   2026-08-12  2026-09-11  18250.00   EUR  net 30
 Vector Logistics  VL-2188   2026-07-30  2026-08-29  12750.00   EUR  net 30
 Arclight SL       AR-0912   2026-08-01  2026-08-31  31000.00   EUR  net 30       quality-hold
 Pemberton Inc     PT-5510   2026-08-03  2026-09-02  44000.00   USD  net 30
-Kestrel Fac. Ltd  KF-0031   2026-08-10  2026-09-01  22000.00   GBP  net 21
+Kestrel Fac. Ltd  KF-0031   2026-08-10  2026-08-31  22000.00   GBP  net 21
 
 CREDIT NOTES
 Vector Logistics  CN-0455   2026-08-20              -3400.00   EUR
@@ -157,7 +157,7 @@ Vector Logistics  CN-0455   2026-08-20              -3400.00   EUR
 | Vector | CN-0455 | yes | netted against VL-2188 |
 | Arclight | AR-0912 | no | payment block: quality-hold |
 | Pemberton | PT-5510 | yes | due 2026-09-02 ≤ horizon |
-| Kestrel Fac. | KF-0031 | yes | due 2026-09-01 ≤ horizon |
+| Kestrel Fac. | KF-0031 | yes | due 2026-08-31 ≤ horizon |
 
 The `2/10` discount on NW-7741 expired on 2026-08-15; the skill reports the forgone 1 928.00 rather than silently applying a discount the supplier will not honour.
 
@@ -281,7 +281,7 @@ The `2/10` discount on NW-7741 expired on 2026-08-15; the skill reports the forg
           "invoiceNo": "KF-0031",
           "type": "invoice",
           "invoiceDate": "2026-08-10",
-          "dueDate": "2026-09-01",
+          "dueDate": "2026-08-31",
           "gross": 22000.00,
           "discountTaken": false,
           "payable": 22000.00
@@ -359,4 +359,4 @@ Transformations shown explicitly: `2/10 net 30` → discount rate `0.02`, discou
 
 ---
 
-*Last updated: 2026-08-30 — confirm your bank's cut-off times and value-date rules per method, and re-run the proposal if the cash position moves before release; the control totals here are what the payment file must reproduce exactly.*
+*Last updated: 2026-09-27 — confirm your bank's cut-off times and value-date rules per method, and re-run the proposal if the cash position moves before release; the control totals here are what the payment file must reproduce exactly.*

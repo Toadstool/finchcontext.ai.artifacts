@@ -15,7 +15,7 @@
 
 - When you withhold tax and must issue a retención comprobante under one of the SAT-listed `CveRetenc` cases — e.g. payments to **residentes en el extranjero**, **dividendos**, **intereses**, **arrendamiento en fideicomiso**, **enajenación de acciones**, **premios**.
 - Use this schema (not a normal invoice) — the operation reports the period total, the amounts paid and the tax retained (ISR and/or IVA), plus a case-specific complemento when required.
-- For a **foreign resident** the `Receptor` is identified as `Nacionalidad="Extranjero"` with a `NumRegIdTrib` (foreign tax ID) and country, rather than an RFC.
+- For a **foreign resident** the `Receptor` is identified as `NacionalidadR="Extranjero"` with a `NumRegIdTribR` (foreign tax ID) and country, rather than an RFC.
 
 ---
 
@@ -111,4 +111,4 @@ When the `CveRetenc` requires it, add the case complemento (e.g. `dividendos:Div
 
 ---
 
-*Last updated: 2026-06-04 — confirm the active CFDI/SAT schema version, catálogos, and PAC/portal requirements against the current SAT specifications before use.*
+*Last updated: 2026-09-27 — confirm the active CFDI/SAT schema version, catálogos, and PAC/portal requirements against the current SAT specifications before use.*

@@ -69,7 +69,7 @@ e-fapiao (全电发票)
 
 ```
 发票种类: 增值税专用发票 (special VAT e-fapiao)
-发票号码: 24312000000012345678        ← 20-digit, platform-assigned
+发票号码: 26312000000012345678        ← 20-digit, platform-assigned
 开票日期: 2026-05-18
 
 销售方  名称: 上海示例科技有限公司
@@ -106,4 +106,4 @@ The seller submits these data through the 电子发票服务平台; the platform
 
 ---
 
-*Last updated: 2026-06-04 — confirm the active schema version, field codes, and portal/API requirements against the current State Taxation Administration (STA) specifications before use.*
+*Last updated: 2026-09-27 — confirm the active schema version, field codes, and portal/API requirements against the current State Taxation Administration (STA) specifications before use.*
