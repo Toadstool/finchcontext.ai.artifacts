@@ -66,7 +66,7 @@ Illustrative ΚΠΚ 101 rates: employee 13.87%, employer 22.29% (use the current
 
 ```json
 {
-  "employer": {"ame": "1234567890", "afm": "099887766", "name": "DEIGMA EPE",
+  "employer": {"ame": "1234567890", "afm": "099887768", "name": "DEIGMA EPE",
                "period": {"month": 5, "year": 2026}, "type": "01"},
   "rows": [
     {"amka": "01018012345", "surname": "PAPADOPOULOU", "name": "ELENI",
@@ -89,7 +89,7 @@ Illustrative ΚΠΚ 101 rates: employee 13.87%, employer 22.29% (use the current
 ### Output — APD upload (schematic of the record layout)
 
 ```
-HEADER : ΑΠΔ τύπος 01 | ΑΜΕ 1234567890 | ΑΦΜ 099887766 | περίοδος 05/2026
+HEADER : ΑΠΔ τύπος 01 | ΑΜΕ 1234567890 | ΑΦΜ 099887768 | περίοδος 05/2026
 ROW 1  : 01018012345 PAPADOPOULOU ELENI | ΑΜ 1234567 | ειδ. 411000 | ΚΠΚ 101
          τύπος αποδοχών 01 | ημέρες 25 | αποδοχές 1850,00
          εισφ. ασφ. 256,60 | εισφ. εργοδ. 412,37 | σύνολο 668,97
@@ -150,4 +150,4 @@ APD submission
 
 ---
 
-*Last updated: 2026-07-04 — verify ΚΠΚ rates, the earnings ceiling, pay-type codes, and the submission calendar against the current e-EFKA publications.*
+*Last updated: 2026-09-27 — verify ΚΠΚ rates, the earnings ceiling, pay-type codes, and the submission calendar against the current e-EFKA publications.*

@@ -60,7 +60,7 @@ Invoice (version="6.0.1")
 | `Party > PartyIdentification > ID` | IČO (company registration number) |
 | `Party > PartyName > Name` | legal name |
 | `Party > PostalAddress` | `StreetName`, `BuildingNumber`, `CityName`, `PostalZone`, `Country > IdentificationCode` (`CZ`) |
-| `Party > PartyTaxScheme > CompanyID` | DIČ (VAT number, e.g. `CZ12345678`) |
+| `Party > PartyTaxScheme > CompanyID` | DIČ (VAT number, e.g. `CZ12345679`) |
 
 ### InvoiceLine
 

@@ -58,7 +58,7 @@ InvoiceData
 
 ```xml
 <supplierTaxNumber>
-  <base:taxpayerId>12345674</base:taxpayerId>
+  <base:taxpayerId>12345676</base:taxpayerId>
   <base:vatCode>2</base:vatCode>
   <base:countyCode>42</base:countyCode>
 </supplierTaxNumber>
@@ -120,7 +120,7 @@ InvoiceData
       <invoiceHead>
         <supplierInfo>
           <supplierTaxNumber>
-            <base:taxpayerId>12345674</base:taxpayerId><base:vatCode>2</base:vatCode><base:countyCode>42</base:countyCode>
+            <base:taxpayerId>12345676</base:taxpayerId><base:vatCode>2</base:vatCode><base:countyCode>42</base:countyCode>
           </supplierTaxNumber>
           <supplierName>Acme Kft.</supplierName>
           <supplierAddress><base:simpleAddress>
@@ -130,7 +130,7 @@ InvoiceData
         <customerInfo>
           <customerVatStatus>DOMESTIC</customerVatStatus>
           <customerVatData><customerTaxNumber>
-            <base:taxpayerId>87654327</base:taxpayerId><base:vatCode>2</base:vatCode><base:countyCode>02</base:countyCode>
+            <base:taxpayerId>87654323</base:taxpayerId><base:vatCode>2</base:vatCode><base:countyCode>02</base:countyCode>
           </customerTaxNumber></customerVatData>
           <customerName>Ügyfél Zrt.</customerName>
           <customerAddress><base:simpleAddress>
