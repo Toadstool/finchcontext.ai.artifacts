@@ -133,7 +133,8 @@ Published 2026-06-15 · Effective **2026-08-14** · IR-program compliance **2027
 | Written incident-response program detecting qualifying incidents | by 2027-02-10 | §402.4(c) | P-07, P-11 |
 
 ## Open questions
-1. Annual US-consumer count — settles scope. 2. §402.3 definitions not supplied — obtain full text.
+1. Annual US-consumer count — settles scope.
+2. §402.3 definitions not supplied — obtain full text.
 
 *Dates recomputed: effective = 2026-06-15 + 60d = 2026-08-14; compliance = 2026-08-14 + 180d = 2027-02-10.*
 ```
@@ -209,4 +210,4 @@ reg-impact v1
 - [ ] Every obligation has one duty, a bound party, a deadline, a pinpoint citation, and policy mapping where an inventory was supplied
 - [ ] Nothing sourced from memory of the rule; gaps in supplied text logged as open questions; brief framed as triage for counsel/compliance
 
-*Last updated: 2026-07-05 — rule texts amend; confirm you hold the current consolidated text before relying on the brief.*
+*Last updated: 2026-09-27 — rule texts amend; confirm you hold the current consolidated text before relying on the brief.*

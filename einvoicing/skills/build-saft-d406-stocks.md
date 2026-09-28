@@ -111,7 +111,7 @@ AuditFile  (xmlns urn:StandardAuditFile-Taxation-Financial:RO)
 ### Input — warehouse movement extract
 
 ```
-Companie: Exemplu Distributie SRL, CUI 12345678
+Companie: Exemplu Distributie SRL, CUI 12345674
 Perioada: 2026-05-01 .. 2026-05-31, an fiscal 2026, RON
 Produs P-200 "Ambalaj carton", UM BUC, depozit DEP1
   Stoc initial 1.000 buc
@@ -124,7 +124,7 @@ Produs P-200 "Ambalaj carton", UM BUC, depozit DEP1
 
 ```json
 {
-  "company": { "name": "Exemplu Distributie SRL", "cui": "12345678" },
+  "company": { "name": "Exemplu Distributie SRL", "cui": "12345674" },
   "period": { "fiscalYear": "2026", "start": "2026-05-01", "end": "2026-05-31", "currency": "RON" },
   "product": { "code": "P-200", "desc": "Ambalaj carton", "uom": "BUC", "warehouse": "DEP1",
     "openQty": 1000, "closeQty": 1200 },
@@ -151,7 +151,7 @@ Produs P-200 "Ambalaj carton", UM BUC, depozit DEP1
     <TaxAccountingBasis>A</TaxAccountingBasis>
     <Company>
       <Name>Exemplu Distributie SRL</Name>
-      <Registration><TaxRegistrationNumber>12345678</TaxRegistrationNumber></Registration>
+      <Registration><TaxRegistrationNumber>12345674</TaxRegistrationNumber></Registration>
       <Address><City>Bucuresti</City><Country>RO</Country></Address>
     </Company>
   </Header>
@@ -217,4 +217,4 @@ Normalisations shown: CUI digits-only; quantities `1.000` → `1000`; values `1.
 
 ---
 
-*Last updated: 2026-06-23 — verify the active ANAF SAF-T schema version, the MovementOfGoods element names/codes and the on-demand response deadline before use.*
+*Last updated: 2026-09-28 — verify the active ANAF SAF-T schema version, the MovementOfGoods element names/codes and the on-demand response deadline before use.*

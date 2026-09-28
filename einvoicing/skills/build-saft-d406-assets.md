@@ -121,7 +121,7 @@ AuditFile  (xmlns urn:StandardAuditFile-Taxation-Financial:RO)
 ### Input — fixed-asset register extract
 
 ```
-Companie: Exemplu Distributie SRL, CUI 12345678
+Companie: Exemplu Distributie SRL, CUI 12345674
 Perioada: 2026-01-01 .. 2026-12-31, an fiscal 2026, RON
 Mijloc fix MF-014: Linie de ambalare, cont 2131
   Data achizitie 2024-07-01, cost 120.000,00
@@ -133,7 +133,7 @@ Mijloc fix MF-014: Linie de ambalare, cont 2131
 
 ```json
 {
-  "company": { "name": "Exemplu Distributie SRL", "cui": "12345678" },
+  "company": { "name": "Exemplu Distributie SRL", "cui": "12345674" },
   "period": { "fiscalYear": "2026", "start": "2026-01-01", "end": "2026-12-31", "currency": "RON" },
   "asset": { "id": "MF-014", "desc": "Linie de ambalare", "account": "2131",
     "acqDate": "2024-07-01", "cost": 120000.00, "method": "1", "life": 8,
@@ -157,7 +157,7 @@ Mijloc fix MF-014: Linie de ambalare, cont 2131
     <TaxAccountingBasis>A</TaxAccountingBasis>
     <Company>
       <Name>Exemplu Distributie SRL</Name>
-      <Registration><TaxRegistrationNumber>12345678</TaxRegistrationNumber></Registration>
+      <Registration><TaxRegistrationNumber>12345674</TaxRegistrationNumber></Registration>
       <Address><City>Bucuresti</City><Country>RO</Country></Address>
     </Company>
   </Header>
@@ -203,7 +203,7 @@ Mijloc fix MF-014: Linie de ambalare, cont 2131
 </AuditFile>
 ```
 
-Normalisations shown: CUI kept digits-only (`12345678`); amounts `120.000,00` → `120000.00`; straight-line period depreciation `120000 ÷ 8 = 15000.00`; accumulated end `22500.00 + 15000.00 = 37500.00`; book value end `120000.00 − 37500.00 = 82500.00` (begin `97500.00`); `NumberOfAssetTransactions = 1`. Loaded into ANAF DUKIntegrator for the D406A submission.
+Normalisations shown: CUI kept digits-only (`12345674`); amounts `120.000,00` → `120000.00`; straight-line period depreciation `120000 ÷ 8 = 15000.00`; accumulated end `22500.00 + 15000.00 = 37500.00`; book value end `120000.00 − 37500.00 = 82500.00` (begin `97500.00`); `NumberOfAssetTransactions = 1`. Loaded into ANAF DUKIntegrator for the D406A submission.
 
 ---
 
@@ -219,4 +219,4 @@ Normalisations shown: CUI kept digits-only (`12345678`); amounts `120.000,00` �
 
 ---
 
-*Last updated: 2026-06-23 — verify the active ANAF SAF-T schema version, the Assets element names/codes and DUKIntegrator validator before use.*
+*Last updated: 2026-09-28 — verify the active ANAF SAF-T schema version, the Assets element names/codes and DUKIntegrator validator before use.*
