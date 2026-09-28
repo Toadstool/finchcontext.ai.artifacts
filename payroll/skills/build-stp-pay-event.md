@@ -112,7 +112,7 @@ PAYEVNT (payer level)
           "PayAsYouGoWithholding.Tax.Withheld.Amount": 8600.00
         },
         "Super": [
-          { "Entitlement.Type.Code": "SGC", "Payments.Amount": 4600.00 },
+          { "Entitlement.Type.Code": "SGC", "Payments.Amount": 4800.00 },
           { "Entitlement.Type.Code": "RESC", "Payments.Amount": 2000.00 }
         ]
       }
@@ -138,4 +138,4 @@ This is the logical payload; the SBR2 channel transports it as the `payevnt`/`pa
 
 ---
 
-*Last updated: 2026-06-04 — confirm the active schema version, field codes, and ATO/portal requirements against the current Australian Taxation Office specifications before use.*
+*Last updated: 2026-09-27 — confirm the active schema version, field codes, and ATO/portal requirements against the current Australian Taxation Office specifications before use.*

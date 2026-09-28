@@ -58,13 +58,13 @@ The message is commonly produced as the SuperStream alt-format (CSV/XML) accepte
 ## Worked example (one member, outline)
 
 ```
-EmployerABN: 53004085616   PRN: PRN20260428-0001   PaymentTotal: 1150.00 AUD  Period: 2026Q1
+EmployerABN: 53004085616   PRN: PRN20260428-0001   PaymentTotal: 1200.00 AUD  Period: 2026Q1
 Member: Jane Citizen  DOB: 1990-05-01  TFN: 123456782  ClientId: E0007
   FundDestination: USI=ABC0001AU  (APRA fund)
-  Contribution: SuperGuarantee = 1150.00
+  Contribution: SuperGuarantee = 1200.00
 ```
 
-(SG 1,150.00 = OTE 10,000.00 × current SG rate; payment of 1,150.00 carries the same PRN.)
+(SG 1,200.00 = OTE 10,000.00 × current SG rate (12%); payment of 1,200.00 carries the same PRN.)
 
 ---
 
@@ -78,4 +78,4 @@ Member: Jane Citizen  DOB: 1990-05-01  TFN: 123456782  ClientId: E0007
 
 ---
 
-*Last updated: 2026-06-04 — confirm the active SuperStream MIG version, the current SG rate and payday-super timing, and your clearing-house/gateway format against the current ATO specifications before use.*
+*Last updated: 2026-09-27 — confirm the active SuperStream MIG version, the current SG rate and payday-super timing, and your clearing-house/gateway format against the current ATO specifications before use.*
