@@ -39,7 +39,7 @@
 | Invoice track + number | `Main/InvoiceNumber` | 2 letters + 8 digits, MOF-assigned |
 | Invoice date | `Main/InvoiceDate` | YYYY-MM-DD (or ROC era per profile) |
 | Seller BAN | `Main/Seller/Identifier` | 8-digit 統一編號 |
-| Buyer BAN (B2B) | `Main/Buyer/Identifier` | 8 digits; `00000000` for B2C |
+| Buyer BAN (B2B) | `Main/Buyer/Identifier` | 8 digits; `0000000000` for B2C |
 | Carrier (B2C) | `Main/CarrierType` / `CarrierId` | Mobile barcode / certificate carrier |
 | Line description/qty/price | `Details/ProductItem/*` | One per line |
 | Tax type | `Amount/TaxType` | 1 taxable / 2 zero / 3 exempt |
@@ -135,4 +135,4 @@ Normalisations shown: tax recomputed (5% × 100,000 = 5,000); TotalAmount = 105,
 
 ---
 
-*Last updated: 2026-09-27 — verify the current MOF MIG version, message types, the 5% business-tax rate and e-Invoice platform upload rules against the active Ministry of Finance specification before use.*
+*Last updated: 2026-06-24 — verify the current MOF MIG version, message types, the 5% business-tax rate and e-Invoice platform upload rules against the active Ministry of Finance specification before use.*

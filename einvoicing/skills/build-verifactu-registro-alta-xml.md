@@ -285,4 +285,4 @@ SHA-256 of that exact UTF-8 string, hex uppercase, is the `<sf:Huella>` value sh
 
 ---
 
-*Last updated: 2026-09-28 — verify the active VERI\*FACTU/SIF schema version, the hash concatenation rules, and AEAT submission requirements against the current specification before use.*
+*Last updated: 2026-09-27 — verify the active VERI\*FACTU/SIF schema version, the hash concatenation rules, and AEAT submission requirements against the current specification before use.*
