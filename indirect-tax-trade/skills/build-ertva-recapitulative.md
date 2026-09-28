@@ -15,7 +15,7 @@
 - The ERTVA must be filed for every month in which such operations occur, regardless of amount (no threshold, unlike the EMEBI survey).
 - Filing is via the **DEBWEB2** online service on douane.gouv.fr (form entry or EMEBI-XML upload) by certified declarants.
 ---
-## Document structure (ERTVA → DEBWEB2/EMEBI-XML)
+## Structure (ERTVA → DEBWEB2/EMEBI-XML)
 ```
 En-tête (header)
    declarant SIREN, période (mois/année), flux = expédition, type = fiscal (ERTVA)

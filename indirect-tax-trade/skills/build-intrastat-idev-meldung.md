@@ -19,7 +19,7 @@
 
 ---
 
-## Document structure (FORM → XML)
+## Structure (FORM → XML)
 
 ```
 header        reporting period (month/year), Versandweg, party + Meldenummer
@@ -52,7 +52,7 @@ line items (per commodity line):
 
 ```
 Period 05/2026, dispatches (Versendung), Meldenummer 1234567
-Line 1: Warennummer 84713000, partner FR, USt-IdNr. FR15345678901
+Line 1: Warennummer 84713000, partner FR, USt-IdNr. FR36345678908
         nature of transaction 11, transport mode 3 (road)
         Eigenmasse 250 kg, Rechnungsbetrag 18,500 EUR, statistischer Wert 18,700 EUR
 Line 2: Warennummer 39269097, partner NL, net mass 80 kg, value 2,400 EUR

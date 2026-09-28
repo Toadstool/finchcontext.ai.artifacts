@@ -18,7 +18,7 @@
 
 ---
 
-## Document structure (CA3 → EDI-TVA)
+## Structure (CA3 → EDI-TVA)
 
 ```
 Identification   SIREN/SIRET, period, régime, return type
@@ -54,7 +54,7 @@ D — Résultat:
 ## Worked example (monthly, outline)
 
 ```
-Identification: SIRET=12345678900015, period 2025-05, régime réel normal
+Identification: SIRET=12345678200010, period 2025-05, régime réel normal
 A: ligne 01 base 200,000
 B: ligne 08 200,000 × 20% = 40,000 ; ligne 16 TVA brute = 40,000
 C: ligne 20 déductible (biens & services) 15,000 ; ligne 19 immobilisations 3,000 ; ligne 22 = 18,000

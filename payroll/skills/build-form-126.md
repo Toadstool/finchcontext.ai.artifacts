@@ -52,8 +52,8 @@
 
 ```
 id,gross,taxable,income_tax,ni_employee,health_tax
-012345678,240000,228000,42000,9600,7200
-087654321,180000,171000,21000,7200,5400
+012345674,240000,228000,42000,9600,7200
+087654323,180000,171000,21000,7200,5400
 ```
 
 ### After extraction + normalization (intermediate)
@@ -63,8 +63,8 @@ id,gross,taxable,income_tax,ni_employee,health_tax
   "employer": { "fileNumber": "934567890" },
   "year": 2025,
   "employees": [
-    { "id": "012345678", "gross": 240000.00, "taxable": 228000.00, "incomeTax": 42000.00, "niEmployee": 9600.00, "healthTax": 7200.00 },
-    { "id": "087654321", "gross": 180000.00, "taxable": 171000.00, "incomeTax": 21000.00, "niEmployee": 7200.00, "healthTax": 5400.00 }
+    { "id": "012345674", "gross": 240000.00, "taxable": 228000.00, "incomeTax": 42000.00, "niEmployee": 9600.00, "healthTax": 7200.00 },
+    { "id": "087654323", "gross": 180000.00, "taxable": 171000.00, "incomeTax": 21000.00, "niEmployee": 7200.00, "healthTax": 5400.00 }
   ],
   "totals": { "gross": 420000.00, "incomeTax": 63000.00, "niEmployee": 16800.00, "healthTax": 12600.00 },
   "reconciliation": { "form102_income_tax_year": 63000.00, "matches": true }
@@ -124,4 +124,4 @@ Form 126
 - [ ] Employee IDs are valid 9-digit Teudat Zehut
 - [ ] File built in the prescribed layout and validated before ITA upload
 
-*Last updated: 2026-06-26 — verify the Form 126 record layout, components and the Form 102 reconciliation against the Israel Tax Authority specification before filing.*
+*Last updated: 2026-09-27 — verify the Form 126 record layout, components and the Form 102 reconciliation against the Israel Tax Authority specification before filing.*

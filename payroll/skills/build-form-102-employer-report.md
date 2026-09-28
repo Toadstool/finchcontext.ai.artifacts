@@ -77,7 +77,7 @@
 
 ## Worked example (end-to-end)
 
-**Osek LADugma Ltd.**, withholding file **931234567**, one employee **teudat zehut 012345678**, monthly gross **ILS 18,000**, 2.25 credit points (illustrative):
+**Osek LADugma Ltd.**, withholding file **931234567**, one employee **teudat zehut 012345674**, monthly gross **ILS 18,000**, 2.25 credit points (illustrative):
 
 | Item | ILS |
 |---|---|
@@ -103,7 +103,7 @@ Form 102 remittance = 2,600 + 1,300 + 1,000 = **₪4,900**.
     "totalDue": 4900
   },
   "employees": [
-    { "id": "012345678", "wage": 18000, "incomeTax": 2600, "niEmployee": 1300, "net": 14100 }
+    { "id": "012345674", "wage": 18000, "incomeTax": 2600, "niEmployee": 1300, "net": 14100 }
   ]
 }
 ```
@@ -124,4 +124,4 @@ Normalisations shown: income tax reduced by credit points; NI/health split acros
 
 ---
 
-*Last updated: 2026-06-24 — verify the current Israeli income-tax brackets, credit-point value, Bituach Leumi/health rates, bands and ceiling, and the Form 102/126 requirements against the active Israel Tax Authority / National Insurance Institute specification before use.*
+*Last updated: 2026-09-27 — verify the current Israeli income-tax brackets, credit-point value, Bituach Leumi/health rates, bands and ceiling, and the Form 102/126 requirements against the active Israel Tax Authority / National Insurance Institute specification before use.*
