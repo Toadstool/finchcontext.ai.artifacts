@@ -107,8 +107,8 @@ F  ...  end of transmission (dropped)
 
 ```csv
 IssuerTIN,IssuerName,IssuerCity,IssuerState,IssuerZip,RecipientTINType,RecipientTIN,RecipientName,RecipientAddress,RecipientCity,RecipientState,RecipientZip,AccountNumber,Box1,Box4,CorrectedInd
-123456789,Acme LLC,Austin,TX,78701,EIN,987654321,Beta Consulting LLC,7 Market St,Dallas,TX,75201,A1001,15000.00,0.00,
-123456789,Acme LLC,Austin,TX,78701,SSN,123456789,Jane Doe,42 Elm St,Denver,CO,80202,A1002,4200.00,0.00,
+12-3456789,Acme LLC,Austin,TX,78701,EIN,98-7654321,Beta Consulting LLC,7 Market St,Dallas,TX,75201,A1001,15000.00,0.00,
+12-3456789,Acme LLC,Austin,TX,78701,SSN,123-45-6789,Jane Doe,42 Elm St,Denver,CO,80202,A1002,4200.00,0.00,
 ```
 
 Transformations shown: implied-decimal `000001500000` → `15000.00`; 1220 TIN type `1` → `EIN` (Beta Consulting LLC) and `2` → `SSN` (Jane Doe); A-record `NE` → the 1099-NEC template; Amount Codes `1`/`4` → `Box1`/`Box4`; T/C/F records dropped. If the original file mixed forms (e.g. an A record with Type of Return `6` for 1099-MISC after the NEC block), emit a **separate** 1099-MISC CSV — never combine form types in one IRIS CSV.

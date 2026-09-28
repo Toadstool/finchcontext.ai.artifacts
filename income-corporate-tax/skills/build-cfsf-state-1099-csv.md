@@ -64,11 +64,11 @@ Recipient 2: Jane Doe (SSN 123-45-6789), Denver CO 80202, acct A1002
 
 ```csv
 IssuerTIN,IssuerName,IssuerCity,IssuerState,IssuerZip,RecipientTINType,RecipientTIN,RecipientName,RecipientCity,RecipientState,RecipientZip,AccountNumber,Box1,StateCode,StateIDNumber,StateIncome,StateTaxWithheld
-123456789,Acme LLC,Austin,TX,78701,EIN,987654321,Beta Consulting LLC,Dallas,TX,75201,A1001,15000.00,,,,
-123456789,Acme LLC,Austin,TX,78701,SSN,123456789,Jane Doe,Denver,CO,80202,A1002,4200.00,CO,CO-998877,4200.00,210.00
+12-3456789,Acme LLC,Austin,TX,78701,EIN,98-7654321,Beta Consulting LLC,Dallas,TX,75201,A1001,15000.00,,,,
+12-3456789,Acme LLC,Austin,TX,78701,SSN,123-45-6789,Jane Doe,Denver,CO,80202,A1002,4200.00,CO,CO-998877,4200.00,210.00
 ```
 
-Transformations shown: `IssuerTIN`/`RecipientTIN` hyphens stripped to 9 digits (`12-3456789` → `123456789`, `98-7654321` → `987654321`, `123-45-6789` → `123456789`), matching the IRIS CSV TIN rule; the Texas recipient's state columns stay empty (no state income tax, nothing to forward); the Colorado recipient's state block is populated with the payer's CO withholding ID and the state income/withholding as 2-decimal dollars. If Jane Doe's income were split CO/NM, a second state set (`NM`, its payer ID, its income, its withholding) would be added.
+Transformations shown: the Texas recipient's state columns stay empty (no state income tax, nothing to forward); the Colorado recipient's state block is populated with the payer's CO withholding ID and the state income/withholding as 2-decimal dollars. If Jane Doe's income were split CO/NM, a second state set (`NM`, its payer ID, its income, its withholding) would be added.
 
 ---
 
@@ -108,4 +108,4 @@ Treat this as a starting point; CF/SF membership and direct-filing rules change 
 
 ---
 
-*Last updated: 2026-09-27 — CF/SF forwarding runs through IRIS as FIRE retires after TY2026. Confirm current CF/SF state participation, direct-filing requirements, and the IRIS CSV state-block headers against IRS and each state's guidance before use.*
+*Last updated: 2026-06-12 — CF/SF forwarding runs through IRIS as FIRE retires after TY2026. Confirm current CF/SF state participation, direct-filing requirements, and the IRIS CSV state-block headers against IRS and each state's guidance before use.*
