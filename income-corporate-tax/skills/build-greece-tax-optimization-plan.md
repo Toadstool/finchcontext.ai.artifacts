@@ -106,7 +106,7 @@ arrival.
       "lever": "inbound_5c",
       "title": "Apply for the Article 5C relocation regime",
       "legal_basis": "L. 4172/2013 art. 5C",
-      "estimated_saving_eur": 15000,
+      "estimated_saving_eur": 15400,
       "assumptions": "50% of 70000 EUR Greek employment income exempt for up to 7 years at a ~44% top rate",
       "eligibility": "conditional: prior non-residence and a new Greek role both appear satisfied",
       "action": "File the Article 5C application with AADE within the statutory window for the year of relocation",
@@ -132,12 +132,12 @@ arrival.
       "assumptions": "Tax credit on a 600 EUR donation above the eligibility threshold",
       "eligibility": "eligible: registered recipient, documented",
       "action": "Report the donation in the annual return",
-      "deadline": "2027-06-30",
+      "deadline": "2026-06-30",
       "confidence": "medium"
     }
   ],
   "summary": {
-    "total_estimated_saving_eur": 16620,
+    "total_estimated_saving_eur": 17020,
     "regime_note": "Articles 5A/5B/5C are mutually exclusive; 5C fits an inbound employee, while 5A/5B target HNWIs and foreign pensioners",
     "disclaimer": "Estimates only. Re-confirm all thresholds, rates and regime conditions for the current year; this is not tax advice."
   }
@@ -172,4 +172,4 @@ Mandatory: `taxpayer`, at least one `recommendations[]`, `summary.total_estimate
 - [ ] Every figure flagged for current-year confirmation; missing inputs raised as questions
 - [ ] Output is valid JSON and the disclaimer is present
 
-*Last updated: 2026-06-19 — verify against the current Greek Income Tax Code brackets and special-regime conditions before use.*
+*Last updated: 2026-09-27 — verify against the current Greek Income Tax Code brackets and special-regime conditions before use.*

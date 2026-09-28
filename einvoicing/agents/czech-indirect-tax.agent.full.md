@@ -562,7 +562,7 @@ Lines (VetaR) — one per customer per transaction code:
 Header: DIČ=CZ12345678, period 2025-05, type=řádné
 Lines:
    SK  SK2020999888  code 0 (goods)     1,200,000 CZK
-   DE  DE811234567   code 3 (services)    250,000 CZK
+   DE  DE811234565   code 3 (services)    250,000 CZK
    AT  ATU12345678   code 1 (triangular)  300,000 CZK
 ```
 
@@ -581,7 +581,7 @@ Emitted as the SHV XML and submitted via EPO/MOJE daně; totals reconcile with t
 
 ---
 
-*Last updated: 2026-05-31 — confirm the current SHV schema, transaction codes, VIES requirements, and the deadline against current Finanční správa (financnisprava.gov.cz) guidance before use.*
+*Last updated: 2026-09-28 — confirm the current SHV schema, transaction codes, VIES requirements, and the deadline against current Finanční správa (financnisprava.gov.cz) guidance before use.*
 
 > **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
 

@@ -51,7 +51,7 @@
 
 ```
 beneficiary_siret,nature,amount
-40303265045,honoraires,12000
+40303265045005,honoraires,12000
 80012345600015,commissions,8000
 ```
 
@@ -63,7 +63,7 @@ beneficiary_siret,nature,amount
   "year": 2025,
   "threshold": 1200.00,
   "beneficiaries": [
-    { "id": "40303265045", "honoraires": 12000.00, "commissions": 0.00, "ristournes": 0.00, "avantagesNature": 0.00, "total": 12000.00 },
+    { "id": "40303265045005", "honoraires": 12000.00, "commissions": 0.00, "ristournes": 0.00, "avantagesNature": 0.00, "total": 12000.00 },
     { "id": "80012345600015", "honoraires": 0.00, "commissions": 8000.00, "ristournes": 0.00, "avantagesNature": 0.00, "total": 8000.00 }
   ],
   "totals": { "honoraires": 12000.00, "commissions": 8000.00, "grandTotal": 20000.00 }
@@ -128,4 +128,4 @@ DAS2 declaration
 - [ ] Per-beneficiary and grand totals recomputed
 - [ ] Filed through the DSN (or TD bilateral) by the deadline
 
-*Last updated: 2026-06-26 — verify the DAS2 reporting threshold, natures and the DSN/TD filing channel against impots.gouv.fr before filing.*
+*Last updated: 2026-09-27 — verify the DAS2 reporting threshold, natures and the DSN/TD filing channel against impots.gouv.fr before filing.*

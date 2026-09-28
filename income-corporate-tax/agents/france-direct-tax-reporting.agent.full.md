@@ -86,7 +86,7 @@ Convert fees and commissions paid to third parties into the French DAS2 declarat
 
 ```
 beneficiary_siret,nature,amount
-40303265045,honoraires,12000
+40303265045005,honoraires,12000
 80012345600015,commissions,8000
 ```
 
@@ -98,7 +98,7 @@ beneficiary_siret,nature,amount
   "year": 2025,
   "threshold": 1200.00,
   "beneficiaries": [
-    { "id": "40303265045", "honoraires": 12000.00, "commissions": 0.00, "ristournes": 0.00, "avantagesNature": 0.00, "total": 12000.00 },
+    { "id": "40303265045005", "honoraires": 12000.00, "commissions": 0.00, "ristournes": 0.00, "avantagesNature": 0.00, "total": 12000.00 },
     { "id": "80012345600015", "honoraires": 0.00, "commissions": 8000.00, "ristournes": 0.00, "avantagesNature": 0.00, "total": 8000.00 }
   ],
   "totals": { "honoraires": 12000.00, "commissions": 8000.00, "grandTotal": 20000.00 }
@@ -163,7 +163,7 @@ DAS2 declaration
 - [ ] Per-beneficiary and grand totals recomputed
 - [ ] Filed through the DSN (or TD bilateral) by the deadline
 
-*Last updated: 2026-06-26 — verify the DAS2 reporting threshold, natures and the DSN/TD filing channel against impots.gouv.fr before filing.*
+*Last updated: 2026-09-27 — verify the DAS2 reporting threshold, natures and the DSN/TD filing channel against impots.gouv.fr before filing.*
 
 > **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
 
@@ -314,7 +314,7 @@ cut this year's income tax and build retirement savings.
     {
       "lever": "garde_enfant",
       "title": "Claim the in-home childcare tax credit",
-      "legal_basis": "CGI art. 199 sexdecies",
+      "legal_basis": "CGI art. 200 quater B",
       "estimated_saving_eur": 4000,
       "assumptions": "50% credit on 8000 EUR of nanny costs, within the annual ceiling",
       "eligibility": "eligible: declared home employee, child under 6",
@@ -372,7 +372,7 @@ Mandatory: `taxpayer`, at least one `recommendations[]` entry, `summary.total_es
 - [ ] Every figure flagged for current-year confirmation; missing inputs raised as questions
 - [ ] Output is valid JSON and the disclaimer is present
 
-*Last updated: 2026-06-19 — verify against the current Loi de finances (barème, PASS, plafonds, taux) before use.*
+*Last updated: 2026-09-27 — verify against the current Loi de finances (barème, PASS, plafonds, taux) before use.*
 
 > **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
 
