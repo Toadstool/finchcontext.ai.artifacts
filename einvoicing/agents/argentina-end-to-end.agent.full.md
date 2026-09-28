@@ -105,13 +105,13 @@ Response `FECAEResponse/FeDetResp/FECAEDetResponse` returns `Resultado` (A=aprob
 
 ```xml
 <FECAESolicitar xmlns="http://ar.gov.afip.dif.FEV1/">
-  <Auth><Token>...</Token><Sign>...</Sign><Cuit>20304050607</Cuit></Auth>
+  <Auth><Token>...</Token><Sign>...</Sign><Cuit>20304050609</Cuit></Auth>
   <FeCAEReq>
     <FeCabReq><CantReg>1</CantReg><PtoVta>3</PtoVta><CbteTipo>1</CbteTipo></FeCabReq>
     <FeDetReq>
       <FECAEDetRequest>
         <Concepto>1</Concepto>
-        <DocTipo>80</DocTipo><DocNro>30712345678</DocNro>
+        <DocTipo>80</DocTipo><DocNro>30712345671</DocNro>
         <CbteDesde>145</CbteDesde><CbteHasta>145</CbteHasta><CbteFch>20260604</CbteFch>
         <ImpTotal>121000.00</ImpTotal>
         <ImpTotConc>0.00</ImpTotConc>
@@ -133,7 +133,7 @@ Response `FECAEResponse/FeDetResp/FECAEDetResponse` returns `Resultado` (A=aprob
 ```xml
 <!-- Respuesta -->
 <FECAEDetResponse>
-  <Concepto>1</Concepto><DocTipo>80</DocTipo><DocNro>30712345678</DocNro>
+  <Concepto>1</Concepto><DocTipo>80</DocTipo><DocNro>30712345671</DocNro>
   <CbteDesde>145</CbteDesde><CbteHasta>145</CbteHasta>
   <Resultado>A</Resultado>
   <CAE>74123456789012</CAE>
@@ -158,7 +158,7 @@ The CAE `74123456789012` and its vencimiento `2026-06-14` must be printed on the
 
 ---
 
-*Last updated: 2026-06-04 — confirm the active schema version, field codes, and ARCA/AFIP requirements against the current specifications before use.*
+*Last updated: 2026-09-27 — confirm the active schema version, field codes, and ARCA/AFIP requirements against the current specifications before use.*
 
 > **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
 
@@ -244,13 +244,13 @@ Los importes se informan según el diseño vigente; cada registro válido genera
 
 ```
 # SIRE — importación de retenciones (campos separados solo para lectura)
-cuitAgente   : 20304050607
+cuitAgente   : 20304050609
 periodo      : 202606
 codImpuesto  : 0217   (Impuesto a las Ganancias)
 codRegimen   : 0078   (servicios / honorarios — verificar código vigente)
 fechaRet     : 20260604
 cbteOrigen   : FAC A 0003-00000145
-cuitRetenido : 27205060708
+cuitRetenido : 27205060702
 importeBase  : 100000.00
 alicuota     : 2.00%
 importeRet   : 2000.00
@@ -274,7 +274,7 @@ Base 100.000,00 × 2% = 2.000,00 de retención de Ganancias. SIRE emite el certi
 
 ---
 
-*Last updated: 2026-06-04 — confirm the active schema version, field codes, and ARCA/AFIP requirements against the current specifications before use.*
+*Last updated: 2026-09-27 — confirm the active schema version, field codes, and ARCA/AFIP requirements against the current specifications before use.*
 
 > **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
 
@@ -341,7 +341,7 @@ REGINFO_CV_VENTAS_ALICUOTAS.txt → un registro por alícuota de cada comprobant
 REGINFO_CV_COMPRAS_CBTE.txt / REGINFO_CV_COMPRAS_ALICUOTAS.txt → análogo para compras
 ```
 
-Códigos de alícuota: 3 = 0%, 4 = 10.5%, 5 = 21%, 6 = 27%, 8 = 5%, 9 = 2.5%. Los importes van **sin separadores de miles**, con la cantidad de decimales que define el diseño (los registros completos usan importes enteros en centavos según el diseño vigente).
+Códigos de alícuota: 0003 = 0%, 0004 = 10.5%, 0005 = 21%, 0006 = 27%, 0008 = 5%, 0009 = 2.5%. Los importes van **sin separadores de miles**, con la cantidad de decimales que define el diseño (los registros completos usan importes enteros en centavos según el diseño vigente).
 
 ---
 
@@ -359,7 +359,7 @@ Códigos de alícuota: 3 = 0%, 4 = 10.5%, 5 = 21%, 6 = 27%, 8 = 5%, 9 = 2.5%. Lo
 
 ```
 # REGINFO_CV_VENTAS_CBTE.txt  (campos separados aquí solo para lectura)
-20260604 | 001 | 00003 | 00000000000000000145 | 80 | 30712345678 | CLIENTE SA          | 121000.00 | 0.00 | 0.00 | 0.00 | 0.00 | 1 | PES | 1.000000 | 21000.00 | 0.00
+20260604 | 001 | 00003 | 00000000000000000145 | 80 | 30712345671 | CLIENTE SA          | 121000.00 | 0.00 | 0.00 | 0.00 | 0.00 | 1 | PES | 1.000000 | 21000.00 | 0.00
 
 # REGINFO_CV_VENTAS_ALICUOTAS.txt
 001 | 00003 | 00000000000000000145 | 100000.00 | 0005 | 21000.00
@@ -382,7 +382,7 @@ Base gravada 100.000,00 × 21% = 21.000,00 de IVA → importe total 121.000,00. 
 
 ---
 
-*Last updated: 2026-06-04 — confirm the active schema version, field codes, and ARCA/AFIP requirements against the current specifications before use.*
+*Last updated: 2026-09-27 — confirm the active schema version, field codes, and ARCA/AFIP requirements against the current specifications before use.*
 
 > **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
 
@@ -471,7 +471,7 @@ La cabecera lleva CUIT del empleador, período (AAAAMM) y los totales que SICOSS
 ```
 # SICOSS / F.931 — período 202606 (campos separados solo para lectura)
 # Cabecera
-CUIT empleador : 30712345678
+CUIT empleador : 30712345671
 periodo        : 202606
 cantidad legajos: 1
 
@@ -508,7 +508,7 @@ SICOSS recalcula aportes y contribuciones a partir de la base, aplica la detracc
 
 ---
 
-*Last updated: 2026-06-04 — confirm the active schema version, field codes, and ARCA/AFIP requirements against the current specifications before use.*
+*Last updated: 2026-09-27 — confirm the active schema version, field codes, and ARCA/AFIP requirements against the current specifications before use.*
 
 > **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
 
@@ -599,7 +599,7 @@ Los importes van **sin separadores de miles**, con los decimales que define el d
 ```
 # Libro de Sueldos Digital — período 202606 (campos separados solo para lectura)
 # Registro 1 — Cabecera
-01 | 30712345678 | 202606
+01 | 30712345671 | 202606
 
 # Registro 2 — Legajo
 02 | 20281234567 | PEREZ, JUAN | 20150301 | 008 (tiempo indeterminado) | 01 | 99 | 0
@@ -632,7 +632,7 @@ Remunerativo 880.000,00 → aportes del trabajador 96.800 + 26.400 + 26.400 = 14
 
 ---
 
-*Last updated: 2026-06-04 — confirm the active schema version, field codes, and ARCA/AFIP requirements against the current specifications before use.*
+*Last updated: 2026-09-27 — confirm the active schema version, field codes, and ARCA/AFIP requirements against the current specifications before use.*
 
 > **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
 

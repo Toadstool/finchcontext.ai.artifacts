@@ -42,7 +42,7 @@ Convert employee benefits data into HMRC P11D and P11D(b) submission XML — ben
 **Does:** Takes employee benefit-in-kind data and produces the **HMRC P11D and P11D(b) submission XML** (Government Gateway / Expenses & Benefits service) — per-employee cash equivalents of benefits and the employer's Class 1A NIC declaration.
 **Standard:** HMRC PAYE Expenses & Benefits online submission (`IRenvelope`, P11D message), tax year YYYY-YY.
 
-> The AI builds the submission payload. Authentication credentials and the Government Gateway transport are added by your filing tool. P11D/P11D(b) are due by **6 July** after the tax year; Class 1A NIC is payable by 22 July (electronic). From April 2026 payrolling of most benefits becomes mandatory — confirm which benefits still require a P11D for the year you file.
+> The AI builds the submission payload. Authentication credentials and the Government Gateway transport are added by your filing tool. P11D/P11D(b) are due by **6 July** after the tax year; Class 1A NIC is payable by 22 July (electronic). From April 2027 payrolling of most benefits becomes mandatory — confirm which benefits still require a P11D for the year you file.
 
 ---
 
@@ -50,7 +50,7 @@ Convert employee benefits data into HMRC P11D and P11D(b) submission XML — ben
 
 - An employer reports taxable **benefits in kind** and expenses not payrolled, per employee, for a tax year, and declares the **Class 1A NIC** on those benefits (P11D(b)).
 - Benefits **payrolled in real time** through RTI are excluded from the P11D but still count toward Class 1A on the P11D(b).
-- Not for cash earnings (those go through the FPS — see `paye-rti/build-rti-fps-xml.md`).
+- Not for cash earnings (those go through the FPS — see `payroll/skills/build-rti-fps-xml.md`).
 
 ---
 
@@ -139,7 +139,7 @@ IRenvelope
 - **Car benefit** = `(ListPrice − capital contributions) × AppropriatePercentage × (available days / 365)` − employee private-use payments, to 2 dp.
 - **Car fuel benefit** = `fuel benefit multiplier × AppropriatePercentage × (available days / 365)` (nil if the employee reimburses all private fuel).
 - **Total benefits (employee)** = Σ of all section cash equivalents.
-- **Class 1A NIC** = total benefits liable to Class 1A × the Class 1A rate (**13.8%** — verify the rate for the year). Includes payrolled benefits liable to Class 1A.
+- **Class 1A NIC** = total benefits liable to Class 1A × the Class 1A rate (**15%** for 2025-26, up from 13.8% in 2024-25 — verify the rate for the year). Includes payrolled benefits liable to Class 1A.
 - Recompute every cash equivalent; flag mismatches with the source.
 
 ---
@@ -162,7 +162,7 @@ car benefit  = 30000 × 25% = 7500.00
 car fuel     = 27800 × 25% = 6950.00
 medical      = 600.00
 total benefits = 7500 + 6950 + 600 = 15050.00
-Class 1A NIC = 15050.00 × 13.8% = 2076.90
+Class 1A NIC = 15050.00 × 15% = 2257.50
 ```
 
 ### Output — P11D / P11D(b) XML
@@ -193,14 +193,14 @@ Class 1A NIC = 15050.00 × 13.8% = 2076.90
     </P11D>
     <P11Db>
       <TotalBenefits>15050.00</TotalBenefits>
-      <Class1ARate>13.8</Class1ARate>
-      <Class1ANICs>2076.90</Class1ANICs>
+      <Class1ARate>15</Class1ARate>
+      <Class1ANICs>2257.50</Class1ANICs>
     </P11Db>
   </P11D>
 </IRenvelope>
 ```
 
-Normalisations shown: car benefit recomputed `30000 × 25% = 7500.00`; car fuel `27800 × 25% = 6950.00`; total `15050.00`; Class 1A `15050.00 × 13.8% = 2076.90`.
+Normalisations shown: car benefit recomputed `30000 × 25% = 7500.00`; car fuel `27800 × 25% = 6950.00`; total `15050.00`; Class 1A `15050.00 × 15% = 2257.50`.
 
 ---
 
@@ -211,12 +211,12 @@ Normalisations shown: car benefit recomputed `30000 × 25% = 7500.00`; car fuel 
 - [ ] Car/car-fuel cash equivalents recomputed from list price × appropriate % × availability
 - [ ] Payrolled benefits excluded from per-employee P11D but included in Class 1A where liable
 - [ ] `TotalBenefits` per employee = Σ section cash equivalents
-- [ ] Class 1A NIC = total Class 1A benefits × current rate (verify 13.8%)
+- [ ] Class 1A NIC = total Class 1A benefits × current rate (verify 15% for 2025-26)
 - [ ] Submission validates against the current HMRC P11D schema; filed by 6 July
 
 ---
 
-*Last updated: 2026-06-13 — verify the tax year's car-benefit percentages, fuel multiplier, Class 1A NIC rate, mandatory-payrolling rules (from April 2026), and the current HMRC P11D schema before use.*
+*Last updated: 2026-09-27 — verify the tax year's car-benefit percentages, fuel multiplier, Class 1A NIC rate, mandatory-payrolling rules (from April 2027), and the current HMRC P11D schema before use.*
 
 > **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
 
@@ -364,7 +364,7 @@ GovTalkMessage
 
 ```
 EmpRefs: 123/AB456, PeriodEnd 2025-05-05
-RecoverableAmountsYTD: SMP recovered 1,500.00 + NIC compensation 49.50
+RecoverableAmountsYTD: SMP recovered 1,500.00 + NIC compensation 127.50 (Small Employers' Relief: 8.5%)
 CISDeductionsSuffered YTD: 3,200.00
 ApprenticeshipLevy: not due (under £3m pay bill) 
 EmploymentAllowance: claimed
@@ -387,7 +387,7 @@ Wrapped in the GovTalkMessage with IRmark and submitted to HMRC by the 19th.
 
 ---
 
-*Last updated: 2026-05-31 — RTI schema, Employment Allowance, and Apprenticeship Levy parameters change each tax year; confirm the current EPS schema version, allowances/thresholds, and submission rules against current HMRC RTI guidance before use.*
+*Last updated: 2026-09-27 — RTI schema, Employment Allowance, and Apprenticeship Levy parameters change each tax year; confirm the current EPS schema version, allowances/thresholds, and submission rules against current HMRC RTI guidance before use.*
 
 > **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
 
@@ -463,7 +463,7 @@ EmpRefs: 123/AB456
 Employee: NINO=QQ123456C, Jane Doe, tax code 1257L (cumulative)
   Payment: pay date 2025-05-31, frequency M, month no. 2
     Taxable pay this period 3000.00 ; YTD 6000.00
-    Tax this period 391.40 ; YTD 782.80
+    Tax this period 390.40 ; YTD 780.60
     NI category A: earnings at LEL/PT/UEL bands → employee NIC + employer NIC (period + YTD)
     Student loan plan 2: deduction this period + YTD
 ```
@@ -485,7 +485,7 @@ Wrapped in the GovTalkMessage with IRmark and submitted to HMRC on or before pay
 
 ---
 
-*Last updated: 2026-05-31 — PAYE rates, NIC thresholds, and the RTI schema change every tax year (April); confirm the current FPS schema version, tax/NIC thresholds and rates, and submission rules against current HMRC RTI guidance before use.*
+*Last updated: 2026-09-27 — PAYE rates, NIC thresholds, and the RTI schema change every tax year (April); confirm the current FPS schema version, tax/NIC thresholds and rates, and submission rules against current HMRC RTI guidance before use.*
 
 > **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
 

@@ -232,8 +232,8 @@ Notes: exempt operations use `Sujeta/Exenta/DetalleExenta` with a `CausaExencion
 ### Input — issued invoice (Bizkaia issuer, first invoice in chain)
 
 ```
-Issuer: COMERCIAL BILBAO SL — NIF A12345678 (Bizkaia)
-Customer: CLIENTE EJEMPLO SL — NIF B87654321
+Issuer: COMERCIAL BILBAO SL — NIF A12345674 (Bizkaia)
+Customer: CLIENTE EJEMPLO SL — NIF B87654323
 Invoice: serie TBAI / number 0001, issued 12-06-2026 at 10:15:00
 Line: "Servicio de consultoría", qty 1, unit 1000.00, total 1000.00
 VAT: 21% on base 1000.00  →  cuota 210.00
@@ -251,12 +251,12 @@ Chaining: none (this is the first invoice)
   </Cabecera>
   <Sujetos>
     <Emisor>
-      <NIF>A12345678</NIF>
+      <NIF>A12345674</NIF>
       <ApellidosNombreRazonSocial>COMERCIAL BILBAO SL</ApellidosNombreRazonSocial>
     </Emisor>
     <Destinatarios>
       <IDDestinatario>
-        <NIF>B87654321</NIF>
+        <NIF>B87654323</NIF>
         <ApellidosNombreRazonSocial>CLIENTE EJEMPLO SL</ApellidosNombreRazonSocial>
       </IDDestinatario>
     </Destinatarios>
@@ -310,7 +310,7 @@ Chaining: none (this is the first invoice)
     <Software>
       <LicenciaTBAI>TBAILIC-0001</LicenciaTBAI>
       <EntidadDesarrolladora>
-        <NIF>B99999999</NIF>
+        <NIF>B99999997</NIF>
       </EntidadDesarrolladora>
       <Nombre>FinchContext Facturacion &amp; TBAI</Nombre>
       <Version>1.0</Version>
@@ -320,7 +320,7 @@ Chaining: none (this is the first invoice)
   <!--
     XAdES enveloped <ds:Signature> (xmlns:ds="http://www.w3.org/2000/09/xmldsig#")
     is appended here as the last child of T:TicketBai.
-    The HuellaTBai (SHA-256), the TBAI identifier (TBAI-A12345678-120626-...-NNN)
+    The HuellaTBai (SHA-256), the TBAI identifier (TBAI-A12345674-120626-...-NNN)
     and the QR code are derived from this signed document AFTER signing.
   -->
 </T:TicketBai>
@@ -345,7 +345,7 @@ Normalisation shown: date `2026-06-12` → `12-06-2026`; time → `10:15:00`; ra
 
 ---
 
-*Last updated: 2026-06-12 — verify the active TicketBAI schema version and the specific Diputación Foral (Bizkaia/Gipuzkoa/Araba) requirements against the current specification before use.*
+*Last updated: 2026-09-27 — verify the active TicketBAI schema version and the specific Diputación Foral (Bizkaia/Gipuzkoa/Araba) requirements against the current specification before use.*
 
 > **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
 
@@ -1785,7 +1785,7 @@ Every required output element appears above. Repeat `siiLR:RegistroLRFacturasEmi
 
 ## Calculation rules
 
-- **Output VAT per rate**: `sii:CuotaRepercutida` = `sii:TipoImpositivo` × `sii:BaseImponible`, rounded to 2 decimals. (e.g. 21 × 1000.00 = 210.00.)
+- **Output VAT per rate**: `sii:CuotaRepercutida` = `sii:BaseImponible` × `sii:TipoImpositivo` ÷ 100, rounded to 2 decimals. (e.g. 1000.00 × 21 ÷ 100 = 210.00.)
 - **Invoice total**: `sii:ImporteTotal` = Σ(`BaseImponible`) + Σ(`CuotaRepercutida`) + any equivalence-surcharge (`CuotaRecargoEquivalencia`) and non-subject amounts, rounded to 2 decimals.
 - One `sii:DetalleIVA` block per distinct `TipoImpositivo`; sum the bases and quotas across all detail blocks to reconcile against `ImporteTotal`.
 - Amounts in EUR with a **dot** decimal separator and 2 decimals, no thousands separator (`1000.00`, not `1.000,00`).
@@ -1864,14 +1864,14 @@ Normalisations shown: issue date `15/03/2026` → `15-03-2026` (dd-mm-yyyy); rat
 - [ ] `sii:FechaExpedicionFacturaEmisor` in **dd-mm-yyyy**; `NumSerieFacturaEmisor` matches the issued invoice
 - [ ] `sii:TipoFactura` and `sii:ClaveRegimenEspecialOTrascendencia` are valid codes for an issued invoice
 - [ ] `Contraparte` present for F1/R* (omitted for F2 simplified / final-consumer where allowed)
-- [ ] One `sii:DetalleIVA` per rate; `CuotaRepercutida` = `TipoImpositivo` × `BaseImponible` (2dp)
+- [ ] One `sii:DetalleIVA` per rate; `CuotaRepercutida` = `BaseImponible` × `TipoImpositivo` ÷ 100 (2dp)
 - [ ] `sii:ImporteTotal` = Σ bases + Σ quotas (+ surcharges); recomputed totals match the source or discrepancy flagged
 - [ ] Amounts use dot decimals, 2dp, no thousands separator; rates are plain numbers
 - [ ] Record submitted within ~4 business days and validated against the current `SuministroLR.xsd` / `SuministroInformacion.xsd` and AEAT *validaciones*
 
 ---
 
-*Last updated: 2026-06-12 — verify the active SII schema version (SuministroLR), code lists, and AEAT submission deadlines against the current specification before use.*
+*Last updated: 2026-09-27 — verify the active SII schema version (SuministroLR), code lists, and AEAT submission deadlines against the current specification before use.*
 
 > **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
 
@@ -2128,7 +2128,7 @@ For a **partial-deduction** variant (50% prorrata), keep `CuotaSoportada` at `21
 - [ ] `Ejercicio` and `Periodo` (01–12) match the settlement period
 - [ ] Dates in **dd-mm-yyyy** (`FechaExpedicionFacturaEmisor`, `FechaRegContable`)
 - [ ] `TipoFactura`, `ClaveRegimenEspecialOTrascendencia` are valid codes for received invoices
-- [ ] Per-line `CuotaSoportada` = `BaseImponible` × `TipoImpositivo`; recomputed, mismatches flagged
+- [ ] Per-line `CuotaSoportada` = `BaseImponible` × (`TipoImpositivo` / 100); recomputed, mismatches flagged
 - [ ] `ImporteTotal` = Σ base + Σ cuota; reconciles with the printed invoice total
 - [ ] `CuotaDeducible` ≤ Σ `CuotaSoportada`; partial/prorrata deduction handled explicitly
 - [ ] Literal `&` escaped as `&amp;`; XML well-formed with balanced, nested tags
@@ -2136,7 +2136,7 @@ For a **partial-deduction** variant (50% prorrata), keep `CuotaSoportada` at `21
 
 ---
 
-*Last updated: 2026-06-12 — verify the active SII schema version (SuministroLR), code lists, and AEAT submission deadlines against the current specification before use.*
+*Last updated: 2026-09-27 — verify the active SII schema version (SuministroLR), code lists, and AEAT submission deadlines against the current specification before use.*
 
 > **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
 

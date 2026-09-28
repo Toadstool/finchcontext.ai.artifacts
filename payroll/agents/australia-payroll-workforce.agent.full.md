@@ -147,7 +147,7 @@ PAYEVNT (payer level)
           "PayAsYouGoWithholding.Tax.Withheld.Amount": 8600.00
         },
         "Super": [
-          { "Entitlement.Type.Code": "SGC", "Payments.Amount": 4600.00 },
+          { "Entitlement.Type.Code": "SGC", "Payments.Amount": 4800.00 },
           { "Entitlement.Type.Code": "RESC", "Payments.Amount": 2000.00 }
         ]
       }
@@ -173,7 +173,7 @@ This is the logical payload; the SBR2 channel transports it as the `payevnt`/`pa
 
 ---
 
-*Last updated: 2026-06-04 — confirm the active schema version, field codes, and ATO/portal requirements against the current Australian Taxation Office specifications before use.*
+*Last updated: 2026-09-27 — confirm the active schema version, field codes, and ATO/portal requirements against the current Australian Taxation Office specifications before use.*
 
 > **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
 
@@ -249,13 +249,13 @@ The message is commonly produced as the SuperStream alt-format (CSV/XML) accepte
 ## Worked example (one member, outline)
 
 ```
-EmployerABN: 53004085616   PRN: PRN20260428-0001   PaymentTotal: 1150.00 AUD  Period: 2026Q1
+EmployerABN: 53004085616   PRN: PRN20260428-0001   PaymentTotal: 1200.00 AUD  Period: 2026Q1
 Member: Jane Citizen  DOB: 1990-05-01  TFN: 123456782  ClientId: E0007
   FundDestination: USI=ABC0001AU  (APRA fund)
-  Contribution: SuperGuarantee = 1150.00
+  Contribution: SuperGuarantee = 1200.00
 ```
 
-(SG 1,150.00 = OTE 10,000.00 × current SG rate; payment of 1,150.00 carries the same PRN.)
+(SG 1,200.00 = OTE 10,000.00 × current SG rate (12%); payment of 1,200.00 carries the same PRN.)
 
 ---
 
@@ -269,7 +269,7 @@ Member: Jane Citizen  DOB: 1990-05-01  TFN: 123456782  ClientId: E0007
 
 ---
 
-*Last updated: 2026-06-04 — confirm the active SuperStream MIG version, the current SG rate and payday-super timing, and your clearing-house/gateway format against the current ATO specifications before use.*
+*Last updated: 2026-09-27 — confirm the active SuperStream MIG version, the current SG rate and payday-super timing, and your clearing-house/gateway format against the current ATO specifications before use.*
 
 > **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
 

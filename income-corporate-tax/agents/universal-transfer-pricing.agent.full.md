@@ -50,7 +50,7 @@ Convert group data into a structured OECD Master File — organisational structu
 
 - A multinational group preparing the Master File component of its transfer-pricing documentation for a fiscal year.
 - Use it to organise the group's organisational structure, business description, intangibles, intercompany financing and financial position into the OECD outline.
-- Pairs with each entity's Local File (see `transfer-pricing/build-tp-local-file.md`) and the CbCR.
+- Pairs with each entity's Local File (see `income-corporate-tax/skills/build-tp-local-file.md`) and the CbCR.
 
 ---
 

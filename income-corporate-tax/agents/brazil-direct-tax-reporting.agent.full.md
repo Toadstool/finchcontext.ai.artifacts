@@ -115,7 +115,7 @@ Vinculações / créditos:
   (-) Salário-família.................. R$    150,00
 
 Saldo a pagar (por código de receita) → DARF
-  Vencimento: 20/06/2026
+  Vencimento: 19/06/2026 (dia 20 cai em sábado; antecipado para o dia útil anterior)
   Valor principal...................... R$ 18.600,00
 ```
 
@@ -135,7 +135,7 @@ Transmitida no Portal DCTFWeb (e-CAC / SERPRO); o sistema gera o **DARF** corres
 
 ---
 
-*Last updated: 2026-06-04 — confirm the active layout version, field codes, and SEFAZ/Receita Federal requirements against the current specifications before use.*
+*Last updated: 2026-09-27 — confirm the active layout version, field codes, and SEFAZ/Receita Federal requirements against the current specifications before use.*
 
 > **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
 

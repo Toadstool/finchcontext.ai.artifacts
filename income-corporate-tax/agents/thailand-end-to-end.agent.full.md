@@ -659,7 +659,7 @@ Convert payroll into the Thai SSO monthly contribution return (ส.ป.ส.1-10)
 
 - A Thai employer with one or more insured employees, filing the monthly social-security contribution return.
 - Use it to compute capped wages and the employee/employer contributions per employee and in total.
-- Not for withholding tax (see `tax/build-pnd3-pnd53.md`).
+- Not for withholding tax (see `income-corporate-tax/skills/build-pnd3-pnd53.md`).
 
 ---
 

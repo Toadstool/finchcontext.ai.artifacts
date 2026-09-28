@@ -81,7 +81,7 @@ Znaczniki       tax markers (KSeF reference where applicable, tax-result tags / 
 
 ```
 Naglowek: financial year 2025-01-01..2025-12-31, currency PLN
-Podmiot: NIP 1234567890, REGON ...
+Podmiot: NIP 1234567883, REGON ...
 ZOiS:    402 "Usługi obce" opening 0.00 ; 702 "Sprzedaż" opening 0.00
 Dziennik: entry 000123, doc 2025-03-10 "FV KSeF 5500/2025"
 KontoZapis: Dr 402  10,000.00  /  Cr 202  10,000.00  (KSeF ref attached)
@@ -104,7 +104,7 @@ Emitted as JPK_KR_PD XML and transmitted to KAS; tagged adjustments reconcile to
 
 ---
 
-*Last updated: 2026-06-04 — confirm the current JPK_KR_PD schema version, the taxpayer's obligation wave/start year, required tax tags, and the deadline against current Ministerstwo Finansów / KAS (podatki.gov.pl) guidance before use.*
+*Last updated: 2026-09-27 — confirm the current JPK_KR_PD schema version, the taxpayer's obligation wave/start year, required tax tags, and the deadline against current Ministerstwo Finansów / KAS (podatki.gov.pl) guidance before use.*
 
 > **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
 
@@ -287,8 +287,8 @@ JPK
 | `P_13` | net base of 0% sales |
 | `P_37` | total taxable base (sum of bases) |
 | `P_38` | **total output VAT (podatek należny)** |
-| `P_42` / `P_43` | net / input VAT on fixed-asset purchases |
-| `P_44` / `P_45` | net / input VAT on other purchases |
+| `P_40` / `P_41` | net / input VAT on fixed-asset purchases |
+| `P_42` / `P_43` | net / input VAT on other purchases |
 | `P_48` | **total input VAT (podatek naliczony)** |
 | `P_51` | amount of VAT to pay (`kwota do zapłaty`) |
 | `P_53` | excess of input over output VAT |
@@ -327,7 +327,7 @@ JPK
 
 **Records**
 - Sale: invoice `FV/2026/06/001` to NIP `5252445767`, net 10 000.00, VAT 2 300.00 (23%).
-- Purchase: invoice `Z/77` from NIP `7010001234`, net 4 000.00, input VAT 920.00.
+- Purchase: invoice `Z/77` from NIP `7010001246`, net 4 000.00, input VAT 920.00.
 - Declaration: output VAT 2 300, input VAT 920 ⇒ to pay 1 380.
 
 ```xml
@@ -347,7 +347,7 @@ JPK
 
   <Podmiot1 rola="Podatnik">
     <OsobaNiefizyczna>
-      <NIP>1234567890</NIP>
+      <NIP>1234567883</NIP>
       <PelnaNazwa>Przyklad Sp. z o.o.</PelnaNazwa>
     </OsobaNiefizyczna>
   </Podmiot1>
@@ -363,8 +363,8 @@ JPK
       <P_20>2300</P_20>
       <P_37>10000</P_37>
       <P_38>2300</P_38>
-      <P_44>4000</P_44>
-      <P_45>920</P_45>
+      <P_42>4000</P_42>
+      <P_43>920</P_43>
       <P_48>920</P_48>
       <P_51>1380</P_51>
     </PozycjeSzczegolowe>
@@ -389,7 +389,7 @@ JPK
 
     <ZakupWiersz>
       <LpZakupu>1</LpZakupu>
-      <NrDostawcy>7010001234</NrDostawcy>
+      <NrDostawcy>7010001246</NrDostawcy>
       <NazwaDostawcy>Dostawca Sp. z o.o.</NazwaDostawcy>
       <DowodZakupu>Z/77</DowodZakupu>
       <DataZakupu>2026-06-15</DataZakupu>
@@ -420,7 +420,7 @@ JPK
 
 ---
 
-*Last updated: 2026-06-07 — verify the field names, the JPK_V7M(2) schema version, GTU/procedure markers, and declaration field ranges against the current Ministerstwo Finansów / KAS JPK_V7M XSD before use.*
+*Last updated: 2026-09-27 — verify the field names, the JPK_V7M(2) schema version, GTU/procedure markers, and declaration field ranges against the current Ministerstwo Finansów / KAS JPK_V7M XSD before use.*
 
 > **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
 
@@ -478,7 +478,7 @@ Follow these steps in order. Steps 1–2 get the data out of the source; steps 3
 | Seller tax ID | `Podmiot1/DaneIdentyfikacyjne/NIP` |
 | Seller name | `Podmiot1/DaneIdentyfikacyjne/Nazwa` |
 | Seller street / postcode+city | `Podmiot1/Adres/AdresL1` / `AdresL2` |
-| Buyer tax ID / name / address | `Podmiot2/…` (same shape, `Rola=Nabywca`) |
+| Buyer tax ID / name / address | `Podmiot2/…` (same shape) |
 | Invoice number | `Fa/P_2` |
 | Issue date | `Fa/P_1` |
 | Sale/delivery date (if different) | `Fa/P_1M` |
@@ -501,9 +501,9 @@ Follow these steps in order. Steps 1–2 get the data out of the source; steps 3
 FAKTURA VAT  nr FV/001/2024
 Data wystawienia: 15.01.2024
 
-Sprzedawca: Acme Sp. z o.o., NIP 123-456-78-90
+Sprzedawca: Acme Sp. z o.o., NIP 123-456-78-83
             ul. Programistyczna 42, 00-001 Warszawa
-Nabywca:    Client Sp. z o.o., NIP 098-765-43-21
+Nabywca:    Client Sp. z o.o., NIP 987-654-32-10
             ul. Biznesowa 7, 30-001 Kraków
 
 Lp  Nazwa                    J.m.  Ilość  Cena netto   VAT   Wartość netto
@@ -517,9 +517,9 @@ Forma płatności: przelew      Termin: 29.01.2024
 
 ```json
 {
-  "seller": {"nip": "1234567890", "name": "Acme Sp. z o.o.",
+  "seller": {"nip": "1234567883", "name": "Acme Sp. z o.o.",
              "addrL1": "ul. Programistyczna 42", "addrL2": "00-001 Warszawa"},
-  "buyer":  {"nip": "0987654321", "name": "Client Sp. z o.o.",
+  "buyer":  {"nip": "9876543210", "name": "Client Sp. z o.o.",
              "addrL1": "ul. Biznesowa 7", "addrL2": "30-001 Kraków"},
   "number": "FV/001/2024", "issueDate": "2024-01-15", "currency": "PLN",
   "lines": [{"desc": "Usługi programistyczne", "unit": "godz",
@@ -542,14 +542,12 @@ Forma płatności: przelew      Termin: 29.01.2024
     <SystemInfo>Example</SystemInfo>
   </Naglowek>
   <Podmiot1>
-    <DaneIdentyfikacyjne><NIP>1234567890</NIP><Nazwa>Acme Sp. z o.o.</Nazwa></DaneIdentyfikacyjne>
+    <DaneIdentyfikacyjne><NIP>1234567883</NIP><Nazwa>Acme Sp. z o.o.</Nazwa></DaneIdentyfikacyjne>
     <Adres><KodKraju>PL</KodKraju><AdresL1>ul. Programistyczna 42</AdresL1><AdresL2>00-001 Warszawa</AdresL2></Adres>
-    <Rola>Sprzedawca</Rola>
   </Podmiot1>
   <Podmiot2>
-    <DaneIdentyfikacyjne><NIP>0987654321</NIP><Nazwa>Client Sp. z o.o.</Nazwa></DaneIdentyfikacyjne>
+    <DaneIdentyfikacyjne><NIP>9876543210</NIP><Nazwa>Client Sp. z o.o.</Nazwa></DaneIdentyfikacyjne>
     <Adres><KodKraju>PL</KodKraju><AdresL1>ul. Biznesowa 7</AdresL1><AdresL2>30-001 Kraków</AdresL2></Adres>
-    <Rola>Nabywca</Rola>
   </Podmiot2>
   <Fa>
     <KodWaluty>PLN</KodWaluty>
@@ -571,7 +569,10 @@ Forma płatności: przelew      Termin: 29.01.2024
     <P_15>12300.00</P_15>
     <Adnotacje>
       <P_16>2</P_16><P_17>2</P_17><P_18>2</P_18><P_18A>2</P_18A>
-      <P_19>2</P_19><P_22>2</P_22><P_23>2</P_23><P_PMarzy>2</P_PMarzy>
+      <Zwolnienie><P_19N>1</P_19N></Zwolnienie>
+      <NoweSrodkiTransportu><P_22N>1</P_22N></NoweSrodkiTransportu>
+      <P_23>2</P_23>
+      <PMarzy><P_PMarzyN>1</P_PMarzyN></PMarzy>
     </Adnotacje>
     <Platnosc>
       <FormaPlatnosci>6</FormaPlatnosci>
@@ -581,7 +582,7 @@ Forma płatności: przelew      Termin: 29.01.2024
 </Faktura>
 ```
 
-Note how the normalization happened: `123-456-78-90` → `1234567890`; `15.01.2024` → `2024-01-15`; `10 000,00 zł` → `10000.00`; `przelew` → `6`; `23%` → `P_12=23`. The `Do zapłaty` line from the PDF (`12 300,00`) was **recomputed** as `P_15` and only then trusted.
+Note how the normalization happened: `123-456-78-83` → `1234567883`; `15.01.2024` → `2024-01-15`; `10 000,00 zł` → `10000.00`; `przelew` → `6`; `23%` → `P_12=23`. The `Do zapłaty` line from the PDF (`12 300,00`) was **recomputed** as `P_15` and only then trusted.
 
 ---
 
@@ -600,7 +601,7 @@ Faktura
     └── Platnosc      (payment)
 ```
 
-Header is fixed: `KodFormularza=FA` (`kodSystemowy="FA (2)"`, `wersjaSchemy="1-0E"`), `WariantFormularza=2`, `DataWytworzeniaFa` = generation timestamp, `SystemInfo` = issuing system name. Parties carry digits-only `NIP`, `Nazwa`, and `Adres` (`KodKraju`, `AdresL1`, `AdresL2`). The mandatory `Adnotacje` markers are `P_16`, `P_17`, `P_18`, `P_18A`, `P_19`, `P_22`, `P_23`, `P_PMarzy`.
+Header is fixed: `KodFormularza=FA` (`kodSystemowy="FA (2)"`, `wersjaSchemy="1-0E"`), `WariantFormularza=2`, `DataWytworzeniaFa` = generation timestamp, `SystemInfo` = issuing system name. Parties carry digits-only `NIP`, `Nazwa`, and `Adres` (`KodKraju`, `AdresL1`, `AdresL2`). The mandatory `Adnotacje` markers are `P_16`, `P_17`, `P_18`, `P_18A`, `P_19N` (nested in `Zwolnienie`), `P_22N` (nested in `NoweSrodkiTransportu`), `P_23`, `P_PMarzyN` (nested in `PMarzy`).
 
 ---
 
@@ -608,15 +609,20 @@ Header is fixed: `KodFormularza=FA` (`kodSystemowy="FA (2)"`, `wersjaSchemy="1-0
 
 ### VAT rate (`P_12`) and VAT-summary suffix (`P_13_x` net / `P_14_x` VAT)
 
-| `P_12` | Meaning | Summary suffix |
+| `P_12` | Meaning | Summary fields (net / VAT) |
 |---|---|---|
-| `23` | 23% standard | `_1` |
-| `8` | 8% reduced | `_2` |
-| `5` | 5% reduced | `_3` |
-| `0` | 0% | `_4` |
-| `oo` | reverse charge | `_5` |
-| `zw` | exempt | `_6` |
-| `np` | not subject to VAT | `_7` |
+| `23` | 23% standard rate | `P_13_1` / `P_14_1` |
+| `8` | 8% first reduced rate | `P_13_2` / `P_14_2` |
+| `5` | 5% second reduced rate | `P_13_3` / `P_14_3` |
+| `4` | flat-rate taxi scheme (ryczałt dla taksówek) | `P_13_4` / `P_14_4` |
+| `0` | 0% — domestic supply (not WDT, not export) | `P_13_6_1` (net only) |
+| `0` | 0% — intra-Community supply of goods (WDT) | `P_13_6_2` (net only) |
+| `0` | 0% — export of goods | `P_13_6_3` (net only) |
+| `zw` | exempt | `P_13_7` (net only) |
+| `np` | not taxable in Poland (supply outside the country) | `P_13_8` (net only); services under art. 100 ust. 1 pkt 4 → `P_13_9` |
+| `oo` | domestic reverse charge — the buyer accounts for the VAT | `P_13_10` (net only) |
+
+OSS sales (special procedure, dział XII rozdział 6a) go to `P_13_5` / `P_14_5`, and margin-scheme sales (art. 119–120) to `P_13_11`. The summary fields follow the nature of the supply, not the rate code alone: a `0` line lands in `P_13_6_1`, `P_13_6_2` or `P_13_6_3` depending on whether it is a domestic supply, a WDT or an export.
 
 ### Invoice type (`RodzajFaktury`): `VAT` standard · `KOR` correcting · `ZAL` advance · `ROZ` settlement
 ### Payment method (`FormaPlatnosci`): `1` cash · `3` card · `5` offset · `6` transfer
@@ -645,7 +651,7 @@ Header is fixed: `KodFormularza=FA` (`kodSystemowy="FA (2)"`, `wersjaSchemy="1-0
 
 ---
 
-*Last updated: 2026-05-26 — verify all field codes, schema version, and VAT-summary suffix mapping against the current Ministerstwo Finansów FA(2) XSD.*
+*Last updated: 2026-09-27 — verify all field codes, schema version, and VAT-summary suffix mapping against the current Ministerstwo Finansów FA(2) XSD.*
 
 > **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
 
@@ -739,9 +745,9 @@ If the source invoice needs none of the new blocks, a valid FA(3) file differs f
 FAKTURA VAT  nr FV/104/2026
 Data wystawienia: 10.02.2026
 
-Sprzedawca: Acme Sp. z o.o., NIP 123-456-78-90
+Sprzedawca: Acme Sp. z o.o., NIP 123-456-78-83
             ul. Programistyczna 42, 00-001 Warszawa
-Nabywca:    Client Sp. z o.o., NIP 098-765-43-21
+Nabywca:    Client Sp. z o.o., NIP 987-654-32-10
             ul. Biznesowa 7, 30-001 Kraków
 
 Lp  Nazwa                    J.m.  Ilość  Cena netto   VAT   Wartość netto
@@ -756,9 +762,9 @@ Forma płatności: przelew      Termin: 24.02.2026
 
 ```json
 {
-  "seller": {"nip": "1234567890", "name": "Acme Sp. z o.o.",
+  "seller": {"nip": "1234567883", "name": "Acme Sp. z o.o.",
              "addrL1": "ul. Programistyczna 42", "addrL2": "00-001 Warszawa"},
-  "buyer":  {"nip": "0987654321", "name": "Client Sp. z o.o.",
+  "buyer":  {"nip": "9876543210", "name": "Client Sp. z o.o.",
              "addrL1": "ul. Biznesowa 7", "addrL2": "30-001 Kraków"},
   "number": "FV/104/2026", "issueDate": "2026-02-10", "currency": "PLN",
   "lines": [
@@ -782,11 +788,11 @@ Forma płatności: przelew      Termin: 24.02.2026
     <SystemInfo>Example</SystemInfo>
   </Naglowek>
   <Podmiot1>
-    <DaneIdentyfikacyjne><NIP>1234567890</NIP><Nazwa>Acme Sp. z o.o.</Nazwa></DaneIdentyfikacyjne>
+    <DaneIdentyfikacyjne><NIP>1234567883</NIP><Nazwa>Acme Sp. z o.o.</Nazwa></DaneIdentyfikacyjne>
     <Adres><KodKraju>PL</KodKraju><AdresL1>ul. Programistyczna 42</AdresL1><AdresL2>00-001 Warszawa</AdresL2></Adres>
   </Podmiot1>
   <Podmiot2>
-    <DaneIdentyfikacyjne><NIP>0987654321</NIP><Nazwa>Client Sp. z o.o.</Nazwa></DaneIdentyfikacyjne>
+    <DaneIdentyfikacyjne><NIP>9876543210</NIP><Nazwa>Client Sp. z o.o.</Nazwa></DaneIdentyfikacyjne>
     <Adres><KodKraju>PL</KodKraju><AdresL1>ul. Biznesowa 7</AdresL1><AdresL2>30-001 Kraków</AdresL2></Adres>
   </Podmiot2>
   <Fa>
@@ -817,7 +823,10 @@ Forma płatności: przelew      Termin: 24.02.2026
     <P_15>14760.00</P_15>
     <Adnotacje>
       <P_16>2</P_16><P_17>2</P_17><P_18>2</P_18><P_18A>2</P_18A>
-      <P_19>2</P_19><P_22>2</P_22><P_23>2</P_23><P_PMarzy>2</P_PMarzy>
+      <Zwolnienie><P_19N>1</P_19N></Zwolnienie>
+      <NoweSrodkiTransportu><P_22N>1</P_22N></NoweSrodkiTransportu>
+      <P_23>2</P_23>
+      <PMarzy><P_PMarzyN>1</P_PMarzyN></PMarzy>
     </Adnotacje>
     <Platnosc>
       <FormaPlatnosci>6</FormaPlatnosci>
@@ -827,7 +836,7 @@ Forma płatności: przelew      Termin: 24.02.2026
 </Faktura>
 ```
 
-Normalisations shown: `123-456-78-90` → `1234567890`; `10.02.2026` → `2026-02-10`; `2 000,00 zł` → `2000.00`; `przelew` → `FormaPlatnosci 6`; the printed `Do zapłaty 14 760,00` was **recomputed** as `P_15` before being trusted. The namespace URI above is illustrative of the CRD pattern — copy the exact URI and `wersjaSchemy` from the current published FA(3) XSD.
+Normalisations shown: `123-456-78-83` → `1234567883`; `10.02.2026` → `2026-02-10`; `2 000,00 zł` → `2000.00`; `przelew` → `FormaPlatnosci 6`; the printed `Do zapłaty 14 760,00` was **recomputed** as `P_15` before being trusted. The namespace URI above is illustrative of the CRD pattern — copy the exact URI and `wersjaSchemy` from the current published FA(3) XSD.
 
 ---
 
@@ -853,15 +862,22 @@ Faktura                       (FA(3) namespace from the current CRD publication)
 
 ### VAT rate (`P_12`) and VAT-summary suffix (`P_13_x` net / `P_14_x` VAT)
 
-| `P_12` | Meaning | Summary suffix |
+| `P_12` | Meaning | Summary fields (net / VAT) |
 |---|---|---|
-| `23` | 23% standard | `_1` |
-| `8` | 8% reduced | `_2` |
-| `5` | 5% reduced | `_3` |
-| `0` | 0% | `_4` |
-| `oo` | reverse charge | `_5` |
-| `zw` | exempt | `_6` |
-| `np` | not subject to VAT | `_7` |
+| `23` | 23% standard rate | `P_13_1` / `P_14_1` |
+| `8` | 8% first reduced rate | `P_13_2` / `P_14_2` |
+| `5` | 5% second reduced rate | `P_13_3` / `P_14_3` |
+| `4` | flat-rate taxi scheme (ryczałt dla taksówek) | `P_13_4` / `P_14_4` |
+| `0` | 0% — domestic supply (not WDT, not export) | `P_13_6_1` (net only) |
+| `0` | 0% — intra-Community supply of goods (WDT) | `P_13_6_2` (net only) |
+| `0` | 0% — export of goods | `P_13_6_3` (net only) |
+| `zw` | exempt | `P_13_7` (net only) |
+| `np` | not taxable in Poland (supply outside the country) | `P_13_8` (net only); services under art. 100 ust. 1 pkt 4 → `P_13_9` |
+| `oo` | domestic reverse charge — the buyer accounts for the VAT | `P_13_10` (net only) |
+
+OSS sales (special procedure, dział XII rozdział 6a) go to `P_13_5` / `P_14_5`, and margin-scheme sales (art. 119–120) to `P_13_11`. The summary fields follow the nature of the supply, not the rate code alone: a `0` line lands in `P_13_6_1`, `P_13_6_2` or `P_13_6_3` depending on whether it is a domestic supply, a WDT or an export.
+
+FA(3) keeps these summary fields but splits the ambiguous rate codes in `P_12` itself — `0 KR` (domestic), `0 WDT` and `0 EX` instead of a bare `0`, and `np I` / `np II` for the `P_13_8` and `P_13_9` cases. Confirm the exact enumeration against the current FA(3) XSD before emitting them.
 
 ### Invoice type (`RodzajFaktury`): `VAT` standard · `KOR` correcting · `ZAL` advance · `ROZ` settlement
 ### Payment method (`FormaPlatnosci`): `1` cash · `3` card · `5` offset · `6` transfer
@@ -891,7 +907,7 @@ Faktura                       (FA(3) namespace from the current CRD publication)
 
 ---
 
-*Last updated: 2026-07-04 — verify the FA(3) namespace URI, `wersjaSchemy`, field codes, and the KSeF 2.0 mandatory phase-in dates against the current Ministerstwo Finansów publication.*
+*Last updated: 2026-09-27 — verify the FA(3) namespace URI, `wersjaSchemy`, field codes, and the KSeF 2.0 mandatory phase-in dates against the current Ministerstwo Finansów publication.*
 
 > **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
 

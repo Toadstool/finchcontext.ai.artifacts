@@ -555,8 +555,8 @@ Convert invoice data into the Swiss QR Code data record — QR-IBAN/QRR pairing,
 |---|---|
 | — fixed — | `SPC` / `0200` / `1` (header) |
 | QR-IBAN or IBAN | line 4 (account) |
-| Creditor name/address | lines 5–10 (type `S`, structured) |
-| Ultimate creditor | lines 11–17 (empty — reserved) |
+| Creditor name/address | lines 5–11 (type `S`, structured) |
+| Ultimate creditor | lines 12–18 (empty — reserved) |
 | Amount / currency | `Amount`, `Ccy` (CHF/EUR) |
 | Debtor name/address | debtor block (type `S`) |
 | Reference type + reference | `QRR`/`SCOR`/`NON` + reference line |
@@ -585,7 +585,7 @@ Amount CHF 3,949.75. Reference basis: customer 10502, invoice 20260455.
   "debtor": { "name": "Beispiel Gastro GmbH", "street": "Seestrasse", "number": "12", "zip": "8802", "town": "Kilchberg", "country": "CH" },
   "amount": 3949.75,
   "currency": "CHF",
-  "reference": { "type": "QRR", "basis": "10502-20260455", "padded26": "00000000000010502202604550", "checkDigit": 0, "value": "000000000000105022026045500" },
+  "reference": { "type": "QRR", "basis": "10502-20260455", "padded26": "00000000000001050220260455", "checkDigit": 0, "value": "000000000000010502202604550" },
   "additionalInfo": "Rechnung 2026-0455"
 }
 ```
@@ -621,12 +621,12 @@ Seestrasse
 Kilchberg
 CH
 QRR
-000000000000105022026045500
+000000000000010502202604550
 Rechnung 2026-0455
 EPD
 ```
 
-*Normalisation notes:* IBAN despaced; IID `31999` ∈ 30000–31999 → QR-IBAN → reference type **QRR mandatory**; the 26-digit base `00000000000010502202604550` gets recursive **mod-10 check digit 0** (verify by recomputation — the payment fails on a wrong digit); amount uses a dot decimal, no thousands separator; the seven empty lines are the reserved ultimate-creditor block.
+*Normalisation notes:* IBAN despaced; IID `31999` ∈ 30000–31999 → QR-IBAN → reference type **QRR mandatory**; the 26-digit base `00000000000001050220260455` gets recursive **mod-10 check digit 0** (verify by recomputation — the payment fails on a wrong digit); amount uses a dot decimal, no thousands separator; the seven empty lines are the reserved ultimate-creditor block.
 
 ---
 
@@ -682,7 +682,7 @@ Billing info  optional //S1/… (Swico syntax)
 - [ ] Amount format valid; currency CHF or EUR
 - [ ] Rendered payment part follows the layout spec (Swiss cross, fonts, A6) before printing
 
-*Last updated: 2026-07-04 — verify the current SIX Implementation Guidelines QR-bill version (data record version, Swico billing-info syntax) at six-group.com before generating at scale.*
+*Last updated: 2026-09-28 — verify the current SIX Implementation Guidelines QR-bill version (data record version, Swico billing-info syntax) at six-group.com before generating at scale.*
 
 > **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
 
@@ -739,7 +739,7 @@ Convert a payroll register into the Swiss swissdec ELM salary declaration and pe
 |---|---|---|
 | Employee AHV-Nr | `EmployeeSV-AS-Number` | 756.xxxx.xxxx.xx |
 | Gross salary | Lohnausweis box 1 | Bruttolohn |
-| AHV/IV/EO + ALV deductions | Lohnausweis box 9 | AHV/IV/EO/ALV-Beiträge |
+| AHV/IV/EO + ALV + NBUV deductions | Lohnausweis box 9 | AHV/IV/EO/ALV/NBUV-Beiträge |
 | BVG (occupational pension) | Lohnausweis box 10 | Berufliche Vorsorge |
 | Benefits in kind / car | boxes 2–7 | Gehaltsnebenleistungen |
 | Net salary | box 11 | Nettolohn |
@@ -778,7 +778,7 @@ Convert a payroll register into the Swiss swissdec ELM salary declaration and pe
 - **AHV/IV/EO deduction** = AHV gross × employee rate (verify current %); no upper ceiling.
 - **ALV deduction** = min(AHV gross, ALV ceiling) × ALV employee rate; apply the solidarity rate above the ceiling if in force.
 - **Quellensteuer** = source-tax base × the cantonal tariff rate for the employee's code; settled monthly with the canton.
-- **Net salary** = gross − AHV/IV/EO/ALV − BVG − Quellensteuer + reimbursed expenses (expenses are not salary).
+- **Net salary** (Lohnausweis box 11, Nettolohn) = gross (box 8) − AHV/IV/EO/ALV/NBUV (box 9) − BVG (box 10); Quellensteuer (box 12) and reimbursed expenses (box 13) are shown separately and do not enter box 11 (expenses are not salary).
 - **Reconciliation**: the sum of per-employee bases must equal each institution's declared total (AHV, ALV, BVG, accident); never copy a printed total.
 
 ---
@@ -822,7 +822,7 @@ Convert a payroll register into the Swiss swissdec ELM salary declaration and pe
 }
 ```
 
-Normalisations shown: social-security deductions recomputed on the AHV/ALV bases; ALV base capped at the ceiling; Quellensteuer applied via the cantonal tariff; net = gross − contributions − source tax. Rates shown are illustrative — confirm the current year.
+Normalisations shown: social-security deductions recomputed on the AHV/ALV bases; ALV base capped at the ceiling; Quellensteuer applied via the cantonal tariff; net (box 11) = 8,000.00 − 512.00 − 400.00 = 7,088.00, with source tax shown separately in box 12. Rates shown are illustrative — confirm the current year.
 
 ---
 
@@ -833,13 +833,13 @@ Normalisations shown: social-security deductions recomputed on the AHV/ALV bases
 - [ ] Current-year social-security rates used (employer/employee split correct)
 - [ ] BVG taken from the fund certificate; UVG/accident handled
 - [ ] Quellensteuer applied only to in-scope employees with the correct cantonal tariff code
-- [ ] Lohnausweis boxes 1–15 populated; net = gross − contributions − source tax + reimbursed expenses
+- [ ] Lohnausweis boxes 1–15 populated; net (box 11) = gross (box 8) − contributions (box 9) − BVG (box 10); Quellensteuer (box 12) and expenses (box 13) shown separately, not in box 11
 - [ ] Per-employee bases reconcile to the AHV / ALV / BVG / accident institution totals in the ELM declaration
 - [ ] Declaration transmitted via a swissdec-certified system (ELM); Lohnausweis issued for the tax year
 
 ---
 
-*Last updated: 2026-06-24 — verify the current swissdec Lohnstandard-CH (ELM) guidelines, AHV/IV/EO and ALV rates and ceilings, Quellensteuer tariffs and the Lohnausweis Form 11 layout against the active swissdec / ESTV specification before use.*
+*Last updated: 2026-09-27 — verify the current swissdec Lohnstandard-CH (ELM) guidelines, AHV/IV/EO and ALV rates and ceilings, Quellensteuer tariffs and the Lohnausweis Form 11 layout against the active swissdec / ESTV specification before use.*
 
 > **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
 
