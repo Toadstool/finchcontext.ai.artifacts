@@ -71,7 +71,7 @@ La cabecera lleva CUIT del empleador, período (AAAAMM) y los totales que SICOSS
 ```
 # SICOSS / F.931 — período 202606 (campos separados solo para lectura)
 # Cabecera
-CUIT empleador : 30712345678
+CUIT empleador : 30712345671
 periodo        : 202606
 cantidad legajos: 1
 
@@ -108,4 +108,4 @@ SICOSS recalcula aportes y contribuciones a partir de la base, aplica la detracc
 
 ---
 
-*Last updated: 2026-06-04 — confirm the active schema version, field codes, and ARCA/AFIP requirements against the current specifications before use.*
+*Last updated: 2026-09-27 — confirm the active schema version, field codes, and ARCA/AFIP requirements against the current specifications before use.*

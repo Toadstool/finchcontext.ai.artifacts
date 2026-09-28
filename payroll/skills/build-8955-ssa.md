@@ -23,7 +23,7 @@
 
 1. **Read the source.** Accept the census extract (CSV/JSON): SSN, name, separation date, vesting %, benefit form, vested accrued benefit (DB: annuity amount; DC: account balance), distribution date/amount if any, and the prior 8955-SSA entries. Ask for the plan number (3-digit PN) and sponsor EIN if missing.
 2. **Select code A entries** — separated in the reporting window, vested benefit not fully distributed by the filing cut-off.
-3. **Select code D entries** — previously reported participants who since took a full distribution (or died with benefits settled).
+3. **Select code D entries** — previously reported participants who since took a full distribution (or were transferred out / died with benefits settled).
 4. **Select code B / C entries** — previously reported with corrected benefit data (B) or moved to another plan (C — include the new plan's EIN/PN).
 5. **Encode the benefit** — annuity type and payment frequency codes (DB) or the defined-contribution total-account code with the balance (DC).
 6. **Recompute** the participant counts per code and the Part III line count.
@@ -154,4 +154,4 @@ Form 8955-SSA
 - [ ] Deadline (7th month after PYE; 5558 extension) stated; e-filed via an approved transmitter
 - [ ] Counts reconcile to the Form 5500 census
 
-*Last updated: 2026-09-27 — verify the current 8955-SSA instructions, the e-file channel (FIRE retirement/IRIS migration status) and code pairings before filing.*
+*Last updated: 2026-07-04 — verify the current 8955-SSA instructions, the e-file channel (FIRE retirement/IRIS migration status) and code pairings before filing.*

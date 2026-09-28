@@ -204,16 +204,25 @@ Fatura FT SerieA/00045, ATCUD AAJ4F3D9-45, data 2026-05-12
       <Invoice>
         <InvoiceNo>FT SerieA/00045</InvoiceNo>
         <ATCUD>AAJ4F3D9-45</ATCUD>
+        <DocumentStatus>
+          <InvoiceStatus>N</InvoiceStatus>
+          <InvoiceStatusDate>2026-05-12T10:14:00</InvoiceStatusDate>
+          <SourceID>admin</SourceID>
+          <SourceBilling>P</SourceBilling>
+        </DocumentStatus>
         <Hash>a1B2c3...==</Hash>
+        <HashControl>1</HashControl>
+        <Period>5</Period>
+        <InvoiceDate>2026-05-12</InvoiceDate>
         <InvoiceType>FT</InvoiceType>
         <SpecialRegimes>
           <SelfBillingIndicator>0</SelfBillingIndicator>
           <CashVATSchemeIndicator>0</CashVATSchemeIndicator>
           <ThirdPartiesBillingIndicator>0</ThirdPartiesBillingIndicator>
         </SpecialRegimes>
-        <InvoiceDate>2026-05-12</InvoiceDate>
+        <SourceID>admin</SourceID>
         <SystemEntryDate>2026-05-12T10:14:00</SystemEntryDate>
-        <CustomerID>C-502987654</CustomerID>
+        <CustomerID>C-502987650</CustomerID>
         <Line>
           <LineNumber>1</LineNumber>
           <ProductCode>P001</ProductCode>
@@ -240,7 +249,7 @@ Fatura FT SerieA/00045, ATCUD AAJ4F3D9-45, data 2026-05-12
 </AuditFile>
 ```
 
-Normalisations shown: NIF kept 9 digits (`501234567`); amounts `1.000,00` → `1000.00`; IVA mapped `23%` → `TaxCode NOR`; line tax `1000.00 × 23% = 230.00`; document `GrossTotal = 1000.00 + 230.00 = 1230.00`; control totals `NumberOfEntries 1`, `TotalCredit 1000.00`; `ATCUD` and `Hash` carried verbatim from the certified software. Validated against AT's XSD and submitted via the AT portal.
+Normalisations shown: NIF kept 9 digits (`501234560`); amounts `1.000,00` → `1000.00`; IVA mapped `23%` → `TaxCode NOR`; line tax `1000.00 × 23% = 230.00`; document `GrossTotal = 1000.00 + 230.00 = 1230.00`; control totals `NumberOfEntries 1`, `TotalCredit 1000.00`; `ATCUD` and `Hash` carried verbatim from the certified software. Validated against AT's XSD and submitted via the AT portal.
 
 ---
 
@@ -257,4 +266,4 @@ Normalisations shown: NIF kept 9 digits (`501234567`); amounts `1.000,00` → `1
 
 ---
 
-*Last updated: 2026-06-23 — verify the active SAF-T (PT) schema version (v1.04_01), ATCUD/series rules and the AT communication deadline before use.*
+*Last updated: 2026-09-28 — verify the active SAF-T (PT) schema version (v1.04_01), ATCUD/series rules and the AT communication deadline before use.*

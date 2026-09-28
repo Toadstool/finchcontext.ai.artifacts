@@ -83,7 +83,7 @@ R-4020 (`evtRetPJ`) carries `ideEstab`/`ideBenef` with `infoRetPagtoPJ` for IR/C
         <tpInscEstab>1</tpInscEstab>
         <nrInscEstab>12345678000195</nrInscEstab>
         <ideePrestServ>
-          <cnpjPrestador>98765432000110</cnpjPrestador>
+          <cnpjPrestador>98765432000198</cnpjPrestador>
           <vlrTotalBruto>10000.00</vlrTotalBruto>
           <vlrTotalBaseRet>10000.00</vlrTotalBaseRet>
           <vlrTotalRetPrinc>1100.00</vlrTotalRetPrinc>
@@ -122,4 +122,4 @@ The signed event is transmitted to the EFD-Reinf web service, returning the **re
 
 ---
 
-*Last updated: 2026-06-04 — confirm the active layout version, field codes, and SEFAZ/Receita Federal requirements against the current specifications before use.*
+*Last updated: 2026-09-27 — confirm the active layout version, field codes, and SEFAZ/Receita Federal requirements against the current specifications before use.*
