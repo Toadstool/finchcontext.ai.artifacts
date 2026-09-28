@@ -326,4 +326,4 @@ Normalisations shown: `TaxAccountingBasis` `F` (billing-only SAF-T, so `GeneralL
 
 ---
 
-*Last updated: 2026-09-28 — verify the active SAF-T (PT) schema version (currently 1.04_01), the AT TaxCode/TaxExemptionCode lists, the ATCUD/series rules, and the monthly billing-SAF-T submission deadline against the current AT specification before use.*
+*Last updated: 2026-09-27 — verify the active SAF-T (PT) schema version (currently 1.04_01), the AT TaxCode/TaxExemptionCode lists, the ATCUD/series rules, and the monthly billing-SAF-T submission deadline against the current AT specification before use.*
