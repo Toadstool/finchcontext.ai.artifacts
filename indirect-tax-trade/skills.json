@@ -188,7 +188,7 @@
     {
       "uuid": "6a2d4e8c-1b39-4f7a-9d05-3e8c7b2a1f64",
       "name": "Vytvoření přiznání k DPH (DPHDP3) ve formátu XML",
-      "description": "Převeďte evidenci DPH na české přiznání k DPH (DPHDP3) ve formátu XML pro EPO / MOJE daně — řádky pro tuzemská plnění v základní a snížené sazbě, pořízení z EU a reverse charge, nárok na odpočet (plný/poměrný/krácený koeficientem), výpočet daňové povinnosti (ř.64) nebo nadměrného odpočtu (ř.65), zosúladenie s kontrolním a souhrnným hlášením, s příkladem (schéma dphdp3_epo2.xsd)",
+      "description": "Převeďte evidenci DPH na české přiznání k DPH (DPHDP3) ve formátu XML pro EPO / MOJE daně — řádky pro tuzemská plnění v základní a snížené sazbě, pořízení z EU a reverse charge, nárok na odpočet (plný/poměrný/krácený koeficientem), výpočet daňové povinnosti (ř.64) nebo nadměrného odpočtu (ř.65), sladění s kontrolním a souhrnným hlášením, s příkladem (schéma dphdp3_epo2.xsd)",
       "tags": [
         "dph",
         "dphdp3",
@@ -208,7 +208,7 @@
     {
       "uuid": "f62684c6-138f-4f11-90b7-19db07655a60",
       "name": "Vytvoření kontrolního hlášení (DPHKH1) ve formátu XML",
-      "description": "Převeďte transakční evidenci DPH na české kontrolní hlášení (DPHKH1) ve formátu XML pro EPO / MOJE daně — oddíly A.1–A.5 a B.1–B.3 podle prahu 10 000 Kč, identifikace odběratele/dodavatele (DIČ), evidenční číslo daňového dokladu, DUZP, základ a daň podle sazby, kontrolní součty oddílu C a zosúladenie s přiznáním DPHDP3, s příkladem (schéma dphkh1_epo2.xsd)",
+      "description": "Převeďte transakční evidenci DPH na české kontrolní hlášení (DPHKH1) ve formátu XML pro EPO / MOJE daně — oddíly A.1–A.5 a B.1–B.3 podle prahu 10 000 Kč, identifikace odběratele/dodavatele (DIČ), evidenční číslo daňového dokladu, DUZP, základ a daň podle sazby, kontrolní součty oddílu C a sladění s přiznáním DPHDP3, s příkladem (schéma dphkh1_epo2.xsd)",
       "tags": [
         "dph",
         "dphkh1",
@@ -1347,7 +1347,7 @@
     {
       "uuid": "02fa7c68-1526-4ebf-b94f-cdf75745da55",
       "name": "File the Periodic VAT Return via Intervat",
-      "description": "Convert a VAT ledger into the Belgian periodic VAT-return XML for Intervat (FOD Financien / SPF Finances) — declarant, monthly/quarterly period, and each total mapped to its official grid (00-03, 44-49, 54-59, 81-91) with the payable grid 71 / refundable grid 72 balance",
+      "description": "Convert a VAT ledger into the Belgian periodic VAT-return XML for Intervat (FOD Financien / SPF Finances) — declarant, monthly/quarterly period, and each total mapped to its official grid (00-03, 44-49, 54-59, 81-88) with the payable grid 71 / refundable grid 72 balance",
       "tags": [
         "vat",
         "intervat",

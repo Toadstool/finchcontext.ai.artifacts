@@ -86,7 +86,7 @@ Convert quarterly payroll into the ONSS/RSZ DmfA XML — worker lines with remun
 ### Input — quarter export (2026/Q2, one white-collar worker)
 
 ```
-Employer: Voorbeeld BV, ONSS 0123456-78, KBO 0412.345.678
+Employer: Voorbeeld BV, ONSS 0123456-78, KBO 0412.345.614
 Worker: NISS 85051512345, DE SMET, ANNA — bediende (white collar),
 employer category 010, worker code 495, JC 200, full-time.
 Q2 gross salary: 3 × 3,400.00 = 10,200.00 (code 1)
@@ -98,7 +98,7 @@ Base employer contribution ~25% → 2,550.00; structural reduction 400.00.
 
 ```json
 {
-  "employer": {"onss": "012345678", "kbo": "0412345678", "quarter": "2026/2"},
+  "employer": {"onss": "012345678", "kbo": "0412345614", "quarter": "2026/2"},
   "workers": [{
     "niss": "85051512345", "lastName": "DE SMET", "firstName": "ANNA",
     "line": {"employerCategory": "010", "workerCode": "495"},
@@ -122,7 +122,7 @@ Base employer contribution ~25% → 2,550.00; structural reduction 400.00.
   <Form>
     <EmployerDeclaration>
       <NOSSRegistrationNbr>012345678</NOSSRegistrationNbr>
-      <CompanyID>0412345678</CompanyID>
+      <CompanyID>0412345614</CompanyID>
       <Quarter>20262</Quarter>
       <NaturalPerson>
         <INSS>85051512345</INSS>
@@ -205,7 +205,7 @@ DmfA declaration
 
 ---
 
-*Last updated: 2026-07-04 — verify the quarterly DmfA schema, glossary codes, rates, and reduction rules against the current NSSO/ONSS publications.*
+*Last updated: 2026-09-27 — verify the quarterly DmfA schema, glossary codes, rates, and reduction rules against the current NSSO/ONSS publications.*
 
 > **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
 
@@ -277,10 +277,10 @@ Zone numbers are year-versioned — pin them to the current BOW documentation.
 ### Input — year-end extracts (income year 2025)
 
 ```
-Declarer: Voorbeeld BV, KBO 0412.345.678, Brussel
+Declarer: Voorbeeld BV, KBO 0412.345.614, Brussel
 281.10 — DE SMET ANNA, NISS 85051512345, Gentsesteenweg 12, 1080 Brussel
   Taxable salary 40,800.00 · précompte 12,240.00 · company car BIK 2,400.00
-281.50 — CONSULT & PARTNERS BV, KBO 0498.765.432, Leuven
+281.50 — CONSULT & PARTNERS BV, KBO 0498.765.486, Leuven
   Fees (honoraires) paid 2025: 15,000.00 · costs reimbursed: 500.00
 ```
 
@@ -288,7 +288,7 @@ Declarer: Voorbeeld BV, KBO 0412.345.678, Brussel
 
 ```json
 {
-  "declarer": {"kbo": "0412345678", "name": "VOORBEELD BV", "incomeYear": 2025},
+  "declarer": {"kbo": "0412345614", "name": "VOORBEELD BV", "incomeYear": 2025},
   "fiches28110": [{
     "niss": "85051512345", "name": "DE SMET ANNA",
     "address": "GENTSESTEENWEG 12, 1080 BRUSSEL", "country": "BE",
@@ -296,7 +296,7 @@ Declarer: Voorbeeld BV, KBO 0412.345.678, Brussel
     "precompteCents": 1224000
   }],
   "fiches28150": [{
-    "kbo": "0498765432", "name": "CONSULT & PARTNERS BV",
+    "kbo": "0498765486", "name": "CONSULT & PARTNERS BV",
     "commissionsCents": 0, "feesCents": 1500000,
     "benefitsCents": 0, "costsCents": 50000, "totalCents": 1550000
   }],
@@ -314,9 +314,9 @@ Declarer: Voorbeeld BV, KBO 0412.345.678, Brussel
 <Verzendingen xmlns="http://www.belcotaxonweb.be/schema">
   <Verzending>
     <Inkomstenjaar>2025</Inkomstenjaar>
-    <Afzender><KboNr>0412345678</KboNr><Naam>VOORBEELD BV</Naam></Afzender>
+    <Afzender><KboNr>0412345614</KboNr><Naam>VOORBEELD BV</Naam></Afzender>
     <Aangifte>
-      <Aangever><KboNr>0412345678</KboNr><Naam>VOORBEELD BV</Naam></Aangever>
+      <Aangever><KboNr>0412345614</KboNr><Naam>VOORBEELD BV</Naam></Aangever>
       <Fiche28110>
         <VolgNr>1</VolgNr>
         <NISS>85051512345</NISS>
@@ -328,7 +328,7 @@ Declarer: Voorbeeld BV, KBO 0412.345.678, Brussel
       </Fiche28110>
       <Fiche28150>
         <VolgNr>2</VolgNr>
-        <KboNr>0498765432</KboNr>
+        <KboNr>0498765486</KboNr>
         <Naam>CONSULT AND PARTNERS BV</Naam>
         <ErelonenCent>1500000</ErelonenCent>
         <KostenCent>50000</KostenCent>
@@ -388,7 +388,7 @@ Verzendingen (shipment)
 
 ---
 
-*Last updated: 2026-07-04 — verify the BOW schema, zone numbering, thresholds, and deadlines against the current FPS Finance Belcotax documentation.*
+*Last updated: 2026-09-27 — verify the BOW schema, zone numbering, thresholds, and deadlines against the current FPS Finance Belcotax documentation.*
 
 > **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
 
@@ -461,7 +461,7 @@ Convert a trial balance into the NBB Central Balance Sheet Office annual account
 ### Input — trial balance extract (year ended 31-12-2025)
 
 ```
-Voorbeeld BV, KBO 0412.345.678, model VKT (abbreviated), AGM 2026-05-19
+Voorbeeld BV, KBO 0412.345.614, model VKT (abbreviated), AGM 2026-05-19
 MAR 22 buildings ................. 250,000.00 D
 MAR 40 trade receivables ......... 118,000.00 D
 MAR 55 banks .....................  64,500.00 D
@@ -479,7 +479,7 @@ Result of the year (9904): 66,800.00 profit → appropriation: carried forward
 
 ```json
 {
-  "entity": {"kbo": "0412345678", "name": "Voorbeeld BV", "model": "VKT",
+  "entity": {"kbo": "0412345614", "name": "Voorbeeld BV", "model": "VKT",
              "yearEnd": "2025-12-31", "agmDate": "2026-05-19"},
   "balanceSheet": {
     "20_28_fixedAssets": 250000.00,
@@ -509,7 +509,7 @@ Result of the year (9904): 66,800.00 profit → appropriation: carried forward
 <?xml version="1.0" encoding="UTF-8"?>
 <xbrl xmlns="http://www.xbrl.org/2003/instance"
       xmlns:pfs="http://www.nbb.be/be/fr/pfs/ci/vkt">
-  <context id="CY"><entity><identifier scheme="http://www.kbo.be">0412345678</identifier></entity>
+  <context id="CY"><entity><identifier scheme="http://www.kbo.be">0412345614</identifier></entity>
     <period><startDate>2025-01-01</startDate><endDate>2025-12-31</endDate></period></context>
   <unit id="EUR"><measure>iso4217:EUR</measure></unit>
   <pfs:FixedAssets contextRef="CY" unitRef="EUR" decimals="2">250000.00</pfs:FixedAssets>
@@ -568,7 +568,7 @@ CBSO annual accounts (per model MIC/VKT/VOL)
 
 ---
 
-*Last updated: 2026-07-04 — verify the current CBSO taxonomy release, model size criteria, and filing tariffs against NBB Balance Sheet Office publications.*
+*Last updated: 2026-09-28 — verify the current CBSO taxonomy release, model size criteria, and filing tariffs against NBB Balance Sheet Office publications.*
 
 > **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
 

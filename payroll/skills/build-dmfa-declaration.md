@@ -51,7 +51,7 @@
 ### Input — quarter export (2026/Q2, one white-collar worker)
 
 ```
-Employer: Voorbeeld BV, ONSS 0123456-78, KBO 0412.345.678
+Employer: Voorbeeld BV, ONSS 0123456-78, KBO 0412.345.614
 Worker: NISS 85051512345, DE SMET, ANNA — bediende (white collar),
 employer category 010, worker code 495, JC 200, full-time.
 Q2 gross salary: 3 × 3,400.00 = 10,200.00 (code 1)
@@ -63,7 +63,7 @@ Base employer contribution ~25% → 2,550.00; structural reduction 400.00.
 
 ```json
 {
-  "employer": {"onss": "012345678", "kbo": "0412345678", "quarter": "2026/2"},
+  "employer": {"onss": "012345678", "kbo": "0412345614", "quarter": "2026/2"},
   "workers": [{
     "niss": "85051512345", "lastName": "DE SMET", "firstName": "ANNA",
     "line": {"employerCategory": "010", "workerCode": "495"},
@@ -87,7 +87,7 @@ Base employer contribution ~25% → 2,550.00; structural reduction 400.00.
   <Form>
     <EmployerDeclaration>
       <NOSSRegistrationNbr>012345678</NOSSRegistrationNbr>
-      <CompanyID>0412345678</CompanyID>
+      <CompanyID>0412345614</CompanyID>
       <Quarter>20262</Quarter>
       <NaturalPerson>
         <INSS>85051512345</INSS>
@@ -170,4 +170,4 @@ DmfA declaration
 
 ---
 
-*Last updated: 2026-07-04 — verify the quarterly DmfA schema, glossary codes, rates, and reduction rules against the current NSSO/ONSS publications.*
+*Last updated: 2026-09-27 — verify the quarterly DmfA schema, glossary codes, rates, and reduction rules against the current NSSO/ONSS publications.*

@@ -64,7 +64,7 @@
 ## Worked example (one employee, representative Shanghai-style rates)
 
 ```
-单位: 上海示例科技有限公司  统一社会信用代码: 91310115MA1K3XYZ7A  参保城市: 上海  所属期: 2026-05
+单位: 上海示例科技有限公司  统一社会信用代码: 91310115MA1K3XYT7N  参保城市: 上海  所属期: 2026-05
 员工: 张伟  证件号码: 3101******1234  社保个人编号: 0000123456  状态: 正常
 
 社保缴费基数: 30000.00   (within local 下限–上限; assume below 上限)
@@ -98,4 +98,4 @@
 
 ---
 
-*Last updated: 2026-06-04 — confirm the active schema version, field codes, and portal/API requirements against the current State Taxation Administration (STA) specifications before use.*
+*Last updated: 2026-09-28 — confirm the active schema version, field codes, and portal/API requirements against the current State Taxation Administration (STA) specifications before use.*

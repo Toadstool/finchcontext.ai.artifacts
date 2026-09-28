@@ -471,7 +471,7 @@ La cabecera lleva CUIT del empleador, período (AAAAMM) y los totales que SICOSS
 ```
 # SICOSS / F.931 — período 202606 (campos separados solo para lectura)
 # Cabecera
-CUIT empleador : 30712345678
+CUIT empleador : 30712345671
 periodo        : 202606
 cantidad legajos: 1
 
@@ -508,7 +508,7 @@ SICOSS recalcula aportes y contribuciones a partir de la base, aplica la detracc
 
 ---
 
-*Last updated: 2026-06-04 — confirm the active schema version, field codes, and ARCA/AFIP requirements against the current specifications before use.*
+*Last updated: 2026-09-27 — confirm the active schema version, field codes, and ARCA/AFIP requirements against the current specifications before use.*
 
 > **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
 
@@ -599,7 +599,7 @@ Los importes van **sin separadores de miles**, con los decimales que define el d
 ```
 # Libro de Sueldos Digital — período 202606 (campos separados solo para lectura)
 # Registro 1 — Cabecera
-01 | 30712345678 | 202606
+01 | 30712345671 | 202606
 
 # Registro 2 — Legajo
 02 | 20281234567 | PEREZ, JUAN | 20150301 | 008 (tiempo indeterminado) | 01 | 99 | 0
@@ -632,7 +632,7 @@ Remunerativo 880.000,00 → aportes del trabajador 96.800 + 26.400 + 26.400 = 14
 
 ---
 
-*Last updated: 2026-06-04 — confirm the active schema version, field codes, and ARCA/AFIP requirements against the current specifications before use.*
+*Last updated: 2026-09-27 — confirm the active schema version, field codes, and ARCA/AFIP requirements against the current specifications before use.*
 
 > **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
 

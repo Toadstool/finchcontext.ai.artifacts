@@ -665,7 +665,7 @@ Normalisations shown: VAT numbers `BE 0888.222.367` / `BE 0455.111.231` / `BE 06
 **Region:** belgium  
 **Skill ID:** `02fa7c68-1526-4ebf-b94f-cdf75745da55`
 
-Convert a VAT ledger into the Belgian periodic VAT-return XML for Intervat (FOD Financien / SPF Finances) — declarant, monthly/quarterly period, and each total mapped to its official grid (00-03, 44-49, 54-59, 81-91) with the payable grid 71 / refundable grid 72 balance
+Convert a VAT ledger into the Belgian periodic VAT-return XML for Intervat (FOD Financien / SPF Finances) — declarant, monthly/quarterly period, and each total mapped to its official grid (00-03, 44-49, 54-59, 81-88) with the payable grid 71 / refundable grid 72 balance
 
 **Full skill instructions — File the Periodic VAT Return via Intervat:**
 
