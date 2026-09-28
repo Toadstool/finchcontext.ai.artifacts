@@ -205,7 +205,7 @@ fe:Facturae
 
 ## Worked example (end-to-end)
 
-A Spanish consultancy (NIF **B12345678**) invoices the **Ayuntamiento de Ejemplo** (NIF **P1234567A**) for two service lines, single invoice (Modality `I`), 21 % IVA, EUR, B2G with DIR3 routing codes.
+A Spanish consultancy (NIF **B12345674**) invoices the **Ayuntamiento de Ejemplo** (NIF **P1234567D**) for two service lines, single invoice (Modality `I`), 21 % IVA, EUR, B2G with DIR3 routing codes.
 
 Intermediate figures:
 
@@ -244,7 +244,7 @@ Intermediate figures:
       <TaxIdentification>
         <PersonTypeCode>J</PersonTypeCode>
         <ResidenceTypeCode>R</ResidenceTypeCode>
-        <TaxIdentificationNumber>B12345678</TaxIdentificationNumber>
+        <TaxIdentificationNumber>B12345674</TaxIdentificationNumber>
       </TaxIdentification>
       <LegalEntity>
         <CorporateName>Consultor&#237;a Ejemplo S.L.</CorporateName>
@@ -261,7 +261,7 @@ Intermediate figures:
       <TaxIdentification>
         <PersonTypeCode>J</PersonTypeCode>
         <ResidenceTypeCode>R</ResidenceTypeCode>
-        <TaxIdentificationNumber>P1234567A</TaxIdentificationNumber>
+        <TaxIdentificationNumber>P1234567D</TaxIdentificationNumber>
       </TaxIdentification>
       <AdministrativeCentres>
         <AdministrativeCentre>
@@ -403,4 +403,4 @@ Normalisation transformations shown: `21%` → `TaxRate` `21.00`; `12/06/2026` �
 
 ---
 
-*Last updated: 2026-06-12 — verify the active Facturae schema version, FACe/DIR3 codes, and signature policy against the current specification before use.*
+*Last updated: 2026-09-27 — verify the active Facturae schema version, FACe/DIR3 codes, and signature policy against the current specification before use.*

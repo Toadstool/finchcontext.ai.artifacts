@@ -95,7 +95,7 @@ Invoice (version="6.0.1")
 | `Party > PartyIdentification > ID` | IČO (company registration number) |
 | `Party > PartyName > Name` | legal name |
 | `Party > PostalAddress` | `StreetName`, `BuildingNumber`, `CityName`, `PostalZone`, `Country > IdentificationCode` (`CZ`) |
-| `Party > PartyTaxScheme > CompanyID` | DIČ (VAT number, e.g. `CZ12345678`) |
+| `Party > PartyTaxScheme > CompanyID` | DIČ (VAT number, e.g. `CZ12345679`) |
 
 ### InvoiceLine
 
@@ -154,26 +154,26 @@ Invoice (version="6.0.1")
   <LocalCurrencyCode>CZK</LocalCurrencyCode>
   <AccountingSupplierParty>
     <Party>
-      <PartyIdentification><ID>12345678</ID></PartyIdentification>
+      <PartyIdentification><ID>12345679</ID></PartyIdentification>
       <PartyName><Name>Acme s.r.o.</Name></PartyName>
       <PostalAddress>
         <StreetName>Programátorská</StreetName><BuildingNumber>42</BuildingNumber>
         <CityName>Praha</CityName><PostalZone>11000</PostalZone>
         <Country><IdentificationCode>CZ</IdentificationCode></Country>
       </PostalAddress>
-      <PartyTaxScheme><CompanyID>CZ12345678</CompanyID></PartyTaxScheme>
+      <PartyTaxScheme><CompanyID>CZ12345679</CompanyID></PartyTaxScheme>
     </Party>
   </AccountingSupplierParty>
   <AccountingCustomerParty>
     <Party>
-      <PartyIdentification><ID>87654321</ID></PartyIdentification>
+      <PartyIdentification><ID>87654326</ID></PartyIdentification>
       <PartyName><Name>Klient a.s.</Name></PartyName>
       <PostalAddress>
         <StreetName>Obchodní</StreetName><BuildingNumber>7</BuildingNumber>
         <CityName>Brno</CityName><PostalZone>60200</PostalZone>
         <Country><IdentificationCode>CZ</IdentificationCode></Country>
       </PostalAddress>
-      <PartyTaxScheme><CompanyID>CZ87654321</CompanyID></PartyTaxScheme>
+      <PartyTaxScheme><CompanyID>CZ87654326</CompanyID></PartyTaxScheme>
     </Party>
   </AccountingCustomerParty>
   <InvoiceLines>
@@ -226,7 +226,7 @@ Invoice (version="6.0.1")
 
 ---
 
-*Last updated: 2026-05-26 — verify element names, the ISDOC version, and tax-category codes against the official ISDOC 6.0.1 schema and documentation before use.*
+*Last updated: 2026-09-27 — verify element names, the ISDOC version, and tax-category codes against the official ISDOC 6.0.1 schema and documentation before use.*
 
 > **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
 

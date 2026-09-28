@@ -79,7 +79,7 @@ qualifying life event (QLE) as defined under applicable regulations."
 {
   "context": { "reader": "all employees, no insurance background", "purpose": "enrol by deadline",
                "target": "avg sentence ≤ 20 words" },
-  "metrics": { "baseline": { "passage": "¶4", "words": 55, "sentences": 1, "avgSentence": 55,
+  "metrics": { "baseline": { "passage": "¶4", "words": 52, "sentences": 1, "avgSentence": 52,
                "passives": 0, "undefinedTerms": ["effectuate enrolment", "HRIS", "forfeiture", "QLE"] } },
   "jargon": [
     { "term": "HRIS self-service portal", "refs": ["¶4"], "action": "replace", "replacement": "the HR website" },
@@ -95,7 +95,7 @@ qualifying life event (QLE) as defined under applicable regulations."
 ```markdown
 # Plain-Language Rewrite Plan — Benefits Enrolment Notice
 **Reader:** all employees, no insurance background · **Purpose:** enrol by deadline
-**Baseline ¶4:** 1 sentence, 55 words (target avg ≤ 20) · 4 undefined terms
+**Baseline ¶4:** 1 sentence, 52 words (target avg ≤ 20) · 4 undefined terms
 
 ## Jargon register
 | Term | Action | Plain version |
@@ -105,7 +105,7 @@ qualifying life event (QLE) as defined under applicable regulations."
 | GroupFlex Select | keep (protected) | — |
 
 ## Findings
-**F1 · sentence-length + jargon · ¶4.** One 55-word sentence hides the deadline
+**F1 · sentence-length + jargon · ¶4.** One 52-word sentence hides the deadline
 and the consequence. Rewrite:
 
 > Enrol in GroupFlex Select on the HR website by **November 15, 2026**.
@@ -113,12 +113,12 @@ and the consequence. Rewrite:
 > open-enrolment period. The only exception is a qualifying life event —
 > a big change like marriage, a new child, or losing other coverage.
 
-Metrics: 55 → 47 words, 1 → 3 sentences, avg 55 → 15.7 words/sentence ✓
+Metrics: 52 → 47 words, 1 → 3 sentences, avg 52 → 15.7 words/sentence ✓
 Meaning check: deadline 2026-11-15 ✓ · consequence (no coverage until next
 open enrolment) ✓ · QLE exception ✓ · plan name verbatim ✓
 ```
 
-Normalisations shown: metrics **counted** (55 words / 1 sentence → avg 55; rewrite 47/3 → 15.7); protected term untouched; the QLE term of art kept and glossed rather than replaced; every operative element ticked through the meaning check.
+Normalisations shown: metrics **counted** (52 words / 1 sentence → avg 52; rewrite 47/3 → 15.7); protected term untouched; the QLE term of art kept and glossed rather than replaced; every operative element ticked through the meaning check.
 
 ---
 
@@ -178,4 +178,4 @@ plain-rewrite v1
 - [ ] Meaning check per rewrite: all amounts, dates, conditions, exceptions preserved; protected text untouched
 - [ ] Rewrites open with the reader's required action and deadline where one exists
 
-*Last updated: 2026-07-05 — verify the applicable plain-language standard (e.g. US Plain Writing Act guidance, EU Clear Writing) with the document owner.*
+*Last updated: 2026-09-27 — verify the applicable plain-language standard (e.g. US Plain Writing Act guidance, EU Clear Writing) with the document owner.*

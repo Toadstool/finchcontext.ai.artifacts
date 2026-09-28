@@ -187,7 +187,7 @@ GovTalkMessage
 
 ```
 EmpRefs: 123/AB456, PeriodEnd 2025-05-05
-RecoverableAmountsYTD: SMP recovered 1,500.00 + NIC compensation 45.00
+RecoverableAmountsYTD: SMP recovered 1,500.00 + NIC compensation 127.50 (Small Employers' Relief: 8.5%)
 CISDeductionsSuffered YTD: 3,200.00
 ApprenticeshipLevy: not due (under £3m pay bill) 
 EmploymentAllowance: claimed
