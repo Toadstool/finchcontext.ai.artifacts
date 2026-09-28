@@ -7,7 +7,7 @@
 **Does:** Takes the year's accounting result (recovered from the ECD), the e-Lalur/e-Lacs adjustment schedule, and payment data, and produces the **ECF** pipe-delimited text file — the annual IRPJ/CSLL computation (blocks 0, C/E, L, M, N, Y, 9) — for validation and transmission through the SPED PVA.
 **Schema version:** ECF record layout (leiaute republished yearly; version declared in record 0000)
 
-> The ECF replaced the DIPJ: it is the corporate income tax return of every Brazilian legal entity. Its backbone is a chain the PVA enforces — **ECD accounting result → e-Lalur additions/exclusions (M300) → lucro real (N) → IRPJ/CSLL due → estimates already paid** — so every downstream figure is recomputed from the one above, never keyed independently. Build and file the **ECD first** (see `accounting/build-sped-ecd.md`); the ECF recovers it. Deadline: **last working day of July** of the following year (confirm the current calendar).
+> The ECF replaced the DIPJ: it is the corporate income tax return of every Brazilian legal entity. Its backbone is a chain the PVA enforces — **ECD accounting result → e-Lalur additions/exclusions (M300) → lucro real (N) → IRPJ/CSLL due → estimates already paid** — so every downstream figure is recomputed from the one above, never keyed independently. Build and file the **ECD first** (see `reporting-audit/skills/build-sped-ecd.md`); the ECF recovers it. Deadline: **last working day of July** of the following year (confirm the current calendar).
 
 ---
 

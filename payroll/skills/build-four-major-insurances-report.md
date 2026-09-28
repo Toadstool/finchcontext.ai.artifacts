@@ -68,7 +68,7 @@ Each insurer assigns its own management number; the same wage may map to slightl
 ## Worked example (acquisition + monthly contribution, outline)
 
 ```
-사업장관리번호 1208800997x   사업자등록번호 120-88-00997
+사업장관리번호 1208800995x   사업자등록번호 120-88-00995
 
 자격취득신고
   성명 홍길동   주민등록번호 900101-1******   취득일 2026-05-01
@@ -100,4 +100,4 @@ Filed through the 4대사회보험 정보연계센터 (4insure) / EDI; each insu
 
 ---
 
-*Last updated: 2026-06-04 — confirm the active schema version, field codes, and NTS/HomeTax requirements against the current National Tax Service specifications before use.*
+*Last updated: 2026-09-27 — confirm the active schema version, field codes, and NTS/HomeTax requirements against the current National Tax Service specifications before use.*

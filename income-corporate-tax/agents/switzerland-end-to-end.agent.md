@@ -2,7 +2,7 @@
 
 Complex, multi-step End-to-End Compliance process for Switzerland: the whole-of-entity compliance calendar — every mandated filing the market requires, run as one coordinated, cross-checked process. Orchestrates 5 skills end to end with intake, cross-filing reconciliation and submission gates.
 
-**Region:** switzerland  
+**Region:** Switzerland  
 **Process:** End-to-End Compliance  
 **Skill steps:** 5  
 **Agent ID:** `ffeeb22a-d3e3-5d20-84aa-d4ef90db917d`
@@ -29,7 +29,6 @@ Collect the source data for the Switzerland End-to-End Compliance cycle (PDFs, C
 
 Convert a Switzerland taxpayer's income and asset profile into a prioritized tax-optimization plan (JSON) — legal levers with their statutory basis, estimated saving, eligibility and deadline.
 
-
 [View skill details →](/ai-artifacts/income-corporate-tax/skills/build-switzerland-tax-optimization-plan.html)
 
 > **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
@@ -43,7 +42,6 @@ Convert a Switzerland taxpayer's income and asset profile into a prioritized tax
 **Skill ID:** `abd7f12f-9077-446a-a1ce-4b1c9b56eeb2`
 
 Convert a VAT ledger into the Swiss MWST-Abrechnung figure set for ESTV SuisseTax — Ziffer 200-900 mapping, effective vs Saldosteuersatz method, post-2024 rates (8.1/2.6/3.8%), Bezugsteuer and input-tax reconciliation
-
 
 [View skill details →](/ai-artifacts/indirect-tax-trade/skills/build-mwst-abrechnung.html)
 
@@ -59,7 +57,6 @@ Convert a VAT ledger into the Swiss MWST-Abrechnung figure set for ESTV SuisseTa
 
 Convert the year's VAT returns and accounts into the Swiss annual reconciliation (Umsatz- und Bezugsteuerabstimmung / Finalisierung) — turnover and input-tax differences and the net correction — for ESTV
 
-
 [View skill details →](/ai-artifacts/indirect-tax-trade/skills/build-vat-annual-reconciliation.html)
 
 > **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
@@ -74,7 +71,6 @@ Convert the year's VAT returns and accounts into the Swiss annual reconciliation
 
 Convert invoice data into the Swiss QR Code data record — QR-IBAN/QRR pairing, a recomputed recursive mod-10 reference check digit and the exact line-order payload
 
-
 [View skill details →](/ai-artifacts/payments-banking/skills/build-swiss-qr-bill.html)
 
 > **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
@@ -88,7 +84,6 @@ Convert invoice data into the Swiss QR Code data record — QR-IBAN/QRR pairing,
 **Skill ID:** `99b57c89-da2e-4e51-8f8e-5c84c5695b03`
 
 Convert a payroll register into the Swiss swissdec ELM salary declaration and per-employee Lohnausweis — AHV/IV/EO and ALV bases, BVG, Quellensteuer by cantonal tariff, and cross-recipient reconciliation
-
 
 [View skill details →](/ai-artifacts/payroll/skills/build-swissdec-elm-lohnmeldung.html)
 

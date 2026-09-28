@@ -7,7 +7,6 @@ Complex, multi-step Information Requests & Disclosure process for United States:
 **Skill steps:** 4  
 **Agent ID:** `0443e086-d0d5-5eb0-9578-66214041f3b4`
 
-
 This is the complete, self-contained agent: every skill step below includes the skill's full instructions inline, so you can paste this whole document into Claude or ChatGPT, add your data, and run the process end to end.
 
 ---
@@ -32,10 +31,10 @@ Collect the source data for the United States Information Requests & Disclosure 
 
 Filing and managing federal FOIA requests — agency identification, request drafting, fee waivers, exemptions, appeals, and litigation under 5 U.S.C. § 552
 
-
 **Full skill instructions — FOIA Request Guide:**
 
 # FOIA Request Guide
+
 ## Skill: Filing and Managing FOIA Requests
 
 ---
@@ -45,6 +44,7 @@ Filing and managing federal FOIA requests — agency identification, request dra
 **Name:** FOIA Request Guide  
 **Region:** United States  
 **Category:** FOIA (Freedom of Information Act)  
+**Does:** Turns a description of the records sought into a complete FOIA request letter addressed to the right agency, then tracks it through the statutory response, appeal and litigation deadlines  
 **Applies to:** Individuals, journalists, researchers, businesses, and attorneys seeking federal agency records
 
 ---
@@ -243,6 +243,16 @@ FOIA covers only federal agencies. For state and local records:
 
 ---
 
+## Resources
+
+- FOIA.gov — central portal, agency contacts, submitted request tracking
+- OGIS (Office of Government Information Services): ogis.archives.gov
+- DOJ FOIA Guide (comprehensive legal reference): justice.gov/oip/doj-guide-freedom-information-act
+- Reporters Committee for Freedom of the Press: rcfp.org/open-government-guide
+- MuckRock (request filing and tracking platform): muckrock.com
+
+---
+
 ## Compliance and Validation Checklist
 
 - [ ] Identified the correct federal agency and FOIA office
@@ -255,16 +265,6 @@ FOIA covers only federal agencies. For state and local records:
 - [ ] Reviewed any production for over-redaction and exemption citations
 - [ ] Filed administrative appeal within deadline if response is adverse
 - [ ] Considered OGIS mediation for stalled or disputed requests
-
----
-
-## Resources
-
-- FOIA.gov — central portal, agency contacts, submitted request tracking
-- OGIS (Office of Government Information Services): ogis.archives.gov
-- DOJ FOIA Guide (comprehensive legal reference): justice.gov/oip/doj-guide-freedom-information-act
-- Reporters Committee for Freedom of the Press: rcfp.org/open-government-guide
-- MuckRock (request filing and tracking platform): muckrock.com
 
 ---
 
@@ -281,7 +281,6 @@ FOIA covers only federal agencies. For state and local records:
 **Skill ID:** `8ca37221-1b40-43cb-8c4a-89db82ff606c`
 
 Convert consumer privacy requests into a multi-state rights-request log — request type (access/delete/correct/opt-out/appeal), governing statute and deadline, verification, exemptions and response, and a worked example
-
 
 **Full skill instructions — Build a US State-Privacy Consumer-Rights Request Log:**
 
@@ -400,7 +399,6 @@ Checks shown: due dates are received + 45 days (e.g. `2026-02-10` → `2026-03-2
 
 Convert a regulator's information requests into a response tracker — request item, owner, due date, status, responsive documents, objections and production reference, and a worked example
 
-
 **Full skill instructions — Build a Regulatory RFI / Request Response Tracker:**
 
 # Build a Regulatory RFI / Request Response Tracker
@@ -518,7 +516,6 @@ Checks shown: one row per numbered item; the `produced` item carries a Bates ran
 **Skill ID:** `1b3edcb7-1e24-4a8a-9de3-086c1f1ec1df`
 
 Convert a subpoena's document categories into a response index — category, scope/objection, search performed, responsive set, privilege withholds and production reference, and a worked example
-
 
 **Full skill instructions — Build a Subpoena / Third-Party Request Response Index:**
 

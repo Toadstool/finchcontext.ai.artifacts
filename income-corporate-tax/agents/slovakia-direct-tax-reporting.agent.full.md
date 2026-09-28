@@ -7,7 +7,6 @@ Complex, multi-step Corporate Tax & Statutory Reporting process for Slovakia: th
 **Skill steps:** 4  
 **Agent ID:** `767e84dc-5e7e-545f-bef8-766f4748bfe2`
 
-
 This is the complete, self-contained agent: every skill step below includes the skill's full instructions inline, so you can paste this whole document into Claude or ChatGPT, add your data, and run the process end to end.
 
 ---
@@ -31,7 +30,6 @@ Collect the source data for the Slovakia Corporate Tax & Statutory Reporting cyc
 **Skill ID:** `36d98405-8562-459d-9d42-1682071e0d37`
 
 Preveďte ročnú daňovú kalkuláciu spoločnosti na daňové priznanie k dani z príjmov právnickej osoby (DPPO) vo formáte XML pre Finančnú správu (eDane) — DIČ, IČO, zdaňovacie obdobie a SK NACE, výsledok hospodárenia, pripočítateľné a odpočítateľné položky, odpočet daňovej straty, základ dane a daň podľa platnej sadzby za rok 2025, úľavy a zápočet dane, preddavky a vysporiadanie na úhradu/preplatok a zosúladenie s účtovnou závierkou v RÚZ, s vyriešeným príkladom
-
 
 **Full skill instructions — Vytvorenie daňového priznania k dani z príjmov právnickej osoby (DPPO XML):**
 
@@ -123,7 +121,6 @@ Emitted as the DPPO XML and submitted via eDane; accounting result ties to the R
 
 Preveďte konsolidovanú výročnú finančnú správu emitenta podľa IFRS na jednotný európsky elektronický formát ESEF — Inline XBRL v dokumente XHTML s taxonómiou ESEF/IFRS 2025 — pre zverejnenie a podanie Národnej banke Slovenska (dohľad nad emitentmi / OAM); identifikátor LEI, obdobie a kontexty, detailné označkovanie hlavných konsolidovaných výkazov a blokové označkovanie poznámok, ukotvenie rozšírení taxonómie, jednotky EUR a validácia, s vyriešeným príkladom (lehota podľa smernice o transparentnosti)
 
-
 **Full skill instructions — Vytvorenie výročnej finančnej správy v ESEF (Inline XBRL / XHTML):**
 
 # Build Slovak ESEF Annual Financial Report (Inline XBRL / XHTML)
@@ -201,7 +198,6 @@ Rendered as a single XHTML report carrying inline XBRL, validated, then publishe
 **Skill ID:** `da0531d3-d904-4a3b-b82b-59d70e2a68ef`
 
 Preveďte podnikové údaje na predpísaný štatistický výkaz (spravodajskou jednotkou vyplňovaný elektronický dotazník) pre Štatistický úrad SR cez portál zber.statistics.sk — identifikácia spravodajskej jednotky (IČO, kód výkazu, sledované obdobie, periodicita), oddiely a ukazovatele v predpísaných jednotkách, klasifikácie SK NACE a územie, kontrolné súčty a krížové kontroly a povinné podanie podľa Programu štátnych štatistických zisťovaní, s vyriešeným príkladom
-
 
 **Full skill instructions — Vyplnenie štatistického výkazu ŠÚ SR (elektronický zber):**
 
@@ -281,7 +277,6 @@ Submitted electronically via zber.statistics.sk; portal validations and control 
 **Skill ID:** `1872de6d-1cf7-4c05-886a-43d0771c7221`
 
 Preveďte ročnú účtovnú závierku spoločnosti na štruktúrované elektronické podanie do Registra účtovných závierok (RÚZ) — centrálneho registra, kam všetky účtovné jednotky ukladajú svoje závierky — súvaha, výkaz ziskov a strát a poznámky, identifikácia jednotky (IČO, DIČ) a účtovné obdobie, typ závierky, kontrola súčtov a vyriešený príklad
-
 
 **Full skill instructions — Podať účtovnú závierku (Register účtovných závierok):**
 

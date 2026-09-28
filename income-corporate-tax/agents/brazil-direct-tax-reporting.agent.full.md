@@ -7,7 +7,6 @@ Complex, multi-step Corporate Tax & Statutory Reporting process for Brazil: the 
 **Skill steps:** 3  
 **Agent ID:** `7d8d9fe6-7b18-5ac6-a5a7-791308ec3e09`
 
-
 This is the complete, self-contained agent: every skill step below includes the skill's full instructions inline, so you can paste this whole document into Claude or ChatGPT, add your data, and run the process end to end.
 
 ---
@@ -31,7 +30,6 @@ Collect the source data for the Brazil Corporate Tax & Statutory Reporting cycle
 **Skill ID:** `96394665-07f0-4ead-a08a-fde3c52ab43e`
 
 Convert débitos consolidated from eSocial (S-1299) and EFD-Reinf (R-2099 / R-4099) — reconciled with créditos, compensações and suspensões — into the DCTFWeb declaration for the período and generate the DARF for payment, processed via e-CAC / Portal DCTFWeb (SERPRO)
-
 
 **Full skill instructions — Build DCTFWeb Declaration (eSocial + EFD-Reinf → DARF):**
 
@@ -151,7 +149,6 @@ Transmitida no Portal DCTFWeb (e-CAC / SERPRO); o sistema gera o **DARF** corres
 
 Convert the ECD accounting result and e-Lalur adjustments into the SPED ECF file — lucro real chain, 30% loss trava, IRPJ/CSLL recomputed and reconciled to DARF estimates
 
-
 **Full skill instructions — Build the SPED ECF (IRPJ/CSLL Annual Return):**
 
 # Build the SPED ECF (Escrituração Contábil Fiscal)
@@ -163,7 +160,7 @@ Convert the ECD accounting result and e-Lalur adjustments into the SPED ECF file
 **Does:** Takes the year's accounting result (recovered from the ECD), the e-Lalur/e-Lacs adjustment schedule, and payment data, and produces the **ECF** pipe-delimited text file — the annual IRPJ/CSLL computation (blocks 0, C/E, L, M, N, Y, 9) — for validation and transmission through the SPED PVA.
 **Schema version:** ECF record layout (leiaute republished yearly; version declared in record 0000)
 
-> The ECF replaced the DIPJ: it is the corporate income tax return of every Brazilian legal entity. Its backbone is a chain the PVA enforces — **ECD accounting result → e-Lalur additions/exclusions (M300) → lucro real (N) → IRPJ/CSLL due → estimates already paid** — so every downstream figure is recomputed from the one above, never keyed independently. Build and file the **ECD first** (see `accounting/build-sped-ecd.md`); the ECF recovers it. Deadline: **last working day of July** of the following year (confirm the current calendar).
+> The ECF replaced the DIPJ: it is the corporate income tax return of every Brazilian legal entity. Its backbone is a chain the PVA enforces — **ECD accounting result → e-Lalur additions/exclusions (M300) → lucro real (N) → IRPJ/CSLL due → estimates already paid** — so every downstream figure is recomputed from the one above, never keyed independently. Build and file the **ECD first** (see `reporting-audit/skills/build-sped-ecd.md`); the ECF recovers it. Deadline: **last working day of July** of the following year (confirm the current calendar).
 
 ---
 
@@ -335,7 +332,6 @@ ECF (.txt, |field|…| records)
 
 Convert the chart of accounts, balances and journal into the SPED ECD pipe-delimited file (blocks 0, I, J, 9) — entries balanced, balances rolled forward, statements tied out for the PVA
 
-
 **Full skill instructions — Build the SPED ECD (Escrituração Contábil Digital):**
 
 # Build the SPED ECD (Escrituração Contábil Digital)
@@ -354,7 +350,7 @@ Convert the chart of accounts, balances and journal into the SPED ECD pipe-delim
 ## When this applies
 
 - Legal entities under **lucro real** (mandatory), most under lucro presumido that distribute exempt profits above the presumption, and others per the current Instrução Normativa — filed **annually** per CNPJ.
-- The ECD is the source book the **ECF recovers** (see `tax/build-sped-ecf.md`): file the ECD first; the ECF's opening balances must match it.
+- The ECD is the source book the **ECF recovers** (see `income-corporate-tax/skills/build-sped-ecf.md`): file the ECD first; the ECF's opening balances must match it.
 
 ---
 

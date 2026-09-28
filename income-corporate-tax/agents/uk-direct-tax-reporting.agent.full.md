@@ -7,7 +7,6 @@ Complex, multi-step Corporate Tax & Statutory Reporting process for United Kingd
 **Skill steps:** 5  
 **Agent ID:** `96521409-7e18-57bb-a15d-dad803eea378`
 
-
 This is the complete, self-contained agent: every skill step below includes the skill's full instructions inline, so you can paste this whole document into Claude or ChatGPT, add your data, and run the process end to end.
 
 ---
@@ -31,7 +30,6 @@ Collect the source data for the United Kingdom Corporate Tax & Statutory Reporti
 **Skill ID:** `a251d823-b869-4fa2-ad71-aacffe4bab51`
 
 Convert subcontractor payment and deduction records into the HMRC Construction Industry Scheme CIS300 monthly return GovTalk XML — IRmark/EmpRefs envelope, per-subcontractor gross payment, materials and deduction at 20%/30%/0% (verified/unverified/gross), verification numbers, monthly declarations, mandatory nil returns from 6 April 2026, and a worked example due by the 19th
-
 
 **Full skill instructions — Build CIS300 Monthly Return (Construction Industry Scheme) XML:**
 
@@ -130,7 +128,6 @@ Wrapped in the GovTalkMessage with IRmark and submitted to HMRC by the 19th.
 
 Convert statutory accounts and tax computations into the HMRC Company Tax Return package — the CT600 form plus iXBRL accounts (FRC taxonomy) and iXBRL computations (CT computational taxonomy) — covering PCTCT from accounting profit, capital allowances and losses, the main/small-profits rate and marginal relief across financial-year boundaries, R&D and supplementary pages, CT600↔computations↔accounts reconciliation, and a worked example
 
-
 **Full skill instructions — Build Company Tax Return (CT600 + iXBRL Accounts):**
 
 # Build UK Company Tax Return (CT600 + iXBRL Accounts)
@@ -219,7 +216,6 @@ Submitted as the CT600 + iXBRL accounts + iXBRL computations to HMRC Corporation
 
 Assemble a trust's particulars — trustees, settlor, beneficiaries and assets — into a Trust Registration Service (TRS) registration / update submission for HMRC's online service under the 5MLD beneficial-ownership rules — lead trustee declaration, NINO/UTR/CRN identifiers, taxable/non-taxable deadlines (5 Oct / 31 Jan or 90 days), with a worked example.
 
-
 **Full skill instructions — Register Trust on the Trust Registration Service (TRS):**
 
 # Register Trust on the Trust Registration Service (TRS)
@@ -298,7 +294,6 @@ Submitted via the TRS online service; UTR/URN issued; updated within 90 days of 
 **Skill ID:** `88b1171f-263d-4a5a-9983-9bc99b478d83`
 
 Convert a company's registered details into the confirmation statement (CS01) — the annual check that the Companies House record is up to date (registered office, officers, shareholders, SIC codes, statement of capital, and People with Significant Control) — for online/structured submission, with a worked example
-
 
 **Full skill instructions — File Companies House Confirmation Statement (CS01):**
 
@@ -393,7 +388,6 @@ Submitted to Companies House as the CS01.
 **Skill ID:** `eddb9483-f0ba-414c-b79b-fb29e1552efb`
 
 Assemble a company's statutory accounts into iXBRL for online filing to Companies House — tagged against the FRC taxonomy (FRS 105/102/full), CRN entity context, GBP facts, full vs filleted small/micro accounts, comparatives, reconciliation to signed accounts (and the CT600 package), filed by the deadline, with a worked example.
-
 
 **Full skill instructions — File Companies House Accounts (iXBRL):**
 

@@ -7,7 +7,6 @@ Complex, multi-step Corporate Tax & Statutory Reporting process for Czech Republ
 **Skill steps:** 5  
 **Agent ID:** `110907ab-8fb8-5bdb-9d16-605a623faf21`
 
-
 This is the complete, self-contained agent: every skill step below includes the skill's full instructions inline, so you can paste this whole document into Claude or ChatGPT, add your data, and run the process end to end.
 
 ---
@@ -31,7 +30,6 @@ Collect the source data for the Czech Republic Corporate Tax & Statutory Reporti
 **Skill ID:** `b15ca843-d4a8-4989-9d1d-ea7491912a92`
 
 Převeďte daňový výpočet na české přiznání k dani z příjmů právnických osob (DPPDP) ve formátu XML pro EPO / MOJE daně a DIS+ — sestavení základu daně z výsledku hospodaření přes položky zvyšující a snižující, daňové odpisy, odpočet daňové ztráty, slevy na dani, daň aktuální sazbou (21 %), zápočet záloh, zaokrouhlení a vyřešený příklad pro elektronické podání datovou schránkou (schéma dppdp_epo2.xsd)
-
 
 **Full skill instructions — Vytvoření přiznání k dani z příjmů právnických osob (DPPDP) ve formátu XML:**
 
@@ -129,7 +127,6 @@ Emitted as a DPPDP XML and submitted via EPO / DIS+ (data box for mandatory file
 
 Převeďte roční data o sražené a zálohové dani na vyúčtování daně z příjmů ze závislé činnosti / vybírané srážkou (VYUCTSD) ve formátu XML pro EPO / MOJE daně — měsíční přehled sražené a odvedené daně, daňový bonus, roční doplatek/přeplatek, přílohy s rozpisem na poplatníky a sazby u nerezidentů, s příkladem připraveným k podání datovou schránkou (schéma vyuctsd_epo2.xsd)
 
-
 **Full skill instructions — Vytvoření vyúčtování daně (VYUCTSD) ve formátu XML:**
 
 # Build Czech Withholding-Tax Statement (VYUCTSD XML)
@@ -217,7 +214,6 @@ Emitted as a VYUCTSD XML and submitted via EPO/MOJE daně (data box for mandator
 **Skill ID:** `789096f3-390b-47f1-81c3-799649442072`
 
 Převeďte konsolidovanou výroční zprávu podle IFRS na ESEF inline XBRL (XHTML + vložený XBRL) — jednotný evropský formát pro emitenty na regulovaném trhu: značkování primárních výkazů po jednotlivých položkách a blokové značkování příloh, kontexty (období + LEI), měnové jednotky, ukotvení rozšiřujících prvků na taxonomii IFRS/ESEF, sazení výpočtové linkbase a validace, s příkladem pro zveřejnění (dohled ČNB)
-
 
 **Full skill instructions — Vytvoření výroční zprávy v ESEF (inline XBRL):**
 
@@ -310,7 +306,6 @@ With the entity LEI + period contexts and CZK unit declared in the iXBRL header;
 
 Převeďte podniková data na povinný statistický výkaz pro Český statistický úřad přes DANTE WEB / Portál respondenta (změna portálu v roce 2026) — identifikace zpravodajské jednotky (IČO) a čísla výkazu, vyplnění proměnných podle definic a jednotek průzkumu (tržby, zaměstnanost, mzdy, fyzické objemy), klasifikace CZ-NACE/CZ-CPA, kontroly konzistence a zosúladenie s účetnictvím, s příkladem a lhůtami
 
-
 **Full skill instructions — Vytvoření statistického výkazu pro ČSÚ (DANTE WEB):**
 
 # Build Czech Statistical Report for ČSÚ (DANTE WEB)
@@ -396,7 +391,6 @@ Completed in DANTE WEB / the Respondent Portal; the portal's edit checks must pa
 **Skill ID:** `c63e8bf6-bb75-4474-aa63-a16e52e6070f`
 
 Sestavte elektronické podání schválené účetní závěrky do sbírky listin veřejného rejstříku (rejstříkové soudy, Ministerstvo spravedlnosti) přes datovou schránku nebo ePodatelnu — rozsah dokumentů podle velikostní kategorie a auditu (rozvaha, výkaz zisku a ztráty, příloha, výroční zpráva, zpráva auditora, rozhodnutí o rozdělení zisku), volba kanálu včetně podání jednou cestou přes správce daně, s příkladem a lhůtami (do 12 měsíců od rozvahového dne)
-
 
 **Full skill instructions — Založení účetní závěrky do sbírky listin:**
 

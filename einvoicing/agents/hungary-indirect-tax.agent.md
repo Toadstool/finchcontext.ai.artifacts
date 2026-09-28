@@ -29,7 +29,6 @@ Collect the source data for the Hungary Indirect Tax & E-Invoicing cycle (PDFs, 
 
 Alakítsa át a szokásos számlaadatokat a NAV Online Számla rendszerén keresztül a NAV-hoz beküldött NAV Online Invoice 3.0 invoiceData XML-lé — névterek, az adószám felbontása (taxpayerId/vatCode/countyCode), tétel- és összegzésleképezés, tizedes tört áfakulcsok, számítási szabályok és egy kidolgozott példa, amely készen áll a validálásra, base64-kódolásra és beküldésre
 
-
 [View skill details →](/ai-artifacts/einvoicing/skills/build-nav-online-invoice-xml.html)
 
 > **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
@@ -43,7 +42,6 @@ Alakítsa át a szokásos számlaadatokat a NAV Online Számla rendszerén keres
 **Skill ID:** `31fc63ae-1c5c-4245-847e-8e3e68f07105`
 
 Alakítsa át a kockázatos termékek tervezett közúti szállítását EKÁER (Elektronikus Közúti Áruforgalom Ellenőrző Rendszer) bejelentés XML-jévé a NAV EKÁER rendszerébe — az adószám és az irány (Közösségen belüli beszerzés / értékesítés vagy első belföldi adóköteles értékesítés), a feladó és címzett, a fel- és lerakodási hely, a tételek VTSZ-kóddal, bruttó tömeggel és értékkel, a gépjármű rendszáma, valamint a 15 jegyű EKÁER szám kezelése, kidolgozott példával
-
 
 [View skill details →](/ai-artifacts/indirect-tax-trade/skills/build-ekaer-xml.html)
 
@@ -59,7 +57,6 @@ Alakítsa át a kockázatos termékek tervezett közúti szállítását EKÁER 
 
 Alakítsa át az EU-n belüli árumozgásokat magyar Intrastat-jelentéssé (beérkezés és kiszállítás) a KSH-ELEKTRA portálra, CSV vagy dataXML formátumban — fejléc az időszakkal és iránnyal, tételek CN8 árukóddal, partnertagállammal és származási országgal, ügylettípus-kóddal, nettó tömeggel és kiegészítő mértékegységgel, számla- és statisztikai értékkel (részletes adatkör), Incoterms és szállítási mód, javítások és nulljelentés, példával
 
-
 [View skill details →](/ai-artifacts/indirect-tax-trade/skills/build-ksh-intrastat-xml.html)
 
 > **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
@@ -73,7 +70,6 @@ Alakítsa át az EU-n belüli árumozgásokat magyar Intrastat-jelentéssé (be�
 **Skill ID:** `e88067a1-bab2-4ae7-98c4-d226956350e8`
 
 Alakítsa át az időszak áfa-analitikáját a NAV 2565A áfabevallás XML-jévé (ÁNYK), illetve az eÁFA rendszerbe — adószám és időszak, fizetendő áfa kulcsonként (27% / 18% / 5%), levonható előzetes áfa, fordított adózás és Közösségen belüli ügyletek, elszámolás (befizetendő/visszaigényelhető), egyeztetés a 2565M melléklettel és az Online Számla adatokkal, kidolgozott példával
-
 
 [View skill details →](/ai-artifacts/indirect-tax-trade/skills/build-nav-2565a-xml.html)
 
@@ -89,7 +85,6 @@ Alakítsa át az időszak áfa-analitikáját a NAV 2565A áfabevallás XML-jév
 
 Alakítsa át a belföldi beszerzési számlákat — amelyeken előzetesen felszámított áfát von le — a 2565A áfabevalláshoz csatolt belföldi összesítő nyilatkozattá (M-lap / 2565M) az ÁNYK (→ eÁFA) beküldéshez — számlánként a partner adószáma, a számla sorszáma, az adóalap és az áthárított (levonható) adó, módosító számlák kezelése, egyeztetés a 2565A levonható áfa soraival és az Online Számla adataival, kidolgozott példával (értékhatár nélküli tételes adatszolgáltatás)
 
-
 [View skill details →](/ai-artifacts/indirect-tax-trade/skills/build-nav-2565m-xml.html)
 
 > **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
@@ -104,7 +99,6 @@ Alakítsa át a belföldi beszerzési számlákat — amelyeken előzetesen fels
 
 Alakítsa át a Közösségen belüli termékértékesítés, -beszerzés és szolgáltatás adatait a magyar összesítő nyilatkozat (A60 nyomtatvány, EU áfa-összesítő) XML-lé (ÁNYK) a NAV-hoz történő benyújtáshoz — közösségi adószámok, ügyletkód, partnerenkénti összesítés, időszak, az áfabevallással való egyezőség, és egy kidolgozott példa
 
-
 [View skill details →](/ai-artifacts/indirect-tax-trade/skills/build-nav-a60-recap-xml.html)
 
 > **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
@@ -118,7 +112,6 @@ Alakítsa át a Közösségen belüli termékértékesítés, -beszerzés és sz
 **Skill ID:** `cabcb800-5b49-45dc-8506-3375e0df190d`
 
 Alakítsa át az időszak áfa-analitikáját az eÁFA gép-gép (M2M) interfészen a NAV-hoz beküldött áfabevallás XML-jévé — adószám és időszak, fizetendő áfa kulcsonként (27% / 18% / 5%), levonható előzetes áfa, fordított adózás és Közösségen belüli ügyletek, elszámolási egyenleg, a NAV által előtöltött tervezettel (Online Számla adatokból) való egyeztetés és felülírások, kidolgozott példával
-
 
 [View skill details →](/ai-artifacts/indirect-tax-trade/skills/build-nav-eafa-m2m-xml.html)
 

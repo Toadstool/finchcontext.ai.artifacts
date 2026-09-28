@@ -7,7 +7,6 @@ Complex, multi-step Indirect Tax & E-Invoicing process for China: the recurring 
 **Skill steps:** 3  
 **Agent ID:** `52e8036e-2dbd-5111-aa3c-528ce3ca5f9d`
 
-
 This is the complete, self-contained agent: every skill step below includes the skill's full instructions inline, so you can paste this whole document into Claude or ChatGPT, add your data, and run the process end to end.
 
 ---
@@ -31,7 +30,6 @@ Collect the source data for the China Indirect Tax & E-Invoicing cycle (PDFs, CS
 **Skill ID:** `6f93c62b-729a-48d6-90a5-86d27a62bcf1`
 
 Convert ordinary sale data into the fully digitalized e-fapiao (全电发票 / 数电发票) issuance dataset submitted through the national e-invoice service platform (电子发票服务平台) under Golden Tax IV (金税四期) — special vs general VAT e-fapiao (增值税专用/普通发票), seller/buyer 统一社会信用代码, line items with tax-classification code, VAT rate (13%/9%/6%), per-line 税额 and the platform-assigned 20-digit 发票号码, for the State Taxation Administration (STA)
-
 
 **Full skill instructions — Build fully digitalized e-fapiao (全电发票) issuance data:**
 
@@ -157,7 +155,6 @@ The seller submits these data through the 电子发票服务平台; the platform
 
 Convert shipment data into the China customs declaration (报关单 / 进出口货物报关单) dataset lodged through the China International Trade Single Window (中国国际贸易单一窗口) to the General Administration of Customs (海关总署 / GACC), mapping header parties (统一社会信用代码), 监管方式, 成交方式 (FOB/CIF/CFR), freight/insurance and commodity items with 10-digit HS codes (商品编号)
 
-
 **Full skill instructions — Build China customs declaration (报关单) data via the Single Window:**
 
 # Build China Customs Declaration (报关单) Data via the Single Window
@@ -271,7 +268,6 @@ Entered/imported into the 单一窗口 报关单 application and lodged to GACC;
 **Skill ID:** `2fa1ec63-4f18-4a5f-b0a2-88ac79b3bcdf`
 
 Convert a period's sales and purchase ledgers into the VAT return (增值税纳税申报表) dataset — main form (主表) plus schedules (附列资料) — filed via the electronic tax bureau (电子税务局), mapping output VAT (销项税额), creditable input VAT (进项税额), 上期留抵, 进项税额转出, surtaxes and the net 应纳税额 for monthly/quarterly filing to the State Taxation Administration (STA)
-
 
 **Full skill instructions — Build China VAT return (增值税纳税申报表) filing data:**
 

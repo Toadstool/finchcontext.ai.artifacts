@@ -7,7 +7,6 @@ Complex, multi-step Payroll & Workforce Compliance process for Malaysia: the pay
 **Skill steps:** 3  
 **Agent ID:** `3d1592ed-b232-553c-af0b-ee9625a41b8a`
 
-
 This is the complete, self-contained agent: every skill step below includes the skill's full instructions inline, so you can paste this whole document into Claude or ChatGPT, add your data, and run the process end to end.
 
 ---
@@ -31,7 +30,6 @@ Collect the source data for the Malaysia Payroll & Workforce Compliance cycle (P
 **Skill ID:** `ffd93512-8809-4b7d-887c-dde487586dc9`
 
 Convert monthly payroll into the LHDN e-Data PCB/CP39 submission — per-employee PCB and CP38 amounts with validated identifiers and the remittance total
-
 
 **Full skill instructions — Build the CP39 Monthly Tax Deduction File (PCB):**
 
@@ -178,7 +176,6 @@ e-Data PCB file
 **Skill ID:** `2a628cb0-1b99-47be-8be6-2264bbf77645`
 
 Convert monthly payroll into the KWSP/EPF Form A CSV — EPF-liable wages and Third Schedule banded employee/employer shares per member, with the remittance total
-
 
 **Full skill instructions — Build the EPF Form A Contribution File:**
 
@@ -330,7 +327,6 @@ Form A submission
 **Skill ID:** `ed02ff6c-7f8f-4da4-b161-48103143cd31`
 
 Convert monthly payroll into the PERKESO ASSIST submission — SOCSO and EIS schedule amounts per employee with categories, wage ceiling, and the remittance total
-
 
 **Full skill instructions — Build the SOCSO/EIS Contribution File:**
 

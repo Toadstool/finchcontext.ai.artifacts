@@ -5,7 +5,7 @@
 // (the substance of the process) inside a standard workflow spine
 // (intake → run skills → reconcile → validate/submit), using the same agent
 // schema the web Agent Designer produces (schemaVersion 1, ordered skill/custom
-// steps). See AGENTS-PLAN.md for the design rationale.
+// steps). See the "Agents" section of README.md for the design rationale.
 //
 // Skills are grouped into process bundles (a partition of the domains the nine
 // category folders map to; see src/categories.js in the web app). An agent is emitted
@@ -13,18 +13,22 @@
 // reaches 3 — but that have >= 3 skills overall — get one region-wide
 // "End-to-End Compliance" agent instead, so the whole compliance calendar still
 // forms a genuine multi-step process. Regions with < 3 skills total get no agent
-// (documented as a skill gap in AGENTS-PLAN.md).
+// (a skill gap, listed at the end of the generated AGENTS.md).
 //
-// Output per region:
-//   <region>/agents.json                      ← manifest of the region's agents
-//   <region>/agents/<process>.agent.json        ← agent definition (JSON)
-//   <region>/agents/<process>.agent.md          ← human-readable workflow (short:
-//                                                 skill references + detail links)
-//   <region>/agents/<process>.agent.full.md     ← self-contained copy: the same
-//                                                 workflow with every skill's full
-//                                                 body inlined (what "Copy agent"
-//                                                 hands to the user's AI assistant)
-// Plus a repo-root AGENTS.md index.
+// Output — each agent is homed under its primary category folder (the first, in
+// sorted order, of the category folders its skills live in):
+//   <category>/agents.json                               ← manifest of the agents
+//                                                          homed in that category
+//   <category>/agents/<region>-<process>.agent.json      ← agent definition (JSON)
+//   <category>/agents/<region>-<process>.agent.md        ← human-readable workflow
+//                                                          (short: skill references
+//                                                          + detail links)
+//   <category>/agents/<region>-<process>.agent.full.md   ← self-contained copy: the
+//                                                          same workflow with every
+//                                                          skill's full body inlined
+//                                                          (what "Copy agent" hands
+//                                                          to the user's assistant)
+// Plus a repo-root AGENTS.md index (git-ignored; regenerated on every run).
 //
 // Usage: node build-agents.mjs   (deterministic & idempotent; UUIDv5 ids).
 
@@ -37,6 +41,7 @@ const GENERATED_BY = "FinchContext Regional Agent Builder";
 const SCHEMA_VERSION = 1;
 const MIN_SKILL_STEPS = 3;
 
+// Display names per region key. Keep in sync with REGION_NAMES in build.mjs.
 const REGION_NAMES = {
   poland: "Poland", us: "United States", uk: "United Kingdom", germany: "Germany",
   france: "France", japan: "Japan", uae: "United Arab Emirates", czech: "Czech Republic",
@@ -46,7 +51,9 @@ const REGION_NAMES = {
   australia: "Australia", canada: "Canada", argentina: "Argentina",
   "south-africa": "South Africa", "european-union": "European Union", romania: "Romania",
   belgium: "Belgium", portugal: "Portugal", greece: "Greece", netherlands: "Netherlands",
-  malaysia: "Malaysia", singapore: "Singapore", universal: "Universal",
+  malaysia: "Malaysia", singapore: "Singapore", switzerland: "Switzerland",
+  taiwan: "Taiwan", sweden: "Sweden", ireland: "Ireland", thailand: "Thailand",
+  norway: "Norway", israel: "Israel", universal: "Universal",
 };
 
 // Category folder slug → agent-generation domain. The library is now organised
@@ -170,9 +177,10 @@ function buildAgent(region, proc, skills) {
       name: s.name,
       skillId: s.uuid,
       region,
-      // Relative path of the skill's source markdown (from skills.json). The web
-      // app and the doc builders turn this into the skill's dedicated page URL
-      // (/ai-artifacts/<category>/<file>.html) so every skill step deep-links to detail.
+      // Root-relative path of the skill's source markdown (skills.json `file`,
+      // "<category>/skills/<skill>.md"). The web app and the doc builders turn it
+      // into the skill's dedicated page URL (/ai-artifacts/<category>/skills/<skill>.html)
+      // so every skill step deep-links to detail.
       skillFile: s.file,
       description: s.description,
     });
@@ -215,7 +223,7 @@ function buildAgent(region, proc, skills) {
 // Root-relative URL of a skill's dedicated, statically-rendered page — mirrors
 // htmlPathFor() in build.mjs (skills.json `file` with .md → .html). The library
 // is category-first (region is metadata, not a path segment), so the page lives
-// at /ai-artifacts/<category>/<skill>.html. Kept as an absolute /ai-artifacts/
+// at /ai-artifacts/<category>/skills/<skill>.html. Kept as an absolute /ai-artifacts/
 // path so the link resolves both from the agent's static page and the in-app
 // detail view.
 function skillPageHref(skillFile) {
@@ -243,7 +251,7 @@ function agentMarkdown(agent, proc) {
       L.push(`**Skill ID:** \`${step.skillId}\``, "");
       if (step.description) L.push(step.description, "");
       if (step.skillFile) {
-        L.push("", `[View skill details →](${skillPageHref(step.skillFile)})`, "");
+        L.push(`[View skill details →](${skillPageHref(step.skillFile)})`, "");
       }
     } else {
       L.push(`### Step ${step.order}: ${step.title}`, "");
@@ -273,7 +281,6 @@ function agentFullMarkdown(agent, proc, skillBodies) {
   L.push(`**Skill steps:** ${agent.skillStepCount}  `);
   L.push(`**Agent ID:** \`${agent.uuid}\``, "");
   L.push(
-    "",
     "This is the complete, self-contained agent: every skill step below includes " +
       "the skill's full instructions inline, so you can paste this whole document " +
       "into Claude or ChatGPT, add your data, and run the process end to end.",
@@ -290,7 +297,7 @@ function agentFullMarkdown(agent, proc, skillBodies) {
       if (step.description) L.push(step.description, "");
       const body = skillBodies.get(step.skillId);
       if (body) {
-        L.push("", `**Full skill instructions — ${step.name}:**`, "");
+        L.push(`**Full skill instructions — ${step.name}:**`, "");
         L.push(body.trim(), "");
       }
     } else {
@@ -321,8 +328,8 @@ const ENDTOEND = {
 // For markets with a deep, multi-disciplinary practice (e.g. the US legal
 // library), one "Risk, Compliance & Legal" agent over 40+ skills is too coarse,
 // so the bundle in `replaces` is swapped for the finer-grained agents below.
-// Each agent lists its skills by file path (relative to the region folder), in
-// the order they should run. Skills may appear in more than one agent — these
+// Each agent lists its skills by root-relative file path (skills.json `file`,
+// "<category>/skills/<skill>.md"), in the order they should run. Skills may appear in more than one agent — these
 // are workflows, not a partition.
 const REGION_OVERRIDES = {
   us: {
@@ -534,8 +541,8 @@ const REGION_OVERRIDES = {
   // international corporate income tax (transfer pricing + Pillar Two) and the
   // AEOI automatic exchange of information. Split into a dedicated BEPS
   // documentation agent and — now that the OECD CbC report and the CRS status-
-  // message parser exist — a Global Information Exchange (AEOI) agent that closes
-  // the CRS-orphan gap documented in AGENTS-PROPOSALS.md §3.2.
+  // message parser exist — a Global Information Exchange (AEOI) agent, so the CRS
+  // report is no longer left without an agent.
   universal: {
     // risk-compliance-legal is also replaced: universal's only legal-domain skills
     // are the document-intelligence library, which deserves its own named agent
@@ -734,7 +741,7 @@ const REGION_OVERRIDES = {
   // Italy & Spain: same Annual Statutory Close workflow archetype as UK/Germany —
   // possible now that each region has all three legs (payroll year-end ↔
   // statutory accounts ↔ tax settlement). Added on top of the default partition
-  // agents (replaces nothing), per SKILL-PROPOSALS-2.md §4.
+  // agents (replaces nothing).
   italy: {
     replaces: [],
     agents: [
@@ -801,7 +808,7 @@ const REGION_OVERRIDES = {
 // ── Reconstruct a per-region skill view from the category-first source ───────
 // The library is organised by category now: each <category>/skills.json lists
 // skills that carry their own `region` field, and `file` is the root-relative
-// "<category>/<skill>.md". The generator still reasons per region, so rebuild the
+// "<category>/skills/<skill>.md". The generator still reasons per region, so rebuild the
 // region→skills grouping it has always worked from.
 function categoryDirs() {
   return readdirSync(ROOT)
@@ -852,11 +859,14 @@ for (const region of regions) {
   }
 
   // Build themed process agents where the bundle has >= MIN_SKILL_STEPS skills.
+  // Steps run in the process's domain order, then by file within each domain —
+  // a global sort by file would put e.g. legal/ before risk-compliance-privacy/
+  // and run the e-discovery steps ahead of the AML/regulatory ones.
   const built = [];
   for (const proc of PROCESSES) {
-    const skills = proc.domains
-      .flatMap((d) => byDomain.get(d) || [])
-      .sort((a, b) => a.file.localeCompare(b.file));
+    const skills = proc.domains.flatMap((d) =>
+      (byDomain.get(d) || []).slice().sort((a, b) => a.file.localeCompare(b.file))
+    );
     if (skills.length >= MIN_SKILL_STEPS) built.push({ proc, skills });
   }
 
@@ -899,7 +909,8 @@ for (const region of regions) {
       skills.map((s) => [s.uuid, readFileSync(join(ROOT, s.file), "utf8")])
     );
     // The folder slugs of the agent's skill steps (first path segment of each
-    // skill's `file`, e.g. "vat/…md" → "vat"). The web app maps these to its
+    // skill's `file`, e.g. "indirect-tax-trade/skills/…md" → "indirect-tax-trade").
+    // The web app maps these to its
     // top-level categories (categories.js) so a category page can list every
     // agent that touches that category — an agent chains skills across several
     // categories, so this is a multi-valued signal, not a single "process". The
@@ -946,7 +957,7 @@ for (const [cat, agents] of [...catAgents].sort((a, b) => a[0].localeCompare(b[0
 const idx = [];
 idx.push("# Regional Agents Index", "");
 idx.push(`Auto-generated by \`build-agents.mjs\`. **${agentCount} agents** across **${new Set(indexRows.map((r) => r.region)).size} regions** — each a complex, multi-step process with **at least ${MIN_SKILL_STEPS} skill steps**.`, "");
-idx.push("Skills are grouped into process bundles (a partition of the ten top-level domains in the web app's `categories.js`); an agent is emitted only when a bundle has ≥3 skills. Regions where no bundle reaches 3 but that have ≥3 skills get one region-wide *End-to-End Compliance* agent. The library is category-first, so each agent is stored under its primary category folder (`<category>/agents/<region>-<process>.agent.json`). See [AGENTS-PLAN.md](AGENTS-PLAN.md).", "");
+idx.push("Skills are grouped into process bundles (a partition of the nine agent-generation domains, one per top-level category in the web app's `categories.js`); an agent is emitted only when a bundle has ≥3 skills. Regions where no bundle reaches 3 but that have ≥3 skills get one region-wide *End-to-End Compliance* agent, and `REGION_OVERRIDES` swaps in finer, hand-curated agents where a default bundle is too coarse. The library is category-first, so each agent is stored under its primary category folder (`<category>/agents/<region>-<process>.agent.json`). See the [Agents section of README.md](README.md#agents).");
 let cur = null;
 for (const r of indexRows) {
   if (r.region !== cur) {
@@ -958,7 +969,7 @@ for (const r of indexRows) {
 }
 if (skipped.length) {
   idx.push("", "## Regions without an agent (insufficient skills)", "");
-  idx.push("These markets have fewer than 3 skills total, so no complex multi-step agent can be formed yet — see the skill-gap backlog in AGENTS-PLAN.md.", "");
+  idx.push("These markets have fewer than 3 skills total, so no complex multi-step agent can be formed yet; authoring more skills for a market is what unlocks its first agent.", "");
   idx.push("| Region | Skills |", "|---|---|");
   for (const s of skipped) idx.push(`| ${REGION_NAMES[s.region] || s.region} (\`${s.region}\`) | ${s.skills} |`);
 }

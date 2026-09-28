@@ -7,7 +7,6 @@ Complex, multi-step Risk, Compliance & Legal process for United Arab Emirates: t
 **Skill steps:** 5  
 **Agent ID:** `4101c62b-70b3-55e7-8f8b-4802aba0c928`
 
-
 This is the complete, self-contained agent: every skill step below includes the skill's full instructions inline, so you can paste this whole document into Claude or ChatGPT, add your data, and run the process end to end.
 
 ---
@@ -18,194 +17,19 @@ This is the complete, self-contained agent: every skill step below includes the 
 
 **Type:** Custom
 
-Collect the source data for the United Arab Emirates Risk, Compliance & Legal cycle (PDFs, CSVs, ledger/payroll exports, JSON). Confirm the legal entity, identifiers (tax / registration numbers) and the period in scope, then confirm which of these outputs are required this cycle: إنشاء فهرس الإفصاح للتحكيم (DIFC-LCIA / DIAC) بصيغة PDF/A وملف CSV; إنشاء فاتورة قانونية بصيغة LEDES 1998B (UTBMS، بالدولار/الدرهم); إنشاء بلاغ المعاملات المشبوهة (STR/SAR) بصيغة goAML; تقديم إخطار وتقرير قواعد الجوهر الاقتصادي (ESR); تقديم إقرار المالك المستفيد الحقيقي (UBO).
+Collect the source data for the United Arab Emirates Risk, Compliance & Legal cycle (PDFs, CSVs, ledger/payroll exports, JSON). Confirm the legal entity, identifiers (tax / registration numbers) and the period in scope, then confirm which of these outputs are required this cycle: إنشاء بلاغ المعاملات المشبوهة (STR/SAR) بصيغة goAML; تقديم إخطار وتقرير قواعد الجوهر الاقتصادي (ESR); تقديم إقرار المالك المستفيد الحقيقي (UBO); إنشاء فهرس الإفصاح للتحكيم (DIFC-LCIA / DIAC) بصيغة PDF/A وملف CSV; إنشاء فاتورة قانونية بصيغة LEDES 1998B (UTBMS، بالدولار/الدرهم).
 
 > **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
 
 ---
 
-### Step 2: إنشاء فهرس الإفصاح للتحكيم (DIFC-LCIA / DIAC) بصيغة PDF/A وملف CSV
-
-**Type:** Skill  
-**Region:** uae  
-**Skill ID:** `5df627fc-0589-46a8-82d1-b23c3faccbc8`
-
-حوّل مجموعة من المستندات إلى فهرس إفصاح للتحكيم في مركز دبي المالي العالمي (DIFC-LCIA) أو مركز دبي للتحكيم الدولي (DIAC) — مستندات بصيغة PDF/A للأرشفة مع ملف CSV للبيانات الوصفية وفق قواعد IBA لأخذ الأدلة لعام 2020 (المادة 3): معرّف المستند والتاريخ والمؤلف والمستلم والوصف الدقيق والصلة والأهمية والحيازة والسيطرة، وسجل الامتياز/السرية (المادة 9)، واللغة والترجمة وقيمة التجزئة، مع مثال
-
-
-**Full skill instructions — إنشاء فهرس الإفصاح للتحكيم (DIFC-LCIA / DIAC) بصيغة PDF/A وملف CSV:**
-
-# Build DIFC/DIAC Arbitration Disclosure Index (PDF/A + metadata CSV)
-
-## Skill: Turn a document collection into a DIFC/DIAC disclosure index
-
-**Region:** United Arab Emirates
-**Category:** Legal / Arbitration
-**Does:** Takes a collection of evidentiary documents and assembles the **disclosure index** — archival **PDF/A** document set plus a **metadata CSV** capturing the fields a Request to Produce uses — for document production in **DIFC-LCIA / DIAC** arbitration, following the **IBA Rules on the Taking of Evidence in International Arbitration (2020)**.
-**Spec:** DIFC-LCIA / **DIAC** arbitration practice — disclosure index per **IBA Rules on the Taking of Evidence (2020), Article 3** (current version)
-
-> In DIFC/DIAC seated arbitrations, document production is commonly governed by the **IBA Rules on the Taking of Evidence (2020)**. Article 3 frames Requests to Produce by **description, relevance/materiality and possession/custody/control**. This skill produces an exhibit-ready set: each document rendered as **PDF/A** (archival) with a **metadata CSV** describing it. Column/field names below follow the IBA Article 3 production fields, not a verbatim schema; DIAC applies its 2022 Arbitration Rules.
-
----
-## When this applies
-- A party is producing (or logging for a Redfern Schedule / privilege log) documents in a DIFC-LCIA or DIAC arbitration and needs a consistent, searchable index.
-- The tribunal has ordered production by reference to the **IBA Rules (2020)**, or the parties have adopted them.
-- Bundles must be delivered in a stable archival format (PDF/A) with reliable metadata for the tribunal and opposing counsel.
-
----
-## Structure (documents → index)
-```
-Per document (rendered as PDF/A) and one CSV row (following IBA Art. 3 fields):
-  DocID                exhibit / bates reference (unique, sequential)
-  Filename             the PDF/A file name
-  Date                 document date (ISO YYYY-MM-DD)
-  Author / From        author or sender
-  Recipient / To       recipient(s); cc
-  DocumentType         email, contract, invoice, memo, etc.
-  Description          narrow & specific description (IBA Art. 3.3(a))
-  Relevance/Materiality reason the document is relevant & material (Art. 3.3(b))
-  Custody/Control      possession, custody or control basis (Art. 3.3(c))
-  Privilege            none / privileged / redacted + ground (Art. 9)
-  Confidentiality      confidentiality designation
-  Language / Translation original language; translation reference if any
-  PageCount, Hash      pages; file hash for integrity
-```
-
----
-## Data rules
-- **One CSV row per produced document**, keyed by a unique sequential **DocID**; the Filename column must point to the actual PDF/A file.
-- **PDF/A for archival fidelity:** documents are rendered/converted to **PDF/A** so the bundle is self-contained and stable; native files may accompany where format matters (spreadsheets).
-- **IBA Art. 3 discipline:** the **Description** must be narrow and specific, **Relevance/Materiality** stated, and **possession/custody/control** identified; documents withheld on **privilege** (IBA Art. 9) are logged, not produced, with the ground.
-- **Integrity:** a **hash** per file and a stable DocID let the tribunal and opponent verify the set; redactions are flagged in the Privilege/Confidentiality columns.
-- **Bilingual context:** original language is recorded; Arabic/English translations are cross-referenced (DIFC proceedings are typically in English; onshore DIAC matters may involve Arabic).
-- Costs/expenses referenced elsewhere are in **AED** where applicable; this index itself is descriptive, not financial.
-
----
-## Worked example (outline)
-```
-DOC-00012, "DOC-00012_supply-agreement.pdf", 2023-04-11,
-  Author: Claimant CFO; Recipient: Respondent; Type: contract;
-  Description: "Executed supply agreement dated 11 Apr 2023 between the parties";
-  Relevance: "Establishes delivery obligations in dispute"; Custody: "Claimant's possession";
-  Privilege: none; Confidentiality: confidential; Language: English;
-  PageCount: 14; Hash: sha256:ab12...
-DOC-00013 ... (email chain, partially redacted — privilege: legal advice, Art. 9.2(b))
-```
-The PDF/A set plus the metadata CSV is exchanged per the production order / Redfern Schedule.
-
----
-## Validation checklist
-- [ ] One CSV row per document; **DocID** unique & sequential; Filename resolves to the PDF/A
-- [ ] Documents rendered as **PDF/A** (archival); native files attached where needed
-- [ ] **Description** narrow & specific; **Relevance/Materiality** and **Custody/Control** stated (IBA Art. 3)
-- [ ] Withheld documents **logged with privilege ground** (IBA Art. 9), not produced
-- [ ] **Hash** per file and redaction/confidentiality flags present
-- [ ] Original language recorded; translations cross-referenced
-- [ ] Index aligns with the production order / Redfern Schedule and DIFC-LCIA or DIAC (2022 Rules) directions
-
----
-*Last updated: 2026-06-04 — confirm the current schema/version, the applicable IBA Rules (2020) and DIAC/DIFC-LCIA rules, identifiers, and procedural directions against current authority (difc.ae / diac.ae / tribunal orders) guidance before use.*
-
-> **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
-
----
-
-### Step 3: إنشاء فاتورة قانونية بصيغة LEDES 1998B (UTBMS، بالدولار/الدرهم)
-
-**Type:** Skill  
-**Region:** uae  
-**Skill ID:** `547b8f73-010d-4eb9-bc79-7fb2f2887c16`
-
-حوّل ساعات العمل والمصروفات القانونية في الإمارات إلى فاتورة LEDES 1998B — ملف نصي مفصول بالشرطة العمودية بترتيب حقول ثابت ولجنة LEDES، مع أكواد UTBMS للمهام والأنشطة والمصروفات، وأسطر الأتعاب والمصروفات وحسابها، وإجمالي الفاتورة، وثبات العملة (دولار أمريكي أو درهم)، وبيانات القائم بالعمل ومعرّفات العميل والقضية، لاستخدام الإدارات القانونية للشركات ومكاتب المحاماة، مع مثال
-
-
-**Full skill instructions — إنشاء فاتورة قانونية بصيغة LEDES 1998B (UTBMS، بالدولار/الدرهم):**
-
-# Build UAE Legal LEDES 1998B Invoice (UTBMS, USD/AED)
-
-## Skill: Turn UAE legal time & expenses into a LEDES 1998B invoice
-
-**Region:** United Arab Emirates
-**Category:** Legal / Arbitration
-**Does:** Takes a law firm's (or in-house team's) recorded time and expenses for a UAE matter and assembles the **LEDES 1998B** electronic invoice — the pipe-delimited fixed-layout file, coded with **UTMBS** task/activity/expense codes, that corporate clients ingest into e-billing systems.
-**Spec:** LEDES Oversight Committee — **LEDES 1998B** (pipe-delimited) using **UTBMS** code sets, in **USD or AED** (current version)
-
-> **LEDES 1998B** is the long-standing pipe-delimited legal e-billing format published by the LEDES Oversight Committee. Each line item carries a **UTBMS** task code (e.g. L-series litigation / B-series business) and an activity or expense code. UAE corporate legal departments and outside counsel use it for matter billing; amounts are commonly in **USD** for international clients or **AED** for local billing. Field names below follow the LEDES 1998B record layout, not a verbatim schema.
-
----
-## When this applies
-- A law firm bills a corporate client (or an in-house team allocates cost) for a UAE matter through an e-billing platform that ingests **LEDES 1998B**.
-- Time and expense entries are coded with **UTBMS** and need to be exported as the fixed pipe-delimited file rather than a PDF invoice.
-- Both contentious (arbitration/litigation) and advisory matters are billed this way; currency is set by the client (USD or AED).
-
----
-## Structure (time/expense → LEDES 1998B)
-```
-File header (following the form):
-  LEDES1998B[]  field-name header line, then one [] -terminated line per item
-
-Per line item (key fields):
-  INVOICE_DATE, INVOICE_NUMBER
-  CLIENT_ID, LAW_FIRM_MATTER_ID, INVOICE_TOTAL
-  BILLING_START_DATE, BILLING_END_DATE
-  LINE_ITEM_NUMBER
-  EXP/FEE/INV_ADJ_TYPE          F = fee, E = expense
-  LINE_ITEM_NUMBER_OF_UNITS     hours (fees) / quantity (expenses)
-  LINE_ITEM_ADJUSTMENT_AMOUNT
-  LINE_ITEM_TOTAL               units x rate (- adjustments)
-  LINE_ITEM_DATE
-  LINE_ITEM_TASK_CODE           UTBMS task (e.g. L210, B110)
-  LINE_ITEM_ACTIVITY_CODE       UTBMS activity (A101...) / expense (E101...)
-  TIMEKEEPER_ID, TIMEKEEPER_NAME, TIMEKEEPER_CLASSIFICATION
-  LINE_ITEM_DESCRIPTION
-  LAW_FIRM_ID, CLIENT_MATTER_ID, RATE
-```
-
----
-## Data rules
-- **Pipe-delimited, fixed field order:** the file begins with `LEDES1998B[]`, then the field-name header, then each record terminated by `[]`; field order must match the header exactly or the e-billing system rejects it.
-- **UTBMS coding required:** every fee line carries a **task code** (litigation L-series, e.g. L210; business B-series, e.g. B110) and an **activity code** (A-series); expense lines carry an **expense code** (E-series).
-- **Math must foot:** `LINE_ITEM_TOTAL = units × RATE − adjustments`; **INVOICE_TOTAL = Σ line-item totals**; fees vs. expenses flagged correctly (F/E).
-- **Currency consistency:** all amounts in a single currency per invoice — **USD** for international clients or **AED** for local — matching the engagement terms; do not mix.
-- **Timekeeper integrity:** each fee line ties to a valid **TIMEKEEPER_ID**, name and classification (partner/associate/paralegal) with the agreed **RATE**.
-- **Identifiers:** CLIENT_ID, LAW_FIRM_MATTER_ID / CLIENT_MATTER_ID and INVOICE_NUMBER must match the client's records; VAT, where applicable, is handled per the client's e-billing configuration.
-
----
-## Worked example (outline)
-```
-LEDES1998B[]
-INVOICE_DATE|INVOICE_NUMBER|CLIENT_ID|LAW_FIRM_MATTER_ID|INVOICE_TOTAL|...[]
-20260531|INV-7781|ACME-UAE|M-2026-014|3550.00|20260501|20260531|1|F|6.00|0.00|3000.00|20260512|L210|A103|TK-101|A. Counsel|Partner|"Draft Statement of Defence"|FIRMX|M-2026-014|500.00[]
-20260531|INV-7781|ACME-UAE|M-2026-014|3550.00|...|2|E|1.00|0.00|550.00|20260520|...|E118|...|"Arbitration filing fee"|...[]
-Invoice total = 3,550.00 (USD) = 3,000.00 fees + 550.00 expense
-```
-The file is uploaded to the client's e-billing system for review and payment.
-
----
-## Validation checklist
-- [ ] File opens with `LEDES1998B[]` + field-name header; each record terminated by `[]`, field order matching the header
-- [ ] Every fee line has a **UTBMS task + activity code**; expense lines an **E-series** code; F/E flag correct
-- [ ] `LINE_ITEM_TOTAL = units × RATE − adjustments`; **INVOICE_TOTAL = Σ line totals**
-- [ ] Single **currency** per invoice (**USD or AED**) matching engagement terms
-- [ ] Valid **TIMEKEEPER_ID** / name / classification and agreed **RATE** per fee line
-- [ ] CLIENT_ID, matter IDs and INVOICE_NUMBER match the client's records
-- [ ] Passes the client's e-billing import validation
-
----
-*Last updated: 2026-06-04 — confirm the current LEDES 1998B layout and UTBMS code sets against the LEDES Oversight Committee specification, and the client's e-billing requirements (currency, VAT handling), before use.*
-
-> **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
-
----
-
-### Step 4: إنشاء بلاغ المعاملات المشبوهة (STR/SAR) بصيغة goAML
+### Step 2: إنشاء بلاغ المعاملات المشبوهة (STR/SAR) بصيغة goAML
 
 **Type:** Skill  
 **Region:** uae  
 **Skill ID:** `08e9fa43-3e4a-4153-8091-ec3327262aa4`
 
 حوّل بيانات حالة الاشتباه إلى بلاغ goAML بصيغة XML — بلاغ معاملة مشبوهة (STR) أو نشاط مشبوه (SAR) — يُقدَّم لوحدة المعلومات المالية (FIU) في مصرف الإمارات المركزي عبر منصة goAML — تحديد نوع البلاغ، وكتلة المعاملات بأطرافها ومبالغها بالدرهم أو كتلة النشاط، وتحديد الأشخاص والحسابات والكيانات بالكامل (الهوية الإماراتية/الجواز)، وصياغة أسباب الاشتباه، وعدم التنبيه، والتحقق من المخطط، مع مثال
-
 
 **Full skill instructions — إنشاء بلاغ المعاملات المشبوهة (STR/SAR) بصيغة goAML:**
 
@@ -298,14 +122,13 @@ Emitted as the goAML STR XML and uploaded to the FIU goAML portal.
 
 ---
 
-### Step 5: تقديم إخطار وتقرير قواعد الجوهر الاقتصادي (ESR)
+### Step 3: تقديم إخطار وتقرير قواعد الجوهر الاقتصادي (ESR)
 
 **Type:** Skill  
 **Region:** uae  
 **Skill ID:** `eea31f30-fe32-4607-aaea-ba8271c0dd83`
 
 حوّل بيانات الأنشطة ذات الصلة والدخل إلى إخطار وتقرير قواعد الجوهر الاقتصادي (ESR) عبر بوابة وزارة المالية — تفاصيل المرخَّص له والسنة المالية والنشاط ذي الصلة، ودخل النشاط، وأنشطة توليد الدخل الأساسية (CIGAs)، ومؤشرات الجوهر من الموظفين والمقار والنفقات في الإمارات، والإدارة والتوجيه عبر اجتماعات مجلس الإدارة، والإعفاءات، مع مثال ومراعاة المهل والقرار الوزاري رقم 100 لسنة 2020
-
 
 **Full skill instructions — تقديم إخطار وتقرير قواعد الجوهر الاقتصادي (ESR):**
 
@@ -384,14 +207,13 @@ Filed on the MoF ESR Portal within the deadlines for the financial year.
 
 ---
 
-### Step 6: تقديم إقرار المالك المستفيد الحقيقي (UBO)
+### Step 4: تقديم إقرار المالك المستفيد الحقيقي (UBO)
 
 **Type:** Skill  
 **Region:** uae  
 **Skill ID:** `8f991a00-d93b-487d-a051-7e0eda77e2be`
 
 حوّل هيكل الملكية والسيطرة إلى إقرار المالك المستفيد الحقيقي (UBO) لدى السجل التجاري أو سلطة المنطقة الحرة وفق قرار مجلس الوزراء رقم 109 لسنة 2023 — سجل المستفيدين الحقيقيين، وسجل الشركاء والمساهمين، وسجل المديرين بالوكالة، وتتبّع الشخص الطبيعي الذي يملك أو يسيطر على 25% أو أكثر، والهوية الإماراتية أو الجواز، وأساس وتواريخ الانتفاع، مع مثال ومراعاة مهلة الإخطار بالتغييرات
-
 
 **Full skill instructions — تقديم إقرار المالك المستفيد الحقيقي (UBO):**
 
@@ -466,6 +288,178 @@ Filed with the licensing authority and kept current as ownership changes.
 
 ---
 *Last updated: 2026-06-04 — confirm the current schema/version, registers, exemptions, thresholds, identifiers, and deadlines against current authority (relevant Registrar / free-zone authority, Cabinet Resolution No. 109 of 2023) guidance before use; DIFC/ADGM maintain separate regimes.*
+
+> **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
+
+---
+
+### Step 5: إنشاء فهرس الإفصاح للتحكيم (DIFC-LCIA / DIAC) بصيغة PDF/A وملف CSV
+
+**Type:** Skill  
+**Region:** uae  
+**Skill ID:** `5df627fc-0589-46a8-82d1-b23c3faccbc8`
+
+حوّل مجموعة من المستندات إلى فهرس إفصاح للتحكيم في مركز دبي المالي العالمي (DIFC-LCIA) أو مركز دبي للتحكيم الدولي (DIAC) — مستندات بصيغة PDF/A للأرشفة مع ملف CSV للبيانات الوصفية وفق قواعد IBA لأخذ الأدلة لعام 2020 (المادة 3): معرّف المستند والتاريخ والمؤلف والمستلم والوصف الدقيق والصلة والأهمية والحيازة والسيطرة، وسجل الامتياز/السرية (المادة 9)، واللغة والترجمة وقيمة التجزئة، مع مثال
+
+**Full skill instructions — إنشاء فهرس الإفصاح للتحكيم (DIFC-LCIA / DIAC) بصيغة PDF/A وملف CSV:**
+
+# Build DIFC/DIAC Arbitration Disclosure Index (PDF/A + metadata CSV)
+
+## Skill: Turn a document collection into a DIFC/DIAC disclosure index
+
+**Region:** United Arab Emirates
+**Category:** Legal / Arbitration
+**Does:** Takes a collection of evidentiary documents and assembles the **disclosure index** — archival **PDF/A** document set plus a **metadata CSV** capturing the fields a Request to Produce uses — for document production in **DIFC-LCIA / DIAC** arbitration, following the **IBA Rules on the Taking of Evidence in International Arbitration (2020)**.
+**Spec:** DIFC-LCIA / **DIAC** arbitration practice — disclosure index per **IBA Rules on the Taking of Evidence (2020), Article 3** (current version)
+
+> In DIFC/DIAC seated arbitrations, document production is commonly governed by the **IBA Rules on the Taking of Evidence (2020)**. Article 3 frames Requests to Produce by **description, relevance/materiality and possession/custody/control**. This skill produces an exhibit-ready set: each document rendered as **PDF/A** (archival) with a **metadata CSV** describing it. Column/field names below follow the IBA Article 3 production fields, not a verbatim schema; DIAC applies its 2022 Arbitration Rules.
+
+---
+## When this applies
+- A party is producing (or logging for a Redfern Schedule / privilege log) documents in a DIFC-LCIA or DIAC arbitration and needs a consistent, searchable index.
+- The tribunal has ordered production by reference to the **IBA Rules (2020)**, or the parties have adopted them.
+- Bundles must be delivered in a stable archival format (PDF/A) with reliable metadata for the tribunal and opposing counsel.
+
+---
+## Structure (documents → index)
+```
+Per document (rendered as PDF/A) and one CSV row (following IBA Art. 3 fields):
+  DocID                exhibit / bates reference (unique, sequential)
+  Filename             the PDF/A file name
+  Date                 document date (ISO YYYY-MM-DD)
+  Author / From        author or sender
+  Recipient / To       recipient(s); cc
+  DocumentType         email, contract, invoice, memo, etc.
+  Description          narrow & specific description (IBA Art. 3.3(a))
+  Relevance/Materiality reason the document is relevant & material (Art. 3.3(b))
+  Custody/Control      possession, custody or control basis (Art. 3.3(c))
+  Privilege            none / privileged / redacted + ground (Art. 9)
+  Confidentiality      confidentiality designation
+  Language / Translation original language; translation reference if any
+  PageCount, Hash      pages; file hash for integrity
+```
+
+---
+## Data rules
+- **One CSV row per produced document**, keyed by a unique sequential **DocID**; the Filename column must point to the actual PDF/A file.
+- **PDF/A for archival fidelity:** documents are rendered/converted to **PDF/A** so the bundle is self-contained and stable; native files may accompany where format matters (spreadsheets).
+- **IBA Art. 3 discipline:** the **Description** must be narrow and specific, **Relevance/Materiality** stated, and **possession/custody/control** identified; documents withheld on **privilege** (IBA Art. 9) are logged, not produced, with the ground.
+- **Integrity:** a **hash** per file and a stable DocID let the tribunal and opponent verify the set; redactions are flagged in the Privilege/Confidentiality columns.
+- **Bilingual context:** original language is recorded; Arabic/English translations are cross-referenced (DIFC proceedings are typically in English; onshore DIAC matters may involve Arabic).
+- Costs/expenses referenced elsewhere are in **AED** where applicable; this index itself is descriptive, not financial.
+
+---
+## Worked example (outline)
+```
+DOC-00012, "DOC-00012_supply-agreement.pdf", 2023-04-11,
+  Author: Claimant CFO; Recipient: Respondent; Type: contract;
+  Description: "Executed supply agreement dated 11 Apr 2023 between the parties";
+  Relevance: "Establishes delivery obligations in dispute"; Custody: "Claimant's possession";
+  Privilege: none; Confidentiality: confidential; Language: English;
+  PageCount: 14; Hash: sha256:ab12...
+DOC-00013 ... (email chain, partially redacted — privilege: legal advice, Art. 9.2(b))
+```
+The PDF/A set plus the metadata CSV is exchanged per the production order / Redfern Schedule.
+
+---
+## Validation checklist
+- [ ] One CSV row per document; **DocID** unique & sequential; Filename resolves to the PDF/A
+- [ ] Documents rendered as **PDF/A** (archival); native files attached where needed
+- [ ] **Description** narrow & specific; **Relevance/Materiality** and **Custody/Control** stated (IBA Art. 3)
+- [ ] Withheld documents **logged with privilege ground** (IBA Art. 9), not produced
+- [ ] **Hash** per file and redaction/confidentiality flags present
+- [ ] Original language recorded; translations cross-referenced
+- [ ] Index aligns with the production order / Redfern Schedule and DIFC-LCIA or DIAC (2022 Rules) directions
+
+---
+*Last updated: 2026-06-04 — confirm the current schema/version, the applicable IBA Rules (2020) and DIAC/DIFC-LCIA rules, identifiers, and procedural directions against current authority (difc.ae / diac.ae / tribunal orders) guidance before use.*
+
+> **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
+
+---
+
+### Step 6: إنشاء فاتورة قانونية بصيغة LEDES 1998B (UTBMS، بالدولار/الدرهم)
+
+**Type:** Skill  
+**Region:** uae  
+**Skill ID:** `547b8f73-010d-4eb9-bc79-7fb2f2887c16`
+
+حوّل ساعات العمل والمصروفات القانونية في الإمارات إلى فاتورة LEDES 1998B — ملف نصي مفصول بالشرطة العمودية بترتيب حقول ثابت ولجنة LEDES، مع أكواد UTBMS للمهام والأنشطة والمصروفات، وأسطر الأتعاب والمصروفات وحسابها، وإجمالي الفاتورة، وثبات العملة (دولار أمريكي أو درهم)، وبيانات القائم بالعمل ومعرّفات العميل والقضية، لاستخدام الإدارات القانونية للشركات ومكاتب المحاماة، مع مثال
+
+**Full skill instructions — إنشاء فاتورة قانونية بصيغة LEDES 1998B (UTBMS، بالدولار/الدرهم):**
+
+# Build UAE Legal LEDES 1998B Invoice (UTBMS, USD/AED)
+
+## Skill: Turn UAE legal time & expenses into a LEDES 1998B invoice
+
+**Region:** United Arab Emirates
+**Category:** Legal / Arbitration
+**Does:** Takes a law firm's (or in-house team's) recorded time and expenses for a UAE matter and assembles the **LEDES 1998B** electronic invoice — the pipe-delimited fixed-layout file, coded with **UTMBS** task/activity/expense codes, that corporate clients ingest into e-billing systems.
+**Spec:** LEDES Oversight Committee — **LEDES 1998B** (pipe-delimited) using **UTBMS** code sets, in **USD or AED** (current version)
+
+> **LEDES 1998B** is the long-standing pipe-delimited legal e-billing format published by the LEDES Oversight Committee. Each line item carries a **UTBMS** task code (e.g. L-series litigation / B-series business) and an activity or expense code. UAE corporate legal departments and outside counsel use it for matter billing; amounts are commonly in **USD** for international clients or **AED** for local billing. Field names below follow the LEDES 1998B record layout, not a verbatim schema.
+
+---
+## When this applies
+- A law firm bills a corporate client (or an in-house team allocates cost) for a UAE matter through an e-billing platform that ingests **LEDES 1998B**.
+- Time and expense entries are coded with **UTBMS** and need to be exported as the fixed pipe-delimited file rather than a PDF invoice.
+- Both contentious (arbitration/litigation) and advisory matters are billed this way; currency is set by the client (USD or AED).
+
+---
+## Structure (time/expense → LEDES 1998B)
+```
+File header (following the form):
+  LEDES1998B[]  field-name header line, then one [] -terminated line per item
+
+Per line item (key fields):
+  INVOICE_DATE, INVOICE_NUMBER
+  CLIENT_ID, LAW_FIRM_MATTER_ID, INVOICE_TOTAL
+  BILLING_START_DATE, BILLING_END_DATE
+  LINE_ITEM_NUMBER
+  EXP/FEE/INV_ADJ_TYPE          F = fee, E = expense
+  LINE_ITEM_NUMBER_OF_UNITS     hours (fees) / quantity (expenses)
+  LINE_ITEM_ADJUSTMENT_AMOUNT
+  LINE_ITEM_TOTAL               units x rate (- adjustments)
+  LINE_ITEM_DATE
+  LINE_ITEM_TASK_CODE           UTBMS task (e.g. L210, B110)
+  LINE_ITEM_ACTIVITY_CODE       UTBMS activity (A101...) / expense (E101...)
+  TIMEKEEPER_ID, TIMEKEEPER_NAME, TIMEKEEPER_CLASSIFICATION
+  LINE_ITEM_DESCRIPTION
+  LAW_FIRM_ID, CLIENT_MATTER_ID, RATE
+```
+
+---
+## Data rules
+- **Pipe-delimited, fixed field order:** the file begins with `LEDES1998B[]`, then the field-name header, then each record terminated by `[]`; field order must match the header exactly or the e-billing system rejects it.
+- **UTBMS coding required:** every fee line carries a **task code** (litigation L-series, e.g. L210; business B-series, e.g. B110) and an **activity code** (A-series); expense lines carry an **expense code** (E-series).
+- **Math must foot:** `LINE_ITEM_TOTAL = units × RATE − adjustments`; **INVOICE_TOTAL = Σ line-item totals**; fees vs. expenses flagged correctly (F/E).
+- **Currency consistency:** all amounts in a single currency per invoice — **USD** for international clients or **AED** for local — matching the engagement terms; do not mix.
+- **Timekeeper integrity:** each fee line ties to a valid **TIMEKEEPER_ID**, name and classification (partner/associate/paralegal) with the agreed **RATE**.
+- **Identifiers:** CLIENT_ID, LAW_FIRM_MATTER_ID / CLIENT_MATTER_ID and INVOICE_NUMBER must match the client's records; VAT, where applicable, is handled per the client's e-billing configuration.
+
+---
+## Worked example (outline)
+```
+LEDES1998B[]
+INVOICE_DATE|INVOICE_NUMBER|CLIENT_ID|LAW_FIRM_MATTER_ID|INVOICE_TOTAL|...[]
+20260531|INV-7781|ACME-UAE|M-2026-014|3550.00|20260501|20260531|1|F|6.00|0.00|3000.00|20260512|L210|A103|TK-101|A. Counsel|Partner|"Draft Statement of Defence"|FIRMX|M-2026-014|500.00[]
+20260531|INV-7781|ACME-UAE|M-2026-014|3550.00|...|2|E|1.00|0.00|550.00|20260520|...|E118|...|"Arbitration filing fee"|...[]
+Invoice total = 3,550.00 (USD) = 3,000.00 fees + 550.00 expense
+```
+The file is uploaded to the client's e-billing system for review and payment.
+
+---
+## Validation checklist
+- [ ] File opens with `LEDES1998B[]` + field-name header; each record terminated by `[]`, field order matching the header
+- [ ] Every fee line has a **UTBMS task + activity code**; expense lines an **E-series** code; F/E flag correct
+- [ ] `LINE_ITEM_TOTAL = units × RATE − adjustments`; **INVOICE_TOTAL = Σ line totals**
+- [ ] Single **currency** per invoice (**USD or AED**) matching engagement terms
+- [ ] Valid **TIMEKEEPER_ID** / name / classification and agreed **RATE** per fee line
+- [ ] CLIENT_ID, matter IDs and INVOICE_NUMBER match the client's records
+- [ ] Passes the client's e-billing import validation
+
+---
+*Last updated: 2026-06-04 — confirm the current LEDES 1998B layout and UTBMS code sets against the LEDES Oversight Committee specification, and the client's e-billing requirements (currency, VAT handling), before use.*
 
 > **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
 

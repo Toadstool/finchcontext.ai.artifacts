@@ -15,43 +15,13 @@ Complex, multi-step Risk, Compliance & Legal process for Canada: the risk & inte
 
 **Type:** Custom
 
-Collect the source data for the Canada Risk, Compliance & Legal cycle (PDFs, CSVs, ledger/payroll exports, JSON). Confirm the legal entity, identifiers (tax / registration numbers) and the period in scope, then confirm which of these outputs are required this cycle: Build a LEDES 1998B Billing File — Canada; Build a Sedona Canada Affidavit of Documents Schedule; Build a FINTRAC STR / LCTR Batch Report.
+Collect the source data for the Canada Risk, Compliance & Legal cycle (PDFs, CSVs, ledger/payroll exports, JSON). Confirm the legal entity, identifiers (tax / registration numbers) and the period in scope, then confirm which of these outputs are required this cycle: Build a FINTRAC STR / LCTR Batch Report; Build a LEDES 1998B Billing File — Canada; Build a Sedona Canada Affidavit of Documents Schedule.
 
 > **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
 
 ---
 
-### Step 2: Build a LEDES 1998B Billing File — Canada
-
-**Type:** Skill  
-**Region:** canada  
-**Skill ID:** `70cb1b5d-82f1-4d2e-aaed-e1817951bb7b`
-
-Convert Canadian law-firm time and disbursement entries into a LEDES 1998B pipe-delimited e-billing file — CAD amounts, GST/HST/PST handling, UTBMS task/activity/expense codes, invoice-total reconciliation, and a worked example
-
-
-[View skill details →](/ai-artifacts/legal/skills/build-ledes-1998b-billing-canada.html)
-
-> **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
-
----
-
-### Step 3: Build a Sedona Canada Affidavit of Documents Schedule
-
-**Type:** Skill  
-**Region:** canada  
-**Skill ID:** `f4f0a111-8629-44a0-8376-01852cd1bb7e`
-
-Convert a reviewed document set into an Affidavit of Documents schedule (Schedules A/B/C) aligned to the Sedona Canada Principles — producible vs privileged vs former-possession, privilege grounds, dispositions, and a worked example
-
-
-[View skill details →](/ai-artifacts/legal/skills/build-sedona-affidavit-of-documents.html)
-
-> **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
-
----
-
-### Step 4: Build a FINTRAC STR / LCTR Batch Report
+### Step 2: Build a FINTRAC STR / LCTR Batch Report
 
 **Type:** Skill  
 **Region:** canada  
@@ -59,8 +29,35 @@ Convert a reviewed document set into an Affidavit of Documents schedule (Schedul
 
 Convert a suspicion case or large-cash transactions into a FINTRAC STR/LCTR batch report — reporting entity, transactions with starting/completing actions, conductors, CAD amounts, reasons for suspicion, and a worked example
 
-
 [View skill details →](/ai-artifacts/risk-compliance-privacy/skills/build-fintrac-str-batch.html)
+
+> **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
+
+---
+
+### Step 3: Build a LEDES 1998B Billing File — Canada
+
+**Type:** Skill  
+**Region:** canada  
+**Skill ID:** `70cb1b5d-82f1-4d2e-aaed-e1817951bb7b`
+
+Convert Canadian law-firm time and disbursement entries into a LEDES 1998B pipe-delimited e-billing file — CAD amounts, GST/HST/PST handling, UTBMS task/activity/expense codes, invoice-total reconciliation, and a worked example
+
+[View skill details →](/ai-artifacts/legal/skills/build-ledes-1998b-billing-canada.html)
+
+> **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
+
+---
+
+### Step 4: Build a Sedona Canada Affidavit of Documents Schedule
+
+**Type:** Skill  
+**Region:** canada  
+**Skill ID:** `f4f0a111-8629-44a0-8376-01852cd1bb7e`
+
+Convert a reviewed document set into an Affidavit of Documents schedule (Schedules A/B/C) aligned to the Sedona Canada Principles — producible vs privileged vs former-possession, privilege grounds, dispositions, and a worked example
+
+[View skill details →](/ai-artifacts/legal/skills/build-sedona-affidavit-of-documents.html)
 
 > **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
 

@@ -7,7 +7,6 @@ Complex, multi-step Corporate Tax & Statutory Reporting process for Hungary: the
 **Skill steps:** 3  
 **Agent ID:** `622203e2-d955-52b6-b3ad-e16fb7ed1e23`
 
-
 This is the complete, self-contained agent: every skill step below includes the skill's full instructions inline, so you can paste this whole document into Claude or ChatGPT, add your data, and run the process end to end.
 
 ---
@@ -31,7 +30,6 @@ Collect the source data for the Hungary Corporate Tax & Statutory Reporting cycl
 **Skill ID:** `dd7cf973-2791-41a6-9d49-32e64e89baea`
 
 Alakítsa át a vállalkozás adatait (árbevétel, létszám, termelés, árak stb.) kötelező OSAP statisztikai kérdőívvé a KSH-hoz, a KSH-ELEKTRA / iFORM portálon, CSV vagy dataXML formátumban — az adatszolgáltató (statisztikai számjel / adószám), az OSAP-szám és a vonatkozási időszak, a kérdőív mezőkódjaihoz rendelt adatcellák a megadott mértékegységekkel, a beépített összefüggés-ellenőrzések, a nemleges adatszolgáltatás és a helyesbítés kezelésével, kidolgozott példával
-
 
 **Full skill instructions — KSH OSAP statisztikai kérdőív létrehozása (KSH-ELEKTRA / iFORM):**
 
@@ -117,7 +115,6 @@ Uploaded as CSV/dataXML to KSH-ELEKTRA (iFORM), validated against the questionna
 **Skill ID:** `356dc979-cead-4091-816d-4682d94df53f`
 
 Alakítsa át a kibocsátó konszolidált IFRS éves pénzügyi beszámolóját ESEF (European Single Electronic Format) jelentéssé Inline XBRL (iXBRL) formátumban, XHTML-be ágyazva, az MNB-hez (tőkepiaci kibocsátói felügyelet) történő benyújtáshoz és a BÉT csatornákon való közzétételhez — a fő kimutatások részletes (detail) címkézése és a kiegészítő mellékletek blokk-címkézése a 2025-ös IFRS taxonómia szerint, a kiterjesztések (extension) bekötésével (anchoring) és az ESEF beadási szabályok szerinti validálással, LEI-azonosítóval, kidolgozott példával
-
 
 **Full skill instructions — ESEF éves pénzügyi beszámoló (Inline XBRL XHTML) létrehozása:**
 
@@ -207,7 +204,6 @@ Produced as a single iXBRL XHTML package, validated against ESEF/IFRS-2025 rules
 **Skill ID:** `111d684e-82c6-4c21-acc5-85a0106cbd36`
 
 Alakítsa át a társaság éves beszámolóját elektronikus e-beszámoló adattá — mérleg, eredménykimutatás és kiegészítő melléklet —, amelyet az Igazságügyi Minisztérium Online Beszámoló- és Űrlapkitöltő Rendszerén (OBR) keresztül, Cégkapun át nyújtanak be — cégadatok és üzleti év, a mérlegfőösszeg és az eredmény egyezősége, a beszámoló típusa, és egy kidolgozott példa
-
 
 **Full skill instructions — Éves beszámoló benyújtása (OBR e-beszámoló):**
 

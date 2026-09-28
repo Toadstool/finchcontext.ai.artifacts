@@ -15,7 +15,7 @@
 
 - An Irish VAT-registered trader making intra-Community supplies of goods or B2B services to VAT-registered customers in other EU member states.
 - Use it to list each customer and the value supplied for the period.
-- Not for the VAT3 return or the annual RTD (see `vat/build-rtd-return.md`).
+- Not for the VAT3 return or the annual RTD (see `indirect-tax-trade/skills/build-rtd-return.md`).
 
 ---
 

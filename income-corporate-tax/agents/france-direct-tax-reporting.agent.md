@@ -29,7 +29,6 @@ Collect the source data for the France Corporate Tax & Statutory Reporting cycle
 
 Convert fees and commissions paid to third parties into the French DAS2 declaration — per-beneficiary identity and amounts by nature — filed through the DSN / TD bilateral channel to the DGFiP
 
-
 [View skill details →](/ai-artifacts/income-corporate-tax/skills/build-das2.html)
 
 > **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
@@ -43,7 +42,6 @@ Convert fees and commissions paid to third parties into the French DAS2 declarat
 **Skill ID:** `04c483de-be6c-4bc5-b235-2ddc45eafde3`
 
 Convertit le profil de revenus et de patrimoine d’un contribuable français en un plan d’optimisation fiscale priorisé (JSON) — leviers légaux (PER, assurance-vie, déficit foncier, crédits d’impôt) avec base CGI, économie estimée et échéance.
-
 
 [View skill details →](/ai-artifacts/income-corporate-tax/skills/build-france-tax-optimization-plan.html)
 
@@ -59,7 +57,6 @@ Convertit le profil de revenus et de patrimoine d’un contribuable français en
 
 Convertissez les comptes annuels et les retraitements fiscaux d'une société en liasse fiscale — la déclaration annuelle de résultats (formulaires fiscaux et tableaux comptables) — transmise à la DGFiP via le canal EDI-TDFC (EDIFACT) par un partenaire EDI — régime réel (BIC/IS), tableaux 2050 et suivants, identifiants SIREN/SIRET, millésime, et un exemple complet prêt à télédéclarer
 
-
 [View skill details →](/ai-artifacts/income-corporate-tax/skills/build-liasse-fiscale-edi-tdfc.html)
 
 > **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
@@ -73,7 +70,6 @@ Convertissez les comptes annuels et les retraitements fiscaux d'une société en
 **Skill ID:** `32a01981-ba03-4f0f-8746-9e084be884b6`
 
 Convert securities-transaction data into the French TTF return — in-scope French equities (>€1bn cap), 0.3% base after intraday netting, exemptions (market-making, primary market, intragroup, SFT), and a worked example
-
 
 [View skill details →](/ai-artifacts/income-corporate-tax/skills/build-ttf-declaration.html)
 

@@ -7,7 +7,6 @@ Complex, multi-step Indirect Tax & E-Invoicing process for Belgium: the recurrin
 **Skill steps:** 3  
 **Agent ID:** `519f8298-a428-5e2f-afec-9e65798f8414`
 
-
 This is the complete, self-contained agent: every skill step below includes the skill's full instructions inline, so you can paste this whole document into Claude or ChatGPT, add your data, and run the process end to end.
 
 ---
@@ -31,7 +30,6 @@ Collect the source data for the Belgium Indirect Tax & E-Invoicing cycle (PDFs, 
 **Skill ID:** `d493d2b4-4c5e-46a2-8c11-a645631309f3`
 
 Convert invoice data into a Peppol BIS Billing 3.0 (EN 16931) UBL Invoice for Belgium's mandatory 2026 B2B regime — CBE/KBO 0208 endpoint, BE VAT category codes, +++/+++ structured communication, Hermes fallback
-
 
 **Full skill instructions — Build a Belgian Peppol BIS B2B E-Invoice:**
 
@@ -436,7 +434,6 @@ Normalisations shown: VAT `BE 0888.222.333` → `BE0888222333` (dots stripped); 
 
 Convert customer revenue data into the Belgian annual VAT client-listing XML for Intervat (ClientListingConsignment) — declarant header, one Client per VAT-registered customer over EUR 250 turnover with turnover and VAT, plus nil and replacement listings, due 31 March
 
-
 **Full skill instructions — Build the Annual Client Listing XML:**
 
 # Build customer revenue data into the Annual Client Listing XML (Intervat)
@@ -669,7 +666,6 @@ Normalisations shown: VAT numbers `BE 0888.222.333` / `BE 0455.111.222` / `BE 06
 **Skill ID:** `02fa7c68-1526-4ebf-b94f-cdf75745da55`
 
 Convert a VAT ledger into the Belgian periodic VAT-return XML for Intervat (FOD Financien / SPF Finances) — declarant, monthly/quarterly period, and each total mapped to its official grid (00-03, 44-49, 54-59, 81-91) with the payable grid 71 / refundable grid 72 balance
-
 
 **Full skill instructions — File the Periodic VAT Return via Intervat:**
 

@@ -29,7 +29,6 @@ Collect the source data for the Slovakia Indirect Tax & E-Invoicing cycle (PDFs,
 
 Preveďte bežné fakturačné údaje na platnú faktúru EN 16931 UBL 2.1 (Peppol BIS Billing 3.0) pre slovenské B2G podanie do IS EFA a B2B výmenu cez Peppol — identifikátory customization/profile, mapovanie strán/riadkov/daní, kódy kategórií DPH, pravidlá výpočtu a vyriešený príklad pripravený na schematronovú validáciu
 
-
 [View skill details →](/ai-artifacts/einvoicing/skills/generate-en16931-ubl-xml.html)
 
 > **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
@@ -43,7 +42,6 @@ Preveďte bežné fakturačné údaje na platnú faktúru EN 16931 UBL 2.1 (Pepp
 **Skill ID:** `b8f0c3a6-5d12-4e9b-8a47-2c6f1e0d9b35`
 
 Preveďte evidenciu DPH na slovenské daňové priznanie k DPH vo formáte XML pre Finančnú správu (eDane) — DPH na výstupe v základnej a zníženej sadzbe, nadobudnutie z EÚ a reverse charge, odpočítanie dane (plné/pomerné/koeficient), výpočet vlastnej daňovej povinnosti alebo nadmerného odpočtu, zosúladenie s kontrolným výkazom (KVDPH) a súhrnným výkazom (SVDPH), s vyriešeným príkladom
-
 
 [View skill details →](/ai-artifacts/indirect-tax-trade/skills/build-dphv-xml.html)
 
@@ -59,7 +57,6 @@ Preveďte evidenciu DPH na slovenské daňové priznanie k DPH vo formáte XML p
 
 Preveďte pohyby tovaru v rámci EÚ na hlásenie Intrastat-SK vo formáte XML pre Finančnú správu (štatistika pre Štatistický úrad SR) — prijatie a odoslanie, kódy tovaru podľa kombinovanej nomenklatúry (CN8), členský štát a krajina pôvodu, druh obchodu, druh dopravy, čistá hmotnosť a doplnková merná jednotka, fakturovaná a štatistická hodnota, prah oslobodenia, mesačné a negatívne hlásenie a zosúladenie s DPHv/SVDPH, s vyriešeným príkladom
 
-
 [View skill details →](/ai-artifacts/indirect-tax-trade/skills/build-intrastat-sk-xml.html)
 
 > **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
@@ -74,7 +71,6 @@ Preveďte pohyby tovaru v rámci EÚ na hlásenie Intrastat-SK vo formáte XML p
 
 Preveďte podrobné transakcie DPH na kontrolný výkaz DPH (KVDPH) vo formáte XML pre Finančnú správu (eDane) — sekcie A.1/A.2/B.1/B.2/B.3/C/D, základ dane a DPH podľa sadzby, agregované zjednodušené faktúry, opravné a dodatočné výkazy a zosúladenie s daňovým priznaním k DPH, s vyriešeným príkladom (schéma KVDPHv25 platná od 1.1.2025)
 
-
 [View skill details →](/ai-artifacts/indirect-tax-trade/skills/build-kvdph-xml.html)
 
 > **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
@@ -88,7 +84,6 @@ Preveďte podrobné transakcie DPH na kontrolný výkaz DPH (KVDPH) vo formáte 
 **Skill ID:** `2755d0c5-7c80-46a0-abb2-b1af7306bf23`
 
 Preveďte záznamy o intrakomunitárnych dodaniach na súhrnný výkaz k DPH (SVDPH) vo formáte XML pre Finančnú správu (eDane) — IČ DPH dodávateľa a obdobie (mesiac/štvrťrok), riadky podľa IČ DPH odberateľa a kódu transakcie (0=tovar, 1=trojstranný obchod ako prvý odberateľ, 2=služby), agregácia hodnôt na odberateľa, voľba štvrťročného obdobia pri prahu 50 000 EUR, riadny/opravný/dodatočný výkaz a zosúladenie s DPHv a KVDPH, s vyriešeným príkladom (schéma SVDPHv20)
-
 
 [View skill details →](/ai-artifacts/indirect-tax-trade/skills/build-svdph-xml.html)
 

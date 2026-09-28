@@ -7,7 +7,6 @@ Complex, multi-step End-to-End Compliance process for South Korea: the whole-of-
 **Skill steps:** 5  
 **Agent ID:** `d4c8db2f-9805-5be0-a2ce-457179b5c5f2`
 
-
 This is the complete, self-contained agent: every skill step below includes the skill's full instructions inline, so you can paste this whole document into Claude or ChatGPT, add your data, and run the process end to end.
 
 ---
@@ -31,7 +30,6 @@ Collect the source data for the South Korea End-to-End Compliance cycle (PDFs, C
 **Skill ID:** `428e9113-cc3b-40bf-9908-8b90ef27dbac`
 
 Convert ordinary sale data into the mandatory NTS electronic tax invoice (전자세금계산서) XML issued through e-세로 / HomeTax (홈택스) — supplier and buyer business registration numbers (사업자등록번호), line items, supply value (공급가액), 10% VAT (부가가치세), the NTS-assigned approval number (승인번호), and a worked example.
-
 
 **Full skill instructions — Build Korean Electronic Tax Invoice (전자세금계산서) XML:**
 
@@ -171,7 +169,6 @@ The signed XML is transmitted to the NTS via e-세로 / HomeTax (홈택스) or a
 
 Convert payroll and payment data into the withholding tax return (원천징수이행상황신고서) filed via HomeTax (홈택스) — withheld income tax on wage/salary income (근로소득), business/freelance income (사업소득) and other income, NTS income codes, the accompanying local income tax (지방소득세), and a worked example.
 
-
 **Full skill instructions — Build Korean Withholding Tax Return (원천징수이행상황신고서):**
 
 # Build Korean Withholding Tax Return (원천징수이행상황신고서)
@@ -281,7 +278,6 @@ Filed via HomeTax (홈택스) by the 10th of the following month; 지방소득�
 **Skill ID:** `0528ba09-09dd-46d9-810c-50012e35ef10`
 
 Convert annual wage/salary income (근로소득) and deduction data into the year-end tax settlement (연말정산) dataset filed via HomeTax (홈택스) — reconciling withheld income tax against the final liability using income deductions (소득공제) and tax credits (세액공제) seeded from the simplified data service (간소화자료), with a worked example.
-
 
 **Full skill instructions — Build Korean Year-End Tax Settlement (연말정산) Dataset:**
 
@@ -411,7 +407,6 @@ The employer settles the difference in the February payroll and files the 근로
 
 Convert a period's sales and purchase data into the VAT return (부가가치세 신고서) dataset filed via HomeTax (홈택스) — output tax (매출세액) and input tax (매입세액), taxable vs zero-rated split, the sales and purchase tax-invoice schedules (세금계산서합계표) by counterparty, payable/refund, and a worked example.
 
-
 **Full skill instructions — Build Korean VAT Return (부가가치세 신고서) for HomeTax:**
 
 # Build Korean VAT Return (부가가치세 신고서) for HomeTax
@@ -536,7 +531,6 @@ Filed via HomeTax (홈택스) with the sales and purchase 세금계산서합계�
 
 Convert payroll and personnel data into the four major social insurances (4대 사회보험) report filed via the 4insure center — national pension (국민연금), health insurance (건강보험), employment insurance (고용보험) and industrial accident insurance (산재보험), covering acquisition (자격취득), loss (자격상실) and monthly remuneration/contributions, with a worked example.
 
-
 **Full skill instructions — Build Korean Four Major Social Insurances (4대 사회보험) Report:**
 
 # Build Korean Four Major Social Insurances (4대 사회보험) Report
@@ -609,7 +603,7 @@ Each insurer assigns its own management number; the same wage may map to slightl
 ## Worked example (acquisition + monthly contribution, outline)
 
 ```
-사업장관리번호 1208800997x   사업자등록번호 120-88-00997
+사업장관리번호 1208800995x   사업자등록번호 120-88-00995
 
 자격취득신고
   성명 홍길동   주민등록번호 900101-1******   취득일 2026-05-01
@@ -641,7 +635,7 @@ Filed through the 4대사회보험 정보연계센터 (4insure) / EDI; each insu
 
 ---
 
-*Last updated: 2026-06-04 — confirm the active schema version, field codes, and NTS/HomeTax requirements against the current National Tax Service specifications before use.*
+*Last updated: 2026-09-27 — confirm the active schema version, field codes, and NTS/HomeTax requirements against the current National Tax Service specifications before use.*
 
 > **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
 

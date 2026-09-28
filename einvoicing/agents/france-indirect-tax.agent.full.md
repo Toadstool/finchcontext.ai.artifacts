@@ -7,7 +7,6 @@ Complex, multi-step Indirect Tax & E-Invoicing process for France: the recurring
 **Skill steps:** 6  
 **Agent ID:** `6fc3fd25-ff98-5009-904c-55dc17b357ce`
 
-
 This is the complete, self-contained agent: every skill step below includes the skill's full instructions inline, so you can paste this whole document into Claude or ChatGPT, add your data, and run the process end to end.
 
 ---
@@ -31,7 +30,6 @@ Collect the source data for the France Indirect Tax & E-Invoicing cycle (PDFs, C
 **Skill ID:** `2dfdb870-5e46-41a7-bcce-d98045571be1`
 
 Transformez des données de facture en facture électronique structurée dans un des formats socle (UBL 2.1, UN/CEFACT CII ou Factur-X hybride) conforme à la norme EN 16931 et aux extensions françaises (données CTC), pour routage via une Plateforme de Dématérialisation Partenaire (PDP) certifiée dans le modèle en Y de la réforme de la facturation électronique — identification SIREN/SIRET et routage par l'annuaire, taux et codes catégorie de TVA, totaux HT/TVA/TTC selon les règles EN 16931, statuts de cycle de vie ; complément du module Factur-X
-
 
 **Full skill instructions — Générer une facture électronique pour routage via PDP (UBL 2.1 / CII — EN 16931):**
 
@@ -107,7 +105,6 @@ Validated against EN 16931 + French CTC rules and transmitted to the buyer throu
 
 Transformez les transactions hors champ de la facturation électronique obligatoire (ventes B2C, opérations B2B internationales/intracommunautaires et exportations) ainsi que les encaissements en jeu de données d'e-reporting transmis à la DGFiP via une Plateforme de Dématérialisation Partenaire (PDP) certifiée, dans le modèle en Y — identification SIREN/SIRET et TVA intracommunautaire, bases par taux et TVA, données de paiement pour l'exigibilité sur les services, rapprochement et pré-remplissage de la CA3 (réforme 2026–2027)
 
-
 **Full skill instructions — Générer les données d'e-reporting de transaction et de paiement (DGFiP via PDP):**
 
 # Build French E-Reporting Transaction Data (DGFiP via PDP)
@@ -181,7 +178,6 @@ Transmitted to the DGFiP through the certified PDP; totals reconcile with the CA
 **Skill ID:** `4eaac6af-d523-4c96-9090-7579a3af758a`
 
 Convertissez des données de facture ordinaires en charge utile XML UN/CEFACT CII intégrée sous le nom factur-x.xml dans un PDF/A-3 Factur-X — identifiants de profil/spécification, correspondance SIREN/SIRET et TVA, codes de catégorie de TVA, règles de calcul des totaux et un exemple complet prêt pour la validation EN 16931 et le routage via une PDP
-
 
 **Full skill instructions — Générer le XML de facture Factur-X (EN 16931):**
 
@@ -348,7 +344,6 @@ When building the full Factur-X file, embed this XML as `factur-x.xml` in a PDF/
 
 Transformez les livraisons intracommunautaires B2B (biens et prestations de services taxables chez le preneur) en état récapitulatif TVA (ERTVA), déposé auprès de la Douane (DGDDI) via le portail DEBWEB2 au format EMEBI-XML — numéro de TVA intracommunautaire du client, code régime (21 biens, 30 services B2B, triangulaire), montant fiscal en euros, dépôt mensuel sans seuil, distinct de l'enquête statistique EMEBI, avec rapprochement aux lignes intracommunautaires exonérées de la CA3
 
-
 **Full skill instructions — Générer l'état récapitulatif TVA (ERTVA — DEBWEB2 / EMEBI-XML):**
 
 # Build French VAT Recapitulative Statement (ERTVA — DEBWEB2/EMEBI-XML)
@@ -418,7 +413,6 @@ Uploaded as EMEBI-XML (or keyed) into DEBWEB2 and transmitted to the DGDDI; tota
 **Skill ID:** `1f6b8d04-3e97-4a2c-8b59-0d7f3e6c1a48`
 
 Transformez les données de TVA en déclaration CA3 (régime réel normal) transmise à la DGFiP via le canal EDI-TVA (EDIFACT) par un partenaire EDI — TVA collectée par taux (20 %, 10 %, 5,5 %, 2,1 %), autoliquidation des acquisitions intracommunautaires, TVA déductible (immobilisations / autres biens et services), coefficient de déduction, résultat (TVA nette due ou crédit de TVA) et un exemple complet
-
 
 **Full skill instructions — Générer la déclaration de TVA CA3 (EDI-TVA):**
 
@@ -514,7 +508,6 @@ Emitted as the EDI-TVA CA3 message and transmitted via the partenaire EDI to the
 **Skill ID:** `c5dbf7c1-1285-4bc1-a960-e052514be8c6`
 
 Convertissez les mouvements de biens intra-UE en enquête mensuelle statistique sur les échanges de biens (EMEBI, ex-DEB) — l'Intrastat français — pour dépôt auprès de la Douane (DGDDI) via le portail DEBWEB2 — sens (expédition/introduction), nomenclature NC8, valeur, masse nette, régime, pays partenaire et code nature de transaction, et un exemple complet
-
 
 **Full skill instructions — Générer l'enquête statistique EMEBI (DEBWEB2):**
 

@@ -7,7 +7,6 @@ Complex, multi-step Cash Positioning & Liquidity Forecasting process for Univers
 **Skill steps:** 3  
 **Agent ID:** `47d822ec-27aa-5cc0-b333-3b1bf4698956`
 
-
 This is the complete, self-contained agent: every skill step below includes the skill's full instructions inline, so you can paste this whole document into Claude or ChatGPT, add your data, and run the process end to end.
 
 ---
@@ -31,7 +30,6 @@ Collect the source data for the Universal Cash Positioning & Liquidity Forecasti
 **Skill ID:** `758456d8-c507-4377-ab8f-77c073608bed`
 
 Convert an ISO 20022 camt.052 intraday report into a cash-position dataset — sequence handling, OPBD/ITBD balance checks, booked vs pending entries matched to pain.001 payments
-
 
 **Full skill instructions — Parse a camt.052 Intraday Account Report:**
 
@@ -236,7 +234,6 @@ Document/BkToCstmrAcctRpt
 
 Consolidate parsed bank reports (camt.052/053, BAI2, MT940) into one dated, FX-converted group cash position — per-account balances, committed flows, target variances and the day's funding, sweep and investment actions
 
-
 **Full skill instructions — Build a Daily Group Cash Position:**
 
 # Build a Daily Group Cash Position from Bank Reports
@@ -423,7 +420,7 @@ The EUR collection is **not** a committed flow today: its value date is tomorrow
       "targetVariance": 103980.45
     },
     {
-      "accountId": "GB29BARC20040199998765",
+      "accountId": "GB29BARC20040199349876",
       "bank": "Barclays",
       "bic": "BARCGB22",
       "currency": "GBP",
@@ -461,7 +458,7 @@ The EUR collection is **not** a committed flow today: its value date is tomorrow
     {
       "id": "PR-2608",
       "type": "disbursement",
-      "account": "GB29BARC20040199998765",
+      "account": "GB29BARC20040199349876",
       "currency": "GBP",
       "amount": -214806.40,
       "certainty": "committed",
@@ -501,7 +498,7 @@ The EUR collection is **not** a committed flow today: its value date is tomorrow
       "type": "fund",
       "priority": 1,
       "from": "DE89370400440532013000",
-      "to": "GB29BARC20040199998765",
+      "to": "GB29BARC20040199349876",
       "amount": 214807.00,
       "currency": "GBP",
       "reason": "Disbursement account must cover payment run PR-2608 before release.",
@@ -549,7 +546,7 @@ Transformations shown explicitly: `412 300.55 + (38 100.00 − 96 420.10)` → `
 
 ---
 
-*Last updated: 2026-08-30 — confirm each bank's intraday cut-off times and your own FX rate source before acting on a funding or sweep instruction produced from this position.*
+*Last updated: 2026-09-27 — confirm each bank's intraday cut-off times and your own FX rate source before acting on a funding or sweep instruction produced from this position.*
 
 > **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
 
@@ -562,7 +559,6 @@ Transformations shown explicitly: `412 300.55 + (38 100.00 − 96 420.10)` → `
 **Skill ID:** `4e8992ca-7bd5-4616-a240-a1e87b40aa73`
 
 Convert AP open items, AR ageing, payroll, tax and debt schedules into a direct-method 13-week cash forecast — weekly buckets by category, rolled closing balances, minimum-cash and facility headroom tests, and variance against the prior forecast
-
 
 **Full skill instructions — Build a 13-Week Rolling Cash Flow Forecast:**
 

@@ -7,7 +7,6 @@ Complex, multi-step Corporate Tax & Statutory Reporting process for France: the 
 **Skill steps:** 4  
 **Agent ID:** `a5ea6c92-8603-5906-bdaf-21eda491188e`
 
-
 This is the complete, self-contained agent: every skill step below includes the skill's full instructions inline, so you can paste this whole document into Claude or ChatGPT, add your data, and run the process end to end.
 
 ---
@@ -32,7 +31,6 @@ Collect the source data for the France Corporate Tax & Statutory Reporting cycle
 
 Convert fees and commissions paid to third parties into the French DAS2 declaration — per-beneficiary identity and amounts by nature — filed through the DSN / TD bilateral channel to the DGFiP
 
-
 **Full skill instructions — Générer la déclaration DAS2 (honoraires):**
 
 # Générer la déclaration DAS2 (honoraires et commissions)
@@ -52,7 +50,7 @@ Convert fees and commissions paid to third parties into the French DAS2 declarat
 
 - A French business that paid fees, commissions, brokerage, rebates or benefits-in-kind to third parties (non-employees) during the year.
 - Use it to list each beneficiary and the amounts by nature, applying the reporting threshold.
-- Not for payroll (DSN salaries) or PASRAU withholding (see `social-security/build-pasrau-declaration.md`).
+- Not for payroll (DSN salaries) or PASRAU withholding (see `payroll/skills/build-pasrau-declaration.md`).
 
 ---
 
@@ -178,7 +176,6 @@ DAS2 declaration
 **Skill ID:** `04c483de-be6c-4bc5-b235-2ddc45eafde3`
 
 Convertit le profil de revenus et de patrimoine d’un contribuable français en un plan d’optimisation fiscale priorisé (JSON) — leviers légaux (PER, assurance-vie, déficit foncier, crédits d’impôt) avec base CGI, économie estimée et échéance.
-
 
 **Full skill instructions — Élaborer un plan d’optimisation fiscale (JSON):**
 
@@ -389,7 +386,6 @@ Mandatory: `taxpayer`, at least one `recommendations[]` entry, `summary.total_es
 
 Convertissez les comptes annuels et les retraitements fiscaux d'une société en liasse fiscale — la déclaration annuelle de résultats (formulaires fiscaux et tableaux comptables) — transmise à la DGFiP via le canal EDI-TDFC (EDIFACT) par un partenaire EDI — régime réel (BIC/IS), tableaux 2050 et suivants, identifiants SIREN/SIRET, millésime, et un exemple complet prêt à télédéclarer
 
-
 **Full skill instructions — Générer la liasse fiscale (EDI-TDFC):**
 
 # Build French Tax Package (Liasse fiscale — EDI-TDFC)
@@ -475,7 +471,6 @@ Transmitted as the EDI-TDFC liasse via the partenaire EDI to the DGFiP.
 **Skill ID:** `32a01981-ba03-4f0f-8746-9e084be884b6`
 
 Convert securities-transaction data into the French TTF return — in-scope French equities (>€1bn cap), 0.3% base after intraday netting, exemptions (market-making, primary market, intragroup, SFT), and a worked example
-
 
 **Full skill instructions — Build the French Financial Transaction Tax (TTF) Declaration:**
 

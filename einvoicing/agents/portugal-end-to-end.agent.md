@@ -29,7 +29,6 @@ Collect the source data for the Portugal End-to-End Compliance cycle (PDFs, CSVs
 
 Convert a month's issued invoices into the SAF-T (PT) billing AuditFile XML communicated to the Portuguese tax authority (AT) — Header (TaxAccountingBasis F), MasterFiles (customers, products, IVA tax table) and SalesInvoices with ATCUD, document hash, special-regime flags and per-rate totals; schema v1.04_01, with a worked example
 
-
 [View skill details →](/ai-artifacts/einvoicing/skills/build-saft-pt-billing.html)
 
 > **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
@@ -43,7 +42,6 @@ Convert a month's issued invoices into the SAF-T (PT) billing AuditFile XML comm
 **Skill ID:** `bd4effc2-1fe6-4895-918e-8dfed38bf15c`
 
 Convert invoicing and accounting data into the Portuguese SAF-T (PT) XML for the AT — Header, MasterFiles, GeneralLedgerEntries and SourceDocuments, ATCUD series codes, document hash chain, and taxonomy codes
-
 
 [View skill details →](/ai-artifacts/einvoicing/skills/build-saft-pt.html)
 
@@ -59,7 +57,6 @@ Convert invoicing and accounting data into the Portuguese SAF-T (PT) XML for the
 
 Convert a Portuguese taxpayer’s income and asset profile into a prioritized tax-optimization plan (JSON) — legal levers (regime simplificado, PPR, IFICI, deduções à coleta) with CIRS basis, estimated saving and deadline.
 
-
 [View skill details →](/ai-artifacts/income-corporate-tax/skills/build-portugal-tax-optimization-plan.html)
 
 > **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
@@ -74,7 +71,6 @@ Convert a Portuguese taxpayer’s income and asset profile into a prioritized ta
 
 Convert monthly payroll into the Declaração Mensal de Remunerações (DMR) XML for the AT — entity NIF, per-employee rendimento codes, IRS withholding and sobretaxa, location codes, and reconciliation
 
-
 [View skill details →](/ai-artifacts/payroll/skills/build-dmr-declaration.html)
 
 > **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
@@ -88,7 +84,6 @@ Convert monthly payroll into the Declaração Mensal de Remunerações (DMR) XML
 **Skill ID:** `05db0344-417b-45d7-9399-f25a1b4b1024`
 
 Convert a trial balance and engagement scope for a Portuguese statutory audit (Certificação Legal das Contas by a ROC/SROC) into a combined PBC request list and lead-schedule pack (CSV + JSON) — document requests mapped to SNC/IFRS captions and assertions, with current/prior balances, movements and a materiality focus flag; ISA/OROC aligned with a worked example
-
 
 [View skill details →](/ai-artifacts/reporting-audit/skills/build-roc-audit-pbc-pack.html)
 

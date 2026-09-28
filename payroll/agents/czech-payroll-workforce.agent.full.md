@@ -7,7 +7,6 @@ Complex, multi-step Payroll & Workforce Compliance process for Czech Republic: t
 **Skill steps:** 5  
 **Agent ID:** `292ba647-45ea-53f0-8558-d42e3bc7fb58`
 
-
 This is the complete, self-contained agent: every skill step below includes the skill's full instructions inline, so you can paste this whole document into Claude or ChatGPT, add your data, and run the process end to end.
 
 ---
@@ -31,7 +30,6 @@ Collect the source data for the Czech Republic Payroll & Workforce Compliance cy
 **Skill ID:** `905621c3-f4d2-4f59-af88-227358cc957e`
 
 Převeďte roční údaje o důchodovém pojištění zaměstnance na evidenční list důchodového pojištění (ELDP) ve formátu XML pro e-Podání ČSSZ (VREP/APEP) nebo ePortál — identifikace zaměstnavatele (IČO, variabilní symbol) a zaměstnance (rodné číslo), doby pojištění, vyměřovací základ, vyloučené doby, zosúladenie s PVPOJ, s příkladem připraveným k podání do 30. dubna
-
 
 **Full skill instructions — Vytvoření evidenčního listu důchodového pojištění (ELDP XML) pro ČSSZ:**
 
@@ -118,7 +116,6 @@ Emitted as an ELDP XML and submitted via VREP/APEP or ePortál ČSSZ; a copy is 
 **Skill ID:** `ac1db4e4-a1dc-4572-ae85-61f1f2b0c739`
 
 Převeďte nástupy a výstupy zaměstnanců na oznámení ONZ ve formátu XML pro e-Podání ČSSZ — identifikace zaměstnavatele (IČO, variabilní symbol), identifikace zaměstnance (rodné číslo nebo cizinecký identifikátor), druh činnosti, datum nástupu/skončení, účast na nemocenském pojištění, akce přihláška/odhláška/oprava, s příkladem připraveným k odeslání přes VREP/APEP nebo ePortál (lhůta 8 dní)
-
 
 **Full skill instructions — Vytvoření oznámení o nástupu/skončení zaměstnání (ONZ XML) pro ČSSZ:**
 
@@ -208,7 +205,6 @@ Emitted as an ONZ XML and submitted via ČSSZ e-Podání (VREP/APEP) / ePortál.
 **Skill ID:** `da88d605-0124-4505-9362-6ee310fd8125`
 
 Převeďte měsíční mzdová data na souhrn sociálního pojištění PVPOJ ve formátu XML pro e-Podání ČSSZ — identifikace zaměstnavatele (IČO, variabilní symbol), vyměřovací základ, výpočet pojistného (zaměstnavatel i zaměstnanci), maximální vyměřovací základ, opravy a odečty nemocenských dávek, s příkladem připraveným k odeslání přes ePortál ČSSZ (schéma PVPOJ25)
-
 
 **Full skill instructions — Vytvoření XML PVPOJ pro ČSSZ (přehled o platbě pojistného):**
 
@@ -312,7 +308,6 @@ Emitted as a PVPOJ XML inside the e-Podání envelope and submitted to ČSSZ via
 
 Převeďte nástupy a výstupy zaměstnanců na hromadné oznámení zaměstnavatele (HOZ) ve formátu XML + XSD pro zdravotní pojišťovny (VZP, ČPZP, OZP…) — identifikace zaměstnavatele (IČO, číslo plátce) a zaměstnance (rodné číslo), kódy P/K (přihláška/odhláška) a změny, kategorie/důvody (státní pojištěnec, výjimky z minimálního vyměřovacího základu), jedno oznámení na pojišťovnu, elektronicky od roku 2026, s příkladem (lhůta 8 dní)
 
-
 **Full skill instructions — Vytvoření hromadného oznámení zaměstnavatele (HOZ XML) pro zdravotní pojišťovny:**
 
 # Build Czech Health-Insurance Bulk Notification (HOZ XML)
@@ -397,7 +392,6 @@ Emitted as a HOZ XML to VZP; separate HOZ files go to any other insurers coverin
 **Skill ID:** `820a83b1-0d36-4983-ae6b-38d0c0af6737`
 
 Převeďte měsíční mzdová data na XML přehled o platbě pojistného zaměstnavatele (PPPZ) podávaný jednotlivým zdravotním pojišťovnám (VZP, ČPZP, OZP a dalším) — identifikace zaměstnavatele (IČO, číslo pojišťovny), počet zaměstnanců, úhrn vyměřovacích základů, sazba 13,5 %, výše pojistného a doplatky či přeplatky, a vyřešený příklad připravený k elektronickému podání
-
 
 **Full skill instructions — Vytvořit přehled o platbě pojistného zaměstnavatele (PPPZ XML):**
 

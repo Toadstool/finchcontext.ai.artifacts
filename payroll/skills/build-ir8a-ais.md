@@ -15,7 +15,7 @@
 
 - A Singapore employer reporting employees' employment income for the year of assessment.
 - Use it to build the IR8A record (and Appendix 8A for benefits-in-kind, Appendix 8B for share gains, IR8S for excess CPF) for each employee.
-- Not for the monthly CPF contribution file (see `payroll/build-cpf-contribution-file.md`).
+- Not for the monthly CPF contribution file (see `payroll/skills/build-cpf-contribution-file.md`).
 
 ---
 

@@ -7,7 +7,6 @@ Complex, multi-step Payroll & Workforce Compliance process for Australia: the pa
 **Skill steps:** 3  
 **Agent ID:** `ca2b2692-c6e9-5c72-8792-99bffa936a80`
 
-
 This is the complete, self-contained agent: every skill step below includes the skill's full instructions inline, so you can paste this whole document into Claude or ChatGPT, add your data, and run the process end to end.
 
 ---
@@ -31,7 +30,6 @@ Collect the source data for the Australia Payroll & Workforce Compliance cycle (
 **Skill ID:** `247d75cf-f55c-446d-85b7-4723e96160a8`
 
 Convert a pay run into a Single Touch Payroll Phase 2 pay event reported to the ATO via SBR2 — YTD gross with the STP2 disaggregation of gross, PAYG withholding and super, keyed by ABN/WPN, BMS ID and payee TFN
-
 
 **Full skill instructions — Build Single Touch Payroll (STP) Phase 2 Pay Event:**
 
@@ -189,7 +187,6 @@ This is the logical payload; the SBR2 channel transports it as the `payevnt`/`pa
 
 Convert employer superannuation-guarantee and other contributions into the SuperStream contribution data message (SBR/ISO 20022-based MIG) sent with the matching payment to APRA funds (USI) and SMSFs (ABN+ESA) via a clearing house, linked by the Payment Reference Number
 
-
 **Full skill instructions — Build a SuperStream Contribution Message:**
 
 # Build a SuperStream Contribution Message
@@ -286,7 +283,6 @@ Member: Jane Citizen  DOB: 1990-05-01  TFN: 123456782  ClientId: E0007
 
 Convert new-employee TFN declaration data into the ATO electronic TFN declaration report XML — payee TFN/exemption codes, residency status, tax-free threshold, STSL debt, and basis of payment, aligned with STP Phase 2
 
-
 **Full skill instructions — Build the TFN Declaration Report:**
 
 # Build the TFN Declaration Report into ATO XML
@@ -305,7 +301,7 @@ Convert new-employee TFN declaration data into the ATO electronic TFN declaratio
 ## When this applies
 
 - A new payee provides a TFN declaration and the employer reports the tax-affecting details to the ATO (electronically, where still required) and configures payroll withholding.
-- The same inputs drive the **STP Phase 2 tax treatment code** (see `payroll/build-stp-pay-event.md`).
+- The same inputs drive the **STP Phase 2 tax treatment code** (see `payroll/skills/build-stp-pay-event.md`).
 - Not for the pay/withholding amounts themselves (those flow through STP).
 
 ---

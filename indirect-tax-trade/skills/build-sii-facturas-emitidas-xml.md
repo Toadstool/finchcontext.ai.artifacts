@@ -164,7 +164,7 @@ Every required output element appears above. Repeat `siiLR:RegistroLRFacturasEmi
 
 ## Calculation rules
 
-- **Output VAT per rate**: `sii:CuotaRepercutida` = `sii:TipoImpositivo` × `sii:BaseImponible`, rounded to 2 decimals. (e.g. 21 × 1000.00 = 210.00.)
+- **Output VAT per rate**: `sii:CuotaRepercutida` = `sii:BaseImponible` × `sii:TipoImpositivo` ÷ 100, rounded to 2 decimals. (e.g. 1000.00 × 21 ÷ 100 = 210.00.)
 - **Invoice total**: `sii:ImporteTotal` = Σ(`BaseImponible`) + Σ(`CuotaRepercutida`) + any equivalence-surcharge (`CuotaRecargoEquivalencia`) and non-subject amounts, rounded to 2 decimals.
 - One `sii:DetalleIVA` block per distinct `TipoImpositivo`; sum the bases and quotas across all detail blocks to reconcile against `ImporteTotal`.
 - Amounts in EUR with a **dot** decimal separator and 2 decimals, no thousands separator (`1000.00`, not `1.000,00`).
@@ -243,11 +243,11 @@ Normalisations shown: issue date `15/03/2026` → `15-03-2026` (dd-mm-yyyy); rat
 - [ ] `sii:FechaExpedicionFacturaEmisor` in **dd-mm-yyyy**; `NumSerieFacturaEmisor` matches the issued invoice
 - [ ] `sii:TipoFactura` and `sii:ClaveRegimenEspecialOTrascendencia` are valid codes for an issued invoice
 - [ ] `Contraparte` present for F1/R* (omitted for F2 simplified / final-consumer where allowed)
-- [ ] One `sii:DetalleIVA` per rate; `CuotaRepercutida` = `TipoImpositivo` × `BaseImponible` (2dp)
+- [ ] One `sii:DetalleIVA` per rate; `CuotaRepercutida` = `BaseImponible` × `TipoImpositivo` ÷ 100 (2dp)
 - [ ] `sii:ImporteTotal` = Σ bases + Σ quotas (+ surcharges); recomputed totals match the source or discrepancy flagged
 - [ ] Amounts use dot decimals, 2dp, no thousands separator; rates are plain numbers
 - [ ] Record submitted within ~4 business days and validated against the current `SuministroLR.xsd` / `SuministroInformacion.xsd` and AEAT *validaciones*
 
 ---
 
-*Last updated: 2026-06-12 — verify the active SII schema version (SuministroLR), code lists, and AEAT submission deadlines against the current specification before use.*
+*Last updated: 2026-09-27 — verify the active SII schema version (SuministroLR), code lists, and AEAT submission deadlines against the current specification before use.*

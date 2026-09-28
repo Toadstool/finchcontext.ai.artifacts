@@ -135,7 +135,7 @@ V-1088,Halden Precision Ltd,GB,GB29NWBK60161331926819,NWBKGB2L,GBP,bacs,18250.00
 V-1120,Pemberton Tooling Inc,US,0001234567,021000021,USD,ach,44000.00,,,,
 V-1131,Vector Logistics BV,NL,NL91ABNA0417164300,ABNANL2A,EUR,sepa-credit-transfer,12750.00,,,,
 V-1140,Kestrel Facilities Ltd,GB,GB29NWBK60161331926819,NWBKGB2L,GBP,bacs,22000.00,,,,
-V-1152,Arclight Engineering SL,ES,ES9121000418450200051333,CAIXESBB,USD,sepa-credit-transfer,31000.00,,,,
+V-1152,Arclight Engineering SL,ES,ES9121000418450200051332,CAIXESBB,USD,sepa-credit-transfer,31000.00,,,,
 ```
 
 ### After validation (intermediate)
@@ -263,7 +263,7 @@ V-1152,Arclight Engineering SL,ES,ES9121000418450200051333,CAIXESBB,USD,sepa-cre
       "name": "Arclight Engineering SL",
       "country": "ES",
       "scheme": "iban",
-      "account": "ES9121000418450200051333",
+      "account": "ES9121000418450200051332",
       "bankId": "CAIXESBB",
       "currency": "USD",
       "method": "sepa-credit-transfer",
@@ -321,4 +321,4 @@ Transformations shown explicitly: `GB29NWBK60161331926819` → sort code `601613
 
 ---
 
-*Last updated: 2026-08-30 — IBAN country lengths and Federal Reserve routing ranges change as registries are updated; confirm against the current ISO 13616 IBAN registry and your bank's own validation service before relying on a pass.*
+*Last updated: 2026-09-27 — IBAN country lengths and Federal Reserve routing ranges change as registries are updated; confirm against the current ISO 13616 IBAN registry and your bank's own validation service before relying on a pass.*

@@ -144,7 +144,7 @@ Notes: a batch is **single-SEC** — group entries by SEC code into separate `5`
 
 - **Routing-number check digit (ABA mod-10):** for the 8-digit routing prefix `d1 d2 d3 d4 d5 d6 d7 d8`, the 9th (check) digit makes the following weighted sum a multiple of 10:
   `3(d1+d4+d7) + 7(d2+d5+d8) + 1(d3+d6) + checkdigit ≡ 0 (mod 10)`.
-  Example for `02100002` → `3(0+0+0)+7(2+0+0)+1(1+0)=15`; check digit = `10 − (15 mod 10) = 5`; full routing `021000025`. Reject any entry whose stated routing number fails this test.
+  Example for `02100002` → `3(0+0+0)+7(2+0+2)+1(1+0)=29`; check digit = `(10 − (29 mod 10)) mod 10 = 1`; full routing `021000021`. Reject any entry whose stated routing number fails this test.
 - **Amount fields** are in **cents with no decimal point**, right-justified, zero-filled to 10 digits (`$1,250.00` → `0000125000`).
 - **Entry hash** = sum of the first **8 digits** of each Entry Detail's RDFI routing number across the batch; keep the **rightmost 10 digits** (drop any overflow on the left). The File Control hash is the sum across all batches, same rule.
 - **Entry/Addenda Count** = count of `6` records + count of `7` records in the batch (Batch Control) or file (File Control).
@@ -157,25 +157,26 @@ Notes: a batch is **single-SEC** — group entries by SEC code into separate `5`
 
 ## Worked example (end-to-end)
 
-Originator **ACME PAYROLL INC** (company ID `1234567890`) at ODFI **First Bank** (routing `091000019`) sends a **PPD payroll credit** batch (Service Class **220**, credits only) on file creation date 2026-06-13. One employee entry: **JOHN DOE**, checking account `1234567890` at RDFI routing `021000025`, **$1,250.00**.
+Originator **ACME PAYROLL INC** (company ID `1234567890`) at ODFI **First Bank** (routing `091000019`) sends a **PPD payroll credit** batch (Service Class **220**, credits only) on file creation date 2026-06-13. One employee entry: **JOHN DOE**, checking account `1234567890` at RDFI routing `021000021`, **$1,250.00**, effective entry date 2026-06-15 (the next banking day; 2026-06-13 is a Saturday).
 
-Computed values: transaction code `22` (checking credit); amount `0000125000`; entry hash = first 8 digits of `021000025` = `02100002` → hash `0021000020` per record (10-digit, here one entry → `0021000020`); entry/addenda count `1`; total credit `000000125000`; total debit `000000000000`. Six records → pad with four `9` filler lines to reach 10 (blocking factor 10), block count `1`.
+Computed values: transaction code `22` (checking credit); amount `0000125000`; entry hash = sum of the RDFI routing prefixes (first 8 digits of `021000021` = `02100002`), right-justified and zero-filled to 10 digits → `0002100002` (one entry here); entry/addenda count `1`; total credit `000000125000`; total debit `000000000000`. Five records → pad with five `9` filler lines to reach 10 (blocking factor 10), block count `1`.
 
 ```
-101 091000019123456789026061312250101First Bank             ACME PAYROLL INC       
-5220ACME PAYROLL INC                    1234567890PPDPAYROLL   260613   1091000010000001
-62202100002512345678901   0000125000               JOHN DOE              0091000010000001
-82200000010002100002000000000000000000125000123456789                         091000010000001
-9000001000001000000010021000020000000000000000000125000                                       
+101 09100001912345678902606131225A094101First Bank             ACME PAYROLL INC               
+5220ACME PAYROLL INC                    1234567890PPDPAYROLL         260615   1091000010000001
+6220210000211234567890       0000125000               JOHN DOE                0091000010000001
+822000000100021000020000000000000000001250001234567890                         091000010000001
+9000001000001000000010002100002000000000000000000125000                                       
+9999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999
 9999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999
 9999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999
 9999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999
 9999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999
 ```
 
-Each line above is exactly **94 characters**. Reading the records: the `1` File Header carries immediate destination `091000019` and origin `1234567890`; the `5` Batch Header sets Service Class `220`, SEC `PPD`, entry description `PAYROLL`, effective date `260613`, ODFI prefix `09100001`; the `6` Entry Detail carries transaction code `22`, RDFI `02100002` + check digit `5`, account, amount `0000125000`, receiver name, and a 15-digit trace number (ODFI prefix + sequence); the `8` Batch Control restates Service Class `220`, count `000001`, hash `0021000020`, total debit `000000000000`, total credit `000000125000`; the `9` File Control gives batch count `000001`, block count `000001`, entry/addenda count `00000001`, file hash `0021000020`, and file debit/credit totals. The four trailing `9` lines pad the 6 data records up to a 10-record block.
+Each line above is exactly **94 characters**. Reading the records: the `1` File Header carries immediate destination `091000019` and origin `1234567890`; the `5` Batch Header sets Service Class `220`, SEC `PPD`, entry description `PAYROLL`, effective entry date `260615`, ODFI prefix `09100001`; the `6` Entry Detail carries transaction code `22`, RDFI `02100002` + check digit `1`, account, amount `0000125000`, receiver name, and a 15-digit trace number (ODFI prefix + sequence); the `8` Batch Control restates Service Class `220`, count `000001`, hash `0002100002`, total debit `000000000000`, total credit `000000125000`; the `9` File Control gives batch count `000001`, block count `000001`, entry/addenda count `00000001`, file hash `0002100002`, and file debit/credit totals. The five trailing `9` lines pad the 5 data records up to a 10-record block.
 
-Normalisations shown: `$1,250.00` → `0000125000` (cents, no point, 10-digit zero-fill); routing `021000025` → prefix `02100002` + check digit `5` (mod-10 verified); date `2026-06-13` → `260613` (YYMMDD); account type checking + credit → transaction code `22`; Service Class `220` because the batch is credits-only.
+Normalisations shown: `$1,250.00` → `0000125000` (cents, no point, 10-digit zero-fill); routing `021000021` → prefix `02100002` + check digit `1` (mod-10 verified); dates `2026-06-13` → `260613` (file creation) and `2026-06-15` → `260615` (effective entry), YYMMDD; account type checking + credit → transaction code `22`; Service Class `220` because the batch is credits-only.
 
 ---
 
@@ -195,4 +196,4 @@ Normalisations shown: `$1,250.00` → `0000125000` (cents, no point, 10-digit ze
 
 ---
 
-*Last updated: 2026-06-13 — verify the current NACHA Operating Rules edition, your ODFI's implementation guide (immediate origin/destination, batch numbering, addenda requirements per SEC code), and the 94-character/blocking-factor-10 layout before use.*
+*Last updated: 2026-09-27 — verify the current NACHA Operating Rules edition, your ODFI's implementation guide (immediate origin/destination, batch numbering, addenda requirements per SEC code), and the 94-character/blocking-factor-10 layout before use.*

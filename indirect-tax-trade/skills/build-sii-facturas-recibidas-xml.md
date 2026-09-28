@@ -239,7 +239,7 @@ For a **partial-deduction** variant (50% prorrata), keep `CuotaSoportada` at `21
 - [ ] `Ejercicio` and `Periodo` (01–12) match the settlement period
 - [ ] Dates in **dd-mm-yyyy** (`FechaExpedicionFacturaEmisor`, `FechaRegContable`)
 - [ ] `TipoFactura`, `ClaveRegimenEspecialOTrascendencia` are valid codes for received invoices
-- [ ] Per-line `CuotaSoportada` = `BaseImponible` × `TipoImpositivo`; recomputed, mismatches flagged
+- [ ] Per-line `CuotaSoportada` = `BaseImponible` × (`TipoImpositivo` / 100); recomputed, mismatches flagged
 - [ ] `ImporteTotal` = Σ base + Σ cuota; reconciles with the printed invoice total
 - [ ] `CuotaDeducible` ≤ Σ `CuotaSoportada`; partial/prorrata deduction handled explicitly
 - [ ] Literal `&` escaped as `&amp;`; XML well-formed with balanced, nested tags
@@ -247,4 +247,4 @@ For a **partial-deduction** variant (50% prorrata), keep `CuotaSoportada` at `21
 
 ---
 
-*Last updated: 2026-06-12 — verify the active SII schema version (SuministroLR), code lists, and AEAT submission deadlines against the current specification before use.*
+*Last updated: 2026-09-27 — verify the active SII schema version (SuministroLR), code lists, and AEAT submission deadlines against the current specification before use.*

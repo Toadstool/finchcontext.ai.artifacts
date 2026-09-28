@@ -7,7 +7,6 @@ Complex, multi-step Corporate Tax & Statutory Reporting process for Spain: the a
 **Skill steps:** 5  
 **Agent ID:** `98833621-fede-5c81-afbe-128ac2b900bf`
 
-
 This is the complete, self-contained agent: every skill step below includes the skill's full instructions inline, so you can paste this whole document into Claude or ChatGPT, add your data, and run the process end to end.
 
 ---
@@ -31,7 +30,6 @@ Collect the source data for the Spain Corporate Tax & Statutory Reporting cycle 
 **Skill ID:** `d3ff0f71-7bec-48c0-8a5a-3b37667ed55b`
 
 Convert quarterly payroll and professional-fee withholding into the AEAT Modelo 111 casilla dataset — trabajo and actividades blocks recomputed from the per-person ledger
-
 
 **Full skill instructions — Build the Modelo 111 Quarterly Withholding Return:**
 
@@ -213,7 +211,6 @@ Modelo 111
 **Skill ID:** `764b0d28-e1ab-421c-b6af-606fa7dbd475`
 
 Convert the year's per-perceptor withholding ledger into the AEAT Modelo 190 fixed-width file — clave/subclave records reconciled to the four Modelo 111 quarters
-
 
 **Full skill instructions — Build the Modelo 190 Annual Withholding Summary:**
 
@@ -401,7 +398,6 @@ Subclaves refine each clave (e.g. G 01 general 15%, G 02 reduced 7%, G 03 object
 **Skill ID:** `e944e230-5987-44b3-8ded-39a025ec1760`
 
 Convert annual accounts and tax adjustments into the AEAT Modelo 200 (Impuesto sobre Sociedades) return dataset — resultado contable to base imponible bridge, ajustes extracontables, tipo de gravamen, deducciones, retenciones y pagos fraccionados
-
 
 **Full skill instructions — Build the Modelo 200 Corporate Tax Return:**
 
@@ -678,7 +674,6 @@ Normalisations shown: amounts `150.000,00 €` → `150000.00` (dot decimal, 2dp
 
 Convert a Spanish taxpayer’s income and asset profile into a prioritized tax-optimization plan (JSON) — legal levers (pension plans, Beckham regime, donations, reinvestment) with Ley 35/2006 basis, estimated saving and deadline.
 
-
 **Full skill instructions — Build a Spain Personal Tax-Optimization Plan (JSON):**
 
 # Build a Spain Personal Tax-Optimization Plan (JSON)
@@ -875,7 +870,6 @@ Mandatory: `taxpayer` (incl. `region_ccaa`), at least one `recommendations[]`, `
 **Skill ID:** `21d2ef23-39d1-444e-96bf-2e8539210561`
 
 Convert annual accounts into the Cuentas Anuales XBRL instance (taxonomía PGC) for the depósito digital de cuentas at the Registro Mercantil — schemaRef, period/entity contexts, EUR unit and Balance / Pérdidas y Ganancias facts with the Activo = Patrimonio Neto + Pasivo balance check and prior-year comparatives
-
 
 **Full skill instructions — Build Cuentas Anuales XBRL (Registro Mercantil):**
 

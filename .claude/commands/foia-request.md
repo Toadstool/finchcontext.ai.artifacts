@@ -1,6 +1,13 @@
+---
+description: Draft, submit, track and appeal a FOIA or state public-records request
+argument-hint: "[records sought and agency, if known]"
+---
+
 # FOIA Request Assistant
 
 Help the user draft, submit, and manage a Freedom of Information Act (FOIA) request from start to finish. Guide them through agency identification, request drafting, submission, and follow-up.
+
+Details the user gave with the command (may be empty): $ARGUMENTS
 
 ## Workflow
 
@@ -90,7 +97,7 @@ Sincerely,
 
 After generating the letter, tell the user exactly how to submit it to the identified agency:
 
-1. **Online portal** — Check if the agency uses FOIA.gov's eFOIA portal or its own portal (e.g., FOIAonline, DHS FOIA, EPA myRequest). Provide the portal name and URL if known.
+1. **Online portal** — Check whether the agency accepts requests through the National FOIA Portal on FOIA.gov or runs its own request portal. Provide the portal name and URL if known. (FOIAonline, the old multi-agency portal, was retired in 2023; don't send users there.)
 2. **Email** — Provide the agency's FOIA email address if known.
 3. **Mail** — Provide the mailing address for the FOIA office; recommend certified mail with return receipt.
 
@@ -108,8 +115,8 @@ Provide the user with a follow-up checklist:
 - [ ] **Day 1** — Submit request; save confirmation / tracking number
 - [ ] **Day 5** — If no acknowledgment received, follow up by email or phone
 - [ ] **Day 20 (business days)** — If no response, send a formal follow-up citing the statutory deadline
-- [ ] **Day 30+** — If still no response, consider filing an administrative appeal or contacting the agency's Inspector General
-- [ ] **Appeal deadline** — Most agencies allow 90 days from denial to file an administrative appeal
+- [ ] **After the deadline** — If the agency still hasn't made a determination, contact its FOIA Public Liaison or ask OGIS to mediate. A missed statutory deadline also counts as constructive exhaustion of administrative remedies, so the requester may sue without an administrative appeal (5 U.S.C. § 552(a)(6)(C)(i))
+- [ ] **Appeal deadline** — After an adverse determination, agencies must allow at least 90 days to file an administrative appeal (5 U.S.C. § 552(a)(6)(A)(i)(III)(aa)); confirm the exact window in the agency's FOIA regulations
 
 Draft a follow-up email template the user can use if the agency does not respond in time.
 
@@ -123,13 +130,14 @@ When the user shares the agency's response, help them interpret it:
 
 **Partial grant / redactions** — Identify which FOIA exemptions were cited:
 - (b)(1) — Classified national security
+- (b)(2) — Internal personnel rules and practices
 - (b)(3) — Specifically exempted by statute
 - (b)(4) — Trade secrets / confidential commercial info
 - (b)(5) — Deliberative process / attorney-client privilege
 - (b)(6) — Personal privacy
 - (b)(7) — Law enforcement records
 - (b)(8) — Financial institution supervision
-- (b)(9) — Geological/geophysical info
+- (b)(9) — Geological/geophysical information concerning wells
 
 Advise whether an appeal of specific exemptions has merit.
 
@@ -147,13 +155,13 @@ Advise whether an appeal of specific exemptions has merit.
 
 If the request targets a **state or local agency**, note that each state has its own open records law:
 
-| State Law | Common Name |
+| State | Law |
 |---|---|
 | California | California Public Records Act (CPRA) |
 | New York | Freedom of Information Law (FOIL) |
 | Texas | Texas Public Information Act |
-| Florida | Florida Sunshine Law |
-| Illinois | Freedom of Information Act (FOIA) |
+| Florida | Florida Public Records Act (Chapter 119, Florida Statutes) |
+| Illinois | Illinois Freedom of Information Act (5 ILCS 140) |
 
 Ask the user's state and adapt the letter to cite the correct statute, deadlines, and exemptions. Point them to MuckRock.com for state-specific FOIA portals and templates.
 
@@ -164,8 +172,8 @@ Ask the user's state and adapt the letter to cite the correct statute, deadlines
 - **Be specific, not broad** — Overly broad requests get delayed or denied; narrow by date range, document type, or named individuals.
 - **Use keywords from the agency's own records** — Reference program names, contract numbers, case numbers when possible.
 - **Request a Vaughn index** — If records are withheld, a Vaughn index forces the agency to describe each withheld document and the exemption applied.
-- **File on multiple tracks** — Submit to multiple potentially-relevant agencies simultaneously.
-- **Use MuckRock** — muckrock.com automates submission and tracks responses for free.
+- **Ask every relevant agency** — When records could sit with more than one agency, send each one its own request at the same time.
+- **Use MuckRock** — muckrock.com files requests on your behalf and tracks agency responses (check its current pricing).
 - **FOIA.gov** — Use foia.gov to find agency FOIA contacts and check backlog status.
 
 ---
@@ -176,4 +184,4 @@ Ask the user's state and adapt the letter to cite the correct statute, deadlines
 - **OGIS** — Office of Government Information Services (FOIA Ombudsman)
 - **MuckRock** — Automated FOIA filing and tracking platform
 - **Reporters Committee FOIA Wiki** — State-by-state open records guide
-- **DOJ FOIA Reference Guide** — foia.gov/reference-guide.html
+- **DOJ Guide to the Freedom of Information Act** — the Office of Information Policy's legal reference (justice.gov/oip)

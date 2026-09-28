@@ -29,7 +29,6 @@ Collect the source data for the Universal Cash Positioning & Liquidity Forecasti
 
 Convert an ISO 20022 camt.052 intraday report into a cash-position dataset — sequence handling, OPBD/ITBD balance checks, booked vs pending entries matched to pain.001 payments
 
-
 [View skill details →](/ai-artifacts/payments-banking/skills/parse-camt052-intraday.html)
 
 > **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
@@ -44,7 +43,6 @@ Convert an ISO 20022 camt.052 intraday report into a cash-position dataset — s
 
 Consolidate parsed bank reports (camt.052/053, BAI2, MT940) into one dated, FX-converted group cash position — per-account balances, committed flows, target variances and the day's funding, sweep and investment actions
 
-
 [View skill details →](/ai-artifacts/payments-banking/skills/build-daily-cash-position.html)
 
 > **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
@@ -58,7 +56,6 @@ Consolidate parsed bank reports (camt.052/053, BAI2, MT940) into one dated, FX-c
 **Skill ID:** `4e8992ca-7bd5-4616-a240-a1e87b40aa73`
 
 Convert AP open items, AR ageing, payroll, tax and debt schedules into a direct-method 13-week cash forecast — weekly buckets by category, rolled closing balances, minimum-cash and facility headroom tests, and variance against the prior forecast
-
 
 [View skill details →](/ai-artifacts/payments-banking/skills/build-13-week-cash-forecast.html)
 

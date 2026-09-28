@@ -2,10 +2,12 @@
 
 The JSON/XML suites cover formats with off-the-shelf schema languages. The big
 US filing formats are structured *text* — IRIS CSV, SSA EFW2 and ICESA
-fixed-width record files, LEDES 1998B pipe-delimited e-billing, and ASC X12 EDI
-envelopes — for which the meaningful, self-contained Layer 2 check is structural:
-delimiter/field-count consistency, canonical record-type ordering, and X12
-envelope balance (segment counts and control-number round-trips).
+fixed-width record files, NACHA ACH files, LEDES 1998B pipe-delimited e-billing,
+and ASC X12 EDI envelopes — for which the meaningful, self-contained Layer 2
+check is structural: delimiter/field-count consistency, canonical record-type
+ordering, X12 envelope balance (segment counts and control-number round-trips),
+and the NACHA control arithmetic (entry hash, counts, totals, blocking, routing
+check digits).
 
 These validators are deterministic and need no vendored/licensed schema. Each is
 registered against a skill rel-path; add a format + spec here to grow coverage.
@@ -146,12 +148,84 @@ def _validate_x12_transaction_set(skill, spec):
     assert se[2] == st[2], f"SE control {se[2]} != ST control {st[2]}"
 
 
+def _aba_routing_ok(routing):
+    """ABA routing-number check: 3·(d1+d4+d7) + 7·(d2+d5+d8) + (d3+d6+d9) ≡ 0 (mod 10)."""
+    d = [int(c) for c in routing]
+    return (3 * (d[0] + d[3] + d[6]) + 7 * (d[1] + d[4] + d[7]) + d[2] + d[5] + d[8]) % 10 == 0
+
+
+def _validate_nacha(skill, spec):
+    """NACHA ACH file: 94-character records in 1 → (5 → 6/7… → 8)… → 9 order,
+    padded with all-9 filler to a multiple of 10 records; every control field
+    (entry/addenda counts, entry hash, debit/credit totals, batch and block
+    counts) recomputed from the entries; every routing number passes the ABA
+    check digit; trace numbers start with the batch's ODFI prefix."""
+    block = skill.select_block(contains=spec["marker"])
+    lines = [ln for ln in block.split("\n") if ln]
+    for i, ln in enumerate(lines, start=1):
+        assert len(ln) == 94, f"record {i} is {len(ln)} characters, expected 94"
+    assert len(lines) % 10 == 0, f"{len(lines)} records is not a multiple of the blocking factor 10"
+    data = [ln for ln in lines if ln != "9" * 94]
+    assert lines[len(data):] == ["9" * 94] * (len(lines) - len(data)), "filler must trail the file"
+    assert data[0][0] == "1" and data[-1][0] == "9", "file must open with 1 and close with 9"
+    assert data[0][34:40] == "094101", "file header must declare record size 094, blocking 10, format 1"
+    assert _aba_routing_ok(data[0][4:13]), f"immediate destination {data[0][4:13]} fails the ABA check"
+
+    debit_codes, credit_codes = {"27", "37"}, {"22", "32"}
+    batches = file_entries = file_hash = file_debit = file_credit = 0
+    batch = None
+    for ln in data[1:-1]:
+        kind = ln[0]
+        if kind == "5":
+            assert batch is None, "batch header before the previous batch closed"
+            batch = {"header": ln, "entries": 0, "hash": 0, "debit": 0, "credit": 0}
+        elif kind in "67":
+            assert batch is not None, f"record type {kind} outside a batch"
+            batch["entries"] += 1
+            if kind == "6":
+                rdfi = ln[3:12]
+                assert _aba_routing_ok(rdfi), f"RDFI routing {rdfi} fails the ABA check"
+                amount = int(ln[29:39])
+                if ln[1:3] in debit_codes:
+                    batch["debit"] += amount
+                elif ln[1:3] in credit_codes:
+                    batch["credit"] += amount
+                batch["hash"] += int(ln[3:11])
+                assert ln[79:87] == batch["header"][79:87], "trace number must start with the ODFI prefix"
+        elif kind == "8":
+            assert batch is not None, "batch control without a batch header"
+            assert ln[1:4] == batch["header"][1:4], "service class differs from the batch header"
+            assert int(ln[4:10]) == batch["entries"], f"batch entry/addenda count {ln[4:10]} != {batch['entries']}"
+            assert ln[10:20] == str(batch["hash"] % 10**10).zfill(10), f"batch entry hash {ln[10:20]} != recomputed"
+            assert int(ln[20:32]) == batch["debit"], f"batch debit total {ln[20:32]} != {batch['debit']}"
+            assert int(ln[32:44]) == batch["credit"], f"batch credit total {ln[32:44]} != {batch['credit']}"
+            assert ln[87:94] == batch["header"][87:94], "batch number differs from the batch header"
+            batches += 1
+            file_entries += batch["entries"]
+            file_hash += batch["hash"]
+            file_debit += batch["debit"]
+            file_credit += batch["credit"]
+            batch = None
+        else:
+            raise AssertionError(f"unexpected record type {kind!r} inside the file")
+    assert batch is None, "last batch has no batch control"
+
+    ctl = data[-1]
+    assert int(ctl[1:7]) == batches, f"file batch count {ctl[1:7]} != {batches}"
+    assert int(ctl[7:13]) == len(lines) // 10, f"block count {ctl[7:13]} != {len(lines) // 10}"
+    assert int(ctl[13:21]) == file_entries, f"file entry/addenda count {ctl[13:21]} != {file_entries}"
+    assert ctl[21:31] == str(file_hash % 10**10).zfill(10), f"file entry hash {ctl[21:31]} != recomputed"
+    assert int(ctl[31:43]) == file_debit, f"file debit total {ctl[31:43]} != {file_debit}"
+    assert int(ctl[43:55]) == file_credit, f"file credit total {ctl[43:55]} != {file_credit}"
+
+
 _VALIDATORS = {
     "iris_csv": _validate_iris_csv,
     "record_sequence": _validate_record_sequence,
     "ledes_1998b": _validate_ledes_1998b,
     "x12": _validate_x12,
     "x12_transaction_set": _validate_x12_transaction_set,
+    "nacha": _validate_nacha,
 }
 
 
@@ -178,6 +252,13 @@ SPECS = {
     "us/industry-solutions/build-270-271-eligibility-edi.md": (
         "x12_transaction_set", {"marker": "ST*270*"},
     ),
+    "us/industry-solutions/build-820-premium-payment-edi.md": (
+        "x12_transaction_set", {"marker": "ST*820*"},
+    ),
+    "us/industry-solutions/parse-999-277ca-acknowledgment.md": (
+        "x12_transaction_set", {"marker": "ST*277*"},
+    ),
+    "us/payments-banking/build-nacha-ach-file.md": ("nacha", {"marker": "101 0"}),
 }
 
 
@@ -248,6 +329,27 @@ _BAD_INPUTS = {
     "x12_transaction_set": (
         "ST*834*0001*005010X220A1~\nBGN*00*R*20250531*1200****2~\nSE*3*0002~\n",
         {"marker": "ST*834*"},
+    ),
+    # NACHA: well-formed except the RDFI routing 021000025 fails the ABA check
+    # digit (the correct check digit for 02100002 is 1)
+    "nacha": (
+        "\n".join(
+            [
+                "1" + "01" + " 091000019" + "1234567890" + "260613" + "1225" + "A" + "094"
+                + "10" + "1" + "First Bank".ljust(23) + "ACME PAYROLL INC".ljust(23) + " " * 8,
+                "5" + "220" + "ACME PAYROLL INC" + " " * 20 + "1234567890" + "PPD"
+                + "PAYROLL".ljust(10) + " " * 6 + "260615" + " " * 3 + "1" + "09100001"
+                + "0000001",
+                "6" + "22" + "02100002" + "5" + "1234567890".ljust(17) + "0000125000"
+                + " " * 15 + "JOHN DOE".ljust(22) + "  " + "0" + "09100001" + "0000001",
+                "8" + "220" + "000001" + "0002100002" + "0" * 12 + "000000125000"
+                + "1234567890" + " " * 25 + "09100001" + "0000001",
+                "9" + "000001" + "000001" + "00000001" + "0002100002" + "0" * 12
+                + "000000125000" + " " * 39,
+            ]
+            + ["9" * 94] * 5
+        ),
+        {"marker": "101 0"},
     ),
 }
 

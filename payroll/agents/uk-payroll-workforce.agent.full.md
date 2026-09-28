@@ -7,7 +7,6 @@ Complex, multi-step Payroll & Workforce Compliance process for United Kingdom: t
 **Skill steps:** 4  
 **Agent ID:** `dd92449a-ab36-53fd-8b8d-eefed86c24d4`
 
-
 This is the complete, self-contained agent: every skill step below includes the skill's full instructions inline, so you can paste this whole document into Claude or ChatGPT, add your data, and run the process end to end.
 
 ---
@@ -31,7 +30,6 @@ Collect the source data for the United Kingdom Payroll & Workforce Compliance cy
 **Skill ID:** `e8d64bdd-0891-4b7a-b501-001f630f352b`
 
 Convert employee benefits data into HMRC P11D and P11D(b) submission XML — benefit cash equivalents (cars, fuel, loans, medical), Class 1A NIC, payrolling interaction, and the 6 July deadline
-
 
 **Full skill instructions — Build P11D and P11D(b) Benefits Returns:**
 
@@ -232,7 +230,6 @@ Normalisations shown: car benefit recomputed `30000 × 25% = 7500.00`; car fuel 
 
 Assemble a payroll run's pension contribution and assessment data into a PAPDIS (Pensions and Payroll Data Interface Standard) CSV file for an auto-enrolment workplace pension provider (NEST, The People's Pension, Smart Pension) — employer/employee details, contributions and enrolment status per pay period under TPR duties, with a worked example.
 
-
 **Full skill instructions — Build Auto-Enrolment Pension PAPDIS File (CSV):**
 
 # Build Auto-Enrolment Pension PAPDIS File (CSV)
@@ -308,7 +305,6 @@ Uploaded to the pension provider's PAPDIS interface for the pay reference period
 **Skill ID:** `238497ee-740e-4535-b36f-6be14193f0ba`
 
 Convert an employer's period-level adjustments into the Employer Payment Summary (EPS) — the GovTalk XML that reports amounts reducing the PAYE liability (statutory-pay recovery, CIS deductions suffered, apprenticeship levy) and signals nil payments — sent to HMRC alongside the per-payday FPS, with a worked example
-
 
 **Full skill instructions — Build PAYE RTI Employer Payment Summary (EPS XML):**
 
@@ -404,7 +400,6 @@ Wrapped in the GovTalkMessage with IRmark and submitted to HMRC by the 19th.
 **Skill ID:** `ee08e425-6514-432b-95b3-4a33b80a8f62`
 
 Convert a payroll run into the HMRC PAYE Real Time Information Full Payment Submission (FPS) GovTalk XML (HMRC-PAYE-RTI-FPS) — envelope with IRmark and EmpRefs, per-employee pay/tax/NIC reported this period and year-to-date, NI category and LEL/PT/UEL bands, tax code basis, student-loan and statutory payments, starter/leaver handling, and a worked example sent on or before payday
-
 
 **Full skill instructions — Build PAYE RTI Full Payment Submission (FPS) XML:**
 

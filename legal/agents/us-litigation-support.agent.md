@@ -29,7 +29,6 @@ Collect the source data for the United States Litigation Support & Case Summarie
 
 Convert a US deposition transcript into the standard litigation-support summary — topical entries with page:line cites, a candidate-admissions and contradictions index, exhibit index, and objection log
 
-
 [View skill details →](/ai-artifacts/legal/skills/summarize-deposition-transcript.html)
 
 > **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
@@ -44,7 +43,6 @@ Convert a US deposition transcript into the standard litigation-support summary 
 
 Convert a US court filing or opinion into a structured summary — caption, posture, claims/holdings with pinpoint cites, relief, and a deadline register computed only from counsel-confirmed rule inputs
 
-
 [View skill details →](/ai-artifacts/legal/skills/summarize-court-filing.html)
 
 > **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
@@ -58,7 +56,6 @@ Convert a US court filing or opinion into a structured summary — caption, post
 **Skill ID:** `1a0c3753-1c99-4cd3-93cc-27a90835ca82`
 
 Convert reviewed facts and documents into a sourced investigation chronology — date, event, actors, Bates/source citation, issue tag, hot-doc and conflict flags, and a worked example
-
 
 [View skill details →](/ai-artifacts/legal/skills/build-investigation-chronology.html)
 

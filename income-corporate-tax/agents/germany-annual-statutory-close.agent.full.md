@@ -7,7 +7,6 @@ Complex, multi-step Annual Statutory Close process for Germany: the German Jahre
 **Skill steps:** 4  
 **Agent ID:** `d98b9d36-98bb-5bb1-9a9e-c205a37cd4fe`
 
-
 This is the complete, self-contained agent: every skill step below includes the skill's full instructions inline, so you can paste this whole document into Claude or ChatGPT, add your data, and run the process end to end.
 
 ---
@@ -31,7 +30,6 @@ Collect the source data for the Germany Annual Statutory Close cycle (PDFs, CSVs
 **Skill ID:** `059b6b7e-5990-485e-beb3-d17b43684544`
 
 Konvertieren Sie die im Zeitraum einbehaltene Lohnsteuer in die Lohnsteuer-Anmeldung — die Steueranmeldung des Arbeitgebers — als ELSTER-XML, das über ERiC an das Finanzamt übermittelt wird — Steuernummer, Anmeldungszeitraum (Monat/Quartal), Lohnsteuer, Solidaritätszuschlag, Kirchensteuer und pauschale Lohnsteuer, Summenbildung und ein durchgearbeitetes Beispiel
-
 
 **Full skill instructions — Lohnsteuer-Anmeldung erzeugen (ELSTER XML):**
 
@@ -118,7 +116,6 @@ Emitted as the Lohnsteuer-Anmeldung ELSTER XML and transmitted via ERiC to the F
 **Skill ID:** `315eb26e-768f-4eff-8715-1c5c450f2af0`
 
 Wandeln Sie die steuerliche Bilanz und Gewinn- und Verlustrechnung in eine E-Bilanz im XBRL-Format nach der HGB-Kerntaxonomie um, übermittelt per ELSTER/ERiC — GCD-Stammdaten, Bilanz (Aktiva/Passiva), GuV, Überleitungsrechnung (bei Handelsbilanz), Befüllung aller Mussfelder (leere als NIL), geforderte Granularität und Davon-Positionen, Bilanzsumme-Abgleich und ERiC-Validierung, mit Beispiel
-
 
 **Full skill instructions — E-Bilanz (XBRL) nach § 5b EStG erzeugen:**
 
@@ -207,7 +204,6 @@ Emitted as the E-Bilanz XBRL and transmitted via ERiC to the Finanzverwaltung.
 **Skill ID:** `6983e98b-eb43-4b81-a86f-a70d4405dca0`
 
 Convert trade-income data into the German Gewerbesteuererklärung — §8 add-backs, §9 reductions, the 3.5% Messbetrag and trade tax at the municipal Hebesatz — for ELSTER
-
 
 **Full skill instructions — Gewerbesteuererklärung als ELSTER-XML erzeugen:**
 
@@ -360,7 +356,6 @@ Gewerbesteuererklärung
 **Skill ID:** `53d3cf30-f5ef-4af1-ab88-71bbbaaab224`
 
 Konvertieren Sie den Jahresabschluss eines Unternehmens in die Offenlegung als XBRL/XML nach der Taxonomie des Digitalen Finanzberichts (DiFin) — Bilanz, Gewinn- und Verlustrechnung und Anhang, Stammdaten und Geschäftsjahr, größenabhängige Erleichterungen — eingereicht zur Veröffentlichung über die Unternehmensregister-/Bundesanzeiger-Meldung (company-data filing seit 2022), mit durchgearbeitetem Beispiel
-
 
 **Full skill instructions — Offenlegung im Bundesanzeiger erzeugen (XBRL):**
 

@@ -7,7 +7,6 @@ Complex, multi-step Indirect Tax & E-Invoicing process for Germany: the recurrin
 **Skill steps:** 5  
 **Agent ID:** `b6e71f22-91e0-5d48-aa78-3a164c279337`
 
-
 This is the complete, self-contained agent: every skill step below includes the skill's full instructions inline, so you can paste this whole document into Claude or ChatGPT, add your data, and run the process end to end.
 
 ---
@@ -31,7 +30,6 @@ Collect the source data for the Germany Indirect Tax & E-Invoicing cycle (PDFs, 
 **Skill ID:** `e2589a4f-ce85-4714-9943-ad419c48b52e`
 
 Konvertieren Sie gewöhnliche Rechnungsdaten in eine EN-16931-konforme XRechnung im UN/CEFACT-CII-Format (CrossIndustryInvoice) — Namensräume, BT-zugeordnete Feldpfade, Umsatzsteuer-Kategoriecodes, Regeln zur Summenberechnung und ein durchgearbeitetes Beispiel, bereit für die KoSIT-Validierung und die B2G-/B2B-Übermittlung
-
 
 **Full skill instructions — XRechnung-Rechnungs-XML (EN 16931) erzeugen:**
 
@@ -229,7 +227,6 @@ Each VAT breakdown group (`ram:ApplicableTradeTax` under settlement) needs `Cate
 
 Wandeln Sie innergemeinschaftliche Warenbewegungen in die Intrastat-Meldung (Intrahandelsstatistik) im INSTAT-Format über IDEV für das Statistische Bundesamt (Destatis) um — getrennt nach Eingängen und Versendungen, 8-stellige Warennummer (CN8/KN), Partnermitgliedstaat und USt-IdNr. (Versendung), Art des Geschäfts, Verkehrszweig, Bundesland, Eigenmasse und Rechnungs-/statistischer Wert in Euro, Anmeldeschwelle und Leermeldung, mit Beispiel
 
-
 **Full skill instructions — Intrastat-Meldung (Intrahandelsstatistik) über IDEV erstellen:**
 
 # Build German Intrastat Declaration (Intrahandelsstatistik — IDEV/INSTAT)
@@ -321,7 +318,6 @@ Submitted via IDEV to Destatis as the monthly Versendungen declaration; totals b
 **Skill ID:** `f5504cf6-5707-4543-a95b-49634ee22f49`
 
 Wandeln Sie die Jahressummen der Umsatzsteuer in die Umsatzsteuer-Jahreserklärung (USt 2 A) als ELSTER-XML (über ERiC) für das Finanzamt um — Zuordnung zu den Kennzahlen (Kz 81 zu 19%, Kz 86 zu 7%, Vorsteuer Kz 66, §13b, innergemeinschaftliche Erwerbe, §15a-Berichtigung), Beträge in Euro, Abgleich mit den unterjährigen UStVA und Ermittlung der Abschlusszahlung/Erstattung, mit Beispiel
-
 
 **Full skill instructions — Umsatzsteuer-Jahreserklärung als ELSTER-XML erzeugen:**
 
@@ -415,7 +411,6 @@ Emitted as the Umsatzsteuer-Jahreserklärung ELSTER XML, transmitted via ERiC to
 **Skill ID:** `9b97349e-db70-4d6a-bc94-9297686b4438`
 
 Wandeln Sie periodische Umsatzsteuerzahlen in die Umsatzsteuer-Voranmeldung (UStVA) als ELSTER-XML (über ERiC) um — Zuordnung zu den Kennzahlen (Kz 81 zu 19%, Kz 86 zu 7%, Vorsteuer Kz 66, Zahllast Kz 83), Reverse-Charge nach §13b, innergemeinschaftliche Erwerbe, Einfuhrumsatzsteuer, Dauerfristverlängerung/Sondervorauszahlung und ein durchgerechnetes Beispiel
-
 
 **Full skill instructions — Umsatzsteuer-Voranmeldung (UStVA) als ELSTER-XML erzeugen:**
 
@@ -516,7 +511,6 @@ Emitted as the UStVA ELSTER XML and transmitted via ERiC to the Finanzamt.
 **Skill ID:** `9c4e1f73-8a25-4d6b-b1f0-5e2a7c9d4083`
 
 Wandeln Sie innergemeinschaftliche B2B-Umsätze in die Zusammenfassende Meldung (ZM) als ELSTER-XML für das Bundeszentralamt für Steuern (BZSt) um — je Kunde eine Zeile pro Vorgangsart (innergemeinschaftliche Lieferung, sonstige Leistung nach §3a Abs.2, Dreiecksgeschäft), USt-IdNr.-Prüfung (VIES), Nettobeträge in ganzen Euro, Abstimmung mit der UStVA und ein Beispiel
-
 
 **Full skill instructions — Zusammenfassende Meldung (ZM) als ELSTER-XML erzeugen:**
 

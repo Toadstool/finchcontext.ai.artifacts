@@ -208,7 +208,6 @@ us/legal/build-production-transmittal-letter.md
 us/legal/build-tar-validation-report.md
 us/legal/generate-bates-number-plan.md
 us/legal/generate-legal-hold-notice.md
-us/payments-banking/build-nacha-ach-file.md
 us/payroll/file-new-hire-report.md
 us/reporting-audit/build-edgar-ixbrl.md
 european-union/industry-solutions/build-ifrs17-esef-tagging.md

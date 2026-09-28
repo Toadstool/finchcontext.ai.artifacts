@@ -7,7 +7,6 @@ Complex, multi-step Payroll & Workforce Compliance process for Poland: the pay-c
 **Skill steps:** 4  
 **Agent ID:** `98243747-dfab-5974-a5cc-76ec5e3fee3f`
 
-
 This is the complete, self-contained agent: every skill step below includes the skill's full instructions inline, so you can paste this whole document into Claude or ChatGPT, add your data, and run the process end to end.
 
 ---
@@ -31,7 +30,6 @@ Collect the source data for the Poland Payroll & Workforce Compliance cycle (PDF
 **Skill ID:** `c4feaa3c-a920-45b3-9d0e-e5dd930e3d8d`
 
 Przekształć miesięczne dane płacowe w deklarację rozliczeniową ZUS DRA oraz imienne raporty ZUS RCA w dokumencie XML KEDU — identyfikacja płatnika, kod tytułu ubezpieczenia, podstawy i składki na ubezpieczenia społeczne (emerytalne, rentowe, chorobowe, wypadkowe) oraz zdrowotne, podział na finansowane przez ubezpieczonego i płatnika, uzgodnienie sum DRA z raportami RCA i przykład gotowy do wysyłki przez Płatnik/ePłatnik do ZUS
-
 
 **Full skill instructions — Budowa pliku XML ZUS DRA/RCA (rozliczenie składek):**
 
@@ -141,7 +139,6 @@ The DRA + RCA are emitted within a KEDU XML and submitted via Płatnik/ePłatnik
 
 Złóż dokumenty ubezpieczeniowe wytworzone z danych płacowych (DRA, RCA, RSA) oraz zgłoszeniowe (ZUA, ZWUA, ZZA) w jeden plik XML KEDU — nadrzędną jednostkę przekazu, którą płatnik składek wysyła przez Płatnik/ePłatnik (PUE/eZUS) do ZUS; spójny blok płatnika dla całego pliku, kolejność i numeracja dokumentów, uzgodnienie sum DRA z RCA oraz przerw RSA z podstawami RCA; uzupełnia skille build-zus-dra-rca-xml i build-zus-rsa-zua-xml (szablony zmienione w maju 2025)
 
-
 **Full skill instructions — Budowa dokumentu zbiorczego ZUS KEDU (koperta rozliczeniowa):**
 
 # Build the ZUS Settlement Envelope (KEDU XML)
@@ -225,7 +222,6 @@ Emitted as one KEDU XML and submitted via Płatnik/ePłatnik (PUE/eZUS) to ZUS; 
 **Skill ID:** `79e56eb2-ffcf-44b8-be78-ce171fc577b6`
 
 Przekształć zdarzenia kadrowe i dane o przerwach w opłacaniu składek w dokumenty ZUS ZUA (zgłoszenie do ubezpieczeń), ZWUA (wyrejestrowanie) i RSA (imienny raport o wypłaconych świadczeniach i przerwach) w pliku KEDU XML — identyfikacja ubezpieczonego (PESEL), kod tytułu ubezpieczenia, kody przyczyn wyrejestrowania, kody świadczeń/przerw, uzgodnienie z raportem RCA i przykład gotowy do wysyłki przez Płatnik/ePłatnik (PUE/eZUS)
-
 
 **Full skill instructions — Budowa raportów ZUS ZUA/ZWUA i RSA (zgłoszenia i przerwy) w pliku KEDU XML:**
 
@@ -321,7 +317,6 @@ Packaged in a KEDU XML and sent via Płatnik/ePłatnik (PUE/eZUS).
 **Skill ID:** `217e9607-3f29-4867-a93c-bdcee9e18be0`
 
 Przekształć ewidencję pracowników wykonujących pracę w szczególnych warunkach lub o szczególnym charakterze w roczne zgłoszenie ZUS ZSWA zasilające prawo do emerytur pomostowych, zapakowane w dokument XML KEDU i składane przez Płatnik/ePłatnik (PUE/eZUS) — blok na ubezpieczonego (PESEL), okresy od–do, punkt załącznika 1 lub 2 ustawy o emeryturach pomostowych i wymiar czasu pracy, uzgodnienie z ewidencją i składką FEP; termin 31 marca
-
 
 **Full skill instructions — Budowa pliku XML ZUS ZSWA (praca w szczególnych warunkach):**
 

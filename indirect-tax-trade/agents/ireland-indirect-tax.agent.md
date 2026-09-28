@@ -2,7 +2,7 @@
 
 Complex, multi-step Indirect Tax & E-Invoicing process for Ireland: the recurring indirect-tax cycle — issue/convert structured e-invoices, build the VAT/sales-tax return and control statements, and file the related customs / trade-statistics declarations. Orchestrates 3 skills end to end with intake, cross-filing reconciliation and submission gates.
 
-**Region:** ireland  
+**Region:** Ireland  
 **Process:** Indirect Tax & E-Invoicing  
 **Skill steps:** 3  
 **Agent ID:** `fe5e085c-735b-5083-a87c-a5ca53a34ca7`
@@ -29,7 +29,6 @@ Collect the source data for the Ireland Indirect Tax & E-Invoicing cycle (PDFs, 
 
 Convert a year's sales and purchases into the Irish RTD — supplies and acquisitions/purchases by VAT rate — reconciled to the year's VAT3 returns, for ROS
 
-
 [View skill details →](/ai-artifacts/indirect-tax-trade/skills/build-rtd-return.html)
 
 > **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
@@ -44,7 +43,6 @@ Convert a year's sales and purchases into the Irish RTD — supplies and acquisi
 
 Convert a VAT ledger into the Irish VAT3 dataset for Revenue Online Service — T1-T4 net VAT, E1/E2 and ES1/ES2 intra-EU boxes, PA1 postponed accounting, 23/13.5/9% rates, and VIES/RTD consistency
 
-
 [View skill details →](/ai-artifacts/indirect-tax-trade/skills/build-vat3-return.html)
 
 > **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
@@ -58,7 +56,6 @@ Convert a VAT ledger into the Irish VAT3 dataset for Revenue Online Service — 
 **Skill ID:** `7d7d7a3f-69d5-4b5d-8cb2-60cbdde798eb`
 
 Convert intra-EU supplies into the Irish VIES statement — per-customer EU VAT number, value and goods/triangulation/services indicator — reconciled to the VAT3, for ROS
-
 
 [View skill details →](/ai-artifacts/indirect-tax-trade/skills/build-vies-statement.html)
 

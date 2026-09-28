@@ -2,11 +2,10 @@
 
 Complex, multi-step End-to-End Compliance process for Taiwan: the whole-of-entity compliance calendar — every mandated filing the market requires, run as one coordinated, cross-checked process. Orchestrates 5 skills end to end with intake, cross-filing reconciliation and submission gates.
 
-**Region:** taiwan  
+**Region:** Taiwan  
 **Process:** End-to-End Compliance  
 **Skill steps:** 5  
 **Agent ID:** `458bd971-a062-5b1f-983e-ed7bced48946`
-
 
 This is the complete, self-contained agent: every skill step below includes the skill's full instructions inline, so you can paste this whole document into Claude or ChatGPT, add your data, and run the process end to end.
 
@@ -31,7 +30,6 @@ Collect the source data for the Taiwan End-to-End Compliance cycle (PDFs, CSVs, 
 **Skill ID:** `8a853d4a-1c44-45ce-bd4b-1692a7ab7664`
 
 Convert invoice data into a Taiwan electronic Government Uniform Invoice (eGUI) MIG XML — C0401 B2B / B2C, seller-buyer 統一編號, MOF track numbers, line items, 5% business tax and totals for the e-Invoice platform
-
 
 **Full skill instructions — Build a Taiwan eGUI Uniform Invoice (MIG 4.0):**
 
@@ -185,7 +183,6 @@ Normalisations shown: tax recomputed (5% × 100,000 = 5,000); TotalAmount = 105,
 **Skill ID:** `ea80fa57-7712-47c6-aca6-806c6ad0d159`
 
 Convert a Taiwan taxpayer's income and asset profile into a prioritized tax-optimization plan (JSON) — legal levers with their statutory basis, estimated saving, eligibility and deadline.
-
 
 **Full skill instructions — Build a Taiwan Personal Tax-Optimization Plan (JSON):**
 
@@ -364,7 +361,6 @@ Mandatory: `taxpayer`, at least one `recommendations[]`, `summary.total_estimate
 
 Convert sales and purchases into the Taiwan Form 401 business-tax return — taxable/zero-rated/exempt sales, 5% output tax, deductible input tax and tax payable — for MOF e-Filing
 
-
 **Full skill instructions — Build the Business Tax Return (Form 401):**
 
 # Build the Business Tax Return (Form 401)
@@ -384,7 +380,7 @@ Convert sales and purchases into the Taiwan Form 401 business-tax return — tax
 
 - A Taiwan general business-tax taxpayer filing the bi-monthly Form 401.
 - Use it to split sales by tax treatment, compute output tax at 5%, claim deductible input tax, and derive tax payable/credit.
-- Not for the eGUI uniform invoice itself (see `einvoicing/build-egui-uniform-invoice.md`).
+- Not for the eGUI uniform invoice itself (see `einvoicing/skills/build-egui-uniform-invoice.md`).
 
 ---
 
@@ -506,7 +502,6 @@ Form 401
 **Skill ID:** `a668b571-9b54-40f6-910f-7c78fed1708d`
 
 Convert payroll into the Taiwan labor insurance, labor pension (6%) and NHI contribution dataset — graded insured salary and the employee/employer/government shares
-
 
 **Full skill instructions — Build the Labor & Health Insurance Contribution File:**
 
@@ -656,7 +651,6 @@ Insurance contribution
 **Skill ID:** `e15da176-644d-452d-ade4-785bb8f1b257`
 
 Convert payroll/payment data into a Taiwan withholding tax statement (各類所得扣繳憑單) — income category codes, resident vs non-resident rates, salary withholding tables or 5% flat, and the monthly remittance
-
 
 **Full skill instructions — Build a Taiwan Withholding Tax Statement:**
 

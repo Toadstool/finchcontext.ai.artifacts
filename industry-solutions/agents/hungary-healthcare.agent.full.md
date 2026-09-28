@@ -7,7 +7,6 @@ Complex, multi-step Healthcare Data Exchange process for Hungary: healthcare tra
 **Skill steps:** 3  
 **Agent ID:** `4f410dfa-8940-5d42-ae8f-c312fea2c975`
 
-
 This is the complete, self-contained agent: every skill step below includes the skill's full instructions inline, so you can paste this whole document into Claude or ChatGPT, add your data, and run the process end to end.
 
 ---
@@ -31,7 +30,6 @@ Collect the source data for the Hungary Healthcare Data Exchange cycle (PDFs, CS
 **Skill ID:** `077744f3-f180-43c0-a38b-18105eff8989`
 
 Alakítsa át az orvosi gyógyszerrendelést EESZT (Elektronikus Egészségügyi Szolgáltatási Tér) eRecept / eVény felírási eseménnyé — a felíró orvos (pecsétszám) és intézmény, a beteg TAJ szerinti azonosítása, a rendelt készítmény (pl. TTT-kód), adagolás és támogatási jogcím, valamint a kiváltáskor használt EESZT eseményazonosító, a módosítás/visszavonás kezelésével és az érzékeny egészségügyi adatok védelmi szabályaival, kidolgozott példával
-
 
 **Full skill instructions — EESZT eRecept (eVény) felírási esemény létrehozása:**
 
@@ -108,7 +106,6 @@ The event is recorded in EESZT; the pharmacy retrieves it by the event id, dispe
 
 Alakítsa át a klinikai ellátási eseményt (vizsgálat, ellátás, felvétel, elbocsátás, dokumentum) EESZT-be jelentendő egészségügyi eseménnyé — a szolgáltató és szolgáltatási pont, a beteg TAJ szerinti azonosítása, az esemény típusa és időpontja, a BNO diagnózis- és beavatkozáskódok, a kezelőorvos (pecsétszám) és a csatolt egészségügyi dokumentumok (pl. zárójelentés), az önrendelkezési / hozzáférési és adatvédelmi szabályok betartásával, kidolgozott példával
 
-
 **Full skill instructions — EESZT egészségügyi esemény (EHR) rekord létrehozása:**
 
 # Build Hungarian Medical-Event Record (EESZT egészségügyi esemény)
@@ -183,7 +180,6 @@ The event and its document are recorded in EESZT and become part of the patient'
 **Skill ID:** `4fa27fb5-75fc-46f5-9d13-ac59ded60662`
 
 Alakítsa át a gyógyszerkiadási vagy ellátási adatokat NEAK (Nemzeti Egészségbiztosítási Alapkezelő) támogatási / finanszírozási elszámolássá — a patika/szolgáltató NEAK-kódja és finanszírozási szerződése, tételenként a termék-/szolgáltatáskód (TTT / OENO), az EESZT kiadási hivatkozás, a támogatási jogcím, a térítési díj és az igényelt TB-támogatás (bruttó − térítési díj), időszaki összesítéssel és helyesbítéssel; a riportformátum portál- és verziófüggő (használat előtt egyeztetendő), kidolgozott példával
-
 
 **Full skill instructions — NEAK támogatási / finanszírozási elszámolás létrehozása:**
 

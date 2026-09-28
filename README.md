@@ -229,8 +229,8 @@ skills across every region:
 |---|---|
 | `uuid` | Generate a new UUID v4 for each skill. Never reuse. |
 | `name` | Title case. Start with a strong verb (`Build`, `Convert`, `Generate`, `Parse`, `File`, `Screen`). Match the H1 closely. |
-| `description` | One sentence. Lead with the conversion: "Convert X into Y — describe key aspects". Under 200 chars. |
-| `tags` | Lowercase, hyphen-separated. Include: target format/standard, region ISO key, topic area, and at least one action verb. First tag is shown as the card's category label in the UI. |
+| `description` | One sentence. Lead with the conversion: "Convert X into Y — describe key aspects". It is shown in full on cards and pages, but the build clamps the `<meta name="description">` to about 160 characters on a word boundary, so the essential conversion must come first. |
+| `tags` | Lowercase, trimmed and unique within the skill (the structural tests enforce this); prefer hyphens in multi-word tags. Include: target format/standard, region, topic area, and at least one action verb. Tags feed the site search and the page's keywords meta. |
 | `region` | The market the skill targets — a key from `REGION_NAMES` in `build.mjs` (e.g. `us`, `germany`, `universal`). |
 | `file` | Root-relative `<category>/skills/<skill-name>.md` (the category matches the containing folder). Use kebab-case. |
 
@@ -290,7 +290,7 @@ bundle, and whether a new agent earns its place. They are also the rubric the
    submission channel and **statutory deadline** and the portal checks the user must do
    before filing. Predictable structure is what makes an agent auditable and trustworthy.
 6. **Stays in lock-step with its skills.** Each skill step copies its `skillId` and
-   `description` **live from the region manifest**, so the agent never drifts from the
+   `description` **live from the skill manifests**, so the agent never drifts from the
    skills it orchestrates. To change what an agent does, **edit the skills** (or the
    bundling maps) and regenerate — never hand-edit the generated agent.
 7. **Portable and self-contained — like the skills it wraps.** It runs in the user's own AI
@@ -373,7 +373,7 @@ steps), plus catalogue fields (`uuid`, `region`, `process`, `skillStepCount`):
   "skillStepCount": 5,
   "steps": [
     { "order": 1, "type": "custom", "title": "Intake & scope", "instruction": "…" },
-    { "order": 2, "type": "skill",  "name": "…", "skillId": "<skill uuid>", "region": "germany", "description": "…" },
+    { "order": 2, "type": "skill",  "name": "…", "skillId": "<skill uuid>", "region": "germany", "skillFile": "<category>/skills/<skill>.md", "description": "…" },
     /* … ≥3 skill steps … */
     { "order": 7, "type": "custom", "title": "Cross-filing reconciliation", "instruction": "…" },
     { "order": 8, "type": "custom", "title": "Validate & submit", "instruction": "…" }
@@ -381,8 +381,9 @@ steps), plus catalogue fields (`uuid`, `region`, `process`, `skillStepCount`):
 }
 ```
 
-Each `skill` step's `skillId` + `description` are copied live from the region manifest, so
-agents stay in sync with their skills. The `<process>.agent.md` sibling renders the same
+Each `skill` step's `name`, `skillId`, `skillFile` and `description` are copied live from
+the skill's `skills.json` entry, so agents stay in sync with their skills (a structural test
+fails if a committed agent has drifted from its manifests). The `<process>.agent.md` sibling renders the same
 agent for humans, with a **"Confirmation required"** gate between every step.
 
 ### Generation (don't hand-edit)

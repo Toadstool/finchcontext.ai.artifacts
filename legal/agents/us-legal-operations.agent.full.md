@@ -7,7 +7,6 @@ Complex, multi-step Legal Operations, Billing & Spend process for United States:
 **Skill steps:** 6  
 **Agent ID:** `dc2e788f-bb83-5e7e-9cd0-393269db0d1c`
 
-
 This is the complete, self-contained agent: every skill step below includes the skill's full instructions inline, so you can paste this whole document into Claude or ChatGPT, add your data, and run the process end to end.
 
 ---
@@ -31,7 +30,6 @@ Collect the source data for the United States Legal Operations, Billing & Spend 
 **Skill ID:** `c2f24e68-193b-4f8f-b6e9-99ad6b843a49`
 
 Convert an intake request into a structured matter record — matter metadata, requested scope, risk/value flags, conflicts-check party list and routing/approval, and a worked example
-
 
 **Full skill instructions — Build a Matter Intake & Conflicts-Triage Record:**
 
@@ -159,7 +157,6 @@ Checks shown: the conflicts party list includes our entity, the counterparty **a
 
 Convert matter records into a status reporting dataset — status, phase, budget vs actual, next key dates and risk per matter, feeding a legal-ops dashboard, and a worked example
 
-
 **Full skill instructions — Build a Matter Status / Reporting Dataset:**
 
 # Build a Matter Status / Reporting Dataset
@@ -275,7 +272,6 @@ Checks shown: one row per matter; variance = actual − budget (e.g. 112,000 −
 
 Convert law-firm time & expense records into a LEDES 1998B pipe-delimited e-billing file — the 24-field layout, UTBMS task/activity/expense codes, fee vs expense vs adjustment lines, line-total and invoice-total reconciliation, and a worked example for corporate e-billing intake (TyMetrix/Legal Tracker)
 
-
 **Full skill instructions — Build Legal E-Billing File (LEDES 1998B):**
 
 # Build Legal E-Billing File (LEDES 1998B)
@@ -377,7 +373,6 @@ INVOICE_DATE|INVOICE_NUMBER|CLIENT_ID|LAW_FIRM_MATTER_ID|INVOICE_TOTAL|BILLING_S
 **Skill ID:** `658ed181-dad7-4eaf-b3a7-d51f21e8447f`
 
 Convert a LEDES invoice and OCG ruleset into a billing exception report — block-billing, rate-cap and timekeeper violations, no-charge tasks and UTBMS misuse, with a proposed adjustment per line, and a worked example
-
 
 **Full skill instructions — Build an Outside-Counsel-Guidelines Billing Exception Report:**
 
@@ -502,7 +497,6 @@ Checks shown: L1 rate adjustment = 2.0h × ($750 − $700) = $100; L2 fully disa
 
 Convert a matter plan into a phased budget on the ABA/UTBMS code set — budgeted fees/hours by phase, actuals-to-date, estimate-at-completion and variance flags, and a worked example
 
-
 **Full skill instructions — Build a Phased Matter Budget (UTBMS):**
 
 # Build a Phased Matter Budget (UTBMS)
@@ -625,7 +619,6 @@ Checks shown: L100 budget 40×$500 = $20,000, EAC $22,000, variance +$2,000 (>10
 **Skill ID:** `c8419860-65cc-49ae-8f1e-9662bfbebd3b`
 
 Convert e-billing data into a legal spend analytics summary — spend by matter/firm/practice/timekeeper, blended rates, AFA-vs-hourly mix and budget variance, and a worked example
-
 
 **Full skill instructions — Build a Legal Spend Analytics Summary:**
 

@@ -15,7 +15,7 @@
 
 - An Israeli business with computerised bookkeeping that must be able to export its records in the uniform structure for a tax audit.
 - Use it to map the ledger, documents and inventory into the fixed record types (A100 opening, C100 documents, D110/D120 document lines, B100 journal entries, M100 inventory, Z900 closing).
-- Not for the periodic VAT return / PCN874 (see `vat/build-vat-return-pcn874.md`) or Form 126.
+- Not for the periodic VAT return / PCN874 (see `indirect-tax-trade/skills/build-vat-return-pcn874.md`) or Form 126.
 
 ---
 

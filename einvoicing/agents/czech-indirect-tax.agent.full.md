@@ -7,7 +7,6 @@ Complex, multi-step Indirect Tax & E-Invoicing process for Czech Republic: the r
 **Skill steps:** 5  
 **Agent ID:** `f1f52f36-e69e-5418-8de4-93960ef580e5`
 
-
 This is the complete, self-contained agent: every skill step below includes the skill's full instructions inline, so you can paste this whole document into Claude or ChatGPT, add your data, and run the process end to end.
 
 ---
@@ -31,7 +30,6 @@ Collect the source data for the Czech Republic Indirect Tax & E-Invoicing cycle 
 **Skill ID:** `94874fa6-e7b9-4156-8cce-d61cdc16bc14`
 
 Převeďte běžná fakturační data na platnou českou XML fakturu ISDOC 6.0.1 — jmenný prostor a struktura dokumentu, mapování polí stran/řádků/daní, zpracování IČO a DIČ, pravidla výpočtu částek a vyřešený příklad připravený k validaci proti ISDOC XSD a tuzemské výměně
-
 
 **Full skill instructions — Vygenerovat fakturu ISDOC ve formátu XML:**
 
@@ -242,7 +240,6 @@ Invoice (version="6.0.1")
 
 Převeďte evidenci DPH na české přiznání k DPH (DPHDP3) ve formátu XML pro EPO / MOJE daně — řádky pro tuzemská plnění v základní a snížené sazbě, pořízení z EU a reverse charge, nárok na odpočet (plný/poměrný/krácený koeficientem), výpočet daňové povinnosti (ř.64) nebo nadměrného odpočtu (ř.65), zosúladenie s kontrolním a souhrnným hlášením, s příkladem (schéma dphdp3_epo2.xsd)
 
-
 **Full skill instructions — Vytvoření přiznání k DPH (DPHDP3) ve formátu XML:**
 
 # Build Czech VAT Return (DPHDP3 XML)
@@ -334,7 +331,6 @@ Emitted as a DPHDP3 XML and submitted via EPO/MOJE daně, with the matching DPHK
 
 Převeďte transakční evidenci DPH na české kontrolní hlášení (DPHKH1) ve formátu XML pro EPO / MOJE daně — oddíly A.1–A.5 a B.1–B.3 podle prahu 10 000 Kč, identifikace odběratele/dodavatele (DIČ), evidenční číslo daňového dokladu, DUZP, základ a daň podle sazby, kontrolní součty oddílu C a zosúladenie s přiznáním DPHDP3, s příkladem (schéma dphkh1_epo2.xsd)
 
-
 **Full skill instructions — Vytvoření kontrolního hlášení (DPHKH1) ve formátu XML:**
 
 # Build Czech VAT Control Statement (DPHKH1 XML)
@@ -424,7 +420,6 @@ Emitted as a DPHKH1 XML and submitted via EPO/MOJE daně together with the perio
 
 Převeďte vnitrounijní pohyby zboží na český výkaz pro Intrastat ve formátu XML pro InstatOnline / InstatDesk Celní správy (statistiku zpracovává ČSÚ) — samostatné výkazy pro přijetí a odeslání, kódy KN (CN8), partnerský stát a země původu, kód transakce, čistá hmotnost a doplňková měrná jednotka, fakturovaná a statistická hodnota v Kč, prahy a zjednodušení, s příkladem (lhůta 12. pracovní den)
 
-
 **Full skill instructions — Vytvoření výkazu Intrastat (XML):**
 
 # Build Czech Intrastat Declaration (XML)
@@ -513,7 +508,6 @@ Emitted as an Intrastat XML and uploaded via InstatOnline (a separate file is fi
 **Skill ID:** `d92f7241-a898-45e1-aba1-5120639d36bf`
 
 Převeďte záznamy o plněních v rámci EU na XML souhrnného hlášení (EC Sales List) pro elektronické podání přes EPO / MOJE daně Finanční správy — identifikace plátce a DIČ, řádky podle pořizovatele s kódem plnění, DIČ odběratele v jiném členském státě, počet plnění a úhrn hodnot, kontrola na přiznání k DPH, a vyřešený příklad
-
 
 **Full skill instructions — Vytvořit souhrnné hlášení (Souhrnné hlášení XML):**
 

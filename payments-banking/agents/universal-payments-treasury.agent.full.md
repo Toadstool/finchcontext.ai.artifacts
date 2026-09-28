@@ -7,7 +7,6 @@ Complex, multi-step Payment Run & Disbursement Controls process for Universal: t
 **Skill steps:** 6  
 **Agent ID:** `8d469ac3-e78f-599f-a2d6-56a93e12a060`
 
-
 This is the complete, self-contained agent: every skill step below includes the skill's full instructions inline, so you can paste this whole document into Claude or ChatGPT, add your data, and run the process end to end.
 
 ---
@@ -31,7 +30,6 @@ Collect the source data for the Universal Payment Run & Disbursement Controls cy
 **Skill ID:** `63507f82-eed0-422c-80c6-39357606155b`
 
 Convert an AP open-item ledger into an approved payment proposal — due-date and discount selection with annualised return, duplicate-payment detection, credit netting, method routing and the control totals the payment file must reproduce
-
 
 **Full skill instructions — Build a Payment Run Proposal from AP Open Items:**
 
@@ -410,7 +408,6 @@ Transformations shown explicitly: `2/10 net 30` → discount rate `0.02`, discou
 
 Screen a payee master or payment proposal for IBAN mod-97, BIC, ABA checksum, sort-code, BSB and transit failures plus bank-change fraud controls — emitting a pass/warn/hold/fail register with remediation and the value blocked
 
-
 **Full skill instructions — Validate Payee Bank Details Before a Payment Run:**
 
 # Validate Payee Bank Details Before a Payment Run
@@ -550,7 +547,7 @@ V-1088,Halden Precision Ltd,GB,GB29NWBK60161331926819,NWBKGB2L,GBP,bacs,18250.00
 V-1120,Pemberton Tooling Inc,US,0001234567,021000021,USD,ach,44000.00,,,,
 V-1131,Vector Logistics BV,NL,NL91ABNA0417164300,ABNANL2A,EUR,sepa-credit-transfer,12750.00,,,,
 V-1140,Kestrel Facilities Ltd,GB,GB29NWBK60161331926819,NWBKGB2L,GBP,bacs,22000.00,,,,
-V-1152,Arclight Engineering SL,ES,ES9121000418450200051333,CAIXESBB,USD,sepa-credit-transfer,31000.00,,,,
+V-1152,Arclight Engineering SL,ES,ES9121000418450200051332,CAIXESBB,USD,sepa-credit-transfer,31000.00,,,,
 ```
 
 ### After validation (intermediate)
@@ -678,7 +675,7 @@ V-1152,Arclight Engineering SL,ES,ES9121000418450200051333,CAIXESBB,USD,sepa-cre
       "name": "Arclight Engineering SL",
       "country": "ES",
       "scheme": "iban",
-      "account": "ES9121000418450200051333",
+      "account": "ES9121000418450200051332",
       "bankId": "CAIXESBB",
       "currency": "USD",
       "method": "sepa-credit-transfer",
@@ -736,7 +733,7 @@ Transformations shown explicitly: `GB29NWBK60161331926819` → sort code `601613
 
 ---
 
-*Last updated: 2026-08-30 — IBAN country lengths and Federal Reserve routing ranges change as registries are updated; confirm against the current ISO 13616 IBAN registry and your bank's own validation service before relying on a pass.*
+*Last updated: 2026-09-27 — IBAN country lengths and Federal Reserve routing ranges change as registries are updated; confirm against the current ISO 13616 IBAN registry and your bank's own validation service before relying on a pass.*
 
 > **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
 
@@ -749,7 +746,6 @@ Transformations shown explicitly: `GB29NWBK60161331926819` → sort code `601613
 **Skill ID:** `cb932688-2bdc-4407-82b3-ba3eb69b3cd9`
 
 Convert a payment batch into a pain.001.001.09 customer credit transfer initiation XML — group header/payment info/transaction blocks, IBAN/BIC, SEPA vs cross-border usage, charge bearer, control-sum rules, and a worked SEPA example
-
 
 **Full skill instructions — Build an ISO 20022 pain.001 Credit Transfer XML:**
 
@@ -995,7 +991,6 @@ Normalization notes: `de89 3704 0044 0532 0130 00` → `DE89370400440532013000`;
 **Skill ID:** `c8961fb7-948a-4b0c-8ab1-514ca3b2cdaf`
 
 Convert collection instructions into a pain.008 SEPA direct debit XML — creditor identifier, mandate data, FRST/RCUR/OOFF/FNAL sequence types, pre-notification rules, and a worked example
-
 
 **Full skill instructions — Build a SEPA Direct Debit pain.008 XML:**
 
@@ -1267,7 +1262,6 @@ Normalization notes: amounts `29.99` kept to 2 decimals; CtrlSum 29.99 + 29.99 =
 
 Convert an ISO 20022 pain.002 into structured payment-status data — group/payment/transaction status and ISO reason codes — to match accepted vs rejected items against the original pain.001/pain.008
 
-
 **Full skill instructions — Parse a pain.002 Payment Status Report:**
 
 # Parse a pain.002 Payment Status Report
@@ -1437,7 +1431,6 @@ CstmrPmtStsRpt
 **Skill ID:** `ecd4cdec-16a7-4a69-97d2-ffe7e15e1658`
 
 Merge pain.002 rejects, ACH returns and notifications of change, camt.054 reversals and bank reject listings into one exception register — normalized reasons, repair vs re-presentment class, master-data actions, owners and a population reconciliation
-
 
 **Full skill instructions — Build a Payment Exception and Returns Register:**
 

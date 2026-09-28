@@ -7,7 +7,6 @@ Complex, multi-step Corporate Tax & Statutory Reporting process for European Uni
 **Skill steps:** 5  
 **Agent ID:** `8885943a-7b54-596d-9311-0f107060fc0f`
 
-
 This is the complete, self-contained agent: every skill step below includes the skill's full instructions inline, so you can paste this whole document into Claude or ChatGPT, add your data, and run the process end to end.
 
 ---
@@ -31,7 +30,6 @@ Collect the source data for the European Union Corporate Tax & Statutory Reporti
 **Skill ID:** `bda2016c-a04a-40d3-b107-4a17006959b5`
 
 Convert an MNE group's per-jurisdiction financials into the Country-by-Country Report as OECD CbC XML v2.0 — Table 1 revenues/profit/tax/employees per jurisdiction, Table 2 constituent entities and activities, Table 3 notes — filed by the ultimate parent under Council Directive (EU) 2016/881 for groups over €750m
-
 
 **Full skill instructions — Build Country-by-Country Report (CbCR / DAC4, XML):**
 
@@ -158,7 +156,6 @@ CBC_OECD (version="2.0")
 
 Convert the facts of a reportable cross-border tax arrangement into the DAC6 disclosure as MDR XML — disclosing party capacity, relevant taxpayers, the triggering hallmarks (A–E) and main-benefit test, concerned Member States and value — filed within 30 days under Council Directive (EU) 2018/822
 
-
 **Full skill instructions — Build DAC6 / MDR Cross-Border Arrangement Disclosure (XML):**
 
 # Build a DAC6 / MDR Cross-Border Arrangement Disclosure (XML)
@@ -278,7 +275,6 @@ DAC6_Arrangement (version)
 **Skill ID:** `02f6c791-a70e-4016-ab03-1e816c34891f`
 
 Convert a digital platform's reportable seller and consideration data into the DAC7 report as OECD DPI XML — platform operator and seller identity (TIN, VAT, financial identifier), and consideration/fees/taxes per quarter and Relevant Activity — filed with a Member State under Council Directive (EU) 2021/514
-
 
 **Full skill instructions — Build DAC7 / DPI Digital Platform Operator Report (XML):**
 
@@ -405,7 +401,6 @@ DPI_OECD (version)
 
 Convert double-materiality sustainability data (ESRS E1 climate/GHG Scope 1-2-3, social, governance, EU Taxonomy KPIs) into the CSRD sustainability statement digitally tagged in Inline XBRL with the ESRS taxonomy and embedded in the ESEF management report, under Directive (EU) 2022/2464 and the ESRS
 
-
 **Full skill instructions — Build CSRD / ESRS Sustainability Statement (Digital XBRL Tagging):**
 
 # Build a CSRD / ESRS Sustainability Statement (Digital XBRL Tagging)
@@ -508,7 +503,6 @@ Quantitative ESRS datapoints (e.g. GHG emissions, % pay gap) are tagged as facts
 **Skill ID:** `2316ab57-e6ff-42e3-9249-1bcd821b4514`
 
 Convert IFRS consolidated financial statements into the ESEF Annual Financial Report — a single XHTML document with primary statements (and notes via block tagging) marked up in Inline XBRL using the ESEF taxonomy plus an anchored issuer extension — filed with the national OAM under Delegated Regulation (EU) 2019/815
-
 
 **Full skill instructions — Build ESEF Annual Financial Report (Inline XBRL):**
 

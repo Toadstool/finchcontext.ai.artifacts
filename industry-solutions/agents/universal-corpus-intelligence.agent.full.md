@@ -7,7 +7,6 @@ Complex, multi-step Corpus Summarization & Q&A process for Universal: the corpus
 **Skill steps:** 4  
 **Agent ID:** `c2260a6a-6e61-5a4f-ab4f-f734b8b22c47`
 
-
 This is the complete, self-contained agent: every skill step below includes the skill's full instructions inline, so you can paste this whole document into Claude or ChatGPT, add your data, and run the process end to end.
 
 ---
@@ -31,7 +30,6 @@ Collect the source data for the Universal Corpus Summarization & Q&A cycle (PDFs
 **Skill ID:** `17a8ca8d-e0ce-4c75-b97f-007d5954f2a5`
 
 Convert a raw document-corpus listing — up to millions of files — into a map-reduce processing plan: dedupe and tier rules, batch/shard layout, digest contract, coverage ledger and recomputed workload model
-
 
 **Full skill instructions — Build a Corpus Inventory & Map-Reduce Summarization Plan:**
 
@@ -235,7 +233,6 @@ corpus-plan v1
 
 Convert one batch of corpus documents into fixed-schema per-document digest records (JSONL) — gist, taxonomy topics, anchored key facts and a parties/dates/amounts register — with batch counts that reconcile to the manifest
 
-
 **Full skill instructions — Build Corpus Document Digests (Batch Map Summaries):**
 
 # Build Corpus Document Digests (Batch Map Summaries)
@@ -424,7 +421,6 @@ corpus-digest v1 (one JSONL file per batch)
 **Skill ID:** `7da59f11-cd77-4294-914d-0ab319290c8b`
 
 Convert per-document digest shards into a corpus-level synthesis — themes with doc counts and exemplar citations, entity and obligation tables, timeline, contradictions register — with coverage reconciled to the plan ledger
-
 
 **Full skill instructions — Build a Corpus Rollup Synthesis (Hierarchical Reduce):**
 
@@ -621,7 +617,6 @@ corpus-rollup v1 (same schema at shard / intermediate / corpus level)
 **Skill ID:** `507d211c-73b6-48b2-afc0-3fd8a7c8b2c6`
 
 Convert a question plus retrieved corpus evidence into a grounded answer brief — direct answer, docId-and-anchor evidence table, coverage statement, conflicts and a confidence rating — answered from the corpus only
-
 
 **Full skill instructions — Answer Questions Across a Document Corpus (Grounded Q&A Brief):**
 

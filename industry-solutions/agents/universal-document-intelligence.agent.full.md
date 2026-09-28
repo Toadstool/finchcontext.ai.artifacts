@@ -7,7 +7,6 @@ Complex, multi-step Document Intelligence & Briefings process for Universal: the
 **Skill steps:** 8  
 **Agent ID:** `71c82956-1ad4-54eb-9990-249e1c693006`
 
-
 This is the complete, self-contained agent: every skill step below includes the skill's full instructions inline, so you can paste this whole document into Claude or ChatGPT, add your data, and run the process end to end.
 
 ---
@@ -31,7 +30,6 @@ Collect the source data for the Universal Document Intelligence & Briefings cycl
 **Skill ID:** `7b012f38-0381-48d7-bbd4-ffb57f4b1636`
 
 Convert any business document into a layered, citation-anchored summary — one-line gist, abstract, key points with source refs, a facts register (parties, dates, amounts, obligations) and open questions
-
 
 **Full skill instructions — Build a Structured Document Summary (Layered, Cited):**
 
@@ -264,7 +262,6 @@ doc-summary v1
 
 Convert two versions of a document into a change log grouped by significance — substantive, clarifying, editorial — each change with both texts, anchors, and who it favours where stated
 
-
 **Full skill instructions — Build a Document Delta Summary (Two Versions):**
 
 # Build a Document Delta Summary (Two Versions)
@@ -457,7 +454,6 @@ delta-summary v1
 **Skill ID:** `92ce2078-f274-4331-a872-998299cb0db7`
 
 Convert a long report and its decision context into a one-page BLUF executive summary — bottom line, 3–5 findings with so-whats, recommendations with owners, dated decision asks, and risks — every figure recomputed
-
 
 **Full skill instructions — Build an Executive Summary (BLUF One-Pager):**
 
@@ -686,7 +682,6 @@ exec-summary v1 (one page, in order)
 
 Convert an agenda and its source documents into a board pre-read — one agenda-keyed brief per item marked decision vs information, each with a BLUF summary, the ask, and source anchors
 
-
 **Full skill instructions — Build a Board Briefing Pack Pre-Read:**
 
 # Build a Board Briefing Pack Pre-Read
@@ -893,7 +888,6 @@ board-pack v1
 **Skill ID:** `d060c69b-4601-4e89-a0db-c85566c0f60d`
 
 Convert a draft plus a review context — the intended reader, purpose, and a legal/compliance/financial/plain-language lens with its rule set — into a structured review report with severity-ranked findings and a send/hold verdict
-
 
 **Full skill instructions — Build a Contextual Document Review (Audience & Purpose Fit):**
 
@@ -1111,7 +1105,6 @@ context-review v1
 
 Convert a document and its reader profile into a plain-language rewrite plan — jargon register with replacements, sentence and structure findings, readability metrics recomputed, and rewritten passages
 
-
 **Full skill instructions — Build a Plain-Language Rewrite Plan:**
 
 # Build a Plain-Language Rewrite Plan
@@ -1307,7 +1300,6 @@ plain-rewrite v1
 **Skill ID:** `8689c67d-3022-42a7-9cd7-b61ae51fd446`
 
 Convert meeting minutes, notes or a transcript into a decisions-and-actions register — every decision with its mover and dissents, every action with owner, deadline and status, all anchored to the source
-
 
 **Full skill instructions — Build a Decisions & Actions Register from Meeting Minutes:**
 
@@ -1512,7 +1504,6 @@ minutes-register v1
 **Skill ID:** `c46d6376-034d-40f1-bbe3-f573b211fcda`
 
 Convert a new rule, act or amendment (Federal Register, EUR-Lex, UK SI, or any gazette text) into an impact brief — applicability test, obligations table with effective and compliance dates, and an affected-policy map
-
 
 **Full skill instructions — Build a Regulatory-Change Impact Brief:**
 

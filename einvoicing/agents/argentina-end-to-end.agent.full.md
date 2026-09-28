@@ -7,7 +7,6 @@ Complex, multi-step End-to-End Compliance process for Argentina: the whole-of-en
 **Skill steps:** 5  
 **Agent ID:** `66135779-3f6e-5289-aaaa-09eda6c9ada0`
 
-
 This is the complete, self-contained agent: every skill step below includes the skill's full instructions inline, so you can paste this whole document into Claude or ChatGPT, add your data, and run the process end to end.
 
 ---
@@ -31,7 +30,6 @@ Collect the source data for the Argentina End-to-End Compliance cycle (PDFs, CSV
 **Skill ID:** `e0b99cb1-6788-4078-8283-991482263b22`
 
 Convert a sale into the factura electrónica via the ARCA (ex-AFIP) web service WSFEv1, obtaining the CAE (Código de Autorización Electrónico) — CUIT, tipo de comprobante A/B/C, punto de venta, IVA 21%/10.5%, and the CAE plus vencimiento returned
-
 
 **Full skill instructions — Build Factura Electrónica with CAE (ARCA WSFEv1):**
 
@@ -174,7 +172,6 @@ The CAE `74123456789012` and its vencimiento `2026-06-14` must be printed on the
 
 Convert withholding data into the SIRE (Sistema Integral de Retenciones Electrónicas) file for ARCA — retenciones and percepciones of IVA and Ganancias and the resulting certificados
 
-
 **Full skill instructions — Build SIRE Retenciones/Percepciones File:**
 
 # Build SIRE Retenciones/Percepciones File
@@ -291,7 +288,6 @@ Base 100.000,00 × 2% = 2.000,00 de retención de Ganancias. SIRE emite el certi
 
 Convert sales and purchase ledgers into the Libro IVA Digital import files for the ARCA portal — comprobantes emitidos and recibidos with alícuotas de IVA — the digital VAT books that replace the manual libros
 
-
 **Full skill instructions — Build Libro IVA Digital Import Files:**
 
 # Build Libro IVA Digital Import Files
@@ -399,7 +395,6 @@ Base gravada 100.000,00 × 21% = 21.000,00 de IVA → importe total 121.000,00. 
 **Skill ID:** `335260ff-88d9-479b-ad1e-7d616449e03f`
 
 Convert payroll into the F.931 / SICOSS declaración jurada de aportes y contribuciones de seguridad social via the SICOSS / Declaración en Línea — aportes (jubilación, obra social) and contribuciones patronales
-
 
 **Full skill instructions — Build F.931 / SICOSS Social Security Declaration:**
 
@@ -526,7 +521,6 @@ SICOSS recalcula aportes y contribuciones a partir de la base, aplica la detracc
 **Skill ID:** `fd2761b6-66b7-4429-80bb-3a24d21da4a1`
 
 Convert payroll into the Libro de Sueldos Digital import file submitted to ARCA — conceptos remunerativos and no remunerativos producing the F.1357 — the digital payroll book
-
 
 **Full skill instructions — Build Libro de Sueldos Digital (LSD) Import File:**
 

@@ -2,11 +2,10 @@
 
 Complex, multi-step End-to-End Compliance process for Switzerland: the whole-of-entity compliance calendar — every mandated filing the market requires, run as one coordinated, cross-checked process. Orchestrates 5 skills end to end with intake, cross-filing reconciliation and submission gates.
 
-**Region:** switzerland  
+**Region:** Switzerland  
 **Process:** End-to-End Compliance  
 **Skill steps:** 5  
 **Agent ID:** `ffeeb22a-d3e3-5d20-84aa-d4ef90db917d`
-
 
 This is the complete, self-contained agent: every skill step below includes the skill's full instructions inline, so you can paste this whole document into Claude or ChatGPT, add your data, and run the process end to end.
 
@@ -31,7 +30,6 @@ Collect the source data for the Switzerland End-to-End Compliance cycle (PDFs, C
 **Skill ID:** `6ed94f05-9a6c-4277-ba2c-79957df0cb7c`
 
 Convert a Switzerland taxpayer's income and asset profile into a prioritized tax-optimization plan (JSON) — legal levers with their statutory basis, estimated saving, eligibility and deadline.
-
 
 **Full skill instructions — Build a Switzerland Personal Tax-Optimization Plan (JSON):**
 
@@ -210,7 +208,6 @@ Mandatory: `taxpayer`, at least one `recommendations[]`, `summary.total_estimate
 
 Convert a VAT ledger into the Swiss MWST-Abrechnung figure set for ESTV SuisseTax — Ziffer 200-900 mapping, effective vs Saldosteuersatz method, post-2024 rates (8.1/2.6/3.8%), Bezugsteuer and input-tax reconciliation
 
-
 **Full skill instructions — Build the Swiss VAT Return (MWST-Abrechnung):**
 
 # Build the Swiss VAT Return (MWST-Abrechnung)
@@ -373,7 +370,6 @@ Normalisations shown: output tax recomputed (8.1% × 100,000 = 8,100; 2.6% × 20
 
 Convert the year's VAT returns and accounts into the Swiss annual reconciliation (Umsatz- und Bezugsteuerabstimmung / Finalisierung) — turnover and input-tax differences and the net correction — for ESTV
 
-
 **Full skill instructions — Build the Swiss VAT Annual Reconciliation:**
 
 # Build the Swiss VAT Annual Reconciliation (Umsatzabstimmung / Finalisierung)
@@ -385,7 +381,7 @@ Convert the year's VAT returns and accounts into the Swiss annual reconciliation
 **Does:** Takes the year's filed periodic VAT returns plus the annual accounts and produces the **VAT annual reconciliation** dataset — turnover reconciliation (Umsatzabstimmung), input-tax reconciliation (Vorsteuerabstimmung), and any correction to declare — ready to submit the **Finalisierung** to the **ESTV**.
 **Standard:** ESTV annual VAT reconciliation / finalisation (MWSTG art. 72)
 
-> The AI computes the reconciliation from your returns and accounts; it does **not** file. The annual reconciliation (Finalisierung) is due within **180 days** after the financial year-end; any difference must be corrected (a correction return). This is **distinct** from the periodic MWST-Abrechnung (see `vat/build-mwst-abrechnung.md`) — it reconciles the four quarters/two semesters to the audited accounts.
+> The AI computes the reconciliation from your returns and accounts; it does **not** file. The annual reconciliation (Finalisierung) is due within **180 days** after the financial year-end; any difference must be corrected (a correction return). This is **distinct** from the periodic MWST-Abrechnung (see `indirect-tax-trade/skills/build-mwst-abrechnung.md`) — it reconciles the four quarters/two semesters to the audited accounts.
 
 ---
 
@@ -518,7 +514,6 @@ VAT annual reconciliation
 **Skill ID:** `0a8fb4c5-43d4-4689-afb3-3ab74aecc223`
 
 Convert invoice data into the Swiss QR Code data record — QR-IBAN/QRR pairing, a recomputed recursive mod-10 reference check digit and the exact line-order payload
-
 
 **Full skill instructions — Build a Swiss QR-Bill Payment Part:**
 
@@ -700,7 +695,6 @@ Billing info  optional //S1/… (Swico syntax)
 **Skill ID:** `99b57c89-da2e-4e51-8f8e-5c84c5695b03`
 
 Convert a payroll register into the Swiss swissdec ELM salary declaration and per-employee Lohnausweis — AHV/IV/EO and ALV bases, BVG, Quellensteuer by cantonal tariff, and cross-recipient reconciliation
-
 
 **Full skill instructions — Build the Swiss Payroll Declaration (swissdec ELM / Lohnausweis):**
 

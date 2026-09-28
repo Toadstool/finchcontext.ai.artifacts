@@ -2,7 +2,7 @@
 
 Complex, multi-step End-to-End Compliance process for Taiwan: the whole-of-entity compliance calendar — every mandated filing the market requires, run as one coordinated, cross-checked process. Orchestrates 5 skills end to end with intake, cross-filing reconciliation and submission gates.
 
-**Region:** taiwan  
+**Region:** Taiwan  
 **Process:** End-to-End Compliance  
 **Skill steps:** 5  
 **Agent ID:** `458bd971-a062-5b1f-983e-ed7bced48946`
@@ -29,7 +29,6 @@ Collect the source data for the Taiwan End-to-End Compliance cycle (PDFs, CSVs, 
 
 Convert invoice data into a Taiwan electronic Government Uniform Invoice (eGUI) MIG XML — C0401 B2B / B2C, seller-buyer 統一編號, MOF track numbers, line items, 5% business tax and totals for the e-Invoice platform
 
-
 [View skill details →](/ai-artifacts/einvoicing/skills/build-egui-uniform-invoice.html)
 
 > **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
@@ -43,7 +42,6 @@ Convert invoice data into a Taiwan electronic Government Uniform Invoice (eGUI) 
 **Skill ID:** `ea80fa57-7712-47c6-aca6-806c6ad0d159`
 
 Convert a Taiwan taxpayer's income and asset profile into a prioritized tax-optimization plan (JSON) — legal levers with their statutory basis, estimated saving, eligibility and deadline.
-
 
 [View skill details →](/ai-artifacts/income-corporate-tax/skills/build-taiwan-tax-optimization-plan.html)
 
@@ -59,7 +57,6 @@ Convert a Taiwan taxpayer's income and asset profile into a prioritized tax-opti
 
 Convert sales and purchases into the Taiwan Form 401 business-tax return — taxable/zero-rated/exempt sales, 5% output tax, deductible input tax and tax payable — for MOF e-Filing
 
-
 [View skill details →](/ai-artifacts/indirect-tax-trade/skills/build-401-business-tax.html)
 
 > **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
@@ -74,7 +71,6 @@ Convert sales and purchases into the Taiwan Form 401 business-tax return — tax
 
 Convert payroll into the Taiwan labor insurance, labor pension (6%) and NHI contribution dataset — graded insured salary and the employee/employer/government shares
 
-
 [View skill details →](/ai-artifacts/payroll/skills/build-labor-health-insurance.html)
 
 > **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
@@ -88,7 +84,6 @@ Convert payroll into the Taiwan labor insurance, labor pension (6%) and NHI cont
 **Skill ID:** `e15da176-644d-452d-ade4-785bb8f1b257`
 
 Convert payroll/payment data into a Taiwan withholding tax statement (各類所得扣繳憑單) — income category codes, resident vs non-resident rates, salary withholding tables or 5% flat, and the monthly remittance
-
 
 [View skill details →](/ai-artifacts/payroll/skills/build-withholding-tax-statement.html)
 

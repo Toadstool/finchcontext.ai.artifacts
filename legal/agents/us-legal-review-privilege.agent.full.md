@@ -7,7 +7,6 @@ Complex, multi-step Legal Document Review & Privilege process for United States:
 **Skill steps:** 6  
 **Agent ID:** `ca665604-2ba2-5c7a-98ee-2027f8219307`
 
-
 This is the complete, self-contained agent: every skill step below includes the skill's full instructions inline, so you can paste this whole document into Claude or ChatGPT, add your data, and run the process end to end.
 
 ---
@@ -31,7 +30,6 @@ Collect the source data for the United States Legal Document Review & Privilege 
 **Skill ID:** `1f278961-48bc-4737-b9e8-f25bfa52e1b7`
 
 Convert a review platform's per-term search results into a negotiation-ready Search Term Hit Report — hits, unique hits, family-inclusive counts, over-broad flags with factual narrowing notes, consistency invariants and the resulting review population, with a worked example
-
 
 **Full skill instructions — Build a Search Term Hit Report (STR):**
 
@@ -174,7 +172,6 @@ Checks shown: hit rates 4,120 ÷ 133,000 = 3.1%; 22,600 ÷ 133,000 = 17.0% ⇒ f
 
 Convert case facts and requests for production into a structured review coding protocol — responsiveness decision tree, issue-code taxonomy, hot-document criteria, privilege-escalation rules, confidentiality/PII tags, and QC sampling methodology — importable into Relativity/Everlaw/Nuix, with a worked example
 
-
 **Full skill instructions — Generate Document Review Coding Protocol:**
 
 # Generate Document Review Coding Protocol
@@ -289,7 +286,6 @@ Imported into the review platform as coding panes, propagation rules, and batch/
 
 Convert document text into a structured PII/PHI entity-detection report — SSNs, financial accounts, DOB, medical-record numbers, biometrics, and contact data per HIPAA Safe Harbor (18 identifiers), NIST SP 800-122, CCPA, and FRCP 5.2 — with hashed values, offsets, jurisdiction flags, and redaction priority for downstream redaction
 
-
 **Full skill instructions — Detect PII / PHI in a Document Corpus:**
 
 # Detect PII / PHI in a Document Corpus
@@ -398,7 +394,6 @@ DOC000123 (Bates ABC000451–453) — 4 entities detected:
 
 Convert document-review results and production specs into a cross-border privacy review log (CSV/JSON) recording per-document personal-data categories, data-subject jurisdiction, legal basis, minimization applied, and transfer mechanism, flagging documents needing minimization or transfer-mechanism justification before production to a foreign party under GDPR Art. 5(1)(c), CCPA, and HIPAA minimum-necessary. Medium confidence.
 
-
 **Full skill instructions — Build Cross-Border Privacy Review Log:**
 
 # Build Cross-Border Privacy Review Log (CSV/JSON)
@@ -485,7 +480,6 @@ Document is held from production until the health-note redaction is applied and 
 **Skill ID:** `c7f27868-34ea-40ce-b73c-d27a7e5eb9e1`
 
 Convert PII/PHI detection results plus court redaction rules into a per-document redaction instruction set — text-pattern or coordinate targeting, FRCP 5.2 partial forms (last-4/year/initials), burn-in and text/metadata scrubbing, family/near-dup propagation, and a worked example importable into Relativity Redact/Nuix/Everlaw/DISCO
-
 
 **Full skill instructions — Build Redaction Instruction Set:**
 
@@ -599,7 +593,6 @@ Exported as a Relativity Redact / Nuix / Everlaw import set; tool applies, then 
 **Skill ID:** `1f6b2a90-3c29-4f78-8f7e-a2c5c0002a53`
 
 Convert withheld/redacted document metadata into an FRCP 26(b)(5)-compliant privilege log — document-by-document vs metadata vs categorical formats, AC/WP/CI/JDA basis coding, fact vs opinion work product, attorney identification, redacted vs withheld handling, and FRE 502 waiver safeguards, with a worked example
-
 
 **Full skill instructions — Build Privilege Log:**
 

@@ -7,7 +7,6 @@ Complex, multi-step Indirect Tax & E-Invoicing process for Brazil: the recurring
 **Skill steps:** 4  
 **Agent ID:** `8accb16f-0adc-5042-b01c-f872ef042ea6`
 
-
 This is the complete, self-contained agent: every skill step below includes the skill's full instructions inline, so you can paste this whole document into Claude or ChatGPT, add your data, and run the process end to end.
 
 ---
@@ -31,7 +30,6 @@ Collect the source data for the Brazil Indirect Tax & E-Invoicing cycle (PDFs, C
 **Skill ID:** `2cb7862f-f380-4f9c-b4de-ef100fe2750e`
 
 Convert revenue, acquisitions and credit data into the SPED EFD-Contribuições pipe-delimited text file (blocos 0, A, C, D, F, I, M, P, 1, 9), computing the PIS/Pasep and COFINS apuração (and CPRB when due), validated and transmitted via the PVA EFD-Contribuições through ReceitaNet
-
 
 **Full skill instructions — Build SPED EFD-Contribuições (PIS/COFINS) text file:**
 
@@ -161,7 +159,6 @@ The completed file is loaded into the PVA EFD-Contribuições, validated, signed
 **Skill ID:** `65e3b905-8be2-4017-ba23-ee5101dd6965`
 
 Convert a period's fiscal bookkeeping (notas de entrada/saída, apuração de ICMS/IPI, inventory, production) into the SPED Fiscal EFD ICMS/IPI pipe-delimited text file organised into blocos 0, C, D, E, G, H, K, 1, 9, validated and transmitted via the PVA through ReceitaNet
-
 
 **Full skill instructions — Build SPED Fiscal — EFD ICMS/IPI text file:**
 
@@ -293,7 +290,6 @@ The completed file is loaded into the PVA EFD ICMS/IPI, validated, signed (ICP-B
 **Skill ID:** `3663e86b-e2f2-4508-9191-504a838102aa`
 
 Convert ordinary goods-sale data into the SEFAZ NF-e (modelo 55) XML per leiaute 4.00 — emitente/destinatário, det/prod with NCM/CFOP/CST, ICMS/IPI/PIS/COFINS in imposto, the 44-digit chave de acesso, and the authorization protNFe returned by the SEFAZ autorizadora web service
-
 
 **Full skill instructions — Generate NF-e (Nota Fiscal Eletrônica, modelo 55) XML:**
 
@@ -464,7 +460,6 @@ Authorization response wraps it as `nfeProc` = `NFe` + `protNFe`.
 **Skill ID:** `350aa3d7-ddf5-4a04-a45e-26b2c4feb818`
 
 Convert a service-invoice into the DPS (Declaração de Prestação de Serviços) XML in the national-standard NFS-e layout (ISSQN) submitted to the Ambiente de Dados Nacional (ADN), which returns the authorized NFS-e — prestador/tomador, serviço code, ISS rate and the município competente
-
 
 **Full skill instructions — Generate NFS-e Padrão Nacional (DPS → NFS-e) XML:**
 

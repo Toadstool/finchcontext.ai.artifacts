@@ -7,7 +7,6 @@ Complex, multi-step Global Information Exchange (AEOI) process for Universal: th
 **Skill steps:** 3  
 **Agent ID:** `dade690a-f9c6-57eb-a1ae-80a9a3887eb6`
 
-
 This is the complete, self-contained agent: every skill step below includes the skill's full instructions inline, so you can paste this whole document into Claude or ChatGPT, add your data, and run the process end to end.
 
 ---
@@ -31,7 +30,6 @@ Collect the source data for the Universal Global Information Exchange (AEOI) cyc
 **Skill ID:** `453ec50d-1b32-41c3-bad3-c18fc77640bc`
 
 Convert reportable-account data into the OECD CRS XML schema v3 — reporting FI/account-holder/controlling-person blocks, TIN rules per jurisdiction, nil reporting, and corrections (DocRefId/CorrDocRefId)
-
 
 **Full skill instructions — Build a CRS Report XML (OECD Schema):**
 
@@ -249,7 +247,6 @@ Holder: *Maria Schmidt*, resident **DE**, TIN `DE0123456789`, DOB 1980-05-12; ac
 
 Convert group per-jurisdiction data into the OECD CbC XML Schema v2.0 report — Table 1 summaries, Table 2 entities with activity codes, DocRefId discipline, and GloBE/Master File consistency
 
-
 **Full skill instructions — Build an OECD Country-by-Country Report XML:**
 
 # Build an OECD Country-by-Country Report XML (CbC)
@@ -261,7 +258,7 @@ Convert group per-jurisdiction data into the OECD CbC XML Schema v2.0 report —
 **Does:** Takes the multinational group's per-jurisdiction Table 1 data (revenues, profit, taxes, capital, employees, assets), the Table 2 entity list with activity codes, and Table 3 notes, and produces the **CBC_OECD** XML report for filing with the reporting entity's tax authority (the schema most non-EU jurisdictions and exchange systems accept).
 **Schema version:** OECD CbC XML Schema v2.0 (`urn:oecd:ties:cbc:v2`)
 
-> This is the OECD-schema counterpart of the EU DAC4 skill (`european-union/tax/build-cbcr-dac4-xml.md`) — same three tables, different envelope. Applies to groups with consolidated revenue ≥ **EUR 750 million** (or local equivalent); filed within **12 months of the fiscal year-end** by the UPE or surrogate. The CbC figures are the same per-jurisdiction data the Pillar Two GloBE computation and the TP Master/Local files must not contradict — reconcile across the three before filing (see `build-pillar2-globe-information-return.md`, `transfer-pricing/…`). DocRefIds must be globally unique and follow the receiving jurisdiction's pattern; corrections reference the original ids.
+> This is the OECD-schema counterpart of the EU DAC4 skill (`income-corporate-tax/skills/build-cbcr-dac4-xml.md`) — same three tables, different envelope. Applies to groups with consolidated revenue ≥ **EUR 750 million** (or local equivalent); filed within **12 months of the fiscal year-end** by the UPE or surrogate. The CbC figures are the same per-jurisdiction data the Pillar Two GloBE computation and the TP Master/Local files must not contradict — reconcile across the three before filing (see `build-pillar2-globe-information-return.md`, `transfer-pricing/…`). DocRefIds must be globally unique and follow the receiving jurisdiction's pattern; corrections reference the original ids.
 
 ---
 
@@ -499,7 +496,6 @@ CBC_OECD (urn:oecd:ties:cbc:v2)
 **Skill ID:** `bb819117-2dae-443f-899b-46ddc32f303c`
 
 Convert an OECD CRS Status Message XML into a validation-error triage report — file vs record errors resolved to DocRefIds with an OECD2/OECD3 correction plan
-
 
 **Full skill instructions — Parse a CRS Status Message (CRS-STM):**
 

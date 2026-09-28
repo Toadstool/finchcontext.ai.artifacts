@@ -2,11 +2,10 @@
 
 Complex, multi-step Corporate Tax & Statutory Reporting process for Sweden: the annual close — corporate/income-tax returns and withholding, plus statutory financial statements, disclosures and statistics filings. Orchestrates 3 skills end to end with intake, cross-filing reconciliation and submission gates.
 
-**Region:** sweden  
+**Region:** Sweden  
 **Process:** Corporate Tax & Statutory Reporting  
 **Skill steps:** 3  
 **Agent ID:** `27b853dd-0075-5342-92c2-d3f041870d86`
-
 
 This is the complete, self-contained agent: every skill step below includes the skill's full instructions inline, so you can paste this whole document into Claude or ChatGPT, add your data, and run the process end to end.
 
@@ -31,7 +30,6 @@ Collect the source data for the Sweden Corporate Tax & Statutory Reporting cycle
 **Skill ID:** `2ffb1090-5f09-45a6-b06a-f42c33963fcc`
 
 Convert a Swedish AB's books into INK2 SRU files — INFO.SRU plus BLANKETTER.SRU with INK2R/INK2S field codes and a recomputed book-to-taxable-income walk — for Skatteverket file transfer
-
 
 **Full skill instructions — Build the INK2 Corporate Tax Return (SRU Files):**
 
@@ -213,7 +211,6 @@ BLANKETTER.SRU
 
 Convert a Sweden taxpayer's income and asset profile into a prioritized tax-optimization plan (JSON) — legal levers with their statutory basis, estimated saving, eligibility and deadline.
 
-
 **Full skill instructions — Build a Sweden Personal Tax-Optimization Plan (JSON):**
 
 # Build a Sweden Personal Tax-Optimization Plan (JSON)
@@ -392,7 +389,6 @@ Mandatory: `taxpayer`, at least one `recommendations[]`, `summary.total_estimate
 **Skill ID:** `19049030-cb37-45c1-898f-64abf793b1a3`
 
 Convert adopted Swedish annual accounts into the Bolagsverket digital arsredovisning — K2/K3 taxonomy iXBRL tagging, recomputed balance equality and the fastställelseintyg
-
 
 **Full skill instructions — Build the Digital Annual Report (Bolagsverket iXBRL):**
 

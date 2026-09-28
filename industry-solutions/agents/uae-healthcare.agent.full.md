@@ -7,7 +7,6 @@ Complex, multi-step Healthcare Data Exchange process for United Arab Emirates: h
 **Skill steps:** 3  
 **Agent ID:** `7984ae6b-bd90-5434-9c80-61d535a34efe`
 
-
 This is the complete, self-contained agent: every skill step below includes the skill's full instructions inline, so you can paste this whole document into Claude or ChatGPT, add your data, and run the process end to end.
 
 ---
@@ -31,7 +30,6 @@ Collect the source data for the United Arab Emirates Healthcare Data Exchange cy
 **Skill ID:** `0ea72abf-c8b0-4561-909d-ce2c9041881a`
 
 حوّل زيارة سريرية وبيانات الفوترة إلى ملف مطالبة DHA eClaim بصيغة XML — المطالبة الصحية الإلكترونية التي يقدّمها مزوّدو دبي عبر منصة eClaimLink التابعة لهيئة الصحة بدبي (DHA) — معرّفات المرسِل والمستلِم، وبيانات المنتفع والهوية الإماراتية، وتشخيصات ICD-10-CM، وأنشطة بأكواد CPT/HCPCS والأدوية، والموافقة المسبقة، ومطابقتها مع إشعار الدفع، مع مثال
-
 
 **Full skill instructions — إنشاء مطالبة صحية لدبي (eClaimLink) بصيغة XML:**
 
@@ -124,7 +122,6 @@ Emitted as the eClaim XML and submitted via eClaimLink; the remittance advice is
 
 حوّل زيارة سريرية إلى ملف Claim.Submission بصيغة XML وفق قاموس بيانات شفافية التابع لدائرة الصحة بأبوظبي للإرسال عبر منصة شفافية/رعاية — معرّفات المرسِل والمستلِم (ترخيص المزوّد، الدافع)، بيانات المطالبة (المنتفع، رقم الهوية الإماراتية، الإجمالي/حصة المريض/الصافي)، تشخيصات ICD-10-CM، أنشطة بأكواد CPT/HCPCS وأكواد الأدوية والخدمات، الموافقة المسبقة، مع مثال جاهز ومطابقته مع إشعار الدفع (Remittance.Advice)
 
-
 **Full skill instructions — إنشاء مطالبة صحية لأبوظبي (شفافية / دائرة الصحة) بصيغة XML:**
 
 # Build Abu Dhabi Health Claim (DoH Shafafiya XML)
@@ -215,7 +212,6 @@ Emitted as a Shafafiya Claim.Submission XML and posted via the DoH platform.
 **Skill ID:** `20cf4095-e60f-4774-aea1-36fb62bc86de`
 
 حوّل وصفة طبية سريرية إلى ملف الوصفة الطبية الإلكترونية بصيغة XML ضمن منظومة eClaimLink التابعة لهيئة الصحة بدبي (DHA) — رأس الوصفة وتوجيهها، وبيانات المنتفع والدافع والهوية الإماراتية، والطبيب الواصف برقم ترخيص DHA، والتشخيصات بترميز ICD-10-CM، وأسطر الأدوية بكود دواء دبي (DDC) مع الجرعة والتكرار والمدة والكمية، وعدد السجلات، مع مثال يُربط لاحقاً بمطالبة الصيدلية
-
 
 **Full skill instructions — إنشاء الوصفة الطبية الإلكترونية لدبي (eClaimLink) بصيغة XML:**
 

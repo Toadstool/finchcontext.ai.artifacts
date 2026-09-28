@@ -7,7 +7,6 @@ Complex, multi-step Indirect Tax & E-Invoicing process for Spain: the recurring 
 **Skill steps:** 7  
 **Agent ID:** `5d880eaf-56e2-5407-9c43-32c6a124779c`
 
-
 This is the complete, self-contained agent: every skill step below includes the skill's full instructions inline, so you can paste this whole document into Claude or ChatGPT, add your data, and run the process end to end.
 
 ---
@@ -31,7 +30,6 @@ Collect the source data for the Spain Indirect Tax & E-Invoicing cycle (PDFs, CS
 **Skill ID:** `ece5ca77-ce27-48cc-aeb7-5f47252d12d9`
 
 Convert an issued invoice into a TicketBAI XML for the Basque Country anti-fraud invoicing obligation (Haciendas Forales de Bizkaia, Gipuzkoa y Araba) — Cabecera/Sujetos, Factura with DesgloseIVA, HuellaTBai encadenamiento and Software block, ready for XAdES signature and the TBAI/QR identifier
-
 
 **Full skill instructions — Build TicketBAI Invoice XML (País Vasco):**
 
@@ -361,7 +359,6 @@ Normalisation shown: date `2026-06-12` → `12-06-2026`; time → `10:15:00`; ra
 
 Convert an issued invoice into a VERI*FACTU RegistroAlta XML for the AEAT anti-fraud invoicing system (SIF, RD 1007/2023 / Orden HAC/1177/2024) — IDFactura, Desglose with CalificacionOperacion and CuotaRepercutida, Encadenamiento hash chain, SistemaInformatico, and the SHA-256 Huella
 
-
 **Full skill instructions — Build VERI*FACTU Invoicing Record XML (RD 1007/2023):**
 
 # Build a VERI*FACTU Invoicing Record XML (RegistroAlta, RD 1007/2023)
@@ -664,7 +661,6 @@ SHA-256 of that UTF-8 string, hex uppercase, goes into `<sf:Huella>` (the value 
 **Skill ID:** `7002e985-bc93-40bb-85ea-9670a2778d21`
 
 Convert invoice data into the Spanish Facturae 3.2.2 electronic-invoice XML used for B2G submission through the FACe general entry point (and B2B) — FileHeader/Batch totals, SellerParty/BuyerParty TaxIdentification, DIR3 AdministrativeCentres, TaxesOutputs IVA and InvoiceTotals, ready for XAdES signature
-
 
 **Full skill instructions — Generate Facturae 3.2.2 e-Invoice XML (FACe):**
 
@@ -1087,7 +1083,6 @@ Normalisation transformations shown: `21%` → `TaxRate` `21.00`; `12/06/2026` �
 
 Convert a VAT ledger into the AEAT Modelo 303 periodic VAT self-assessment box (casillas) dataset — IVA devengado by rate, intra-EU and reverse-charge boxes, deductible input VAT, resultado a ingresar/compensar/devolver, and SII reconciliation
 
-
 **Full skill instructions — Build the Modelo 303 VAT Return:**
 
 # Build the Modelo 303 VAT Return
@@ -1363,7 +1358,6 @@ Normalisations shown: rate `21%` → tipo `21`; amounts `30.000,00 €` → `300
 
 Convert intra-EU transactions into the AEAT Modelo 349 recapitulative statement XML — clave de operación keys (E/A/T/S/I), per-counterparty NIF-IVA rows, periodo and rectificaciones, and Modelo 303 reconciliation
 
-
 **Full skill instructions — Build the Modelo 349 EC Sales List:**
 
 # Build the Modelo 349 EC Sales List into AEAT XML
@@ -1623,7 +1617,6 @@ Normalisations shown: the two MAISON DUPONT invoices aggregated into one `E` row
 
 Convert issued-invoice records into the AEAT SII SuministroLRFacturasEmitidas XML — the near-real-time issued-invoice VAT ledger sent to the Agencia Tributaria within ~4 business days, with Cabecera/Titular, PeriodoLiquidacion, IDFactura, TipoFactura, ClaveRegimenEspecialOTrascendencia and DesgloseIVA CuotaRepercutida
 
-
 **Full skill instructions — Build SII Libro Registro de Facturas Emitidas XML:**
 
 # Build the SII Libro Registro de Facturas Emitidas XML (AEAT)
@@ -1792,7 +1785,7 @@ Every required output element appears above. Repeat `siiLR:RegistroLRFacturasEmi
 
 ## Calculation rules
 
-- **Output VAT per rate**: `sii:CuotaRepercutida` = `sii:TipoImpositivo` × `sii:BaseImponible`, rounded to 2 decimals. (e.g. 21 × 1000.00 = 210.00.)
+- **Output VAT per rate**: `sii:CuotaRepercutida` = `sii:BaseImponible` × `sii:TipoImpositivo` ÷ 100, rounded to 2 decimals. (e.g. 1000.00 × 21 ÷ 100 = 210.00.)
 - **Invoice total**: `sii:ImporteTotal` = Σ(`BaseImponible`) + Σ(`CuotaRepercutida`) + any equivalence-surcharge (`CuotaRecargoEquivalencia`) and non-subject amounts, rounded to 2 decimals.
 - One `sii:DetalleIVA` block per distinct `TipoImpositivo`; sum the bases and quotas across all detail blocks to reconcile against `ImporteTotal`.
 - Amounts in EUR with a **dot** decimal separator and 2 decimals, no thousands separator (`1000.00`, not `1.000,00`).
@@ -1871,14 +1864,14 @@ Normalisations shown: issue date `15/03/2026` → `15-03-2026` (dd-mm-yyyy); rat
 - [ ] `sii:FechaExpedicionFacturaEmisor` in **dd-mm-yyyy**; `NumSerieFacturaEmisor` matches the issued invoice
 - [ ] `sii:TipoFactura` and `sii:ClaveRegimenEspecialOTrascendencia` are valid codes for an issued invoice
 - [ ] `Contraparte` present for F1/R* (omitted for F2 simplified / final-consumer where allowed)
-- [ ] One `sii:DetalleIVA` per rate; `CuotaRepercutida` = `TipoImpositivo` × `BaseImponible` (2dp)
+- [ ] One `sii:DetalleIVA` per rate; `CuotaRepercutida` = `BaseImponible` × `TipoImpositivo` ÷ 100 (2dp)
 - [ ] `sii:ImporteTotal` = Σ bases + Σ quotas (+ surcharges); recomputed totals match the source or discrepancy flagged
 - [ ] Amounts use dot decimals, 2dp, no thousands separator; rates are plain numbers
 - [ ] Record submitted within ~4 business days and validated against the current `SuministroLR.xsd` / `SuministroInformacion.xsd` and AEAT *validaciones*
 
 ---
 
-*Last updated: 2026-06-12 — verify the active SII schema version (SuministroLR), code lists, and AEAT submission deadlines against the current specification before use.*
+*Last updated: 2026-09-27 — verify the active SII schema version (SuministroLR), code lists, and AEAT submission deadlines against the current specification before use.*
 
 > **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
 
@@ -1891,7 +1884,6 @@ Normalisations shown: issue date `15/03/2026` → `15-03-2026` (dd-mm-yyyy); rat
 **Skill ID:** `9c6b7127-f8aa-4f8a-8c1b-24614756478e`
 
 Convert received-invoice (purchase) records into the AEAT SII SuministroLRFacturasRecibidas XML — the near-real-time purchases VAT ledger due within ~4 business days of the FechaRegContable, with PeriodoLiquidacion, supplier IDFactura, DesgloseIVA CuotaSoportada and the CuotaDeducible (which may differ under prorrata)
-
 
 **Full skill instructions — Build SII Libro Registro de Facturas Recibidas XML:**
 
@@ -2136,7 +2128,7 @@ For a **partial-deduction** variant (50% prorrata), keep `CuotaSoportada` at `21
 - [ ] `Ejercicio` and `Periodo` (01–12) match the settlement period
 - [ ] Dates in **dd-mm-yyyy** (`FechaExpedicionFacturaEmisor`, `FechaRegContable`)
 - [ ] `TipoFactura`, `ClaveRegimenEspecialOTrascendencia` are valid codes for received invoices
-- [ ] Per-line `CuotaSoportada` = `BaseImponible` × `TipoImpositivo`; recomputed, mismatches flagged
+- [ ] Per-line `CuotaSoportada` = `BaseImponible` × (`TipoImpositivo` / 100); recomputed, mismatches flagged
 - [ ] `ImporteTotal` = Σ base + Σ cuota; reconciles with the printed invoice total
 - [ ] `CuotaDeducible` ≤ Σ `CuotaSoportada`; partial/prorrata deduction handled explicitly
 - [ ] Literal `&` escaped as `&amp;`; XML well-formed with balanced, nested tags
@@ -2144,7 +2136,7 @@ For a **partial-deduction** variant (50% prorrata), keep `CuotaSoportada` at `21
 
 ---
 
-*Last updated: 2026-06-12 — verify the active SII schema version (SuministroLR), code lists, and AEAT submission deadlines against the current specification before use.*
+*Last updated: 2026-09-27 — verify the active SII schema version (SuministroLR), code lists, and AEAT submission deadlines against the current specification before use.*
 
 > **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
 

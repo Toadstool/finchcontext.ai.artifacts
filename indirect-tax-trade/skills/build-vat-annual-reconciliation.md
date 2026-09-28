@@ -7,7 +7,7 @@
 **Does:** Takes the year's filed periodic VAT returns plus the annual accounts and produces the **VAT annual reconciliation** dataset — turnover reconciliation (Umsatzabstimmung), input-tax reconciliation (Vorsteuerabstimmung), and any correction to declare — ready to submit the **Finalisierung** to the **ESTV**.
 **Standard:** ESTV annual VAT reconciliation / finalisation (MWSTG art. 72)
 
-> The AI computes the reconciliation from your returns and accounts; it does **not** file. The annual reconciliation (Finalisierung) is due within **180 days** after the financial year-end; any difference must be corrected (a correction return). This is **distinct** from the periodic MWST-Abrechnung (see `vat/build-mwst-abrechnung.md`) — it reconciles the four quarters/two semesters to the audited accounts.
+> The AI computes the reconciliation from your returns and accounts; it does **not** file. The annual reconciliation (Finalisierung) is due within **180 days** after the financial year-end; any difference must be corrected (a correction return). This is **distinct** from the periodic MWST-Abrechnung (see `indirect-tax-trade/skills/build-mwst-abrechnung.md`) — it reconciles the four quarters/two semesters to the audited accounts.
 
 ---
 

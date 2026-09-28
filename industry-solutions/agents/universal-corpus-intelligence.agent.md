@@ -29,7 +29,6 @@ Collect the source data for the Universal Corpus Summarization & Q&A cycle (PDFs
 
 Convert a raw document-corpus listing — up to millions of files — into a map-reduce processing plan: dedupe and tier rules, batch/shard layout, digest contract, coverage ledger and recomputed workload model
 
-
 [View skill details →](/ai-artifacts/industry-solutions/skills/build-corpus-inventory-plan.html)
 
 > **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
@@ -43,7 +42,6 @@ Convert a raw document-corpus listing — up to millions of files — into a map
 **Skill ID:** `ad30903b-8f9c-4c1e-a200-dcd3156eef58`
 
 Convert one batch of corpus documents into fixed-schema per-document digest records (JSONL) — gist, taxonomy topics, anchored key facts and a parties/dates/amounts register — with batch counts that reconcile to the manifest
-
 
 [View skill details →](/ai-artifacts/industry-solutions/skills/build-corpus-document-digests.html)
 
@@ -59,7 +57,6 @@ Convert one batch of corpus documents into fixed-schema per-document digest reco
 
 Convert per-document digest shards into a corpus-level synthesis — themes with doc counts and exemplar citations, entity and obligation tables, timeline, contradictions register — with coverage reconciled to the plan ledger
 
-
 [View skill details →](/ai-artifacts/industry-solutions/skills/build-corpus-rollup-synthesis.html)
 
 > **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
@@ -73,7 +70,6 @@ Convert per-document digest shards into a corpus-level synthesis — themes with
 **Skill ID:** `507d211c-73b6-48b2-afc0-3fd8a7c8b2c6`
 
 Convert a question plus retrieved corpus evidence into a grounded answer brief — direct answer, docId-and-anchor evidence table, coverage statement, conflicts and a confidence rating — answered from the corpus only
-
 
 [View skill details →](/ai-artifacts/industry-solutions/skills/build-corpus-qa-brief.html)
 

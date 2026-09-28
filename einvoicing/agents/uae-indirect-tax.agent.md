@@ -29,7 +29,6 @@ Collect the source data for the United Arab Emirates Indirect Tax & E-Invoicing 
 
 وجّه فاتورة PINT AE عبر مزوّد خدمة معتمد (ASP) ضمن نموذج الزوايا الخمس للرقابة المستمرة على المعاملات (CTC) في الإمارات — تصل الوثيقة إلى مزوّد المشتري وإلى الهيئة الاتحادية للضرائب (FTA) بوصفها الزاوية الخامسة، وفق برنامج الفوترة الإلكترونية والقرارين الوزاريين رقم 243 و244 لسنة 2025 (مرحلة تجريبية في يوليو 2026 ومراحل إلزامية من يناير 2027)، مع معرّفات Peppol والمبالغ بالدرهم والتسوية مع إشعار FTA
 
-
 [View skill details →](/ai-artifacts/einvoicing/skills/build-uae-einvoice-pint-ae-5corner.html)
 
 > **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
@@ -44,7 +43,6 @@ Collect the source data for the United Arab Emirates Indirect Tax & E-Invoicing 
 
 حوّل بيانات الفاتورة العادية إلى ملف XML لفاتورة PINT AE (Peppol، UBL 2.1) وفق نموذج الزوايا الخمس (DCTCE) في الإمارات — معرّف التخصيص، ومعالجة رقم التسجيل الضريبي (TRN)، ورموز فئات ضريبة القيمة المضافة، وقواعد الحساب، ومثال متكامل جاهز للتحقّق عبر Schematron والتوجيه إلى الهيئة الاتحادية للضرائب (FTA) عبر مزوّد خدمة معتمد
 
-
 [View skill details →](/ai-artifacts/einvoicing/skills/generate-pint-ae-invoice-xml.html)
 
 > **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
@@ -58,7 +56,6 @@ Collect the source data for the United Arab Emirates Indirect Tax & E-Invoicing 
 **Skill ID:** `2b5e8c17-9a40-4d3f-86b2-1c7e0f4a9d68`
 
 حوّل بيانات ضريبة القيمة المضافة على المبيعات والمشتريات إلى إقرار VAT 201 عبر بوابة الهيئة الاتحادية للضرائب (إمارات تاكس) — التوريدات الخاضعة للنسبة الأساسية 5% موزّعة حسب الإمارة، والتوريدات صفرية النسبة والمعفاة، والاحتساب العكسي والواردات (المعبّأة تلقائياً من الجمارك)، وضريبة المدخلات القابلة للاسترداد مع التوزيع النسبي، وصافي الضريبة المستحقة أو القابلة للاسترداد، مع مثال
-
 
 [View skill details →](/ai-artifacts/indirect-tax-trade/skills/file-vat-return-emaratax.html)
 

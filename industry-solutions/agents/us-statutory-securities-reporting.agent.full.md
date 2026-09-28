@@ -7,7 +7,6 @@ Complex, multi-step Statutory & Securities Reporting process for United States: 
 **Skill steps:** 7  
 **Agent ID:** `db6b75da-a104-5837-bac3-dccbee71a670`
 
-
 This is the complete, self-contained agent: every skill step below includes the skill's full instructions inline, so you can paste this whole document into Claude or ChatGPT, add your data, and run the process end to end.
 
 ---
@@ -31,7 +30,6 @@ Collect the source data for the United States Statutory & Securities Reporting c
 **Skill ID:** `245d8758-e88b-4d8a-978f-820b5e930946`
 
 Convert a US insurer's statutory-basis financials into the NAIC Annual/Quarterly Statement dataset — Assets/Liabilities-Surplus/Statement of Income pages, Schedule T premium allocation, P&C vs Life vs Health blank, balance-sheet and surplus reconciliation, and a worked example
-
 
 **Full skill instructions — Build a NAIC Statutory Annual Statement Dataset:**
 
@@ -229,7 +227,6 @@ Checks shown: admitted assets 115,000,000 = liabilities 85,000,000 + surplus 30,
 
 Convert policy or claim (FNOL) data into an ACORD P&C/Surety XML message — SignonRq envelope, ClaimsNotificationAddRq / PolicyAddRq patterns, parties and coverages, ACORD code lists, and a worked example
 
-
 **Full skill instructions — Build an ACORD P&C Data Message (XML):**
 
 # Build an ACORD P&C Data Message (XML)
@@ -422,7 +419,6 @@ Normalisation shown: loss date split into `LossDt` (`2026-02-14`) and `LossTime`
 
 Convert financial statements into SEC EDGAR Inline XBRL — facts (nonFraction/nonNumeric), contexts (period + entity CIK), units, dimensions (axis/member), scale/sign/decimals, custom-extension anchoring, calculation footing, and DEI cover data per the EDGAR Filer Manual and the current US-GAAP taxonomy, with a worked example
 
-
 **Full skill instructions — Build SEC EDGAR Inline XBRL (iXBRL):**
 
 # Build SEC EDGAR Inline XBRL (iXBRL)
@@ -515,7 +511,6 @@ With contexts/units declared in the hidden `<ix:header>` (`FY2025` period + enti
 **Skill ID:** `2064dcde-5468-4f02-8282-0dad123165ff`
 
 Convert an insider transaction into EDGAR ownership XML for Forms 3/4/5 — transaction codes, 10b5-1 footnotes and a recomputed post-transaction balance — inside the 2-business-day clock
-
 
 **Full skill instructions — Build SEC Section 16 Ownership XML (Forms 3/4/5):**
 
@@ -724,7 +719,6 @@ ownershipDocument
 
 Convert quarter-end institutional holdings into the EDGAR 13F information table XML — aggregated entries, recomputed whole-dollar values and voting-authority splits that sum to shares
 
-
 **Full skill instructions — Build SEC Form 13F Information Table XML:**
 
 # Build SEC Form 13F Information Table XML
@@ -901,7 +895,6 @@ Widget Industries,COM,98765R109,50000,18.00,SOLE,0,50000,0
 **Skill ID:** `f924c589-89aa-4daa-94cb-404bd39906cb`
 
 Convert an exempt-offering term sheet into EDGAR Form D XML — issuer, exemption items, related persons and amounts where remaining = total minus sold — due 15 days after first sale
-
 
 **Full skill instructions — Build SEC Form D XML (Reg D Exempt Offering):**
 
@@ -1118,7 +1111,6 @@ edgarSubmission (Form D)
 **Skill ID:** `e83a5947-eea7-494b-86cd-4248588a4669`
 
 Convert a filed 10-K, 10-Q or 8-K into an item-keyed brief — per-Item summaries, headline financials recomputed with arithmetic shown, risk-factor and MD&A deltas vs the prior filing, and 8-K trigger-item mapping
-
 
 **Full skill instructions — Build an SEC Filing Brief (10-K / 10-Q / 8-K):**
 

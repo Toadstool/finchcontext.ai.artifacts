@@ -7,7 +7,6 @@ Complex, multi-step Audit & Assurance Fieldwork process for Universal: the exter
 **Skill steps:** 6  
 **Agent ID:** `326a94ee-a3a6-5527-9ec1-6ff7f88f6e84`
 
-
 This is the complete, self-contained agent: every skill step below includes the skill's full instructions inline, so you can paste this whole document into Claude or ChatGPT, add your data, and run the process end to end.
 
 ---
@@ -31,7 +30,6 @@ Collect the source data for the Universal Audit & Assurance Fieldwork cycle (PDF
 **Skill ID:** `752c576b-d4b2-4acf-aed2-22191af9b95e`
 
 Convert engagement scope, a trial balance and the prior-year file into a structured PBC request list (CSV + JSON) — one row per requested item mapped to the FS area, assertion and client owner, with priorities, due dates and a status tracker; ISA 230/300 aligned with a worked example
-
 
 **Full skill instructions — Build an Audit PBC (Prepared-by-Client) Request List:**
 
@@ -240,7 +238,6 @@ Normalisations shown: year-end `2025-12-31` kept ISO; due dates derived from fie
 
 Convert draft financial statements and the team's benchmark choices into an ISA 320 materiality memo — normalised benchmark bridge, overall/performance/clearly-trivial levels recomputed, component and specific materiality, and a revision block, with a worked example
 
-
 **Full skill instructions — Build an ISA 320 Materiality Calculation Memo:**
 
 # Build an ISA 320 Materiality Calculation Memo
@@ -414,7 +411,6 @@ Checks shown: normalised benchmark 4,650,000 − 850,000 = 3,800,000; overall 3,
 
 Convert current- and prior-year trial balances into audit lead schedules (CSV + JSON) — GL accounts grouped to FS captions with current vs. prior balances, absolute and percentage movements, a materiality focus flag and a tie-out to the TB; ISA 230/320 aligned with a worked example
 
-
 **Full skill instructions — Build Audit Lead Schedules from a Trial Balance:**
 
 # Build Audit Lead Schedules from a Trial Balance
@@ -580,7 +576,6 @@ Normalisations shown: amounts to 2 decimals; `1200`+`1210` grouped to "Trade rec
 **Skill ID:** `c3c66440-5021-45b2-8e51-1cb13e7ff4ef`
 
 Convert a population and risk parameters into a monetary-unit (MUS) audit sampling plan (JSON) — sample size, sampling interval, systematic monetary selections with the item each hits, and top-stratum certainty items, all recomputed with the arithmetic shown; ISA 530 / AU-C 530 aligned with a worked example
-
 
 **Full skill instructions — Build an ISA 530 Audit Sampling Plan (MUS):**
 
@@ -753,7 +748,6 @@ Normalisations shown: population value `Σ = 213,000.00`; sample size `n = ceil(
 **Skill ID:** `3bcf89d1-d251-4328-8b77-09052da66284`
 
 Convert a confirmation population (bank, receivables, payables, loans, legal) into positive external-confirmation request letters plus a control log (CSV + JSON) that tracks each request from dispatch to reply and reconciles confirmed vs. recorded balances; ISA 505 / AU-C 505 aligned with a worked example
-
 
 **Full skill instructions — Build an ISA 505 External Confirmation Request & Log:**
 
@@ -952,7 +946,6 @@ Normalisations shown: balances to 2 decimals with currency `USD`; `confId` assig
 **Skill ID:** `f711d390-e122-446f-97f2-6ac2030bd56c`
 
 Convert accumulated audit misstatements into an ISA 450 SUM — factual/judgemental/projected items, prior-year turnaround under both iron-curtain and rollover methods, aggregation against materiality with breach and proximity flags, with a worked example
-
 
 **Full skill instructions — Build an ISA 450 Summary of Uncorrected Misstatements:**
 

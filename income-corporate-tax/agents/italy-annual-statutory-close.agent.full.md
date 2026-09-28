@@ -7,7 +7,6 @@ Complex, multi-step Annual Statutory Close process for Italy: the Italian year-e
 **Skill steps:** 4  
 **Agent ID:** `0719eb94-d353-5ddf-aae2-8bf15288a1aa`
 
-
 This is the complete, self-contained agent: every skill step below includes the skill's full instructions inline, so you can paste this whole document into Claude or ChatGPT, add your data, and run the process end to end.
 
 ---
@@ -32,7 +31,6 @@ Collect the source data for the Italy Annual Statutory Close cycle (PDFs, CSVs, 
 
 Convert payroll year-end and freelance-payment data into the Certificazione Unica dataset for Entratel — dipendente and autonomo punti, recomputed ritenute, and the F24/770 tie-outs
 
-
 **Full skill instructions — Build the Certificazione Unica (CU) Submission:**
 
 # Build the Certificazione Unica (CU) Telematic Submission
@@ -51,7 +49,7 @@ Convert payroll year-end and freelance-payment data into the Certificazione Unic
 ## When this applies
 
 - Every Italian **sostituto d'imposta** (employer or client who withheld tax) certifying: employee income (*lavoro dipendente e assimilati*), self-employed/professional fees (*lavoro autonomo*), commissions (*provvigioni*), and *redditi diversi* subject to withholding.
-- The CU data feeds the percipiente's pre-filled return and must **reconcile to the year's F24 payments** and to the Modello 770 quadri (see `tax/build-modello-770.md`).
+- The CU data feeds the percipiente's pre-filled return and must **reconcile to the year's F24 payments** and to the Modello 770 quadri (see `income-corporate-tax/skills/build-modello-770.md`).
 
 ---
 
@@ -227,7 +225,6 @@ Flusso CU
 
 Convert the year's withholding ledger and F24 payments into the Modello 770 quadri (ST, SV, SX) — every period × codice tributo row balanced and reconciled to the CU certifications
 
-
 **Full skill instructions — Build the Modello 770 Withholding Return:**
 
 # Build the Modello 770 Withholding Agents' Annual Return
@@ -246,7 +243,7 @@ Convert the year's withholding ledger and F24 payments into the Modello 770 quad
 ## When this applies
 
 - Every sostituto d'imposta that withheld tax during the year: employers (IRPEF on wages, addizionali), clients of professionals (ritenute d'acconto), payers of dividends/interest (capital-income quadri), condominiums.
-- Prerequisite inputs: the year's **CU flusso** totals (see `payroll/build-certificazione-unica-xml.md`) and the **F24** payment history (see `build-f24-delega-pagamento.md`).
+- Prerequisite inputs: the year's **CU flusso** totals (see `payroll/skills/build-certificazione-unica-xml.md`) and the **F24** payment history (see `build-f24-delega-pagamento.md`).
 
 ---
 
@@ -421,7 +418,6 @@ Modello 770
 
 Convert tax and contribution amounts due into the F24 delega di pagamento (modello F24 telematico) with the correct codici tributo / causali contributo, transmitted via Entratel/Fisconline for unified payment of imposte and contributi and the compensazione of crediti
 
-
 **Full skill instructions — Build F24 Delega di Pagamento (Telematico):**
 
 # Build F24 Delega di Pagamento (Telematico)
@@ -536,7 +532,6 @@ Transmitted via Entratel/Fisconline; €10 000,00 is debited from the indicated 
 **Skill ID:** `381ea8a8-53a6-4ee7-a8f9-2a7c0db8de96`
 
 Convert annual financial statements into the Bilancio d'esercizio XBRL instance (tassonomia XBRL Italia, itcc-ci — Stato Patrimoniale, Conto Economico, Nota Integrativa, Rendiconto Finanziario) for deposit at the Registro delle Imprese via InfoCamere (DIRE / Webtelemaco)
-
 
 **Full skill instructions — Build Bilancio d'Esercizio XBRL (Registro delle Imprese):**
 

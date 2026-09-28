@@ -15,7 +15,7 @@
 
 - A Taiwan general business-tax taxpayer filing the bi-monthly Form 401.
 - Use it to split sales by tax treatment, compute output tax at 5%, claim deductible input tax, and derive tax payable/credit.
-- Not for the eGUI uniform invoice itself (see `einvoicing/build-egui-uniform-invoice.md`).
+- Not for the eGUI uniform invoice itself (see `einvoicing/skills/build-egui-uniform-invoice.md`).
 
 ---
 
