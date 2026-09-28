@@ -150,7 +150,7 @@ Ejercicio 2026, periodo 03 (mensual)
 
 Operaciones del periodo:
   - Venta de mercaderías a MAISON DUPONT (FR, NIF FR40123456789): 2 facturas, 12.000,00 € + 8.000,00 €  → entrega intracom de bienes
-  - Compra de componentes a BAUTEILE GMBH (DE, NIF DE811234567): 1 factura 5.000,00 €  → adquisición intracom de bienes
+  - Compra de componentes a BAUTEILE GMBH (DE, NIF DE811234565): 1 factura 5.000,00 €  → adquisición intracom de bienes
   - Servicios de consultoría prestados a ROSSI SRL (IT, NIF IT12345670017): 3.000,00 €  → prestación intracom de servicios
 
 Rectificación de febrero 2026:
@@ -162,7 +162,7 @@ Rectificación de febrero 2026:
 ```
 Declarado rows (aggregated by counterparty + clave):
   FR40123456789  MAISON DUPONT   clave E   12000.00 + 8000.00 = 20000.00
-  DE811234567    BAUTEILE GMBH   clave A   5000.00
+  DE811234565    BAUTEILE GMBH   clave A   5000.00
   IT12345670017  ROSSI SRL       clave S   3000.00
 
 Rectificacion rows:
@@ -191,7 +191,7 @@ Resumen: NumeroOperadores = 3 ; ImporteOperaciones = 20000.00 + 5000.00 + 3000.0
       <BaseImponible>20000.00</BaseImponible>
     </Declarado>
     <Declarado>
-      <NIFOperadorIntracomunitario>DE811234567</NIFOperadorIntracomunitario>
+      <NIFOperadorIntracomunitario>DE811234565</NIFOperadorIntracomunitario>
       <NombreRazon>BAUTEILE GMBH</NombreRazon>
       <ClaveOperacion>A</ClaveOperacion>
       <BaseImponible>5000.00</BaseImponible>
@@ -241,4 +241,4 @@ Normalisations shown: the two MAISON DUPONT invoices aggregated into one `E` row
 
 ---
 
-*Last updated: 2026-06-13 — verify the current Modelo 349 diseño de registro, clave de operación list, and period thresholds against the AEAT specification before use.*
+*Last updated: 2026-09-28 — verify the current Modelo 349 diseño de registro, clave de operación list, and period thresholds against the AEAT specification before use.*
