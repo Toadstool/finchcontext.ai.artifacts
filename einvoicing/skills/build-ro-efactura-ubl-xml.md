@@ -324,4 +324,4 @@ Normalisations shown: `RO12345674` kept on `PartyTaxScheme/CompanyID`, bare `123
 
 ---
 
-*Last updated: 2026-09-28 — verify the active CIUS-RO version, Romanian TVA rates, county codes, and ANAF RO e-Factura upload API before use.*
+*Last updated: 2026-09-27 — verify the active CIUS-RO version, Romanian TVA rates, county codes, and ANAF RO e-Factura upload API before use.*

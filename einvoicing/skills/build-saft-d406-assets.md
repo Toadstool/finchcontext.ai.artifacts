@@ -219,4 +219,4 @@ Normalisations shown: CUI kept digits-only (`12345674`); amounts `120.000,00` �
 
 ---
 
-*Last updated: 2026-09-28 — verify the active ANAF SAF-T schema version, the Assets element names/codes and DUKIntegrator validator before use.*
+*Last updated: 2026-09-27 — verify the active ANAF SAF-T schema version, the Assets element names/codes and DUKIntegrator validator before use.*

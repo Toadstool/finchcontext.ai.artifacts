@@ -217,4 +217,4 @@ Normalisations shown: CUI digits-only; quantities `1.000` → `1000`; values `1.
 
 ---
 
-*Last updated: 2026-09-28 — verify the active ANAF SAF-T schema version, the MovementOfGoods element names/codes and the on-demand response deadline before use.*
+*Last updated: 2026-09-27 — verify the active ANAF SAF-T schema version, the MovementOfGoods element names/codes and the on-demand response deadline before use.*
