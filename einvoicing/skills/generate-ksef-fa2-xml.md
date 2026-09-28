@@ -159,7 +159,7 @@ Faktura
     ├── FaWiersz ...  (one per line item)
     ├── P_13_x / P_14_x   (VAT totals per rate)
     ├── P_15          (gross total payable)
-    ├── Adnotacje     (mandatory markers — `1` applies / `2` does not; set all `2` for an ordinary VAT invoice)
+    ├── Adnotacje     (mandatory markers — flat `P_16`…`P_23`: `1` applies / `2` does not; nested `…N` flags: `1` = does not apply; ordinary VAT invoice: flat `2`, `…N` `1`)
     └── Platnosc      (payment)
 ```
 

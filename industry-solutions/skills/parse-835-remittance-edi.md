@@ -75,7 +75,7 @@ PLB  Provider-Level Adjustments (after all claims — e.g. withholding, interest
 ## Worked example (one claim, one line — parsed)
 
 ```
-BPR*C*100.00*C*ACH*CCP*...*20250531~      Total EFT $100.00 via ACH
+BPR*I*100.00*C*ACH*CCP*...*20250531~      Total EFT $100.00 via ACH
 TRN*1*1234567890*1999999999~              Trace number for reassociation
 CLP*PATCTL001*1*125*100*25*12*PAYERCTL55*11~   Charge 125, paid 100, patient resp 25, status 1 (processed as primary)
 SVC*HC:99213*125*100**1~                  CPT 99213: charge 125, paid 100

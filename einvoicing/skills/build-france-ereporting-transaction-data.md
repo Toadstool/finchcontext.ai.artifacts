@@ -39,7 +39,7 @@ Récapitulatif: totaux par taux, par type de flux
 ---
 ## Worked example (outline)
 ```
-En-tête: SIREN 123456789, TVA FR40123456789, période 2026-09, flux e-reporting
+En-tête: SIREN 123456789, TVA FR32123456789, période 2026-09, flux e-reporting
 B2C agrégé: base 20% = 50,000 ; TVA = 10,000 ; nb transactions = 1,240
 Intra-UE B2B (exporté/exonéré): base = 30,000 ; motif exonération intra-UE
 Encaissements (services): opération SVC-77, encaissé 2026-09-15, 1,200 TTC, exigibilité TVA
@@ -56,4 +56,4 @@ Transmitted to the DGFiP through the certified PDP; totals reconcile with the CA
 - [ ] E-reporting reconciles with the CA3 / VAT pre-fill
 - [ ] Transmitted via a certified PDP per the reform schedule (2026–2027)
 ---
-*Last updated: 2026-06-04 — confirm the current e-reporting data specifications, flux types, payment-data rules, rounding, and the reform deployment calendar against current DGFiP (impots.gouv.fr) and PDP guidance before use.*
+*Last updated: 2026-09-27 — confirm the current e-reporting data specifications, flux types, payment-data rules, rounding, and the reform deployment calendar against current DGFiP (impots.gouv.fr) and PDP guidance before use.*

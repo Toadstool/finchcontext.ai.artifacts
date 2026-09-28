@@ -123,11 +123,11 @@ Plus: refund of €40.00 net to a German customer against May 2026 (19%).
       <VatAmountDelta>-7.60</VatAmountDelta>
     </Correction>
   </Corrections>
-  <TotalVatAmount>64.70</TotalVatAmount>
+  <TotalVatAmount>72.30</TotalVatAmount>
 </IossVatReturn>
 ```
 
-Normalisations shown: the two German 19% orders grouped into one line (`120+80 → 200.00`, VAT `38.00` recomputed); the May refund reported as a **correction delta** (`-7.60`) against period 2026-05, not netted against June; `TotalVatAmount` = current supplies (72.30) + corrections (−7.60) = `64.70`. The namespace above is a placeholder for the identification Member State's upload schema — map elements 1:1 onto the portal's format.
+Normalisations shown: the two German 19% orders grouped into one line (`120+80 → 200.00`, VAT `38.00` recomputed); the May refund reported as a **correction delta** (`-7.60`) against period 2026-05, not netted against June; `TotalVatAmount` = current supplies VAT (`38.00+10.00+1.10+30.80` = `79.90`) + corrections (`−7.60`) = `72.30`. The namespace above is a placeholder for the identification Member State's upload schema — map elements 1:1 onto the portal's format.
 
 ---
 
@@ -192,4 +192,4 @@ Use the **rate in force in the Member State of consumption on the supply date** 
 
 ---
 
-*Last updated: 2026-07-04 — verify the identification Member State's upload format, the MSC VAT rates, and the correction-window rules against current EU/national guidance.*
+*Last updated: 2026-09-27 — verify the identification Member State's upload format, the MSC VAT rates, and the correction-window rules against current EU/national guidance.*

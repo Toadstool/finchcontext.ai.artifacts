@@ -58,7 +58,7 @@ InvoiceData
 
 ```xml
 <supplierTaxNumber>
-  <base:taxpayerId>12345678</base:taxpayerId>
+  <base:taxpayerId>12345674</base:taxpayerId>
   <base:vatCode>2</base:vatCode>
   <base:countyCode>42</base:countyCode>
 </supplierTaxNumber>
@@ -120,7 +120,7 @@ InvoiceData
       <invoiceHead>
         <supplierInfo>
           <supplierTaxNumber>
-            <base:taxpayerId>12345678</base:taxpayerId><base:vatCode>2</base:vatCode><base:countyCode>42</base:countyCode>
+            <base:taxpayerId>12345674</base:taxpayerId><base:vatCode>2</base:vatCode><base:countyCode>42</base:countyCode>
           </supplierTaxNumber>
           <supplierName>Acme Kft.</supplierName>
           <supplierAddress><base:simpleAddress>
@@ -130,7 +130,7 @@ InvoiceData
         <customerInfo>
           <customerVatStatus>DOMESTIC</customerVatStatus>
           <customerVatData><customerTaxNumber>
-            <base:taxpayerId>87654321</base:taxpayerId><base:vatCode>2</base:vatCode><base:countyCode>02</base:countyCode>
+            <base:taxpayerId>87654327</base:taxpayerId><base:vatCode>2</base:vatCode><base:countyCode>02</base:countyCode>
           </customerTaxNumber></customerVatData>
           <customerName>Ügyfél Zrt.</customerName>
           <customerAddress><base:simpleAddress>
@@ -192,4 +192,4 @@ InvoiceData
 
 ---
 
-*Last updated: 2026-05-26 — verify element names, enums, and the schema version against the current NAV Online Számla 3.0 documentation (onlineszamla.nav.gov.hu) before use.*
+*Last updated: 2026-09-27 — verify element names, enums, and the schema version against the current NAV Online Számla 3.0 documentation (onlineszamla.nav.gov.hu) before use.*

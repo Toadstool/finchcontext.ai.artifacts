@@ -18,7 +18,7 @@
 
 ---
 
-## Structure (EMEBI → DEBWEB2)
+## Document structure (EMEBI → DEBWEB2)
 
 ```
 Header        period (month/year), flow (introduction / expédition), respondent (SIREN), survey reference
@@ -48,7 +48,7 @@ Line items (one per commodity/partner):
 ## Worked example (expédition, one line — outline)
 
 ```
-Header: period 2025-05, flow=expédition, SIREN=123456789
+Header: period 2025-05, flow=expédition, SIREN=123456782
 Line:
    NC8 = 22042176  (wine)
    partner MS = BE (destination)
@@ -74,4 +74,4 @@ Emitted as DEBWEB-XML/CSV and uploaded via DEBWEB2; the fiscal intra-EU supply r
 
 ---
 
-*Last updated: 2026-05-31 — the EMEBI sampling, NC nomenclature, and DEBWEB2 spec change; confirm whether you are surveyed, the current NC8 codes, required fields, file format, and deadline against current Douane (douane.gouv.fr) guidance before use.*
+*Last updated: 2026-09-27 — the EMEBI sampling, NC nomenclature, and DEBWEB2 spec change; confirm whether you are surveyed, the current NC8 codes, required fields, file format, and deadline against current Douane (douane.gouv.fr) guidance before use.*

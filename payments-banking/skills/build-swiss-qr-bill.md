@@ -163,4 +163,4 @@ Billing info  optional //S1/… (Swico syntax)
 - [ ] Amount format valid; currency CHF or EUR
 - [ ] Rendered payment part follows the layout spec (Swiss cross, fonts, A6) before printing
 
-*Last updated: 2026-09-28 — verify the current SIX Implementation Guidelines QR-bill version (data record version, Swico billing-info syntax) at six-group.com before generating at scale.*
+*Last updated: 2026-09-27 — verify the current SIX Implementation Guidelines QR-bill version (data record version, Swico billing-info syntax) at six-group.com before generating at scale.*

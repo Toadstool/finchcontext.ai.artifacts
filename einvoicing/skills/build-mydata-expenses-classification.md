@@ -53,7 +53,7 @@
 ### Input — purchase ledger row + RequestDocs match
 
 ```
-Supplier: PROMITHEFTIS AE, VAT EL998877665, invoice TDA-551, 2026-05-06
+Supplier: PROMITHEFTIS AE, VAT EL998877666, invoice TDA-551, 2026-05-06
 MARK: 400001234567890
 Line 1: office supplies, net 250.00, VAT 24% = 60.00  (fully deductible)
 Line 2: client dinner, net 100.00, VAT 24% = 24.00    (non-deductible VAT)
@@ -65,7 +65,7 @@ Line 2: client dinner, net 100.00, VAT 24% = 24.00    (non-deductible VAT)
 {
   "documents": [{
     "mark": 400001234567890,
-    "issuerVat": "998877665",
+    "issuerVat": "998877666",
     "lines": [
       {"lineNumber": 1, "net": 250.00, "vat": 60.00,
        "e3": "E3_102_001", "category": "category2_1", "vatClass": "VAT_361"},
@@ -179,4 +179,4 @@ ExpensesClassificationsDoc
 
 ---
 
-*Last updated: 2026-07-04 — verify the expenses-classification XSD version, E3/VAT value lists, and transmission deadlines against the current AADE myDATA documentation.*
+*Last updated: 2026-09-27 — verify the expenses-classification XSD version, E3/VAT value lists, and transmission deadlines against the current AADE myDATA documentation.*

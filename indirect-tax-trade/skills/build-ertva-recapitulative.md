@@ -15,7 +15,7 @@
 - The ERTVA must be filed for every month in which such operations occur, regardless of amount (no threshold, unlike the EMEBI survey).
 - Filing is via the **DEBWEB2** online service on douane.gouv.fr (form entry or EMEBI-XML upload) by certified declarants.
 ---
-## Structure (ERTVA → DEBWEB2/EMEBI-XML)
+## Document structure (ERTVA → DEBWEB2/EMEBI-XML)
 ```
 En-tête (header)
    declarant SIREN, période (mois/année), flux = expédition, type = fiscal (ERTVA)
@@ -36,9 +36,9 @@ Récapitulatif
 ---
 ## Worked example (outline)
 ```
-En-tête: declarant SIREN=123456789, période 2026-05, expédition, ERTVA
+En-tête: declarant SIREN=123456782, période 2026-05, expédition, ERTVA
 Ligne 1: TVA client DE811234567, régime 21 (biens), montant 80,000
-Ligne 2: TVA client BE0987654321, régime 30 (services B2B), montant 12,000
+Ligne 2: TVA client BE0987654394, régime 30 (services B2B), montant 12,000
 Récap: total régime 21 = 80,000 ; total régime 30 = 12,000 ; 2 lignes
 ```
 Uploaded as EMEBI-XML (or keyed) into DEBWEB2 and transmitted to the DGDDI; totals tie to CA3 exempt intra-EU lines.
@@ -52,4 +52,4 @@ Uploaded as EMEBI-XML (or keyed) into DEBWEB2 and transmitted to the DGDDI; tota
 - [ ] EMEBI statistical survey handled separately where thresholds met
 - [ ] Filed monthly via DEBWEB2 by the customs deadline
 ---
-*Last updated: 2026-06-04 — confirm the current ERTVA/EMEBI split, DEBWEB2/EMEBI-XML format, régime codes, rounding, and the filing deadline against current DGDDI (douane.gouv.fr) guidance before use.*
+*Last updated: 2026-09-27 — confirm the current ERTVA/EMEBI split, DEBWEB2/EMEBI-XML format, régime codes, rounding, and the filing deadline against current DGDDI (douane.gouv.fr) guidance before use.*

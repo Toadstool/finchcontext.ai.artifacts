@@ -47,9 +47,9 @@ Declaration   submitter, date
 ## Worked example (one insurer, outline)
 
 ```
-Header: insurer=VZP (111), IČO=12345678, payer no.=..., date 2026-01-08
-Line 1: kód=P, RČ=8001011234, Jan Novák, datum 2026-01-01 (nástup)
-Line 2: kód=K, RČ=7505052345, Eva Dvořáková, datum 2025-12-31 (ukončení)
+Header: insurer=VZP (111), IČO=12345679, payer no.=..., date 2026-01-08
+Line 1: kód=P, RČ=8001011238, Jan Novák, datum 2026-01-01 (nástup)
+Line 2: kód=K, RČ=7555052340, Eva Dvořáková, datum 2025-12-31 (ukončení)
 ```
 
 Emitted as a HOZ XML to VZP; separate HOZ files go to any other insurers covering employees.
@@ -67,4 +67,4 @@ Emitted as a HOZ XML to VZP; separate HOZ files go to any other insurers coverin
 
 ---
 
-*Last updated: 2026-06-04 — confirm the current HOZ XSD, event/category codes, notification deadline, and the electronic-only requirement against the relevant zdravotní pojišťovna and VZP guidance before use.*
+*Last updated: 2026-09-27 — confirm the current HOZ XSD, event/category codes, notification deadline, and the electronic-only requirement against the relevant zdravotní pojišťovna and VZP guidance before use.*

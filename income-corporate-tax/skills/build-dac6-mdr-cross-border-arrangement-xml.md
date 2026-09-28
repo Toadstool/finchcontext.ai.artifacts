@@ -51,7 +51,7 @@ DAC6_Arrangement (version)
 
 ## Calculation rules / logic
 
-- **Hallmark selection** drives reportability: hallmarks **A, B and C1(b)(i)/(c)/(d)** require the **main-benefit test** (`MainBenefitTest1 = true`); hallmarks **C1(b)(ii)/(c)/(d) where MBT n/a, D and E** apply regardless.
+- **Hallmark selection** drives reportability: hallmarks **A, B and C1(b)(i)/(c)/(d)** require the **main-benefit test** (`MainBenefitTest1 = true`); hallmarks **C1(a)/(b)(ii), D and E** apply regardless (no main-benefit test).
 - `Amount` is the value of the arrangement in the relevant `currCode`.
 - `MessageTypeIndic` = `DAC6NEW` for a new disclosure, `DAC6ADD` for additional information referencing the existing `ArrangementID`, `DAC6REP` to replace, `DAC6DEL` to delete.
 
@@ -102,4 +102,4 @@ DAC6_Arrangement (version)
 
 ---
 
-*Last updated: 2026-06-04 — confirm the active DAC6 MDR XML schema version, hallmark codes, and your Member State's filing portal/deadline against the current European Commission and national tax-authority specifications before use.*
+*Last updated: 2026-09-27 — confirm the active DAC6 MDR XML schema version, hallmark codes, and your Member State's filing portal/deadline against the current European Commission and national tax-authority specifications before use.*

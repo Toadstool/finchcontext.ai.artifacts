@@ -66,7 +66,7 @@ loyalty program with stored payment credentials; existing policies:
 P-07 Incident Response, P-11 Vendor Management, P-14 Privacy Notice.
 
 Rule text (excerpts): "Consumer Data Incident Reporting Rule", Agency: FTC.
-90 FR 41220, published 2026-06-15. Final rule.
+91 FR 41220, published 2026-06-15. Final rule.
   § 402.2 Scope. This part applies to any person that collects or maintains
   covered consumer data of more than 250,000 US consumers annually, other
   than financial institutions subject to [separate rule].
@@ -84,10 +84,10 @@ Rule text (excerpts): "Consumer Data Incident Reporting Rule", Agency: FTC.
 ```json
 {
   "instrument": { "jurisdiction": "US", "type": "federal-register-final-rule",
-                  "title": "Consumer Data Incident Reporting Rule", "citation": "90 FR 41220",
+                  "title": "Consumer Data Incident Reporting Rule", "citation": "91 FR 41220",
                   "body": "FTC", "published": "2026-06-15", "status": "final" },
   "dates": [
-    { "event": "publication", "date": "2026-06-15", "basis": "90 FR 41220", "ref": "header" },
+    { "event": "publication", "date": "2026-06-15", "basis": "91 FR 41220", "ref": "header" },
     { "event": "effective", "date": "2026-08-14", "basis": "60 days after publication: 2026-06-15 + 60d", "ref": "§402.6" },
     { "event": "compliance — §402.4(c) IR program", "date": "2027-02-10", "basis": "180 days after effective: 2026-08-14 + 180d", "ref": "§402.6" }
   ],
@@ -116,7 +116,7 @@ Rule text (excerpts): "Consumer Data Incident Reporting Rule", Agency: FTC.
 ### Output — impact brief (markdown rendering)
 
 ```markdown
-# Regulatory Impact Brief — FTC Consumer Data Incident Reporting Rule (90 FR 41220)
+# Regulatory Impact Brief — FTC Consumer Data Incident Reporting Rule (91 FR 41220)
 **Status: FINAL · Verdict: LIKELY IN-SCOPE** — pending one fact (consumer count).
 Published 2026-06-15 · Effective **2026-08-14** · IR-program compliance **2027-02-10**
 

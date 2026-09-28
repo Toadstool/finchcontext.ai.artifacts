@@ -86,7 +86,7 @@ master duties by December 15, 2025.
 ```json
 {
   "doc": { "title": "Internal Audit Report IA-2025-14 — Accounts Payable Process",
-           "type": "audit report", "issuer": "Meridian Fixtures LLC — Internal Audit",
+           "type": "report", "issuer": "Meridian Fixtures LLC — Internal Audit",
            "date": "2025-11-03", "status": "final" },
   "layers": {
     "l0": "AP audit finds three-way-match enforcement broken and vendor-master duties unsegregated; fixes committed by Dec 15, 2025 and Jan 31, 2026.",
@@ -115,8 +115,8 @@ master duties by December 15, 2025.
       { "value": 10000, "currency": "USD", "measures": "invoice threshold sampled", "ref": "§2.1" }
     ],
     "obligations": [
-      { "who": "VP Finance", "owes": "restore three-way-match enforcement", "toWhom": "Audit Committee", "due": "2026-01-31", "ref": "§3" },
-      { "who": "VP Finance", "owes": "segregate vendor-master duties", "toWhom": "Audit Committee", "due": "2025-12-15", "ref": "§3" }
+      { "who": "VP Finance", "owes": "restore three-way-match enforcement", "toWhom": null, "due": "2026-01-31", "ref": "§3" },
+      { "who": "VP Finance", "owes": "segregate vendor-master duties", "toWhom": null, "due": "2025-12-15", "ref": "§3" }
     ],
     "definedTerms": []
   },
@@ -148,7 +148,7 @@ duties unsegregated; fixes committed by Dec 15, 2025 and Jan 31, 2026.
 **Open questions:** 1 — loss impact of unmatched payments not stated. *(§2.1)*
 ```
 
-Normalisations shown: `November 3, 2025` → `2025-11-03`; `$2,314,900` → `2314900` + `"USD"`; period text → ISO interval; severity labels carried verbatim from the source.
+Normalisations shown: `November 3, 2025` → `2025-11-03`; `$2,314,900` → `2314900` + `"USD"`; period text → ISO interval; severity labels carried verbatim from the source; `toWhom` left `null` because §3 names no recipient for the commitments.
 
 ---
 

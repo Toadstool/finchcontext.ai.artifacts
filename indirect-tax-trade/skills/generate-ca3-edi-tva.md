@@ -18,7 +18,7 @@
 
 ---
 
-## Structure (CA3 → EDI-TVA)
+## Document structure (CA3 → EDI-TVA)
 
 ```
 Identification   SIREN/SIRET, period, régime, return type
@@ -54,7 +54,7 @@ D — Résultat:
 ## Worked example (monthly, outline)
 
 ```
-Identification: SIRET=12345678900012, period 2025-05, régime réel normal
+Identification: SIRET=12345678900015, period 2025-05, régime réel normal
 A: ligne 01 base 200,000
 B: ligne 08 200,000 × 20% = 40,000 ; ligne 16 TVA brute = 40,000
 C: ligne 20 déductible (biens & services) 15,000 ; ligne 19 immobilisations 3,000 ; ligne 22 = 18,000
@@ -77,4 +77,4 @@ Emitted as the EDI-TVA CA3 message and transmitted via the partenaire EDI to the
 
 ---
 
-*Last updated: 2026-05-31 — confirm the current CA3 line structure, French VAT rates, EDI-TVA EDIFACT specification, refund rules, and the filing deadline against current DGFiP (impots.gouv.fr) guidance before use.*
+*Last updated: 2026-09-27 — confirm the current CA3 line structure, French VAT rates, EDI-TVA EDIFACT specification, refund rules, and the filing deadline against current DGFiP (impots.gouv.fr) guidance before use.*

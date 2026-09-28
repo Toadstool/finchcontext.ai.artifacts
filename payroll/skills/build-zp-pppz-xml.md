@@ -45,7 +45,7 @@ Declaration   submitter, date
 ## Worked example (one insurer, outline)
 
 ```
-Header: insurer=VZP (111), IČO=12345678, payer no.=..., period 2025-05
+Header: insurer=VZP (111), IČO=12345679, payer no.=..., period 2025-05
 Summary:
    employees insured with VZP: 6
    total assessment base: 300,000 CZK
@@ -68,4 +68,4 @@ Emitted as a PPPZ XML to VZP; separate PPPZ files go to any other insurers cover
 
 ---
 
-*Last updated: 2026-05-31 — the health-insurance rate, minimum assessment base, and PPPZ XSD may change (electronic-only from 2026); confirm the current rate, base rules, schema, and deadline against the relevant zdravotní pojišťovna and VZP guidance before use.*
+*Last updated: 2026-09-27 — the health-insurance rate, minimum assessment base, and PPPZ XSD may change (electronic-only from 2026); confirm the current rate, base rules, schema, and deadline against the relevant zdravotní pojišťovna and VZP guidance before use.*
