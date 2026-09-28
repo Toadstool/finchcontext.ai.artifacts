@@ -597,11 +597,11 @@ Faktura
     ├── FaWiersz ...  (one per line item)
     ├── P_13_x / P_14_x   (VAT totals per rate)
     ├── P_15          (gross total payable)
-    ├── Adnotacje     (mandatory markers — `1` applies / `2` does not; set all `2` for an ordinary VAT invoice)
+    ├── Adnotacje     (mandatory markers — flat `P_16`…`P_23`: `1` applies / `2` does not; nested `…N` flags: `1` = does not apply; ordinary VAT invoice: flat `2`, `…N` `1`)
     └── Platnosc      (payment)
 ```
 
-Header is fixed: `KodFormularza=FA` (`kodSystemowy="FA (2)"`, `wersjaSchemy="1-0E"`), `WariantFormularza=2`, `DataWytworzeniaFa` = generation timestamp, `SystemInfo` = issuing system name. Parties carry digits-only `NIP`, `Nazwa`, and `Adres` (`KodKraju`, `AdresL1`, `AdresL2`). The mandatory `Adnotacje` markers are `P_16`, `P_17`, `P_18`, `P_18A`, `P_19`, `P_22`, `P_23`, `P_PMarzy`.
+Header is fixed: `KodFormularza=FA` (`kodSystemowy="FA (2)"`, `wersjaSchemy="1-0E"`), `WariantFormularza=2`, `DataWytworzeniaFa` = generation timestamp, `SystemInfo` = issuing system name. Parties carry digits-only `NIP`, `Nazwa`, and `Adres` (`KodKraju`, `AdresL1`, `AdresL2`). The mandatory `Adnotacje` markers are `P_16`, `P_17`, `P_18`, `P_18A`, `P_19N` (nested in `Zwolnienie`), `P_22N` (nested in `NoweSrodkiTransportu`), `P_23`, `P_PMarzyN` (nested in `PMarzy`).
 
 ---
 

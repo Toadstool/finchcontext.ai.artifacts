@@ -83,14 +83,18 @@ decision deferred to the September meeting. Patel to chase the broker this week.
     { "id": "DEC-1", "wording": "APPROVED closure of finding 2.2",
       "gloss": "IA-2025-14 vendor-master segregation finding closed.",
       "mover": "R. Ostrowski", "outcome": "approved",
-      "dissents": ["T. Nguyen — no independent test yet"], "ref": "Item 2" }
+      "dissents": ["T. Nguyen — no independent test yet"], "ref": "Item 2" },
+    { "id": "DEC-2", "wording": "decision deferred to the September meeting",
+      "gloss": "Warehouse lease renewal decision deferred; landlord's renewal terms not yet received.",
+      "mover": "none stated", "outcome": "deferred",
+      "dissents": [], "ref": "Item 4" }
   ],
   "actions": [
     { "id": "ACT-1", "action": "Commission independent test of new vendor-master controls",
       "owner": "R. Ostrowski", "due": "2026-09-30", "arisingFrom": "DEC-1",
       "status": "open", "ref": "Item 2" },
     { "id": "ACT-2", "action": "Chase broker for warehouse lease renewal terms",
-      "owner": "S. Patel", "due": "2026-08-19 (\"this week\" — inferred from meeting date, flagged)",
+      "owner": "S. Patel", "due": "2026-08-14 (\"this week\" — inferred from meeting date, flagged)",
       "arisingFrom": "Item 4", "status": "open", "ref": "Item 4" }
   ],
   "openItems": [
@@ -113,11 +117,12 @@ Present: Alvarez (chair), Ostrowski, Nguyen, Patel · Apologies: Roy
 | # | Decision (verbatim) | Mover | Outcome | Dissent | Ref |
 |---|---|---|---|---|---|
 | DEC-1 | "APPROVED closure of finding 2.2" — IA-2025-14 vendor-master finding closed | Ostrowski | approved | Nguyen (no independent test yet) | Item 2 |
+| DEC-2 | "decision deferred to the September meeting" — warehouse lease renewal | none stated | deferred | — | Item 4 |
 
 ## Actions (by due date)
 | # | Action | Owner | Due | Status | Ref |
 |---|---|---|---|---|---|
-| ACT-2 | Chase broker for lease renewal terms | Patel | 2026-08-19 ⚠ inferred from "this week" | open | Item 4 |
+| ACT-2 | Chase broker for lease renewal terms | Patel | 2026-08-14 ⚠ inferred from "this week" | open | Item 4 |
 | ACT-1 | Commission independent test of vendor-master controls | Ostrowski | 2026-09-30 | open | Item 2 |
 
 ## Open items
@@ -186,4 +191,4 @@ minutes-register v1
 - [ ] Prior open actions all carry a current status; inferred dates and source conflicts flagged, never silently normalised
 - [ ] Ids sequential; actions sorted by due date; every row anchored
 
-*Last updated: 2026-07-05 — where minutes are a statutory record, keep the register alongside, never in place of, the approved minutes.*
+*Last updated: 2026-09-27 — where minutes are a statutory record, keep the register alongside, never in place of, the approved minutes.*

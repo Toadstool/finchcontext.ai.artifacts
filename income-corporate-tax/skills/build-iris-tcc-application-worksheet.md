@@ -100,7 +100,7 @@ Will file: 1099-NEC, 1099-MISC.
       "title": "Owner",
       "ssn": "REQUIRED - collect securely",
       "dateOfBirth": "REQUIRED - collect securely",
-      "usCitizen": true,
+      "usCitizen": "MISSING - not provided in source, ask the firm",
       "phone": "512-555-0100",
       "email": "maria@acmefile.example",
       "idMeVerified": false,
@@ -111,7 +111,7 @@ Will file: 1099-NEC, 1099-MISC.
       "title": "Operations Director",
       "ssn": "REQUIRED - collect securely",
       "dateOfBirth": "REQUIRED - collect securely",
-      "usCitizen": true,
+      "usCitizen": "MISSING - not provided in source, ask the firm",
       "phone": "MISSING - not provided in source, ask the firm",
       "email": "MISSING - not provided in source, ask the firm",
       "idMeVerified": false,
@@ -142,7 +142,7 @@ Will file: 1099-NEC, 1099-MISC.
 }
 ```
 
-Note: SSN and date of birth for each RO are required by the application for identity verification but are sensitive — the worksheet flags them for secure collection rather than guessing. Sam Chen's phone and email were never given in the source (only Maria Lopez's and Priya Patel's contact details were), so the worksheet flags them as missing rather than inventing a number — the same "ask, don't guess" rule applied to the SSN/DOB fields. Because Acme transmits returns for its own clients it needs both **Issuer** and **Transmitter** roles; a firm filing only its own corporate returns would list only **Issuer**.
+Note: SSN and date of birth for each RO are required by the application for identity verification but are sensitive — the worksheet flags them for secure collection rather than guessing. Sam Chen's phone and email were never given in the source (only Maria Lopez's and Priya Patel's contact details were), so the worksheet flags them as missing rather than inventing a number — the same "ask, don't guess" rule applied to the SSN/DOB fields. The source doesn't state either RO's U.S. citizenship status either, so `usCitizen` is flagged as missing for both. Because Acme transmits returns for its own clients it needs both **Issuer** and **Transmitter** roles; a firm filing only its own corporate returns would list only **Issuer**.
 
 ---
 

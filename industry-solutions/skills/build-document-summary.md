@@ -86,7 +86,7 @@ master duties by December 15, 2025.
 ```json
 {
   "doc": { "title": "Internal Audit Report IA-2025-14 — Accounts Payable Process",
-           "type": "audit report", "issuer": "Meridian Fixtures LLC — Internal Audit",
+           "type": "report", "issuer": "Meridian Fixtures LLC — Internal Audit",
            "date": "2025-11-03", "status": "final" },
   "layers": {
     "l0": "AP audit finds three-way-match enforcement broken and vendor-master duties unsegregated; fixes committed by Dec 15, 2025 and Jan 31, 2026.",
@@ -95,7 +95,8 @@ master duties by December 15, 2025.
       { "point": "Scope: AP cycle Jan 1 – Jun 30, 2025 at the Columbus, OH shared-services center.", "ref": "§1" },
       { "point": "High finding: 41/60 sampled invoices > $10,000 paid without completed three-way match; exceptions total $2,314,900.", "ref": "§2.1" },
       { "point": "Medium finding: vendor-master changes made by the same two clerks who release payments; no independent review since March 2025.", "ref": "§2.2" },
-      { "point": "Management action: match enforcement restored by 2026-01-31; vendor-master duties segregated by 2025-12-15 (owner: VP Finance, R. Ostrowski).", "ref": "§3" }
+      { "point": "Management action: VP Finance (R. Ostrowski) commits to restore three-way-match enforcement by 2026-01-31.", "ref": "§3" },
+      { "point": "Management action: VP Finance (R. Ostrowski) commits to segregate vendor-master duties by 2025-12-15.", "ref": "§3" }
     ]
   },
   "register": {
@@ -114,8 +115,8 @@ master duties by December 15, 2025.
       { "value": 10000, "currency": "USD", "measures": "invoice threshold sampled", "ref": "§2.1" }
     ],
     "obligations": [
-      { "who": "VP Finance", "owes": "restore three-way-match enforcement", "toWhom": "Audit Committee", "due": "2026-01-31", "ref": "§3" },
-      { "who": "VP Finance", "owes": "segregate vendor-master duties", "toWhom": "Audit Committee", "due": "2025-12-15", "ref": "§3" }
+      { "who": "VP Finance", "owes": "restore three-way-match enforcement", "toWhom": null, "due": "2026-01-31", "ref": "§3" },
+      { "who": "VP Finance", "owes": "segregate vendor-master duties", "toWhom": null, "due": "2025-12-15", "ref": "§3" }
     ],
     "definedTerms": []
   },
@@ -140,13 +141,14 @@ duties unsegregated; fixes committed by Dec 15, 2025 and Jan 31, 2026.
 1. Scope: AP cycle Jan 1 – Jun 30, 2025, Columbus shared-services center. *(§1)*
 2. High: 41/60 sampled invoices > $10,000 paid without three-way match — $2,314,900. *(§2.1)*
 3. Medium: vendor-master changes unsegregated from payment release since Mar 2025. *(§2.2)*
-4. Actions: enforcement by 2026-01-31; segregation by 2025-12-15 — VP Finance. *(§3)*
+4. Action: restore three-way-match enforcement by 2026-01-31 — VP Finance. *(§3)*
+5. Action: segregate vendor-master duties by 2025-12-15 — VP Finance. *(§3)*
 
 **Register:** 2 parties · 4 dates · 2 amounts · 2 obligations
 **Open questions:** 1 — loss impact of unmatched payments not stated. *(§2.1)*
 ```
 
-Normalisations shown: `November 3, 2025` → `2025-11-03`; `$2,314,900` → `2314900` + `"USD"`; period text → ISO interval; severity labels carried verbatim from the source.
+Normalisations shown: `November 3, 2025` → `2025-11-03`; `$2,314,900` → `2314900` + `"USD"`; period text → ISO interval; severity labels carried verbatim from the source; `toWhom` left `null` because §3 names no recipient for the commitments.
 
 ---
 
@@ -213,4 +215,4 @@ doc-summary v1
 - [ ] Any total recomputed; mismatches, unreadable passages and missing referenced documents logged under `openQuestions`
 - [ ] Nothing in the summary goes beyond what the document says
 
-*Last updated: 2026-07-05 — verify the house `doc-summary` schema version before relying on field names downstream.*
+*Last updated: 2026-09-27 — verify the house `doc-summary` schema version before relying on field names downstream.*
