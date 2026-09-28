@@ -193,15 +193,15 @@ Notes: `MasterFiles/TaxTable` is mandatory in every variant. `GeneralLedgerEntri
 
 ## Worked example (end-to-end billing SAF-T fragment)
 
-**Exemplo Comércio Lda** (NIF `501234567`, AT software certificate `1234`) issues one full invoice **`FT A/123`** on **2026-06-05** to customer **Cliente Final Lda** (NIF `502345678`): 1 unit of product `P001` ("Serviço de consultoria") at net `1000.00`, VAT `NOR 23%` → `TaxPayable 230.00`, `GrossTotal 1230.00`. Series `A` has AT validation code `AAJFF7VFKR`, so `ATCUD` = `AAJFF7VFKR-123`. The certified signature's 4-char `Hash` is `JpRm`.
+**Exemplo Comércio Lda** (NIF `501234560`, AT software certificate `1234`) issues one full invoice **`FT A/123`** on **2026-06-05** to customer **Cliente Final Lda** (NIF `502345675`): 1 unit of product `P001` ("Serviço de consultoria") at net `1000.00`, VAT `NOR 23%` → `TaxPayable 230.00`, `GrossTotal 1230.00`. Series `A` has AT validation code `AAJFF7VFKR`, so `ATCUD` = `AAJFF7VFKR-123`. The certified signature's 4-char `Hash` is `JpRm`.
 
 ```xml
 <?xml version="1.0" encoding="UTF-8"?>
 <AuditFile xmlns="urn:OECD:StandardAuditFile-Tax:PT_1.04_01" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="urn:OECD:StandardAuditFile-Tax:PT_1.04_01 SAFTPT1.04_01.xsd">
   <Header>
     <AuditFileVersion>1.04_01</AuditFileVersion>
-    <CompanyID>501234567</CompanyID>
-    <TaxRegistrationNumber>501234567</TaxRegistrationNumber>
+    <CompanyID>501234560</CompanyID>
+    <TaxRegistrationNumber>501234560</TaxRegistrationNumber>
     <TaxAccountingBasis>F</TaxAccountingBasis>
     <CompanyName>Exemplo Comercio Lda</CompanyName>
     <CompanyAddress>
@@ -225,7 +225,7 @@ Notes: `MasterFiles/TaxTable` is mandatory in every variant. `GeneralLedgerEntri
     <Customer>
       <CustomerID>C001</CustomerID>
       <AccountID>Desconhecido</AccountID>
-      <CustomerTaxID>502345678</CustomerTaxID>
+      <CustomerTaxID>502345675</CustomerTaxID>
       <CompanyName>Cliente Final Lda</CompanyName>
       <BillingAddress>
         <AddressDetail>Avenida Central 22</AddressDetail>
@@ -326,4 +326,4 @@ Normalisations shown: `TaxAccountingBasis` `F` (billing-only SAF-T, so `GeneralL
 
 ---
 
-*Last updated: 2026-06-13 — verify the active SAF-T (PT) schema version (currently 1.04_01), the AT TaxCode/TaxExemptionCode lists, the ATCUD/series rules, and the monthly billing-SAF-T submission deadline against the current AT specification before use.*
+*Last updated: 2026-09-28 — verify the active SAF-T (PT) schema version (currently 1.04_01), the AT TaxCode/TaxExemptionCode lists, the ATCUD/series rules, and the monthly billing-SAF-T submission deadline against the current AT specification before use.*
