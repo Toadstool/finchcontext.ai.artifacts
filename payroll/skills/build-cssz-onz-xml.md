@@ -49,10 +49,10 @@ Per employee (akce: P přihláška / O odhláška / K oprava):
 ```
 Employer IČO=27082440, VS=1234567890
 New hire 2025-06-01 (regular employment):
-  akce=P, rodné číslo=9001011234, druh činnosti=1 (zaměstnanec),
+  akce=P, rodné číslo=9001011239, druh činnosti=1 (zaměstnanec),
   datum nástupu=2025-06-01, nemocenské pojištění=ano
 Termination 2025-09-30:
-  akce=O, rodné číslo=9001011234, datum skončení=2025-09-30
+  akce=O, rodné číslo=9001011239, datum skončení=2025-09-30
 ```
 
 Emitted as an ONZ XML and submitted via ČSSZ e-Podání (VREP/APEP) / ePortál.
@@ -71,4 +71,4 @@ Emitted as an ONZ XML and submitted via ČSSZ e-Podání (VREP/APEP) / ePortál.
 
 ---
 
-*Last updated: 2026-06-02 — ČSSZ ONZ schema, activity-type codes, and sickness-insurance participation thresholds change; confirm the current e-Podání ONZ version, code tables, thresholds, and deadlines against current ČSSZ (cssz.cz) guidance before use.*
+*Last updated: 2026-09-27 — ČSSZ ONZ schema, activity-type codes, and sickness-insurance participation thresholds change; confirm the current e-Podání ONZ version, code tables, thresholds, and deadlines against current ČSSZ (cssz.cz) guidance before use.*

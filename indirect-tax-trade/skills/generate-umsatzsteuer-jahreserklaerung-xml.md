@@ -19,7 +19,7 @@
 
 ---
 
-## Structure (FORM → XML)
+## Document structure (FORM → XML)
 
 ```
 header        tax year, Steuernummer, Finanzamt, filer/Berater data, correction flag

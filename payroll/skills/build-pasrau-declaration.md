@@ -48,7 +48,7 @@ Totals / paiement   S21.G00.20 versement organisme (DGFiP), montant, mode (tél�
 
 ```
 S20 déclarant SIRET=…, période 2026-01
-Beneficiary NIR=2 70 05 35 123 456 89:
+Beneficiary NIR=2 70 05 35 123 456 92:
    net fiscal = 1,500.00 € ; taux personnalisé (CRM) = 4,5 %
    montant prélevé = 67.50 €
 … (one individu block per beneficiary) …
@@ -71,4 +71,4 @@ Transmitted as a PASRAU file via net-entreprises; the DGFiP returns a **CRM** wi
 
 ---
 
-*Last updated: 2026-06-02 — PASRAU/NEODeS versions, the default rate scale (grille), and CRM handling change annually; confirm the current PASRAU cahier technique, rate grille, and deadlines against current net-entreprises / DGFiP guidance before use.*
+*Last updated: 2026-09-27 — PASRAU/NEODeS versions, the default rate scale (grille), and CRM handling change annually; confirm the current PASRAU cahier technique, rate grille, and deadlines against current net-entreprises / DGFiP guidance before use.*

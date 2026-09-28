@@ -5,7 +5,7 @@
 **Region:** European Union (EU-wide)
 **Category:** Tax — VAT One Stop Shop (Council Directive (EU) 2017/2455 & 2019/1995; the "VAT e-commerce package")
 **Does:** Takes a seller's intra-EU **B2C** supplies of goods and services and produces the **One Stop Shop (OSS) Union-scheme VAT return**, declaring VAT due **per Member State of consumption** at that state's rates, filed quarterly through the seller's Member State of Identification, which distributes the VAT.
-**Standard:** Council Directive (EU) 2017/2455 / 2019/1995 · OSS Union scheme (Council Implementing Reg. (EU) 2019/2026); the IOSS is the parallel scheme for imported low-value goods
+**Schema version:** Council Directive (EU) 2017/2455 / 2019/1995 · OSS Union scheme (Council Implementing Reg. (EU) 2019/2026); the IOSS is the parallel scheme for imported low-value goods
 
 > The **Union OSS** lets a business declare, in a single quarterly return via one Member State of Identification (MSID), all intra-EU **distance sales of goods** and **B2C services** taxed in other Member States — instead of registering for VAT in each. VAT is reported **per Member State of consumption and per rate**. Filed **by the end of the month following the quarter**. The exact submission format (XML/portal upload) is set by each MSID — confirm your MSID's schema and the current EU VAT rates before generating.
 
@@ -31,7 +31,7 @@
 
 ---
 
-## Structure (OSS return)
+## Document structure
 
 ```
 OSSReturn

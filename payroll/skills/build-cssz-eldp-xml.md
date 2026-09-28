@@ -47,8 +47,8 @@ Address + declaration   submitter, date; copy provided to employee
 ## Worked example (outline)
 
 ```
-Header: IČO=12345678, VS=..., year 2025, type=řádný
-Employee: RČ=8001011234, Jan Novák, DOB 1980-01-01
+Header: IČO=12345679, VS=..., year 2025, type=řádný
+Employee: RČ=8001011238, Jan Novák, DOB 1980-01-01
 Line: od 2025-01-01 do 2025-12-31, kód=1 (zaměstnání)
    VZ 600,000 CZK ; days 365 ; vyloučené doby 14 (sickness)
 ```
@@ -68,4 +68,4 @@ Emitted as an ELDP XML and submitted via VREP/APEP or ePortál ČSSZ; a copy is 
 
 ---
 
-*Last updated: 2026-06-04 — confirm the current ELDP e-Podání schema version, coding of excluded periods, identifiers, and deadlines against current ČSSZ (cssz.cz) guidance before use.*
+*Last updated: 2026-09-27 — confirm the current ELDP e-Podání schema version, coding of excluded periods, identifiers, and deadlines against current ČSSZ (cssz.cz) guidance before use.*

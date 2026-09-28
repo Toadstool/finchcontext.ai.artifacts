@@ -355,7 +355,7 @@ Convert supply-chain and plot-geolocation data into the EUDR Due Diligence State
 Importer: NordCafe GmbH, Hamburg, DE — EORI DE1234567890123
 Import of green coffee, HS 0901.11, 19,200 kg net, from Colombia.
 Two farms (Huila): Finca El Roble 3.1 ha point 2.4567891,-75.9876543
-Finca La Loma 6.8 ha polygon: (2.451234,-75.981234) (2.452900,-75.979800)
+Finca La Loma 10.2 ha polygon: (2.451234,-75.981234) (2.452900,-75.979800)
 (2.455100,-75.981900) (2.453000,-75.984100) back to start.
 Harvest Oct 2025 – Jan 2026. Signed: Anna Weber, 2026-06-30.
 ```
@@ -397,7 +397,7 @@ Harvest Oct 2025 – Jan 2026. Signed: Anna Weber, 2026-06-30.
               [-75.981234, 2.451234]
             ]]
           },
-          "areaHa": 6.8,
+          "areaHa": 10.2,
           "productionPeriod": {"from": "2025-10-01", "to": "2026-01-31"}
         }
       ]
@@ -447,7 +447,7 @@ Harvest Oct 2025 – Jan 2026. Signed: Anna Weber, 2026-06-30.
 }
 ```
 
-Normalisations shown: `HS 0901.11` → `090111`; `19,200 kg` → `19200.0`; DMS-free decimal coordinates kept at full precision with **longitude first** inside GeoJSON; the 6.8 ha plot (≥ 4 ha) is a closed **polygon** (first vertex repeated last); the 3.1 ha plot is a point. The DDS **reference number** and **verification number** are returned by the IS on submission — they are absent from the payload by design.
+Normalisations shown: `HS 0901.11` → `090111`; `19,200 kg` → `19200.0`; DMS-free decimal coordinates kept at full precision with **longitude first** inside GeoJSON; the 10.2 ha plot (≥ 4 ha) is a closed **polygon** (first vertex repeated last); the 3.1 ha plot is a point. The DDS **reference number** and **verification number** are returned by the IS on submission — they are absent from the payload by design.
 
 ---
 
@@ -519,7 +519,7 @@ Annex I is the authoritative list — check the exact code, including derived pr
 
 ---
 
-*Last updated: 2026-07-04 — verify the current EUDR IS/TRACES API schema, Annex I code list, and the application dates for the operator's size category (large operators from 30 December 2025; micro/small from 30 June 2026) against the current Commission publication.*
+*Last updated: 2026-09-27 — verify the current EUDR IS/TRACES API schema, Annex I code list, and the application dates for the operator's size category (large operators from 30 December 2025; micro/small from 30 June 2026) against the current Commission publication.*
 
 > **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
 
@@ -660,11 +660,11 @@ Plus: refund of €40.00 net to a German customer against May 2026 (19%).
       <VatAmountDelta>-7.60</VatAmountDelta>
     </Correction>
   </Corrections>
-  <TotalVatAmount>64.70</TotalVatAmount>
+  <TotalVatAmount>72.30</TotalVatAmount>
 </IossVatReturn>
 ```
 
-Normalisations shown: the two German 19% orders grouped into one line (`120+80 → 200.00`, VAT `38.00` recomputed); the May refund reported as a **correction delta** (`-7.60`) against period 2026-05, not netted against June; `TotalVatAmount` = current supplies (72.30) + corrections (−7.60) = `64.70`. The namespace above is a placeholder for the identification Member State's upload schema — map elements 1:1 onto the portal's format.
+Normalisations shown: the two German 19% orders grouped into one line (`120+80 → 200.00`, VAT `38.00` recomputed); the May refund reported as a **correction delta** (`-7.60`) against period 2026-05, not netted against June; `TotalVatAmount` = current supplies VAT (`38.00+10.00+1.10+30.80` = `79.90`) + corrections (`−7.60`) = `72.30`. The namespace above is a placeholder for the identification Member State's upload schema — map elements 1:1 onto the portal's format.
 
 ---
 
@@ -729,7 +729,7 @@ Use the **rate in force in the Member State of consumption on the supply date** 
 
 ---
 
-*Last updated: 2026-07-04 — verify the identification Member State's upload format, the MSC VAT rates, and the correction-window rules against current EU/national guidance.*
+*Last updated: 2026-09-27 — verify the identification Member State's upload format, the MSC VAT rates, and the correction-window rules against current EU/national guidance.*
 
 > **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
 
@@ -752,7 +752,7 @@ Convert intra-EU B2C distance sales of goods and services into the VAT One Stop 
 **Region:** European Union (EU-wide)
 **Category:** Tax — VAT One Stop Shop (Council Directive (EU) 2017/2455 & 2019/1995; the "VAT e-commerce package")
 **Does:** Takes a seller's intra-EU **B2C** supplies of goods and services and produces the **One Stop Shop (OSS) Union-scheme VAT return**, declaring VAT due **per Member State of consumption** at that state's rates, filed quarterly through the seller's Member State of Identification, which distributes the VAT.
-**Standard:** Council Directive (EU) 2017/2455 / 2019/1995 · OSS Union scheme (Council Implementing Reg. (EU) 2019/2026); the IOSS is the parallel scheme for imported low-value goods
+**Schema version:** Council Directive (EU) 2017/2455 / 2019/1995 · OSS Union scheme (Council Implementing Reg. (EU) 2019/2026); the IOSS is the parallel scheme for imported low-value goods
 
 > The **Union OSS** lets a business declare, in a single quarterly return via one Member State of Identification (MSID), all intra-EU **distance sales of goods** and **B2C services** taxed in other Member States — instead of registering for VAT in each. VAT is reported **per Member State of consumption and per rate**. Filed **by the end of the month following the quarter**. The exact submission format (XML/portal upload) is set by each MSID — confirm your MSID's schema and the current EU VAT rates before generating.
 
@@ -778,7 +778,7 @@ Convert intra-EU B2C distance sales of goods and services into the VAT One Stop 
 
 ---
 
-## Structure (OSS return)
+## Document structure
 
 ```
 OSSReturn

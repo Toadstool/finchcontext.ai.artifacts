@@ -59,7 +59,7 @@ Podání (e-Podání envelope)
 Employer with total monthly assessment base 500,000 Kč:
 
 ```
-PVPOJ period 2025-05, IČO=12345678, var. symbol=1234567890
+PVPOJ period 2025-05, IČO=12345679, var. symbol=1234567890
   Employees: 10
   Total assessment base: 500000 Kč
   Premium (employer ~24.8%):      124000 Kč
@@ -84,4 +84,4 @@ Emitted as a PVPOJ XML inside the e-Podání envelope and submitted to ČSSZ via
 
 ---
 
-*Last updated: 2026-05-31 — ČSSZ rates, the maximum assessment base, and the PVPOJ schema change; confirm the current PVPOJ schema version, the year's rates and base cap, and the deadline against current ČSSZ (cssz.cz) guidance before use.*
+*Last updated: 2026-09-27 — ČSSZ rates, the maximum assessment base, and the PVPOJ schema change; confirm the current PVPOJ schema version, the year's rates and base cap, and the deadline against current ČSSZ (cssz.cz) guidance before use.*
