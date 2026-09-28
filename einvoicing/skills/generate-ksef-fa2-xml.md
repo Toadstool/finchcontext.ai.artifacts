@@ -163,7 +163,7 @@ Faktura
     └── Platnosc      (payment)
 ```
 
-Header is fixed: `KodFormularza=FA` (`kodSystemowy="FA (2)"`, `wersjaSchemy="1-0E"`), `WariantFormularza=2`, `DataWytworzeniaFa` = generation timestamp, `SystemInfo` = issuing system name. Parties carry digits-only `NIP`, `Nazwa`, and `Adres` (`KodKraju`, `AdresL1`, `AdresL2`). The mandatory `Adnotacje` markers are `P_16`, `P_17`, `P_18`, `P_18A`, `P_19`, `P_22`, `P_23`, `P_PMarzy`.
+Header is fixed: `KodFormularza=FA` (`kodSystemowy="FA (2)"`, `wersjaSchemy="1-0E"`), `WariantFormularza=2`, `DataWytworzeniaFa` = generation timestamp, `SystemInfo` = issuing system name. Parties carry digits-only `NIP`, `Nazwa`, and `Adres` (`KodKraju`, `AdresL1`, `AdresL2`). The mandatory `Adnotacje` markers are `P_16`, `P_17`, `P_18`, `P_18A`, `P_19N` (nested in `Zwolnienie`), `P_22N` (nested in `NoweSrodkiTransportu`), `P_23`, `P_PMarzyN` (nested in `PMarzy`).
 
 ---
 

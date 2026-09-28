@@ -136,7 +136,7 @@ efficiently.
       "assumptions": "30% reduction on a 1000 EUR contribution within the lower tier",
       "eligibility": "eligible: no pension-saving contribution this year",
       "action": "Open a pension-saving fund or insurance and pay in before 31 December",
-      "deadline": "2026-12-31",
+      "deadline": "2025-12-31",
       "confidence": "high"
     },
     {
@@ -188,4 +188,4 @@ Mandatory: `taxpayer` (incl. `region`), at least one `recommendations[]`, `summa
 - [ ] Every figure flagged for current-year confirmation; missing inputs raised as questions
 - [ ] Output is valid JSON and the disclaimer is present
 
-*Last updated: 2026-09-27 — verify against the current federal brackets and regional (Flanders/Wallonia/Brussels) measures before use.*
+*Last updated: 2026-06-19 — verify against the current federal brackets and regional (Flanders/Wallonia/Brussels) measures before use.*

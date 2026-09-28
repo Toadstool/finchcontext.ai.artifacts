@@ -97,7 +97,7 @@ RCT  1 RCW | wages prev 0000006100000 corr 0000006350000
 RCF  1 RCW record in file
 ```
 
-*Normalisation notes:* money fields are **11-digit zero-filled cents with no decimal point** (61,000.00 → `0000006100000` at the current field width); only the two corrected boxes carry pairs; RCT totals **recomputed** from the RCW pairs; SSN unhyphenated.
+*Normalisation notes:* money fields are **13-digit zero-filled cents with no decimal point** (61,000.00 → `0000006100000` at the current field width); only the two corrected boxes carry pairs; RCT totals **recomputed** from the RCW pairs; SSN unhyphenated.
 
 ---
 
@@ -147,4 +147,4 @@ RCF  Final Record                (once, last)
 - [ ] Follow-on filings flagged: 941-X per affected quarter, state W-2c, employee copies
 - [ ] Uploaded via SSA BSO and the acknowledgment checked
 
-*Last updated: 2026-07-04 — verify record layouts, field widths and BSO submission rules against the current SSA Publication 42-014 (EFW2C) for the tax year being corrected.*
+*Last updated: 2026-09-27 — verify record layouts, field widths and BSO submission rules against the current SSA Publication 42-014 (EFW2C) for the tax year being corrected.*
