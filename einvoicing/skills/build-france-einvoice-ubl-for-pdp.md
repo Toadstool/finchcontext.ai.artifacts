@@ -39,8 +39,8 @@ Invoice (UBL 2.1) / CrossIndustryInvoice (CII)
 ```
 Invoice (UBL 2.1) CustomizationID = EN16931 + extension FR
 ID FAC-2026-0042, IssueDate 2026-10-03, currency EUR
-Supplier SIRET 12345678900012, TVA FR40123456789
-Customer SIRET 98765432100021 (routage annuaire), TVA FR55987654321
+Supplier SIRET 12345678900012, TVA FR32123456789
+Customer SIRET 98765432100021 (routage annuaire), TVA FR05987654321
 Line 1: prestation, qté 1, prix HT 1,000.00, TVA 20%
 TaxSubtotal 20%: base 1,000.00, TVA 200.00
 LegalMonetaryTotal: HT 1,000.00, TVA 200.00, TTC 1,200.00
@@ -56,4 +56,4 @@ Validated against EN 16931 + French CTC rules and transmitted to the buyer throu
 - [ ] Required lifecycle statuses supported and reported via the PDP
 - [ ] Routed through a certified PDP per the reform calendar (2026–2027)
 ---
-*Last updated: 2026-06-04 — confirm the current socle formats, EN 16931 + French CTC external specifications, annuaire/routage rules, lifecycle statuses, and the reform deployment calendar against current DGFiP (impots.gouv.fr) and PDP guidance before use.*
+*Last updated: 2026-09-27 — confirm the current socle formats, EN 16931 + French CTC external specifications, annuaire/routage rules, lifecycle statuses, and the reform deployment calendar against current DGFiP (impots.gouv.fr) and PDP guidance before use.*

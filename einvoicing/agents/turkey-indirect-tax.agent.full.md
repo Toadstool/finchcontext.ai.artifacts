@@ -131,7 +131,7 @@ The same UBL-TR `Invoice` schema as e-Fatura is used; the differentiators are `P
   </cac:AccountingSupplierParty>
   <cac:AccountingCustomerParty>
     <cac:Party>
-      <cac:PartyIdentification><cbc:ID schemeID="TCKN">12345678901</cbc:ID></cac:PartyIdentification>
+      <cac:PartyIdentification><cbc:ID schemeID="TCKN">12345678950</cbc:ID></cac:PartyIdentification>
       <cac:PartyName><cbc:Name>Ayşe Yılmaz</cbc:Name></cac:PartyName>
       <cac:PostalAddress><cbc:CitySubdivisionName>Bornova</cbc:CitySubdivisionName><cbc:CityName>İzmir</cbc:CityName><cac:Country><cbc:Name>Türkiye</cbc:Name></cac:Country></cac:PostalAddress>
     </cac:Party>
@@ -187,7 +187,7 @@ Sign with Mali Mühür / e-imza, deliver to the buyer (ELEKTRONIK or KAGIT), and
 
 ---
 
-*Last updated: 2026-06-04 — confirm the active schema version, field codes, and GİB requirements against the current Gelir İdaresi Başkanlığı (Revenue Administration) specifications before use.*
+*Last updated: 2026-09-27 — confirm the active schema version, field codes, and GİB requirements against the current Gelir İdaresi Başkanlığı (Revenue Administration) specifications before use.*
 
 > **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
 

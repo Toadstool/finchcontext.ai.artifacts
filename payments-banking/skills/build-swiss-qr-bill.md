@@ -36,8 +36,8 @@
 |---|---|
 | — fixed — | `SPC` / `0200` / `1` (header) |
 | QR-IBAN or IBAN | line 4 (account) |
-| Creditor name/address | lines 5–10 (type `S`, structured) |
-| Ultimate creditor | lines 11–17 (empty — reserved) |
+| Creditor name/address | lines 5–11 (type `S`, structured) |
+| Ultimate creditor | lines 12–18 (empty — reserved) |
 | Amount / currency | `Amount`, `Ccy` (CHF/EUR) |
 | Debtor name/address | debtor block (type `S`) |
 | Reference type + reference | `QRR`/`SCOR`/`NON` + reference line |
@@ -66,7 +66,7 @@ Amount CHF 3,949.75. Reference basis: customer 10502, invoice 20260455.
   "debtor": { "name": "Beispiel Gastro GmbH", "street": "Seestrasse", "number": "12", "zip": "8802", "town": "Kilchberg", "country": "CH" },
   "amount": 3949.75,
   "currency": "CHF",
-  "reference": { "type": "QRR", "basis": "10502-20260455", "padded26": "00000000000010502202604550", "checkDigit": 0, "value": "000000000000105022026045500" },
+  "reference": { "type": "QRR", "basis": "10502-20260455", "padded26": "00000000000001050220260455", "checkDigit": 0, "value": "000000000000010502202604550" },
   "additionalInfo": "Rechnung 2026-0455"
 }
 ```
@@ -102,12 +102,12 @@ Seestrasse
 Kilchberg
 CH
 QRR
-000000000000105022026045500
+000000000000010502202604550
 Rechnung 2026-0455
 EPD
 ```
 
-*Normalisation notes:* IBAN despaced; IID `31999` ∈ 30000–31999 → QR-IBAN → reference type **QRR mandatory**; the 26-digit base `00000000000010502202604550` gets recursive **mod-10 check digit 0** (verify by recomputation — the payment fails on a wrong digit); amount uses a dot decimal, no thousands separator; the seven empty lines are the reserved ultimate-creditor block.
+*Normalisation notes:* IBAN despaced; IID `31999` ∈ 30000–31999 → QR-IBAN → reference type **QRR mandatory**; the 26-digit base `00000000000001050220260455` gets recursive **mod-10 check digit 0** (verify by recomputation — the payment fails on a wrong digit); amount uses a dot decimal, no thousands separator; the seven empty lines are the reserved ultimate-creditor block.
 
 ---
 
@@ -163,4 +163,4 @@ Billing info  optional //S1/… (Swico syntax)
 - [ ] Amount format valid; currency CHF or EUR
 - [ ] Rendered payment part follows the layout spec (Swiss cross, fonts, A6) before printing
 
-*Last updated: 2026-07-04 — verify the current SIX Implementation Guidelines QR-bill version (data record version, Swico billing-info syntax) at six-group.com before generating at scale.*
+*Last updated: 2026-09-27 — verify the current SIX Implementation Guidelines QR-bill version (data record version, Swico billing-info syntax) at six-group.com before generating at scale.*
