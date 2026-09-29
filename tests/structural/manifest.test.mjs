@@ -1,7 +1,7 @@
 // Layer 1 — manifest integrity. Cheap, deterministic checks that protect the
 // build and the published site from the most common breakages.
 import { describe, it, expect } from "vitest";
-import { existsSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import {
   ROOT,
@@ -9,6 +9,7 @@ import {
   readManifest,
   allSkills,
   allMarkdownOnDisk,
+  regionNames,
   KNOWN_ORPHANS,
 } from "../lib/skills.mjs";
 
@@ -137,4 +138,49 @@ describe("manifest hygiene", () => {
     const dups = [...byRegion].filter(([, n]) => n > 1).map(([k]) => k.replace(" ", " :: "));
     expect(dups).toEqual([]);
   });
+});
+
+// index.md is the browsable catalogue at the repo root. Nothing generates it, so
+// check it still matches the manifests: one table per category with a current
+// "· N skills" count, and one row per skill with its region display name and
+// manifest description (a literal "|" escaped as "\|").
+describe("index.md catalogue", () => {
+  const text = readFileSync(join(ROOT, "index.md"), "utf8");
+  const names = regionNames("build.mjs");
+  const tables = new Map(); // category -> { count, rows: [{ region, file, description }] }
+  for (const section of text.split(/^### /m).slice(1)) {
+    const head = section.match(/^Folder: `([^`/]+)\/` · (\d+) skills$/m);
+    if (!head) continue;
+    const rows = [...section.matchAll(/^\| ([^|]+) \| \[[^\]]+\]\(([^)]+)\) \| (.*) \|$/gm)].map(
+      (m) => ({ region: m[1], file: m[2], description: m[3].replaceAll("\\|", "|") })
+    );
+    tables.set(head[1], { count: Number(head[2]), rows });
+  }
+
+  it("has one table per category", () => {
+    expect([...tables.keys()].sort()).toEqual(categoryDirs());
+  });
+
+  for (const category of categoryDirs()) {
+    it(`${category}: lists every skill once with its region and description, under a current count`, () => {
+      const skills = readManifest(category).skills;
+      const table = tables.get(category) || { count: null, rows: [] };
+      const byFile = new Map(skills.map((s) => [s.file, s]));
+      const seen = new Set();
+      const problems = [];
+      for (const row of table.rows) {
+        const skill = byFile.get(row.file);
+        if (seen.has(row.file)) problems.push(`${row.file}: listed twice`);
+        seen.add(row.file);
+        if (!skill) problems.push(`${row.file}: not in ${category}/skills.json`);
+        else {
+          if (row.region !== names[skill.region]) problems.push(`${row.file}: region "${row.region}"`);
+          if (row.description !== skill.description) problems.push(`${row.file}: description differs from the manifest`);
+        }
+      }
+      for (const file of byFile.keys()) if (!seen.has(file)) problems.push(`${file}: missing`);
+      if (table.count !== skills.length) problems.push(`count says ${table.count}, manifest has ${skills.length}`);
+      expect(problems).toEqual([]);
+    });
+  }
 });

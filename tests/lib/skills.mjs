@@ -59,6 +59,16 @@ export function readSkillBody(skill) {
   return readFileSync(skill.absPath, "utf8");
 }
 
+// REGION_NAMES object literal from a builder script (build.mjs or
+// build-agents.mjs), as { key: displayName }.
+export function regionNames(file) {
+  const src = readFileSync(join(ROOT, file), "utf8");
+  const body = src.match(/const REGION_NAMES = \{([\s\S]*?)\n\};/)[1];
+  return Object.fromEntries(
+    [...body.matchAll(/"?([\w-]+)"?:\s*"([^"]+)"/g)].map((m) => [m[1], m[2]])
+  );
+}
+
 // Flat list of every pre-built agent across every category (from each
 // category's agents.json), with its rendered HTML path. Categories without an
 // agents.json contribute none.
