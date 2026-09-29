@@ -432,7 +432,7 @@ Convert an ISO 20022 camt.054 into structured notification data — each debit/c
 **Does:** Takes a bank's **camt.054** notification and produces a structured dataset — each notified debit/credit entry with amount, side, value/booking dates, references and remittance information — so the customer can post and reconcile transaction-level advices (often the detail behind a camt.053 batch booking).
 **Standard:** ISO 20022 `camt.054.001` Bank-to-Customer Debit/Credit Notification
 
-> The AI parses the notification; it does **not** connect to the bank. Use it to break a collective booking (e.g. a batch of direct debits or card settlements) into its individual transactions for reconciliation. It complements the camt.053 end-of-day statement (see `banking/parse-camt053-statement.md`).
+> The AI parses the notification; it does **not** connect to the bank. Use it to break a collective booking (e.g. a batch of direct debits or card settlements) into its individual transactions for reconciliation. It complements the camt.053 end-of-day statement (see `payments-banking/skills/parse-camt053-statement.md`).
 
 ---
 

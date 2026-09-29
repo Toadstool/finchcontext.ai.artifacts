@@ -182,7 +182,7 @@ Convert a Schedule K-1 (1065/1120-S) into structured JSON — every box and code
 | Box 1 ordinary business income | `boxes.ordinaryBusinessIncome` |
 | Box 2 net rental real estate | `boxes.netRentalRealEstate` |
 | Interest / dividends / royalties / cap gains | `boxes.{interest,ordinaryDividends,qualifiedDividends,royalties,netShortTermGain,netLongTermGain}` |
-| Box 13 / 12 deductions (coded) | `boxes.deductions[{code,amount}]` |
+| Box 13 / 12 deductions (coded) | `boxes.deductions[{code,amount,statement}]` |
 | Box 19 / 16 distributions | `boxes.distributions[{code,amount}]` |
 | Box 20 / 17 other info (coded) | `boxes.otherInfo[{code,amount,statement}]` |
 | 199A statement | `statements.qbi[]` per activity |
@@ -246,7 +246,7 @@ distributions (30,000); ending 352,250. Tax basis method: yes.
 }
 ```
 
-*Normalisation notes:* parenthesized `(30,000)` → **−30,000**; the box 20 code Z `STMT` pointer resolves to the QBI statement node; the capital roll-forward **recomputes**: 310,500 + 0 + 71,750 − 30,000 = **352,250 = reported** ✓, and the current-year net itself re-derives from the income boxes (48,200 + 1,150 + 22,400 = 71,750).
+*Normalisation notes:* EIN/SSN hyphens stripped (`83-1234567` → `831234567`, `987-65-4321` → `987654321`); parenthesized `(30,000)` → **−30,000**; the box 20 code Z `STMT` pointer resolves to the QBI statement node; the capital roll-forward **recomputes**: 310,500 + 0 + 71,750 − 30,000 = **352,250 = reported** ✓, and the current-year net itself re-derives from the income boxes (48,200 + 1,150 + 22,400 = 71,750).
 
 ---
 
@@ -312,7 +312,7 @@ K-1 dataset
 - [ ] K-3 presence noted when foreign items exist
 - [ ] Reminder: usage on the recipient's return (basis, at-risk, passive) is preparer judgment
 
-*Last updated: 2026-07-04 — box numbers and code lists shift by tax year; verify against the current Schedule K-1 instructions (1065 and 1120-S) before mapping.*
+*Last updated: 2026-09-27 — box numbers and code lists shift by tax year; verify against the current Schedule K-1 instructions (1065 and 1120-S) before mapping.*
 
 > **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
 
@@ -337,7 +337,7 @@ Convert C-corporation financials into a Form 1120 (U.S. Corporation Income Tax R
 **Does:** Takes a C corporation's books (income, deductions, balance sheet, and reconciliations) and maps them onto the IRS Business Modernized e-File (MeF) XML schema for **Form 1120, *U.S. Corporation Income Tax Return***, plus its common schedules (C, J, K, L, M-1/M-2 or M-3).
 **System:** IRS Business MeF (Pub. 4163 / Pub. 4164)
 
-> The 1120 MeF schema set is **tax-year-specific** and large (the base form plus dozens of attachable forms/schedules as their own XSDs). Element names below follow Form 1120 line/schedule structure, not verbatim XSD element names — map onto the **current** TY schema. Large corporations (generally **≥ $10M assets / 250+ returns**) are **required** to e-file; transmission is through an approved MeF provider or A2A with an EFIN/ETIN.
+> The 1120 MeF schema set is **tax-year-specific** and large (the base form plus dozens of attachable forms/schedules as their own XSDs). Element names below follow Form 1120 line/schedule structure, not verbatim XSD element names — map onto the **current** TY schema. Large corporations (generally **≥ $10M assets / 10+ returns**) are **required** to e-file; transmission is through an approved MeF provider or A2A with an EFIN/ETIN.
 
 ---
 
@@ -423,7 +423,7 @@ The figures are emitted as the IRS1120 element set inside the MeF ReturnData (Re
 
 ---
 
-*Last updated: 2026-05-31 — 1120 MeF schemas and thresholds change yearly; confirm element names, the M-1/M-3 asset threshold, the current tax rate/credits, e-file mandate thresholds, and deadlines against current IRS Business MeF / Pub. 4163 guidance before use.*
+*Last updated: 2026-09-27 — 1120 MeF schemas and thresholds change yearly; confirm element names, the M-1/M-3 asset threshold, the current tax rate/credits, e-file mandate thresholds, and deadlines against current IRS Business MeF / Pub. 4163 guidance before use.*
 
 > **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
 
@@ -456,7 +456,7 @@ Convert an S-corporation's books into Form 1120-S MeF XML — ordinary business 
 
 - An S-corporation filing its annual federal income tax return and issuing K-1s to shareholders.
 - Use it to compute ordinary business income, separately stated items, and per-shareholder allocations by ownership percentage.
-- Not for a C-corporation (Form 1120, see `business-tax/build-1120-mef-xml.md`) or a partnership (Form 1065, see `business-tax/build-1065-mef-xml.md`).
+- Not for a C-corporation (Form 1120, see `income-corporate-tax/skills/build-1120-mef-xml.md`) or a partnership (Form 1065, see `income-corporate-tax/skills/build-1065-mef-xml.md`).
 
 ---
 

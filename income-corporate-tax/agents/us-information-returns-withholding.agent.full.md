@@ -301,7 +301,7 @@ Will file: 1099-NEC, 1099-MISC.
       "title": "Owner",
       "ssn": "REQUIRED - collect securely",
       "dateOfBirth": "REQUIRED - collect securely",
-      "usCitizen": true,
+      "usCitizen": "MISSING - not provided in source, ask the firm",
       "phone": "512-555-0100",
       "email": "maria@acmefile.example",
       "idMeVerified": false,
@@ -312,9 +312,9 @@ Will file: 1099-NEC, 1099-MISC.
       "title": "Operations Director",
       "ssn": "REQUIRED - collect securely",
       "dateOfBirth": "REQUIRED - collect securely",
-      "usCitizen": true,
-      "phone": "512-555-0142",
-      "email": "sam@acmefile.example",
+      "usCitizen": "MISSING - not provided in source, ask the firm",
+      "phone": "MISSING - not provided in source, ask the firm",
+      "email": "MISSING - not provided in source, ask the firm",
       "idMeVerified": false,
       "willESign": true
     }
@@ -343,7 +343,7 @@ Will file: 1099-NEC, 1099-MISC.
 }
 ```
 
-Note: SSN and date of birth for each RO are required by the application for identity verification but are sensitive — the worksheet flags them for secure collection rather than guessing. Because Acme transmits returns for its own clients it needs both **Issuer** and **Transmitter** roles; a firm filing only its own corporate returns would list only **Issuer**.
+Note: SSN and date of birth for each RO are required by the application for identity verification but are sensitive — the worksheet flags them for secure collection rather than guessing. Sam Chen's phone and email were never given in the source (only Maria Lopez's and Priya Patel's contact details were), so the worksheet flags them as missing rather than inventing a number — the same "ask, don't guess" rule applied to the SSN/DOB fields. The source doesn't state either RO's U.S. citizenship status either, so `usCitizen` is flagged as missing for both. Because Acme transmits returns for its own clients it needs both **Issuer** and **Transmitter** roles; a firm filing only its own corporate returns would list only **Issuer**.
 
 ---
 
@@ -407,7 +407,7 @@ Mandatory: `firm`, `roles`, `transmissionMethod`, `responsibleOfficials`, `conta
 
 ---
 
-*Last updated: 2026-06-12 — a new IRIS TCC is required before filing and a FIRE TCC does not transfer. The IR Application for TCC is an online ID.me-authenticated form; confirm the current required sections, role minimums, identity-verification flow, and signature requirements against IRS IRIS guidance before submitting.*
+*Last updated: 2026-09-27 — a new IRIS TCC is required before filing and a FIRE TCC does not transfer. The IR Application for TCC is an online ID.me-authenticated form; confirm the current required sections, role minimums, identity-verification flow, and signature requirements against IRS IRIS guidance before submitting.*
 
 > **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
 
@@ -1022,7 +1022,7 @@ LEGEND (B record, representative):
   name/address blocks follow
 
 A  2026 ...  Payer EIN 123456789  Payer "ACME LLC"  Type of Return "NE"  Amount Codes "14"
-B  2026   2 987654321 ... Payment1=000001500000 Payment4=000000000000 ... "BETA CONSULTING LLC" "7 MARKET ST" "DALLAS" "TX" "75201"
+B  2026   1 987654321 ... Payment1=000001500000 Payment4=000000000000 ... "BETA CONSULTING LLC" "7 MARKET ST" "DALLAS" "TX" "75201"
 B  2026   2 123456789 ... Payment1=000000420000 Payment4=000000000000 ... "JANE DOE" "42 ELM ST" "DENVER" "CO" "80202"
 C  ...  payer totals (dropped)
 F  ...  end of transmission (dropped)
@@ -1033,7 +1033,7 @@ F  ...  end of transmission (dropped)
 - Form selected from A-record Type of Return `NE` → **1099-NEC** CSV template.
 - Amount Codes `1` and `4` → `Box1` (nonemployee comp) and `Box4` (fed tax withheld).
 - `000001500000` ÷ 100 → `15000.00`; `000000420000` ÷ 100 → `4200.00`; `000000000000` → `0.00`.
-- TIN type `2` → `SSN` for the individual, the company TIN typed per its B record.
+- TIN type `1` → `EIN` for the company's B record; TIN type `2` → `SSN` for the individual's B record.
 
 ### Output — IRIS 1099-NEC Taxpayer Portal CSV
 
@@ -1043,7 +1043,7 @@ IssuerTIN,IssuerName,IssuerCity,IssuerState,IssuerZip,RecipientTINType,Recipient
 12-3456789,Acme LLC,Austin,TX,78701,SSN,123-45-6789,Jane Doe,42 Elm St,Denver,CO,80202,A1002,4200.00,0.00,
 ```
 
-Transformations shown: implied-decimal `000001500000` → `15000.00`; 1220 TIN type `2` → `SSN`; A-record `NE` → the 1099-NEC template; Amount Codes `1`/`4` → `Box1`/`Box4`; T/C/F records dropped. If the original file mixed forms (e.g. an A record with Type of Return `6` for 1099-MISC after the NEC block), emit a **separate** 1099-MISC CSV — never combine form types in one IRIS CSV.
+Transformations shown: implied-decimal `000001500000` → `15000.00`; 1220 TIN type `1` → `EIN` (Beta Consulting LLC) and `2` → `SSN` (Jane Doe); A-record `NE` → the 1099-NEC template; Amount Codes `1`/`4` → `Box1`/`Box4`; T/C/F records dropped. If the original file mixed forms (e.g. an A record with Type of Return `6` for 1099-MISC after the NEC block), emit a **separate** 1099-MISC CSV — never combine form types in one IRIS CSV.
 
 ---
 
@@ -1113,7 +1113,7 @@ Confirm both tables against the current Publication 1220 — codes are tax-year 
 
 ---
 
-*Last updated: 2026-06-12 — FIRE retires after TY2026 and IRIS rejects Publication 1220 files. Confirm exact 1220 record byte positions, Type-of-Return and Amount-Code tables against the current Publication 1220, and map onto the official IRIS CSV template headers for each form and tax year before use.*
+*Last updated: 2026-09-27 — FIRE retires after TY2026 and IRIS rejects Publication 1220 files. Confirm exact 1220 record byte positions, Type-of-Return and Amount-Code tables against the current Publication 1220, and map onto the official IRIS CSV template headers for each form and tax year before use.*
 
 > **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
 
@@ -1190,7 +1190,7 @@ Convert US-source payments to foreign persons into a Form 1042-S IRIS CSV — in
 ```
 Withholding agent: Acme Media LLC, EIN 12-3456789 (Chap3 status 01, Chap4 status 01)
 Recipient: Jstor UK Ltd, United Kingdom (GB), foreign TIN GB123456789
-           (Chap3 status 16 - corporation, Chap4 status 05)
+           (Chap3 status 15 - corporation, Chap4 status 05)
 Income: royalties (income code 12), gross 10000.00
 Chapter 3 NRA withholding; US-UK treaty caps copyright royalties at 0% →
   tax rate 00.00, exemption code 04 (exempt under tax treaty)
@@ -1208,7 +1208,7 @@ US tax withheld: 0.00
 
 ```csv
 WithholdingAgentTIN,WithholdingAgentName,WAChap3StatusCode,WAChap4StatusCode,IncomeCode,ChapterIndicator,TaxRate,ExemptionCode,RecipientName,RecipientCountryCode,RecipientForeignTIN,RecipientChap3StatusCode,RecipientChap4StatusCode,GrossIncome,FederalTaxWithheld,TotalWithholdingCredit,UniqueFormId
-12-3456789,Acme Media LLC,01,01,12,3,00.00,04,Jstor UK Ltd,GB,GB123456789,16,05,10000.00,0.00,0.00,0001
+12-3456789,Acme Media LLC,01,01,12,3,00.00,04,Jstor UK Ltd,GB,GB123456789,15,05,10000.00,0.00,0.00,0001
 ```
 
 Transformations shown: royalties → income code `12`; treaty 0% → `TaxRate` `00.00` plus `ExemptionCode` `04`; amounts as 2-decimal dollars. A taxable dividend instead (income code `06`, 15% treaty rate) would carry `TaxRate` `15.00`, no exemption code, and `FederalTaxWithheld` = gross × 0.15.
@@ -1268,7 +1268,7 @@ Transformations shown: royalties → income code `12`; treaty 0% → `TaxRate` `
 
 ---
 
-*Last updated: 2026-06-12 — 1042-S electronic filing moves to IRIS as FIRE retires after TY2026. Confirm the IRIS 1042-S CSV template headers and the current-year income/exemption/status code tables against the IRS Form 1042-S instructions before use.*
+*Last updated: 2026-09-27 — 1042-S electronic filing moves to IRIS as FIRE retires after TY2026. Confirm the IRIS 1042-S CSV template headers and the current-year income/exemption/status code tables against the IRS Form 1042-S instructions before use.*
 
 > **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
 
@@ -1510,7 +1510,7 @@ Withholding agent **GLOBAL CUSTODY BANK** (EIN `98-7654321`, chapter 3 status `0
 </Form1042STransmission>
 ```
 
-Normalisations shown: EIN `98-7654321` → `987654321` (hyphen stripped); income code dividend → `06`; treaty rate `15%` → `15.00`; federal tax recomputed `10,000 × 15% = 1500` (whole dollars); chapter indicator `3` (withheld under chapter 3); ch.4 status `15` carries a `00.00` ch.4 rate; recipient country and LOB set to claim the Germany treaty benefit. The `GrossIncome` (10000) and `FederalTaxWithheld` (1500) feed the agent's Form 1042 reconciliation.
+Normalisations shown: EIN `98-7654321` → `987654321` (hyphen stripped); recipient name folded to plain ASCII for the XML record (`HANS MÜLLER` → `HANS MULLER`); income code dividend → `06`; treaty rate `15%` → `15.00`; federal tax recomputed `10,000 × 15% = 1500` (whole dollars); chapter indicator `3` (withheld under chapter 3); ch.4 status `15` carries a `00.00` ch.4 rate; recipient country and LOB set to claim the Germany treaty benefit. The `GrossIncome` (10000) and `FederalTaxWithheld` (1500) feed the agent's Form 1042 reconciliation.
 
 ---
 

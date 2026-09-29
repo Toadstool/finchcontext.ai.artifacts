@@ -76,23 +76,23 @@ Layout note: decimals use comma `,`; rates (alíquotas) and bases follow the fie
 |0000|019|0|01052026|31052026|COMERCIO EXEMPLO LTDA|12345678000195|SP|3550308||1||0|
 |0001|0|
 |0110|1|1|1||
-|0150|F001|FORNECEDOR EXEMPLO LTDA|1058|22333444000155|SP|||||
-|0990|4|
+|0150|F001|FORNECEDOR EXEMPLO LTDA|1058|22333444000181|SP|||||
+|0990|5|
 |C001|0|
-|C100|0|0|F001|55|00|1|123|35250612345678000195550010000001231000001236|04052026||2000,00|...|
+|C100|1|0|F001|55|00|1|123|35260512345678000195550010000001231000001237|04052026||2000,00|...|
 |C170|1|SKU-001|...|2000,00|...|01|2000,00|1,65|33,00|01|2000,00|7,60|152,00|...|
-|C990|3|
+|C990|4|
 |M001|0|
 |M200|33,00|0,00|0,00|0,00|33,00|0,00|0,00|0,00|33,00|
 |M600|152,00|0,00|0,00|0,00|152,00|0,00|0,00|0,00|152,00|
-|M990|3|
+|M990|4|
 |9001|0|
 |9900|0000|1|
 |9900|M200|1|
 |9900|M600|1|
 |9900|9999|1|
 |9990|...|
-|9999|18|
+|9999|20|
 ```
 
 The completed file is loaded into the PVA EFD-Contribuições, validated, signed (ICP-Brasil) and transmitted via ReceitaNet.
@@ -111,4 +111,4 @@ The completed file is loaded into the PVA EFD-Contribuições, validated, signed
 
 ---
 
-*Last updated: 2026-06-04 — confirm the active layout version, field codes, and SEFAZ/Receita Federal requirements against the current specifications before use.*
+*Last updated: 2026-09-27 — confirm the active layout version, field codes, and SEFAZ/Receita Federal requirements against the current specifications before use.*

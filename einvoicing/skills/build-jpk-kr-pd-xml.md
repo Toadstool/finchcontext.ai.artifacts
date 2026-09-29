@@ -46,7 +46,7 @@ Znaczniki       tax markers (KSeF reference where applicable, tax-result tags / 
 
 ```
 Naglowek: financial year 2025-01-01..2025-12-31, currency PLN
-Podmiot: NIP 1234567890, REGON ...
+Podmiot: NIP 1234567883, REGON ...
 ZOiS:    402 "Usługi obce" opening 0.00 ; 702 "Sprzedaż" opening 0.00
 Dziennik: entry 000123, doc 2025-03-10 "FV KSeF 5500/2025"
 KontoZapis: Dr 402  10,000.00  /  Cr 202  10,000.00  (KSeF ref attached)
@@ -69,4 +69,4 @@ Emitted as JPK_KR_PD XML and transmitted to KAS; tagged adjustments reconcile to
 
 ---
 
-*Last updated: 2026-06-04 — confirm the current JPK_KR_PD schema version, the taxpayer's obligation wave/start year, required tax tags, and the deadline against current Ministerstwo Finansów / KAS (podatki.gov.pl) guidance before use.*
+*Last updated: 2026-09-27 — confirm the current JPK_KR_PD schema version, the taxpayer's obligation wave/start year, required tax tags, and the deadline against current Ministerstwo Finansów / KAS (podatki.gov.pl) guidance before use.*

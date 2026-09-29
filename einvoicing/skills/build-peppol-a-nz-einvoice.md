@@ -14,7 +14,7 @@
 ## When this applies
 
 - B2B / B2G invoicing where the recipient is registered on the Peppol network with an A-NZ endpoint.
-- Cross-Tasman (AU↔NZ) invoicing using the shared A-NZ profile (NZ uses NZBN scheme `0088`/`0088`-GLN or the NZBN scheme).
+- Cross-Tasman (AU↔NZ) invoicing using the shared A-NZ profile (NZ parties are identified by their NZBN, a GS1 GLN, under Peppol scheme `0088`).
 
 ---
 

@@ -58,7 +58,7 @@ EmpRefs: 123/AB456
 Employee: NINO=QQ123456C, Jane Doe, tax code 1257L (cumulative)
   Payment: pay date 2025-05-31, frequency M, month no. 2
     Taxable pay this period 3000.00 ; YTD 6000.00
-    Tax this period 391.40 ; YTD 782.80
+    Tax this period 390.40 ; YTD 780.60
     NI category A: earnings at LEL/PT/UEL bands → employee NIC + employer NIC (period + YTD)
     Student loan plan 2: deduction this period + YTD
 ```
@@ -80,4 +80,4 @@ Wrapped in the GovTalkMessage with IRmark and submitted to HMRC on or before pay
 
 ---
 
-*Last updated: 2026-05-31 — PAYE rates, NIC thresholds, and the RTI schema change every tax year (April); confirm the current FPS schema version, tax/NIC thresholds and rates, and submission rules against current HMRC RTI guidance before use.*
+*Last updated: 2026-09-27 — PAYE rates, NIC thresholds, and the RTI schema change every tax year (April); confirm the current FPS schema version, tax/NIC thresholds and rates, and submission rules against current HMRC RTI guidance before use.*

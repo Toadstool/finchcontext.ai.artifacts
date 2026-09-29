@@ -43,7 +43,10 @@
 | Invoice number | `SalesInvoices/Invoice/InvoiceNo` |
 | Invoice type | `Invoice/InvoiceType` |
 | ATCUD | `Invoice/ATCUD` |
+| Invoice status + date (fixed `N` for a normal, unaltered invoice) | `Invoice/DocumentStatus/InvoiceStatus`, `InvoiceStatusDate` |
 | Document hash | `Invoice/Hash` |
+| Signature-key version (from the certified software; `1` here) | `Invoice/HashControl` |
+| (computed) invoice period (month of `InvoiceDate`) | `Invoice/Period` |
 | Invoice / system date | `Invoice/InvoiceDate`, `SystemEntryDate` |
 | Customer ref | `Invoice/CustomerID` |
 | Self-billing flag | `Invoice/SpecialRegimes/SelfBillingIndicator` |
@@ -69,9 +72,12 @@ AuditFile  (xmlns urn:OECD:StandardAuditFile-Tax:PT_1.04_01)
     └── SalesInvoices
         ├── NumberOfEntries / TotalDebit / TotalCredit   (control totals)
         └── Invoice  (1..n)
-            ├── InvoiceNo / ATCUD / Hash / InvoiceType
+            ├── InvoiceNo / ATCUD
+            ├── DocumentStatus (InvoiceStatus, InvoiceStatusDate, SourceID, SourceBilling)
+            ├── Hash / HashControl / Period
+            ├── InvoiceDate / InvoiceType
             ├── SpecialRegimes (SelfBillingIndicator, CashVATSchemeIndicator, ThirdPartiesBillingIndicator)
-            ├── InvoiceDate / SystemEntryDate / CustomerID
+            ├── SourceID / SystemEntryDate / CustomerID
             ├── Line (LineNumber, ProductCode, Quantity, UnitPrice, CreditAmount, Tax(TaxType, TaxCode, TaxPercentage))
             └── DocumentTotals (TaxPayable, NetTotal, GrossTotal)
 ```
@@ -126,10 +132,10 @@ AuditFile  (xmlns urn:OECD:StandardAuditFile-Tax:PT_1.04_01)
 ### Input — month billing extract
 
 ```
-Empresa: Exemplo Comercio Lda, NIF 501234567
+Empresa: Exemplo Comercio Lda, NIF 501234560
 Periodo: 2026-05 (2026-05-01 .. 2026-05-31), EUR
 Fatura FT SerieA/00045, ATCUD AAJ4F3D9-45, data 2026-05-12
-  Cliente: NIF 502987654 "Cliente Beta Lda"
+  Cliente: NIF 502987650 "Cliente Beta Lda"
   Linha 1: artigo P001 "Servico", qtd 1, preco 1.000,00, IVA 23% = 230,00
   Hash (software certificado): a1B2c3...==
 ```
@@ -138,9 +144,9 @@ Fatura FT SerieA/00045, ATCUD AAJ4F3D9-45, data 2026-05-12
 
 ```json
 {
-  "company": { "name": "Exemplo Comercio Lda", "nif": "501234567" },
+  "company": { "name": "Exemplo Comercio Lda", "nif": "501234560" },
   "period": { "fiscalYear": "2026", "start": "2026-05-01", "end": "2026-05-31", "currency": "EUR" },
-  "customer": { "id": "C-502987654", "nif": "502987654", "name": "Cliente Beta Lda" },
+  "customer": { "id": "C-502987650", "nif": "502987650", "name": "Cliente Beta Lda" },
   "invoice": { "no": "FT SerieA/00045", "type": "FT", "atcud": "AAJ4F3D9-45", "date": "2026-05-12",
     "hash": "a1B2c3...==",
     "lines": [ { "n": 1, "product": "P001", "qty": 1, "unitPrice": 1000.00, "net": 1000.00, "taxCode": "NOR", "taxPct": 23, "tax": 230.00 } ],
@@ -155,22 +161,22 @@ Fatura FT SerieA/00045, ATCUD AAJ4F3D9-45, data 2026-05-12
 <AuditFile xmlns="urn:OECD:StandardAuditFile-Tax:PT_1.04_01">
   <Header>
     <AuditFileVersion>1.04_01</AuditFileVersion>
-    <CompanyID>501234567</CompanyID>
-    <TaxRegistrationNumber>501234567</TaxRegistrationNumber>
+    <CompanyID>501234560</CompanyID>
+    <TaxRegistrationNumber>501234560</TaxRegistrationNumber>
     <TaxAccountingBasis>F</TaxAccountingBasis>
     <CompanyName>Exemplo Comercio Lda</CompanyName>
     <FiscalYear>2026</FiscalYear>
     <StartDate>2026-05-01</StartDate>
     <EndDate>2026-05-31</EndDate>
     <CurrencyCode>EUR</CurrencyCode>
-    <DateCreated>2026-06-23</DateCreated>
+    <DateCreated>2026-06-02</DateCreated>
     <TaxEntity>Global</TaxEntity>
   </Header>
   <MasterFiles>
     <Customer>
-      <CustomerID>C-502987654</CustomerID>
+      <CustomerID>C-502987650</CustomerID>
       <AccountID>Desconhecido</AccountID>
-      <CustomerTaxID>502987654</CustomerTaxID>
+      <CustomerTaxID>502987650</CustomerTaxID>
       <CompanyName>Cliente Beta Lda</CompanyName>
       <BillingAddress><Country>PT</Country></BillingAddress>
       <SelfBillingIndicator>0</SelfBillingIndicator>
@@ -198,16 +204,25 @@ Fatura FT SerieA/00045, ATCUD AAJ4F3D9-45, data 2026-05-12
       <Invoice>
         <InvoiceNo>FT SerieA/00045</InvoiceNo>
         <ATCUD>AAJ4F3D9-45</ATCUD>
+        <DocumentStatus>
+          <InvoiceStatus>N</InvoiceStatus>
+          <InvoiceStatusDate>2026-05-12T10:14:00</InvoiceStatusDate>
+          <SourceID>admin</SourceID>
+          <SourceBilling>P</SourceBilling>
+        </DocumentStatus>
         <Hash>a1B2c3...==</Hash>
+        <HashControl>1</HashControl>
+        <Period>5</Period>
+        <InvoiceDate>2026-05-12</InvoiceDate>
         <InvoiceType>FT</InvoiceType>
         <SpecialRegimes>
           <SelfBillingIndicator>0</SelfBillingIndicator>
           <CashVATSchemeIndicator>0</CashVATSchemeIndicator>
           <ThirdPartiesBillingIndicator>0</ThirdPartiesBillingIndicator>
         </SpecialRegimes>
-        <InvoiceDate>2026-05-12</InvoiceDate>
+        <SourceID>admin</SourceID>
         <SystemEntryDate>2026-05-12T10:14:00</SystemEntryDate>
-        <CustomerID>C-502987654</CustomerID>
+        <CustomerID>C-502987650</CustomerID>
         <Line>
           <LineNumber>1</LineNumber>
           <ProductCode>P001</ProductCode>
@@ -234,7 +249,7 @@ Fatura FT SerieA/00045, ATCUD AAJ4F3D9-45, data 2026-05-12
 </AuditFile>
 ```
 
-Normalisations shown: NIF kept 9 digits (`501234567`); amounts `1.000,00` → `1000.00`; IVA mapped `23%` → `TaxCode NOR`; line tax `1000.00 × 23% = 230.00`; document `GrossTotal = 1000.00 + 230.00 = 1230.00`; control totals `NumberOfEntries 1`, `TotalCredit 1000.00`; `ATCUD` and `Hash` carried verbatim from the certified software. Validated against AT's XSD and submitted via the AT portal.
+Normalisations shown: NIF kept 9 digits (`501234560`); amounts `1.000,00` → `1000.00`; IVA mapped `23%` → `TaxCode NOR`; line tax `1000.00 × 23% = 230.00`; document `GrossTotal = 1000.00 + 230.00 = 1230.00`; control totals `NumberOfEntries 1`, `TotalCredit 1000.00`; `ATCUD` and `Hash` carried verbatim from the certified software. Validated against AT's XSD and submitted via the AT portal.
 
 ---
 
@@ -251,4 +266,4 @@ Normalisations shown: NIF kept 9 digits (`501234567`); amounts `1.000,00` → `1
 
 ---
 
-*Last updated: 2026-06-23 — verify the active SAF-T (PT) schema version (v1.04_01), ATCUD/series rules and the AT communication deadline before use.*
+*Last updated: 2026-09-27 — verify the active SAF-T (PT) schema version (v1.04_01), ATCUD/series rules and the AT communication deadline before use.*

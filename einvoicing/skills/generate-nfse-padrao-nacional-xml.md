@@ -69,7 +69,7 @@ NFS-e versao="1.00"          ← authorized result from the ADN
 ```xml
 <?xml version="1.0" encoding="UTF-8"?>
 <DPS xmlns="http://www.sped.fazenda.gov.br/nfse" versao="1.00">
-  <infDPS Id="DPS3550308212345678000195000000000000123">
+  <infDPS Id="DPS355030821234567800019500001000000000000123">
     <tpAmb>1</tpAmb>
     <dhEmi>2026-06-04T11:00:00-03:00</dhEmi>
     <verAplic>NFSe-PadraoNacional-1.00</verAplic>
@@ -82,7 +82,7 @@ NFS-e versao="1.00"          ← authorized result from the ADN
       <regTrib><opSimpNac>1</opSimpNac><regEspTrib>0</regEspTrib></regTrib>
     </prest>
     <toma>
-      <CNPJ>98765432000110</CNPJ><xNome>Cliente Servicos SA</xNome>
+      <CNPJ>98765432000198</CNPJ><xNome>Cliente Servicos SA</xNome>
       <end><endNac><cMun>3509502</cMun><CEP>13010000</CEP></endNac><xLgr>Rua Comercio</xLgr><nro>50</nro></end>
     </toma>
     <serv>
@@ -124,4 +124,4 @@ The ADN returns an authorized `NFSe` with `infNFSe Id="NFS<50 digits>"`, the com
 
 ---
 
-*Last updated: 2026-06-04 — confirm the active layout version, field codes, and SEFAZ/Receita Federal requirements against the current specifications before use.*
+*Last updated: 2026-09-27 — confirm the active layout version, field codes, and SEFAZ/Receita Federal requirements against the current specifications before use.*

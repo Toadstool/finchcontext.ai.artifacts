@@ -76,15 +76,15 @@ Layout note: numeric fields use comma `,` as decimal separator; dates are `ddmma
 ```
 |0000|019|0|01052026|31052026|COMERCIO EXEMPLO LTDA|12345678000195|SP|111111111111|3550308|||A|1|
 |0001|0|
-|0150|F001|FORNECEDOR EXEMPLO LTDA|1058|22333444000155||SP|352440|RUA A|100||CENTRO|
+|0150|F001|FORNECEDOR EXEMPLO LTDA|1058|22333444000181||SP|352440|RUA A|100||CENTRO|
 |0190|UN|UNIDADE|
 |0200|SKU-001|CADEIRA DE ESCRITORIO|||UN|00|94013000||0|18,00|||
-|0990|5|
+|0990|6|
 |C001|0|
-|C100|1|0|F001|55|00|1|000000123|35250612345678000195550010000001231000001236|04052026|04052026|2000,00|0|||2000,00|9|0,00|2000,00|360,00|0,00|0,00|0,00|0,00|0,00|0,00|0,00|0,00|
+|C100|1|0|F001|55|00|1|000000123|35260512345678000195550010000001231000001237|04052026|04052026|2000,00|0|||2000,00|9|0,00|2000,00|360,00|0,00|0,00|0,00|0,00|0,00|0,00|0,00|0,00|
 |C170|1|SKU-001|CADEIRA DE ESCRITORIO|10,0000|UN|2000,00|0,00|0|000|5102|||2000,00|18,00|360,00|...|
 |C190|000|5102|18,00|2000,00|2000,00|360,00|0,00|0,00|0,00|0,00|
-|C990|4|
+|C990|5|
 |E001|0|
 |E100|01052026|31052026|
 |E110|360,00|0,00|0,00|150,00|0,00|0,00|0,00|0,00|210,00|0,00|0,00|0,00|
@@ -94,7 +94,7 @@ Layout note: numeric fields use comma `,` as decimal separator; dates are `ddmma
 |9900|C190|1|
 |9900|9999|1|
 |9990|...|
-|9999|23|
+|9999|21|
 ```
 
 The completed file is loaded into the PVA EFD ICMS/IPI, validated, signed (ICP-Brasil) and transmitted via ReceitaNet.
@@ -113,4 +113,4 @@ The completed file is loaded into the PVA EFD ICMS/IPI, validated, signed (ICP-B
 
 ---
 
-*Last updated: 2026-06-04 — confirm the active layout version, field codes, and SEFAZ/Receita Federal requirements against the current specifications before use.*
+*Last updated: 2026-09-27 — confirm the active layout version, field codes, and SEFAZ/Receita Federal requirements against the current specifications before use.*

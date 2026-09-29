@@ -29,7 +29,7 @@
 | Buyer identity, address | `CessionarioCommittente` (`IdFiscaleIVA`/`CodiceFiscale`, `Anagrafica`, `Sede`) |
 | Document type, date, number, currency | `DatiGeneraliDocumento` (`TipoDocumento`, `Data`, `Numero`, `Divisa`) |
 | Line items: description, qty, unit price, VAT rate, Natura | `DettaglioLinee` |
-| VAT summary per rate | `DatiRiepilogo` (`AliquotaIVA`, `Imponibile`, `Imposta`, `Natura`, `EsigibilitaIVA`) |
+| VAT summary per rate | `DatiRiepilogo` (`AliquotaIVA`, `ImponibileImporto`, `Imposta`, `Natura`, `EsigibilitaIVA`) |
 | Payment terms / IBAN | `DatiPagamento` |
 
 ---
@@ -47,7 +47,7 @@ p:FatturaElettronica  versione="FPR12"
     │   └── DatiGeneraliDocumento (TipoDocumento, Divisa, Data, Numero, ImportoTotaleDocumento)
     ├── DatiBeniServizi
     │   ├── DettaglioLinee ...   (NumeroLinea, Descrizione, Quantita, PrezzoUnitario, PrezzoTotale, AliquotaIVA, Natura)
-    │   └── DatiRiepilogo ...    (AliquotaIVA, Imponibile, Imposta, Natura, EsigibilitaIVA)
+    │   └── DatiRiepilogo ...    (AliquotaIVA, ImponibileImporto, Imposta, Natura, EsigibilitaIVA)
     └── DatiPagamento            (CondizioniPagamento, DettaglioPagamento)
 ```
 
@@ -58,8 +58,8 @@ Standard ordinary VAT rate (aliquota IVA) is **22%**; reduced rates 10%, 5%, 4%.
 ## Calculation rules
 
 - Line `PrezzoTotale` = `Quantita` × `PrezzoUnitario` (net of VAT, 2+ decimals as per tracciato).
-- Group lines by `AliquotaIVA` (and `Natura`) → one `DatiRiepilogo` block each: `Imponibile` = sum of `PrezzoTotale`, `Imposta` = `Imponibile` × `AliquotaIVA` / 100.
-- `ImportoTotaleDocumento` = Σ `Imponibile` + Σ `Imposta` (less any `ScontoMaggiorazione`/ritenuta where applicable).
+- Group lines by `AliquotaIVA` (and `Natura`) → one `DatiRiepilogo` block each: `ImponibileImporto` = sum of `PrezzoTotale`, `Imposta` = `ImponibileImporto` × `AliquotaIVA` / 100.
+- `ImportoTotaleDocumento` = Σ `ImponibileImporto` + Σ `Imposta` (less any `ScontoMaggiorazione`/ritenuta where applicable).
 - Decimal separator is `.`; amounts to 2 decimals (prices may use more). No thousands separators.
 
 ---
@@ -114,7 +114,7 @@ Standard ordinary VAT rate (aliquota IVA) is **22%**; reduced rates 10%, 5%, 4%.
       </DettaglioLinee>
       <DatiRiepilogo>
         <AliquotaIVA>22.00</AliquotaIVA>
-        <Imponibile>1000.00</Imponibile>
+        <ImponibileImporto>1000.00</ImponibileImporto>
         <Imposta>220.00</Imposta>
         <EsigibilitaIVA>I</EsigibilitaIVA>
       </DatiRiepilogo>
@@ -144,10 +144,10 @@ File name `IT01234567890_00001.xml`; transmitted to SdI (via PEC, web upload, SD
 - [ ] `TipoDocumento` correct (TD01 ordinary); `Data`/`Numero` unique per progressivo
 - [ ] Each line: `PrezzoTotale` = `Quantita` × `PrezzoUnitario`; `AliquotaIVA` present
 - [ ] `AliquotaIVA` = 0.00 lines carry a mandatory **Natura** (N1–N7)
-- [ ] One `DatiRiepilogo` per rate/Natura; `Imposta` = `Imponibile` × rate; `EsigibilitaIVA` set
+- [ ] One `DatiRiepilogo` per rate/Natura; `Imposta` = `ImponibileImporto` × rate; `EsigibilitaIVA` set
 - [ ] `ImportoTotaleDocumento` reconciles with imponibili + imposte
 - [ ] File name `IT<PIVA>_<progressivo>.xml`; passes SdI controlli before transmission
 
 ---
 
-*Last updated: 2026-06-04 — confirm the active tracciato/schema version, codici, and Agenzia delle Entrate / SdI requirements against the current specifications before use.*
+*Last updated: 2026-09-27 — confirm the active tracciato/schema version, codici, and Agenzia delle Entrate / SdI requirements against the current specifications before use.*

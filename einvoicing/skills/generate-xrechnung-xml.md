@@ -133,7 +133,7 @@ Each VAT breakdown group (`ram:ApplicableTradeTax` under settlement) needs `Cate
       </ram:SpecifiedLineTradeSettlement>
     </ram:IncludedSupplyChainTradeLineItem>
     <ram:ApplicableHeaderTradeAgreement>
-      <ram:BuyerReference>04011000-12345-34</ram:BuyerReference>
+      <ram:BuyerReference>04011000-12345-03</ram:BuyerReference>
       <ram:SellerTradeParty>
         <ram:Name>Acme GmbH</ram:Name>
         <ram:PostalTradeAddress><ram:PostcodeCode>10115</ram:PostcodeCode><ram:LineOne>Beispielstr. 1</ram:LineOne><ram:CityName>Berlin</ram:CityName><ram:CountryID>DE</ram:CountryID></ram:PostalTradeAddress>
@@ -178,4 +178,4 @@ Each VAT breakdown group (`ram:ApplicableTradeTax` under settlement) needs `Cate
 
 ---
 
-*Last updated: 2026-05-26 — confirm the current XRechnung CIUS version, the BT-24 specification identifier, and BR-DE business rules against the KoSIT publication before use.*
+*Last updated: 2026-09-27 — confirm the current XRechnung CIUS version, the BT-24 specification identifier, and BR-DE business rules against the KoSIT publication before use.*

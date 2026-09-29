@@ -378,7 +378,7 @@ Notes: a batch is **single-SEC** — group entries by SEC code into separate `5`
 - **Entry hash** = sum of the first **8 digits** of each Entry Detail's RDFI routing number across the batch; keep the **rightmost 10 digits** (drop any overflow on the left). The File Control hash is the sum across all batches, same rule.
 - **Entry/Addenda Count** = count of `6` records + count of `7` records in the batch (Batch Control) or file (File Control).
 - **Total Debit / Total Credit Entry Dollar Amount** = sum of amounts on debit (27/37) entries and credit (22/32) entries respectively, in cents, right-justified zero-filled (12 digits batch, 12 digits file).
-- **Block Count** (File Control pos 2–6) = total physical records ÷ 10, rounded **up**; pad with all-`9` lines so the count is exact.
+- **Block Count** (File Control pos 8–13) = total physical records ÷ 10, rounded **up**; pad with all-`9` lines so the count is exact.
 - **Balanced file:** for an offset/balanced file, total debits must equal total credits; for an unbalanced credit-only file (Service Class 220) total debit = 0.
 - Always **recompute** every count, hash, and total from the entries — never copy a figure asserted in the source; flag any mismatch.
 
@@ -610,7 +610,7 @@ Convert a raw BAI2 cash-management file into a reconciled statement dataset — 
 1. **Read the file.** BAI2 is line-oriented: each record starts with a 2-digit code (`01` file header … `99` file trailer). A record may continue on the next line via a `88` continuation record — splice continuations onto their parent before parsing fields. Records end with `/`; fields are comma-delimited.
 2. **Parse the envelope** — `01` file header (sender/receiver, file date/time), `02` group header (originator bank, as-of date, currency), `03` account identifier.
 3. **Parse each `03` account record** — account number, currency, then repeating (type code, amount, item count, funds type) summary/status tuples: opening ledger (010), closing ledger (015), opening available (040), closing available (045), 1-day float (072), etc.
-4. **Parse `16` transaction records** — detail type code, amount, funds type, bank reference, customer reference, and free text (with `88` continuations).
+4. **Parse `16` transaction records** — detail type code, amount, funds type (plus its extra availability fields for `S`, `V` or `D`), bank reference, customer reference, and free text (with `88` continuations).
 5. **Normalize amounts** — divide by 10^(currency decimals, USD = 2); credits vs debits from the type-code range (100–399 credits, 400–699 debits).
 6. **Recompute and verify controls** — `49` account trailer (sum of the account's summary amounts + transaction amounts, record count), `98` group trailer, `99` file trailer.
 7. **Emit** the JSON dataset and flag any control mismatch or unknown type codes.
@@ -621,7 +621,7 @@ Convert a raw BAI2 cash-management file into a reconciled statement dataset — 
 
 | BAI2 record / field | → dataset field |
 |---|---|
-| `01` sender, file date/time | `file.sender`, `file.createdAt` |
+| `01` sender, receiver, file date/time | `file.sender`, `file.receiver`, `file.createdAt` |
 | `02` originator, as-of date, currency | `group.bank`, `group.asOfDate`, `group.currency` |
 | `03` account number | `accounts[].accountNumber` |
 | `03` code 010 / 015 amounts | `accounts[].openingLedger`, `closingLedger` |
@@ -641,7 +641,7 @@ Convert a raw BAI2 cash-management file into a reconciled statement dataset — 
 01,122099999,123456789,260610,0800,1,80,1,2/
 02,123456789,122099999,1,260609,,USD,2/
 03,0975312468,USD,010,478500,,,015,523500,,,045,510000,,/
-16,165,45000,S,,,EXAMPLE CORP/
+16,165,45000,0,,,EXAMPLE CORP/
 88,PAYROLL FUNDING/
 49,1557000,4/
 98,1557000,1,6/
@@ -653,7 +653,7 @@ Convert a raw BAI2 cash-management file into a reconciled statement dataset — 
 ```json
 {
   "file": { "sender": "122099999", "receiver": "123456789", "createdAt": "2026-06-10T08:00" },
-  "group": { "bank": "123456789", "asOfDate": "2026-06-09", "currency": "USD" },
+  "group": { "bank": "122099999", "asOfDate": "2026-06-09", "currency": "USD" },
   "accounts": [
     {
       "accountNumber": "0975312468",
@@ -667,7 +667,7 @@ Convert a raw BAI2 cash-management file into a reconciled statement dataset — 
           "meaning": "Preauthorized ACH credit",
           "direction": "credit",
           "amount": 450.00,
-          "fundsType": "distributed_same_day",
+          "fundsType": "immediate",
           "text": "EXAMPLE CORP PAYROLL FUNDING"
         }
       ]
@@ -734,9 +734,12 @@ Convert a raw BAI2 cash-management file into a reconciled statement dataset — 
 | `0` | Immediate availability |
 | `1` | One-day availability |
 | `2` | Two-or-more-day availability |
-| `S` | Distributed availability (same-day) |
-| `V` | Value-dated |
+| `S` | Distributed availability; the next 3 fields are the immediate, one-day and two-or-more-day amounts |
+| `V` | Value-dated; the next 2 fields are the value date (YYMMDD) and value time |
+| `D` | Distributed availability; the next field is the number of distributions, followed by that many (days, amount) pairs |
 | `Z` | Unknown |
+
+> Funds types `S`, `V` and `D` insert these extra fields after the funds-type code, in `03` summary tuples and in `16` records alike. Consume them before reading the next field (the bank and customer references in a `16`).
 
 ---
 
@@ -758,7 +761,7 @@ Convert a raw BAI2 cash-management file into a reconciled statement dataset — 
 - [ ] Opening + credits − debits reconciles to closing when full detail is present
 - [ ] Output dataset lists every account and transaction from the source, none dropped
 
-*Last updated: 2026-07-04 — verify code meanings against your bank's BAI2 implementation guide (banks extend the type-code list) and the current Cash Management Balance Reporting Specifications before relying on the mapping.*
+*Last updated: 2026-09-27 — verify code meanings against your bank's BAI2 implementation guide (banks extend the type-code list) and the current Cash Management Balance Reporting Specifications before relying on the mapping.*
 
 > **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
 

@@ -216,9 +216,9 @@ A 12-digit reference rendered as `+++DDD/DDDD/DDDDD+++`: the first 10 digits are
 
 ```
 Seller: Voorbeeld Diensten BV — Kerkstraat 12, 9000 Gent, Belgium
-        Enterprise no. 0888.222.333, VAT BE 0888.222.333, IBAN BE68 5390 0754 7034
+        Enterprise no. 0888.222.367, VAT BE 0888.222.367, IBAN BE68 5390 0754 7034
 Buyer:  Klant Industrie NV — Industrieweg 5, 2000 Antwerpen, Belgium
-        Enterprise no. 0455.111.222, VAT BE 0455.111.222
+        Enterprise no. 0455.111.231, VAT BE 0455.111.231
 Invoice F2026-0042, issued 12 March 2026, due 11 April 2026, PO 4500098765
 Line 1: Consultancy services, 10 hours @ 90.00 EUR — VAT 21%
 Line 2: Printed manuals, 50 units @ 8.00 EUR — VAT 6%
@@ -234,9 +234,9 @@ Structured communication: +++090/9337/55493+++
   "dueDate": "2026-04-11",
   "currency": "EUR",
   "orderRef": "4500098765",
-  "seller": { "endpoint0208": "0888222333", "vat": "BE0888222333", "name": "Voorbeeld Diensten BV",
+  "seller": { "endpoint0208": "0888222367", "vat": "BE0888222367", "name": "Voorbeeld Diensten BV",
               "street": "Kerkstraat 12", "city": "Gent", "post": "9000", "country": "BE", "iban": "BE68539007547034" },
-  "buyer":  { "endpoint0208": "0455111222", "vat": "BE0455111222", "name": "Klant Industrie NV",
+  "buyer":  { "endpoint0208": "0455111231", "vat": "BE0455111231", "name": "Klant Industrie NV",
               "street": "Industrieweg 5", "city": "Antwerpen", "post": "2000", "country": "BE" },
   "paymentId": "+++090/9337/55493+++",
   "lines": [
@@ -270,7 +270,7 @@ Structured communication: +++090/9337/55493+++
   </cac:OrderReference>
   <cac:AccountingSupplierParty>
     <cac:Party>
-      <cbc:EndpointID schemeID="0208">0888222333</cbc:EndpointID>
+      <cbc:EndpointID schemeID="0208">0888222367</cbc:EndpointID>
       <cac:PartyName>
         <cbc:Name>Voorbeeld Diensten BV</cbc:Name>
       </cac:PartyName>
@@ -283,20 +283,20 @@ Structured communication: +++090/9337/55493+++
         </cac:Country>
       </cac:PostalAddress>
       <cac:PartyTaxScheme>
-        <cbc:CompanyID>BE0888222333</cbc:CompanyID>
+        <cbc:CompanyID>BE0888222367</cbc:CompanyID>
         <cac:TaxScheme>
           <cbc:ID>VAT</cbc:ID>
         </cac:TaxScheme>
       </cac:PartyTaxScheme>
       <cac:PartyLegalEntity>
         <cbc:RegistrationName>Voorbeeld Diensten BV</cbc:RegistrationName>
-        <cbc:CompanyID schemeID="0208">0888222333</cbc:CompanyID>
+        <cbc:CompanyID schemeID="0208">0888222367</cbc:CompanyID>
       </cac:PartyLegalEntity>
     </cac:Party>
   </cac:AccountingSupplierParty>
   <cac:AccountingCustomerParty>
     <cac:Party>
-      <cbc:EndpointID schemeID="0208">0455111222</cbc:EndpointID>
+      <cbc:EndpointID schemeID="0208">0455111231</cbc:EndpointID>
       <cac:PartyName>
         <cbc:Name>Klant Industrie NV</cbc:Name>
       </cac:PartyName>
@@ -309,14 +309,14 @@ Structured communication: +++090/9337/55493+++
         </cac:Country>
       </cac:PostalAddress>
       <cac:PartyTaxScheme>
-        <cbc:CompanyID>BE0455111222</cbc:CompanyID>
+        <cbc:CompanyID>BE0455111231</cbc:CompanyID>
         <cac:TaxScheme>
           <cbc:ID>VAT</cbc:ID>
         </cac:TaxScheme>
       </cac:PartyTaxScheme>
       <cac:PartyLegalEntity>
         <cbc:RegistrationName>Klant Industrie NV</cbc:RegistrationName>
-        <cbc:CompanyID schemeID="0208">0455111222</cbc:CompanyID>
+        <cbc:CompanyID schemeID="0208">0455111231</cbc:CompanyID>
       </cac:PartyLegalEntity>
     </cac:Party>
   </cac:AccountingCustomerParty>
@@ -400,7 +400,7 @@ Structured communication: +++090/9337/55493+++
 </Invoice>
 ```
 
-Normalisations shown: VAT `BE 0888.222.333` → `BE0888222333` (dots stripped); enterprise no. → `0888222333` on `EndpointID schemeID="0208"`; dates `12 March 2026` → `2026-03-12`; rate `21%` → `21`; line 1 net recomputed `10 × 90.00 = 900.00`; line 2 net `50 × 8.00 = 400.00`; VAT recomputed `900.00 × 21% = 189.00` and `400.00 × 6% = 24.00`; total VAT `189.00 + 24.00 = 213.00`; `TaxInclusiveAmount` `1300.00 + 213.00 = 1513.00`. The structured communication `090/9337/55493` checks out: `0909337554 mod 97 = 93`. The Access Point routes by the buyer `EndpointID` (`0208:0455111222`); if that participant is not registered, the same UBL is delivered through **Hermes** to the buyer by email.
+Normalisations shown: VAT `BE 0888.222.367` → `BE0888222367` (dots stripped); enterprise no. → `0888222367` on `EndpointID schemeID="0208"`; dates `12 March 2026` → `2026-03-12`; rate `21%` → `21`; line 1 net recomputed `10 × 90.00 = 900.00`; line 2 net `50 × 8.00 = 400.00`; VAT recomputed `900.00 × 21% = 189.00` and `400.00 × 6% = 24.00`; total VAT `189.00 + 24.00 = 213.00`; `TaxInclusiveAmount` `1300.00 + 213.00 = 1513.00`. The structured communication `090/9337/55493` checks out: `0909337554 mod 97 = 93`. The Access Point routes by the buyer `EndpointID` (`0208:0455111231`); if that participant is not registered, the same UBL is delivered through **Hermes** to the buyer by email.
 
 ---
 
@@ -420,7 +420,7 @@ Normalisations shown: VAT `BE 0888.222.333` → `BE0888222333` (dots stripped); 
 
 ---
 
-*Last updated: 2026-06-13 — verify the active Peppol BIS Billing 3.0 CustomizationID/ProfileID, the EAS/scheme code (0208), the Belgian B2B mandate scope and exemptions, and the Hermes fallback rules against the current OpenPeppol release and FOD Financiën / SPF Finances guidance before use.*
+*Last updated: 2026-09-27 — verify the active Peppol BIS Billing 3.0 CustomizationID/ProfileID, the EAS/scheme code (0208), the Belgian B2B mandate scope and exemptions, and the Hermes fallback rules against the current OpenPeppol release and FOD Financiën / SPF Finances guidance before use.*
 
 > **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
 

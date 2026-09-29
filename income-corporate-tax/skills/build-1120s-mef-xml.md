@@ -15,7 +15,7 @@
 
 - An S-corporation filing its annual federal income tax return and issuing K-1s to shareholders.
 - Use it to compute ordinary business income, separately stated items, and per-shareholder allocations by ownership percentage.
-- Not for a C-corporation (Form 1120, see `business-tax/build-1120-mef-xml.md`) or a partnership (Form 1065, see `business-tax/build-1065-mef-xml.md`).
+- Not for a C-corporation (Form 1120, see `income-corporate-tax/skills/build-1120-mef-xml.md`) or a partnership (Form 1065, see `income-corporate-tax/skills/build-1065-mef-xml.md`).
 
 ---
 
