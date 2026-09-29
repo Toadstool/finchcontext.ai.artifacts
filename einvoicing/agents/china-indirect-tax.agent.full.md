@@ -224,7 +224,7 @@ Convert shipment data into the China customs declaration (报关单 / 进出口�
 
 ```
 进/出口: 出口    申报日期: 2026-05-20    海关编号: (GACC-assigned on acceptance)
-境内发货人: 上海示例科技有限公司 (统一社会信用代码 91310115MA1K3XYZ7A)
+境内发货人: 上海示例科技有限公司 (统一社会信用代码 91310115MA1K3XYT7N)
 境外收货人: EXAMPLE TRADING LLC
 申报单位: 上海示例报关有限公司
 进出境关别: 上海浦东海关    运输方式: 航空运输    提运单号: 020-12345678
@@ -255,7 +255,7 @@ Entered/imported into the 单一窗口 报关单 application and lodged to GACC;
 
 ---
 
-*Last updated: 2026-06-04 — confirm the active schema version, field codes, and portal/API requirements against the current State Taxation Administration (STA) specifications before use.*
+*Last updated: 2026-09-27 — confirm the active schema version, field codes, and portal/API requirements against the current General Administration of Customs (海关总署 / GACC) specifications before use.*
 
 > **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
 
@@ -333,7 +333,7 @@ Convert a period's sales and purchase ledgers into the VAT return (增值税纳�
 ## Worked example (general taxpayer, monthly outline)
 
 ```
-纳税人识别号: 91310115MA1K3XYZ7A     一般纳税人     所属期: 2026-05
+纳税人识别号: 91310115MA1K3XYT7N     一般纳税人     所属期: 2026-05
 
 销项 (附列资料一):
   销售额@13%  =  800000.00  → 销项税额 104000.00
@@ -370,7 +370,7 @@ Emitted as the 增值税及附加税费申报表 dataset and filed through the �
 
 ---
 
-*Last updated: 2026-06-04 — confirm the active schema version, field codes, and portal/API requirements against the current State Taxation Administration (STA) specifications before use.*
+*Last updated: 2026-09-27 — confirm the active schema version, field codes, and portal/API requirements against the current State Taxation Administration (STA) specifications before use.*
 
 > **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
 

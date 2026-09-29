@@ -134,12 +134,12 @@ Mandatory: `Declarant/VATNumber`, `Period/Year`, and either ≥1 `Client` or the
 ### Input — customer revenue export (year 2025)
 
 ```
-Declarant: Voorbeeld Diensten BV, VAT BE 0888.222.333, Kerkstraat 12, 9000 Gent, BE
+Declarant: Voorbeeld Diensten BV, VAT BE 0888.222.367, Kerkstraat 12, 9000 Gent, BE
 Reporting year: 2025
-Customer A — Klant Industrie NV, VAT BE 0455.111.222 — turnover 50000.00, VAT 10500.00
-Customer B — Bouwbedrijf Janssens, VAT BE 0623.444.555 — turnover 1200.00, VAT 252.00
+Customer A — Klant Industrie NV, VAT BE 0455.111.231 — turnover 50000.00, VAT 10500.00
+Customer B — Bouwbedrijf Janssens, VAT BE 0623.444.536 — turnover 1200.00, VAT 252.00
 Customer C — Kleine Klant (private individual, no VAT number) — turnover 800.00
-Customer D — Mini Order BV, VAT BE 0701.888.999 — turnover 180.00, VAT 37.80
+Customer D — Mini Order BV, VAT BE 0701.888.931 — turnover 180.00, VAT 37.80
 ```
 
 Filtering: Customer C has no VAT number → excluded. Customer D turnover 180.00 ≤ 250.00 → excluded. Customers A and B qualify.
@@ -148,12 +148,12 @@ Filtering: Customer C has no VAT number → excluded. Customer D turnover 180.00
 
 ```json
 {
-  "declarant": { "vat": "0888222333", "name": "Voorbeeld Diensten BV",
+  "declarant": { "vat": "0888222367", "name": "Voorbeeld Diensten BV",
                  "street": "Kerkstraat 12", "post": "9000", "city": "Gent", "country": "BE" },
   "year": "2025",
   "clients": [
-    { "seq": 1, "vat": "0455111222", "turnover": 50000.00, "vat": 10500.00 },
-    { "seq": 2, "vat": "0623444555", "turnover": 1200.00,  "vat": 252.00 }
+    { "seq": 1, "vat": "0455111231", "turnover": 50000.00, "vatAmount": 10500.00 },
+    { "seq": 2, "vat": "0623444536", "turnover": 1200.00,  "vatAmount": 252.00 }
   ],
   "totals": { "clientsNbr": 2, "turnOverSum": 51200.00, "vatAmountSum": 10752.00 }
 }
@@ -169,7 +169,7 @@ Filtering: Customer C has no VAT number → excluded. Customer D turnover 180.00
   <ns2:ClientListing SequenceNumber="1" ClientsNbr="2"
                      TurnOverSum="51200.00" VATAmountSum="10752.00">
     <ns2:Declarant>
-      <VATNumber>0888222333</VATNumber>
+      <VATNumber>0888222367</VATNumber>
       <Name>Voorbeeld Diensten BV</Name>
       <Street>Kerkstraat 12</Street>
       <PostCode>9000</PostCode>
@@ -181,14 +181,14 @@ Filtering: Customer C has no VAT number → excluded. Customer D turnover 180.00
     </ns2:Period>
     <ns2:Client SequenceNumber="1">
       <ns2:CompanyVATNumber>
-        <VATNumber>0455111222</VATNumber>
+        <VATNumber>0455111231</VATNumber>
       </ns2:CompanyVATNumber>
       <ns2:TurnOver>50000.00</ns2:TurnOver>
       <ns2:VATAmount>10500.00</ns2:VATAmount>
     </ns2:Client>
     <ns2:Client SequenceNumber="2">
       <ns2:CompanyVATNumber>
-        <VATNumber>0623444555</VATNumber>
+        <VATNumber>0623444536</VATNumber>
       </ns2:CompanyVATNumber>
       <ns2:TurnOver>1200.00</ns2:TurnOver>
       <ns2:VATAmount>252.00</ns2:VATAmount>
@@ -197,7 +197,7 @@ Filtering: Customer C has no VAT number → excluded. Customer D turnover 180.00
 </ns2:ClientListingConsignment>
 ```
 
-Normalisations shown: VAT numbers `BE 0888.222.333` / `BE 0455.111.222` / `BE 0623.444.555` → bare `0888222333` / `0455111222` / `0623444555`; Customer C dropped (no VAT number); Customer D dropped (180.00 ≤ 250.00 threshold); amounts to 2dp dot-decimal; `ClientsNbr` recomputed = 2; `TurnOverSum` = 50000.00 + 1200.00 = 51200.00; `VATAmountSum` = 10500.00 + 252.00 = 10752.00. Upload to Intervat and sign there by 31 March 2026 for reporting year 2025.
+Normalisations shown: VAT numbers `BE 0888.222.367` / `BE 0455.111.231` / `BE 0623.444.536` → bare `0888222367` / `0455111231` / `0623444536`; Customer C dropped (no VAT number); Customer D dropped (180.00 ≤ 250.00 threshold); amounts to 2dp dot-decimal; `ClientsNbr` recomputed = 2; `TurnOverSum` = 50000.00 + 1200.00 = 51200.00; `VATAmountSum` = 10500.00 + 252.00 = 10752.00. Upload to Intervat and sign there by 31 March 2026 for reporting year 2025.
 
 ---
 
@@ -215,4 +215,4 @@ Normalisations shown: VAT numbers `BE 0888.222.333` / `BE 0455.111.222` / `BE 06
 
 ---
 
-*Last updated: 2026-06-13 — verify the current €250 turnover threshold, the ClientListingConsignment schema namespace/version, and the 31 March filing deadline against the current FOD Financiën / SPF Finances Intervat documentation before use.*
+*Last updated: 2026-09-27 — verify the current €250 turnover threshold, the ClientListingConsignment schema namespace/version, and the 31 March filing deadline against the current FOD Financiën / SPF Finances Intervat documentation before use.*

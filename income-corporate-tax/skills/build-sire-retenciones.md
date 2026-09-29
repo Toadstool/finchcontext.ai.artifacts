@@ -68,13 +68,13 @@ Los importes se informan según el diseño vigente; cada registro válido genera
 
 ```
 # SIRE — importación de retenciones (campos separados solo para lectura)
-cuitAgente   : 20304050607
+cuitAgente   : 20304050609
 periodo      : 202606
 codImpuesto  : 0217   (Impuesto a las Ganancias)
 codRegimen   : 0078   (servicios / honorarios — verificar código vigente)
 fechaRet     : 20260604
 cbteOrigen   : FAC A 0003-00000145
-cuitRetenido : 27205060708
+cuitRetenido : 27205060702
 importeBase  : 100000.00
 alicuota     : 2.00%
 importeRet   : 2000.00
@@ -98,4 +98,4 @@ Base 100.000,00 × 2% = 2.000,00 de retención de Ganancias. SIRE emite el certi
 
 ---
 
-*Last updated: 2026-06-04 — confirm the active schema version, field codes, and ARCA/AFIP requirements against the current specifications before use.*
+*Last updated: 2026-09-27 — confirm the active schema version, field codes, and ARCA/AFIP requirements against the current specifications before use.*

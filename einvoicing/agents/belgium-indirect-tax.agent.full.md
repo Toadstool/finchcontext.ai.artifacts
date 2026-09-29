@@ -572,12 +572,12 @@ Mandatory: `Declarant/VATNumber`, `Period/Year`, and either ≥1 `Client` or the
 ### Input — customer revenue export (year 2025)
 
 ```
-Declarant: Voorbeeld Diensten BV, VAT BE 0888.222.333, Kerkstraat 12, 9000 Gent, BE
+Declarant: Voorbeeld Diensten BV, VAT BE 0888.222.367, Kerkstraat 12, 9000 Gent, BE
 Reporting year: 2025
-Customer A — Klant Industrie NV, VAT BE 0455.111.222 — turnover 50000.00, VAT 10500.00
-Customer B — Bouwbedrijf Janssens, VAT BE 0623.444.555 — turnover 1200.00, VAT 252.00
+Customer A — Klant Industrie NV, VAT BE 0455.111.231 — turnover 50000.00, VAT 10500.00
+Customer B — Bouwbedrijf Janssens, VAT BE 0623.444.536 — turnover 1200.00, VAT 252.00
 Customer C — Kleine Klant (private individual, no VAT number) — turnover 800.00
-Customer D — Mini Order BV, VAT BE 0701.888.999 — turnover 180.00, VAT 37.80
+Customer D — Mini Order BV, VAT BE 0701.888.931 — turnover 180.00, VAT 37.80
 ```
 
 Filtering: Customer C has no VAT number → excluded. Customer D turnover 180.00 ≤ 250.00 → excluded. Customers A and B qualify.
@@ -586,12 +586,12 @@ Filtering: Customer C has no VAT number → excluded. Customer D turnover 180.00
 
 ```json
 {
-  "declarant": { "vat": "0888222333", "name": "Voorbeeld Diensten BV",
+  "declarant": { "vat": "0888222367", "name": "Voorbeeld Diensten BV",
                  "street": "Kerkstraat 12", "post": "9000", "city": "Gent", "country": "BE" },
   "year": "2025",
   "clients": [
-    { "seq": 1, "vat": "0455111222", "turnover": 50000.00, "vat": 10500.00 },
-    { "seq": 2, "vat": "0623444555", "turnover": 1200.00,  "vat": 252.00 }
+    { "seq": 1, "vat": "0455111231", "turnover": 50000.00, "vatAmount": 10500.00 },
+    { "seq": 2, "vat": "0623444536", "turnover": 1200.00,  "vatAmount": 252.00 }
   ],
   "totals": { "clientsNbr": 2, "turnOverSum": 51200.00, "vatAmountSum": 10752.00 }
 }
@@ -607,7 +607,7 @@ Filtering: Customer C has no VAT number → excluded. Customer D turnover 180.00
   <ns2:ClientListing SequenceNumber="1" ClientsNbr="2"
                      TurnOverSum="51200.00" VATAmountSum="10752.00">
     <ns2:Declarant>
-      <VATNumber>0888222333</VATNumber>
+      <VATNumber>0888222367</VATNumber>
       <Name>Voorbeeld Diensten BV</Name>
       <Street>Kerkstraat 12</Street>
       <PostCode>9000</PostCode>
@@ -619,14 +619,14 @@ Filtering: Customer C has no VAT number → excluded. Customer D turnover 180.00
     </ns2:Period>
     <ns2:Client SequenceNumber="1">
       <ns2:CompanyVATNumber>
-        <VATNumber>0455111222</VATNumber>
+        <VATNumber>0455111231</VATNumber>
       </ns2:CompanyVATNumber>
       <ns2:TurnOver>50000.00</ns2:TurnOver>
       <ns2:VATAmount>10500.00</ns2:VATAmount>
     </ns2:Client>
     <ns2:Client SequenceNumber="2">
       <ns2:CompanyVATNumber>
-        <VATNumber>0623444555</VATNumber>
+        <VATNumber>0623444536</VATNumber>
       </ns2:CompanyVATNumber>
       <ns2:TurnOver>1200.00</ns2:TurnOver>
       <ns2:VATAmount>252.00</ns2:VATAmount>
@@ -635,7 +635,7 @@ Filtering: Customer C has no VAT number → excluded. Customer D turnover 180.00
 </ns2:ClientListingConsignment>
 ```
 
-Normalisations shown: VAT numbers `BE 0888.222.333` / `BE 0455.111.222` / `BE 0623.444.555` → bare `0888222333` / `0455111222` / `0623444555`; Customer C dropped (no VAT number); Customer D dropped (180.00 ≤ 250.00 threshold); amounts to 2dp dot-decimal; `ClientsNbr` recomputed = 2; `TurnOverSum` = 50000.00 + 1200.00 = 51200.00; `VATAmountSum` = 10500.00 + 252.00 = 10752.00. Upload to Intervat and sign there by 31 March 2026 for reporting year 2025.
+Normalisations shown: VAT numbers `BE 0888.222.367` / `BE 0455.111.231` / `BE 0623.444.536` → bare `0888222367` / `0455111231` / `0623444536`; Customer C dropped (no VAT number); Customer D dropped (180.00 ≤ 250.00 threshold); amounts to 2dp dot-decimal; `ClientsNbr` recomputed = 2; `TurnOverSum` = 50000.00 + 1200.00 = 51200.00; `VATAmountSum` = 10500.00 + 252.00 = 10752.00. Upload to Intervat and sign there by 31 March 2026 for reporting year 2025.
 
 ---
 
@@ -653,7 +653,7 @@ Normalisations shown: VAT numbers `BE 0888.222.333` / `BE 0455.111.222` / `BE 06
 
 ---
 
-*Last updated: 2026-06-13 — verify the current €250 turnover threshold, the ClientListingConsignment schema namespace/version, and the 31 March filing deadline against the current FOD Financiën / SPF Finances Intervat documentation before use.*
+*Last updated: 2026-09-27 — verify the current €250 turnover threshold, the ClientListingConsignment schema namespace/version, and the 31 March filing deadline against the current FOD Financiën / SPF Finances Intervat documentation before use.*
 
 > **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
 
@@ -665,7 +665,7 @@ Normalisations shown: VAT numbers `BE 0888.222.333` / `BE 0455.111.222` / `BE 06
 **Region:** belgium  
 **Skill ID:** `02fa7c68-1526-4ebf-b94f-cdf75745da55`
 
-Convert a VAT ledger into the Belgian periodic VAT-return XML for Intervat (FOD Financien / SPF Finances) — declarant, monthly/quarterly period, and each total mapped to its official grid (00-03, 44-49, 54-59, 81-91) with the payable grid 71 / refundable grid 72 balance
+Convert a VAT ledger into the Belgian periodic VAT-return XML for Intervat (FOD Financien / SPF Finances) — declarant, monthly/quarterly period, and each total mapped to its official grid (00-03, 44-49, 54-59, 81-88) with the payable grid 71 / refundable grid 72 balance
 
 **Full skill instructions — File the Periodic VAT Return via Intervat:**
 
@@ -708,7 +708,7 @@ Convert a VAT ledger into the Belgian periodic VAT-return XML for Intervat (FOD 
 
 | From the source | → Grid (`Data Sequence`) |
 |---|---|
-| Sales taxed at 0%/exports/intra-EU triangulation base | `00` |
+| Sales under a special regime / taxed at 0% (base) | `00` |
 | Sales taxed at 6% (base) | `01` |
 | Sales taxed at 12% (base) | `02` |
 | Sales taxed at 21% (base) | `03` |
@@ -717,18 +717,18 @@ Convert a VAT ledger into the Belgian periodic VAT-return XML for Intervat (FOD 
 | Credit notes issued on outgoing operations (base) | `48` |
 | Other corrections / non-listed outgoing | `49` |
 | Output VAT on sales (6/12/21%) | `54` |
-| VAT due on intra-Community acquisitions (reverse charge) | `55` |
+| VAT due on intra-Community acquisitions and intra-Community services received (reverse charge) | `55` |
 | VAT due under other reverse-charge (cocontractant) | `56` |
 | VAT due on imports with deferral (ET 14000) | `57` |
-| Corrections to output VAT (credit notes received side) | `61`/`62` |
+| Corrections to output VAT (credit notes received side) | `61`/`63` |
 | Total output VAT due (54+55+56+57+61+63) | `XX`→ feeds grid `71` |
 | Purchases of goods/services (base) | `81` |
 | Purchases of fixed assets (capital goods, base) | `83` |
 | Other purchases / general expenses base | `82` |
 | Credit notes received (base) | `84`/`85` |
 | Intra-Community acquisitions of goods (base) | `86` |
-| Other incoming reverse-charge purchases (base) | `87` |
-| Imports with VAT deferral (base) | `88` |
+| Other incoming reverse-charge purchases, incl. imports with VAT deferral (base) | `87` |
+| Intra-Community services received (reverse charge, base) | `88` |
 | Deductible input VAT | `59` |
 | Corrections to deductible VAT | `62`/`64` |
 | VAT to pay to the State | `71` |
@@ -791,9 +791,9 @@ Mandatory: `Declarant/VATNumber`, `Period`, and the `Data` grids; either `Month`
 | Grid | Meaning |
 |---|---|
 | `54` | VAT due on grids 01/02/03 (domestic taxed sales) |
-| `55` | VAT due on intra-Community acquisitions (grid 86) — reverse charge |
-| `56` | VAT due under domestic reverse charge / other (cocontractant, grids 87) |
-| `57` | VAT due on imports with deferred accounting (ET 14000, grid 88) |
+| `55` | VAT due on intra-Community acquisitions and services (grids 86 and 88) — reverse charge |
+| `56` | VAT due under domestic reverse charge / other (cocontractant, grid 87), except imports with deferral |
+| `57` | VAT due on imports with deferred accounting (ET 14000; base in grid 87) |
 | `61` | Various adjustments increasing VAT due |
 | `63` | VAT on credit notes received (to be repaid) |
 
@@ -804,11 +804,11 @@ Mandatory: `Declarant/VATNumber`, `Period`, and the `Data` grids; either `Month`
 | `81` | Purchases of goods, raw materials, merchandise — base |
 | `82` | Purchases of services and miscellaneous goods — base |
 | `83` | Purchases of capital goods / fixed assets — base |
-| `84` | Credit notes received relating to grid 86 — base |
+| `84` | Credit notes received relating to grids 86 and 88 — base |
 | `85` | Credit notes received / other corrections (incoming) — base |
 | `86` | Intra-Community acquisitions of goods — base |
-| `87` | Other incoming operations with VAT due by declarant (reverse charge) — base |
-| `88` | Imports with VAT deferral — base |
+| `87` | Other incoming operations with VAT due by declarant (reverse charge, incl. imports with VAT deferral) — base |
+| `88` | Intra-Community services received with reverse charge — base |
 
 ### Deductible-VAT and balance grids
 
@@ -832,7 +832,7 @@ Mandatory: `Declarant/VATNumber`, `Period`, and the `Data` grids; either `Month`
 ## Calculation rules
 
 - **Output VAT per rate**: grid `54` = `(grid01 × 6%) + (grid02 × 12%) + (grid03 × 21%)`, 2 decimals. Verify against ledger VAT and flag mismatches.
-- **Reverse-charge VAT due**: grid `55` = grid `86` base × applicable rate; grid `56` = grid `87` base × rate; grid `57` = grid `88` base × rate.
+- **Reverse-charge VAT due**: grid `55` = (grid `86` + grid `88`) bases × applicable rate; grid `56` = grid `87` base (excluding imports with deferral) × rate; grid `57` = imports-with-deferral base (reported in grid `87`) × rate.
 - **Total VAT due** = `54 + 55 + 56 + 57 + 61 + 63`.
 - **Total deductible** = `59 + 62 + 64`.
 - **Balance**: if Total VAT due − Total deductible > 0 → grid **`71`** = that difference; if < 0 → grid **`72`** = its absolute value. Exactly one of `71`/`72` is present (or both absent if zero).
@@ -846,7 +846,7 @@ Mandatory: `Declarant/VATNumber`, `Period`, and the `Data` grids; either `Month`
 ### Input — quarterly VAT ledger (Q1 2026)
 
 ```
-Declarant: Voorbeeld Diensten BV, VAT BE 0888.222.333
+Declarant: Voorbeeld Diensten BV, VAT BE 0888.222.367
 Address: Kerkstraat 12, 9000 Gent, BE
 Period: Quarter 1, 2026
 Domestic sales at 21%: base 50000.00, output VAT 10500.00
@@ -860,7 +860,7 @@ Purchases of capital goods: base 5000.00, input VAT 1050.00
 
 ```json
 {
-  "declarant": { "vat": "BE0888222333", "name": "Voorbeeld Diensten BV",
+  "declarant": { "vat": "BE0888222367", "name": "Voorbeeld Diensten BV",
                  "street": "Kerkstraat 12", "post": "9000", "city": "Gent", "country": "BE" },
   "period": { "quarter": "1", "year": "2026" },
   "grids": {
@@ -884,7 +884,7 @@ Derivation: grid 54 = 50000×21% + 10000×6% = 10500.00 + 600.00 = 11100.00. Gri
                     VATDeclarationsNbr="1">
   <ns2:VATDeclaration SequenceNumber="1">
     <ns2:Declarant>
-      <VATNumber>0888222333</VATNumber>
+      <VATNumber>0888222367</VATNumber>
       <Name>Voorbeeld Diensten BV</Name>
       <Street>Kerkstraat 12</Street>
       <PostCode>9000</PostCode>
@@ -912,7 +912,7 @@ Derivation: grid 54 = 50000×21% + 10000×6% = 10500.00 + 600.00 = 11100.00. Gri
 </ns2:VATConsignment>
 ```
 
-Normalisations shown: VAT `BE 0888.222.333` → bare `0888222333` in `VATNumber`; quarterly period → `Quarter` `1` + `Year` `2026` (no `Month`); amounts to 2dp dot-decimal, non-negative; grid 54 recomputed `50000×21% + 10000×6% = 11100.00`; grid 55 reverse-charge `8000×21% = 1680.00`; grid 59 deductible `4200 + 1050 + 1680 = 6930.00`; balance to pay grid 71 `12780.00 − 6930.00 = 5850.00`. Because the result is payable, grid `72` is absent and `Restitution` is `false`. Upload to Intervat and sign there by the 20th of the month following Q1 (20 April 2026).
+Normalisations shown: VAT `BE 0888.222.367` → bare `0888222367` in `VATNumber`; quarterly period → `Quarter` `1` + `Year` `2026` (no `Month`); amounts to 2dp dot-decimal, non-negative; grid 54 recomputed `50000×21% + 10000×6% = 11100.00`; grid 55 reverse-charge `8000×21% = 1680.00`; grid 59 deductible `4200 + 1050 + 1680 = 6930.00`; balance to pay grid 71 `12780.00 − 6930.00 = 5850.00`. Because the result is payable, grid `72` is absent and `Restitution` is `false`. Upload to Intervat and sign there by the 20th of the month following Q1 (20 April 2026).
 
 ---
 
@@ -921,7 +921,7 @@ Normalisations shown: VAT `BE 0888.222.333` → bare `0888222333` in `VATNumber`
 - [ ] All ledger amounts mapped to a recognised grid; AI asked about anything that could not be assigned (no invented grids or figures)
 - [ ] `Declarant/VATNumber` is `BE` + 10 digits (bare 10 digits in the schema field); `CountryCode` = `BE`
 - [ ] Exactly one period type: `ns2:Month` (01–12) **or** `ns2:Quarter` (1–4), plus 4-digit `Year`
-- [ ] Grid `54` = `01×6% + 02×12% + 03×21%`; grids `55`/`56`/`57` reconcile with bases `86`/`87`/`88`
+- [ ] Grid `54` = `01×6% + 02×12% + 03×21%`; grid `55` reconciles with bases `86` + `88`, grids `56` + `57` with base `87`
 - [ ] Grid `59` includes deductible reverse-charge VAT where applicable
 - [ ] Exactly one of grid `71` (to pay) / grid `72` (refundable) present, equal to Total due − Total deductible; both absent only if zero
 - [ ] All amounts non-negative, 2dp, dot separator, no thousands separator
@@ -931,7 +931,7 @@ Normalisations shown: VAT `BE 0888.222.333` → bare `0888222333` in `VATNumber`
 
 ---
 
-*Last updated: 2026-06-13 — verify the active Intervat schema (VATConsignment) namespace/version, the official grid numbers and coherence rules, and the filing deadline against the current FOD Financiën / SPF Finances Intervat documentation before use.*
+*Last updated: 2026-09-27 — verify the active Intervat schema (VATConsignment) namespace/version, the official grid numbers and coherence rules, and the filing deadline against the current FOD Financiën / SPF Finances Intervat documentation before use.*
 
 > **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
 

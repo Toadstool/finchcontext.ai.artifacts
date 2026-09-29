@@ -95,7 +95,7 @@ Convert sales/purchase data into the GST/HST return (form GST34) filed via CRA G
 - **Line 105** = 103 + 104; **Line 108** = 106 + 107.
 - **Line 109 (net tax)** = 105 − 108. Positive = remit; negative = refund.
 - Line 101 excludes the tax itself and excludes provincial sales tax; report it rounded to the nearest dollar (cents allowed but commonly rounded).
-- **Place-of-supply HST rates (2025):** GST-only provinces (AB, BC, SK, MB, QC, plus territories) = **5%**; Ontario = **13%**; New Brunswick, Newfoundland and Labrador, Nova Scotia, Prince Edward Island = **15%**. (Nova Scotia's HST rate moved to 14% on 1 April 2025 — confirm the current provincial component.)
+- **Place-of-supply HST rates (2025):** GST-only provinces (AB, BC, SK, MB, QC, plus territories) = **5%**; Ontario = **13%**; New Brunswick, Newfoundland and Labrador, Prince Edward Island = **15%**; Nova Scotia = **14%** (reduced from 15% effective 1 April 2025 — confirm the current provincial component).
 - ITCs may be claimed only on the GST/HST actually paid or payable on eligible business inputs, subject to documentary and time-limit rules.
 
 ---
@@ -138,7 +138,7 @@ Line 115  Amount owing (109 - 112) ..............  16,500.00
 
 ---
 
-*Last updated: 2026-06-04 — confirm the active schema version, field codes, and CRA portal requirements against the current Canada Revenue Agency specifications before use.*
+*Last updated: 2026-09-27 — confirm the active schema version, field codes, and CRA portal requirements against the current Canada Revenue Agency specifications before use.*
 
 > **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
 

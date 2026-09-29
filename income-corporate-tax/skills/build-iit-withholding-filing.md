@@ -70,7 +70,7 @@
 ## Worked example (one resident employee, May = month 5, cumulative)
 
 ```
-扣缴义务人: 上海示例科技有限公司   纳税人识别号: 91310115MA1K3XYZ7A   所属期: 2026-05
+扣缴义务人: 上海示例科技有限公司   纳税人识别号: 91310115MA1K3XYT7N   所属期: 2026-05
 员工: 张伟  证件类型: 居民身份证  证件号码: 3101******1234  居民个人: 是
 
 本期(5月)收入: 30000.00
@@ -83,8 +83,8 @@
 累计应纳税所得额 = 150000 − 25000 − 22500 − 20000 − 0 = 82500.00
 预扣率 10%, 速算扣除数 2520 (累计 36000–144000 区间)
 累计应预扣预缴税额 = 82500 × 10% − 2520 = 5730.00
-已预扣预缴税额(1–4月)           = 4290.00
-本期应预扣预缴税额 = 5730.00 − 0 − 4290.00 = 1440.00   ← withhold this month
+已预扣预缴税额(1–4月)           = 4080.00
+本期应预扣预缴税额 = 5730.00 − 0 − 4080.00 = 1650.00   ← withhold this month
 ```
 
 Imported/entered into the 扣缴客户端 (自然人电子税务局) and transmitted to the STA; the agent pays the withheld tax.
@@ -103,4 +103,4 @@ Imported/entered into the 扣缴客户端 (自然人电子税务局) and transmi
 
 ---
 
-*Last updated: 2026-06-04 — confirm the active schema version, field codes, and portal/API requirements against the current State Taxation Administration (STA) specifications before use.*
+*Last updated: 2026-09-27 — confirm the active schema version, field codes, and portal/API requirements against the current State Taxation Administration (STA) specifications before use.*

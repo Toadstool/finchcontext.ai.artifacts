@@ -238,7 +238,7 @@ Invoice (version="6.0.1")
 **Region:** czech  
 **Skill ID:** `6a2d4e8c-1b39-4f7a-9d05-3e8c7b2a1f64`
 
-Převeďte evidenci DPH na české přiznání k DPH (DPHDP3) ve formátu XML pro EPO / MOJE daně — řádky pro tuzemská plnění v základní a snížené sazbě, pořízení z EU a reverse charge, nárok na odpočet (plný/poměrný/krácený koeficientem), výpočet daňové povinnosti (ř.64) nebo nadměrného odpočtu (ř.65), zosúladenie s kontrolním a souhrnným hlášením, s příkladem (schéma dphdp3_epo2.xsd)
+Převeďte evidenci DPH na české přiznání k DPH (DPHDP3) ve formátu XML pro EPO / MOJE daně — řádky pro tuzemská plnění v základní a snížené sazbě, pořízení z EU a reverse charge, nárok na odpočet (plný/poměrný/krácený koeficientem), výpočet daňové povinnosti (ř.64) nebo nadměrného odpočtu (ř.65), sladění s kontrolním a souhrnným hlášením, s příkladem (schéma dphdp3_epo2.xsd)
 
 **Full skill instructions — Vytvoření přiznání k DPH (DPHDP3) ve formátu XML:**
 
@@ -297,8 +297,8 @@ Settlement:
 ```
 Header: DIČ=CZ12345678, period 2025-05, type=řádné
 Output:  ř.1 base 1,000,000 → VAT 210,000 (standard)
-Input:   ř.40 deduction 150,000 (standard)
-Settle:  ř.62 = 210,000 ; ř.63 = 150,000 → ř.64 tax liability = 60,000 CZK
+Input:   ř.40 deduction 105,000 (standard)
+Settle:  ř.62 = 210,000 ; ř.63 = 105,000 → ř.64 tax liability = 105,000 CZK
 ```
 
 Emitted as a DPHDP3 XML and submitted via EPO/MOJE daně, with the matching DPHKH1.
@@ -317,7 +317,7 @@ Emitted as a DPHDP3 XML and submitted via EPO/MOJE daně, with the matching DPHK
 
 ---
 
-*Last updated: 2026-05-31 — Czech VAT rates and the DPHDP3 schema change; confirm the current schema version, the period's VAT rates, deduction-coefficient rules, and the deadline against current Finanční správa (financnisprava.gov.cz) guidance before use.*
+*Last updated: 2026-09-27 — Czech VAT rates and the DPHDP3 schema change; confirm the current schema version, the period's VAT rates, deduction-coefficient rules, and the deadline against current Finanční správa (financnisprava.gov.cz) guidance before use.*
 
 > **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
 
@@ -329,7 +329,7 @@ Emitted as a DPHDP3 XML and submitted via EPO/MOJE daně, with the matching DPHK
 **Region:** czech  
 **Skill ID:** `f62684c6-138f-4f11-90b7-19db07655a60`
 
-Převeďte transakční evidenci DPH na české kontrolní hlášení (DPHKH1) ve formátu XML pro EPO / MOJE daně — oddíly A.1–A.5 a B.1–B.3 podle prahu 10 000 Kč, identifikace odběratele/dodavatele (DIČ), evidenční číslo daňového dokladu, DUZP, základ a daň podle sazby, kontrolní součty oddílu C a zosúladenie s přiznáním DPHDP3, s příkladem (schéma dphkh1_epo2.xsd)
+Převeďte transakční evidenci DPH na české kontrolní hlášení (DPHKH1) ve formátu XML pro EPO / MOJE daně — oddíly A.1–A.5 a B.1–B.3 podle prahu 10 000 Kč, identifikace odběratele/dodavatele (DIČ), evidenční číslo daňového dokladu, DUZP, základ a daň podle sazby, kontrolní součty oddílu C a sladění s přiznáním DPHDP3, s příkladem (schéma dphkh1_epo2.xsd)
 
 **Full skill instructions — Vytvoření kontrolního hlášení (DPHKH1) ve formátu XML:**
 

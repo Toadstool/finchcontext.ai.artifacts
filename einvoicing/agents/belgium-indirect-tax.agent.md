@@ -55,7 +55,7 @@ Convert customer revenue data into the Belgian annual VAT client-listing XML for
 **Region:** belgium  
 **Skill ID:** `02fa7c68-1526-4ebf-b94f-cdf75745da55`
 
-Convert a VAT ledger into the Belgian periodic VAT-return XML for Intervat (FOD Financien / SPF Finances) — declarant, monthly/quarterly period, and each total mapped to its official grid (00-03, 44-49, 54-59, 81-91) with the payable grid 71 / refundable grid 72 balance
+Convert a VAT ledger into the Belgian periodic VAT-return XML for Intervat (FOD Financien / SPF Finances) — declarant, monthly/quarterly period, and each total mapped to its official grid (00-03, 44-49, 54-59, 81-88) with the payable grid 71 / refundable grid 72 balance
 
 [View skill details →](/ai-artifacts/indirect-tax-trade/skills/file-intervat-vat-return.html)
 
