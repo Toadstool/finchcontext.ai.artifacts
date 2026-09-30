@@ -45,7 +45,7 @@ Triangular:   middle-party triangular transactions flagged
 ## Worked example (outline)
 
 ```
-Header: adószám=12345678-2-42, period 2025-05, monthly, type=eredeti
+Header: adószám=12345676-2-42, period 2025-05, monthly, type=eredeti
 Supplies (goods):  AT  ATU12345675  4,000,000 HUF
 Acquisitions:      DE  DE811234565  2,500,000 HUF
 Services supplied: SK  SK2020999882    800,000 HUF

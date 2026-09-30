@@ -145,28 +145,28 @@ Each `NIFOperadorIntracomunitario` is the country prefix immediately followed by
 ### Input — March 2026 intra-EU operations (pasted)
 
 ```
-Declarante: Comercial Ejemplo SL   NIF: B12345678
+Declarante: Comercial Ejemplo SL   NIF: B12345674
 Ejercicio 2026, periodo 03 (mensual)
 
 Operaciones del periodo:
-  - Venta de mercaderías a MAISON DUPONT (FR, NIF FR40123456789): 2 facturas, 12.000,00 € + 8.000,00 €  → entrega intracom de bienes
+  - Venta de mercaderías a MAISON DUPONT (FR, NIF FR11123456782): 2 facturas, 12.000,00 € + 8.000,00 €  → entrega intracom de bienes
   - Compra de componentes a BAUTEILE GMBH (DE, NIF DE811234565): 1 factura 5.000,00 €  → adquisición intracom de bienes
   - Servicios de consultoría prestados a ROSSI SRL (IT, NIF IT12345670017): 3.000,00 €  → prestación intracom de servicios
 
 Rectificación de febrero 2026:
-  - MAISON DUPONT (FR40123456789), clave E: declarado 10.000,00 €, importe correcto 9.000,00 €
+  - MAISON DUPONT (FR11123456782), clave E: declarado 10.000,00 €, importe correcto 9.000,00 €
 ```
 
 ### After extraction + normalization (intermediate)
 
 ```
 Declarado rows (aggregated by counterparty + clave):
-  FR40123456789  MAISON DUPONT   clave E   12000.00 + 8000.00 = 20000.00
+  FR11123456782  MAISON DUPONT   clave E   12000.00 + 8000.00 = 20000.00
   DE811234565    BAUTEILE GMBH   clave A   5000.00
   IT12345670017  ROSSI SRL       clave S   3000.00
 
 Rectificacion rows:
-  FR40123456789  MAISON DUPONT   clave E   ejercicio 2026 periodo 02
+  FR11123456782  MAISON DUPONT   clave E   ejercicio 2026 periodo 02
                  BaseImponible 9000.00 / BaseImponibleAnterior 10000.00
 
 Resumen: NumeroOperadores = 3 ; ImporteOperaciones = 20000.00 + 5000.00 + 3000.00 = 28000.00
@@ -178,14 +178,14 @@ Resumen: NumeroOperadores = 3 ; ImporteOperaciones = 20000.00 + 5000.00 + 3000.0
 <?xml version="1.0" encoding="UTF-8"?>
 <Modelo349>
   <Declarante>
-    <NIFDeclarante>B12345678</NIFDeclarante>
+    <NIFDeclarante>B12345674</NIFDeclarante>
     <NombreRazon>Comercial Ejemplo SL</NombreRazon>
     <Ejercicio>2026</Ejercicio>
     <Periodo>03</Periodo>
   </Declarante>
   <Declarados>
     <Declarado>
-      <NIFOperadorIntracomunitario>FR40123456789</NIFOperadorIntracomunitario>
+      <NIFOperadorIntracomunitario>FR11123456782</NIFOperadorIntracomunitario>
       <NombreRazon>MAISON DUPONT</NombreRazon>
       <ClaveOperacion>E</ClaveOperacion>
       <BaseImponible>20000.00</BaseImponible>
@@ -205,7 +205,7 @@ Resumen: NumeroOperadores = 3 ; ImporteOperaciones = 20000.00 + 5000.00 + 3000.0
   </Declarados>
   <Rectificaciones>
     <Rectificacion>
-      <NIFOperadorIntracomunitario>FR40123456789</NIFOperadorIntracomunitario>
+      <NIFOperadorIntracomunitario>FR11123456782</NIFOperadorIntracomunitario>
       <NombreRazon>MAISON DUPONT</NombreRazon>
       <ClaveOperacion>E</ClaveOperacion>
       <EjercicioRectificado>2026</EjercicioRectificado>
@@ -221,7 +221,7 @@ Resumen: NumeroOperadores = 3 ; ImporteOperaciones = 20000.00 + 5000.00 + 3000.0
 </Modelo349>
 ```
 
-Normalisations shown: the two MAISON DUPONT invoices aggregated into one `E` row (`12000.00 + 8000.00 = 20000.00`); amounts `12.000,00 €` → `12000.00` (dot decimal, 2dp); NIF-IVA kept with country prefix (`FR40123456789`); operation types mapped to claves (`E`, `A`, `S`); the February correction emitted as a `Rectificacion` carrying the new total `9000.00` and the prior `10000.00`; resumen recomputed (`NumeroOperadores = 3`, `ImporteOperaciones = 28000.00`). Clave `E` total (`20000.00`) reconciles with the Modelo 303 entregas intracomunitarias box; clave `A` (`5000.00`) with the adquisiciones intracom box.
+Normalisations shown: the two MAISON DUPONT invoices aggregated into one `E` row (`12000.00 + 8000.00 = 20000.00`); amounts `12.000,00 €` → `12000.00` (dot decimal, 2dp); NIF-IVA kept with country prefix (`FR11123456782`); operation types mapped to claves (`E`, `A`, `S`); the February correction emitted as a `Rectificacion` carrying the new total `9000.00` and the prior `10000.00`; resumen recomputed (`NumeroOperadores = 3`, `ImporteOperaciones = 28000.00`). Clave `E` total (`20000.00`) reconciles with the Modelo 303 entregas intracomunitarias box; clave `A` (`5000.00`) with the adquisiciones intracom box.
 
 ---
 
