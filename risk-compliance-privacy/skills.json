@@ -57,7 +57,7 @@
     {
       "uuid": "a1bf4aeb-aa57-400f-9955-70599ac5c182",
       "name": "Vytvoření dohledového výkazu pro ČNB (SDAT XML)",
-      "description": "Převeďte obezřetnostní a statistická data dohlížené osoby na výkaz ve formátu XML pro systém SDAT České národní banky podle technické dokumentace SDAT — obálka s identifikací subjektu, kódem výkazu, verzí datové sady a referenčním obdobím, indikátory a hodnoty členěné podle dimenzí a číselníků, kontroly výkazu, jednotky a zaokrouhlení (Kč v tisících), zosúladenie s účetnictvím a souvisejícími výkazy, s příkladem a lhůtami",
+      "description": "Převeďte obezřetnostní a statistická data dohlížené osoby na výkaz ve formátu XML pro systém SDAT České národní banky podle technické dokumentace SDAT — obálka s identifikací subjektu, kódem výkazu, verzí datové sady a referenčním obdobím, indikátory a hodnoty členěné podle dimenzí a číselníků, kontroly výkazu, jednotky a zaokrouhlení (Kč v tisících), sladění s účetnictvím a souvisejícími výkazy, s příkladem a lhůtami",
       "tags": [
         "cnb",
         "sdat",
