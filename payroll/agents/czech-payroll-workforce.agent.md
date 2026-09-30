@@ -27,7 +27,7 @@ Collect the source data for the Czech Republic Payroll & Workforce Compliance cy
 **Region:** czech  
 **Skill ID:** `905621c3-f4d2-4f59-af88-227358cc957e`
 
-Převeďte roční údaje o důchodovém pojištění zaměstnance na evidenční list důchodového pojištění (ELDP) ve formátu XML pro e-Podání ČSSZ (VREP/APEP) nebo ePortál — identifikace zaměstnavatele (IČO, variabilní symbol) a zaměstnance (rodné číslo), doby pojištění, vyměřovací základ, vyloučené doby, zosúladenie s PVPOJ, s příkladem připraveným k podání do 30. dubna
+Převeďte roční údaje o důchodovém pojištění zaměstnance na evidenční list důchodového pojištění (ELDP) ve formátu XML pro e-Podání ČSSZ (VREP/APEP) nebo ePortál — identifikace zaměstnavatele (IČO, variabilní symbol) a zaměstnance (rodné číslo), doby pojištění, vyměřovací základ, vyloučené doby, sladění s PVPOJ, s příkladem připraveným k podání do 30. dubna
 
 [View skill details →](/ai-artifacts/payroll/skills/build-cssz-eldp-xml.html)
 
