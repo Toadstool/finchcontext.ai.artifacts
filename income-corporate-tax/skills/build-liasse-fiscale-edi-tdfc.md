@@ -45,7 +45,7 @@ Annexes            participations, etc.
 ## Worked example (IS, réel normal — outline)
 
 ```
-Identification: SIREN=123456789, period 2025, IS, réel normal
+Identification: SIREN=123456782, period 2025, IS, réel normal
 2052/2053: résultat comptable 600,000
 2058-A: + réintégrations 50,000 − déductions 20,000 → résultat fiscal 630,000
 2065: IS = 630,000 × standard rate (− 15% band on the first €42,500 if eligible) − crédits − déficits
@@ -68,4 +68,4 @@ Transmitted as the EDI-TDFC liasse via the partenaire EDI to the DGFiP.
 
 ---
 
-*Last updated: 2026-05-31 — liasse forms, IS rates/bands, and the EDI-TDFC spec change yearly; confirm the current forms, rates, table structure, and the deadline against current DGFiP (impots.gouv.fr) guidance before use.*
+*Last updated: 2026-09-27 — liasse forms, IS rates/bands, and the EDI-TDFC spec change yearly; confirm the current forms, rates, table structure, and the deadline against current DGFiP (impots.gouv.fr) guidance before use.*

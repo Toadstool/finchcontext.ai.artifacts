@@ -37,8 +37,8 @@ flags         part-time, fixed-term, exemptions/special status as applicable
 ---
 ## Worked example (outline)
 ```
-header:  adószám=12345678-2-42, type=új belépő, template=<current year>
-insured: adóazonosító=8123456789, TAJ=123456789, Kiss Anna
+header:  adószám=12345676-2-42, type=új belépő, template=<current year>
+insured: adóazonosító=8123456786, TAJ=123456788, Kiss Anna
 relation: jogviszony kód=<munkaviszony>, FEOR=<kód>, start=2026-06-15, hours=40/week
 ```
 Filed via ÁNYK/Ügyfélkapu to NAV on or before 2026-06-15; an exit later reuses the record with type=megszűnés and an end date.
@@ -54,4 +54,4 @@ Filed via ÁNYK/Ügyfélkapu to NAV on or before 2026-06-15; an exit later reuse
 - [ ] Reconciles with the population reported on the monthly 08 declaration
 
 ---
-*Last updated: 2026-06-04 — confirm the current schema/version, identifiers, rounding, and deadline against current authority (nav.gov.hu) guidance before use.*
+*Last updated: 2026-09-27 — confirm the current schema/version, identifiers, rounding, and deadline against current authority (nav.gov.hu) guidance before use.*

@@ -58,8 +58,8 @@ Summary                 Σ withheld SZJA, Σ employee contributions, Σ szocho
 ## Worked example (one employee, outline)
 
 ```
-Main: adószám=12345678-2-42, period 2025-05, type=eredeti
-Employee: adóazonosító=8123456789, TAJ=123456789, Kiss Anna
+Main: adószám=12345676-2-42, period 2025-05, type=eredeti
+Employee: adóazonosító=8123456786, TAJ=123456788, Kiss Anna
    Gross 500,000 ; SZJA 15% = 75,000 (no allowance shown)
    Employee TB-járulék 18.5% = 92,500
    Employer szocho (rate × 500,000) = e.g. 65,000
@@ -82,4 +82,4 @@ Emitted as the year's form 08 ÁNYK XML and filed to NAV.
 
 ---
 
-*Last updated: 2026-05-31 — the form 08 number changes yearly and contribution rates change; confirm the current year's form/schema, PIT and contribution rates, allowances, and the deadline against current NAV (nav.gov.hu) guidance before use.*
+*Last updated: 2026-09-27 — the form 08 number changes yearly and contribution rates change; confirm the current year's form/schema, PIT and contribution rates, allowances, and the deadline against current NAV (nav.gov.hu) guidance before use.*

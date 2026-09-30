@@ -39,7 +39,7 @@ result        EESZT event identifier
 ## Worked example (outline)
 ```
 header:   type=ambuláns ellátás, time=2026-06-04T10:30, institution=<ID>, version=<current>
-patient:  TAJ=123456789, Kiss Anna
+patient:  TAJ=123456788, Kiss Anna
 clinical: BNO=<kód>, procedure=<kód>, attending pecsétszám=12345
 document: zárójelentés/ambuláns lap linked
 result:   EESZT event id=<assigned>
@@ -57,4 +57,4 @@ The event and its document are recorded in EESZT and become part of the patient'
 - [ ] Consent / access-control (self-rendelkezés) and sensitive-data handling respected
 
 ---
-*Last updated: 2026-06-04 — confirm the current schema/version, identifiers, rounding, and deadline against current authority (eeszt / e-egeszsegugy.gov.hu) guidance before use.*
+*Last updated: 2026-09-27 — confirm the current schema/version, identifiers, rounding, and deadline against current authority (eeszt / e-egeszsegugy.gov.hu) guidance before use.*

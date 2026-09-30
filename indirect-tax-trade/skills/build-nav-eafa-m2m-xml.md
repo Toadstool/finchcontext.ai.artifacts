@@ -45,7 +45,7 @@ settlement    output VAT − deductible input VAT ± carried-forward credit → 
 ## Worked example (outline)
 
 ```
-header:   adószám=12345678-2-42, period=2026-03, type=eredeti, schemaVersion=<current>
+header:   adószám=12345676-2-42, period=2026-03, type=eredeti, schemaVersion=<current>
 output:   net 10,000,000 × 27% = 2,700,000 HUF
 input:    deductible input VAT          1,800,000 HUF
 settle:   2,700,000 − 1,800,000 =        900,000 HUF payable (befizetendő)
@@ -67,4 +67,4 @@ Pulled draft compared to ledger, overrides applied, then pushed back over the e�
 
 ---
 
-*Last updated: 2026-06-04 — confirm the current schema/version, identifiers, rounding, and deadline against current authority (nav.gov.hu) guidance before use.*
+*Last updated: 2026-09-27 — confirm the current schema/version, identifiers, rounding, and deadline against current authority (nav.gov.hu) guidance before use.*

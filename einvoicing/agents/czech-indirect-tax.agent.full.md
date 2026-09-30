@@ -559,11 +559,11 @@ Lines (VetaR) — one per customer per transaction code:
 ## Worked example (outline)
 
 ```
-Header: DIČ=CZ12345678, period 2025-05, type=řádné
+Header: DIČ=CZ12345679, period 2025-05, type=řádné
 Lines:
-   SK  SK2020999888  code 0 (goods)     1,200,000 CZK
+   SK  SK2020999882  code 0 (goods)     1,200,000 CZK
    DE  DE811234565   code 3 (services)    250,000 CZK
-   AT  ATU12345678   code 1 (triangular)  300,000 CZK
+   AT  ATU12345675   code 1 (triangular)  300,000 CZK
 ```
 
 Emitted as the SHV XML and submitted via EPO/MOJE daně; totals reconcile with the period's DPHDP3.

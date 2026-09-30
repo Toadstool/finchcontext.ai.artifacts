@@ -45,8 +45,8 @@ vehicle       registration plate (rendszám)
 ## Worked example (outline)
 
 ```
-header:  adószám=12345678-2-42, direction=intra-EU acquisition
-parties: consignor DE VAT DE123456789; consignee HU 12345678-2-42
+header:  adószám=12345676-2-42, direction=intra-EU acquisition
+parties: consignor DE VAT DE123456788; consignee HU 12345676-2-42
 route:   loading Wien → unloading Budapest XI., planned 2026-06-10
 item:    VTSZ 2204 (wine), gross 1,800 kg, value 4,200,000 HUF
 vehicle: rendszám ABC-123
@@ -68,4 +68,4 @@ Submitted to EKÁER before transport; NAV returns the 15-digit EKÁER number to 
 
 ---
 
-*Last updated: 2026-06-04 — confirm the current schema/version, identifiers, rounding, and deadline against current authority (nav.gov.hu) guidance before use.*
+*Last updated: 2026-09-27 — confirm the current schema/version, identifiers, rounding, and deadline against current authority (nav.gov.hu) guidance before use.*

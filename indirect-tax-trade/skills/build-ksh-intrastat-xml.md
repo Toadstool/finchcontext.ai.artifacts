@@ -49,7 +49,7 @@ Footer        item count, totals
 ## Worked example (arrival, one line — outline)
 
 ```
-Header: period 2025-05, flow=arrival (beérkezés), reporter adószám=12345678-2-42
+Header: period 2025-05, flow=arrival (beérkezés), reporter adószám=12345676-2-42
 Line:
    CN8 = 85044090  (static converters)
    partner MS = AT (consignment)
@@ -77,4 +77,4 @@ Emitted as CSV/dataXML and submitted via KSH-ELEKTRA; a separate file covers dis
 
 ---
 
-*Last updated: 2026-05-31 — Intrastat thresholds, the CN nomenclature, and the KSH data structure change yearly; confirm the current thresholds, CN8 codes, required fields, file format, and deadline against current KSH (ksh.hu) guidance before use.*
+*Last updated: 2026-09-27 — Intrastat thresholds, the CN nomenclature, and the KSH data structure change yearly; confirm the current thresholds, CN8 codes, required fields, file format, and deadline against current KSH (ksh.hu) guidance before use.*
