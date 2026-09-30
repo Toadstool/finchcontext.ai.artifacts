@@ -363,7 +363,7 @@ Transformez les livraisons intracommunautaires B2B (biens et prestations de serv
 - The ERTVA must be filed for every month in which such operations occur, regardless of amount (no threshold, unlike the EMEBI survey).
 - Filing is via the **DEBWEB2** online service on douane.gouv.fr (form entry or EMEBI-XML upload) by certified declarants.
 ---
-## Document structure (ERTVA → DEBWEB2/EMEBI-XML)
+## Structure (ERTVA → DEBWEB2/EMEBI-XML)
 ```
 En-tête (header)
    declarant SIREN, période (mois/année), flux = expédition, type = fiscal (ERTVA)
@@ -385,7 +385,7 @@ Récapitulatif
 ## Worked example (outline)
 ```
 En-tête: declarant SIREN=123456782, période 2026-05, expédition, ERTVA
-Ligne 1: TVA client DE811234567, régime 21 (biens), montant 80,000
+Ligne 1: TVA client DE811234565, régime 21 (biens), montant 80,000
 Ligne 2: TVA client BE0987654394, régime 30 (services B2B), montant 12,000
 Récap: total régime 21 = 80,000 ; total régime 30 = 12,000 ; 2 lignes
 ```
@@ -436,7 +436,7 @@ Transformez les données de TVA en déclaration CA3 (régime réel normal) trans
 
 ---
 
-## Document structure (CA3 → EDI-TVA)
+## Structure (CA3 → EDI-TVA)
 
 ```
 Identification   SIREN/SIRET, period, régime, return type
@@ -472,7 +472,7 @@ D — Résultat:
 ## Worked example (monthly, outline)
 
 ```
-Identification: SIRET=12345678900015, period 2025-05, régime réel normal
+Identification: SIRET=12345678200010, period 2025-05, régime réel normal
 A: ligne 01 base 200,000
 B: ligne 08 200,000 × 20% = 40,000 ; ligne 16 TVA brute = 40,000
 C: ligne 20 déductible (biens & services) 15,000 ; ligne 19 immobilisations 3,000 ; ligne 22 = 18,000
@@ -531,7 +531,7 @@ Convertissez les mouvements de biens intra-UE en enquête mensuelle statistique 
 
 ---
 
-## Document structure (EMEBI → DEBWEB2)
+## Structure (EMEBI → DEBWEB2)
 
 ```
 Header        period (month/year), flow (introduction / expédition), respondent (SIREN), survey reference

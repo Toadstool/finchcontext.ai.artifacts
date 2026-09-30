@@ -18,7 +18,7 @@
 
 ---
 
-## Document structure (ZM → XML)
+## Structure (ZM → XML)
 
 ```
 Header        reporting period (month/quarter + year), filer USt-IdNr., correction flag
@@ -48,9 +48,9 @@ Lines (per EU customer):
 ```
 Header: period Q2/2025, filer USt-IdNr. DE123456789
 Lines:
-   FR  FR15345678901   80,000   intra-Community supply of goods
+   FR  FR36345678908   80,000   intra-Community supply of goods
    NL  NL003456789B01  25,000   intra-Community service (§ 3a Abs. 2)
-   AT  ATU12345678      10,000   triangular transaction
+   AT  ATU12345675      10,000   triangular transaction
 ```
 
 Emitted as the ZM ELSTER XML and transmitted to the BZSt; totals reconcile with the UStVA.

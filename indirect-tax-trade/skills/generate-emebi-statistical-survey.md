@@ -18,7 +18,7 @@
 
 ---
 
-## Document structure (EMEBI → DEBWEB2)
+## Structure (EMEBI → DEBWEB2)
 
 ```
 Header        period (month/year), flow (introduction / expédition), respondent (SIREN), survey reference

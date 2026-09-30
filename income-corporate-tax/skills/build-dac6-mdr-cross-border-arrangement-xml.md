@@ -51,7 +51,7 @@ DAC6_Arrangement (version)
 
 ## Calculation rules / logic
 
-- **Hallmark selection** drives reportability: hallmarks **A, B and C1(b)(i)/(c)/(d)** require the **main-benefit test** (`MainBenefitTest1 = true`); hallmarks **C1(a)/(b)(ii), D and E** apply regardless (no main-benefit test).
+- **Hallmark selection** drives reportability: hallmarks **A, B and C1(b)(i)/(c)/(d)** require the **main-benefit test** (`MainBenefitTest1 = true`); hallmarks **C1(a)/(b)(ii), C2–C4, D and E** apply regardless (no main-benefit test).
 - `Amount` is the value of the arrangement in the relevant `currCode`.
 - `MessageTypeIndic` = `DAC6NEW` for a new disclosure, `DAC6ADD` for additional information referencing the existing `ArrangementID`, `DAC6REP` to replace, `DAC6DEL` to delete.
 

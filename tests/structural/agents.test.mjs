@@ -20,7 +20,7 @@ import { describe, it, expect } from "vitest";
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { createHash } from "node:crypto";
-import { ROOT, allSkills, allAgents } from "../lib/skills.mjs";
+import { ROOT, allSkills, allAgents, regionNames } from "../lib/skills.mjs";
 
 // Skills currently in no agent because their region's domain bundle sits below
 // the 3-skill threshold (build-agents.mjs emits no agent for it and another
@@ -166,15 +166,6 @@ function uuidv5(name) {
   b[8] = (b[8] & 0x3f) | 0x80;
   const x = b.toString("hex").slice(0, 32);
   return `${x.slice(0, 8)}-${x.slice(8, 12)}-${x.slice(12, 16)}-${x.slice(16, 20)}-${x.slice(20)}`;
-}
-
-// REGION_NAMES object literal from a builder script, as { key: displayName }.
-function regionNames(file) {
-  const src = readFileSync(join(ROOT, file), "utf8");
-  const body = src.match(/const REGION_NAMES = \{([\s\S]*?)\n\};/)[1];
-  return Object.fromEntries(
-    [...body.matchAll(/"?([\w-]+)"?:\s*"([^"]+)"/g)].map((m) => [m[1], m[2]])
-  );
 }
 
 describe("generated agents mirror their sources", () => {

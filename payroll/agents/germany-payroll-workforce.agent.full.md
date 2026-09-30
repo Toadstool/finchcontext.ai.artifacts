@@ -83,10 +83,10 @@ Beitragsnachweis-Datensatz (DSBD), per Beitragsgruppe:
 ```
 Einzugsstelle = AOK (Betriebsnummer …), month 2026-01
 Beitragspflichtiges Entgelt (one employee, below all ceilings) = 4,000.00 €
-  KV (Beitragsgruppenschlüssel 1111, allgemein incl. Zusatzbeitrag) … €
-  RV (Beitragsgruppenschlüssel 1111, voll) … €
-  AV (Beitragsgruppenschlüssel 1111) … €
-  PV (Beitragsgruppenschlüssel 1111, with surcharge if childless) … €
+  KV (group 1000, allgemein incl. Zusatzbeitrag) … €
+  RV (group 0100, voll) … €
+  AV (group 0010) … €
+  PV (group 0001, with surcharge if childless) … €
   + U1/U2 + U3 apportionments
 → Beträge per group, Fälligkeit = drittletzter Bankarbeitstag of January 2026
 ```
@@ -107,7 +107,7 @@ Transmitted as a DSBD dataset to the Einzugsstelle.
 
 ---
 
-*Last updated: 2026-09-27 — the DSBD layout moves to version 13 from 1.1.2026 and contribution rates/ceilings/PV surcharge change yearly; confirm the current record version, rates, Beitragsbemessungsgrenzen, and apportionment rates against current GKV-Spitzenverband / SV-Meldeportal guidance before use.*
+*Last updated: 2026-06-02 — the DSBD layout moves to version 13 from 1.1.2026 and contribution rates/ceilings/PV surcharge change yearly; confirm the current record version, rates, Beitragsbemessungsgrenzen, and apportionment rates against current GKV-Spitzenverband / SV-Meldeportal guidance before use.*
 
 > **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
 

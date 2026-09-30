@@ -250,7 +250,7 @@ Wandeln Sie innergemeinschaftliche Warenbewegungen in die Intrastat-Meldung (Int
 
 ---
 
-## Document structure (FORM → XML)
+## Structure (FORM → XML)
 
 ```
 header        reporting period (month/year), Versandweg, party + Meldenummer
@@ -283,7 +283,7 @@ line items (per commodity line):
 
 ```
 Period 05/2026, dispatches (Versendung), Meldenummer 1234567
-Line 1: Warennummer 84713000, partner FR, USt-IdNr. FR15345678901
+Line 1: Warennummer 84713000, partner FR, USt-IdNr. FR36345678908
         nature of transaction 11, transport mode 3 (road)
         Eigenmasse 250 kg, Rechnungsbetrag 18,500 EUR, statistischer Wert 18,700 EUR
 Line 2: Warennummer 39269097, partner NL, net mass 80 kg, value 2,400 EUR
@@ -342,7 +342,7 @@ Wandeln Sie die Jahressummen der Umsatzsteuer in die Umsatzsteuer-Jahreserkläru
 
 ---
 
-## Document structure (FORM → XML)
+## Structure (FORM → XML)
 
 ```
 header        tax year, Steuernummer, Finanzamt, filer/Berater data, correction flag
@@ -534,7 +534,7 @@ Wandeln Sie innergemeinschaftliche B2B-Umsätze in die Zusammenfassende Meldung 
 
 ---
 
-## Document structure (ZM → XML)
+## Structure (ZM → XML)
 
 ```
 Header        reporting period (month/quarter + year), filer USt-IdNr., correction flag
@@ -564,9 +564,9 @@ Lines (per EU customer):
 ```
 Header: period Q2/2025, filer USt-IdNr. DE123456789
 Lines:
-   FR  FR15345678901   80,000   intra-Community supply of goods
+   FR  FR36345678908   80,000   intra-Community supply of goods
    NL  NL003456789B01  25,000   intra-Community service (§ 3a Abs. 2)
-   AT  ATU12345678      10,000   triangular transaction
+   AT  ATU12345675      10,000   triangular transaction
 ```
 
 Emitted as the ZM ELSTER XML and transmitted to the BZSt; totals reconcile with the UStVA.
