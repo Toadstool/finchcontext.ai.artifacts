@@ -37,7 +37,7 @@ Récapitulatif
 ## Worked example (outline)
 ```
 En-tête: declarant SIREN=123456782, période 2026-05, expédition, ERTVA
-Ligne 1: TVA client DE811234567, régime 21 (biens), montant 80,000
+Ligne 1: TVA client DE811234565, régime 21 (biens), montant 80,000
 Ligne 2: TVA client BE0987654394, régime 30 (services B2B), montant 12,000
 Récap: total régime 21 = 80,000 ; total régime 30 = 12,000 ; 2 lignes
 ```
