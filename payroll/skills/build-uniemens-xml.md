@@ -78,7 +78,7 @@ The matricola INPS, **CSC** (codice statistico contributivo) and **codici di aut
   <Inps>
     <DenunciaIndividuale>
       <CodiceFiscale>RSSMRA80A01F205X</CodiceFiscale>
-      <DatiMittente><CodiceFiscale>01234567890</CodiceFiscale></DatiMittente>
+      <DatiMittente><CodiceFiscale>01234567897</CodiceFiscale></DatiMittente>
       <DatiRetributivi>
         <Qualifica1>1</Qualifica1>            <!-- operaio -->
         <TipoContribuzione>...</TipoContribuzione>
@@ -89,7 +89,7 @@ The matricola INPS, **CSC** (codice statistico contributivo) and **codici di aut
     </DenunciaIndividuale>
   </Inps>
   <DenunciaAziendale>
-    <CodiceFiscale>01234567890</CodiceFiscale>
+    <CodiceFiscale>01234567897</CodiceFiscale>
     <PeriodoDenuncia>2026-05</PeriodoDenuncia>
     <!-- totali contributi, conguagli, fondi -->
   </DenunciaAziendale>
@@ -114,4 +114,4 @@ The aggregate contribution (net of conguagli) is paid with **F24** by 16 June 20
 
 ---
 
-*Last updated: 2026-06-04 — confirm the active tracciato/schema version, codici, and Agenzia delle Entrate / SdI requirements against the current specifications before use.*
+*Last updated: 2026-09-27 — confirm the active tracciato/schema version, codici, and Agenzia delle Entrate / SdI requirements against the current specifications before use.*

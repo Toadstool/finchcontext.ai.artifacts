@@ -131,9 +131,9 @@ cut this year's income tax and build retirement savings.
       "confidence": "medium"
     },
     {
-      "lever": "garde_enfant",
+      "lever": "emploi_domicile",
       "title": "Claim the in-home childcare tax credit",
-      "legal_basis": "CGI art. 200 quater B",
+      "legal_basis": "CGI art. 199 sexdecies",
       "estimated_saving_eur": 4000,
       "assumptions": "50% credit on 8000 EUR of nanny costs, within the annual ceiling",
       "eligibility": "eligible: declared home employee, child under 6",

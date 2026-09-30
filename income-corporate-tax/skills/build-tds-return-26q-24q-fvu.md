@@ -5,7 +5,7 @@
 **Region:** India
 **Category:** Tax — TDS (withholding) returns
 **Does:** Takes a quarter's tax-deducted-at-source data and produces the quarterly **TDS return** — **Form 24Q** (TDS on salaries) or **Form 26Q** (TDS on non-salary payments to residents) — prepared in the **RPU** (Return Preparation Utility), validated through the **FVU** (File Validation Utility) to produce the uploadable **.fvu** file filed at the **TIN/Protean (NSDL)** facilitation centre or e-filing portal.
-**System:** Protean (NSDL) TIN — RPU + FVU; fixed/pipe-delimited text
+**System:** Protean (NSDL) TIN — RPU + FVU; caret-delimited text
 
 > TDS returns are filed **quarterly** by every deductor with a valid **TAN**. The RPU produces a delimited text file; the **FVU** validates it against the current File Format and emits the `.fvu` upload file plus a statistics/error report. The return has a **File Header (FH)**, **Batch Header (BH)**, **Challan detail (CD)** records (with **BSR code**, challan serial, deposit date), and **Deductee detail (DD)** records (PAN, amount paid, TDS, section). PANs that are invalid/absent attract **higher TDS (Section 206AA)**. File formats and section codes change every financial year — generate against the **current** RPU/FVU file format and re-validate before upload.
 
@@ -32,7 +32,7 @@
 
 ## File structure (RPU → FVU text)
 
-Pipe-delimited (`^`/`\t` in raw export) record types, in order:
+Caret-delimited (`^`/`\t` in raw export) record types, in order:
 
 ```
 FH | File Header        — record type, file count, upload type, FVU version
@@ -63,7 +63,7 @@ Each **DD** row references the **CD** challan it is paid under; the sum of DD TD
 
 ```
 FH ^ HD ^ 1 ^ R ^ ... ^ FVU_8.x
-BH ^ BH ^ 1 ^ 26Q ^ AABC12345D (TAN: BLRA12345B) ^ 2025-26 ^ Q1 ^
+BH ^ BH ^ 1 ^ 26Q ^ BLRA12345B ^ 2025-26 ^ Q1 ^
      Acme Components Pvt Ltd ^ 12 Industrial Layout, Bengaluru, 560058 ^
      Ramesh Kumar ^ Finance Manager ^ AABCU9603R
 CD ^ CD ^ 1 ^ 0240001 ^ 0510308 ^ 07/05/2025 ^ 5000.00 ^ 0.00 ^ 0.00 ^ 0.00 ^ 0.00 ^ 5000.00 ^ 194J ^ 2
@@ -88,4 +88,4 @@ Run the file through the **FVU**; on success it produces `<TAN>_<FY>_<Q>_26Q.fvu
 
 ---
 
-*Last updated: 2026-06-04 — confirm the active RPU/FVU file format version, section codes, rates, and filing/portal requirements against the current Protean (NSDL/TIN) and Income Tax Department specifications before use.*
+*Last updated: 2026-09-27 — confirm the active RPU/FVU file format version, section codes, rates, and filing/portal requirements against the current Protean (NSDL/TIN) and Income Tax Department specifications before use.*

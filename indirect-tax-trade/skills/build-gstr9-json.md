@@ -77,7 +77,7 @@ Every required table appears above. Many rows are split by tax head (`iamt`/`cam
 
 ```
 {
-  "gstin": "29AABCU9603R1ZM",
+  "gstin": "29AABCU9603R1ZJ",
   "fp": "032025",                         // FY 2024-25 → 032025
   "gt": 52000000.00,                       // aggregate turnover (Pt I)
   "sgt": 50000000.00,                      // sum of turnover declared in returns
@@ -171,11 +171,11 @@ Part II/III rows are auto-populated from GSTR-1/3B and are partly editable. Part
 
 ## Worked example (end-to-end)
 
-**Lakshmi Traders** (GSTIN `29AABCU9603R1ZM`, Karnataka) for **FY 2024-25** (`fp` = `032025`): aggregate turnover **₹5.20 crore**. B2B outward taxable base ₹4,00,00,000 (IGST ₹40,00,000; CGST ₹16,00,000; SGST ₹16,00,000 — 18% blended); B2C ₹50,00,000 (CGST ₹4,50,000 + SGST ₹4,50,000). Exempt supplies ₹70,00,000. ITC availed per GSTR-3B: IGST ₹30,00,000, CGST ₹12,00,000, SGST ₹12,00,000; section 17(5) reversal CGST ₹50,000 + SGST ₹50,000. Tax paid as below. No prior-year amendments; filed on time (no late fee).
+**Lakshmi Traders** (GSTIN `29AABCU9603R1ZJ`, Karnataka) for **FY 2024-25** (`fp` = `032025`): aggregate turnover **₹5.20 crore**. B2B outward taxable base ₹4,00,00,000 (IGST ₹40,00,000; CGST ₹16,00,000; SGST ₹16,00,000 — 18% blended); B2C ₹50,00,000 (CGST ₹4,50,000 + SGST ₹4,50,000). Exempt supplies ₹70,00,000. ITC availed per GSTR-3B: IGST ₹30,00,000, CGST ₹12,00,000, SGST ₹12,00,000; section 17(5) reversal CGST ₹50,000 + SGST ₹50,000. Tax paid as below. No prior-year amendments; filed on time (no late fee).
 
 ```json
 {
-  "gstin": "29AABCU9603R1ZM",
+  "gstin": "29AABCU9603R1ZJ",
   "fp": "032025",
   "gt": 52000000.00,
   "sgt": 52000000.00,
@@ -236,4 +236,4 @@ Normalisations and checks shown: FY 2024-25 → `fp` `032025`; turnover `₹5.20
 
 ---
 
-*Last updated: 2026-06-13 — confirm the active GSTR-9 offline-tool schema/version, table structure, late-fee slabs, and turnover thresholds against the current GSTN (gst.gov.in) specifications before use.*
+*Last updated: 2026-09-27 — confirm the active GSTR-9 offline-tool schema/version, table structure, late-fee slabs, and turnover thresholds against the current GSTN (gst.gov.in) specifications before use.*
