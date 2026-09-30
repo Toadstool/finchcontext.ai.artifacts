@@ -111,12 +111,12 @@ itc_reconciliation
 
 ```
 GSTR-2B b2b:
-  27ABCDE1234F1Z5 | INV-101 | 2026-05-10 | taxable 100000 | IGST 18000
-  27MNOPQ4321K1Z2 | INV-55  | 2026-05-08 | taxable 20000  | CGST 1800 SGST 1800
+  27ABCDE1234F1Z0 | INV-101 | 2026-05-10 | taxable 100000 | IGST 18000
+  27MNOPQ4321K1Z9 | INV-55  | 2026-05-08 | taxable 20000  | CGST 1800 SGST 1800
 Purchase register:
-  27ABCDE1234F1Z5 | INV-101 | 2026-05-10 | taxable 100000 | IGST 18000 | eligible
-  27ZZZZZ9999Z1Z9 | INV-77  | 2026-05-12 | taxable 50000  | IGST 9000  | eligible   (not in 2B)
-  27MNOPQ4321K1Z2 | INV-55  | 2026-05-08 | taxable 20000  | CGST 1800 SGST 1800 | blocked_17_5 (staff catering)
+  27ABCDE1234F1Z0 | INV-101 | 2026-05-10 | taxable 100000 | IGST 18000 | eligible
+  27ZZZZZ9999Z1Z8 | INV-77  | 2026-05-12 | taxable 50000  | IGST 9000  | eligible   (not in 2B)
+  27MNOPQ4321K1Z9 | INV-55  | 2026-05-08 | taxable 20000  | CGST 1800 SGST 1800 | blocked_17_5 (staff catering)
 ```
 
 ### After matching + classification (intermediate)
@@ -132,20 +132,20 @@ eligible ITC: IGST 18000 ; ineligible 17(5): 3600
 
 ```json
 {
-  "gstin": "27AAAAA0000A1Z5",
+  "gstin": "27AAAAA0000A1Z2",
   "period": "052026",
   "lines": [
-    { "gstin": "27ABCDE1234F1Z5", "invoice_no": "INV-101", "invoice_date": "2026-05-10",
+    { "gstin": "27ABCDE1234F1Z0", "invoice_no": "INV-101", "invoice_date": "2026-05-10",
       "taxable_2b": 100000, "taxable_books": 100000,
       "tax_2b": { "igst": 18000, "cgst": 0, "sgst": 0, "cess": 0 },
       "tax_books": { "igst": 18000, "cgst": 0, "sgst": 0, "cess": 0 },
       "status": "matched", "eligibility": "eligible" },
-    { "gstin": "27ZZZZZ9999Z1Z9", "invoice_no": "INV-77", "invoice_date": "2026-05-12",
+    { "gstin": "27ZZZZZ9999Z1Z8", "invoice_no": "INV-77", "invoice_date": "2026-05-12",
       "taxable_2b": 0, "taxable_books": 50000,
       "tax_2b": { "igst": 0, "cgst": 0, "sgst": 0, "cess": 0 },
       "tax_books": { "igst": 9000, "cgst": 0, "sgst": 0, "cess": 0 },
       "status": "in_books_not_in_2b", "eligibility": "eligible" },
-    { "gstin": "27MNOPQ4321K1Z2", "invoice_no": "INV-55", "invoice_date": "2026-05-08",
+    { "gstin": "27MNOPQ4321K1Z9", "invoice_no": "INV-55", "invoice_date": "2026-05-08",
       "taxable_2b": 20000, "taxable_books": 20000,
       "tax_2b": { "igst": 0, "cgst": 1800, "sgst": 1800, "cess": 0 },
       "tax_books": { "igst": 0, "cgst": 1800, "sgst": 1800, "cess": 0 },
@@ -161,7 +161,7 @@ eligible ITC: IGST 18000 ; ineligible 17(5): 3600
     "4D1": { "igst": 0, "cgst": 1800, "sgst": 1800, "cess": 0 }
   },
   "vendor_followup": [
-    { "gstin": "27ZZZZZ9999Z1Z9", "issue": "in_books_not_in_2b", "invoices": ["INV-77"] }
+    { "gstin": "27ZZZZZ9999Z1Z8", "issue": "in_books_not_in_2b", "invoices": ["INV-77"] }
   ]
 }
 ```

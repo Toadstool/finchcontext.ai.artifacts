@@ -7,7 +7,7 @@
 **Does:** Takes employee data and assembles the **social-insurance (社会保険: 健康保険・厚生年金保険) notifications** — qualification acquisition (資格取得届), loss (資格喪失届), and remuneration/change notifications — in the **e-Gov** electronic-application format (XML/CSV via the 届書作成プログラム) submitted to the Japan Pension Service / MHLW.
 **Spec:** Japan Pension Service / MHLW — e-Gov 電子申請 (GビズID), 届書作成プログラム CSV/XML
 
-> Social insurance in Japan bundles **health insurance (健康保険)** and **employees' pension (厚生年金保険)**; employers notify the **Japan Pension Service (日本年金機構)** of employee events electronically via **e-Gov** (authenticated with **GビズID**) or the 届書作成プログラム. This is distinct from **labour insurance (労働保険:** workers' comp + employment insurance, filed separately). Field names below follow the notification structure.
+> Social insurance in Japan bundles **health insurance (健康保険)** and **employees' pension (厚生年金保険)**; employers notify the **Japan Pension Service (日本年金機構)** of employee events electronically via **e-Gov** (authenticated with **GビズID**) or the 届書作成プログラム. This is distinct from **labour insurance** (労働保険: workers' comp + employment insurance, filed separately). Field names below follow the notification structure.
 
 ---
 

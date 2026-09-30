@@ -134,7 +134,7 @@ fund and 1,500 EUR of medical expenses. Goal: lower the overall tax burden.
       "assumptions": "3000 EUR deducted at 35% (only if staying on the ordinary regime)",
       "eligibility": "conditional: deduction is lost under the forfettario regime",
       "action": "If remaining ordinary, top up toward the 5164.57 EUR ceiling before year end",
-      "deadline": "2025-12-31",
+      "deadline": "2026-12-31",
       "confidence": "medium"
     }
   ],
@@ -175,4 +175,4 @@ Mandatory: `taxpayer`, at least one `recommendations[]`, `summary.total_estimate
 - [ ] Every figure flagged for current-year confirmation; missing inputs raised as questions
 - [ ] Output is valid JSON and the disclaimer is present
 
-*Last updated: 2026-06-19 — verify against the current IRPEF scaglioni and Legge di Bilancio before use.*
+*Last updated: 2026-09-27 — verify against the current IRPEF scaglioni and Legge di Bilancio before use.*

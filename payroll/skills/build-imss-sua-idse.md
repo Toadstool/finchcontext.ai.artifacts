@@ -50,7 +50,6 @@
 ```
 nss,sbc_diario,dias
 12345678901,500.00,30
-98765432109,1200.00,30
 ```
 
 ### After extraction + normalization (intermediate)
@@ -134,4 +133,4 @@ IMSS determination (SUA)
 - [ ] Employer/worker totals and amount payable reconcile to per-worker figures
 - [ ] Determined in SUA and paid via SIPARE by the 17th; movements confirmed in IDSE
 
-*Last updated: 2026-06-26 — verify the current IMSS branch rates, the UMA value, the 25-UMA cap and the employer risk premium against imss.gob.mx before paying.*
+*Last updated: 2026-09-27 — verify the current IMSS branch rates, the UMA value, the 25-UMA cap and the employer risk premium against imss.gob.mx before paying.*
