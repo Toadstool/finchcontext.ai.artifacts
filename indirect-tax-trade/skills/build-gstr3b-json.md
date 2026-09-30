@@ -35,7 +35,7 @@
 
 ```
 {
-  "gstin": "29AABCU9603R1ZM",
+  "gstin": "29AABCU9603R1ZJ",
   "ret_period": "052025",
   "sup_details": {
     "osup_det":    { "txval","iamt","camt","samt","csamt" },   // 3.1(a) outward taxable
@@ -74,7 +74,7 @@ Key rules: `iamt`=IGST, `camt`=CGST, `samt`=SGST, `csamt`=Cess. Inter-state outw
 
 ```json
 {
-  "gstin": "29AABCU9603R1ZM",
+  "gstin": "29AABCU9603R1ZJ",
   "ret_period": "052025",
   "sup_details": {
     "osup_det":  { "txval": 1500000.00, "iamt": 90000.00, "camt": 90000.00, "samt": 90000.00, "csamt": 0.00 },
@@ -123,4 +123,4 @@ Upload via the offline tool or GSP/API; the portal validates, offsets the liabil
 
 ---
 
-*Last updated: 2026-06-04 — confirm the active schema version, field codes, and portal/API requirements against the current GSTN (gst.gov.in) specifications before use.*
+*Last updated: 2026-09-27 — confirm the active schema version, field codes, and portal/API requirements against the current GSTN (gst.gov.in) specifications before use.*

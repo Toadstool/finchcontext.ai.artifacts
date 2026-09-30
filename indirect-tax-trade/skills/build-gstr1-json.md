@@ -38,7 +38,7 @@
 
 ```
 {
-  "gstin": "29AABCU9603R1ZM",
+  "gstin": "29AABCU9603R1ZJ",
   "fp": "052025",
   "version": "GST3.2.1",
   "hash": "hash",
@@ -68,13 +68,13 @@ Key rules: `rt` is the combined GST rate (e.g. `18` even though split into CGST 
 
 ```json
 {
-  "gstin": "29AABCU9603R1ZM",
+  "gstin": "29AABCU9603R1ZJ",
   "fp": "052025",
   "version": "GST3.2.1",
   "hash": "hash",
   "b2b": [
     {
-      "ctin": "29AAACR5055K1Z5",
+      "ctin": "29AAACN5055K1Z7",
       "inv": [
         {
           "inum": "INV-2025-0042",
@@ -124,4 +124,4 @@ Upload via the offline tool or GSP/API; the portal validates and returns a summa
 
 ---
 
-*Last updated: 2026-06-04 — confirm the active schema version, field codes, and portal/API requirements against the current GSTN (gst.gov.in) specifications before use.*
+*Last updated: 2026-09-27 — confirm the active schema version, field codes, and portal/API requirements against the current GSTN (gst.gov.in) specifications before use.*
