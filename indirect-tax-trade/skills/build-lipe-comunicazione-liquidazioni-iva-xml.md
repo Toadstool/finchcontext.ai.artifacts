@@ -14,7 +14,7 @@
 ## When this applies
 
 - A Partita IVA holder under ordinary VAT accounting must report each `LiquidazionePeriodica` for the quarter (one `Modulo` per month for monthly filers, one per quarter for trimestrali).
-- Submitted **quarterly**: Q1 by 31 May, Q2 by 30 September, Q3 by 30 November, Q4 by the annual VAT return deadline (the last LIPE can be embedded in the Dichiarazione IVA).
+- Submitted **quarterly**: Q1 by 31 May, Q2 by 16 September, Q3 by 30 November, Q4 by the annual VAT return deadline (the last LIPE can be embedded in the Dichiarazione IVA).
 - Excluded: subjects with no obligation to file the annual VAT return, or periods with no operations and no carried credit.
 
 ---
@@ -79,9 +79,9 @@ Comunicazione  identificativoSW=...
 <Comunicazione xmlns="urn:www.agenziaentrate.gov.it:specificheTecniche:sco:ivp"
                identificativoSW="EE">
   <Frontespizio>
-    <CodiceFiscale>01234567890</CodiceFiscale>
+    <CodiceFiscale>01234567897</CodiceFiscale>
     <AnnoImposta>2026</AnnoImposta>
-    <PartitaIVA>01234567890</PartitaIVA>
+    <PartitaIVA>01234567897</PartitaIVA>
     <CodiceFiscaleDichiarante>RSSMRA80A01F205X</CodiceFiscaleDichiarante>
     <CodiceCaricaDichiarante>1</CodiceCaricaDichiarante>
     <FirmaDichiarazione>1</FirmaDichiarazione>
@@ -112,9 +112,9 @@ The `ImportoDaVersare` of 13 200,00 is then paid via **F24** with the matching c
 - [ ] `TotaleOperazioniAttive/Passive` are imponibili (net), not VAT amounts
 - [ ] `IvaDovuta`/`IvaCredito` = `IvaEsigibile` − `IvaDetratta`; prior credit/debit and `Acconto` applied
 - [ ] `ImportoDaVersare` or `ImportoACredito` populated (not both), reconciling with the registri IVA
-- [ ] Quarterly deadlines met (Q1 31 May, Q2 30 Sep, Q3 30 Nov, Q4 with the annual return)
+- [ ] Quarterly deadlines met (Q1 31 May, Q2 16 Sep, Q3 30 Nov, Q4 with the annual return)
 - [ ] Figures reconcile with the F24 paid and the annual Dichiarazione IVA; passes Entratel controlli
 
 ---
 
-*Last updated: 2026-06-04 — confirm the active tracciato/schema version, codici, and Agenzia delle Entrate / SdI requirements against the current specifications before use.*
+*Last updated: 2026-09-27 — confirm the active tracciato/schema version, codici, and Agenzia delle Entrate / SdI requirements against the current specifications before use.*
