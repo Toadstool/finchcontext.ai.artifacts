@@ -87,14 +87,14 @@ Convert payments to suppliers into the Thai P.N.D.3 (individuals) and P.N.D.53 (
 ```
 payee_id,type,income,gross,rate
 3101200111111,individual,professional_fee,50000,0.03
-0105500111111,juristic,service_fee,200000,0.03
+0105500111115,juristic,service_fee,200000,0.03
 ```
 
 ### After extraction + normalization (intermediate)
 
 ```json
 {
-  "agent": { "taxId": "0105540001234" },
+  "agent": { "taxId": "0105540001230" },
   "period": "2026-03",
   "pnd3": {
     "lines": [
@@ -104,7 +104,7 @@ payee_id,type,income,gross,rate
   },
   "pnd53": {
     "lines": [
-      { "payeeId": "0105500111111", "incomeType": "service_fee", "gross": 200000.00, "rate": 0.03, "taxWithheld": 6000.00 }
+      { "payeeId": "0105500111115", "incomeType": "service_fee", "gross": 200000.00, "rate": 0.03, "taxWithheld": 6000.00 }
     ],
     "total": 6000.00
   }
@@ -163,7 +163,7 @@ Withholding filing
 - [ ] Payee tax IDs valid 13-digit numbers
 - [ ] Filed and remitted by the deadline via RD e-Filing
 
-*Last updated: 2026-06-26 — verify the withholding rates and the ภ.ง.ด.3 / ภ.ง.ด.53 form layouts against rd.go.th before filing.*
+*Last updated: 2026-09-27 — verify the withholding rates and the ภ.ง.ด.3 / ภ.ง.ด.53 form layouts against rd.go.th before filing.*
 
 > **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
 
@@ -440,7 +440,7 @@ Convert the monthly sales and purchase tax reports into the Thai P.P.30 (ภ.พ
 
 ## Worked example (end-to-end)
 
-**Example Co., Ltd.**, TIN **0105556000000**, period March 2026:
+**Example Co., Ltd.**, TIN **0105556000009**, period March 2026:
 
 | Item | Base THB | VAT THB |
 |---|---|---|
@@ -452,7 +452,7 @@ Net VAT = 70,000 − 42,000 = **THB 28,000 payable**.
 
 ```json
 {
-  "tin": "0105556000000",
+  "tin": "0105556000009",
   "period": { "year": 2026, "month": 3 },
   "currency": "THB",
   "lines": {
@@ -484,7 +484,7 @@ Normalisations shown: output tax recomputed (7% × 1,000,000 = 70,000); zero-rat
 
 ---
 
-*Last updated: 2026-06-24 — verify the current Thai VAT rate, P.P.30 lines, non-claimable input rules and e-Filing deadlines against the active Revenue Department specification before use.*
+*Last updated: 2026-09-27 — verify the current Thai VAT rate, P.P.30 lines, non-claimable input rules and e-Filing deadlines against the active Revenue Department specification before use.*
 
 > **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
 
@@ -583,7 +583,7 @@ Convert monthly payroll into the Thai P.N.D.1 withholding return — PIT withhel
 
 ## Worked example (end-to-end)
 
-**Example Co., Ltd.**, employee tax ID **1234567890123**, monthly salary **THB 60,000**, in Social Security, March 2026 (illustrative projection):
+**Example Co., Ltd.**, employee tax ID **1234567890121**, monthly salary **THB 60,000**, in Social Security, March 2026 (illustrative projection):
 
 | Item | THB |
 |---|---|
@@ -597,14 +597,14 @@ P.N.D.1 remittance (this employee) = **THB 3,500**; SSO remittance = 750 + 750 =
 
 ```json
 {
-  "employerTaxId": "0105556000000",
+  "employerTaxId": "0105556000009",
   "period": "2026-03",
   "currency": "THB",
   "pnd1": [
-    { "taxId": "1234567890123", "incomePaid": 60000, "taxWithheld": 3500, "netPaid": 55750 }
+    { "taxId": "1234567890121", "incomePaid": 60000, "taxWithheld": 3500, "netPaid": 55750 }
   ],
   "sso": [
-    { "taxId": "1234567890123", "employee": 750, "employer": 750 }
+    { "taxId": "1234567890121", "employee": 750, "employer": 750 }
   ],
   "pnd1_remittance": 3500
 }
@@ -626,7 +626,7 @@ Normalisations shown: PIT via the projected-annual method (not a flat %); SSO at
 
 ---
 
-*Last updated: 2026-06-24 — verify the current Thai PIT brackets, personal allowances, the employment-expense deduction, the Social Security rate/ceiling and P.N.D.1 filing dates against the active Revenue Department / SSO specification before use.*
+*Last updated: 2026-09-27 — verify the current Thai PIT brackets, personal allowances, the employment-expense deduction, the Social Security rate/ceiling and P.N.D.1 filing dates against the active Revenue Department / SSO specification before use.*
 
 > **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
 
@@ -693,8 +693,8 @@ Convert payroll into the Thai SSO monthly contribution return (ส.ป.ส.1-10)
 
 ```
 id,wage
-1234567890123,30000
-9876543210987,12000
+1234567890121,30000
+9876543210989,12000
 ```
 
 ### After extraction + normalization (intermediate)
@@ -705,8 +705,8 @@ id,wage
   "period": "2026-03",
   "rate": 0.05,
   "employees": [
-    { "id": "1234567890123", "wage": 30000.00, "wageCapped": 15000.00, "employee": 750.00, "employer": 750.00 },
-    { "id": "9876543210987", "wage": 12000.00, "wageCapped": 12000.00, "employee": 600.00, "employer": 600.00 }
+    { "id": "1234567890121", "wage": 30000.00, "wageCapped": 15000.00, "employee": 750.00, "employer": 750.00 },
+    { "id": "9876543210989", "wage": 12000.00, "wageCapped": 12000.00, "employee": 600.00, "employer": 600.00 }
   ],
   "totals": { "employee": 1350.00, "employer": 1350.00, "remittance": 2700.00 }
 }
@@ -766,7 +766,7 @@ SSO contribution
 - [ ] Fund totals and remittance reconcile to the per-employee figures
 - [ ] Filed and remitted by the 15th via the SSO e-Service
 
-*Last updated: 2026-06-26 — verify the current SSO contribution rate, wage base and the ส.ป.ส.1-10 layout against sso.go.th before filing.*
+*Last updated: 2026-09-27 — verify the current SSO contribution rate, wage base and the ส.ป.ส.1-10 layout against sso.go.th before filing.*
 
 > **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
 

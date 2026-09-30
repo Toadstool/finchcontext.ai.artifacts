@@ -106,7 +106,7 @@ A quarterly filer in Ontario (HST 13%): $200,000 taxable sales, $26,000 HST coll
 
 ```
 GST/HST NETFILE — Form GST34
-Business Number:        123456789 RT0001
+Business Number:        123456782 RT0001
 Reporting period:       2025-04-01 to 2025-06-30
 
 Line 101  Sales and other revenue ............... 200,000.00
@@ -438,7 +438,7 @@ Certified software emits the CRA `.cor` transmission output for CIF.
 ## Worked example (summary, outline)
 
 ```
-BN: 123456789RC0001   Tax year: 2025-01-01 to 2025-12-31
+BN: 123456782RC0001   Tax year: 2025-01-01 to 2025-12-31
 GIFI S125 net income (accounting):         500,000
 Schedule 1 add-backs (50% meals, CCA adj):  +40,000  /  CCA (S8): -60,000
 Taxable income:                             480,000
@@ -459,7 +459,7 @@ Part I tax after SBD + provincial:          (per rates) ...
 
 ---
 
-*Last updated: 2026-06-04 — confirm the active T2 return, GIFI codes, schedule versions, and Corporation Internet Filing requirements against the current Canada Revenue Agency specifications before use.*
+*Last updated: 2026-09-27 — confirm the active T2 return, GIFI codes, schedule versions, and Corporation Internet Filing requirements against the current Canada Revenue Agency specifications before use.*
 
 > **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
 

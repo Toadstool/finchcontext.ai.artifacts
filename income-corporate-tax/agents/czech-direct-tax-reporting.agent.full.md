@@ -87,7 +87,7 @@ Settlement:      advances paid (zálohy) → balance to pay or refund
 ## Worked example (outline)
 
 ```
-Header: DIČ=CZ12345678, period 2025-01-01..2025-12-31, type=řádné
+Header: DIČ=CZ12345679, period 2025-01-01..2025-12-31, type=řádné
 ř.10 accounting profit 5,000,000
 ř.40 + non-deductible expenses 300,000 ; ř.50 + depreciation diff 200,000
 ř.110 − exempt dividends 500,000
@@ -113,7 +113,7 @@ Emitted as a DPPDP XML and submitted via EPO / DIS+ (data box for mandatory file
 
 ---
 
-*Last updated: 2026-06-04 — confirm the current CIT rate, DPPDP schema version, depreciation and loss-relief rules, rounding, and the filing deadline against current Finanční správa (financnisprava.gov.cz) guidance before use.*
+*Last updated: 2026-09-27 — confirm the current CIT rate, DPPDP schema version, depreciation and loss-relief rules, rounding, and the filing deadline against current Finanční správa (financnisprava.gov.cz) guidance before use.*
 
 > **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
 
@@ -178,7 +178,7 @@ Declaration      submitter, date
 ## Worked example (zálohová daň, outline)
 
 ```
-Header: DIČ=CZ12345678, year 2025, kind=zálohová, type=řádné
+Header: DIČ=CZ12345679, year 2025, kind=zálohová, type=řádné
 Monthly: Jan advances withheld 120,000 / remitted 120,000 ... Dec ...
 Annual: tax withheld 1,440,000 ; daňový bonus paid 60,000 ; remitted 1,380,000
 Difference: 0 (reconciled)
@@ -201,7 +201,7 @@ Emitted as a VYUCTSD XML and submitted via EPO/MOJE daně (data box for mandator
 
 ---
 
-*Last updated: 2026-06-04 — confirm the current VYUCTSD schema version, withholding rates, attachment requirements, rounding, and deadlines against current Finanční správa (financnisprava.gov.cz) guidance before use.*
+*Last updated: 2026-09-27 — confirm the current VYUCTSD schema version, withholding rates, attachment requirements, rounding, and deadlines against current Finanční správa (financnisprava.gov.cz) guidance before use.*
 
 > **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
 
@@ -357,7 +357,7 @@ Submission        upload / online form completion via DANTE WEB / Respondent Por
 ## Worked example (quarterly P-survey, outline)
 
 ```
-Identification: IČO=12345678, survey=P 5-01, period 2026-Q1
+Identification: IČO=12345679, survey=P 5-01, period 2026-Q1
 Variables: revenue from own products/services 12,500 (CZK thousand)
            average registered headcount 48 ; wage costs 9,800 (CZK thousand)
            CZ-NACE main activity 25.62
@@ -378,7 +378,7 @@ Completed in DANTE WEB / the Respondent Portal; the portal's edit checks must pa
 
 ---
 
-*Last updated: 2026-06-04 — confirm the current survey form definitions, classification (CZ-NACE/CZ-CPA) versions, the 2026 DANTE WEB / Respondent Portal change, and deadlines against current ČSÚ (csu.gov.cz, dante.gov.cz) guidance before use.*
+*Last updated: 2026-09-27 — confirm the current survey form definitions, classification (CZ-NACE/CZ-CPA) versions, the 2026 DANTE WEB / Respondent Portal change, and deadlines against current ČSÚ (csu.gov.cz, dante.gov.cz) guidance before use.*
 
 > **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
 
@@ -444,7 +444,7 @@ Signature / channel data box message OR qualified e-signature via ePodatelna
 ## Worked example (small s.r.o., outline)
 
 ```
-Filer: IČO=12345678, registry court = Městský soud v Praze
+Filer: IČO=12345679, registry court = Městský soud v Praze
 Documents:
    Rozvaha 2025 (PDF), Příloha 2025 (PDF)   [small unaudited: P&L may be omitted]
    Rozhodnutí valné hromady o schválení a rozdělení zisku (PDF)
@@ -466,7 +466,7 @@ Submitted as a data-box message (or via the veřejný rejstřík ePodatelna); th
 
 ---
 
-*Last updated: 2026-06-04 — confirm the current size-category document requirements, accepted formats, the tax-administration onward-filing option, and deadlines against current Ministerstvo spravedlnosti / veřejný rejstřík (justice.cz, or.justice.cz) guidance before use.*
+*Last updated: 2026-09-27 — confirm the current size-category document requirements, accepted formats, the tax-administration onward-filing option, and deadlines against current Ministerstvo spravedlnosti / veřejný rejstřík (justice.cz, or.justice.cz) guidance before use.*
 
 > **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
 

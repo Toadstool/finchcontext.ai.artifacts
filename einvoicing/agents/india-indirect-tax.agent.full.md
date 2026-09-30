@@ -108,7 +108,7 @@ Key rules: `IsServc` is `Y` for SAC (services) / `N` for HSN (goods). State code
     "Addr1": "12 Industrial Layout", "Loc": "Bengaluru", "Pin": 560058, "Stcd": "29"
   },
   "BuyerDtls": {
-    "Gstin": "29AAACR5055K1Z3", "LglNm": "Nilgiri Traders",
+    "Gstin": "29AAACN5055K1Z7", "LglNm": "Nilgiri Traders",
     "Pos": "29", "Addr1": "5 MG Road", "Loc": "Bengaluru", "Pin": 560001, "Stcd": "29"
   },
   "ItemList": [
@@ -216,11 +216,11 @@ Convert consignment and transport data into the NIC E-Way Bill JSON for the e-Wa
   "docType": "INV",
   "docNo": "INV-2025-0042",
   "docDate": "04/06/2025",
-  "fromGstin": "29AABCU9603R1ZM",
+  "fromGstin": "29AABCU9603R1ZJ",
   "fromTrdName": "Acme Components Pvt Ltd",
   "fromAddr1": "12 Industrial Layout", "fromPlace": "Bengaluru",
   "fromPincode": 560058, "fromStateCode": "29", "actFromStateCode": "29",
-  "toGstin": "27AAACR5055K1Z9",
+  "toGstin": "27AAACS5055K1Z6",
   "toTrdName": "Sahyadri Traders",
   "toAddr1": "44 MIDC", "toPlace": "Pune",
   "toPincode": 411019, "toStateCode": "27", "actToStateCode": "27",
@@ -257,11 +257,11 @@ Key rules: state codes are the 2-digit GST state codes. **Inter-state** (supplie
   "docType": "INV",
   "docNo": "INV-2025-0042",
   "docDate": "04/06/2025",
-  "fromGstin": "29AABCU9603R1ZM",
+  "fromGstin": "29AABCU9603R1ZJ",
   "fromTrdName": "Acme Components Pvt Ltd",
   "fromAddr1": "12 Industrial Layout", "fromPlace": "Bengaluru",
   "fromPincode": 560058, "fromStateCode": "29", "actFromStateCode": "29",
-  "toGstin": "27AAACR5055K1Z9",
+  "toGstin": "27AAACS5055K1Z6",
   "toTrdName": "Sahyadri Traders",
   "toAddr1": "44 MIDC", "toPlace": "Pune",
   "toPincode": 411019, "toStateCode": "27", "actToStateCode": "27",
@@ -311,7 +311,7 @@ Carry the EWB number with the consignment; update Part B on any vehicle change.
 
 ---
 
-*Last updated: 2026-06-04 — confirm the active schema version, field codes, distance/validity rules, and portal/API requirements against the current NIC (ewaybillgst.gov.in) specifications before use.*
+*Last updated: 2026-09-27 — confirm the active schema version, field codes, distance/validity rules, and portal/API requirements against the current NIC (ewaybillgst.gov.in) specifications before use.*
 
 > **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
 
@@ -367,7 +367,7 @@ Convert a period's sales data into the GSTR-1 offline-utility JSON for the GST p
 
 ```
 {
-  "gstin": "29AABCU9603R1ZM",
+  "gstin": "29AABCU9603R1ZJ",
   "fp": "052025",
   "version": "GST3.2.1",
   "hash": "hash",
@@ -397,13 +397,13 @@ Key rules: `rt` is the combined GST rate (e.g. `18` even though split into CGST 
 
 ```json
 {
-  "gstin": "29AABCU9603R1ZM",
+  "gstin": "29AABCU9603R1ZJ",
   "fp": "052025",
   "version": "GST3.2.1",
   "hash": "hash",
   "b2b": [
     {
-      "ctin": "29AAACR5055K1Z5",
+      "ctin": "29AAACN5055K1Z7",
       "inv": [
         {
           "inum": "INV-2025-0042",
@@ -453,7 +453,7 @@ Upload via the offline tool or GSP/API; the portal validates and returns a summa
 
 ---
 
-*Last updated: 2026-06-04 — confirm the active schema version, field codes, and portal/API requirements against the current GSTN (gst.gov.in) specifications before use.*
+*Last updated: 2026-09-27 — confirm the active schema version, field codes, and portal/API requirements against the current GSTN (gst.gov.in) specifications before use.*
 
 > **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
 
@@ -506,7 +506,7 @@ Convert summary GST figures into the GSTR-3B offline-utility JSON for the GST po
 
 ```
 {
-  "gstin": "29AABCU9603R1ZM",
+  "gstin": "29AABCU9603R1ZJ",
   "ret_period": "052025",
   "sup_details": {
     "osup_det":    { "txval","iamt","camt","samt","csamt" },   // 3.1(a) outward taxable
@@ -545,7 +545,7 @@ Key rules: `iamt`=IGST, `camt`=CGST, `samt`=SGST, `csamt`=Cess. Inter-state outw
 
 ```json
 {
-  "gstin": "29AABCU9603R1ZM",
+  "gstin": "29AABCU9603R1ZJ",
   "ret_period": "052025",
   "sup_details": {
     "osup_det":  { "txval": 1500000.00, "iamt": 90000.00, "camt": 90000.00, "samt": 90000.00, "csamt": 0.00 },
@@ -594,7 +594,7 @@ Upload via the offline tool or GSP/API; the portal validates, offsets the liabil
 
 ---
 
-*Last updated: 2026-06-04 — confirm the active schema version, field codes, and portal/API requirements against the current GSTN (gst.gov.in) specifications before use.*
+*Last updated: 2026-09-27 — confirm the active schema version, field codes, and portal/API requirements against the current GSTN (gst.gov.in) specifications before use.*
 
 > **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
 
@@ -689,7 +689,7 @@ Every required table appears above. Many rows are split by tax head (`iamt`/`cam
 
 ```
 {
-  "gstin": "29AABCU9603R1ZM",
+  "gstin": "29AABCU9603R1ZJ",
   "fp": "032025",                         // FY 2024-25 → 032025
   "gt": 52000000.00,                       // aggregate turnover (Pt I)
   "sgt": 50000000.00,                      // sum of turnover declared in returns
@@ -783,11 +783,11 @@ Part II/III rows are auto-populated from GSTR-1/3B and are partly editable. Part
 
 ## Worked example (end-to-end)
 
-**Lakshmi Traders** (GSTIN `29AABCU9603R1ZM`, Karnataka) for **FY 2024-25** (`fp` = `032025`): aggregate turnover **₹5.20 crore**. B2B outward taxable base ₹4,00,00,000 (IGST ₹40,00,000; CGST ₹16,00,000; SGST ₹16,00,000 — 18% blended); B2C ₹50,00,000 (CGST ₹4,50,000 + SGST ₹4,50,000). Exempt supplies ₹70,00,000. ITC availed per GSTR-3B: IGST ₹30,00,000, CGST ₹12,00,000, SGST ₹12,00,000; section 17(5) reversal CGST ₹50,000 + SGST ₹50,000. Tax paid as below. No prior-year amendments; filed on time (no late fee).
+**Lakshmi Traders** (GSTIN `29AABCU9603R1ZJ`, Karnataka) for **FY 2024-25** (`fp` = `032025`): aggregate turnover **₹5.20 crore**. B2B outward taxable base ₹4,00,00,000 (IGST ₹40,00,000; CGST ₹16,00,000; SGST ₹16,00,000 — 18% blended); B2C ₹50,00,000 (CGST ₹4,50,000 + SGST ₹4,50,000). Exempt supplies ₹70,00,000. ITC availed per GSTR-3B: IGST ₹30,00,000, CGST ₹12,00,000, SGST ₹12,00,000; section 17(5) reversal CGST ₹50,000 + SGST ₹50,000. Tax paid as below. No prior-year amendments; filed on time (no late fee).
 
 ```json
 {
-  "gstin": "29AABCU9603R1ZM",
+  "gstin": "29AABCU9603R1ZJ",
   "fp": "032025",
   "gt": 52000000.00,
   "sgt": 52000000.00,
@@ -848,7 +848,7 @@ Normalisations and checks shown: FY 2024-25 → `fp` `032025`; turnover `₹5.20
 
 ---
 
-*Last updated: 2026-06-13 — confirm the active GSTR-9 offline-tool schema/version, table structure, late-fee slabs, and turnover thresholds against the current GSTN (gst.gov.in) specifications before use.*
+*Last updated: 2026-09-27 — confirm the active GSTR-9 offline-tool schema/version, table structure, late-fee slabs, and turnover thresholds against the current GSTN (gst.gov.in) specifications before use.*
 
 > **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
 
@@ -873,7 +873,7 @@ Convert a GSTR-2B JSON and purchase register into an ITC reconciliation report (
 **Does:** Takes the downloaded **GSTR-2B JSON** and the buyer's **purchase register** and produces an invoice-level **ITC reconciliation report** (JSON) — match status, mismatches, ineligible ITC under section 17(5), a vendor follow-up list, and the eligible ITC figures for GSTR-3B table 4.
 **Standard:** GSTN GSTR-2B (auto-drafted ITC statement) reconciled to books; output feeds GSTR-3B Table 4.
 
-> GSTR-2B is a **static** monthly statement (generated on the 14th). ITC is generally available only for invoices appearing in GSTR-2B (Rule 36(4) / section 16(2)(aa)). The AI matches and classifies; the taxpayer confirms eligibility and follows up with vendors before claiming. Verify cut-off dates and the current Rule 16(4) time limit.
+> GSTR-2B is a **static** monthly statement (generated on the 14th). ITC is generally available only for invoices appearing in GSTR-2B (Rule 36(4) / section 16(2)(aa)). The AI matches and classifies; the taxpayer confirms eligibility and follows up with vendors before claiming. Verify cut-off dates and the current section 16(4) time limit.
 
 ---
 
@@ -964,7 +964,7 @@ itc_reconciliation
 ## Calculation rules
 
 - **Tolerance**: |taxable_2b − taxable_books| ≤ ₹1 and each tax head ≤ ₹1 ⇒ `matched`; otherwise `mismatch_value`.
-- **Eligible ITC** = Σ tax heads of `matched`/`mismatch` lines that are `eligible` **and** present in 2B.
+- **Eligible ITC** = Σ tax heads of `matched`/`mismatch_value` lines that are `eligible` **and** present in 2B.
 - **Ineligible ITC (17(5))** = Σ tax heads flagged `blocked_17_5` (report in 4D1; if availed then reversed, also reflect in 4B).
 - **GSTR-3B 4A5** = eligible IGST/CGST/SGST/cess available from 2B for the period.
 - Recompute every total from the line set; flag mismatches with the books.
@@ -976,7 +976,9 @@ itc_reconciliation
 ### Input — GSTR-2B (excerpt) + purchase register
 
 ```
-GSTR-2B b2b: 27ABCDE1234F1Z5 | INV-101 | 2026-05-10 | taxable 100000 | IGST 18000
+GSTR-2B b2b:
+  27ABCDE1234F1Z5 | INV-101 | 2026-05-10 | taxable 100000 | IGST 18000
+  27MNOPQ4321K1Z2 | INV-55  | 2026-05-08 | taxable 20000  | CGST 1800 SGST 1800
 Purchase register:
   27ABCDE1234F1Z5 | INV-101 | 2026-05-10 | taxable 100000 | IGST 18000 | eligible
   27ZZZZZ9999Z1Z9 | INV-77  | 2026-05-12 | taxable 50000  | IGST 9000  | eligible   (not in 2B)
@@ -1042,11 +1044,11 @@ Normalisations shown: keys built as GSTIN+invoice+date; INV-77 deferred (not in 
 - [ ] Eligible ITC counts only invoices present in GSTR-2B (Rule 36(4) / 16(2)(aa))
 - [ ] GSTR-3B Table 4 figures (4A5, 4B, 4D1) reconcile to the summary
 - [ ] Vendor follow-up list covers all in-books-not-in-2B and mismatches
-- [ ] Totals recomputed from lines; ITC time-limit (Rule 16(4)) considered before claiming
+- [ ] Totals recomputed from lines; ITC time-limit (section 16(4)) considered before claiming
 
 ---
 
-*Last updated: 2026-06-13 — verify current ITC eligibility rules (36(4), 16(2)(aa), 16(4)), section 17(5) list, and GSTR-3B Table 4 structure before use.*
+*Last updated: 2026-09-27 — verify current ITC eligibility rules (36(4), 16(2)(aa), 16(4)), section 17(5) list, and GSTR-3B Table 4 structure before use.*
 
 > **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
 

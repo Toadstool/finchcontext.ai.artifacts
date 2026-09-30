@@ -172,7 +172,7 @@ Each VAT breakdown group (`ram:ApplicableTradeTax` under settlement) needs `Cate
       <ram:SellerTradeParty>
         <ram:Name>Acme GmbH</ram:Name>
         <ram:PostalTradeAddress><ram:PostcodeCode>10115</ram:PostcodeCode><ram:LineOne>Beispielstr. 1</ram:LineOne><ram:CityName>Berlin</ram:CityName><ram:CountryID>DE</ram:CountryID></ram:PostalTradeAddress>
-        <ram:SpecifiedTaxRegistration><ram:ID schemeID="VA">DE123456789</ram:ID></ram:SpecifiedTaxRegistration>
+        <ram:SpecifiedTaxRegistration><ram:ID schemeID="VA">DE123456788</ram:ID></ram:SpecifiedTaxRegistration>
       </ram:SellerTradeParty>
       <ram:BuyerTradeParty>
         <ram:Name>Kunde AG</ram:Name>
@@ -562,11 +562,11 @@ Lines (per EU customer):
 ## Worked example (quarterly, outline)
 
 ```
-Header: period Q2/2025, filer USt-IdNr. DE123456789
+Header: period Q2/2025, filer USt-IdNr. DE123456788
 Lines:
    FR  FR36345678908   80,000   intra-Community supply of goods
-   NL  NL003456789B01  25,000   intra-Community service (§ 3a Abs. 2)
-   AT  ATU12345678      10,000   triangular transaction
+   NL  NL003456729B01  25,000   intra-Community service (§ 3a Abs. 2)
+   AT  ATU12345675      10,000   triangular transaction
 ```
 
 Emitted as the ZM ELSTER XML and transmitted to the BZSt; totals reconcile with the UStVA.

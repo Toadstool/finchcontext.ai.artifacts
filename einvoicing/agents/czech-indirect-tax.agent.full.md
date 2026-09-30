@@ -295,7 +295,7 @@ Settlement:
 ## Worked example (monthly, outline)
 
 ```
-Header: DIČ=CZ12345678, period 2025-05, type=řádné
+Header: DIČ=CZ12345679, period 2025-05, type=řádné
 Output:  ř.1 base 1,000,000 → VAT 210,000 (standard)
 Input:   ř.40 deduction 105,000 (standard)
 Settle:  ř.62 = 210,000 ; ř.63 = 105,000 → ř.64 tax liability = 105,000 CZK
@@ -384,9 +384,9 @@ C     control totals reconciling to DPHDP3 lines
 ## Worked example (monthly, outline)
 
 ```
-Header: DIČ=CZ12345678, period 2025-05, type=řádné
-A.4: doc INV-1001, customer DIČ=CZ87654321, base 1,000,000 + VAT 210,000 (standard)
-B.2: doc SUP-220, supplier DIČ=CZ11223344, base 500,000 + VAT 105,000 (standard)
+Header: DIČ=CZ12345679, period 2025-05, type=řádné
+A.4: doc INV-1001, customer DIČ=CZ87654326, base 1,000,000 + VAT 210,000 (standard)
+B.2: doc SUP-220, supplier DIČ=CZ11223341, base 500,000 + VAT 105,000 (standard)
 C:   Σ A.4 base 1,000,000 ↔ DPHDP3 ř.1 ; Σ B.2 VAT 105,000 ↔ ř.40
 ```
 
@@ -406,7 +406,7 @@ Emitted as a DPHKH1 XML and submitted via EPO/MOJE daně together with the perio
 
 ---
 
-*Last updated: 2026-06-04 — confirm the current DPHKH1 schema version, the reporting threshold, VAT rates, and deadlines against current Finanční správa (financnisprava.gov.cz) guidance before use.*
+*Last updated: 2026-09-27 — confirm the current DPHKH1 schema version, the reporting threshold, VAT rates, and deadlines against current Finanční správa (financnisprava.gov.cz) guidance before use.*
 
 > **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
 
@@ -474,7 +474,7 @@ Commodity line(s) — one per CN8 + nature combination:
 ## Worked example (dispatches, outline)
 
 ```
-Header: IČO=12345678, period 2026-04, flow=odeslání
+Header: IČO=12345679, period 2026-04, flow=odeslání
 Line: KN=84713000, partner state=DE, transakce=11 (sale),
       net mass 120 kg, invoiced value 250,000 CZK
 ```
@@ -495,7 +495,7 @@ Emitted as an Intrastat XML and uploaded via InstatOnline (a separate file is fi
 
 ---
 
-*Last updated: 2026-06-04 — confirm the current Intrastat thresholds, CN nomenclature year, transaction/simplification codes, value rules, and the deadline against current Celní správa / ČSÚ (celnisprava.cz, csu.gov.cz) guidance before use.*
+*Last updated: 2026-09-27 — confirm the current Intrastat thresholds, CN nomenclature year, transaction/simplification codes, value rules, and the deadline against current Celní správa / ČSÚ (celnisprava.cz, csu.gov.cz) guidance before use.*
 
 > **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
 

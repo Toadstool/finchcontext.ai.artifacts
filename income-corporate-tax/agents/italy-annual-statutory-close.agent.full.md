@@ -88,7 +88,7 @@ Convert payroll year-end and freelance-payment data into the Certificazione Unic
 |---|---|
 | Causale of the payment | `1` (causale, letter code) |
 | Gross amount paid in the year | `4` (ammontare lordo corrisposto) |
-| Non-taxable share (e.g. 4% cassa? regime forfetario) | `5`–`7` per the annual instructions |
+| Non-taxable share (e.g. 4% cassa, regime forfetario) | `5`–`7` per the annual instructions |
 | Taxable base | `8` (imponibile) |
 | Withholding on account (20%) | `9` (ritenute a titolo d'acconto) |
 
@@ -101,7 +101,7 @@ Convert payroll year-end and freelance-payment data into the Certificazione Unic
 ### Input — payroll + accounts year-end export (pasted)
 
 ```
-Sostituto: Esempio S.r.l., CF 01234567890, Milano
+Sostituto: Esempio S.r.l., CF 01234567897, Milano
 Anno d'imposta 2025 (modello CU 2026)
 
 Dipendente: ROSSI MARIO, CF RSSMRA80A01F205X, tempo indeterminato
@@ -109,7 +109,7 @@ Dipendente: ROSSI MARIO, CF RSSMRA80A01F205X, tempo indeterminato
   Ritenute IRPEF: 7.850,00   Add.le regionale: 561,32
   Add.le comunale acconto: 48,60  saldo: 113,40
 
-Autonomo: BIANCHI LAURA, CF BNCLRA75B41F205Y, causale A (professionista)
+Autonomo: BIANCHI LAURA, CF BNCLRA75B41F205I, causale A (professionista)
   Compensi lordi 2025: 12.000,00   Imponibile: 12.000,00
   Ritenuta d'acconto 20%: 2.400,00
 ```
@@ -120,14 +120,14 @@ Autonomo: BIANCHI LAURA, CF BNCLRA75B41F205Y, causale A (professionista)
 {
   "modelYear": 2026,
   "incomeYear": 2025,
-  "sostituto": {"cf": "01234567890", "name": "Esempio S.r.l.", "comune": "Milano"},
+  "sostituto": {"cf": "01234567897", "name": "Esempio S.r.l.", "comune": "Milano"},
   "dipendenti": [{
     "cf": "RSSMRA80A01F205X", "cognome": "ROSSI", "nome": "MARIO",
     "punti": {"1": 32400.00, "6": 365, "21": 7850.00, "22": 561.32,
               "26": 48.60, "27": 113.40}
   }],
   "autonomi": [{
-    "cf": "BNCLRA75B41F205Y", "cognome": "BIANCHI", "nome": "LAURA",
+    "cf": "BNCLRA75B41F205I", "cognome": "BIANCHI", "nome": "LAURA",
     "punti": {"1": "A", "4": 12000.00, "8": 12000.00, "9": 2400.00}
   }],
   "totals": {"ritenuteDipendenti": 7850.00, "ritenuteAutonomi": 2400.00}
@@ -138,12 +138,12 @@ Autonomo: BIANCHI LAURA, CF BNCLRA75B41F205Y, causale A (professionista)
 
 ```
 Record A  (testata)         : fornitura CU, anno modello 2026, codice fornitore
-Record B  (frontespizio)    : sostituto CF 01234567890, ESEMPIO S.R.L., firmatario
+Record B  (frontespizio)    : sostituto CF 01234567897, ESEMPIO S.R.L., firmatario
 Record C/D (certificazione) : RSSMRA80A01F205X ROSSI MARIO
                               punto 1 = 32400,00 · punto 6 = 365
                               punto 21 = 7850,00 · punto 22 = 561,32
                               punto 26 = 48,60 · punto 27 = 113,40
-Record C/D (certificazione) : BNCLRA75B41F205Y BIANCHI LAURA
+Record C/D (certificazione) : BNCLRA75B41F205I BIANCHI LAURA
                               causale A · punto 4 = 12000,00
                               punto 8 = 12000,00 · punto 9 = 2400,00
 Record Z  (coda)            : record counts per type
@@ -211,7 +211,7 @@ Flusso CU
 
 ---
 
-*Last updated: 2026-07-04 — verify punto numbering, record layout, causale table, and deadlines against the current year's CU model, istruzioni, and specifiche tecniche from Agenzia delle Entrate.*
+*Last updated: 2026-09-27 — verify punto numbering, record layout, causale table, and deadlines against the current year's CU model, istruzioni, and specifiche tecniche from Agenzia delle Entrate.*
 
 > **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
 
@@ -303,7 +303,7 @@ Plus: €300.00 conguaglio refund credit formed in December, offset in the Janua
 {
   "modelYear": 2026,
   "incomeYear": 2025,
-  "sostituto": {"cf": "01234567890", "name": "Esempio S.r.l."},
+  "sostituto": {"cf": "01234567897", "name": "Esempio S.r.l."},
   "quadroST": [
     {"period": "01/2025", "tributo": "1001", "due": 6520.00, "paid": 6520.00, "paidDate": "2025-02-17"},
     {"period": "02/2025", "tributo": "1001", "due": 6480.00, "paid": 6480.00, "paidDate": "2025-03-17"},
@@ -327,7 +327,7 @@ Plus: €300.00 conguaglio refund credit formed in December, offset in the Janua
 ### Output — 770 quadri (schematic; render per the current specifiche tecniche)
 
 ```
-FRONTESPIZIO : CF 01234567890 ESEMPIO S.R.L. — quadri: ST, SV, SX
+FRONTESPIZIO : CF 01234567897 ESEMPIO S.R.L. — quadri: ST, SV, SX
 
 QUADRO ST — Sezione I (erario)
   riga 1: periodo 01/2025 · operate 6.520,00 · tributo 1001 · versato 6.520,00 · 17/02/2025
@@ -404,7 +404,7 @@ Modello 770
 
 ---
 
-*Last updated: 2026-07-04 — verify quadri/column layout, note codes, and the deadline against the current year's Modello 770 istruzioni and specifiche tecniche.*
+*Last updated: 2026-09-27 — verify quadri/column layout, note codes, and the deadline against the current year's Modello 770 istruzioni and specifiche tecniche.*
 
 > **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
 
@@ -610,7 +610,7 @@ Monetary facts carry `contextRef`, `unitRef="EUR"` and `decimals` (e.g. `0` for 
   <link:schemaRef xlink:type="simple"
     xlink:href="http://www.infocamere.it/.../itcc-ci-2018-11-04.xsd"/>
   <xbrli:context id="E2025">
-    <xbrli:entity><xbrli:identifier scheme="http://www.infocamere.it/codicefiscale">01234567890</xbrli:identifier></xbrli:entity>
+    <xbrli:entity><xbrli:identifier scheme="http://www.infocamere.it/codicefiscale">01234567897</xbrli:identifier></xbrli:entity>
     <xbrli:period><xbrli:instant>2025-12-31</xbrli:instant></xbrli:period>
   </xbrli:context>
   <xbrli:unit id="EUR"><xbrli:measure>iso4217:EUR</xbrli:measure></xbrli:unit>
@@ -645,7 +645,7 @@ Monetary facts carry `contextRef`, `unitRef="EUR"` and `decimals` (e.g. `0` for 
 
 ---
 
-*Last updated: 2026-06-04 — confirm the active tracciato/schema version, codici, and Agenzia delle Entrate / SdI requirements against the current specifications before use.*
+*Last updated: 2026-09-27 — confirm the active tracciato/schema version, codici, and Agenzia delle Entrate / SdI requirements against the current specifications before use.*
 
 > **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
 

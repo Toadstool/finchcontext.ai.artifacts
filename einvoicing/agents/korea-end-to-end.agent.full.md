@@ -236,7 +236,7 @@ Income categories use NTS codes (근로소득 A01/A02/A04, 퇴직소득 A20, 사
 ## Worked example (monthly, outline)
 
 ```
-원천징수의무자 120-88-00997   귀속연월 2026-05  지급연월 2026-05
+원천징수의무자 120-88-00995   귀속연월 2026-05  지급연월 2026-05
 
 근로소득 (A01 간이세액)   인원 25   총지급액 90,000,000   소득세등  4,500,000
 사업소득 (A25)            인원  4   총지급액  8,000,000   소득세등    240,000  (3%)
@@ -265,7 +265,7 @@ Filed via HomeTax (홈택스) by the 10th of the following month; 지방소득�
 
 ---
 
-*Last updated: 2026-06-04 — confirm the active schema version, field codes, and NTS/HomeTax requirements against the current National Tax Service specifications before use.*
+*Last updated: 2026-09-27 — confirm the active schema version, field codes, and NTS/HomeTax requirements against the current National Tax Service specifications before use.*
 
 > **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
 
@@ -355,7 +355,7 @@ The 산출세액 uses the progressive **기본세율** (basic rate schedule). Am
 ## Worked example (one employee, outline)
 
 ```
-귀속연도 2025   사업자등록번호 120-88-00997   사원 홍길동 900101-1******
+귀속연도 2025   사업자등록번호 120-88-00995   사원 홍길동 900101-1******
 
 총급여                                       60,000,000
  − 근로소득공제                              −12,750,000
@@ -393,7 +393,7 @@ The employer settles the difference in the February payroll and files the 근로
 
 ---
 
-*Last updated: 2026-06-04 — confirm the active schema version, field codes, and NTS/HomeTax requirements against the current National Tax Service specifications before use.*
+*Last updated: 2026-09-27 — confirm the active schema version, field codes, and NTS/HomeTax requirements against the current National Tax Service specifications before use.*
 
 > **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
 
@@ -479,7 +479,7 @@ Amounts are in whole won (KRW); the 합계표 aggregates per counterparty 사업
 ## Worked example (1기 확정, outline)
 
 ```
-사업자등록번호 120-88-00997   과세기간 2026년 1기 확정 (2026-01-01 ~ 2026-06-30)
+사업자등록번호 120-88-00995   과세기간 2026년 1기 확정 (2026-01-01 ~ 2026-06-30)
 
 매출세액 (Output)
   과세 세금계산서 발급분   공급가액 500,000,000   세액 50,000,000
@@ -517,7 +517,7 @@ Filed via HomeTax (홈택스) with the sales and purchase 세금계산서합계�
 
 ---
 
-*Last updated: 2026-06-04 — confirm the active schema version, field codes, and NTS/HomeTax requirements against the current National Tax Service specifications before use.*
+*Last updated: 2026-09-27 — confirm the active schema version, field codes, and NTS/HomeTax requirements against the current National Tax Service specifications before use.*
 
 > **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
 

@@ -258,11 +258,11 @@ Emitted as the corporation-tax e-Tax XML and filed via e-Tax; local taxes go via
 ## Worked example (報酬・料金等の支払調書 — outline)
 
 ```
-合計表: type=報酬・料金等, year=2025, payer 法人番号 1234567890123,
+合計表: type=報酬・料金等, year=2025, payer 法人番号 9234567890123,
         records=3, 支払金額計 1,800,000, 源泉徴収税額計 183,780
 支払調書 (1 of 3):
   recipient: 税理士 山田 太郎, 個人番号 ************,（住所）
-  payer:     株式会社サンプル, 法人番号 1234567890123
+  payer:     株式会社サンプル, 法人番号 9234567890123
   区分:      税理士報酬
   支払金額:  600,000   源泉徴収税額: 61,260  (600,000 × 10.21%)
 ```
@@ -283,7 +283,7 @@ Emitted as the e-Tax 法定調書 XML (records + 合計表) and filed via e-Tax 
 
 ---
 
-*Last updated: 2026-06-04 — confirm the current 法定調書 schema/version, filing thresholds, withholding rates, identifiers (マイナンバー/法人番号), rounding, and the January 31 deadline against current NTA (nta.go.jp / e-Tax) guidance before use.*
+*Last updated: 2026-09-27 — confirm the current 法定調書 schema/version, filing thresholds, withholding rates, identifiers (マイナンバー/法人番号), rounding, and the January 31 deadline against current NTA (nta.go.jp / e-Tax) guidance before use.*
 
 > **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
 
@@ -727,7 +727,7 @@ Notes              摘要 / 備考 for non-standard values, estimates, zero retu
 ```
 Survey: 経済構造実態調査 (reference year 2025)
 調査対象者ID: 1234567890
-事業所名: 株式会社サンプル 本社工場 ; 所在地 東京都… ; 法人番号 1234567890123
+事業所名: 株式会社サンプル 本社工場 ; 所在地 東京都… ; 法人番号 9234567890123
 産業分類 (JSIC): 製造業 中分類 XX
 常用雇用者数: 120
 売上(収入)金額: 1,500,000 (千円)
@@ -752,7 +752,7 @@ Uploaded as the survey's prescribed CSV (or entered in the form) via the 政府�
 
 ---
 
-*Last updated: 2026-06-04 — confirm the specific survey's questionnaire items, layout/CSV template, reporting unit (千円/円), identifiers, JSIC codes, and the survey deadline against current e-Stat / Statistics Bureau (e-stat.go.jp / stat.go.jp) and the conducting authority's guidance before use.*
+*Last updated: 2026-09-27 — confirm the specific survey's questionnaire items, layout/CSV template, reporting unit (千円/円), identifiers, JSIC codes, and the survey deadline against current e-Stat / Statistics Bureau (e-stat.go.jp / stat.go.jp) and the conducting authority's guidance before use.*
 
 > **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
 
