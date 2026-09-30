@@ -108,7 +108,7 @@ Key rules: `IsServc` is `Y` for SAC (services) / `N` for HSN (goods). State code
     "Addr1": "12 Industrial Layout", "Loc": "Bengaluru", "Pin": 560058, "Stcd": "29"
   },
   "BuyerDtls": {
-    "Gstin": "29AAACR5055K1Z3", "LglNm": "Nilgiri Traders",
+    "Gstin": "29AAACN5055K1Z7", "LglNm": "Nilgiri Traders",
     "Pos": "29", "Addr1": "5 MG Road", "Loc": "Bengaluru", "Pin": 560001, "Stcd": "29"
   },
   "ItemList": [
@@ -216,11 +216,11 @@ Convert consignment and transport data into the NIC E-Way Bill JSON for the e-Wa
   "docType": "INV",
   "docNo": "INV-2025-0042",
   "docDate": "04/06/2025",
-  "fromGstin": "29AABCU9603R1ZM",
+  "fromGstin": "29AABCU9603R1ZJ",
   "fromTrdName": "Acme Components Pvt Ltd",
   "fromAddr1": "12 Industrial Layout", "fromPlace": "Bengaluru",
   "fromPincode": 560058, "fromStateCode": "29", "actFromStateCode": "29",
-  "toGstin": "27AAACR5055K1Z9",
+  "toGstin": "27AAACS5055K1Z6",
   "toTrdName": "Sahyadri Traders",
   "toAddr1": "44 MIDC", "toPlace": "Pune",
   "toPincode": 411019, "toStateCode": "27", "actToStateCode": "27",
@@ -257,11 +257,11 @@ Key rules: state codes are the 2-digit GST state codes. **Inter-state** (supplie
   "docType": "INV",
   "docNo": "INV-2025-0042",
   "docDate": "04/06/2025",
-  "fromGstin": "29AABCU9603R1ZM",
+  "fromGstin": "29AABCU9603R1ZJ",
   "fromTrdName": "Acme Components Pvt Ltd",
   "fromAddr1": "12 Industrial Layout", "fromPlace": "Bengaluru",
   "fromPincode": 560058, "fromStateCode": "29", "actFromStateCode": "29",
-  "toGstin": "27AAACR5055K1Z9",
+  "toGstin": "27AAACS5055K1Z6",
   "toTrdName": "Sahyadri Traders",
   "toAddr1": "44 MIDC", "toPlace": "Pune",
   "toPincode": 411019, "toStateCode": "27", "actToStateCode": "27",
@@ -311,7 +311,7 @@ Carry the EWB number with the consignment; update Part B on any vehicle change.
 
 ---
 
-*Last updated: 2026-06-04 — confirm the active schema version, field codes, distance/validity rules, and portal/API requirements against the current NIC (ewaybillgst.gov.in) specifications before use.*
+*Last updated: 2026-09-27 — confirm the active schema version, field codes, distance/validity rules, and portal/API requirements against the current NIC (ewaybillgst.gov.in) specifications before use.*
 
 > **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
 
@@ -367,7 +367,7 @@ Convert a period's sales data into the GSTR-1 offline-utility JSON for the GST p
 
 ```
 {
-  "gstin": "29AABCU9603R1ZM",
+  "gstin": "29AABCU9603R1ZJ",
   "fp": "052025",
   "version": "GST3.2.1",
   "hash": "hash",
@@ -397,13 +397,13 @@ Key rules: `rt` is the combined GST rate (e.g. `18` even though split into CGST 
 
 ```json
 {
-  "gstin": "29AABCU9603R1ZM",
+  "gstin": "29AABCU9603R1ZJ",
   "fp": "052025",
   "version": "GST3.2.1",
   "hash": "hash",
   "b2b": [
     {
-      "ctin": "29AAACR5055K1Z5",
+      "ctin": "29AAACN5055K1Z7",
       "inv": [
         {
           "inum": "INV-2025-0042",
@@ -453,7 +453,7 @@ Upload via the offline tool or GSP/API; the portal validates and returns a summa
 
 ---
 
-*Last updated: 2026-06-04 — confirm the active schema version, field codes, and portal/API requirements against the current GSTN (gst.gov.in) specifications before use.*
+*Last updated: 2026-09-27 — confirm the active schema version, field codes, and portal/API requirements against the current GSTN (gst.gov.in) specifications before use.*
 
 > **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
 
@@ -506,7 +506,7 @@ Convert summary GST figures into the GSTR-3B offline-utility JSON for the GST po
 
 ```
 {
-  "gstin": "29AABCU9603R1ZM",
+  "gstin": "29AABCU9603R1ZJ",
   "ret_period": "052025",
   "sup_details": {
     "osup_det":    { "txval","iamt","camt","samt","csamt" },   // 3.1(a) outward taxable
@@ -545,7 +545,7 @@ Key rules: `iamt`=IGST, `camt`=CGST, `samt`=SGST, `csamt`=Cess. Inter-state outw
 
 ```json
 {
-  "gstin": "29AABCU9603R1ZM",
+  "gstin": "29AABCU9603R1ZJ",
   "ret_period": "052025",
   "sup_details": {
     "osup_det":  { "txval": 1500000.00, "iamt": 90000.00, "camt": 90000.00, "samt": 90000.00, "csamt": 0.00 },
@@ -594,7 +594,7 @@ Upload via the offline tool or GSP/API; the portal validates, offsets the liabil
 
 ---
 
-*Last updated: 2026-06-04 — confirm the active schema version, field codes, and portal/API requirements against the current GSTN (gst.gov.in) specifications before use.*
+*Last updated: 2026-09-27 — confirm the active schema version, field codes, and portal/API requirements against the current GSTN (gst.gov.in) specifications before use.*
 
 > **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
 

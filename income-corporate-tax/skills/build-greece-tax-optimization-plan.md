@@ -70,7 +70,7 @@
 
 ## Calculation rules
 
-- **Special regimes** (5A/5B/5C): compute tax under the regime vs ordinary taxation; `saving = ordinary − regime` on the affected income. For 5C the exemption is `saving = exempt_share × marginal_rate`.
+- **Special regimes** (5A/5B/5C): compute tax under the regime vs ordinary taxation; `saving = ordinary − regime` on the affected income. For 5C the regime taxes only the non-exempt share, so `saving = tax(income) − tax(income × (1 − exempt_share))`; `income × exempt_share × marginal_rate` holds only when the whole exempt slice sits in the top bracket.
 - **E-payment rule**: `saving = shortfall × penalty_rate` avoided by covering the required e-payment percentage.
 - **Credit/relief levers** (donations, private pension, medical): `saving = eligible_base × rate`, capped.
 - Recompute from the taxpayer's figures; sum into `summary.total_estimated_saving_eur`.
@@ -106,7 +106,7 @@ arrival.
       "lever": "inbound_5c",
       "title": "Apply for the Article 5C relocation regime",
       "legal_basis": "L. 4172/2013 art. 5C",
-      "estimated_saving_eur": 15400,
+      "estimated_saving_eur": 15000,
       "assumptions": "50% of 70000 EUR Greek employment income exempt for up to 7 years at a ~44% top rate",
       "eligibility": "conditional: prior non-residence and a new Greek role both appear satisfied",
       "action": "File the Article 5C application with AADE within the statutory window for the year of relocation",
@@ -137,7 +137,7 @@ arrival.
     }
   ],
   "summary": {
-    "total_estimated_saving_eur": 17020,
+    "total_estimated_saving_eur": 16620,
     "regime_note": "Articles 5A/5B/5C are mutually exclusive; 5C fits an inbound employee, while 5A/5B target HNWIs and foreign pensioners",
     "disclaimer": "Estimates only. Re-confirm all thresholds, rates and regime conditions for the current year; this is not tax advice."
   }

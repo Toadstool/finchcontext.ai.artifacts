@@ -45,8 +45,8 @@ KEDU
 
 ## Worked example (outline)
 ```
-KEDU (płatnik NIP 1234567890, REGON ..., 4 documents)
-  doc 01  ZUA  new hire PESEL 90010112345, title 011000, from 2025-06-01
+KEDU (płatnik NIP 1234563218, REGON ..., 4 documents)
+  doc 01  ZUA  new hire PESEL 90010112349, title 011000, from 2025-06-01
   doc 02  RCA  same insured — June contributions
   doc 03  RSA  same insured — sick-pay break 2025-06-10..16
   doc 04  DRA  payer summary June 2025 = Σ RCA
@@ -66,4 +66,4 @@ Emitted as one KEDU XML and submitted via Płatnik/ePłatnik (PUE/eZUS) to ZUS; 
 
 ---
 
-*Last updated: 2026-06-04 — confirm the current KEDU/Płatnik schema and the DRA/RCA/RSA/ZUA/ZWUA/ZZA template versions (revised May 2025) and deadlines against current ZUS (zus.pl) guidance before use.*
+*Last updated: 2026-09-27 — confirm the current KEDU/Płatnik schema and the DRA/RCA/RSA/ZUA/ZWUA/ZZA template versions (revised May 2025) and deadlines against current ZUS (zus.pl) guidance before use.*

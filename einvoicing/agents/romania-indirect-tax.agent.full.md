@@ -1015,13 +1015,13 @@ AuditFile  (xmlns urn:StandardAuditFile-Taxation-Financial:RO)
 ### Input — pasted month-end data
 
 ```
-Companie: Exemplu Distributie SRL, CUI 12345678
+Companie: Exemplu Distributie SRL, CUI 12345674
 Perioada: 2026-05-01 .. 2026-05-31, an fiscal 2026, moneda RON
 Plan de conturi:
   4111 Clienti, sold initial debitor 0,00
   707  Venituri din vanzarea marfurilor, sold initial 0,00
   4427 TVA colectata, sold initial 0,00
-Client: C001 Client Beta SRL, CUI 87654321
+Client: C001 Client Beta SRL, CUI 87654329
 Jurnal vanzari, tranzactia T-2026-05-001, data 2026-05-15:
   Factura FE-2026-0007 catre Client Beta SRL
   Linia: marfuri, net 1.000,00, TVA 19% = 190,00, total 1.190,00
@@ -1032,14 +1032,14 @@ Jurnal vanzari, tranzactia T-2026-05-001, data 2026-05-15:
 
 ```json
 {
-  "company": { "name": "Exemplu Distributie SRL", "cui": "12345678" },
+  "company": { "name": "Exemplu Distributie SRL", "cui": "12345674" },
   "period": { "fiscalYear": "2026", "start": "2026-05-01", "end": "2026-05-31", "currency": "RON" },
   "accounts": [
     { "id": "4111", "desc": "Clienti", "class": "4", "opening": 0.00 },
     { "id": "707",  "desc": "Venituri din vanzarea marfurilor", "class": "7", "opening": 0.00 },
     { "id": "4427", "desc": "TVA colectata", "class": "4", "opening": 0.00 }
   ],
-  "customers": [ { "id": "C001", "name": "Client Beta SRL", "cui": "87654321" } ],
+  "customers": [ { "id": "C001", "name": "Client Beta SRL", "cui": "87654329" } ],
   "transaction": { "id": "T-2026-05-001", "date": "2026-05-15",
     "lines": [ { "type": "D", "account": "4111", "amount": 1190.00 },
                { "type": "C", "account": "707",  "amount": 1000.00 },
@@ -1067,7 +1067,7 @@ Jurnal vanzari, tranzactia T-2026-05-001, data 2026-05-15:
     <Company>
       <Name>Exemplu Distributie SRL</Name>
       <Registration>
-        <TaxRegistrationNumber>12345678</TaxRegistrationNumber>
+        <TaxRegistrationNumber>12345674</TaxRegistrationNumber>
       </Registration>
       <Address>
         <City>Bucuresti</City>
@@ -1104,7 +1104,7 @@ Jurnal vanzari, tranzactia T-2026-05-001, data 2026-05-15:
       <Customer>
         <CustomerID>C001</CustomerID>
         <CompanyName>Client Beta SRL</CompanyName>
-        <CustomerTaxID>87654321</CustomerTaxID>
+        <CustomerTaxID>87654329</CustomerTaxID>
       </Customer>
     </Customers>
     <TaxTable>
@@ -1188,7 +1188,7 @@ Jurnal vanzari, tranzactia T-2026-05-001, data 2026-05-15:
 </AuditFile>
 ```
 
-Normalisations shown: CUI `12345678` kept digits-only (no `RO` prefix) in `TaxRegistrationNumber`; dates kept `YYYY-MM-DD`; amounts `1.000,00` → `1000.00`; tax code mapped `19%` → `TaxCode 1`; closing balances recomputed (`4111` debit `0 + 1190.00 = 1190.00`); transaction balanced (debit `1190.00` = credit `1000.00 + 190.00`); control totals `NumberOfEntries 1`, `TotalDebit = TotalCredit = 1190.00`. This `AuditFile` is loaded into ANAF DUKIntegrator, which wraps it as the D406 PDF for submission.
+Normalisations shown: CUI `12345674` kept digits-only (no `RO` prefix) in `TaxRegistrationNumber`; dates kept `YYYY-MM-DD`; amounts `1.000,00` → `1000.00`; tax code mapped `19%` → `TaxCode 1`; closing balances recomputed (`4111` debit `0 + 1190.00 = 1190.00`); transaction balanced (debit `1190.00` = credit `1000.00 + 190.00`); control totals `NumberOfEntries 1`, `TotalDebit = TotalCredit = 1190.00`. This `AuditFile` is loaded into ANAF DUKIntegrator, which wraps it as the D406 PDF for submission.
 
 ---
 
@@ -1207,7 +1207,7 @@ Normalisations shown: CUI `12345678` kept digits-only (no `RO` prefix) in `TaxRe
 
 ---
 
-*Last updated: 2026-06-13 — verify the active ANAF SAF-T schema version, nomenclature code lists, taxpayer phase-in dates, and DUKIntegrator validator before use.*
+*Last updated: 2026-09-27 — verify the active ANAF SAF-T schema version, nomenclature code lists, taxpayer phase-in dates, and DUKIntegrator validator before use.*
 
 > **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
 
@@ -1365,7 +1365,7 @@ The D300 is a flat sequence of numbered `rand` rows (each typically with base `@
 ### Input — pasted VAT journals
 
 ```
-Firma: Exemplu Distributie SRL, CUI 12345678
+Firma: Exemplu Distributie SRL, CUI 12345674
 Perioada: luna 5, an 2026 (lunar)
 Jurnal vanzari:
   Livrari interne cota 19%: baza 100.000 lei, TVA 19.000 lei
@@ -1379,7 +1379,7 @@ Fara sold negativ reportat.
 
 ```json
 {
-  "cif": "12345678", "luna": "5", "an": "2026",
+  "cif": "12345674", "luna": "5", "an": "2026",
   "colectata": {
     "rand_1": { "b": 100000, "v": 19000 },
     "rand_5": { "b": 10000, "v": 1900 }
@@ -1399,7 +1399,7 @@ Fara sold negativ reportat.
 
 ```xml
 <?xml version="1.0" encoding="UTF-8"?>
-<declaratie300 xmlns="mfp:anaf:dgti:d300:declaratie:v1" cif="12345678" luna="5" an="2026" d_rec="Exemplu Distributie SRL" total_plata_a="11400" sumaramburs="0">
+<declaratie300 xmlns="mfp:anaf:dgti:d300:declaratie:v1" cif="12345674" luna="5" an="2026" d_rec="Exemplu Distributie SRL" total_plata_a="11400" sumaramburs="0">
   <rand_1 b="100000" v="19000"/>
   <rand_5 b="10000" v="1900"/>
   <rand_16 v="20900"/>
@@ -1429,7 +1429,7 @@ Normalisations shown: amounts rounded to whole lei (no decimals); domestic 19% s
 
 ---
 
-*Last updated: 2026-06-13 — verify the active D300 row layout, Romanian TVA rates, filing thresholds/deadlines, and ANAF DUKIntegrator schema before use.*
+*Last updated: 2026-09-27 — verify the active D300 row layout, Romanian TVA rates, filing thresholds/deadlines, and ANAF DUKIntegrator schema before use.*
 
 > **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
 
@@ -1597,13 +1597,13 @@ eTransport  (xmlns mfp:anaf:dgti:eTransport:declaratie:v2; @codDeclarant, @refDe
 ### Input — pasted transport order
 
 ```
-Declarant CUI: RO12345678
+Declarant CUI: RO12345674
 Tip operatiune: transport national (30), scop: comercializare (101)
-Expeditor: Exemplu Distributie SRL, CUI RO12345678, Bucuresti
-Beneficiar: Client Beta SRL, CUI RO87654321, Cluj-Napoca, jud. Cluj
+Expeditor: Exemplu Distributie SRL, CUI RO12345674, Bucuresti
+Beneficiar: Client Beta SRL, CUI RO87654329, Cluj-Napoca, jud. Cluj
 Marfa: zahar, cod tarifar 1701, cantitate 800 kg, greutate bruta 850 kg,
        greutate neta 800 kg, valoare fara TVA 6.400,00 lei
-Vehicul: B123ABC, transportator CUI RO55667788
+Vehicul: B123ABC, transportator CUI RO55667789
 Data transport: 2026-06-15, incarcare Bucuresti, descarcare Cluj-Napoca
 ```
 
@@ -1611,17 +1611,17 @@ Data transport: 2026-06-15, incarcare Bucuresti, descarcare Cluj-Napoca
 
 ```json
 {
-  "codDeclarant": "12345678",
+  "codDeclarant": "12345674",
   "refDeclarant": "ORD-2026-0015",
   "codTipOperatiune": "30",
   "codScopOperatiune": "101",
-  "expeditor": { "cui": "RO12345678", "denumire": "Exemplu Distributie SRL", "judet": "40" },
-  "beneficiar": { "cui": "RO87654321", "denumire": "Client Beta SRL", "judet": "12" },
+  "expeditor": { "cui": "RO12345674", "denumire": "Exemplu Distributie SRL", "judet": "40" },
+  "beneficiar": { "cui": "RO87654329", "denumire": "Client Beta SRL", "judet": "12" },
   "bunuri": [ { "codTarifar": "1701", "denumire": "Zahar", "cantitate": 800,
                 "um": "KGM", "greutateNeta": 800.00, "greutateBruta": 850.00,
                 "valoareLeiFaraTva": 6400.00 } ],
   "transport": { "dataTransport": "2026-06-15", "nrVehicul": "B123ABC",
-                 "codTaraOrgTransport": "RO", "codOrgTransport": "55667788" },
+                 "codTaraOrgTransport": "RO", "codOrgTransport": "55667789" },
   "totals": { "greutateBruta": 850.00, "valoare": 6400.00 }
 }
 ```
@@ -1630,11 +1630,11 @@ Data transport: 2026-06-15, incarcare Bucuresti, descarcare Cluj-Napoca
 
 ```xml
 <?xml version="1.0" encoding="UTF-8"?>
-<eTransport xmlns="mfp:anaf:dgti:eTransport:declaratie:v2" codDeclarant="12345678" refDeclarant="ORD-2026-0015">
+<eTransport xmlns="mfp:anaf:dgti:eTransport:declaratie:v2" codDeclarant="12345674" refDeclarant="ORD-2026-0015">
   <declaratie codTipOperatiune="30" codScopOperatiune="101">
     <partiImplicate>
-      <expeditor codTara="RO" cui="RO12345678" denumire="Exemplu Distributie SRL"/>
-      <beneficiar codTara="RO" cui="RO87654321" denumire="Client Beta SRL"/>
+      <expeditor codTara="RO" cui="RO12345674" denumire="Exemplu Distributie SRL"/>
+      <beneficiar codTara="RO" cui="RO87654329" denumire="Client Beta SRL"/>
     </partiImplicate>
     <locStart>
       <locatie codJudet="40" denumireLocalitate="Bucuresti" strada="Str. Victoriei" numar="10"/>
@@ -1645,12 +1645,12 @@ Data transport: 2026-06-15, incarcare Bucuresti, descarcare Cluj-Napoca
     <bunuriTransportate>
       <bun codScopOperatiune="101" codTarifar="1701" denumireMarfa="Zahar" cantitate="800" codUnitateMasura="KGM" greutateNeta="800.00" greutateBruta="850.00" valoareLeiFaraTva="6400.00"/>
     </bunuriTransportate>
-    <dateTransport dataTransport="2026-06-15" nrVehicul="B123ABC" codTaraOrgTransport="RO" codOrgTransport="55667788" denumireOrgTransport="Exemplu Distributie SRL"/>
+    <dateTransport dataTransport="2026-06-15" nrVehicul="B123ABC" codTaraOrgTransport="RO" codOrgTransport="55667789" denumireOrgTransport="Exemplu Distributie SRL"/>
   </declaratie>
 </eTransport>
 ```
 
-Normalisations shown: declarant CUI `RO12345678` → `12345678` on `@codDeclarant` (bare digits), `RO`-prefixed on party `@cui`; county `Bucuresti` → `codJudet 40`, `jud. Cluj` → `12`; plate `B123ABC` uppercased no spaces; quantity unit kg → `KGM`; value `6.400,00` → `6400.00`; net `800.00` ≤ gross `850.00` (valid); totals recomputed gross `850.00`, value `6400.00`. Uploaded to ANAF SPV (`/eTransport/upload`), which returns the sealed response with the **UIT code** to carry during transport.
+Normalisations shown: declarant CUI `RO12345674` → `12345674` on `@codDeclarant` (bare digits), `RO`-prefixed on party `@cui`; county `Bucuresti` → `codJudet 40`, `jud. Cluj` → `12`; plate `B123ABC` uppercased no spaces; quantity unit kg → `KGM`; value `6.400,00` → `6400.00`; net `800.00` ≤ gross `850.00` (valid); totals recomputed gross `850.00`, value `6400.00`. Uploaded to ANAF SPV (`/eTransport/upload`), which returns the sealed response with the **UIT code** to carry during transport.
 
 ---
 
@@ -1669,7 +1669,7 @@ Normalisations shown: declarant CUI `RO12345678` → `12345678` on `@codDeclaran
 
 ---
 
-*Last updated: 2026-06-13 — verify the active RO e-Transport schema version, high-fiscal-risk CN/NC list, weight/value thresholds, and UIT validity rules before use.*
+*Last updated: 2026-09-27 — verify the active RO e-Transport schema version, high-fiscal-risk CN/NC list, weight/value thresholds, and UIT validity rules before use.*
 
 > **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
 

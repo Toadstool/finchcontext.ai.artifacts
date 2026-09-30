@@ -86,20 +86,20 @@ Convert fees and commissions paid to third parties into the French DAS2 declarat
 
 ```
 beneficiary_siret,nature,amount
-40303265045005,honoraires,12000
-80012345600015,commissions,8000
+30326504500011,honoraires,12000
+80012345700015,commissions,8000
 ```
 
 ### After extraction + normalization (intermediate)
 
 ```json
 {
-  "declarant": { "siret": "55203453400017" },
+  "declarant": { "siret": "55203453000014" },
   "year": 2025,
   "threshold": 1200.00,
   "beneficiaries": [
-    { "id": "40303265045005", "honoraires": 12000.00, "commissions": 0.00, "ristournes": 0.00, "avantagesNature": 0.00, "total": 12000.00 },
-    { "id": "80012345600015", "honoraires": 0.00, "commissions": 8000.00, "ristournes": 0.00, "avantagesNature": 0.00, "total": 8000.00 }
+    { "id": "30326504500011", "honoraires": 12000.00, "commissions": 0.00, "ristournes": 0.00, "avantagesNature": 0.00, "total": 12000.00 },
+    { "id": "80012345700015", "honoraires": 0.00, "commissions": 8000.00, "ristournes": 0.00, "avantagesNature": 0.00, "total": 8000.00 }
   ],
   "totals": { "honoraires": 12000.00, "commissions": 8000.00, "grandTotal": 20000.00 }
 }
@@ -312,9 +312,9 @@ cut this year's income tax and build retirement savings.
       "confidence": "medium"
     },
     {
-      "lever": "garde_enfant",
+      "lever": "emploi_domicile",
       "title": "Claim the in-home childcare tax credit",
-      "legal_basis": "CGI art. 200 quater B",
+      "legal_basis": "CGI art. 199 sexdecies",
       "estimated_saving_eur": 4000,
       "assumptions": "50% credit on 8000 EUR of nanny costs, within the annual ceiling",
       "eligibility": "eligible: declared home employee, child under 6",
@@ -384,7 +384,7 @@ Mandatory: `taxpayer`, at least one `recommendations[]` entry, `summary.total_es
 **Region:** france  
 **Skill ID:** `fff5297b-cfca-4dd4-ad23-def72c2eec7b`
 
-Convertissez les comptes annuels et les retraitements fiscaux d'une société en liasse fiscale — la déclaration annuelle de résultats (formulaires fiscaux et tableaux comptables) — transmise à la DGFiP via le canal EDI-TDFC (EDIFACT) par un partenaire EDI — régime réel (BIC/IS), tableaux 2050 et suivants, identifiants SIREN/SIRET, millésime, et un exemple complet prêt à télédéclarer
+Convertissez les comptes annuels et les retraitements fiscaux d'une société en liasse fiscale — la déclaration annuelle de résultats (formulaires fiscaux et tableaux comptables) — transmise à la DGFiP via le canal EDI-TDFC (EDIFACT) par un partenaire EDI — régime réel (BIC/IS), tableaux 2050 et suivants, identifiants SIREN/SIRET, millésime, et un exemple de structure à compléter avant télédéclaration
 
 **Full skill instructions — Générer la liasse fiscale (EDI-TDFC):**
 

@@ -49,9 +49,9 @@ C     control totals reconciling to DPHDP3 lines
 ## Worked example (monthly, outline)
 
 ```
-Header: DIČ=CZ12345678, period 2025-05, type=řádné
-A.4: doc INV-1001, customer DIČ=CZ87654321, base 1,000,000 + VAT 210,000 (standard)
-B.2: doc SUP-220, supplier DIČ=CZ11223344, base 500,000 + VAT 105,000 (standard)
+Header: DIČ=CZ12345679, period 2025-05, type=řádné
+A.4: doc INV-1001, customer DIČ=CZ87654326, base 1,000,000 + VAT 210,000 (standard)
+B.2: doc SUP-220, supplier DIČ=CZ11223341, base 500,000 + VAT 105,000 (standard)
 C:   Σ A.4 base 1,000,000 ↔ DPHDP3 ř.1 ; Σ B.2 VAT 105,000 ↔ ř.40
 ```
 
@@ -71,4 +71,4 @@ Emitted as a DPHKH1 XML and submitted via EPO/MOJE daně together with the perio
 
 ---
 
-*Last updated: 2026-06-04 — confirm the current DPHKH1 schema version, the reporting threshold, VAT rates, and deadlines against current Finanční správa (financnisprava.gov.cz) guidance before use.*
+*Last updated: 2026-09-27 — confirm the current DPHKH1 schema version, the reporting threshold, VAT rates, and deadlines against current Finanční správa (financnisprava.gov.cz) guidance before use.*

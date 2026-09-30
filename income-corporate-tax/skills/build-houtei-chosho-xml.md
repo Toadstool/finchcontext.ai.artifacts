@@ -46,11 +46,11 @@
 ## Worked example (報酬・料金等の支払調書 — outline)
 
 ```
-合計表: type=報酬・料金等, year=2025, payer 法人番号 1234567890123,
+合計表: type=報酬・料金等, year=2025, payer 法人番号 9234567890123,
         records=3, 支払金額計 1,800,000, 源泉徴収税額計 183,780
 支払調書 (1 of 3):
   recipient: 税理士 山田 太郎, 個人番号 ************,（住所）
-  payer:     株式会社サンプル, 法人番号 1234567890123
+  payer:     株式会社サンプル, 法人番号 9234567890123
   区分:      税理士報酬
   支払金額:  600,000   源泉徴収税額: 61,260  (600,000 × 10.21%)
 ```
@@ -71,4 +71,4 @@ Emitted as the e-Tax 法定調書 XML (records + 合計表) and filed via e-Tax 
 
 ---
 
-*Last updated: 2026-06-04 — confirm the current 法定調書 schema/version, filing thresholds, withholding rates, identifiers (マイナンバー/法人番号), rounding, and the January 31 deadline against current NTA (nta.go.jp / e-Tax) guidance before use.*
+*Last updated: 2026-09-27 — confirm the current 法定調書 schema/version, filing thresholds, withholding rates, identifiers (マイナンバー/法人番号), rounding, and the January 31 deadline against current NTA (nta.go.jp / e-Tax) guidance before use.*

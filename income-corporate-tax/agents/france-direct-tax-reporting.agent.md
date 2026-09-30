@@ -55,7 +55,7 @@ Convertit le profil de revenus et de patrimoine d’un contribuable français en
 **Region:** france  
 **Skill ID:** `fff5297b-cfca-4dd4-ad23-def72c2eec7b`
 
-Convertissez les comptes annuels et les retraitements fiscaux d'une société en liasse fiscale — la déclaration annuelle de résultats (formulaires fiscaux et tableaux comptables) — transmise à la DGFiP via le canal EDI-TDFC (EDIFACT) par un partenaire EDI — régime réel (BIC/IS), tableaux 2050 et suivants, identifiants SIREN/SIRET, millésime, et un exemple complet prêt à télédéclarer
+Convertissez les comptes annuels et les retraitements fiscaux d'une société en liasse fiscale — la déclaration annuelle de résultats (formulaires fiscaux et tableaux comptables) — transmise à la DGFiP via le canal EDI-TDFC (EDIFACT) par un partenaire EDI — régime réel (BIC/IS), tableaux 2050 et suivants, identifiants SIREN/SIRET, millésime, et un exemple de structure à compléter avant télédéclaration
 
 [View skill details →](/ai-artifacts/income-corporate-tax/skills/build-liasse-fiscale-edi-tdfc.html)
 

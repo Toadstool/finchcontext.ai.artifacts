@@ -45,7 +45,7 @@ eZLA
 
 ## Worked example (outline)
 ```
-eZLA — insured PESEL 88070712345, payer NIP 1234567890
+eZLA — insured PESEL 88070712344, payer NIP 1234563218
 Issuer: physician PWZ 7654321
 Incapacity 2025-10-03..2025-10-12 (10 days), initial
 Reason: ICD-10 J06.9, statutory code (none of A–E)
@@ -67,4 +67,4 @@ Issued on PUE ZUS and delivered automatically by ZUS to the employer's PUE profi
 
 ---
 
-*Last updated: 2026-06-04 — confirm the current eZLA structure on PUE ZUS, the statutory letter codes, back-dating and care-leave limits against current ZUS (zus.pl) guidance before use.*
+*Last updated: 2026-09-27 — confirm the current eZLA structure on PUE ZUS, the statutory letter codes, back-dating and care-leave limits against current ZUS (zus.pl) guidance before use.*

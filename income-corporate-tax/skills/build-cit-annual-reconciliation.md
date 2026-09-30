@@ -64,7 +64,7 @@
 
 ```json
 {
-  "taxpayer": { "id": "91110000123456789X" },
+  "taxpayer": { "id": "91110000123456788M" },
   "year": 2025,
   "accountingProfit": 8000000.00,
   "adjustmentsIncrease": [
@@ -140,4 +140,4 @@ CIT annual return (A类)
 - [ ] Prepayments netted; balance due/refund recomputed
 - [ ] Filed within 5 months of year-end (by 31 May) via the electronic tax bureau
 
-*Last updated: 2026-06-26 — verify the CIT annual-return form/schedules, tax-adjustment items and preferential-rate eligibility against the State Taxation Administration rules before filing.*
+*Last updated: 2026-09-27 — verify the CIT annual-return form/schedules, tax-adjustment items and preferential-rate eligibility against the State Taxation Administration rules before filing.*

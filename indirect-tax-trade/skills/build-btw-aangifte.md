@@ -129,7 +129,7 @@ All monetary facts carry `contextRef="ctx"`, `unitRef="EUR"`, and `decimals="0"`
 
 ## Worked example (end-to-end)
 
-A quarterly filer, **Voorbeeld Handel BV**, OB-nummer **NL001234567B01**, tijdvak **Q1 2026** (2026-01-01 → 2026-03-31):
+A quarterly filer, **Voorbeeld Handel BV**, OB-nummer **NL001234560B01**, tijdvak **Q1 2026** (2026-01-01 → 2026-03-31):
 
 | Item | Net omzet | BTW |
 |---|---|---|
@@ -152,7 +152,7 @@ Totals: 5a = 21,000 + 1,800 = **22,800**; 5b = **8,500**; 5c = 5g = **14,300** p
     xlink:href="http://www.nltaxonomie.nl/nt19/bd/20251203/entrypoints/bd-rpt-ob-aangifte.xsd"/>
   <xbrli:context id="ctx">
     <xbrli:entity>
-      <xbrli:identifier scheme="http://www.belastingdienst.nl/omzetbelastingnummer">NL001234567B01</xbrli:identifier>
+      <xbrli:identifier scheme="http://www.belastingdienst.nl/omzetbelastingnummer">NL001234560B01</xbrli:identifier>
     </xbrli:entity>
     <xbrli:period>
       <xbrli:startDate>2026-01-01</xbrli:startDate>
@@ -193,4 +193,4 @@ Normalisations shown: rate `21%` → btw recomputed `21% × 100,000 = 21,000`; `
 
 ---
 
-*Last updated: 2026-06-13 — verify the active Nederlandse Taxonomie (NT) version, the bd-rpt-ob-aangifte entrypoint concepts, rubriek definitions, and Digipoort/SBR submission rules against the current Belastingdienst specification before use.*
+*Last updated: 2026-09-27 — verify the active Nederlandse Taxonomie (NT) version, the bd-rpt-ob-aangifte entrypoint concepts, rubriek definitions, and Digipoort/SBR submission rules against the current Belastingdienst specification before use.*

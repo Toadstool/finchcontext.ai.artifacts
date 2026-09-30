@@ -58,7 +58,7 @@ Invoice
 |---|---|
 | `cac:PartyName/cbc:Name` | trading name |
 | `cac:PostalAddress` | `cbc:StreetName`, `cbc:CityName`, `cbc:PostalZone`, `cac:Country/cbc:IdentificationCode` (`SK`) |
-| `cac:PartyTaxScheme/cbc:CompanyID` | IČ DPH / VAT number (e.g. `SK2020123456`), with `cac:TaxScheme/cbc:ID` = `VAT` |
+| `cac:PartyTaxScheme/cbc:CompanyID` | IČ DPH / VAT number (e.g. `SK2020123457`), with `cac:TaxScheme/cbc:ID` = `VAT` |
 | `cac:PartyLegalEntity/cbc:CompanyID` | IČO (legal registration number) |
 
 ### InvoiceLine
@@ -116,14 +116,14 @@ Invoice
   <cac:AccountingSupplierParty><cac:Party>
     <cac:PartyName><cbc:Name>Acme s.r.o.</cbc:Name></cac:PartyName>
     <cac:PostalAddress><cbc:StreetName>Programátorská 42</cbc:StreetName><cbc:CityName>Bratislava</cbc:CityName><cbc:PostalZone>81101</cbc:PostalZone><cac:Country><cbc:IdentificationCode>SK</cbc:IdentificationCode></cac:Country></cac:PostalAddress>
-    <cac:PartyTaxScheme><cbc:CompanyID>SK2020123456</cbc:CompanyID><cac:TaxScheme><cbc:ID>VAT</cbc:ID></cac:TaxScheme></cac:PartyTaxScheme>
-    <cac:PartyLegalEntity><cbc:RegistrationName>Acme s.r.o.</cbc:RegistrationName><cbc:CompanyID>12345678</cbc:CompanyID></cac:PartyLegalEntity>
+    <cac:PartyTaxScheme><cbc:CompanyID>SK2020123457</cbc:CompanyID><cac:TaxScheme><cbc:ID>VAT</cbc:ID></cac:TaxScheme></cac:PartyTaxScheme>
+    <cac:PartyLegalEntity><cbc:RegistrationName>Acme s.r.o.</cbc:RegistrationName><cbc:CompanyID>12345679</cbc:CompanyID></cac:PartyLegalEntity>
   </cac:Party></cac:AccountingSupplierParty>
   <cac:AccountingCustomerParty><cac:Party>
     <cac:PartyName><cbc:Name>Klient a.s.</cbc:Name></cac:PartyName>
     <cac:PostalAddress><cbc:StreetName>Obchodná 7</cbc:StreetName><cbc:CityName>Košice</cbc:CityName><cbc:PostalZone>04001</cbc:PostalZone><cac:Country><cbc:IdentificationCode>SK</cbc:IdentificationCode></cac:Country></cac:PostalAddress>
-    <cac:PartyTaxScheme><cbc:CompanyID>SK2020654321</cbc:CompanyID><cac:TaxScheme><cbc:ID>VAT</cbc:ID></cac:TaxScheme></cac:PartyTaxScheme>
-    <cac:PartyLegalEntity><cbc:RegistrationName>Klient a.s.</cbc:RegistrationName><cbc:CompanyID>87654321</cbc:CompanyID></cac:PartyLegalEntity>
+    <cac:PartyTaxScheme><cbc:CompanyID>SK2020654328</cbc:CompanyID><cac:TaxScheme><cbc:ID>VAT</cbc:ID></cac:TaxScheme></cac:PartyTaxScheme>
+    <cac:PartyLegalEntity><cbc:RegistrationName>Klient a.s.</cbc:RegistrationName><cbc:CompanyID>87654326</cbc:CompanyID></cac:PartyLegalEntity>
   </cac:Party></cac:AccountingCustomerParty>
   <cac:PaymentMeans><cbc:PaymentMeansCode>30</cbc:PaymentMeansCode><cac:PayeeFinancialAccount><cbc:ID>SK3112000000198742637541</cbc:ID></cac:PayeeFinancialAccount></cac:PaymentMeans>
   <cac:TaxTotal>
@@ -166,4 +166,4 @@ Invoice
 
 ---
 
-*Last updated: 2026-05-26 — confirm the Slovak mandate's go-live date, accepted formats, VAT rates, and the accredited-provider reporting flow against the current Finančná správa / IS EFA specifications before use.*
+*Last updated: 2026-09-27 — confirm the Slovak mandate's go-live date, accepted formats, VAT rates, and the accredited-provider reporting flow against the current Finančná správa / IS EFA specifications before use.*

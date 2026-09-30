@@ -414,7 +414,7 @@ TPAR
 
 ```
 Payer ABN: 53004085616   FY: 2025-26
-Payee: BuildRight Contracting   ABN: 12345678901
+Payee: BuildRight Contracting   ABN: 12325678901
   GrossAmountPaid (incl GST): 55000.00
   GSTAmount:                   5000.00
   TaxWithheld:                 0.00
@@ -433,7 +433,7 @@ Totals: Gross 55000.00 | GST 5000.00 | Withheld 0.00
 
 ---
 
-*Last updated: 2026-06-04 — confirm the active TPAR file specification, covered industries, and lodgment rules against the current Australian Taxation Office specifications before use.*
+*Last updated: 2026-09-27 — confirm the active TPAR file specification, covered industries, and lodgment rules against the current Australian Taxation Office specifications before use.*
 
 > **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
 

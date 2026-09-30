@@ -46,10 +46,10 @@ Lines (per EU customer):
 ## Worked example (quarterly, outline)
 
 ```
-Header: period Q2/2025, filer USt-IdNr. DE123456789
+Header: period Q2/2025, filer USt-IdNr. DE123456788
 Lines:
    FR  FR36345678908   80,000   intra-Community supply of goods
-   NL  NL003456789B01  25,000   intra-Community service (§ 3a Abs. 2)
+   NL  NL003456729B01  25,000   intra-Community service (§ 3a Abs. 2)
    AT  ATU12345675      10,000   triangular transaction
 ```
 

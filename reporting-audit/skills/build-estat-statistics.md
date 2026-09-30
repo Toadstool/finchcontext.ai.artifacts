@@ -50,7 +50,7 @@ Notes              摘要 / 備考 for non-standard values, estimates, zero retu
 ```
 Survey: 経済構造実態調査 (reference year 2025)
 調査対象者ID: 1234567890
-事業所名: 株式会社サンプル 本社工場 ; 所在地 東京都… ; 法人番号 1234567890123
+事業所名: 株式会社サンプル 本社工場 ; 所在地 東京都… ; 法人番号 9234567890123
 産業分類 (JSIC): 製造業 中分類 XX
 常用雇用者数: 120
 売上(収入)金額: 1,500,000 (千円)
@@ -75,4 +75,4 @@ Uploaded as the survey's prescribed CSV (or entered in the form) via the 政府�
 
 ---
 
-*Last updated: 2026-06-04 — confirm the specific survey's questionnaire items, layout/CSV template, reporting unit (千円/円), identifiers, JSIC codes, and the survey deadline against current e-Stat / Statistics Bureau (e-stat.go.jp / stat.go.jp) and the conducting authority's guidance before use.*
+*Last updated: 2026-09-27 — confirm the specific survey's questionnaire items, layout/CSV template, reporting unit (千円/円), identifiers, JSIC codes, and the survey deadline against current e-Stat / Statistics Bureau (e-stat.go.jp / stat.go.jp) and the conducting authority's guidance before use.*

@@ -39,8 +39,8 @@ Invoice (UBL 2.1) / CrossIndustryInvoice (CII)
 ```
 Invoice (UBL 2.1) CustomizationID = EN16931 + extension FR
 ID FAC-2026-0042, IssueDate 2026-10-03, currency EUR
-Supplier SIRET 12345678900012, TVA FR32123456789
-Customer SIRET 98765432100021 (routage annuaire), TVA FR05987654321
+Supplier SIRET 12345678200010, TVA FR11123456782
+Customer SIRET 98765432400027 (routage annuaire), TVA FR14987654324
 Line 1: prestation, qté 1, prix HT 1,000.00, TVA 20%
 TaxSubtotal 20%: base 1,000.00, TVA 200.00
 LegalMonetaryTotal: HT 1,000.00, TVA 200.00, TTC 1,200.00

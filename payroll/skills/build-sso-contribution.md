@@ -49,8 +49,8 @@
 
 ```
 id,wage
-1234567890123,30000
-9876543210987,12000
+1234567890121,30000
+9876543210989,12000
 ```
 
 ### After extraction + normalization (intermediate)
@@ -61,8 +61,8 @@ id,wage
   "period": "2026-03",
   "rate": 0.05,
   "employees": [
-    { "id": "1234567890123", "wage": 30000.00, "wageCapped": 15000.00, "employee": 750.00, "employer": 750.00 },
-    { "id": "9876543210987", "wage": 12000.00, "wageCapped": 12000.00, "employee": 600.00, "employer": 600.00 }
+    { "id": "1234567890121", "wage": 30000.00, "wageCapped": 15000.00, "employee": 750.00, "employer": 750.00 },
+    { "id": "9876543210989", "wage": 12000.00, "wageCapped": 12000.00, "employee": 600.00, "employer": 600.00 }
   ],
   "totals": { "employee": 1350.00, "employer": 1350.00, "remittance": 2700.00 }
 }
@@ -122,4 +122,4 @@ SSO contribution
 - [ ] Fund totals and remittance reconcile to the per-employee figures
 - [ ] Filed and remitted by the 15th via the SSO e-Service
 
-*Last updated: 2026-06-26 — verify the current SSO contribution rate, wage base and the ส.ป.ส.1-10 layout against sso.go.th before filing.*
+*Last updated: 2026-09-27 — verify the current SSO contribution rate, wage base and the ส.ป.ส.1-10 layout against sso.go.th before filing.*

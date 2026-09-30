@@ -129,7 +129,7 @@ Monetary facts carry `contextRef`, `unitRef="EUR"` and `decimals` (e.g. `2` for 
   <!-- Current year: instant context for Balance totals -->
   <xbrli:context id="D-2026">
     <xbrli:entity>
-      <xbrli:identifier scheme="http://www.rmc.es/cif">B12345678</xbrli:identifier>
+      <xbrli:identifier scheme="http://www.rmc.es/cif">B12345674</xbrli:identifier>
     </xbrli:entity>
     <xbrli:period>
       <xbrli:instant>2026-12-31</xbrli:instant>
@@ -139,7 +139,7 @@ Monetary facts carry `contextRef`, `unitRef="EUR"` and `decimals` (e.g. `2` for 
   <!-- Current year: duration context for Cuenta de Perdidas y Ganancias -->
   <xbrli:context id="P-2026">
     <xbrli:entity>
-      <xbrli:identifier scheme="http://www.rmc.es/cif">B12345678</xbrli:identifier>
+      <xbrli:identifier scheme="http://www.rmc.es/cif">B12345674</xbrli:identifier>
     </xbrli:entity>
     <xbrli:period>
       <xbrli:startDate>2026-01-01</xbrli:startDate>
@@ -150,7 +150,7 @@ Monetary facts carry `contextRef`, `unitRef="EUR"` and `decimals` (e.g. `2` for 
   <!-- Prior year comparative: instant context -->
   <xbrli:context id="D-2025">
     <xbrli:entity>
-      <xbrli:identifier scheme="http://www.rmc.es/cif">B12345678</xbrli:identifier>
+      <xbrli:identifier scheme="http://www.rmc.es/cif">B12345674</xbrli:identifier>
     </xbrli:entity>
     <xbrli:period>
       <xbrli:instant>2025-12-31</xbrli:instant>
@@ -202,4 +202,4 @@ Monetary facts carry `contextRef`, `unitRef="EUR"` and `decimals` (e.g. `2` for 
 
 ---
 
-*Last updated: 2026-06-12 — verify the active Cuentas Anuales taxonomy (entry point/year) and the Registro Mercantil validation rules against the current specification before use.*
+*Last updated: 2026-09-27 — verify the active Cuentas Anuales taxonomy (entry point/year) and the Registro Mercantil validation rules against the current specification before use.*

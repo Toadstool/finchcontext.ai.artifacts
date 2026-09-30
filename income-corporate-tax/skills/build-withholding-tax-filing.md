@@ -63,7 +63,7 @@ Income categories use NTS codes (근로소득 A01/A02/A04, 퇴직소득 A20, 사
 ## Worked example (monthly, outline)
 
 ```
-원천징수의무자 120-88-00997   귀속연월 2026-05  지급연월 2026-05
+원천징수의무자 120-88-00995   귀속연월 2026-05  지급연월 2026-05
 
 근로소득 (A01 간이세액)   인원 25   총지급액 90,000,000   소득세등  4,500,000
 사업소득 (A25)            인원  4   총지급액  8,000,000   소득세등    240,000  (3%)
@@ -92,4 +92,4 @@ Filed via HomeTax (홈택스) by the 10th of the following month; 지방소득�
 
 ---
 
-*Last updated: 2026-06-04 — confirm the active schema version, field codes, and NTS/HomeTax requirements against the current National Tax Service specifications before use.*
+*Last updated: 2026-09-27 — confirm the active schema version, field codes, and NTS/HomeTax requirements against the current National Tax Service specifications before use.*

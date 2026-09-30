@@ -44,7 +44,7 @@ Medical-event report (zdarzenie medyczne) to P1:
 ## Worked example (outline)
 ```
 Outpatient cardiology visit 2025-09-12, provider RPWDL XXXX, practitioner PWZ 1234567:
-  recordTarget: PESEL 75030312345
+  recordTarget: PESEL 75030312342
   documentationOf: dx ICD-10 I10 (hypertension); no ICD-9 procedure
   EDM: porada ambulatoryjna CDA document, id urn:…:doc:987
   Medical-event report → P1: event type "porada", dates, codes, EDM ref doc:987
@@ -64,4 +64,4 @@ Emitted as an HL7 CDA document plus the medical-event report sent to P1 (CeZ); E
 
 ---
 
-*Last updated: 2026-06-04 — confirm the current CeZ PIK HL7 CDA implementation guide, the reportable event types, identifier and coding requirements (PESEL/PWZ/RPWDL, ICD-10/ICD-9), and P1 validation rules against current Centrum e-Zdrowia (cez.gov.pl) guidance before use.*
+*Last updated: 2026-09-27 — confirm the current CeZ PIK HL7 CDA implementation guide, the reportable event types, identifier and coding requirements (PESEL/PWZ/RPWDL, ICD-10/ICD-9), and P1 validation rules against current Centrum e-Zdrowia (cez.gov.pl) guidance before use.*

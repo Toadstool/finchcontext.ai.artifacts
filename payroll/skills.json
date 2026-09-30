@@ -776,7 +776,7 @@
       "description": "Alakítsa át a munkavállalói biztosítási jogviszony-eseményeket a NAV T1041 biztosítotti bejelentés XML-jévé (ÁNYK / Ügyfélkapu) — biztosítottanként a jogviszony kezdete, módosítása vagy megszűnése, a jogviszony jogcímkódja és FEOR, az adóazonosító jel és TAJ, valamint a vonatkozó dátumok, a belépés napjáig történő bejelentés szabályaival, kidolgozott példával",
       "tags": [
         "t1041",
-        "biztosizotti bejelentes",
+        "biztositotti bejelentes",
         "biztositasi jogviszony",
         "nav",
         "anyk",

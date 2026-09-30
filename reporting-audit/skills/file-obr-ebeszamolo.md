@@ -43,7 +43,7 @@ Kiegészítő melléklet: notes (structured + textual)
 ## Worked example (outline)
 
 ```
-General: cégjegyzékszám 01-09-123456, adószám 12345678-2-42, period 2025, éves beszámoló
+General: cégjegyzékszám 01-09-123456, adószám 12345676-2-42, period 2025, éves beszámoló
 Mérleg:  Eszközök 800,000 eFt = Források 800,000 eFt  ✓  (+ prior-year column)
 Eredménykimutatás: Értékesítés nettó árbevétele 1,200,000 eFt − ráfordítások → adózott eredmény 90,000 eFt
 Kiegészítő melléklet: structured + textual notes; result-allocation resolution attached
@@ -64,4 +64,4 @@ The e-beszámoló is submitted via the OBR through Cégkapu.
 
 ---
 
-*Last updated: 2026-05-31 — e-beszámoló templates, size thresholds, and deadlines may change; confirm the current OBR form for your report type, attachment requirements, and the deadline against current Igazságügyi Minisztérium (e-beszamolo.im.gov.hu) guidance before use.*
+*Last updated: 2026-09-27 — e-beszámoló templates, size thresholds, and deadlines may change; confirm the current OBR form for your report type, attachment requirements, and the deadline against current Igazságügyi Minisztérium (e-beszamolo.im.gov.hu) guidance before use.*

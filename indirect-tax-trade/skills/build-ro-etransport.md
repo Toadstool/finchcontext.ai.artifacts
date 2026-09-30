@@ -150,13 +150,13 @@ eTransport  (xmlns mfp:anaf:dgti:eTransport:declaratie:v2; @codDeclarant, @refDe
 ### Input — pasted transport order
 
 ```
-Declarant CUI: RO12345678
+Declarant CUI: RO12345674
 Tip operatiune: transport national (30), scop: comercializare (101)
-Expeditor: Exemplu Distributie SRL, CUI RO12345678, Bucuresti
-Beneficiar: Client Beta SRL, CUI RO87654321, Cluj-Napoca, jud. Cluj
+Expeditor: Exemplu Distributie SRL, CUI RO12345674, Bucuresti
+Beneficiar: Client Beta SRL, CUI RO87654329, Cluj-Napoca, jud. Cluj
 Marfa: zahar, cod tarifar 1701, cantitate 800 kg, greutate bruta 850 kg,
        greutate neta 800 kg, valoare fara TVA 6.400,00 lei
-Vehicul: B123ABC, transportator CUI RO55667788
+Vehicul: B123ABC, transportator CUI RO55667789
 Data transport: 2026-06-15, incarcare Bucuresti, descarcare Cluj-Napoca
 ```
 
@@ -164,17 +164,17 @@ Data transport: 2026-06-15, incarcare Bucuresti, descarcare Cluj-Napoca
 
 ```json
 {
-  "codDeclarant": "12345678",
+  "codDeclarant": "12345674",
   "refDeclarant": "ORD-2026-0015",
   "codTipOperatiune": "30",
   "codScopOperatiune": "101",
-  "expeditor": { "cui": "RO12345678", "denumire": "Exemplu Distributie SRL", "judet": "40" },
-  "beneficiar": { "cui": "RO87654321", "denumire": "Client Beta SRL", "judet": "12" },
+  "expeditor": { "cui": "RO12345674", "denumire": "Exemplu Distributie SRL", "judet": "40" },
+  "beneficiar": { "cui": "RO87654329", "denumire": "Client Beta SRL", "judet": "12" },
   "bunuri": [ { "codTarifar": "1701", "denumire": "Zahar", "cantitate": 800,
                 "um": "KGM", "greutateNeta": 800.00, "greutateBruta": 850.00,
                 "valoareLeiFaraTva": 6400.00 } ],
   "transport": { "dataTransport": "2026-06-15", "nrVehicul": "B123ABC",
-                 "codTaraOrgTransport": "RO", "codOrgTransport": "55667788" },
+                 "codTaraOrgTransport": "RO", "codOrgTransport": "55667789" },
   "totals": { "greutateBruta": 850.00, "valoare": 6400.00 }
 }
 ```
@@ -183,11 +183,11 @@ Data transport: 2026-06-15, incarcare Bucuresti, descarcare Cluj-Napoca
 
 ```xml
 <?xml version="1.0" encoding="UTF-8"?>
-<eTransport xmlns="mfp:anaf:dgti:eTransport:declaratie:v2" codDeclarant="12345678" refDeclarant="ORD-2026-0015">
+<eTransport xmlns="mfp:anaf:dgti:eTransport:declaratie:v2" codDeclarant="12345674" refDeclarant="ORD-2026-0015">
   <declaratie codTipOperatiune="30" codScopOperatiune="101">
     <partiImplicate>
-      <expeditor codTara="RO" cui="RO12345678" denumire="Exemplu Distributie SRL"/>
-      <beneficiar codTara="RO" cui="RO87654321" denumire="Client Beta SRL"/>
+      <expeditor codTara="RO" cui="RO12345674" denumire="Exemplu Distributie SRL"/>
+      <beneficiar codTara="RO" cui="RO87654329" denumire="Client Beta SRL"/>
     </partiImplicate>
     <locStart>
       <locatie codJudet="40" denumireLocalitate="Bucuresti" strada="Str. Victoriei" numar="10"/>
@@ -198,12 +198,12 @@ Data transport: 2026-06-15, incarcare Bucuresti, descarcare Cluj-Napoca
     <bunuriTransportate>
       <bun codScopOperatiune="101" codTarifar="1701" denumireMarfa="Zahar" cantitate="800" codUnitateMasura="KGM" greutateNeta="800.00" greutateBruta="850.00" valoareLeiFaraTva="6400.00"/>
     </bunuriTransportate>
-    <dateTransport dataTransport="2026-06-15" nrVehicul="B123ABC" codTaraOrgTransport="RO" codOrgTransport="55667788" denumireOrgTransport="Exemplu Distributie SRL"/>
+    <dateTransport dataTransport="2026-06-15" nrVehicul="B123ABC" codTaraOrgTransport="RO" codOrgTransport="55667789" denumireOrgTransport="Exemplu Distributie SRL"/>
   </declaratie>
 </eTransport>
 ```
 
-Normalisations shown: declarant CUI `RO12345678` → `12345678` on `@codDeclarant` (bare digits), `RO`-prefixed on party `@cui`; county `Bucuresti` → `codJudet 40`, `jud. Cluj` → `12`; plate `B123ABC` uppercased no spaces; quantity unit kg → `KGM`; value `6.400,00` → `6400.00`; net `800.00` ≤ gross `850.00` (valid); totals recomputed gross `850.00`, value `6400.00`. Uploaded to ANAF SPV (`/eTransport/upload`), which returns the sealed response with the **UIT code** to carry during transport.
+Normalisations shown: declarant CUI `RO12345674` → `12345674` on `@codDeclarant` (bare digits), `RO`-prefixed on party `@cui`; county `Bucuresti` → `codJudet 40`, `jud. Cluj` → `12`; plate `B123ABC` uppercased no spaces; quantity unit kg → `KGM`; value `6.400,00` → `6400.00`; net `800.00` ≤ gross `850.00` (valid); totals recomputed gross `850.00`, value `6400.00`. Uploaded to ANAF SPV (`/eTransport/upload`), which returns the sealed response with the **UIT code** to carry during transport.
 
 ---
 
@@ -222,4 +222,4 @@ Normalisations shown: declarant CUI `RO12345678` → `12345678` on `@codDeclaran
 
 ---
 
-*Last updated: 2026-06-13 — verify the active RO e-Transport schema version, high-fiscal-risk CN/NC list, weight/value thresholds, and UIT validity rules before use.*
+*Last updated: 2026-09-27 — verify the active RO e-Transport schema version, high-fiscal-risk CN/NC list, weight/value thresholds, and UIT validity rules before use.*

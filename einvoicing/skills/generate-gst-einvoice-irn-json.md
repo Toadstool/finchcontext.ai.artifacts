@@ -73,7 +73,7 @@ Key rules: `IsServc` is `Y` for SAC (services) / `N` for HSN (goods). State code
     "Addr1": "12 Industrial Layout", "Loc": "Bengaluru", "Pin": 560058, "Stcd": "29"
   },
   "BuyerDtls": {
-    "Gstin": "29AAACR5055K1Z3", "LglNm": "Nilgiri Traders",
+    "Gstin": "29AAACN5055K1Z7", "LglNm": "Nilgiri Traders",
     "Pos": "29", "Addr1": "5 MG Road", "Loc": "Bengaluru", "Pin": 560001, "Stcd": "29"
   },
   "ItemList": [

@@ -58,10 +58,10 @@
 ## Worked example (A.1 + B.2 outline)
 
 ```
-Header: IČ DPH=SK2020123456, period=2025-05, type=riadny
-A.1 (issued, output): inv 2025/118, counterparty SK2020999888, date 2025-05-10,
+Header: IČ DPH=SK2020123457, period=2025-05, type=riadny
+A.1 (issued, output): inv 2025/118, counterparty SK2020999882, date 2025-05-10,
      base 10000.00, VAT 2000.00 (20%)
-B.2 (received, input): inv FV-552, supplier SK2020777666, date 2025-05-12,
+B.2 (received, input): inv FV-552, supplier SK2020777660, date 2025-05-12,
      base 4000.00, VAT 800.00 (20%), deductible 800.00
 B.3 (simplified, aggregated): total base 1500.00, total VAT 300.00
 ```
@@ -83,4 +83,4 @@ Emitted as a KVDPHv25 XML and submitted via eDane; figures reconcile to the peri
 
 ---
 
-*Last updated: 2026-05-31 — Slovak VAT rates and the KVDPH schema change; confirm the current KVDPHv25 schema, the period's VAT rates, section rules, and the deadline against current Finančná správa (financnasprava.sk) guidance before use.*
+*Last updated: 2026-09-27 — Slovak VAT rates and the KVDPH schema change; confirm the current KVDPHv25 schema, the period's VAT rates, section rules, and the deadline against current Finančná správa (financnasprava.sk) guidance before use.*

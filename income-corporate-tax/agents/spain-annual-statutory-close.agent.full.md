@@ -94,7 +94,7 @@ Convert quarterly payroll and professional-fee withholding into the AEAT Modelo 
 ### Input — quarter ledger (pasted)
 
 ```
-Declarante: Ejemplo Consulting SL, NIF B12345678 — Ejercicio 2026, 2T
+Declarante: Ejemplo Consulting SL, NIF B12345674 — Ejercicio 2026, 2T
 
 Nóminas abril–junio: 14 empleados
   Sueldos brutos: 182.400,00 €   IRPF retenido: 27.360,00 €
@@ -108,7 +108,7 @@ Facturas profesionales (4 profesionales, 15%):
 
 ```json
 {
-  "declarant": {"nif": "B12345678", "name": "Ejemplo Consulting SL"},
+  "declarant": {"nif": "B12345674", "name": "Ejemplo Consulting SL"},
   "ejercicio": 2026,
   "periodo": "2T",
   "trabajo": {
@@ -129,7 +129,7 @@ Facturas profesionales (4 profesionales, 15%):
 
 ```
 MODELO 111 — Ejercicio 2026 — Período 2T
-Declarante: B12345678 EJEMPLO CONSULTING SL
+Declarante: B12345674 EJEMPLO CONSULTING SL
 
 I. Rendimientos del trabajo
    Dinerarios:   [01] 14        [02] 182.400,00   [03] 27.360,00
@@ -198,7 +198,7 @@ Modelo 111
 
 ---
 
-*Last updated: 2026-07-04 — verify casilla numbering, withholding rates, and the diseño de registro against the current AEAT model order.*
+*Last updated: 2026-09-27 — verify casilla numbering, withholding rates, and the diseño de registro against the current AEAT model order.*
 
 > **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
 
@@ -281,7 +281,7 @@ nif,name,prov,clave,subclave,gross_eur,ret_eur,ss_eur,contract
 
 ```json
 {
-  "declarant": {"nif": "B12345678", "name": "EJEMPLO CONSULTING SL",
+  "declarant": {"nif": "B12345674", "name": "EJEMPLO CONSULTING SL",
                 "ejercicio": 2026, "numeroIdentificativo": "1900000000001"},
   "perceptores": [
     {"nif": "12345678Z", "name": "GARCIA LOPEZ, MARIA", "prov": "28",
@@ -304,16 +304,16 @@ nif,name,prov,clave,subclave,gross_eur,ret_eur,ss_eur,contract
 ### Output — Modelo 190 file (schematic of the positional records)
 
 ```
-Tipo 1: 1 | 190 | 2026 | B12345678 | EJEMPLO CONSULTING SL | nº id 1900000000001
+Tipo 1: 1 | 190 | 2026 | B12345674 | EJEMPLO CONSULTING SL | nº id 1900000000001
         perceptores 0000003 | percepciones 000000009520000 | retenciones 000000001742400
 
-Tipo 2: 2 | 190 | 2026 | B12345678 | 12345678Z | 28 | A 01
+Tipo 2: 2 | 190 | 2026 | B12345674 | 12345678Z | 28 | A 01
         dinerarias 000000004200000 | retenciones 000000000882000
         gastos deducibles 000000000266700 | contrato 1
-Tipo 2: 2 | 190 | 2026 | B12345678 | 87654321X | 28 | A 01
+Tipo 2: 2 | 190 | 2026 | B12345674 | 87654321X | 28 | A 01
         dinerarias 000000003120000 | retenciones 000000000530400
         gastos deducibles 000000000198120 | contrato 1
-Tipo 2: 2 | 190 | 2026 | B12345678 | 11223344B | 08 | G 01
+Tipo 2: 2 | 190 | 2026 | B12345674 | 11223344B | 08 | G 01
         dinerarias 000000002200000 | retenciones 000000000330000
 ```
 
@@ -385,7 +385,7 @@ Subclaves refine each clave (e.g. G 01 general 15%, G 02 reduced 7%, G 03 object
 
 ---
 
-*Last updated: 2026-07-04 — verify claves/subclaves, field positions, and the January window against the current AEAT Modelo 190 order and diseño de registro.*
+*Last updated: 2026-09-27 — verify claves/subclaves, field positions, and the January window against the current AEAT Modelo 190 order and diseño de registro.*
 
 > **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
 
@@ -532,7 +532,7 @@ Monetary facts carry `contextRef`, `unitRef="EUR"` and `decimals` (e.g. `2` for 
   <!-- Current year: instant context for Balance totals -->
   <xbrli:context id="D-2026">
     <xbrli:entity>
-      <xbrli:identifier scheme="http://www.rmc.es/cif">B12345678</xbrli:identifier>
+      <xbrli:identifier scheme="http://www.rmc.es/cif">B12345674</xbrli:identifier>
     </xbrli:entity>
     <xbrli:period>
       <xbrli:instant>2026-12-31</xbrli:instant>
@@ -542,7 +542,7 @@ Monetary facts carry `contextRef`, `unitRef="EUR"` and `decimals` (e.g. `2` for 
   <!-- Current year: duration context for Cuenta de Perdidas y Ganancias -->
   <xbrli:context id="P-2026">
     <xbrli:entity>
-      <xbrli:identifier scheme="http://www.rmc.es/cif">B12345678</xbrli:identifier>
+      <xbrli:identifier scheme="http://www.rmc.es/cif">B12345674</xbrli:identifier>
     </xbrli:entity>
     <xbrli:period>
       <xbrli:startDate>2026-01-01</xbrli:startDate>
@@ -553,7 +553,7 @@ Monetary facts carry `contextRef`, `unitRef="EUR"` and `decimals` (e.g. `2` for 
   <!-- Prior year comparative: instant context -->
   <xbrli:context id="D-2025">
     <xbrli:entity>
-      <xbrli:identifier scheme="http://www.rmc.es/cif">B12345678</xbrli:identifier>
+      <xbrli:identifier scheme="http://www.rmc.es/cif">B12345674</xbrli:identifier>
     </xbrli:entity>
     <xbrli:period>
       <xbrli:instant>2025-12-31</xbrli:instant>
@@ -605,7 +605,7 @@ Monetary facts carry `contextRef`, `unitRef="EUR"` and `decimals` (e.g. `2` for 
 
 ---
 
-*Last updated: 2026-06-12 — verify the active Cuentas Anuales taxonomy (entry point/year) and the Registro Mercantil validation rules against the current specification before use.*
+*Last updated: 2026-09-27 — verify the active Cuentas Anuales taxonomy (entry point/year) and the Registro Mercantil validation rules against the current specification before use.*
 
 > **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
 
@@ -774,7 +774,7 @@ Mandatory: `identificacion`, `casilla500`, `casilla552`, `tipoGravamen`, `cuotaI
 ### Input — FY2025 corporate tax (pasted)
 
 ```
-Sociedad: Tecnología Norte SL   NIF: B12345678
+Sociedad: Tecnología Norte SL   NIF: B12345674
 Período impositivo: 01/01/2025 – 31/12/2025 (ejercicio 2025, presentado 2026)
 Entidad de reducida dimensión.
 
@@ -817,7 +817,7 @@ líquido a ingresar (621) = 21250.00  → a ingresar
 {
   "modelo": "200",
   "identificacion": {
-    "nif": "B12345678",
+    "nif": "B12345674",
     "razonSocial": "Tecnología Norte SL",
     "ejercicio": "2025",
     "periodoImpositivo": { "inicio": "2025-01-01", "fin": "2025-12-31" }
@@ -880,7 +880,7 @@ Normalisations shown: amounts `150.000,00 €` → `150000.00` (dot decimal, 2dp
 
 ---
 
-*Last updated: 2026-06-13 — verify the current Modelo 200 casilla layout, tipo de gravamen, BIN compensation limits, and filing deadline against the AEAT Impuesto sobre Sociedades specification before use.*
+*Last updated: 2026-09-27 — verify the current Modelo 200 casilla layout, tipo de gravamen, BIN compensation limits, and filing deadline against the AEAT Impuesto sobre Sociedades specification before use.*
 
 > **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
 

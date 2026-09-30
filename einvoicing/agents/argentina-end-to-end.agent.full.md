@@ -476,7 +476,7 @@ periodo        : 202606
 cantidad legajos: 1
 
 # Registro de trabajador
-CUIL            : 20281234567
+CUIL            : 20281234561
 modalidad       : 008 (tiempo indeterminado)
 situacion revista: 01 (activo mes completo)
 obra social     : 123456
@@ -602,17 +602,17 @@ Los importes van **sin separadores de miles**, con los decimales que define el d
 01 | 30712345671 | 202606
 
 # Registro 2 — Legajo
-02 | 20281234567 | PEREZ, JUAN | 20150301 | 008 (tiempo indeterminado) | 01 | 99 | 0
+02 | 20281234561 | PEREZ, JUAN | 20150301 | 008 (tiempo indeterminado) | 01 | 99 | 0
 
 # Registro 3 — Conceptos
-03 | 20281234567 | 0001 SUELDO BASICO        | R | 30 | dias  | 800000.00
-03 | 20281234567 | 0002 ANTIGUEDAD           | R |     |       |  80000.00
-03 | 20281234567 | 0100 JUBILACION 11%       | D |     |       |  96800.00
-03 | 20281234567 | 0101 LEY 19032 (PAMI) 3%  | D |     |       |  26400.00
-03 | 20281234567 | 0102 OBRA SOCIAL 3%       | D |     |       |  26400.00
+03 | 20281234561 | 0001 SUELDO BASICO        | R | 30 | dias  | 800000.00
+03 | 20281234561 | 0002 ANTIGUEDAD           | R |     |       |  80000.00
+03 | 20281234561 | 0100 JUBILACION 11%       | D |     |       |  96800.00
+03 | 20281234561 | 0101 LEY 19032 (PAMI) 3%  | D |     |       |  26400.00
+03 | 20281234561 | 0102 OBRA SOCIAL 3%       | D |     |       |  26400.00
 
 # Registro 4 — Bases imponibles SIPA
-04 | 20281234567 | rem1=880000.00 | rem4=880000.00 | SAC=0.00
+04 | 20281234561 | rem1=880000.00 | rem4=880000.00 | SAC=0.00
 ```
 
 Remunerativo 880.000,00 → aportes del trabajador 96.800 + 26.400 + 26.400 = 149.600,00 → neto a cobrar 730.400,00. El servicio LSD rubrica el período, genera el **F.1357** (hoja de movimiento / recibo) y pre-carga las bases para el F.931.

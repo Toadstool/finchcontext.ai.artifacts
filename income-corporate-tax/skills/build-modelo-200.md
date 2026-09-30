@@ -151,7 +151,7 @@ Mandatory: `identificacion`, `casilla500`, `casilla552`, `tipoGravamen`, `cuotaI
 ### Input — FY2025 corporate tax (pasted)
 
 ```
-Sociedad: Tecnología Norte SL   NIF: B12345678
+Sociedad: Tecnología Norte SL   NIF: B12345674
 Período impositivo: 01/01/2025 – 31/12/2025 (ejercicio 2025, presentado 2026)
 Entidad de reducida dimensión.
 
@@ -194,7 +194,7 @@ líquido a ingresar (621) = 21250.00  → a ingresar
 {
   "modelo": "200",
   "identificacion": {
-    "nif": "B12345678",
+    "nif": "B12345674",
     "razonSocial": "Tecnología Norte SL",
     "ejercicio": "2025",
     "periodoImpositivo": { "inicio": "2025-01-01", "fin": "2025-12-31" }
@@ -257,4 +257,4 @@ Normalisations shown: amounts `150.000,00 €` → `150000.00` (dot decimal, 2dp
 
 ---
 
-*Last updated: 2026-06-13 — verify the current Modelo 200 casilla layout, tipo de gravamen, BIN compensation limits, and filing deadline against the AEAT Impuesto sobre Sociedades specification before use.*
+*Last updated: 2026-09-27 — verify the current Modelo 200 casilla layout, tipo de gravamen, BIN compensation limits, and filing deadline against the AEAT Impuesto sobre Sociedades specification before use.*

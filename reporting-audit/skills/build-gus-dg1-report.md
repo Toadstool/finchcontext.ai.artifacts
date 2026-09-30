@@ -41,7 +41,7 @@ Dział 5       Selected items: exports, investment outlays, inventories, selecte
 
 ## Worked example (outline)
 ```
-DG-1 — REGON 012345678, month 2025-05, PKD 2025 = 25.62.Z (machining)
+DG-1 — REGON 012345675, month 2025-05, PKD 2025 = 25.62.Z (machining)
 Dział 1: total revenue 4,200 (tys. zł); from products 3,900
 Dział 2: sold industrial output 3,850 (tys. zł)
 Dział 3: average paid employment 58; monthly payroll 480 (tys. zł)
@@ -62,4 +62,4 @@ Submitted electronically via the GUS Portal Sprawozdawczy; figures reconcile acr
 
 ---
 
-*Last updated: 2026-06-04 — confirm the current DG-1 form edition, PKD 2025 routing, reporting units/precision, and the monthly deadline against current GUS (stat.gov.pl / Portal Sprawozdawczy) guidance before use.*
+*Last updated: 2026-09-27 — confirm the current DG-1 form edition, PKD 2025 routing, reporting units/precision, and the monthly deadline against current GUS (stat.gov.pl / Portal Sprawozdawczy) guidance before use.*

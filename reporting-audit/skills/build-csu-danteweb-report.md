@@ -47,7 +47,7 @@ Submission        upload / online form completion via DANTE WEB / Respondent Por
 ## Worked example (quarterly P-survey, outline)
 
 ```
-Identification: IČO=12345678, survey=P 5-01, period 2026-Q1
+Identification: IČO=12345679, survey=P 5-01, period 2026-Q1
 Variables: revenue from own products/services 12,500 (CZK thousand)
            average registered headcount 48 ; wage costs 9,800 (CZK thousand)
            CZ-NACE main activity 25.62
@@ -68,4 +68,4 @@ Completed in DANTE WEB / the Respondent Portal; the portal's edit checks must pa
 
 ---
 
-*Last updated: 2026-06-04 — confirm the current survey form definitions, classification (CZ-NACE/CZ-CPA) versions, the 2026 DANTE WEB / Respondent Portal change, and deadlines against current ČSÚ (csu.gov.cz, dante.gov.cz) guidance before use.*
+*Last updated: 2026-09-27 — confirm the current survey form definitions, classification (CZ-NACE/CZ-CPA) versions, the 2026 DANTE WEB / Respondent Portal change, and deadlines against current ČSÚ (csu.gov.cz, dante.gov.cz) guidance before use.*

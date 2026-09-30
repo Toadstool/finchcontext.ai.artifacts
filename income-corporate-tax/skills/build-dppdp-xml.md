@@ -52,7 +52,7 @@ Settlement:      advances paid (zálohy) → balance to pay or refund
 ## Worked example (outline)
 
 ```
-Header: DIČ=CZ12345678, period 2025-01-01..2025-12-31, type=řádné
+Header: DIČ=CZ12345679, period 2025-01-01..2025-12-31, type=řádné
 ř.10 accounting profit 5,000,000
 ř.40 + non-deductible expenses 300,000 ; ř.50 + depreciation diff 200,000
 ř.110 − exempt dividends 500,000
@@ -78,4 +78,4 @@ Emitted as a DPPDP XML and submitted via EPO / DIS+ (data box for mandatory file
 
 ---
 
-*Last updated: 2026-06-04 — confirm the current CIT rate, DPPDP schema version, depreciation and loss-relief rules, rounding, and the filing deadline against current Finanční správa (financnisprava.gov.cz) guidance before use.*
+*Last updated: 2026-09-27 — confirm the current CIT rate, DPPDP schema version, depreciation and loss-relief rules, rounding, and the filing deadline against current Finanční správa (financnisprava.gov.cz) guidance before use.*

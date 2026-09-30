@@ -46,7 +46,7 @@ Súčet / totals      Σ per fund and grand total → amount payable
 
 ## Worked example (outline)
 ```
-Hlavička: IČO=12345678, employer no.=1234567890, period 2025-05 (v2026 schema)
+Hlavička: IČO=12345679, employer no.=1234567890, period 2025-05 (v2026 schema)
 Insured: rodné číslo …, income for period 2025-02, base 800.00 EUR
    pension, disability, sickness, unemployment, guarantee, accident, reserve fund
    employee side + employer side per fund
@@ -66,4 +66,4 @@ Emitted as the VPP XML and submitted via Sociálna poisťovňa e-Služby, alongs
 
 ---
 
-*Last updated: 2026-06-04 — confirm the current schema/version, rates, maximum assessment base, identifiers, rounding, and deadline against current Sociálna poisťovňa (socpoist.sk) guidance before use.*
+*Last updated: 2026-09-27 — confirm the current schema/version, rates, maximum assessment base, identifiers, rounding, and deadline against current Sociálna poisťovňa (socpoist.sk) guidance before use.*

@@ -43,8 +43,8 @@ KEDU
 
 ## Worked example (outline)
 ```
-ZSWA report year 2025, purpose = original, płatnik NIP 1234567890
-Insured PESEL 80050512345 "Jan Kowalski":
+ZSWA report year 2025, purpose = original, płatnik NIP 1234563218
+Insured PESEL 80050512359 "Jan Kowalski":
    period 2025-01-01..2025-12-31, Annex 1 point 24 (work in special conditions),
    full-time dimension
 ```
@@ -63,4 +63,4 @@ Packaged in a KEDU XML and submitted via Płatnik/ePłatnik (PUE/eZUS); periods 
 
 ---
 
-*Last updated: 2026-06-04 — confirm the current ZSWA template, the Annex 1/2 point catalogue, and the filing deadline against current ZUS (zus.pl) guidance before use.*
+*Last updated: 2026-09-27 — confirm the current ZSWA template, the Annex 1/2 point catalogue, and the filing deadline against current ZUS (zus.pl) guidance before use.*

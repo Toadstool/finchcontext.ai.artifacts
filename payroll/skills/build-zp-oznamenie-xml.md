@@ -42,7 +42,7 @@ Per poistenec — repeating, one per event:
 
 ## Worked example (outline)
 ```
-Hlavička: IČO=12345678, insurer=VšZP, employer no.=…
+Hlavička: IČO=12345679, insurer=VšZP, employer no.=…
 Event 1: rodné číslo …, kód=start of insurance, dátum 2025-05-01
 Event 2: rodné číslo …, kód=end of insurance,   dátum 2025-05-31
 (separate notification produced for Dôvera / Union employees)
@@ -61,4 +61,4 @@ Emitted as the Oznámenie XML and submitted via the insurer's ePobočka before t
 
 ---
 
-*Last updated: 2026-06-04 — confirm the current schema/version, event code lists, identifiers, and notification deadline against current health-insurer (vszp.sk / dovera.sk / union.sk) guidance before use.*
+*Last updated: 2026-09-27 — confirm the current schema/version, event code lists, identifiers, and notification deadline against current health-insurer (vszp.sk / dovera.sk / union.sk) guidance before use.*
