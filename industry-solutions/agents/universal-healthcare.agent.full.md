@@ -1539,7 +1539,7 @@ master duties by December 15, 2025.
 ```json
 {
   "doc": { "title": "Internal Audit Report IA-2025-14 — Accounts Payable Process",
-           "type": "audit report", "issuer": "Meridian Fixtures LLC — Internal Audit",
+           "type": "report", "issuer": "Meridian Fixtures LLC — Internal Audit",
            "date": "2025-11-03", "status": "final" },
   "layers": {
     "l0": "AP audit finds three-way-match enforcement broken and vendor-master duties unsegregated; fixes committed by Dec 15, 2025 and Jan 31, 2026.",
@@ -1568,8 +1568,8 @@ master duties by December 15, 2025.
       { "value": 10000, "currency": "USD", "measures": "invoice threshold sampled", "ref": "§2.1" }
     ],
     "obligations": [
-      { "who": "VP Finance", "owes": "restore three-way-match enforcement", "toWhom": "Audit Committee", "due": "2026-01-31", "ref": "§3" },
-      { "who": "VP Finance", "owes": "segregate vendor-master duties", "toWhom": "Audit Committee", "due": "2025-12-15", "ref": "§3" }
+      { "who": "VP Finance", "owes": "restore three-way-match enforcement", "toWhom": null, "due": "2026-01-31", "ref": "§3" },
+      { "who": "VP Finance", "owes": "segregate vendor-master duties", "toWhom": null, "due": "2025-12-15", "ref": "§3" }
     ],
     "definedTerms": []
   },
@@ -1601,7 +1601,7 @@ duties unsegregated; fixes committed by Dec 15, 2025 and Jan 31, 2026.
 **Open questions:** 1 — loss impact of unmatched payments not stated. *(§2.1)*
 ```
 
-Normalisations shown: `November 3, 2025` → `2025-11-03`; `$2,314,900` → `2314900` + `"USD"`; period text → ISO interval; severity labels carried verbatim from the source.
+Normalisations shown: `November 3, 2025` → `2025-11-03`; `$2,314,900` → `2314900` + `"USD"`; period text → ISO interval; severity labels carried verbatim from the source; `toWhom` left `null` because §3 names no recipient for the commitments.
 
 ---
 
@@ -1996,7 +1996,11 @@ decision deferred to the September meeting. Patel to chase the broker this week.
     { "id": "DEC-1", "wording": "APPROVED closure of finding 2.2",
       "gloss": "IA-2025-14 vendor-master segregation finding closed.",
       "mover": "R. Ostrowski", "outcome": "approved",
-      "dissents": ["T. Nguyen — no independent test yet"], "ref": "Item 2" }
+      "dissents": ["T. Nguyen — no independent test yet"], "ref": "Item 2" },
+    { "id": "DEC-2", "wording": "decision deferred to the September meeting",
+      "gloss": "Warehouse lease renewal decision deferred; landlord's renewal terms not yet received.",
+      "mover": "none stated", "outcome": "deferred",
+      "dissents": [], "ref": "Item 4" }
   ],
   "actions": [
     { "id": "ACT-1", "action": "Commission independent test of new vendor-master controls",
@@ -2026,6 +2030,7 @@ Present: Alvarez (chair), Ostrowski, Nguyen, Patel · Apologies: Roy
 | # | Decision (verbatim) | Mover | Outcome | Dissent | Ref |
 |---|---|---|---|---|---|
 | DEC-1 | "APPROVED closure of finding 2.2" — IA-2025-14 vendor-master finding closed | Ostrowski | approved | Nguyen (no independent test yet) | Item 2 |
+| DEC-2 | "decision deferred to the September meeting" — warehouse lease renewal | none stated | deferred | — | Item 4 |
 
 ## Actions (by due date)
 | # | Action | Owner | Due | Status | Ref |
@@ -2379,7 +2384,7 @@ loyalty program with stored payment credentials; existing policies:
 P-07 Incident Response, P-11 Vendor Management, P-14 Privacy Notice.
 
 Rule text (excerpts): "Consumer Data Incident Reporting Rule", Agency: FTC.
-90 FR 41220, published 2026-06-15. Final rule.
+91 FR 41220, published 2026-06-15. Final rule.
   § 402.2 Scope. This part applies to any person that collects or maintains
   covered consumer data of more than 250,000 US consumers annually, other
   than financial institutions subject to [separate rule].
@@ -2397,10 +2402,10 @@ Rule text (excerpts): "Consumer Data Incident Reporting Rule", Agency: FTC.
 ```json
 {
   "instrument": { "jurisdiction": "US", "type": "federal-register-final-rule",
-                  "title": "Consumer Data Incident Reporting Rule", "citation": "90 FR 41220",
+                  "title": "Consumer Data Incident Reporting Rule", "citation": "91 FR 41220",
                   "body": "FTC", "published": "2026-06-15", "status": "final" },
   "dates": [
-    { "event": "publication", "date": "2026-06-15", "basis": "90 FR 41220", "ref": "header" },
+    { "event": "publication", "date": "2026-06-15", "basis": "91 FR 41220", "ref": "header" },
     { "event": "effective", "date": "2026-08-14", "basis": "60 days after publication: 2026-06-15 + 60d", "ref": "§402.6" },
     { "event": "compliance — §402.4(c) IR program", "date": "2027-02-10", "basis": "180 days after effective: 2026-08-14 + 180d", "ref": "§402.6" }
   ],
@@ -2429,7 +2434,7 @@ Rule text (excerpts): "Consumer Data Incident Reporting Rule", Agency: FTC.
 ### Output — impact brief (markdown rendering)
 
 ```markdown
-# Regulatory Impact Brief — FTC Consumer Data Incident Reporting Rule (90 FR 41220)
+# Regulatory Impact Brief — FTC Consumer Data Incident Reporting Rule (91 FR 41220)
 **Status: FINAL · Verdict: LIKELY IN-SCOPE** — pending one fact (consumer count).
 Published 2026-06-15 · Effective **2026-08-14** · IR-program compliance **2027-02-10**
 

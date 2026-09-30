@@ -58,7 +58,7 @@ Convert invoice data into a CIUS-RO UBL 2.1 Invoice XML for upload to the ANAF R
 
 1. **Read the source.** Accept a PDF text layer (`pdftotext`), CSV/JSON line export, or pasted invoice text. Parse seller, buyer, invoice metadata, and every line.
 2. **Extract fields.** Identify: seller name, CUI/CIF (and RO VAT prefix if VAT-registered), seller address + county; buyer name, CUI/CNP, address + county; invoice number, issue date, due date, currency, document type; per line description, quantity, unit, net unit price, VAT category + rate; document-level allowances/charges. If a required field (e.g. buyer CUI for a B2B invoice) is missing, **stop and ask** — do not invent identifiers.
-3. **Normalize.** Dates → `YYYY-MM-DD`. CUI → strip spaces/dots; for a VAT-registered party set `cbc:CompanyID` to `RO` + digits (e.g. `RO12345678`); the legal registration id goes in `cac:PartyLegalEntity/cbc:CompanyID`. County → ISO `RO-XX` code (Bucharest = `RO-B`). Amounts → dot decimal, 2 decimals, no thousands separator.
+3. **Normalize.** Dates → `YYYY-MM-DD`. CUI → strip spaces/dots; for a VAT-registered party set `cbc:CompanyID` to `RO` + digits (e.g. `RO12345674`); the legal registration id goes in `cac:PartyLegalEntity/cbc:CompanyID`. County → ISO `RO-XX` code (Bucharest = `RO-B`). Amounts → dot decimal, 2 decimals, no thousands separator.
 4. **Compute.** Recompute line `LineExtensionAmount`, each `TaxSubtotal` (`TaxableAmount`, `TaxAmount`), `TaxExclusiveAmount`, `TaxInclusiveAmount`, `PayableAmount`. Never copy a printed total blindly; flag mismatches.
 5. **Emit the UBL.** Build the `Invoice` per the *Document structure* section, using the worked example as the template. Set `CustomizationID` and `ProfileID` exactly.
 6. **Validate.** Work through the *Validation checklist*; run the file through the ANAF CIUS-RO validator before upload.
@@ -359,7 +359,7 @@ Normalisations shown: `RO12345674` kept on `PartyTaxScheme/CompanyID`, bare `123
 
 ---
 
-*Last updated: 2026-09-28 — verify the active CIUS-RO version, Romanian TVA rates, county codes, and ANAF RO e-Factura upload API before use.*
+*Last updated: 2026-09-27 — verify the active CIUS-RO version, Romanian TVA rates, county codes, and ANAF RO e-Factura upload API before use.*
 
 > **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
 
@@ -596,7 +596,7 @@ Normalisations shown: CUI kept digits-only (`12345674`); amounts `120.000,00` �
 
 ---
 
-*Last updated: 2026-09-28 — verify the active ANAF SAF-T schema version, the Assets element names/codes and DUKIntegrator validator before use.*
+*Last updated: 2026-09-27 — verify the active ANAF SAF-T schema version, the Assets element names/codes and DUKIntegrator validator before use.*
 
 > **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
 
@@ -831,7 +831,7 @@ Normalisations shown: CUI digits-only; quantities `1.000` → `1000`; values `1.
 
 ---
 
-*Last updated: 2026-09-28 — verify the active ANAF SAF-T schema version, the MovementOfGoods element names/codes and the on-demand response deadline before use.*
+*Last updated: 2026-09-27 — verify the active ANAF SAF-T schema version, the MovementOfGoods element names/codes and the on-demand response deadline before use.*
 
 > **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
 

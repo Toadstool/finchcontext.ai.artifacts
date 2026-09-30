@@ -80,7 +80,7 @@ Convert a month's issued invoices into the SAF-T (PT) billing AuditFile XML comm
 | ATCUD | `Invoice/ATCUD` |
 | Invoice status + date (fixed `N` for a normal, unaltered invoice) | `Invoice/DocumentStatus/InvoiceStatus`, `InvoiceStatusDate` |
 | Document hash | `Invoice/Hash` |
-| (computed) hash sequence control | `Invoice/HashControl` |
+| Signature-key version (from the certified software; `1` here) | `Invoice/HashControl` |
 | (computed) invoice period (month of `InvoiceDate`) | `Invoice/Period` |
 | Invoice / system date | `Invoice/InvoiceDate`, `SystemEntryDate` |
 | Customer ref | `Invoice/CustomerID` |
@@ -301,7 +301,7 @@ Normalisations shown: NIF kept 9 digits (`501234560`); amounts `1.000,00` → `1
 
 ---
 
-*Last updated: 2026-09-28 — verify the active SAF-T (PT) schema version (v1.04_01), ATCUD/series rules and the AT communication deadline before use.*
+*Last updated: 2026-09-27 — verify the active SAF-T (PT) schema version (v1.04_01), ATCUD/series rules and the AT communication deadline before use.*
 
 > **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
 
@@ -645,7 +645,7 @@ Normalisations shown: `TaxAccountingBasis` `F` (billing-only SAF-T, so `GeneralL
 
 ---
 
-*Last updated: 2026-09-28 — verify the active SAF-T (PT) schema version (currently 1.04_01), the AT TaxCode/TaxExemptionCode lists, the ATCUD/series rules, and the monthly billing-SAF-T submission deadline against the current AT specification before use.*
+*Last updated: 2026-09-27 — verify the active SAF-T (PT) schema version (currently 1.04_01), the AT TaxCode/TaxExemptionCode lists, the ATCUD/series rules, and the monthly billing-SAF-T submission deadline against the current AT specification before use.*
 
 > **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
 

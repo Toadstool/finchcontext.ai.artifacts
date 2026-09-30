@@ -93,7 +93,7 @@ InvoiceData
 
 ```xml
 <supplierTaxNumber>
-  <base:taxpayerId>12345678</base:taxpayerId>
+  <base:taxpayerId>12345676</base:taxpayerId>
   <base:vatCode>2</base:vatCode>
   <base:countyCode>42</base:countyCode>
 </supplierTaxNumber>
@@ -155,7 +155,7 @@ InvoiceData
       <invoiceHead>
         <supplierInfo>
           <supplierTaxNumber>
-            <base:taxpayerId>12345678</base:taxpayerId><base:vatCode>2</base:vatCode><base:countyCode>42</base:countyCode>
+            <base:taxpayerId>12345676</base:taxpayerId><base:vatCode>2</base:vatCode><base:countyCode>42</base:countyCode>
           </supplierTaxNumber>
           <supplierName>Acme Kft.</supplierName>
           <supplierAddress><base:simpleAddress>
@@ -165,7 +165,7 @@ InvoiceData
         <customerInfo>
           <customerVatStatus>DOMESTIC</customerVatStatus>
           <customerVatData><customerTaxNumber>
-            <base:taxpayerId>87654321</base:taxpayerId><base:vatCode>2</base:vatCode><base:countyCode>02</base:countyCode>
+            <base:taxpayerId>87654323</base:taxpayerId><base:vatCode>2</base:vatCode><base:countyCode>02</base:countyCode>
           </customerTaxNumber></customerVatData>
           <customerName>Ügyfél Zrt.</customerName>
           <customerAddress><base:simpleAddress>
@@ -227,7 +227,7 @@ InvoiceData
 
 ---
 
-*Last updated: 2026-05-26 — verify element names, enums, and the schema version against the current NAV Online Számla 3.0 documentation (onlineszamla.nav.gov.hu) before use.*
+*Last updated: 2026-09-27 — verify element names, enums, and the schema version against the current NAV Online Számla 3.0 documentation (onlineszamla.nav.gov.hu) before use.*
 
 > **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
 
@@ -656,7 +656,7 @@ Triangular:   middle-party triangular transactions flagged
 ```
 Header: adószám=12345678-2-42, period 2025-05, monthly, type=eredeti
 Supplies (goods):  AT  ATU12345678  4,000,000 HUF
-Acquisitions:      DE  DE811234567  2,500,000 HUF
+Acquisitions:      DE  DE811234565  2,500,000 HUF
 Services supplied: SK  SK2020999888    800,000 HUF
 ```
 
@@ -675,7 +675,7 @@ Emitted as the year's A60 ÁNYK XML and filed to NAV; totals reconcile with the 
 
 ---
 
-*Last updated: 2026-05-31 — the A60 form number changes yearly; confirm the current form/schema, VIES requirements, place-of-supply rules, and the deadline against current NAV (nav.gov.hu) guidance before use.*
+*Last updated: 2026-09-27 — the A60 form number changes yearly; confirm the current form/schema, VIES requirements, place-of-supply rules, and the deadline against current NAV (nav.gov.hu) guidance before use.*
 
 > **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
 

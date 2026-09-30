@@ -304,7 +304,7 @@ With the entity LEI + period contexts and CZK unit declared in the iXBRL header;
 **Region:** czech  
 **Skill ID:** `3f4fa843-300d-458d-9c5a-bdd7d96cf7bf`
 
-Převeďte podniková data na povinný statistický výkaz pro Český statistický úřad přes DANTE WEB / Portál respondenta (změna portálu v roce 2026) — identifikace zpravodajské jednotky (IČO) a čísla výkazu, vyplnění proměnných podle definic a jednotek průzkumu (tržby, zaměstnanost, mzdy, fyzické objemy), klasifikace CZ-NACE/CZ-CPA, kontroly konzistence a zosúladenie s účetnictvím, s příkladem a lhůtami
+Převeďte podniková data na povinný statistický výkaz pro Český statistický úřad přes DANTE WEB / Portál respondenta (změna portálu v roce 2026) — identifikace zpravodajské jednotky (IČO) a čísla výkazu, vyplnění proměnných podle definic a jednotek průzkumu (tržby, zaměstnanost, mzdy, fyzické objemy), klasifikace CZ-NACE/CZ-CPA, kontroly konzistence a sladění s účetnictvím, s příkladem a lhůtami
 
 **Full skill instructions — Vytvoření statistického výkazu pro ČSÚ (DANTE WEB):**
 

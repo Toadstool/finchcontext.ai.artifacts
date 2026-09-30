@@ -104,11 +104,11 @@ Key rules: `IsServc` is `Y` for SAC (services) / `N` for HSN (goods). State code
   "TranDtls": { "TaxSch": "GST", "SupTyp": "B2B", "RegRev": "N", "IgstOnIntra": "N" },
   "DocDtls": { "Typ": "INV", "No": "INV-2025-0042", "Dt": "04/06/2025" },
   "SellerDtls": {
-    "Gstin": "29AABCU9603R1ZM", "LglNm": "Acme Components Pvt Ltd",
+    "Gstin": "29AABCU9603R1ZJ", "LglNm": "Acme Components Pvt Ltd",
     "Addr1": "12 Industrial Layout", "Loc": "Bengaluru", "Pin": 560058, "Stcd": "29"
   },
   "BuyerDtls": {
-    "Gstin": "29AAACR5055K1Z5", "LglNm": "Nilgiri Traders",
+    "Gstin": "29AAACR5055K1Z3", "LglNm": "Nilgiri Traders",
     "Pos": "29", "Addr1": "5 MG Road", "Loc": "Bengaluru", "Pin": 560001, "Stcd": "29"
   },
   "ItemList": [
@@ -157,7 +157,7 @@ Print the **IRN** and embed the **SignedQRCode** on the physical/PDF invoice.
 
 ---
 
-*Last updated: 2026-06-04 — confirm the active schema version, field codes, and portal/API requirements against the current GSTN / NIC (einvoice1.gst.gov.in) specifications before use.*
+*Last updated: 2026-09-27 — confirm the active schema version, field codes, and portal/API requirements against the current GSTN / NIC (einvoice1.gst.gov.in) specifications before use.*
 
 > **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
 

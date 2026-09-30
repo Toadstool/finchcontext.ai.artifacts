@@ -283,7 +283,7 @@ line items (per commodity line):
 
 ```
 Period 05/2026, dispatches (Versendung), Meldenummer 1234567
-Line 1: Warennummer 84713000, partner FR, USt-IdNr. FR12345678901
+Line 1: Warennummer 84713000, partner FR, USt-IdNr. FR36345678908
         nature of transaction 11, transport mode 3 (road)
         Eigenmasse 250 kg, Rechnungsbetrag 18,500 EUR, statistischer Wert 18,700 EUR
 Line 2: Warennummer 39269097, partner NL, net mass 80 kg, value 2,400 EUR
@@ -305,7 +305,7 @@ Submitted via IDEV to Destatis as the monthly Versendungen declaration; totals b
 
 ---
 
-*Last updated: 2026-06-04 — confirm the current schema/version, identifiers, rounding, and deadline against current authority (destatis.de) guidance before use.*
+*Last updated: 2026-09-27 — confirm the current schema/version, identifiers, rounding, and deadline against current authority (destatis.de) guidance before use.*
 
 > **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
 
@@ -564,7 +564,7 @@ Lines (per EU customer):
 ```
 Header: period Q2/2025, filer USt-IdNr. DE123456789
 Lines:
-   FR  FR12345678901   80,000   intra-Community supply of goods
+   FR  FR36345678908   80,000   intra-Community supply of goods
    NL  NL003456789B01  25,000   intra-Community service (§ 3a Abs. 2)
    AT  ATU12345678      10,000   triangular transaction
 ```
@@ -584,7 +584,7 @@ Emitted as the ZM ELSTER XML and transmitted to the BZSt; totals reconcile with 
 
 ---
 
-*Last updated: 2026-05-31 — confirm the current ZM/ELSTER schema, reporting frequency thresholds, VIES/VAT-ID requirements, and the deadline against current BZSt / ELSTER (bzst.de, elster.de) guidance before use.*
+*Last updated: 2026-09-27 — confirm the current ZM/ELSTER schema, reporting frequency thresholds, VIES/VAT-ID requirements, and the deadline against current BZSt / ELSTER (bzst.de, elster.de) guidance before use.*
 
 > **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
 

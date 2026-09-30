@@ -29,7 +29,7 @@ Collect the source data for the Czech Republic Payroll & Workforce Compliance cy
 **Region:** czech  
 **Skill ID:** `905621c3-f4d2-4f59-af88-227358cc957e`
 
-Převeďte roční údaje o důchodovém pojištění zaměstnance na evidenční list důchodového pojištění (ELDP) ve formátu XML pro e-Podání ČSSZ (VREP/APEP) nebo ePortál — identifikace zaměstnavatele (IČO, variabilní symbol) a zaměstnance (rodné číslo), doby pojištění, vyměřovací základ, vyloučené doby, zosúladenie s PVPOJ, s příkladem připraveným k podání do 30. dubna
+Převeďte roční údaje o důchodovém pojištění zaměstnance na evidenční list důchodového pojištění (ELDP) ve formátu XML pro e-Podání ČSSZ (VREP/APEP) nebo ePortál — identifikace zaměstnavatele (IČO, variabilní symbol) a zaměstnance (rodné číslo), doby pojištění, vyměřovací základ, vyloučené doby, sladění s PVPOJ, s příkladem připraveným k podání do 30. dubna
 
 **Full skill instructions — Vytvoření evidenčního listu důchodového pojištění (ELDP XML) pro ČSSZ:**
 
@@ -82,8 +82,8 @@ Address + declaration   submitter, date; copy provided to employee
 ## Worked example (outline)
 
 ```
-Header: IČO=12345678, VS=..., year 2025, type=řádný
-Employee: RČ=8001011234, Jan Novák, DOB 1980-01-01
+Header: IČO=12345679, VS=..., year 2025, type=řádný
+Employee: RČ=8001011238, Jan Novák, DOB 1980-01-01
 Line: od 2025-01-01 do 2025-12-31, kód=1 (zaměstnání)
    VZ 600,000 CZK ; days 365 ; vyloučené doby 14 (sickness)
 ```
@@ -103,7 +103,7 @@ Emitted as an ELDP XML and submitted via VREP/APEP or ePortál ČSSZ; a copy is 
 
 ---
 
-*Last updated: 2026-06-04 — confirm the current ELDP e-Podání schema version, coding of excluded periods, identifiers, and deadlines against current ČSSZ (cssz.cz) guidance before use.*
+*Last updated: 2026-09-27 — confirm the current ELDP e-Podání schema version, coding of excluded periods, identifiers, and deadlines against current ČSSZ (cssz.cz) guidance before use.*
 
 > **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
 
@@ -170,10 +170,10 @@ Per employee (akce: P přihláška / O odhláška / K oprava):
 ```
 Employer IČO=27082440, VS=1234567890
 New hire 2025-06-01 (regular employment):
-  akce=P, rodné číslo=9001011234, druh činnosti=1 (zaměstnanec),
+  akce=P, rodné číslo=9001011239, druh činnosti=1 (zaměstnanec),
   datum nástupu=2025-06-01, nemocenské pojištění=ano
 Termination 2025-09-30:
-  akce=O, rodné číslo=9001011234, datum skončení=2025-09-30
+  akce=O, rodné číslo=9001011239, datum skončení=2025-09-30
 ```
 
 Emitted as an ONZ XML and submitted via ČSSZ e-Podání (VREP/APEP) / ePortál.
@@ -192,7 +192,7 @@ Emitted as an ONZ XML and submitted via ČSSZ e-Podání (VREP/APEP) / ePortál.
 
 ---
 
-*Last updated: 2026-06-02 — ČSSZ ONZ schema, activity-type codes, and sickness-insurance participation thresholds change; confirm the current e-Podání ONZ version, code tables, thresholds, and deadlines against current ČSSZ (cssz.cz) guidance before use.*
+*Last updated: 2026-09-27 — ČSSZ ONZ schema, activity-type codes, and sickness-insurance participation thresholds change; confirm the current e-Podání ONZ version, code tables, thresholds, and deadlines against current ČSSZ (cssz.cz) guidance before use.*
 
 > **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
 
@@ -269,7 +269,7 @@ Podání (e-Podání envelope)
 Employer with total monthly assessment base 500,000 Kč:
 
 ```
-PVPOJ period 2025-05, IČO=12345678, var. symbol=1234567890
+PVPOJ period 2025-05, IČO=12345679, var. symbol=1234567890
   Employees: 10
   Total assessment base: 500000 Kč
   Premium (employer ~24.8%):      124000 Kč
@@ -294,7 +294,7 @@ Emitted as a PVPOJ XML inside the e-Podání envelope and submitted to ČSSZ via
 
 ---
 
-*Last updated: 2026-05-31 — ČSSZ rates, the maximum assessment base, and the PVPOJ schema change; confirm the current PVPOJ schema version, the year's rates and base cap, and the deadline against current ČSSZ (cssz.cz) guidance before use.*
+*Last updated: 2026-09-27 — ČSSZ rates, the maximum assessment base, and the PVPOJ schema change; confirm the current PVPOJ schema version, the year's rates and base cap, and the deadline against current ČSSZ (cssz.cz) guidance before use.*
 
 > **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
 
@@ -359,9 +359,9 @@ Declaration   submitter, date
 ## Worked example (one insurer, outline)
 
 ```
-Header: insurer=VZP (111), IČO=12345678, payer no.=..., date 2026-01-08
-Line 1: kód=P, RČ=8001011234, Jan Novák, datum 2026-01-01 (nástup)
-Line 2: kód=K, RČ=7505052345, Eva Dvořáková, datum 2025-12-31 (ukončení)
+Header: insurer=VZP (111), IČO=12345679, payer no.=..., date 2026-01-08
+Line 1: kód=P, RČ=8001011238, Jan Novák, datum 2026-01-01 (nástup)
+Line 2: kód=K, RČ=7555052340, Eva Dvořáková, datum 2025-12-31 (ukončení)
 ```
 
 Emitted as a HOZ XML to VZP; separate HOZ files go to any other insurers covering employees.
@@ -379,7 +379,7 @@ Emitted as a HOZ XML to VZP; separate HOZ files go to any other insurers coverin
 
 ---
 
-*Last updated: 2026-06-04 — confirm the current HOZ XSD, event/category codes, notification deadline, and the electronic-only requirement against the relevant zdravotní pojišťovna and VZP guidance before use.*
+*Last updated: 2026-09-27 — confirm the current HOZ XSD, event/category codes, notification deadline, and the electronic-only requirement against the relevant zdravotní pojišťovna and VZP guidance before use.*
 
 > **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
 
@@ -442,7 +442,7 @@ Declaration   submitter, date
 ## Worked example (one insurer, outline)
 
 ```
-Header: insurer=VZP (111), IČO=12345678, payer no.=..., period 2025-05
+Header: insurer=VZP (111), IČO=12345679, payer no.=..., period 2025-05
 Summary:
    employees insured with VZP: 6
    total assessment base: 300,000 CZK
@@ -465,7 +465,7 @@ Emitted as a PPPZ XML to VZP; separate PPPZ files go to any other insurers cover
 
 ---
 
-*Last updated: 2026-05-31 — the health-insurance rate, minimum assessment base, and PPPZ XSD may change (electronic-only from 2026); confirm the current rate, base rules, schema, and deadline against the relevant zdravotní pojišťovna and VZP guidance before use.*
+*Last updated: 2026-09-27 — the health-insurance rate, minimum assessment base, and PPPZ XSD may change (electronic-only from 2026); confirm the current rate, base rules, schema, and deadline against the relevant zdravotní pojišťovna and VZP guidance before use.*
 
 > **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
 

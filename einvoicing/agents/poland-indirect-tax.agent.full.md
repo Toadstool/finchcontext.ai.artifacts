@@ -597,7 +597,7 @@ Faktura
     ├── FaWiersz ...  (one per line item)
     ├── P_13_x / P_14_x   (VAT totals per rate)
     ├── P_15          (gross total payable)
-    ├── Adnotacje     (mandatory markers — `1` applies / `2` does not; set all `2` for an ordinary VAT invoice)
+    ├── Adnotacje     (mandatory markers — flat `P_16`…`P_23`: `1` applies / `2` does not; nested `…N` flags: `1` = does not apply; ordinary VAT invoice: flat `2`, `…N` `1`)
     └── Platnosc      (payment)
 ```
 
@@ -1072,7 +1072,7 @@ Part E          Intra-Community SERVICES: per counterparty
 Naglowek: period 2025-05, purpose = złożenie (original)
 Podmiot: NIP = PL1234567890
 Part C (WDT):
-   DE  DE811234567   120,000 PLN
+   DE  DE811234565   120,000 PLN
    CZ  CZ12345678      45,000 PLN
 Part D (WNT):
    DE  DE998877665     30,000 PLN
@@ -1096,7 +1096,7 @@ Emitted as the VAT-UE XML and submitted through e-Deklaracje to KAS; totals reco
 
 ---
 
-*Last updated: 2026-05-31 — confirm the current VAT-UE/VAT-UEK schema, VIES validity requirements, rounding, and the deadline against current Ministerstwo Finansów / KAS (podatki.gov.pl) guidance before use.*
+*Last updated: 2026-09-28 — confirm the current VAT-UE/VAT-UEK schema, VIES validity requirements, rounding, and the deadline against current Ministerstwo Finansów / KAS (podatki.gov.pl) guidance before use.*
 
 > **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
 

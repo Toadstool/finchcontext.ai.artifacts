@@ -74,8 +74,8 @@ Invoice (UBL 2.1) / CrossIndustryInvoice (CII)
 ```
 Invoice (UBL 2.1) CustomizationID = EN16931 + extension FR
 ID FAC-2026-0042, IssueDate 2026-10-03, currency EUR
-Supplier SIRET 12345678900012, TVA FR40123456789
-Customer SIRET 98765432100021 (routage annuaire), TVA FR55987654321
+Supplier SIRET 12345678900012, TVA FR32123456789
+Customer SIRET 98765432100021 (routage annuaire), TVA FR05987654321
 Line 1: prestation, qté 1, prix HT 1,000.00, TVA 20%
 TaxSubtotal 20%: base 1,000.00, TVA 200.00
 LegalMonetaryTotal: HT 1,000.00, TVA 200.00, TTC 1,200.00
@@ -91,7 +91,7 @@ Validated against EN 16931 + French CTC rules and transmitted to the buyer throu
 - [ ] Required lifecycle statuses supported and reported via the PDP
 - [ ] Routed through a certified PDP per the reform calendar (2026–2027)
 ---
-*Last updated: 2026-06-04 — confirm the current socle formats, EN 16931 + French CTC external specifications, annuaire/routage rules, lifecycle statuses, and the reform deployment calendar against current DGFiP (impots.gouv.fr) and PDP guidance before use.*
+*Last updated: 2026-09-27 — confirm the current socle formats, EN 16931 + French CTC external specifications, annuaire/routage rules, lifecycle statuses, and the reform deployment calendar against current DGFiP (impots.gouv.fr) and PDP guidance before use.*
 
 > **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
 
@@ -148,7 +148,7 @@ Récapitulatif: totaux par taux, par type de flux
 ---
 ## Worked example (outline)
 ```
-En-tête: SIREN 123456789, TVA FR40123456789, période 2026-09, flux e-reporting
+En-tête: SIREN 123456789, TVA FR32123456789, période 2026-09, flux e-reporting
 B2C agrégé: base 20% = 50,000 ; TVA = 10,000 ; nb transactions = 1,240
 Intra-UE B2B (exporté/exonéré): base = 30,000 ; motif exonération intra-UE
 Encaissements (services): opération SVC-77, encaissé 2026-09-15, 1,200 TTC, exigibilité TVA
@@ -165,7 +165,7 @@ Transmitted to the DGFiP through the certified PDP; totals reconcile with the CA
 - [ ] E-reporting reconciles with the CA3 / VAT pre-fill
 - [ ] Transmitted via a certified PDP per the reform schedule (2026–2027)
 ---
-*Last updated: 2026-06-04 — confirm the current e-reporting data specifications, flux types, payment-data rules, rounding, and the reform deployment calendar against current DGFiP (impots.gouv.fr) and PDP guidance before use.*
+*Last updated: 2026-09-27 — confirm the current e-reporting data specifications, flux types, payment-data rules, rounding, and the reform deployment calendar against current DGFiP (impots.gouv.fr) and PDP guidance before use.*
 
 > **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
 
@@ -384,9 +384,9 @@ Récapitulatif
 ---
 ## Worked example (outline)
 ```
-En-tête: declarant SIREN=123456789, période 2026-05, expédition, ERTVA
+En-tête: declarant SIREN=123456782, période 2026-05, expédition, ERTVA
 Ligne 1: TVA client DE811234567, régime 21 (biens), montant 80,000
-Ligne 2: TVA client BE0987654321, régime 30 (services B2B), montant 12,000
+Ligne 2: TVA client BE0987654394, régime 30 (services B2B), montant 12,000
 Récap: total régime 21 = 80,000 ; total régime 30 = 12,000 ; 2 lignes
 ```
 Uploaded as EMEBI-XML (or keyed) into DEBWEB2 and transmitted to the DGDDI; totals tie to CA3 exempt intra-EU lines.
@@ -400,7 +400,7 @@ Uploaded as EMEBI-XML (or keyed) into DEBWEB2 and transmitted to the DGDDI; tota
 - [ ] EMEBI statistical survey handled separately where thresholds met
 - [ ] Filed monthly via DEBWEB2 by the customs deadline
 ---
-*Last updated: 2026-06-04 — confirm the current ERTVA/EMEBI split, DEBWEB2/EMEBI-XML format, régime codes, rounding, and the filing deadline against current DGDDI (douane.gouv.fr) guidance before use.*
+*Last updated: 2026-09-27 — confirm the current ERTVA/EMEBI split, DEBWEB2/EMEBI-XML format, régime codes, rounding, and the filing deadline against current DGDDI (douane.gouv.fr) guidance before use.*
 
 > **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
 
@@ -472,7 +472,7 @@ D — Résultat:
 ## Worked example (monthly, outline)
 
 ```
-Identification: SIRET=12345678900012, period 2025-05, régime réel normal
+Identification: SIRET=12345678200010, period 2025-05, régime réel normal
 A: ligne 01 base 200,000
 B: ligne 08 200,000 × 20% = 40,000 ; ligne 16 TVA brute = 40,000
 C: ligne 20 déductible (biens & services) 15,000 ; ligne 19 immobilisations 3,000 ; ligne 22 = 18,000
@@ -495,7 +495,7 @@ Emitted as the EDI-TVA CA3 message and transmitted via the partenaire EDI to the
 
 ---
 
-*Last updated: 2026-05-31 — confirm the current CA3 line structure, French VAT rates, EDI-TVA EDIFACT specification, refund rules, and the filing deadline against current DGFiP (impots.gouv.fr) guidance before use.*
+*Last updated: 2026-09-27 — confirm the current CA3 line structure, French VAT rates, EDI-TVA EDIFACT specification, refund rules, and the filing deadline against current DGFiP (impots.gouv.fr) guidance before use.*
 
 > **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
 
@@ -561,7 +561,7 @@ Line items (one per commodity/partner):
 ## Worked example (expédition, one line — outline)
 
 ```
-Header: period 2025-05, flow=expédition, SIREN=123456789
+Header: period 2025-05, flow=expédition, SIREN=123456782
 Line:
    NC8 = 22042176  (wine)
    partner MS = BE (destination)
@@ -587,7 +587,7 @@ Emitted as DEBWEB-XML/CSV and uploaded via DEBWEB2; the fiscal intra-EU supply r
 
 ---
 
-*Last updated: 2026-05-31 — the EMEBI sampling, NC nomenclature, and DEBWEB2 spec change; confirm whether you are surveyed, the current NC8 codes, required fields, file format, and deadline against current Douane (douane.gouv.fr) guidance before use.*
+*Last updated: 2026-09-27 — the EMEBI sampling, NC nomenclature, and DEBWEB2 spec change; confirm whether you are surveyed, the current NC8 codes, required fields, file format, and deadline against current Douane (douane.gouv.fr) guidance before use.*
 
 > **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
 

@@ -106,7 +106,7 @@ p:FatturaElettronica versione="FPR12"
   xmlns:p="http://ivaservizi.agenziaentrate.gov.it/docs/xsd/fatture/v1.2">
   <FatturaElettronicaHeader>
     <DatiTrasmissione>
-      <IdTrasmittente><IdPaese>IT</IdPaese><IdCodice>01234567890</IdCodice></IdTrasmittente>
+      <IdTrasmittente><IdPaese>IT</IdPaese><IdCodice>01234567897</IdCodice></IdTrasmittente>
       <ProgressivoInvio>00077</ProgressivoInvio>
       <FormatoTrasmissione>FPR12</FormatoTrasmissione>
       <CodiceDestinatario>0000000</CodiceDestinatario>
@@ -120,7 +120,7 @@ p:FatturaElettronica versione="FPR12"
     </CedentePrestatore>
     <CessionarioCommittente>
       <DatiAnagrafici>
-        <IdFiscaleIVA><IdPaese>IT</IdPaese><IdCodice>01234567890</IdCodice></IdFiscaleIVA>
+        <IdFiscaleIVA><IdPaese>IT</IdPaese><IdCodice>01234567897</IdCodice></IdFiscaleIVA>
         <Anagrafica><Denominazione>Acme S.r.l.</Denominazione></Anagrafica>
       </DatiAnagrafici>
       <Sede><Indirizzo>Via Roma 1</Indirizzo><CAP>20121</CAP><Comune>Milano</Comune><Provincia>MI</Provincia><Nazione>IT</Nazione></Sede>
@@ -435,7 +435,7 @@ Amounts in whole EUR (rounded). The combined-nomenclature code (**NC8**) and nat
 Testata: P.IVA 01234567890  Periodo 2026-05  Periodicità M  Sezione INTRA-1 bis
 
 INTRA-1 bis riga 1:
-  Codice IVA controparte ........ DE811234567
+  Codice IVA controparte ........ DE811234565
   Ammontare operazioni (EUR) ..... 15000
   Natura transazione ............. 1            (vendita ferma)
   Nomenclatura combinata (NC8) ... 84713000
@@ -466,7 +466,7 @@ Transmitted to the Agenzia delle Dogane by the 25th of June; the same supply als
 
 ---
 
-*Last updated: 2026-06-04 — confirm the active tracciato/schema version, codici, and Agenzia delle Entrate / SdI requirements against the current specifications before use.*
+*Last updated: 2026-09-28 — confirm the active tracciato/schema version, codici, and Agenzia delle Entrate / SdI requirements against the current specifications before use.*
 
 > **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
 
