@@ -47,7 +47,7 @@ Verification document (verifikačný dokument): reference — prepared by the au
 ## Worked example (outline)
 
 ```
-Partner: STAVBA s.r.o., IČO=12345678, seat Bratislava
+Partner: STAVBA s.r.o., IČO=12345679, seat Bratislava
 Authorised person: JUDr. Novák (advokát) — verification document ref VD-2025-077
 Ownership chain:
    STAVBA s.r.o. ← 100% HoldCo a.s. ← 40% Peter Horváth ; 35% Mária Kováčová ; 25% others
@@ -74,4 +74,4 @@ The structure + verification document are filed to the RPVS by the authorised pe
 
 ---
 
-*Last updated: 2026-05-31 — RPVS obligations, thresholds, and verification rules (Act 315/2016) may change; confirm the current scope, UBO tests, re-verification events, and the authorised-person filing process against current Ministerstvo spravodlivosti SR (rpvs.gov.sk) guidance before use.*
+*Last updated: 2026-09-27 — RPVS obligations, thresholds, and verification rules (Act 315/2016) may change; confirm the current scope, UBO tests, re-verification events, and the authorised-person filing process against current Ministerstvo spravodlivosti SR (rpvs.gov.sk) guidance before use.*

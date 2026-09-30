@@ -68,7 +68,7 @@ Amounts are in whole won (KRW); the 합계표 aggregates per counterparty 사업
 ## Worked example (1기 확정, outline)
 
 ```
-사업자등록번호 120-88-00997   과세기간 2026년 1기 확정 (2026-01-01 ~ 2026-06-30)
+사업자등록번호 120-88-00995   과세기간 2026년 1기 확정 (2026-01-01 ~ 2026-06-30)
 
 매출세액 (Output)
   과세 세금계산서 발급분   공급가액 500,000,000   세액 50,000,000
@@ -106,4 +106,4 @@ Filed via HomeTax (홈택스) with the sales and purchase 세금계산서합계�
 
 ---
 
-*Last updated: 2026-06-04 — confirm the active schema version, field codes, and NTS/HomeTax requirements against the current National Tax Service specifications before use.*
+*Last updated: 2026-09-27 — confirm the active schema version, field codes, and NTS/HomeTax requirements against the current National Tax Service specifications before use.*

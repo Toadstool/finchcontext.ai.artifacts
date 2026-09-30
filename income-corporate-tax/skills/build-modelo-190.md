@@ -65,7 +65,7 @@ nif,name,prov,clave,subclave,gross_eur,ret_eur,ss_eur,contract
 
 ```json
 {
-  "declarant": {"nif": "B12345678", "name": "EJEMPLO CONSULTING SL",
+  "declarant": {"nif": "B12345674", "name": "EJEMPLO CONSULTING SL",
                 "ejercicio": 2026, "numeroIdentificativo": "1900000000001"},
   "perceptores": [
     {"nif": "12345678Z", "name": "GARCIA LOPEZ, MARIA", "prov": "28",
@@ -88,16 +88,16 @@ nif,name,prov,clave,subclave,gross_eur,ret_eur,ss_eur,contract
 ### Output — Modelo 190 file (schematic of the positional records)
 
 ```
-Tipo 1: 1 | 190 | 2026 | B12345678 | EJEMPLO CONSULTING SL | nº id 1900000000001
+Tipo 1: 1 | 190 | 2026 | B12345674 | EJEMPLO CONSULTING SL | nº id 1900000000001
         perceptores 0000003 | percepciones 000000009520000 | retenciones 000000001742400
 
-Tipo 2: 2 | 190 | 2026 | B12345678 | 12345678Z | 28 | A 01
+Tipo 2: 2 | 190 | 2026 | B12345674 | 12345678Z | 28 | A 01
         dinerarias 000000004200000 | retenciones 000000000882000
         gastos deducibles 000000000266700 | contrato 1
-Tipo 2: 2 | 190 | 2026 | B12345678 | 87654321X | 28 | A 01
+Tipo 2: 2 | 190 | 2026 | B12345674 | 87654321X | 28 | A 01
         dinerarias 000000003120000 | retenciones 000000000530400
         gastos deducibles 000000000198120 | contrato 1
-Tipo 2: 2 | 190 | 2026 | B12345678 | 11223344B | 08 | G 01
+Tipo 2: 2 | 190 | 2026 | B12345674 | 11223344B | 08 | G 01
         dinerarias 000000002200000 | retenciones 000000000330000
 ```
 
@@ -169,4 +169,4 @@ Subclaves refine each clave (e.g. G 01 general 15%, G 02 reduced 7%, G 03 object
 
 ---
 
-*Last updated: 2026-07-04 — verify claves/subclaves, field positions, and the January window against the current AEAT Modelo 190 order and diseño de registro.*
+*Last updated: 2026-09-27 — verify claves/subclaves, field positions, and the January window against the current AEAT Modelo 190 order and diseño de registro.*

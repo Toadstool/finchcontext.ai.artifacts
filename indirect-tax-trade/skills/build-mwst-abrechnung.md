@@ -93,7 +93,7 @@ Saldosteuersatz method skips Ziffern 400–479: report turnover in 200/299 and a
 
 ## Worked example (end-to-end)
 
-**Muster GmbH**, MWST-Nr **CHE-123.456.789 MWST**, effective method, Q1 2026:
+**Muster GmbH**, MWST-Nr **CHE-123.456.788 MWST**, effective method, Q1 2026:
 
 | Item | Net CHF | VAT CHF |
 |---|---|---|
@@ -107,7 +107,7 @@ Totals: 299 = 150,000 − 30,000 = **120,000** taxable; 399 = 8,100 + 520 = **8,
 
 ```json
 {
-  "vatNumber": "CHE-123.456.789 MWST",
+  "vatNumber": "CHE-123.456.788 MWST",
   "method": "effective",
   "period": { "year": 2026, "quarter": 1 },
   "currency": "CHF",
@@ -144,4 +144,4 @@ Normalisations shown: output tax recomputed (8.1% × 100,000 = 8,100; 2.6% × 20
 
 ---
 
-*Last updated: 2026-06-24 — verify the current ESTV MWST rates, Ziffer definitions, the effective/Saldosteuersatz rules and SuisseTax submission requirements against the active ESTV specification before use.*
+*Last updated: 2026-09-27 — verify the current ESTV MWST rates, Ziffer definitions, the effective/Saldosteuersatz rules and SuisseTax submission requirements against the active ESTV specification before use.*

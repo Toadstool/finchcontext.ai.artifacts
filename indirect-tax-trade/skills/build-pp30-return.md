@@ -82,7 +82,7 @@
 
 ## Worked example (end-to-end)
 
-**Example Co., Ltd.**, TIN **0105556000000**, period March 2026:
+**Example Co., Ltd.**, TIN **0105556000009**, period March 2026:
 
 | Item | Base THB | VAT THB |
 |---|---|---|
@@ -94,7 +94,7 @@ Net VAT = 70,000 − 42,000 = **THB 28,000 payable**.
 
 ```json
 {
-  "tin": "0105556000000",
+  "tin": "0105556000009",
   "period": { "year": 2026, "month": 3 },
   "currency": "THB",
   "lines": {
@@ -126,4 +126,4 @@ Normalisations shown: output tax recomputed (7% × 1,000,000 = 70,000); zero-rat
 
 ---
 
-*Last updated: 2026-06-24 — verify the current Thai VAT rate, P.P.30 lines, non-claimable input rules and e-Filing deadlines against the active Revenue Department specification before use.*
+*Last updated: 2026-09-27 — verify the current Thai VAT rate, P.P.30 lines, non-claimable input rules and e-Filing deadlines against the active Revenue Department specification before use.*

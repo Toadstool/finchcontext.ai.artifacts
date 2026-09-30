@@ -73,7 +73,7 @@ CBC_OECD (version="2.0")
   </MessageSpec>
   <CbcBody>
     <ReportingEntity>
-      <Entity><ResCountryCode>FR</ResCountryCode><TIN issuedBy="FR">123456789</TIN>
+      <Entity><ResCountryCode>FR</ResCountryCode><TIN issuedBy="FR">123456782</TIN>
         <Name>Groupe Example SA</Name></Entity>
       <ReportingRole>CBC701</ReportingRole>
       <DocSpec><DocTypeIndic>OECD1</DocTypeIndic><DocRefId>FR2026CBC0001-RE</DocRefId></DocSpec>
@@ -88,7 +88,7 @@ CBC_OECD (version="2.0")
         <TaxAccrued currCode="EUR">3200000</TaxAccrued>
         <NbEmployees>320</NbEmployees>
       </Summary>
-      <ConstEntities><ConstEntity><Entity><ResCountryCode>DE</ResCountryCode><TIN issuedBy="DE">DE123456789</TIN><Name>Example GmbH</Name></Entity>
+      <ConstEntities><ConstEntity><Entity><ResCountryCode>DE</ResCountryCode><TIN issuedBy="DE">DE123456788</TIN><Name>Example GmbH</Name></Entity>
         <BizActivities>CBC503</BizActivities></ConstEntity></ConstEntities>
     </CbcReports>
   </CbcBody>

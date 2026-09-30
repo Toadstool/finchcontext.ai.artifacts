@@ -51,9 +51,9 @@ ReportableSeller (per seller)
 
 ```
 MessageSpec: DPI, period 2025, SendingEntityIN DE-platform
-PlatformOperator: Beispiel Platform GmbH, USt-IdNr. DE123456789
+PlatformOperator: Beispiel Platform GmbH, USt-IdNr. DE123456788
 ReportableSeller (individual):
-   TIN DE 12345678901 (Steuer-ID), IBAN DE89 3704 0044 0532 0130 00
+   TIN DE 12345678911 (Steuer-ID), IBAN DE89 3704 0044 0532 0130 00
    Activity: services
    Q1 consideration 4,200.00 EUR, 35 activities, fees 420.00 EUR
    Q2 consideration 3,800.00 EUR, 31 activities, fees 380.00 EUR
@@ -76,4 +76,4 @@ Emitted as DIP-XML and transmitted to the BZSt by 31 January 2026; seller totals
 
 ---
 
-*Last updated: 2026-06-04 — confirm the current schema/version, identifiers, rounding, and deadline against current authority (bzst.de / bmf.bund.de) guidance before use.*
+*Last updated: 2026-09-27 — confirm the current schema/version, identifiers, rounding, and deadline against current authority (bzst.de / bmf.bund.de) guidance before use.*

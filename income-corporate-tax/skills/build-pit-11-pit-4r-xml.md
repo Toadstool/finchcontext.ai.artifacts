@@ -44,7 +44,7 @@ IFT-1R   Per non-resident individual: income, rate (treaty/statutory), tax withh
 ## Worked example (outline)
 
 ```
-PIT-11 (employee PESEL 90010112345, year 2025):
+PIT-11 (employee PESEL 90010112349, year 2025):
    Employment income 84,000.00; koszty 3,000.00; advances collected 6,200.00
    ZUS social (insured part) 11,517.00; health 7,500.00
 PIT-4R 2025: monthly scale advances Jan..Dec → annual total = Σ ≈ payer's collected advances
@@ -67,4 +67,4 @@ Emitted as XML and submitted to KAS via e-Deklaracje; PIT-11 advances reconcile 
 
 ---
 
-*Last updated: 2026-06-04 — confirm the current PIT-11/PIT-4R/PIT-8AR/IFT-1R form versions, koszty categories and rates, contribution treatment, rounding, and deadlines against current Ministerstwo Finansów / KAS (podatki.gov.pl) guidance before use.*
+*Last updated: 2026-09-27 — confirm the current PIT-11/PIT-4R/PIT-8AR/IFT-1R form versions, koszty categories and rates, contribution treatment, rounding, and deadlines against current Ministerstwo Finansów / KAS (podatki.gov.pl) guidance before use.*

@@ -51,7 +51,7 @@ Settlement:
 ## Worked example (monthly, outline)
 
 ```
-Header: DIČ=CZ12345678, period 2025-05, type=řádné
+Header: DIČ=CZ12345679, period 2025-05, type=řádné
 Output:  ř.1 base 1,000,000 → VAT 210,000 (standard)
 Input:   ř.40 deduction 105,000 (standard)
 Settle:  ř.62 = 210,000 ; ř.63 = 105,000 → ř.64 tax liability = 105,000 CZK

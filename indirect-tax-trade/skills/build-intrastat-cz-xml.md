@@ -50,7 +50,7 @@ Commodity line(s) — one per CN8 + nature combination:
 ## Worked example (dispatches, outline)
 
 ```
-Header: IČO=12345678, period 2026-04, flow=odeslání
+Header: IČO=12345679, period 2026-04, flow=odeslání
 Line: KN=84713000, partner state=DE, transakce=11 (sale),
       net mass 120 kg, invoiced value 250,000 CZK
 ```
@@ -71,4 +71,4 @@ Emitted as an Intrastat XML and uploaded via InstatOnline (a separate file is fi
 
 ---
 
-*Last updated: 2026-06-04 — confirm the current Intrastat thresholds, CN nomenclature year, transaction/simplification codes, value rules, and the deadline against current Celní správa / ČSÚ (celnisprava.cz, csu.gov.cz) guidance before use.*
+*Last updated: 2026-09-27 — confirm the current Intrastat thresholds, CN nomenclature year, transaction/simplification codes, value rules, and the deadline against current Celní správa / ČSÚ (celnisprava.cz, csu.gov.cz) guidance before use.*

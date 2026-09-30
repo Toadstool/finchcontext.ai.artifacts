@@ -61,7 +61,7 @@ Certified software emits the CRA `.cor` transmission output for CIF.
 ## Worked example (summary, outline)
 
 ```
-BN: 123456789RC0001   Tax year: 2025-01-01 to 2025-12-31
+BN: 123456782RC0001   Tax year: 2025-01-01 to 2025-12-31
 GIFI S125 net income (accounting):         500,000
 Schedule 1 add-backs (50% meals, CCA adj):  +40,000  /  CCA (S8): -60,000
 Taxable income:                             480,000
@@ -82,4 +82,4 @@ Part I tax after SBD + provincial:          (per rates) ...
 
 ---
 
-*Last updated: 2026-06-04 — confirm the active T2 return, GIFI codes, schedule versions, and Corporation Internet Filing requirements against the current Canada Revenue Agency specifications before use.*
+*Last updated: 2026-09-27 — confirm the active T2 return, GIFI codes, schedule versions, and Corporation Internet Filing requirements against the current Canada Revenue Agency specifications before use.*

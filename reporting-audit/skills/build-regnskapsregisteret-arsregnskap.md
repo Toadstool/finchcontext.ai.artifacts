@@ -55,7 +55,7 @@
 ### Input — adopted accounts (extract)
 
 ```
-Eksempel Handel AS, org.nr 923 456 789, FY 2025, små foretak (no audit duty).
+Eksempel Handel AS, org.nr 923 456 783, FY 2025, små foretak (no audit duty).
 Driftsinntekter 14,100,000; driftskostnader 12,000,000; netto finans -100,000;
 skattekostnad 440,000. Balanse: anleggsmidler 3,200,000; omløpsmidler 5,700,000.
 Egenkapital: innskutt 1,000,000; opptjent 3,060,000. Gjeld: langsiktig 2,000,000;
@@ -67,7 +67,7 @@ Board: Nora Berg (chair), Jens Vik.
 
 ```json
 {
-  "entity": { "orgnr": "923456789", "name": "Eksempel Handel AS" },
+  "entity": { "orgnr": "923456783", "name": "Eksempel Handel AS" },
   "fiscalYear": { "start": "2025-01-01", "end": "2025-12-31" },
   "sizeClass": "smaa_foretak",
   "resultat": {
@@ -153,4 +153,4 @@ Board: Nora Berg (chair), Jens Vik.
 - [ ] Adoption date, board list and audit status (or exemption election) complete
 - [ ] Filed via Altinn within one month of adoption (≤ 31 July); receipt archived
 
-*Last updated: 2026-07-04 — verify the current Regnskapsloven size thresholds, note requirements and Altinn submission format at brreg.no before filing.*
+*Last updated: 2026-09-27 — verify the current Regnskapsloven size thresholds, note requirements and Altinn submission format at brreg.no before filing.*

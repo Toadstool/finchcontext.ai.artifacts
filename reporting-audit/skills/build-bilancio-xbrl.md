@@ -73,7 +73,7 @@ Monetary facts carry `contextRef`, `unitRef="EUR"` and `decimals` (e.g. `0` for 
   <link:schemaRef xlink:type="simple"
     xlink:href="http://www.infocamere.it/.../itcc-ci-2018-11-04.xsd"/>
   <xbrli:context id="E2025">
-    <xbrli:entity><xbrli:identifier scheme="http://www.infocamere.it/codicefiscale">01234567890</xbrli:identifier></xbrli:entity>
+    <xbrli:entity><xbrli:identifier scheme="http://www.infocamere.it/codicefiscale">01234567897</xbrli:identifier></xbrli:entity>
     <xbrli:period><xbrli:instant>2025-12-31</xbrli:instant></xbrli:period>
   </xbrli:context>
   <xbrli:unit id="EUR"><xbrli:measure>iso4217:EUR</xbrli:measure></xbrli:unit>
@@ -108,4 +108,4 @@ Monetary facts carry `contextRef`, `unitRef="EUR"` and `decimals` (e.g. `0` for 
 
 ---
 
-*Last updated: 2026-06-04 — confirm the active tracciato/schema version, codici, and Agenzia delle Entrate / SdI requirements against the current specifications before use.*
+*Last updated: 2026-09-27 — confirm the active tracciato/schema version, codici, and Agenzia delle Entrate / SdI requirements against the current specifications before use.*

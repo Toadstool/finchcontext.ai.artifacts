@@ -74,7 +74,7 @@ Plus: €300.00 conguaglio refund credit formed in December, offset in the Janua
 {
   "modelYear": 2026,
   "incomeYear": 2025,
-  "sostituto": {"cf": "01234567890", "name": "Esempio S.r.l."},
+  "sostituto": {"cf": "01234567897", "name": "Esempio S.r.l."},
   "quadroST": [
     {"period": "01/2025", "tributo": "1001", "due": 6520.00, "paid": 6520.00, "paidDate": "2025-02-17"},
     {"period": "02/2025", "tributo": "1001", "due": 6480.00, "paid": 6480.00, "paidDate": "2025-03-17"},
@@ -98,7 +98,7 @@ Plus: €300.00 conguaglio refund credit formed in December, offset in the Janua
 ### Output — 770 quadri (schematic; render per the current specifiche tecniche)
 
 ```
-FRONTESPIZIO : CF 01234567890 ESEMPIO S.R.L. — quadri: ST, SV, SX
+FRONTESPIZIO : CF 01234567897 ESEMPIO S.R.L. — quadri: ST, SV, SX
 
 QUADRO ST — Sezione I (erario)
   riga 1: periodo 01/2025 · operate 6.520,00 · tributo 1001 · versato 6.520,00 · 17/02/2025
@@ -175,4 +175,4 @@ Modello 770
 
 ---
 
-*Last updated: 2026-07-04 — verify quadri/column layout, note codes, and the deadline against the current year's Modello 770 istruzioni and specifiche tecniche.*
+*Last updated: 2026-09-27 — verify quadri/column layout, note codes, and the deadline against the current year's Modello 770 istruzioni and specifiche tecniche.*

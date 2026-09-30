@@ -59,7 +59,7 @@ Input tax per accounts: 182,000
 
 ```json
 {
-  "business": { "uid": "CHE-123.456.789 MWST" },
+  "business": { "uid": "CHE-123.456.788 MWST" },
   "year": 2025,
   "turnover": {
     "declared": 4000000.00,
@@ -127,4 +127,4 @@ VAT annual reconciliation
 - [ ] Net correction recomputed and explained
 - [ ] Finalisation correction filed within 180 days of year-end via ESTV
 
-*Last updated: 2026-06-26 — verify the Swiss VAT rates, the finalisation deadline and reconciliation rules (MWSTG art. 72) against estv.admin.ch before filing.*
+*Last updated: 2026-09-27 — verify the Swiss VAT rates, the finalisation deadline and reconciliation rules (MWSTG art. 72) against estv.admin.ch before filing.*

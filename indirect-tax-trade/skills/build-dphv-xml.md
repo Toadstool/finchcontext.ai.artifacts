@@ -45,7 +45,7 @@ Settlement    own tax liability (vlastná daňová povinnosť)  OR  excess deduc
 ## Worked example (monthly, outline)
 
 ```
-Header: IČ DPH=SK2020123456, period 2025-05, type=riadne
+Header: IČ DPH=SK2020123457, period 2025-05, type=riadne
 Output:  base 100,000.00 → VAT 20,000.00 (standard)
 Input:   deductible input VAT 12,000.00
 Settle:  20,000.00 − 12,000.00 = 8,000.00 EUR own tax liability
@@ -67,4 +67,4 @@ Emitted as the VAT-return XML and submitted via eDane, with the matching KVDPH (
 
 ---
 
-*Last updated: 2026-05-31 — Slovak VAT rates and the return schema change; confirm the current schema version, the period's VAT rates, deduction rules, and the deadline against current Finančná správa (financnasprava.sk) guidance before use.*
+*Last updated: 2026-09-27 — Slovak VAT rates and the return schema change; confirm the current schema version, the period's VAT rates, deduction rules, and the deadline against current Finančná správa (financnasprava.sk) guidance before use.*

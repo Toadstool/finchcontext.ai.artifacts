@@ -49,7 +49,7 @@ Declarant:             the representative making the declaration
 ## Worked example (outline)
 
 ```
-Company: ACME SAS, SIREN=123456789, siège Paris
+Company: ACME SAS, SIREN=123456782, siège Paris
 Declaration: type=modificative, event date 2025-05-20
 Bénéficiaire effectif 1:
    Dupont, Jean — né 1975 à Lyon, nationalité française, adresse Paris
@@ -76,4 +76,4 @@ Emitted as the RBE declaration and filed to the INPI via the Guichet unique.
 
 ---
 
-*Last updated: 2026-05-31 — RBE rules, the Guichet unique process, and register-access conditions may change; confirm the current beneficial-owner tests, the 30-day update deadline, and the INPI/Guichet unique declaration format against current INPI (inpi.fr) and service-public.fr guidance before use.*
+*Last updated: 2026-09-27 — RBE rules, the Guichet unique process, and register-access conditions may change; confirm the current beneficial-owner tests, the 30-day update deadline, and the INPI/Guichet unique declaration format against current INPI (inpi.fr) and service-public.fr guidance before use.*

@@ -47,7 +47,7 @@ Declaration      submitter, date
 ## Worked example (zálohová daň, outline)
 
 ```
-Header: DIČ=CZ12345678, year 2025, kind=zálohová, type=řádné
+Header: DIČ=CZ12345679, year 2025, kind=zálohová, type=řádné
 Monthly: Jan advances withheld 120,000 / remitted 120,000 ... Dec ...
 Annual: tax withheld 1,440,000 ; daňový bonus paid 60,000 ; remitted 1,380,000
 Difference: 0 (reconciled)
@@ -70,4 +70,4 @@ Emitted as a VYUCTSD XML and submitted via EPO/MOJE daně (data box for mandator
 
 ---
 
-*Last updated: 2026-06-04 — confirm the current VYUCTSD schema version, withholding rates, attachment requirements, rounding, and deadlines against current Finanční správa (financnisprava.gov.cz) guidance before use.*
+*Last updated: 2026-09-27 — confirm the current VYUCTSD schema version, withholding rates, attachment requirements, rounding, and deadlines against current Finanční správa (financnisprava.gov.cz) guidance before use.*

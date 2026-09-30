@@ -48,7 +48,7 @@ FSE (per care sheet):
 ## Worked example (outline)
 
 ```
-PS = médecin secteur 1 (RPPS …), patient NIR=1 90 01 75 123 456 78 rang 1
+PS = médecin secteur 1 (RPPS …), patient NIR=1 90 01 75 123 456 55 rang 1
 Acte: consultation NGAP "G" le 2026-01-12, base 30,00 €
 Taux AMO 70% → part AMO 21,00 €, ticket modérateur 9,00 €,
 participation forfaitaire 2,00 € retenue ; part AMC 7,00 € (tiers payant mutuelle)
@@ -69,4 +69,4 @@ participation forfaitaire 2,00 € retenue ; part AMC 7,00 € (tiers payant mut
 
 ---
 
-*Last updated: 2026-06-02 — CCAM/NGAP tariffs, reimbursement rates, franchises and the SESAM-Vitale/B2 versions change; confirm the current Norme B2 cahier des charges, tariffs, and rates against current Assurance Maladie (ameli.fr / sesam-vitale.fr) guidance before use.*
+*Last updated: 2026-09-27 — CCAM/NGAP tariffs, reimbursement rates, franchises and the SESAM-Vitale/B2 versions change; confirm the current Norme B2 cahier des charges, tariffs, and rates against current Assurance Maladie (ameli.fr / sesam-vitale.fr) guidance before use.*

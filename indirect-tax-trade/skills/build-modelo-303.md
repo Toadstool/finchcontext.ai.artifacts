@@ -157,7 +157,7 @@ Mandatory: `identificacion`, `ivaDevengado.27`, `ivaDeducible.45`, `resultado.46
 
 ## Worked example (end-to-end)
 
-**Tecnología Norte SL**, NIF `B12345678`, quarterly filer, period **3T 2026**. During the quarter:
+**Tecnología Norte SL**, NIF `B12345674`, quarterly filer, period **3T 2026**. During the quarter:
 
 - Domestic sales: base `30000.00` at 21 % → cuota `6300.00`.
 - One intra-EU acquisition of goods: base `5000.00`, self-assessed output VAT at 21 % `1050.00` (and the same amount deductible).
@@ -184,7 +184,7 @@ Devengada (27) = 6300.00 + 1050.00 = `7350.00`. Deducible (45) = 1680.00 + 1050.
   "identificacion": {
     "ejercicio": "2026",
     "periodo": "3T",
-    "nif": "B12345678",
+    "nif": "B12345674",
     "razonSocial": "Tecnología Norte SL",
     "tipoDeclaracion": "I"
   },
@@ -257,4 +257,4 @@ Normalisations shown: rate `21%` → tipo `21`; amounts `30.000,00 €` → `300
 
 ---
 
-*Last updated: 2026-06-13 — verify the current Modelo 303 casilla layout, vigent tipos impositivos and recargos, and AEAT filing deadlines against the official Orden ministerial and Sede Electrónica before use.*
+*Last updated: 2026-09-27 — verify the current Modelo 303 casilla layout, vigent tipos impositivos and recargos, and AEAT filing deadlines against the official Orden ministerial and Sede Electrónica before use.*

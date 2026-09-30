@@ -55,7 +55,7 @@
 
 ```
 Form W-8BEN-E: Beispiel Software GmbH, corporation, Germany.
-Chapter 4 status: Active NFFE. FTIN DE123456789 (no US TIN).
+Chapter 4 status: Active NFFE. FTIN DE123456788 (no US TIN).
 Part III treaty claim: Germany treaty, royalties article 12, 0% rate,
 LOB box checked: company with an item of income meeting the derivative benefits test... [box: publicly traded corporation].
 Signed 2024-09-12 by CFO.
@@ -67,7 +67,7 @@ Payment: software license royalties, US-source, $80,000/year.
 ```json
 {
   "form": "W-8BEN-E",
-  "payee": { "name": "Beispiel Software GmbH", "entityType": "corporation", "country": "DE", "tin": null, "ftin": "DE123456789" },
+  "payee": { "name": "Beispiel Software GmbH", "entityType": "corporation", "country": "DE", "tin": null, "ftin": "DE123456788" },
   "fatca": { "status": "active_nffe", "withholdable30pct": false },
   "payment": { "incomeType": "royalties", "sourceUS": true, "fdap": true, "amount": 80000 },
   "treatyClaim": { "treaty": "US-Germany", "article": "12", "claimedRate": 0, "lob": "publicly_traded_corporation" },
@@ -148,4 +148,4 @@ Validation record
 - [ ] Expiry date computed; re-solicitation calendar entry suggested
 - [ ] Ambiguous claims escalated — never resolved by assumption
 
-*Last updated: 2026-07-04 — verify current form revisions, treaty rates/LOB provisions (IRS Tax Treaty Tables) and 1042-S code lists against the current instructions before relying on a determination.*
+*Last updated: 2026-09-27 — verify current form revisions, treaty rates/LOB provisions (IRS Tax Treaty Tables) and 1042-S code lists against the current instructions before relying on a determination.*

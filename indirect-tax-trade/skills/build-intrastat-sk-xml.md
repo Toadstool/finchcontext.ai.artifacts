@@ -49,7 +49,7 @@ Súčet / totals      Σ invoiced/statistical value across items
 
 ## Worked example (outline)
 ```
-Hlavička: IČ DPH=SK2020123456, period 2025-05, flow=prijatie (arrivals), type=riadne
+Hlavička: IČ DPH=SK2020123457, period 2025-05, flow=prijatie (arrivals), type=riadne
 Item 1: CN8=84713000, partner=DE, origin=CN, transaction=11, mass=120 kg, value 8,000
 Item 2: CN8=85285900, partner=CZ, origin=CZ, transaction=11, mass=40 kg, value 2,000
 Totals: 10,000
@@ -69,4 +69,4 @@ Emitted as the Intrastat-SK XML and submitted via the Finančná správa portal;
 
 ---
 
-*Last updated: 2026-06-04 — confirm the current schema/version, identifiers, rounding, CN8 / code lists, thresholds, and deadline against current authority (financnasprava.sk / statistics.sk) guidance before use.*
+*Last updated: 2026-09-27 — confirm the current schema/version, identifiers, rounding, CN8 / code lists, thresholds, and deadline against current authority (financnasprava.sk / statistics.sk) guidance before use.*

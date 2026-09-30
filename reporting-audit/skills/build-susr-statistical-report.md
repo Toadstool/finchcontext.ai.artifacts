@@ -42,7 +42,7 @@ Kontrolné súčty / totals               built-in totals and cross-checks per t
 
 ## Worked example (outline)
 ```
-Identifikácia: IČO=12345678, form=quarterly production survey, period 2025-Q1
+Identifikácia: IČO=12345679, form=quarterly production survey, period 2025-Q1
 Section 1: revenues (in prescribed units), output, headcount
 Section 2: SK NACE activity, region
 Control sums: section totals reconcile; period-over-period checks pass
@@ -61,4 +61,4 @@ Submitted electronically via zber.statistics.sk; portal validations and control 
 
 ---
 
-*Last updated: 2026-06-04 — confirm the current survey form, its sections, units/rounding, code lists, and deadline against current Štatistický úrad SR (statistics.sk / zber.statistics.sk) guidance before use.*
+*Last updated: 2026-09-27 — confirm the current survey form, its sections, units/rounding, code lists, and deadline against current Štatistický úrad SR (statistics.sk / zber.statistics.sk) guidance before use.*

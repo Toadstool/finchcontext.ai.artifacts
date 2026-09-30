@@ -50,7 +50,7 @@
 ### Input — year figures (extract)
 
 ```
-Eksempel Handel AS, org.nr 923 456 789, income year 2025.
+Eksempel Handel AS, org.nr 923 456 783, income year 2025.
 Book profit before tax 2,000,000 NOK.
 Machinery (saldo group d, 20%): book value 1,000,000 / tax opening saldo 800,000; no additions.
 Fine (non-deductible) 50,000. Dividend from qualifying subsidiary (fritaksmetoden) 300,000
@@ -61,7 +61,7 @@ Fine (non-deductible) 50,000. Dividend from qualifying subsidiary (fritaksmetode
 
 ```json
 {
-  "entity": { "orgnr": "923456789", "name": "Eksempel Handel AS" },
+  "entity": { "orgnr": "923456783", "name": "Eksempel Handel AS" },
   "incomeYear": 2025,
   "resultat": { "bookProfitBeforeTax": 2000000 },
   "permanentDifferences": {
@@ -162,4 +162,4 @@ Skattemelding (company)
 - [ ] Taxable income and 22% tax recomputed; deadline 31 May noted
 - [ ] Submitted via an approved system / Altinn and the validation feedback cleared
 
-*Last updated: 2026-07-04 — verify the current næringsspesifikasjon structure (Altinn3 API), saldo rates and the corporate rate at skatteetaten.no before filing.*
+*Last updated: 2026-09-27 — verify the current næringsspesifikasjon structure (Altinn3 API), saldo rates and the corporate rate at skatteetaten.no before filing.*

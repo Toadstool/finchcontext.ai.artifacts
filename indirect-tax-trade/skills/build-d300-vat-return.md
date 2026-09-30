@@ -140,7 +140,7 @@ The D300 is a flat sequence of numbered `rand` rows (each typically with base `@
 ### Input — pasted VAT journals
 
 ```
-Firma: Exemplu Distributie SRL, CUI 12345678
+Firma: Exemplu Distributie SRL, CUI 12345674
 Perioada: luna 5, an 2026 (lunar)
 Jurnal vanzari:
   Livrari interne cota 19%: baza 100.000 lei, TVA 19.000 lei
@@ -154,7 +154,7 @@ Fara sold negativ reportat.
 
 ```json
 {
-  "cif": "12345678", "luna": "5", "an": "2026",
+  "cif": "12345674", "luna": "5", "an": "2026",
   "colectata": {
     "rand_1": { "b": 100000, "v": 19000 },
     "rand_5": { "b": 10000, "v": 1900 }
@@ -174,7 +174,7 @@ Fara sold negativ reportat.
 
 ```xml
 <?xml version="1.0" encoding="UTF-8"?>
-<declaratie300 xmlns="mfp:anaf:dgti:d300:declaratie:v1" cif="12345678" luna="5" an="2026" d_rec="Exemplu Distributie SRL" total_plata_a="11400" sumaramburs="0">
+<declaratie300 xmlns="mfp:anaf:dgti:d300:declaratie:v1" cif="12345674" luna="5" an="2026" d_rec="Exemplu Distributie SRL" total_plata_a="11400" sumaramburs="0">
   <rand_1 b="100000" v="19000"/>
   <rand_5 b="10000" v="1900"/>
   <rand_16 v="20900"/>
@@ -204,4 +204,4 @@ Normalisations shown: amounts rounded to whole lei (no decimals); domestic 19% s
 
 ---
 
-*Last updated: 2026-06-13 — verify the active D300 row layout, Romanian TVA rates, filing thresholds/deadlines, and ANAF DUKIntegrator schema before use.*
+*Last updated: 2026-09-27 — verify the active D300 row layout, Romanian TVA rates, filing thresholds/deadlines, and ANAF DUKIntegrator schema before use.*

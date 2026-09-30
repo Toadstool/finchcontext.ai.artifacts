@@ -52,14 +52,14 @@
 ```
 payee_id,type,income,gross,rate
 3101200111111,individual,professional_fee,50000,0.03
-0105500111111,juristic,service_fee,200000,0.03
+0105500111115,juristic,service_fee,200000,0.03
 ```
 
 ### After extraction + normalization (intermediate)
 
 ```json
 {
-  "agent": { "taxId": "0105540001234" },
+  "agent": { "taxId": "0105540001230" },
   "period": "2026-03",
   "pnd3": {
     "lines": [
@@ -69,7 +69,7 @@ payee_id,type,income,gross,rate
   },
   "pnd53": {
     "lines": [
-      { "payeeId": "0105500111111", "incomeType": "service_fee", "gross": 200000.00, "rate": 0.03, "taxWithheld": 6000.00 }
+      { "payeeId": "0105500111115", "incomeType": "service_fee", "gross": 200000.00, "rate": 0.03, "taxWithheld": 6000.00 }
     ],
     "total": 6000.00
   }
@@ -128,4 +128,4 @@ Withholding filing
 - [ ] Payee tax IDs valid 13-digit numbers
 - [ ] Filed and remitted by the deadline via RD e-Filing
 
-*Last updated: 2026-06-26 — verify the withholding rates and the ภ.ง.ด.3 / ภ.ง.ด.53 form layouts against rd.go.th before filing.*
+*Last updated: 2026-09-27 — verify the withholding rates and the ภ.ง.ด.3 / ภ.ง.ด.53 form layouts against rd.go.th before filing.*

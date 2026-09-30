@@ -54,7 +54,7 @@ KEDU (header: płatnik NIP/REGON, producer, document set)
 
 ```
 New hire 2025-06-01, employment contract:
-  ZUA  PESEL=90010112345, kod tytułu=011000, insurances: E,R,C,W,Z, data 2025-06-01
+  ZUA  PESEL=90010112349, kod tytułu=011000, insurances: E,R,C,W,Z, data 2025-06-01
 Sick leave 2025-06-10..2025-06-16 (7 days), 80% sick pay:
   RSA  kod tytułu=011000, kod świadczenia/przerwy=331 (employer sick pay),
        okres 2025-06-10..2025-06-16, dni=7, kwota=…
@@ -77,4 +77,4 @@ Packaged in a KEDU XML and sent via Płatnik/ePłatnik (PUE/eZUS).
 
 ---
 
-*Last updated: 2026-06-02 — ZUS document templates, insurance-title codes, and break/benefit code tables change; confirm the current Płatnik/KEDU schema versions, code tables, and deadlines against current ZUS (zus.pl) guidance before use.*
+*Last updated: 2026-09-27 — ZUS document templates, insurance-title codes, and break/benefit code tables change; confirm the current Płatnik/KEDU schema versions, code tables, and deadlines against current ZUS (zus.pl) guidance before use.*

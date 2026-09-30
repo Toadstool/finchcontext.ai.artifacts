@@ -175,7 +175,7 @@ Every required output element appears above. Repeat `siiLR:RegistroLRFacturasEmi
 
 ## Worked example (end-to-end)
 
-Issuer **Comercial Ejemplo SL** (NIF `B12345678`) issues one ordinary `F1` invoice (series/number `FE2026/000123`) on **15-03-2026**, accrual period **2026 / 03**, under the régimen general (`01`), to customer **Cliente Destino SA** (NIF `A87654321`): taxable base `1000.00` at `21%` → `CuotaRepercutida` `210.00`, `ImporteTotal` `1210.00`.
+Issuer **Comercial Ejemplo SL** (NIF `B12345674`) issues one ordinary `F1` invoice (series/number `FE2026/000123`) on **15-03-2026**, accrual period **2026 / 03**, under the régimen general (`01`), to customer **Cliente Destino SA** (NIF `A87654323`): taxable base `1000.00` at `21%` → `CuotaRepercutida` `210.00`, `ImporteTotal` `1210.00`.
 
 ```xml
 <?xml version="1.0" encoding="UTF-8"?>
@@ -184,7 +184,7 @@ Issuer **Comercial Ejemplo SL** (NIF `B12345678`) issues one ordinary `F1` invoi
     <sii:IDVersionSii>1.1</sii:IDVersionSii>
     <sii:Titular>
       <sii:NombreRazon>Comercial Ejemplo SL</sii:NombreRazon>
-      <sii:NIF>B12345678</sii:NIF>
+      <sii:NIF>B12345674</sii:NIF>
     </sii:Titular>
     <sii:TipoComunicacion>A0</sii:TipoComunicacion>
   </sii:Cabecera>
@@ -195,7 +195,7 @@ Issuer **Comercial Ejemplo SL** (NIF `B12345678`) issues one ordinary `F1` invoi
     </sii:PeriodoLiquidacion>
     <siiLR:IDFactura>
       <sii:IDEmisorFactura>
-        <sii:NIF>B12345678</sii:NIF>
+        <sii:NIF>B12345674</sii:NIF>
       </sii:IDEmisorFactura>
       <sii:NumSerieFacturaEmisor>FE2026/000123</sii:NumSerieFacturaEmisor>
       <sii:FechaExpedicionFacturaEmisor>15-03-2026</sii:FechaExpedicionFacturaEmisor>
@@ -207,7 +207,7 @@ Issuer **Comercial Ejemplo SL** (NIF `B12345678`) issues one ordinary `F1` invoi
       <sii:DescripcionOperacion>Venta de mercaderias y servicios</sii:DescripcionOperacion>
       <sii:Contraparte>
         <sii:NombreRazon>Cliente Destino SA</sii:NombreRazon>
-        <sii:NIF>A87654321</sii:NIF>
+        <sii:NIF>A87654323</sii:NIF>
       </sii:Contraparte>
       <sii:TipoDesglose>
         <sii:DesgloseFactura>

@@ -45,7 +45,7 @@ Súčet / totals      Σ employee + employer advances → amount payable to that
 
 ## Worked example (outline)
 ```
-Hlavička: IČO=12345678, insurer=VšZP, employer no.=…, period 2025-05, type=riadny
+Hlavička: IČO=12345679, insurer=VšZP, employer no.=…, period 2025-05, type=riadny
 Insured: rodné číslo …, base 1,000.00 EUR
    employee advance (employee rate × base)
    employer advance (employer rate × base)
@@ -66,4 +66,4 @@ Emitted as the Form 514 XML and submitted via the insurer's ePobočka; totals re
 
 ---
 
-*Last updated: 2026-06-04 — confirm the current Form 514 schema/version, premium rates, assessment-base limits, identifiers, rounding, and deadline against current health-insurer (vszp.sk / dovera.sk / union.sk) guidance before use.*
+*Last updated: 2026-09-27 — confirm the current Form 514 schema/version, premium rates, assessment-base limits, identifiers, rounding, and deadline against current health-insurer (vszp.sk / dovera.sk / union.sk) guidance before use.*

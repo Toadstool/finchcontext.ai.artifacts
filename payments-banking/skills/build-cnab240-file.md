@@ -100,10 +100,10 @@ CNAB 240 file
 ### Input — payment batch
 
 ```
-Banco 341 (Itaú), empresa ACME LTDA CNPJ 12.345.678/0001-90, agência 1234 conta 567890 convênio 998877
+Banco 341 (Itaú), empresa ACME LTDA CNPJ 12.345.678/0001-95, agência 1234 conta 567890 convênio 998877
 geração 15022026. Pagamento a fornecedores:
-  1) Fornecedor Alfa ME, CNPJ 98.765.432/0001-10, banco 001 ag 4321 cc 112233, R$ 1.250,00, pagto 16022026
-  2) Beta Serviços, CNPJ 11.222.333/0001-44, banco 237 ag 5566 cc 778899, R$ 3.499,90, pagto 16022026
+  1) Fornecedor Alfa ME, CNPJ 98.765.432/0001-98, banco 001 ag 4321 cc 112233, R$ 1.250,00, pagto 16022026
+  2) Beta Serviços, CNPJ 11.222.333/0001-81, banco 237 ag 5566 cc 778899, R$ 3.499,90, pagto 16022026
 ```
 
 ### Output — CNAB 240 file (illustrative; each line is a 240-position record)

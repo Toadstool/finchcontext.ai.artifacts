@@ -47,7 +47,7 @@ Prílohy                 attachments / supplementary schedules
 
 ## Worked example (outline)
 ```
-Hlavička: DIČ=2020123456, period 2025, type=riadne
+Hlavička: DIČ=2020123457, period 2025, type=riadne
 Accounting profit:        120,000.00
 + non-deductible:          10,000.00
 − exempt income:            5,000.00
@@ -72,4 +72,4 @@ Emitted as the DPPO XML and submitted via eDane; accounting result ties to the R
 
 ---
 
-*Last updated: 2026-06-04 — confirm the current schema/version, identifiers, rounding, and deadline against current authority (financnasprava.sk) guidance before use.*
+*Last updated: 2026-09-27 — confirm the current schema/version, identifiers, rounding, and deadline against current authority (financnasprava.sk) guidance before use.*

@@ -100,7 +100,7 @@ One T4 slip and its place in the return for tax year 2025:
         </OTH_INFO>
       </T4Slip>
       <T4Summary>
-        <bn>123456789RP0001</bn>
+        <bn>123456782RP0001</bn>
         <tx_yr>2025</tx_yr>
         <slp_cnt>1</slp_cnt>
         <tot_empt_inco_amt>72000.00</tot_empt_inco_amt>

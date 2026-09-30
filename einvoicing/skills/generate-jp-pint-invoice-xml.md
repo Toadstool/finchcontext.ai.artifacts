@@ -58,7 +58,7 @@ Place the qualified-invoice registration number on the seller party as the VAT/t
 
 ```xml
 <cac:PartyTaxScheme>
-  <cbc:CompanyID>T1234567890123</cbc:CompanyID>
+  <cbc:CompanyID>T9234567890123</cbc:CompanyID>
   <cac:TaxScheme><cbc:ID>VAT</cbc:ID></cac:TaxScheme>
 </cac:PartyTaxScheme>
 ```
@@ -102,7 +102,7 @@ JP PINT distinguishes the 10% and 8% groups as separate `TaxSubtotal` entries (b
   <cac:AccountingSupplierParty><cac:Party>
     <cac:PartyName><cbc:Name>株式会社アクメ</cbc:Name></cac:PartyName>
     <cac:PostalAddress><cbc:StreetName>千代田1-1</cbc:StreetName><cbc:CityName>東京都千代田区</cbc:CityName><cbc:PostalZone>1000001</cbc:PostalZone><cac:Country><cbc:IdentificationCode>JP</cbc:IdentificationCode></cac:Country></cac:PostalAddress>
-    <cac:PartyTaxScheme><cbc:CompanyID>T1234567890123</cbc:CompanyID><cac:TaxScheme><cbc:ID>VAT</cbc:ID></cac:TaxScheme></cac:PartyTaxScheme>
+    <cac:PartyTaxScheme><cbc:CompanyID>T9234567890123</cbc:CompanyID><cac:TaxScheme><cbc:ID>VAT</cbc:ID></cac:TaxScheme></cac:PartyTaxScheme>
   </cac:Party></cac:AccountingSupplierParty>
   <cac:AccountingCustomerParty><cac:Party>
     <cac:PartyName><cbc:Name>クライアント株式会社</cbc:Name></cac:PartyName>
@@ -162,4 +162,4 @@ JP PINT distinguishes the 10% and 8% groups as separate `TaxSubtotal` entries (b
 
 ---
 
-*Last updated: 2026-05-26 — confirm the JP PINT customization identifier, tax-category code lists, and per-rate rounding rules against the current Digital Agency / Peppol Authority Japan specification before use.*
+*Last updated: 2026-09-27 — confirm the JP PINT customization identifier, tax-category code lists, and per-rate rounding rules against the current Digital Agency / Peppol Authority Japan specification before use.*

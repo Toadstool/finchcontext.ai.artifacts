@@ -166,13 +166,13 @@ AuditFile  (xmlns urn:StandardAuditFile-Taxation-Financial:RO)
 ### Input — pasted month-end data
 
 ```
-Companie: Exemplu Distributie SRL, CUI 12345678
+Companie: Exemplu Distributie SRL, CUI 12345674
 Perioada: 2026-05-01 .. 2026-05-31, an fiscal 2026, moneda RON
 Plan de conturi:
   4111 Clienti, sold initial debitor 0,00
   707  Venituri din vanzarea marfurilor, sold initial 0,00
   4427 TVA colectata, sold initial 0,00
-Client: C001 Client Beta SRL, CUI 87654321
+Client: C001 Client Beta SRL, CUI 87654329
 Jurnal vanzari, tranzactia T-2026-05-001, data 2026-05-15:
   Factura FE-2026-0007 catre Client Beta SRL
   Linia: marfuri, net 1.000,00, TVA 19% = 190,00, total 1.190,00
@@ -183,14 +183,14 @@ Jurnal vanzari, tranzactia T-2026-05-001, data 2026-05-15:
 
 ```json
 {
-  "company": { "name": "Exemplu Distributie SRL", "cui": "12345678" },
+  "company": { "name": "Exemplu Distributie SRL", "cui": "12345674" },
   "period": { "fiscalYear": "2026", "start": "2026-05-01", "end": "2026-05-31", "currency": "RON" },
   "accounts": [
     { "id": "4111", "desc": "Clienti", "class": "4", "opening": 0.00 },
     { "id": "707",  "desc": "Venituri din vanzarea marfurilor", "class": "7", "opening": 0.00 },
     { "id": "4427", "desc": "TVA colectata", "class": "4", "opening": 0.00 }
   ],
-  "customers": [ { "id": "C001", "name": "Client Beta SRL", "cui": "87654321" } ],
+  "customers": [ { "id": "C001", "name": "Client Beta SRL", "cui": "87654329" } ],
   "transaction": { "id": "T-2026-05-001", "date": "2026-05-15",
     "lines": [ { "type": "D", "account": "4111", "amount": 1190.00 },
                { "type": "C", "account": "707",  "amount": 1000.00 },
@@ -218,7 +218,7 @@ Jurnal vanzari, tranzactia T-2026-05-001, data 2026-05-15:
     <Company>
       <Name>Exemplu Distributie SRL</Name>
       <Registration>
-        <TaxRegistrationNumber>12345678</TaxRegistrationNumber>
+        <TaxRegistrationNumber>12345674</TaxRegistrationNumber>
       </Registration>
       <Address>
         <City>Bucuresti</City>
@@ -255,7 +255,7 @@ Jurnal vanzari, tranzactia T-2026-05-001, data 2026-05-15:
       <Customer>
         <CustomerID>C001</CustomerID>
         <CompanyName>Client Beta SRL</CompanyName>
-        <CustomerTaxID>87654321</CustomerTaxID>
+        <CustomerTaxID>87654329</CustomerTaxID>
       </Customer>
     </Customers>
     <TaxTable>
@@ -339,7 +339,7 @@ Jurnal vanzari, tranzactia T-2026-05-001, data 2026-05-15:
 </AuditFile>
 ```
 
-Normalisations shown: CUI `12345678` kept digits-only (no `RO` prefix) in `TaxRegistrationNumber`; dates kept `YYYY-MM-DD`; amounts `1.000,00` → `1000.00`; tax code mapped `19%` → `TaxCode 1`; closing balances recomputed (`4111` debit `0 + 1190.00 = 1190.00`); transaction balanced (debit `1190.00` = credit `1000.00 + 190.00`); control totals `NumberOfEntries 1`, `TotalDebit = TotalCredit = 1190.00`. This `AuditFile` is loaded into ANAF DUKIntegrator, which wraps it as the D406 PDF for submission.
+Normalisations shown: CUI `12345674` kept digits-only (no `RO` prefix) in `TaxRegistrationNumber`; dates kept `YYYY-MM-DD`; amounts `1.000,00` → `1000.00`; tax code mapped `19%` → `TaxCode 1`; closing balances recomputed (`4111` debit `0 + 1190.00 = 1190.00`); transaction balanced (debit `1190.00` = credit `1000.00 + 190.00`); control totals `NumberOfEntries 1`, `TotalDebit = TotalCredit = 1190.00`. This `AuditFile` is loaded into ANAF DUKIntegrator, which wraps it as the D406 PDF for submission.
 
 ---
 
@@ -358,4 +358,4 @@ Normalisations shown: CUI `12345678` kept digits-only (no `RO` prefix) in `TaxRe
 
 ---
 
-*Last updated: 2026-06-13 — verify the active ANAF SAF-T schema version, nomenclature code lists, taxpayer phase-in dates, and DUKIntegrator validator before use.*
+*Last updated: 2026-09-27 — verify the active ANAF SAF-T schema version, nomenclature code lists, taxpayer phase-in dates, and DUKIntegrator validator before use.*

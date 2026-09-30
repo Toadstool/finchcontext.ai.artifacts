@@ -59,7 +59,7 @@
 ### Input — quarter ledger (pasted)
 
 ```
-Declarante: Ejemplo Consulting SL, NIF B12345678 — Ejercicio 2026, 2T
+Declarante: Ejemplo Consulting SL, NIF B12345674 — Ejercicio 2026, 2T
 
 Nóminas abril–junio: 14 empleados
   Sueldos brutos: 182.400,00 €   IRPF retenido: 27.360,00 €
@@ -73,7 +73,7 @@ Facturas profesionales (4 profesionales, 15%):
 
 ```json
 {
-  "declarant": {"nif": "B12345678", "name": "Ejemplo Consulting SL"},
+  "declarant": {"nif": "B12345674", "name": "Ejemplo Consulting SL"},
   "ejercicio": 2026,
   "periodo": "2T",
   "trabajo": {
@@ -94,7 +94,7 @@ Facturas profesionales (4 profesionales, 15%):
 
 ```
 MODELO 111 — Ejercicio 2026 — Período 2T
-Declarante: B12345678 EJEMPLO CONSULTING SL
+Declarante: B12345674 EJEMPLO CONSULTING SL
 
 I. Rendimientos del trabajo
    Dinerarios:   [01] 14        [02] 182.400,00   [03] 27.360,00
@@ -163,4 +163,4 @@ Modelo 111
 
 ---
 
-*Last updated: 2026-07-04 — verify casilla numbering, withholding rates, and the diseño de registro against the current AEAT model order.*
+*Last updated: 2026-09-27 — verify casilla numbering, withholding rates, and the diseño de registro against the current AEAT model order.*

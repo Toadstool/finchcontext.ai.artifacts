@@ -48,13 +48,13 @@ Declaration             statement of truth, qualified signature / profil zaufany
 ## Worked example (outline)
 
 ```
-Entity: ACME sp. z o.o., KRS=0000123456, NIP=1234567890
+Entity: ACME sp. z o.o., KRS=0000123456, NIP=1234563218
 Notification: type=update, event date 2025-05-15
 Beneficial owner 1:
-   Jan Kowalski, citizenship PL, residence PL, PESEL=85011512345
+   Jan Kowalski, citizenship PL, residence PL, PESEL=85011512359
    nature: direct ownership 60% of shares and votes → beneficial owner by ownership
 Beneficial owner 2:
-   Anna Nowak, citizenship PL, PESEL=90020298765
+   Anna Nowak, citizenship PL, PESEL=90020298767
    nature: direct ownership 30% of shares and votes
 Reporting person: Jan Kowalski (Prezes Zarządu) — qualified signature
 ```
@@ -75,4 +75,4 @@ Emitted as the CRBR notification and submitted (signed) to the Ministerstwo Fina
 
 ---
 
-*Last updated: 2026-05-31 — CRBR rules, the update deadline, and the notification structure may change; confirm the current beneficial-owner tests, deadlines, signing requirements, and the notification format against current Ministerstwo Finansów CRBR (podatki.gov.pl/crbr) guidance before use.*
+*Last updated: 2026-09-27 — CRBR rules, the update deadline, and the notification structure may change; confirm the current beneficial-owner tests, deadlines, signing requirements, and the notification format against current Ministerstwo Finansów CRBR (podatki.gov.pl/crbr) guidance before use.*
