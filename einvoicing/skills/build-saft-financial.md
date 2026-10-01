@@ -60,7 +60,7 @@ account,std,date,debit,credit,tax_code,desc
 
 ```json
 {
-  "header": { "regNo": "999888777", "from": "2026-03-01", "to": "2026-03-31", "currency": "NOK" },
+  "header": { "regNo": "999888771", "from": "2026-03-01", "to": "2026-03-31", "currency": "NOK" },
   "accounts": [ { "id": "3000", "std": "3000" }, { "id": "1500", "std": "1500" }, { "id": "2700", "std": "2700" } ],
   "transaction": {
     "id": "JE-77", "date": "2026-03-04",
@@ -79,7 +79,7 @@ account,std,date,debit,credit,tax_code,desc
 ```xml
 <AuditFile xmlns="urn:StandardAuditFile-Taxation-Financial:NO">
   <Header>
-    <Company><RegistrationNumber>999888777</RegistrationNumber></Company>
+    <Company><RegistrationNumber>999888771</RegistrationNumber></Company>
     <DefaultCurrencyCode>NOK</DefaultCurrencyCode>
     <SelectionCriteria><PeriodStart>3</PeriodStart></SelectionCriteria>
   </Header>
@@ -127,7 +127,7 @@ AuditFile
 |---|---|
 | `3` | Output VAT, standard rate (25%) |
 | `1` | Input VAT, standard rate (deductible) |
-| `5` | Output VAT, reduced rate (15% food) |
+| `31` | Output VAT, reduced rate (15% food) |
 | `0` | No VAT treatment |
 
 ---
@@ -150,4 +150,4 @@ AuditFile
 - [ ] NumberOfEntries / TotalDebit / TotalCredit recomputed and consistent
 - [ ] XML well-formed and validated against the SAF-T Financial 1.30 XSD before submission via Altinn
 
-*Last updated: 2026-06-26 — verify the SAF-T Financial 1.30 element structure, tax codes and standard-account mapping against skatteetaten.no before relying on the export.*
+*Last updated: 2026-09-27 — verify the SAF-T Financial 1.30 element structure, tax codes and standard-account mapping against skatteetaten.no before relying on the export.*

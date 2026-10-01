@@ -42,7 +42,7 @@
 | Box 1 ordinary business income | `boxes.ordinaryBusinessIncome` |
 | Box 2 net rental real estate | `boxes.netRentalRealEstate` |
 | Interest / dividends / royalties / cap gains | `boxes.{interest,ordinaryDividends,qualifiedDividends,royalties,netShortTermGain,netLongTermGain}` |
-| Box 13 / 12 deductions (coded) | `boxes.deductions[{code,amount}]` |
+| Box 13 / 12 deductions (coded) | `boxes.deductions[{code,amount,statement}]` |
 | Box 19 / 16 distributions | `boxes.distributions[{code,amount}]` |
 | Box 20 / 17 other info (coded) | `boxes.otherInfo[{code,amount,statement}]` |
 | 199A statement | `statements.qbi[]` per activity |
@@ -106,7 +106,7 @@ distributions (30,000); ending 352,250. Tax basis method: yes.
 }
 ```
 
-*Normalisation notes:* parenthesized `(30,000)` → **−30,000**; the box 20 code Z `STMT` pointer resolves to the QBI statement node; the capital roll-forward **recomputes**: 310,500 + 0 + 71,750 − 30,000 = **352,250 = reported** ✓, and the current-year net itself re-derives from the income boxes (48,200 + 1,150 + 22,400 = 71,750).
+*Normalisation notes:* EIN/SSN hyphens stripped (`83-1234567` → `831234567`, `987-65-4321` → `987654321`); parenthesized `(30,000)` → **−30,000**; the box 20 code Z `STMT` pointer resolves to the QBI statement node; the capital roll-forward **recomputes**: 310,500 + 0 + 71,750 − 30,000 = **352,250 = reported** ✓, and the current-year net itself re-derives from the income boxes (48,200 + 1,150 + 22,400 = 71,750).
 
 ---
 
@@ -172,4 +172,4 @@ K-1 dataset
 - [ ] K-3 presence noted when foreign items exist
 - [ ] Reminder: usage on the recipient's return (basis, at-risk, passive) is preparer judgment
 
-*Last updated: 2026-07-04 — box numbers and code lists shift by tax year; verify against the current Schedule K-1 instructions (1065 and 1120-S) before mapping.*
+*Last updated: 2026-09-27 — box numbers and code lists shift by tax year; verify against the current Schedule K-1 instructions (1065 and 1120-S) before mapping.*

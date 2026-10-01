@@ -232,8 +232,8 @@ Notes: exempt operations use `Sujeta/Exenta/DetalleExenta` with a `CausaExencion
 ### Input — issued invoice (Bizkaia issuer, first invoice in chain)
 
 ```
-Issuer: COMERCIAL BILBAO SL — NIF A12345678 (Bizkaia)
-Customer: CLIENTE EJEMPLO SL — NIF B87654321
+Issuer: COMERCIAL BILBAO SL — NIF A12345674 (Bizkaia)
+Customer: CLIENTE EJEMPLO SL — NIF B87654323
 Invoice: serie TBAI / number 0001, issued 12-06-2026 at 10:15:00
 Line: "Servicio de consultoría", qty 1, unit 1000.00, total 1000.00
 VAT: 21% on base 1000.00  →  cuota 210.00
@@ -251,12 +251,12 @@ Chaining: none (this is the first invoice)
   </Cabecera>
   <Sujetos>
     <Emisor>
-      <NIF>A12345678</NIF>
+      <NIF>A12345674</NIF>
       <ApellidosNombreRazonSocial>COMERCIAL BILBAO SL</ApellidosNombreRazonSocial>
     </Emisor>
     <Destinatarios>
       <IDDestinatario>
-        <NIF>B87654321</NIF>
+        <NIF>B87654323</NIF>
         <ApellidosNombreRazonSocial>CLIENTE EJEMPLO SL</ApellidosNombreRazonSocial>
       </IDDestinatario>
     </Destinatarios>
@@ -310,7 +310,7 @@ Chaining: none (this is the first invoice)
     <Software>
       <LicenciaTBAI>TBAILIC-0001</LicenciaTBAI>
       <EntidadDesarrolladora>
-        <NIF>B99999999</NIF>
+        <NIF>B99999997</NIF>
       </EntidadDesarrolladora>
       <Nombre>FinchContext Facturacion &amp; TBAI</Nombre>
       <Version>1.0</Version>
@@ -320,7 +320,7 @@ Chaining: none (this is the first invoice)
   <!--
     XAdES enveloped <ds:Signature> (xmlns:ds="http://www.w3.org/2000/09/xmldsig#")
     is appended here as the last child of T:TicketBai.
-    The HuellaTBai (SHA-256), the TBAI identifier (TBAI-A12345678-120626-...-NNN)
+    The HuellaTBai (SHA-256), the TBAI identifier (TBAI-A12345674-120626-...-NNN)
     and the QR code are derived from this signed document AFTER signing.
   -->
 </T:TicketBai>
@@ -345,7 +345,7 @@ Normalisation shown: date `2026-06-12` → `12-06-2026`; time → `10:15:00`; ra
 
 ---
 
-*Last updated: 2026-06-12 — verify the active TicketBAI schema version and the specific Diputación Foral (Bizkaia/Gipuzkoa/Araba) requirements against the current specification before use.*
+*Last updated: 2026-09-27 — verify the active TicketBAI schema version and the specific Diputación Foral (Bizkaia/Gipuzkoa/Araba) requirements against the current specification before use.*
 
 > **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
 
@@ -570,7 +570,7 @@ IDEmisorFactura=<NIF>&NumSerieFactura=<serie+número>&FechaExpedicionFactura=<dd
 
 ## Worked example (end-to-end)
 
-A Spanish issuer (NIF `B12345678`, "Ejemplo Comercial SL") issues one ordinary invoice `2026/0001` dated 31-03-2026: base `1000.00`, VAT 21% → `CuotaRepercutida` `210.00`, `CuotaTotal` `210.00`, `ImporteTotal` `1210.00`. It is the **first** record of the chain (`PrimerRegistro` = `S`), generated at `2026-03-31T12:00:00+01:00`, footprinted with SHA-256.
+A Spanish issuer (NIF `B12345674`, "Ejemplo Comercial SL") issues one ordinary invoice `2026/0001` dated 31-03-2026: base `1000.00`, VAT 21% → `CuotaRepercutida` `210.00`, `CuotaTotal` `210.00`, `ImporteTotal` `1210.00`. It is the **first** record of the chain (`PrimerRegistro` = `S`), generated at `2026-03-31T12:00:00+02:00` (mainland Spain is on CEST, `+02:00`, from the last Sunday of March — 2026-03-29 — so a 31 March timestamp is already past the spring-forward), footprinted with SHA-256.
 
 ```xml
 <?xml version="1.0" encoding="UTF-8"?>
@@ -581,7 +581,7 @@ A Spanish issuer (NIF `B12345678`, "Ejemplo Comercial SL") issues one ordinary i
     <sf:RegistroAlta>
       <sf:IDVersion>1.0</sf:IDVersion>
       <sf:IDFactura>
-        <sf:IDEmisorFactura>B12345678</sf:IDEmisorFactura>
+        <sf:IDEmisorFactura>B12345674</sf:IDEmisorFactura>
         <sf:NumSerieFactura>2026/0001</sf:NumSerieFactura>
         <sf:FechaExpedicionFactura>31-03-2026</sf:FechaExpedicionFactura>
       </sf:IDFactura>
@@ -605,7 +605,7 @@ A Spanish issuer (NIF `B12345678`, "Ejemplo Comercial SL") issues one ordinary i
       </sf:Encadenamiento>
       <sf:SistemaInformatico>
         <sf:NombreRazon>Software Facturacion SL</sf:NombreRazon>
-        <sf:NIF>A87654321</sf:NIF>
+        <sf:NIF>A87654323</sf:NIF>
         <sf:NombreSistemaInformatico>FacturaPlus</sf:NombreSistemaInformatico>
         <sf:IdSistemaInformatico>01</sf:IdSistemaInformatico>
         <sf:Version>2.3.1</sf:Version>
@@ -614,9 +614,9 @@ A Spanish issuer (NIF `B12345678`, "Ejemplo Comercial SL") issues one ordinary i
         <sf:TipoUsoPosibleMultiOT>N</sf:TipoUsoPosibleMultiOT>
         <sf:IndicadorMultiplesOT>N</sf:IndicadorMultiplesOT>
       </sf:SistemaInformatico>
-      <sf:FechaHoraHusoGenRegistro>2026-03-31T12:00:00+01:00</sf:FechaHoraHusoGenRegistro>
+      <sf:FechaHoraHusoGenRegistro>2026-03-31T12:00:00+02:00</sf:FechaHoraHusoGenRegistro>
       <sf:TipoHuella>01</sf:TipoHuella>
-      <sf:Huella>3F9A2B7C1D4E5F60718293A4B5C6D7E8F90112233445566778899AABBCCDDEEF</sf:Huella>
+      <sf:Huella>E7852DB1EDE6F1A17F3878B9B8ED74EC7FD0B64871A73249255DDA4652151EB9</sf:Huella>
     </sf:RegistroAlta>
   </sf:RegistroFactura>
 </sf:RegFactuSistemaFacturacion>
@@ -625,10 +625,10 @@ A Spanish issuer (NIF `B12345678`, "Ejemplo Comercial SL") issues one ordinary i
 Footprint source string for this (first) record — note the empty `Huella=` segment because it is the `PrimerRegistro`:
 
 ```
-IDEmisorFactura=B12345678&NumSerieFactura=2026/0001&FechaExpedicionFactura=31-03-2026&TipoFactura=F1&CuotaTotal=210.00&ImporteTotal=1210.00&Huella=&FechaHoraHusoGenRegistro=2026-03-31T12:00:00+01:00
+IDEmisorFactura=B12345674&NumSerieFactura=2026/0001&FechaExpedicionFactura=31-03-2026&TipoFactura=F1&CuotaTotal=210.00&ImporteTotal=1210.00&Huella=&FechaHoraHusoGenRegistro=2026-03-31T12:00:00+02:00
 ```
 
-SHA-256 of that UTF-8 string, hex uppercase, goes into `<sf:Huella>` (the value above is illustrative; recompute it for real data). The next invoice's `Encadenamiento/RegistroAnterior/Huella` will reference exactly this `Huella`. Normalisation transformations shown: issue date `2026-03-31` → `31-03-2026`; generation timestamp kept as ISO 8601 with timezone `2026-03-31T12:00:00+01:00`; rate `21%` → `21`; amounts to 2 decimals with a dot separator.
+SHA-256 of that exact UTF-8 string, hex uppercase, is the `<sf:Huella>` value shown above. The next invoice's `Encadenamiento/RegistroAnterior/Huella` will reference exactly this `Huella`. Normalisation transformations shown: issue date `2026-03-31` → `31-03-2026`; generation timestamp kept as ISO 8601 with timezone `2026-03-31T12:00:00+02:00` (CEST, mainland Spain having sprung forward on 2026-03-29); rate `21%` → `21`; amounts to 2 decimals with a dot separator.
 
 ---
 
@@ -648,7 +648,7 @@ SHA-256 of that UTF-8 string, hex uppercase, goes into `<sf:Huella>` (the value 
 
 ---
 
-*Last updated: 2026-06-12 — verify the active VERI\*FACTU/SIF schema version, the hash concatenation rules, and AEAT submission requirements against the current specification before use.*
+*Last updated: 2026-09-27 — verify the active VERI\*FACTU/SIF schema version, the hash concatenation rules, and AEAT submission requirements against the current specification before use.*
 
 > **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
 
@@ -871,7 +871,7 @@ fe:Facturae
 
 ## Worked example (end-to-end)
 
-A Spanish consultancy (NIF **B12345678**) invoices the **Ayuntamiento de Ejemplo** (NIF **P1234567A**) for two service lines, single invoice (Modality `I`), 21 % IVA, EUR, B2G with DIR3 routing codes.
+A Spanish consultancy (NIF **B12345674**) invoices the **Ayuntamiento de Ejemplo** (NIF **P1234567D**) for two service lines, single invoice (Modality `I`), 21 % IVA, EUR, B2G with DIR3 routing codes.
 
 Intermediate figures:
 
@@ -910,7 +910,7 @@ Intermediate figures:
       <TaxIdentification>
         <PersonTypeCode>J</PersonTypeCode>
         <ResidenceTypeCode>R</ResidenceTypeCode>
-        <TaxIdentificationNumber>B12345678</TaxIdentificationNumber>
+        <TaxIdentificationNumber>B12345674</TaxIdentificationNumber>
       </TaxIdentification>
       <LegalEntity>
         <CorporateName>Consultor&#237;a Ejemplo S.L.</CorporateName>
@@ -927,7 +927,7 @@ Intermediate figures:
       <TaxIdentification>
         <PersonTypeCode>J</PersonTypeCode>
         <ResidenceTypeCode>R</ResidenceTypeCode>
-        <TaxIdentificationNumber>P1234567A</TaxIdentificationNumber>
+        <TaxIdentificationNumber>P1234567D</TaxIdentificationNumber>
       </TaxIdentification>
       <AdministrativeCentres>
         <AdministrativeCentre>
@@ -1069,7 +1069,7 @@ Normalisation transformations shown: `21%` → `TaxRate` `21.00`; `12/06/2026` �
 
 ---
 
-*Last updated: 2026-06-12 — verify the active Facturae schema version, FACe/DIR3 codes, and signature policy against the current specification before use.*
+*Last updated: 2026-09-27 — verify the active Facturae schema version, FACe/DIR3 codes, and signature policy against the current specification before use.*
 
 > **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
 

@@ -224,7 +224,7 @@ Withholding agent **GLOBAL CUSTODY BANK** (EIN `98-7654321`, chapter 3 status `0
 </Form1042STransmission>
 ```
 
-Normalisations shown: EIN `98-7654321` → `987654321` (hyphen stripped); income code dividend → `06`; treaty rate `15%` → `15.00`; federal tax recomputed `10,000 × 15% = 1500` (whole dollars); chapter indicator `3` (withheld under chapter 3); ch.4 status `15` carries a `00.00` ch.4 rate; recipient country and LOB set to claim the Germany treaty benefit. The `GrossIncome` (10000) and `FederalTaxWithheld` (1500) feed the agent's Form 1042 reconciliation.
+Normalisations shown: EIN `98-7654321` → `987654321` (hyphen stripped); recipient name folded to plain ASCII for the XML record (`HANS MÜLLER` → `HANS MULLER`); income code dividend → `06`; treaty rate `15%` → `15.00`; federal tax recomputed `10,000 × 15% = 1500` (whole dollars); chapter indicator `3` (withheld under chapter 3); ch.4 status `15` carries a `00.00` ch.4 rate; recipient country and LOB set to claim the Germany treaty benefit. The `GrossIncome` (10000) and `FederalTaxWithheld` (1500) feed the agent's Form 1042 reconciliation.
 
 ---
 

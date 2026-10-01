@@ -36,7 +36,7 @@ Trailer / totals (record count)
 
 ---
 ## Data rules
-- **Federally required minimum data elements:** employee name, address, and SSN; employer name, address, and **FEIN**. States may require additional fields (date of hire, date of birth, state of hire) — include them where the target state's layout calls for them.
+- **Federally required minimum data elements:** employee name, address, and SSN; employer name, address, and **FEIN**; and the employee's **date of hire** (added to the federal minimum by the Claims Resolution Act of 2010). States may require additional fields (date of birth, state of hire) — include them where the target state's layout calls for them.
 - The **SSN** is the employee's 9-digit number from the **Form W-4** (no dashes in fixed-width layouts); the name should match the SSN as shown on the W-4.
 - **Date of hire** is the first day the employee performs services for pay; use the format the state specifies (`YYYYMMDD`, `MMDDYYYY`, or CSV `MM/DD/YYYY`).
 - A **rehire** of a previously separated employee is reported as a new hire — do not suppress it.
@@ -69,4 +69,4 @@ Submitted to the state new-hire reporting agency (here, California EDD) within 2
 - [ ] Submitted **within 20 days** of hire (twice-monthly cadence if electronic)
 
 ---
-*Last updated: 2026-06-04 — new-hire reporting is per-state under a federal mandate; confirm the target state's required data elements, file layout, submission channel, rehire definition, and deadline against the current state new-hire program and acf.hhs.gov / OCSS guidance before use.*
+*Last updated: 2026-09-27 — new-hire reporting is per-state under a federal mandate; confirm the target state's required data elements, file layout, submission channel, rehire definition, and deadline against the current state new-hire program and acf.hhs.gov / OCSS guidance before use.*

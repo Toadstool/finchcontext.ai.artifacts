@@ -57,7 +57,7 @@ Monthly liability OR semiweekly schedule (943-A / 945-A)
 - **943/944:** Social Security 12.4% (up to the annual wage base), Medicare 2.9% on all Medicare wages, Additional Medicare 0.9% on wages over $200,000 (employee-only). Same math as Form 941, summed for the **full year**.
 - **945:** **no** SS/Medicare — it reports only **federal income tax withheld** from nonpayroll payments plus **backup withholding** (the 24% withheld when a payee fails TIN/B-notice rules).
 - **Total tax must reconcile to deposits:** total tax vs. total deposits → balance due or overpayment.
-- **Liability schedule:** semiweekly depositors attach **Form 943-A** (for 943/944) or **Form 945-A** (for 945/944); the schedule total must equal the return's total tax. Monthly depositors use the month-by-month line.
+- **Liability schedule:** semiweekly depositors attach **Form 943-A** (for 943) or **Form 945-A** (for 944/945); the schedule total must equal the return's total tax. Monthly depositors use the month-by-month line.
 - Money is dollars-and-cents decimal amounts.
 
 ---
@@ -92,4 +92,4 @@ The figures are emitted as the IRS945 (or IRS943 / IRS944) element set inside th
 
 ---
 
-*Last updated: 2026-05-31 — 94x MeF schemas and the Social Security wage base change yearly; confirm element names, the current SS wage base, the 944 IRS-notification requirement, deposit schedules, signature options, and deadlines against current IRS 94x MeF / Pub. 4164 guidance before use.*
+*Last updated: 2026-09-27 — 94x MeF schemas and the Social Security wage base change yearly; confirm element names, the current SS wage base, the 944 IRS-notification requirement, deposit schedules, signature options, and deadlines against current IRS 94x MeF / Pub. 4164 guidance before use.*

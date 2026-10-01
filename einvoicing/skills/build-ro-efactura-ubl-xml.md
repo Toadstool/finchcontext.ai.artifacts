@@ -23,7 +23,7 @@
 
 1. **Read the source.** Accept a PDF text layer (`pdftotext`), CSV/JSON line export, or pasted invoice text. Parse seller, buyer, invoice metadata, and every line.
 2. **Extract fields.** Identify: seller name, CUI/CIF (and RO VAT prefix if VAT-registered), seller address + county; buyer name, CUI/CNP, address + county; invoice number, issue date, due date, currency, document type; per line description, quantity, unit, net unit price, VAT category + rate; document-level allowances/charges. If a required field (e.g. buyer CUI for a B2B invoice) is missing, **stop and ask** — do not invent identifiers.
-3. **Normalize.** Dates → `YYYY-MM-DD`. CUI → strip spaces/dots; for a VAT-registered party set `cbc:CompanyID` to `RO` + digits (e.g. `RO12345678`); the legal registration id goes in `cac:PartyLegalEntity/cbc:CompanyID`. County → ISO `RO-XX` code (Bucharest = `RO-B`). Amounts → dot decimal, 2 decimals, no thousands separator.
+3. **Normalize.** Dates → `YYYY-MM-DD`. CUI → strip spaces/dots; for a VAT-registered party set `cbc:CompanyID` to `RO` + digits (e.g. `RO12345674`); the legal registration id goes in `cac:PartyLegalEntity/cbc:CompanyID`. County → ISO `RO-XX` code (Bucharest = `RO-B`). Amounts → dot decimal, 2 decimals, no thousands separator.
 4. **Compute.** Recompute line `LineExtensionAmount`, each `TaxSubtotal` (`TaxableAmount`, `TaxAmount`), `TaxExclusiveAmount`, `TaxInclusiveAmount`, `PayableAmount`. Never copy a printed total blindly; flag mismatches.
 5. **Emit the UBL.** Build the `Invoice` per the *Document structure* section, using the worked example as the template. Set `CustomizationID` and `ProfileID` exactly.
 6. **Validate.** Work through the *Validation checklist*; run the file through the ANAF CIUS-RO validator before upload.
@@ -123,9 +123,8 @@ All three top-level namespaces (`Invoice-2`, `cac`, `cbc`) are mandatory. `cac:P
 
 | Category | Percent | Meaning |
 |---|---|---|
-| `S` | `19` | Standard rate (cota standard) |
-| `S` | `9` | Reduced rate (food, medicine, water, hotels) |
-| `S` | `5` | Reduced rate (books, social housing, certain supplies) |
+| `S` | `21` | Standard rate (cota standard, from 1 August 2025) |
+| `S` | `11` | Reduced rate (food, medicine, water, hotels, books, social housing and other supplies formerly at 9%/5%, merged from 1 August 2025) |
 | `Z` | `0` | Zero-rated |
 | `E` | `0` | Exempt without credit (scutit fără drept de deducere) |
 | `AE` | `0` | Reverse charge (taxare inversă) |
@@ -166,7 +165,7 @@ All three top-level namespaces (`Invoice-2`, `cac`, `cbc`) are mandatory. `cac:P
 - **TaxTotal/TaxAmount** = Σ of all `TaxSubtotal/TaxAmount`.
 - **LineExtensionAmount (LegalMonetaryTotal)** = Σ line nets. **TaxExclusiveAmount** = LineExtensionAmount − document allowances + document charges.
 - **TaxInclusiveAmount** = `TaxExclusiveAmount` + `TaxTotal/TaxAmount`. **PayableAmount** = `TaxInclusiveAmount` − prepaid amount + rounding.
-- CIUS-RO rule **BR-CO-15**: `TaxInclusiveAmount` = `TaxExclusiveAmount` + total VAT. Rule **BR-RO-A050x**: every `S` category line must carry a valid Romanian rate (`19`, `9`, `5`).
+- CIUS-RO rule **BR-CO-15**: `TaxInclusiveAmount` = `TaxExclusiveAmount` + total VAT. Rule **BR-RO-A050x**: every `S` category line must carry a valid Romanian rate (`21` standard, `11` reduced, from 1 August 2025).
 - Amounts use dot decimal, 2 decimals; `@currencyID` on amount elements must equal `DocumentCurrencyCode`. Always recompute; flag any mismatch with the source.
 
 ---
@@ -176,13 +175,13 @@ All three top-level namespaces (`Invoice-2`, `cac`, `cbc`) are mandatory. `cac:P
 ### Input — pasted invoice
 
 ```
-Furnizor: Exemplu Distributie SRL, CUI RO12345678, J40/1234/2018
+Furnizor: Exemplu Distributie SRL, CUI RO12345674, J40/1234/2018
 Adresa: Str. Victoriei 10, Bucuresti, sector 1
-Client: Client Beta SRL, CUI RO87654321
+Client: Client Beta SRL, CUI RO87654329
 Adresa: Calea Mosilor 5, Cluj-Napoca, jud. Cluj
 Factura nr. EX-2026-000045, data 2026-06-10, scadenta 2026-07-10, moneda RON
-Linia 1: Servicii de consultanta, 10 ore x 200,00 = 2.000,00, TVA 19%
-Total fara TVA: 2.000,00  TVA: 380,00  Total: 2.380,00
+Linia 1: Servicii de consultanta, 10 ore x 200,00 = 2.000,00, TVA 21%
+Total fara TVA: 2.000,00  TVA: 420,00  Total: 2.420,00
 ```
 
 ### After extraction + normalization (intermediate)
@@ -194,14 +193,14 @@ Total fara TVA: 2.000,00  TVA: 380,00  Total: 2.380,00
   "dueDate": "2026-07-10",
   "typeCode": "380",
   "currency": "RON",
-  "seller": { "name": "Exemplu Distributie SRL", "vat": "RO12345678", "cui": "12345678",
+  "seller": { "name": "Exemplu Distributie SRL", "vat": "RO12345674", "cui": "12345674",
               "street": "Str. Victoriei 10", "city": "Bucuresti", "county": "RO-B" },
-  "buyer":  { "name": "Client Beta SRL", "vat": "RO87654321", "cui": "87654321",
+  "buyer":  { "name": "Client Beta SRL", "vat": "RO87654329", "cui": "87654329",
               "street": "Calea Mosilor 5", "city": "Cluj-Napoca", "county": "RO-CJ" },
   "lines": [ { "id": "1", "desc": "Servicii de consultanta", "qty": 10, "unit": "HUR",
-               "unitPrice": 200.00, "net": 2000.00, "cat": "S", "rate": 19 } ],
-  "taxableByRate": { "19": { "base": 2000.00, "vat": 380.00 } },
-  "lineTotal": 2000.00, "taxExclusive": 2000.00, "taxInclusive": 2380.00, "payable": 2380.00
+               "unitPrice": 200.00, "net": 2000.00, "cat": "S", "rate": 21 } ],
+  "taxableByRate": { "21": { "base": 2000.00, "vat": 420.00 } },
+  "lineTotal": 2000.00, "taxExclusive": 2000.00, "taxInclusive": 2420.00, "payable": 2420.00
 }
 ```
 
@@ -228,14 +227,14 @@ Total fara TVA: 2.000,00  TVA: 380,00  Total: 2.380,00
         </cac:Country>
       </cac:PostalAddress>
       <cac:PartyTaxScheme>
-        <cbc:CompanyID>RO12345678</cbc:CompanyID>
+        <cbc:CompanyID>RO12345674</cbc:CompanyID>
         <cac:TaxScheme>
           <cbc:ID>VAT</cbc:ID>
         </cac:TaxScheme>
       </cac:PartyTaxScheme>
       <cac:PartyLegalEntity>
         <cbc:RegistrationName>Exemplu Distributie SRL</cbc:RegistrationName>
-        <cbc:CompanyID>12345678</cbc:CompanyID>
+        <cbc:CompanyID>12345674</cbc:CompanyID>
       </cac:PartyLegalEntity>
     </cac:Party>
   </cac:AccountingSupplierParty>
@@ -250,14 +249,14 @@ Total fara TVA: 2.000,00  TVA: 380,00  Total: 2.380,00
         </cac:Country>
       </cac:PostalAddress>
       <cac:PartyTaxScheme>
-        <cbc:CompanyID>RO87654321</cbc:CompanyID>
+        <cbc:CompanyID>RO87654329</cbc:CompanyID>
         <cac:TaxScheme>
           <cbc:ID>VAT</cbc:ID>
         </cac:TaxScheme>
       </cac:PartyTaxScheme>
       <cac:PartyLegalEntity>
         <cbc:RegistrationName>Client Beta SRL</cbc:RegistrationName>
-        <cbc:CompanyID>87654321</cbc:CompanyID>
+        <cbc:CompanyID>87654329</cbc:CompanyID>
       </cac:PartyLegalEntity>
     </cac:Party>
   </cac:AccountingCustomerParty>
@@ -265,13 +264,13 @@ Total fara TVA: 2.000,00  TVA: 380,00  Total: 2.380,00
     <cbc:PaymentMeansCode>30</cbc:PaymentMeansCode>
   </cac:PaymentMeans>
   <cac:TaxTotal>
-    <cbc:TaxAmount currencyID="RON">380.00</cbc:TaxAmount>
+    <cbc:TaxAmount currencyID="RON">420.00</cbc:TaxAmount>
     <cac:TaxSubtotal>
       <cbc:TaxableAmount currencyID="RON">2000.00</cbc:TaxableAmount>
-      <cbc:TaxAmount currencyID="RON">380.00</cbc:TaxAmount>
+      <cbc:TaxAmount currencyID="RON">420.00</cbc:TaxAmount>
       <cac:TaxCategory>
         <cbc:ID>S</cbc:ID>
-        <cbc:Percent>19</cbc:Percent>
+        <cbc:Percent>21</cbc:Percent>
         <cac:TaxScheme>
           <cbc:ID>VAT</cbc:ID>
         </cac:TaxScheme>
@@ -281,8 +280,8 @@ Total fara TVA: 2.000,00  TVA: 380,00  Total: 2.380,00
   <cac:LegalMonetaryTotal>
     <cbc:LineExtensionAmount currencyID="RON">2000.00</cbc:LineExtensionAmount>
     <cbc:TaxExclusiveAmount currencyID="RON">2000.00</cbc:TaxExclusiveAmount>
-    <cbc:TaxInclusiveAmount currencyID="RON">2380.00</cbc:TaxInclusiveAmount>
-    <cbc:PayableAmount currencyID="RON">2380.00</cbc:PayableAmount>
+    <cbc:TaxInclusiveAmount currencyID="RON">2420.00</cbc:TaxInclusiveAmount>
+    <cbc:PayableAmount currencyID="RON">2420.00</cbc:PayableAmount>
   </cac:LegalMonetaryTotal>
   <cac:InvoiceLine>
     <cbc:ID>1</cbc:ID>
@@ -292,7 +291,7 @@ Total fara TVA: 2.000,00  TVA: 380,00  Total: 2.380,00
       <cbc:Name>Servicii de consultanta</cbc:Name>
       <cac:ClassifiedTaxCategory>
         <cbc:ID>S</cbc:ID>
-        <cbc:Percent>19</cbc:Percent>
+        <cbc:Percent>21</cbc:Percent>
         <cac:TaxScheme>
           <cbc:ID>VAT</cbc:ID>
         </cac:TaxScheme>
@@ -305,7 +304,7 @@ Total fara TVA: 2.000,00  TVA: 380,00  Total: 2.380,00
 </Invoice>
 ```
 
-Normalisations shown: `RO12345678` kept on `PartyTaxScheme/CompanyID`, bare `12345678` on `PartyLegalEntity/CompanyID`; county `Bucuresti, sector 1` → `RO-B`, `jud. Cluj` → `RO-CJ`; amounts `2.000,00` → `2000.00`; line net recomputed `10 × 200.00 = 2000.00`; VAT recomputed `2000.00 × 19% = 380.00`; `TaxInclusiveAmount` = `2000.00 + 380.00 = 2380.00`. This payload is uploaded to ANAF SPV (`/upload` with `standard=UBL`), which returns `index_incarcare` and, after validation, a sealed `mesaj` downloadable by id.
+Normalisations shown: `RO12345674` kept on `PartyTaxScheme/CompanyID`, bare `12345674` on `PartyLegalEntity/CompanyID`; county `Bucuresti, sector 1` → `RO-B`, `jud. Cluj` → `RO-CJ`; amounts `2.000,00` → `2000.00`; line net recomputed `10 × 200.00 = 2000.00`; VAT recomputed `2000.00 × 21% = 420.00` (standard rate, from 1 August 2025); `TaxInclusiveAmount` = `2000.00 + 420.00 = 2420.00`. This payload is uploaded to ANAF SPV (`/upload` with `standard=UBL`), which returns `index_incarcare` and, after validation, a sealed `mesaj` downloadable by id.
 
 ---
 
@@ -325,4 +324,4 @@ Normalisations shown: `RO12345678` kept on `PartyTaxScheme/CompanyID`, bare `123
 
 ---
 
-*Last updated: 2026-06-13 — verify the active CIUS-RO version, Romanian TVA rates, county codes, and ANAF RO e-Factura upload API before use.*
+*Last updated: 2026-09-27 — verify the active CIUS-RO version, Romanian TVA rates, county codes, and ANAF RO e-Factura upload API before use.*

@@ -66,7 +66,7 @@ For **sales/exports** to foreign customers without an Italian SdI address, the o
 | Foreign counterparty identity & country | `CedentePrestatore` (foreign `IdPaese` + `IdCodice`) |
 | Italian self-biller (you) | `CessionarioCommittente` (your Partita IVA) |
 | Original document date/number reference | `DatiGenerali` / `Data`, `Numero` |
-| Taxable base, Italian VAT rate or Natura | `DatiRiepilogo` (`AliquotaIVA`, `Imponibile`, `Imposta`, `Natura`) |
+| Taxable base, Italian VAT rate or Natura | `DatiRiepilogo` (`AliquotaIVA`, `ImponibileImporto`, `Imposta`, `Natura`) |
 | Esigibilità | `EsigibilitaIVA` |
 
 ---
@@ -92,8 +92,8 @@ p:FatturaElettronica versione="FPR12"
 
 ## Calculation rules
 
-- Convert the foreign-currency taxable base to EUR at the proper rate; report `Imponibile` in EUR.
-- `Imposta` = `Imponibile` × Italian `AliquotaIVA` (e.g. 22%) — self-assessed, not charged by the foreign supplier.
+- Convert the foreign-currency taxable base to EUR at the proper rate; report `ImponibileImporto` in EUR.
+- `Imposta` = `ImponibileImporto` × Italian `AliquotaIVA` (e.g. 22%) — self-assessed, not charged by the foreign supplier.
 - Reference the foreign document's own date/number in `DatiGeneraliDocumento`; the `Data` should fall within the integration deadline window.
 
 ---
@@ -106,7 +106,7 @@ p:FatturaElettronica versione="FPR12"
   xmlns:p="http://ivaservizi.agenziaentrate.gov.it/docs/xsd/fatture/v1.2">
   <FatturaElettronicaHeader>
     <DatiTrasmissione>
-      <IdTrasmittente><IdPaese>IT</IdPaese><IdCodice>01234567890</IdCodice></IdTrasmittente>
+      <IdTrasmittente><IdPaese>IT</IdPaese><IdCodice>01234567897</IdCodice></IdTrasmittente>
       <ProgressivoInvio>00077</ProgressivoInvio>
       <FormatoTrasmissione>FPR12</FormatoTrasmissione>
       <CodiceDestinatario>0000000</CodiceDestinatario>
@@ -120,7 +120,7 @@ p:FatturaElettronica versione="FPR12"
     </CedentePrestatore>
     <CessionarioCommittente>
       <DatiAnagrafici>
-        <IdFiscaleIVA><IdPaese>IT</IdPaese><IdCodice>01234567890</IdCodice></IdFiscaleIVA>
+        <IdFiscaleIVA><IdPaese>IT</IdPaese><IdCodice>01234567897</IdCodice></IdFiscaleIVA>
         <Anagrafica><Denominazione>Acme S.r.l.</Denominazione></Anagrafica>
       </DatiAnagrafici>
       <Sede><Indirizzo>Via Roma 1</Indirizzo><CAP>20121</CAP><Comune>Milano</Comune><Provincia>MI</Provincia><Nazione>IT</Nazione></Sede>
@@ -146,7 +146,7 @@ p:FatturaElettronica versione="FPR12"
       </DettaglioLinee>
       <DatiRiepilogo>
         <AliquotaIVA>22.00</AliquotaIVA>
-        <Imponibile>2000.00</Imponibile>
+        <ImponibileImporto>2000.00</ImponibileImporto>
         <Imposta>440.00</Imposta>
         <EsigibilitaIVA>I</EsigibilitaIVA>
       </DatiRiepilogo>
@@ -164,7 +164,7 @@ The 440.00 self-assessed VAT is registered as both IVA a debito and IVA a credit
 - [ ] Correct TipoDocumento: **TD17** services, **TD18** intra-EU goods, **TD19** goods already in Italy / art.17 c.2
 - [ ] `CedentePrestatore` = the **foreign** party with non-IT `IdPaese`; `CessionarioCommittente` = **your** Partita IVA
 - [ ] `CodiceDestinatario` = `0000000` for self-billed integration/autofattura
-- [ ] Italian VAT self-assessed: `Imposta` = `Imponibile` × Italian rate (reverse charge), not the foreign tax
+- [ ] Italian VAT self-assessed: `Imposta` = `ImponibileImporto` × Italian rate (reverse charge), not the foreign tax
 - [ ] Non-taxable/exempt operations carry the correct **Natura** instead of an `Imposta`
 - [ ] `EsigibilitaIVA` set (typically `I`); foreign-currency base converted to EUR
 - [ ] Sent to SdI within the deadline (sales 12 days; purchase integration by the 15th of the following month)
@@ -172,7 +172,7 @@ The 440.00 self-assessed VAT is registered as both IVA a debito and IVA a credit
 
 ---
 
-*Last updated: 2026-06-04 — confirm the active tracciato/schema version, codici, and Agenzia delle Entrate / SdI requirements against the current specifications before use.*
+*Last updated: 2026-09-27 — confirm the active tracciato/schema version, codici, and Agenzia delle Entrate / SdI requirements against the current specifications before use.*
 
 > **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
 
@@ -219,7 +219,7 @@ Convert ordinary invoice data into the FatturaPA FatturaElettronica XML (traccia
 | Buyer identity, address | `CessionarioCommittente` (`IdFiscaleIVA`/`CodiceFiscale`, `Anagrafica`, `Sede`) |
 | Document type, date, number, currency | `DatiGeneraliDocumento` (`TipoDocumento`, `Data`, `Numero`, `Divisa`) |
 | Line items: description, qty, unit price, VAT rate, Natura | `DettaglioLinee` |
-| VAT summary per rate | `DatiRiepilogo` (`AliquotaIVA`, `Imponibile`, `Imposta`, `Natura`, `EsigibilitaIVA`) |
+| VAT summary per rate | `DatiRiepilogo` (`AliquotaIVA`, `ImponibileImporto`, `Imposta`, `Natura`, `EsigibilitaIVA`) |
 | Payment terms / IBAN | `DatiPagamento` |
 
 ---
@@ -237,7 +237,7 @@ p:FatturaElettronica  versione="FPR12"
     │   └── DatiGeneraliDocumento (TipoDocumento, Divisa, Data, Numero, ImportoTotaleDocumento)
     ├── DatiBeniServizi
     │   ├── DettaglioLinee ...   (NumeroLinea, Descrizione, Quantita, PrezzoUnitario, PrezzoTotale, AliquotaIVA, Natura)
-    │   └── DatiRiepilogo ...    (AliquotaIVA, Imponibile, Imposta, Natura, EsigibilitaIVA)
+    │   └── DatiRiepilogo ...    (AliquotaIVA, ImponibileImporto, Imposta, Natura, EsigibilitaIVA)
     └── DatiPagamento            (CondizioniPagamento, DettaglioPagamento)
 ```
 
@@ -248,8 +248,8 @@ Standard ordinary VAT rate (aliquota IVA) is **22%**; reduced rates 10%, 5%, 4%.
 ## Calculation rules
 
 - Line `PrezzoTotale` = `Quantita` × `PrezzoUnitario` (net of VAT, 2+ decimals as per tracciato).
-- Group lines by `AliquotaIVA` (and `Natura`) → one `DatiRiepilogo` block each: `Imponibile` = sum of `PrezzoTotale`, `Imposta` = `Imponibile` × `AliquotaIVA` / 100.
-- `ImportoTotaleDocumento` = Σ `Imponibile` + Σ `Imposta` (less any `ScontoMaggiorazione`/ritenuta where applicable).
+- Group lines by `AliquotaIVA` (and `Natura`) → one `DatiRiepilogo` block each: `ImponibileImporto` = sum of `PrezzoTotale`, `Imposta` = `ImponibileImporto` × `AliquotaIVA` / 100.
+- `ImportoTotaleDocumento` = Σ `ImponibileImporto` + Σ `Imposta` (less any `ScontoMaggiorazione`/ritenuta where applicable).
 - Decimal separator is `.`; amounts to 2 decimals (prices may use more). No thousands separators.
 
 ---
@@ -304,7 +304,7 @@ Standard ordinary VAT rate (aliquota IVA) is **22%**; reduced rates 10%, 5%, 4%.
       </DettaglioLinee>
       <DatiRiepilogo>
         <AliquotaIVA>22.00</AliquotaIVA>
-        <Imponibile>1000.00</Imponibile>
+        <ImponibileImporto>1000.00</ImponibileImporto>
         <Imposta>220.00</Imposta>
         <EsigibilitaIVA>I</EsigibilitaIVA>
       </DatiRiepilogo>
@@ -334,13 +334,13 @@ File name `IT01234567890_00001.xml`; transmitted to SdI (via PEC, web upload, SD
 - [ ] `TipoDocumento` correct (TD01 ordinary); `Data`/`Numero` unique per progressivo
 - [ ] Each line: `PrezzoTotale` = `Quantita` × `PrezzoUnitario`; `AliquotaIVA` present
 - [ ] `AliquotaIVA` = 0.00 lines carry a mandatory **Natura** (N1–N7)
-- [ ] One `DatiRiepilogo` per rate/Natura; `Imposta` = `Imponibile` × rate; `EsigibilitaIVA` set
+- [ ] One `DatiRiepilogo` per rate/Natura; `Imposta` = `ImponibileImporto` × rate; `EsigibilitaIVA` set
 - [ ] `ImportoTotaleDocumento` reconciles with imponibili + imposte
 - [ ] File name `IT<PIVA>_<progressivo>.xml`; passes SdI controlli before transmission
 
 ---
 
-*Last updated: 2026-06-04 — confirm the active tracciato/schema version, codici, and Agenzia delle Entrate / SdI requirements against the current specifications before use.*
+*Last updated: 2026-09-27 — confirm the active tracciato/schema version, codici, and Agenzia delle Entrate / SdI requirements against the current specifications before use.*
 
 > **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
 

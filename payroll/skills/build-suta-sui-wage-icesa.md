@@ -92,17 +92,17 @@ Grand totals: number of `E` and `S` records and total wages across the file.
 
 ## Worked example (one employer, two employees, Q1)
 
-State taxable wage base assumed $9,000/employee/year; Q1 gross = full quarter:
+State taxable wage base $7,000/employee/year (California's actual SUI wage base); Q1 gross = full quarter:
 
 ```
 E  Year=2025 Qtr=1 EIN=123456789 StateAcct=0001234-5 State=CA Name=ACME LLC
-  S  SSN=123456789 Name=DOE JANE     GrossQtr=1500000 UIWagesQtr=900000   (gross $15,000; UI capped at $9,000)
+  S  SSN=123456789 Name=DOE JANE     GrossQtr=1500000 UIWagesQtr=700000   (gross $15,000; UI capped at $7,000)
   S  SSN=987654321 Name=ROE RICHARD  GrossQtr= 600000 UIWagesQtr=600000   (gross $6,000; under base, all taxable)
-T  CountS=2 TotalGross=2100000 TotalUIWages=1500000 TotalExcess=600000
+T  CountS=2 TotalGross=2100000 TotalUIWages=1300000 TotalExcess=800000
 F  CountE=1 CountS=2 TotalGross=2100000
 ```
 
-(Jane's gross $15,000 = `1500000` cents but only the first $9,000 = `900000` is UI-taxable; her $6,000 over the base is excess. Each line is then written as a fixed-position ICESA record for the target state.)
+(Jane's gross $15,000 = `1500000` cents but only the first $7,000 = `700000` is UI-taxable; her $8,000 over the base is excess. Each line is then written as a fixed-position ICESA record for the target state.)
 
 ---
 
@@ -119,4 +119,4 @@ F  CountE=1 CountS=2 TotalGross=2100000
 
 ---
 
-*Last updated: 2026-05-31 — SUI wage reporting is per-state; confirm the target state's record layout, length, state-specific S-record fields, taxable wage base, accepted format/channel, and deadline against the current state workforce-agency specification before use.*
+*Last updated: 2026-09-27 — SUI wage reporting is per-state; confirm the target state's record layout, length, state-specific S-record fields, taxable wage base, accepted format/channel, and deadline against the current state workforce-agency specification before use.*

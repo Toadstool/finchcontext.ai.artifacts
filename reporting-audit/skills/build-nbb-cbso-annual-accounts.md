@@ -55,7 +55,7 @@
 ### Input — trial balance extract (year ended 31-12-2025)
 
 ```
-Voorbeeld BV, KBO 0412.345.678, model VKT (abbreviated), AGM 2026-05-19
+Voorbeeld BV, KBO 0412.345.614, model VKT (abbreviated), AGM 2026-05-19
 MAR 22 buildings ................. 250,000.00 D
 MAR 40 trade receivables ......... 118,000.00 D
 MAR 55 banks .....................  64,500.00 D
@@ -73,7 +73,7 @@ Result of the year (9904): 66,800.00 profit → appropriation: carried forward
 
 ```json
 {
-  "entity": {"kbo": "0412345678", "name": "Voorbeeld BV", "model": "VKT",
+  "entity": {"kbo": "0412345614", "name": "Voorbeeld BV", "model": "VKT",
              "yearEnd": "2025-12-31", "agmDate": "2026-05-19"},
   "balanceSheet": {
     "20_28_fixedAssets": 250000.00,
@@ -103,7 +103,7 @@ Result of the year (9904): 66,800.00 profit → appropriation: carried forward
 <?xml version="1.0" encoding="UTF-8"?>
 <xbrl xmlns="http://www.xbrl.org/2003/instance"
       xmlns:pfs="http://www.nbb.be/be/fr/pfs/ci/vkt">
-  <context id="CY"><entity><identifier scheme="http://www.kbo.be">0412345678</identifier></entity>
+  <context id="CY"><entity><identifier scheme="http://www.kbo.be">0412345614</identifier></entity>
     <period><startDate>2025-01-01</startDate><endDate>2025-12-31</endDate></period></context>
   <unit id="EUR"><measure>iso4217:EUR</measure></unit>
   <pfs:FixedAssets contextRef="CY" unitRef="EUR" decimals="2">250000.00</pfs:FixedAssets>
@@ -162,4 +162,4 @@ CBSO annual accounts (per model MIC/VKT/VOL)
 
 ---
 
-*Last updated: 2026-07-04 — verify the current CBSO taxonomy release, model size criteria, and filing tariffs against NBB Balance Sheet Office publications.*
+*Last updated: 2026-09-28 — verify the current CBSO taxonomy release, model size criteria, and filing tariffs against NBB Balance Sheet Office publications.*

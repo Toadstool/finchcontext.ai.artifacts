@@ -56,7 +56,7 @@
 Project: Springfield Water Plant (Contract DOT-2026-114), Example Builders Inc,
 week no. 8 ending 2026-06-27. Wage determination: Electrician base 38.50 + fringe 9.25.
 Riley Park (SSN ...6789), Electrician: M8 T8 W8 T8 F10 (42 total, 2 OT),
-paid 38.50 base, fringe 9.25 in cash. Deductions: fed tax 310.00, FICA 152.03, state 74.00.
+paid 38.50 base, fringe 9.25 in cash. Deductions: fed tax 310.00, FICA 156.37, state 74.00.
 ```
 
 ### Output — WH-347 dataset
@@ -75,8 +75,8 @@ paid 38.50 base, fringe 9.25 in cash. Deductions: fed tax 310.00, FICA 152.03, s
         "straightTime": 1910.00,
         "overtime": 134.00,
         "grossThisProject": 2044.00,
-        "deductions": { "federalTax": 310.00, "fica": 152.03, "stateTax": 74.00, "total": 536.03 },
-        "net": 1507.97
+        "deductions": { "federalTax": 310.00, "fica": 156.37, "stateTax": 74.00, "total": 540.37 },
+        "net": 1503.63
       },
       "compliance": { "required": 47.75, "paid": 47.75, "meetsDetermination": true }
     }
@@ -85,7 +85,7 @@ paid 38.50 base, fringe 9.25 in cash. Deductions: fed tax 310.00, FICA 152.03, s
 }
 ```
 
-*Normalisation notes:* straight time = 40 × (38.50 + 9.25) = **1,910.00**; overtime = 2 × (1.5 × 38.50 + 9.25) = 2 × 67.00 = **134.00** — the 1.5 multiplier applies to the **base** rate only, cash fringe continues at 9.25 for OT hours; gross = 1,910.00 + 134.00 = **2,044.00**; net = 2,044.00 − 536.03 = **1,507.97**; compliance: paid 38.50 + 9.25 = 47.75 ≥ required 47.75 ✓.
+*Normalisation notes:* straight time = 40 × (38.50 + 9.25) = **1,910.00**; overtime = 2 × (1.5 × 38.50 + 9.25) = 2 × 67.00 = **134.00** — the 1.5 multiplier applies to the **base** rate only, cash fringe continues at 9.25 for OT hours; gross = 1,910.00 + 134.00 = **2,044.00**; FICA = 6.2% + 1.45% of 2,044.00 = 126.73 + 29.64 = **156.37** (cash fringe is taxable wages); net = 2,044.00 − 540.37 = **1,503.63**; compliance: paid 38.50 + 9.25 = 47.75 ≥ required 47.75 ✓.
 
 ---
 
@@ -139,4 +139,4 @@ WH-347 weekly report
 - [ ] Statement of Compliance election (4a/4b) matches how fringe was actually paid; exceptions listed
 - [ ] Submitted within 7 days of the pay date, week number consecutive
 
-*Last updated: 2026-07-04 — verify the current WH-347 form/instructions, the contract's wage determination (sam.gov) and the agency's e-submission channel before certifying.*
+*Last updated: 2026-09-27 — verify the current WH-347 form/instructions, the contract's wage determination (sam.gov) and the agency's e-submission channel before certifying.*

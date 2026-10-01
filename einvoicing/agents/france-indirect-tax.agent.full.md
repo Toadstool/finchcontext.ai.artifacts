@@ -74,8 +74,8 @@ Invoice (UBL 2.1) / CrossIndustryInvoice (CII)
 ```
 Invoice (UBL 2.1) CustomizationID = EN16931 + extension FR
 ID FAC-2026-0042, IssueDate 2026-10-03, currency EUR
-Supplier SIRET 12345678900012, TVA FR40123456789
-Customer SIRET 98765432100021 (routage annuaire), TVA FR55987654321
+Supplier SIRET 12345678900012, TVA FR32123456789
+Customer SIRET 98765432100021 (routage annuaire), TVA FR05987654321
 Line 1: prestation, qté 1, prix HT 1,000.00, TVA 20%
 TaxSubtotal 20%: base 1,000.00, TVA 200.00
 LegalMonetaryTotal: HT 1,000.00, TVA 200.00, TTC 1,200.00
@@ -91,7 +91,7 @@ Validated against EN 16931 + French CTC rules and transmitted to the buyer throu
 - [ ] Required lifecycle statuses supported and reported via the PDP
 - [ ] Routed through a certified PDP per the reform calendar (2026–2027)
 ---
-*Last updated: 2026-06-04 — confirm the current socle formats, EN 16931 + French CTC external specifications, annuaire/routage rules, lifecycle statuses, and the reform deployment calendar against current DGFiP (impots.gouv.fr) and PDP guidance before use.*
+*Last updated: 2026-09-27 — confirm the current socle formats, EN 16931 + French CTC external specifications, annuaire/routage rules, lifecycle statuses, and the reform deployment calendar against current DGFiP (impots.gouv.fr) and PDP guidance before use.*
 
 > **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
 
@@ -148,7 +148,7 @@ Récapitulatif: totaux par taux, par type de flux
 ---
 ## Worked example (outline)
 ```
-En-tête: SIREN 123456789, TVA FR40123456789, période 2026-09, flux e-reporting
+En-tête: SIREN 123456789, TVA FR32123456789, période 2026-09, flux e-reporting
 B2C agrégé: base 20% = 50,000 ; TVA = 10,000 ; nb transactions = 1,240
 Intra-UE B2B (exporté/exonéré): base = 30,000 ; motif exonération intra-UE
 Encaissements (services): opération SVC-77, encaissé 2026-09-15, 1,200 TTC, exigibilité TVA
@@ -165,7 +165,7 @@ Transmitted to the DGFiP through the certified PDP; totals reconcile with the CA
 - [ ] E-reporting reconciles with the CA3 / VAT pre-fill
 - [ ] Transmitted via a certified PDP per the reform schedule (2026–2027)
 ---
-*Last updated: 2026-06-04 — confirm the current e-reporting data specifications, flux types, payment-data rules, rounding, and the reform deployment calendar against current DGFiP (impots.gouv.fr) and PDP guidance before use.*
+*Last updated: 2026-09-27 — confirm the current e-reporting data specifications, flux types, payment-data rules, rounding, and the reform deployment calendar against current DGFiP (impots.gouv.fr) and PDP guidance before use.*
 
 > **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
 
@@ -287,7 +287,7 @@ Namespaces: `rsm`, `ram`, `udt` as for CII (see the XRechnung skill). Dates use 
         <ram:Name>Acme SARL</ram:Name>
         <ram:SpecifiedLegalOrganization><ram:ID schemeID="0002">552081317</ram:ID></ram:SpecifiedLegalOrganization>
         <ram:PostalTradeAddress><ram:PostcodeCode>75001</ram:PostcodeCode><ram:LineOne>1 rue de Rivoli</ram:LineOne><ram:CityName>Paris</ram:CityName><ram:CountryID>FR</ram:CountryID></ram:PostalTradeAddress>
-        <ram:SpecifiedTaxRegistration><ram:ID schemeID="VA">FR12552081317</ram:ID></ram:SpecifiedTaxRegistration>
+        <ram:SpecifiedTaxRegistration><ram:ID schemeID="VA">FR03552081317</ram:ID></ram:SpecifiedTaxRegistration>
       </ram:SellerTradeParty>
       <ram:BuyerTradeParty>
         <ram:Name>Client SA</ram:Name>
@@ -330,7 +330,7 @@ When building the full Factur-X file, embed this XML as `factur-x.xml` in a PDF/
 
 ---
 
-*Last updated: 2026-05-26 — confirm the active Factur-X version, profile identifiers, and the PDP routing/e-reporting requirements against the current DGFiP / FNFE-MPE specifications before use.*
+*Last updated: 2026-09-27 — confirm the active Factur-X version, profile identifiers, and the PDP routing/e-reporting requirements against the current DGFiP / FNFE-MPE specifications before use.*
 
 > **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
 

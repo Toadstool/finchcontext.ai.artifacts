@@ -24,8 +24,8 @@
 
 1. **Read the source.** Accept a CSV/JSON/spreadsheet payment register, or pasted key-value text. Each row is one payment: payee name, institution number, transit (branch) number, account number, amount, due/payment date, and credit-vs-debit direction. Header-level inputs (originator number, originator short name, file creation number, return institution/transit/account, currency) are supplied once.
 2. **Extract fields.** Pull every value in the field map below. If the originator number, an institution/transit/account, an amount, or the due date is missing or ambiguous, **stop and ask** — never invent a transit or account number.
-3. **Normalize identifiers.** Strip hyphens/spaces from institution, transit, and account numbers. Institution number = 3 digits; transit (branch) = 5 digits; together they form the 9-digit routing point. Right-justify the account number and zero-fill to 12 positions. Upper-case and pad/truncate names to their fixed widths.
-4. **Convert amounts to cents.** Amounts are whole cents with **no decimal point**: `$1,234.56` → `0000000123456` (10 digits, zero-filled). Never write a dollar sign, comma, or period.
+3. **Normalize identifiers.** Strip hyphens/spaces from institution, transit, and account numbers. Institution number = 3 digits; transit (branch) = 5 digits; together they form the 9-digit routing point (`0` + institution + transit, e.g. `000112345`). Right-justify the account number and zero-fill to 12 positions. Upper-case and pad/truncate names to their fixed widths.
+4. **Convert amounts to cents.** Amounts are whole cents with **no decimal point**: `$1,234.56` → `0000123456` (10 digits, zero-filled). Never write a dollar sign, comma, or period.
 5. **Encode the due date in Julian.** The due (payment) date is `0YYDDD` — a leading `0`, the last two digits of the year, and the 3-digit day-of-year (001–366). Same format for the file creation date in the header.
 6. **Assemble the records.** One **A** header, then **C**/**D** detail records (each detail record holds up to 6 transaction segments), then one **Z** trailer. Number every logical record sequentially. Reference the document structure and worked example as the template.
 7. **Compute the trailer.** Sum the credit count/value and debit count/value across all detail segments and write them into the Z record. Reference the calculation rules.
@@ -135,7 +135,7 @@ CPA-005 AFT FILE  (each logical record = 1464 characters)
 
 | Component | Width | Notes |
 |---|---|---|
-| Institution number | 3 | e.g. `001` RBC, `002` BMO, `003` Scotiabank, `004` TD, `006` National Bank, `010` CIBC, `016` HSBC, `815` Desjardins |
+| Institution number | 3 | e.g. `001` BMO, `002` Scotiabank, `003` RBC, `004` TD, `006` National Bank, `010` CIBC, `016` HSBC, `815` Desjardins |
 | Transit (branch) number | 5 | the branch's MICR transit |
 | Account number | ≤12 | right-justified, zero-filled to field width |
 
@@ -160,17 +160,17 @@ The trailer reports 1 credit transaction totalling 250000 cents, 0 debits.
 
 ```
 A000000001012345678900010260720051000000000000000000000000000000000000000000000000000000000000000000
-C000000002012345678900010002000000250000026075001123450001234567890000ACME PAY       JANE Q SAMPLE                 ACME PAYROLL                  PAYRUN-2026-06          0011234500009998887770000000000000000000000000
-Z000000003012345678900010000000000000000000000000000000025000000000001000000000000000000000000000000
+C000000002012345678900012000000250000026075000112345000123456789ACME PAY       JANE Q SAMPLE                 ACME PAYROLL                  PAYRUN-2026-06          0001123450009998887770000000000000000000000000
+Z000000003012345678900010000000000000000000000000000002500000000000100000000000000000000000000000000
 ```
 
 Field walk-through (key positions):
 
 - **A record** — `A` · seq `000000001` · originator `0123456789` · file creation `0001` · creation date `026072` · destination DC `00510` · rest space/zero-filled to 1464.
-- **C record** — `C` · seq `000000002` · originator `0123456789` · file creation `0001` · then segment 1: txn code `200` · amount `0000250000` (= 250000 cents = $2,500.00) · due date `026075` · institution `001` · transit `12345` · account `000123456789` · short name `ACME PAY` · payee `JANE Q SAMPLE` · long name `ACME PAYROLL` · reference `PAYRUN-2026-06` · return institution `001` / transit `12345` / account `000999888777` · remaining 5 segments and tail zero/space-filled.
+- **C record** — `C` · seq `000000002` · originator `0123456789` · file creation `0001` · then segment 1: txn code `200` · amount `0000250000` (= 250000 cents = $2,500.00) · due date `026075` · institution ID `000112345` (`0` + institution `001` + transit `12345`) · account `000123456789` · short name `ACME PAY` · payee `JANE Q SAMPLE` · long name `ACME PAYROLL` · reference `PAYRUN-2026-06` · return institution ID `000112345` / account `000999888777` · remaining 5 segments and tail zero/space-filled.
 - **Z record** — `Z` · seq `000000003` · originator `0123456789` · file creation `0001` · total debit value `00000000000000` · total debit count `00000000` · total credit value `00000000250000` (= $2,500.00) · total credit count `00000001`.
 
-Normalisations shown: `$2,500.00` → `0000250000` (cents, no separators); `2026-03-16` → Julian `026075`; account `123456789` → `000123456789` (right-justified, 12); names upper-cased and space-padded; institution/transit zero-padded to `001`/`12345`. (The blocks above are illustrative widths; the real record is exactly 1464 characters — pad each field to its FI-specified column before upload.)
+Normalisations shown: `$2,500.00` → `0000250000` (cents, no separators); `2026-03-16` → Julian `026075`; account `123456789` → `000123456789` (right-justified, 12); names upper-cased and space-padded; institution/transit zero-padded to `001`/`12345` and written as the 9-digit institution ID `000112345`. (The blocks above are illustrative widths; the real record is exactly 1464 characters — pad each field to its FI-specified column before upload.)
 
 ---
 
@@ -189,4 +189,4 @@ Normalisations shown: `$2,500.00` → `0000250000` (cents, no separators); `2026
 
 ---
 
-*Last updated: 2026-06-13 — verify the CPA Standard 005 record layout, transaction-code list, and your financial institution's AFT/EFT file specification (record length, field positions, originator/data-centre numbers, cut-off times) before use.*
+*Last updated: 2026-09-27 — verify the CPA Standard 005 record layout, transaction-code list, and your financial institution's AFT/EFT file specification (record length, field positions, originator/data-centre numbers, cut-off times) before use.*

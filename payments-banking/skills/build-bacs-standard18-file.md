@@ -15,7 +15,7 @@
 
 - An organisation pays salaries/suppliers (credits) or collects Direct Debits (debits) in bulk through Bacs.
 - Use Standard 18 when your software emits the classic fixed-width format (the alternative is Standard 18 within a Bacstel-IP payment instruction wrapper).
-- Not for Faster Payments or CHAPS, and not for the SEPA/ISO 20022 world (see `global/payments/build-iso20022-pain001.md`).
+- Not for Faster Payments or CHAPS, and not for the SEPA/ISO 20022 world (see `payments-banking/skills/build-iso20022-pain001.md`).
 
 ---
 
@@ -125,7 +125,7 @@ UHL1 6168 123456        PAYROLL LTD          MULTI
 UTL1000000000000000003250000000002000000000000000000
 ```
 
-Normalisations shown: amounts to pence (`£1,250.00` → `00000125000`); transaction code `99` for credits; contra record (`Z`) balances the run at `325000`; UTL1 carries credit count `2` and total value `3250000` (pence). (Column positions above are illustrative — align to your Bacs-approved software's exact Standard 18 layout.)
+Normalisations shown: amounts to pence (`£1,250.00` → `00000125000`); transaction code `99` for credits; contra record (`Z`) balances the run at `325000`; UTL1 carries credit count `2` and total value `325000` (pence). (Column positions above are illustrative — align to your Bacs-approved software's exact Standard 18 layout.)
 
 ---
 
@@ -142,4 +142,4 @@ Normalisations shown: amounts to pence (`£1,250.00` → `00000125000`); transac
 
 ---
 
-*Last updated: 2026-06-13 — verify the exact Standard 18 column layout, transaction codes, and Bacstel-IP submission rules against your Bacs-approved software before use.*
+*Last updated: 2026-09-27 — verify the exact Standard 18 column layout, transaction codes, and Bacstel-IP submission rules against your Bacs-approved software before use.*

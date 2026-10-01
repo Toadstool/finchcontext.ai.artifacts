@@ -399,7 +399,7 @@ Convert an authorization request into an X12 278 services review (005010X217) an
 ### Input — auth request (pasted)
 
 ```
-UMO: Acme Health Plan (ID 12345). Requester: Dr. Lisa Wong, NPI 1987654321.
+UMO: Acme Health Plan (ID 12345). Requester: Dr. Lisa Wong, NPI 1987654328.
 Patient = subscriber: DOE, JOHN, member ABC987654321, DOB 1980-05-15.
 Request: outpatient MRI lumbar spine (CPT 72148), 1 unit,
 dx M54.16 (radiculopathy, lumbar), proposed 2026-07-20, imaging center POS 22.
@@ -410,7 +410,7 @@ dx M54.16 (radiculopathy, lumbar), proposed 2026-07-20, imaging center POS 22.
 ```json
 {
   "umo": {"name": "ACME HEALTH PLAN", "id": "12345"},
-  "requester": {"name": "WONG", "first": "LISA", "npi": "1987654321"},
+  "requester": {"name": "WONG", "first": "LISA", "npi": "1987654328"},
   "subscriber": {"last": "DOE", "first": "JOHN", "memberId": "ABC987654321", "dob": "19800515"},
   "event": {"category": "HS", "certType": "I", "serviceType": "62",
             "pos": "22", "diagnoses": ["M5416"], "date": "20260720"},
@@ -428,7 +428,7 @@ BHT*0007*13*AUTH20260704A*20260704*1130~
 HL*1**20*1~
 NM1*X3*2*ACME HEALTH PLAN*****PI*12345~
 HL*2*1*21*1~
-NM1*1P*1*WONG*LISA****XX*1987654321~
+NM1*1P*1*WONG*LISA****XX*1987654328~
 HL*3*2*22*1~
 NM1*IL*1*DOE*JOHN****MI*ABC987654321~
 DMG*D8*19800515~
@@ -517,7 +517,7 @@ ISA/GS (GS01 HI)
 
 ---
 
-*Last updated: 2026-07-04 — verify service-type/cert-type code lists and attachment rules against the current 005010X217 TR3 and the UMO's companion guide.*
+*Last updated: 2026-09-27 — verify service-type/cert-type code lists and attachment rules against the current 005010X217 TR3 and the UMO's companion guide.*
 
 > **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
 
@@ -1685,10 +1685,10 @@ PLB  Provider-Level Adjustments (after all claims — e.g. withholding, interest
 BPR*I*100.00*C*ACH*CCP*...*20250531~      Total EFT $100.00 via ACH
 TRN*1*1234567890*1999999999~              Trace number for reassociation
 CLP*PATCTL001*1*125*100*25*12*PAYERCTL55*11~   Charge 125, paid 100, patient resp 25, status 1 (processed as primary)
-CAS*PR*1*25~                              $25 → patient responsibility (deductible, CARC 1)
 SVC*HC:99213*125*100**1~                  CPT 99213: charge 125, paid 100
+CAS*PR*1*25~                              $25 → patient responsibility (deductible, CARC 1)
 CAS*CO*45*0~                              (contractual; example shows allowed = charge)
-AMT*B6*100~                               Allowed amount 100
+AMT*B6*125~                               Allowed amount 125 (= charge; no fee-schedule reduction)
 ```
 
 Parsed result → **post $100 payment** to claim PATCTL001, **bill patient $25** (PR-1 deductible), payer claim control `PAYERCTL55`; reassociate via trace `1234567890` against the $100 ACH deposit.
@@ -1708,7 +1708,7 @@ Parsed result → **post $100 payment** to claim PATCTL001, **bill patient $25**
 
 ---
 
-*Last updated: 2026-05-31 — verify segment usage against the current ASC X12 005010X221A1 (835) TR3, and resolve all adjustments against the current CARC/RARC code lists, before posting.*
+*Last updated: 2026-09-27 — verify segment usage against the current ASC X12 005010X221A1 (835) TR3, and resolve all adjustments against the current CARC/RARC code lists, before posting.*
 
 > **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
 

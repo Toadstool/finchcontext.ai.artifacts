@@ -27,7 +27,7 @@
 | Tax year | Return year |
 | Employee name, address, SIN | Slip identification |
 | Employment income | T4 Box 14 |
-| CPP/QPP contributions | T4 Box 16 / 16A (QPP) |
+| CPP/QPP contributions | T4 Box 16 / 16A (CPP / CPP2); Box 17 / 17A (QPP / QPP2) |
 | EI premiums | T4 Box 18 |
 | Income tax deducted | T4 Box 22 |
 | Pensionable / insurable earnings | T4 Box 26 / Box 24 |
@@ -45,10 +45,10 @@ Submission
     │   ├── T4Slip ...            (one per employee)
     │   │   ├── EMPE_NM           (employee name)
     │   │   ├── sin               (social insurance number)
-    │   │   ├── EMPT_INCO_AMT     (Box 14 employment income)
-    │   │   ├── CPP_CNTRB_AMT     (Box 16 CPP)
-    │   │   ├── EI_PREM_AMT       (Box 18 EI)
-    │   │   ├── ITX_DEDN_AMT      (Box 22 income tax)
+    │   │   ├── T4_AMT/empt_inco_amt  (Box 14 employment income)
+    │   │   ├── T4_AMT/cpp_cntrb_amt  (Box 16 CPP)
+    │   │   ├── T4_AMT/empe_eip_amt   (Box 18 EI)
+    │   │   ├── T4_AMT/itx_ddct_amt   (Box 22 income tax)
     │   │   └── OTH_INFO          (Other Information code/amount pairs)
     │   └── T4Summary             (totals of all slips + RP account)
     └── T4A
@@ -129,4 +129,4 @@ One T4 slip and its place in the return for tax year 2025:
 
 ---
 
-*Last updated: 2026-06-04 — confirm the active schema version, field codes, and CRA portal requirements against the current Canada Revenue Agency specifications before use.*
+*Last updated: 2026-09-27 — confirm the active schema version, field codes, and CRA portal requirements against the current Canada Revenue Agency specifications before use.*

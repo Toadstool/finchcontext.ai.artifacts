@@ -111,23 +111,23 @@ Layout note: decimals use comma `,`; rates (alíquotas) and bases follow the fie
 |0000|019|0|01052026|31052026|COMERCIO EXEMPLO LTDA|12345678000195|SP|3550308||1||0|
 |0001|0|
 |0110|1|1|1||
-|0150|F001|FORNECEDOR EXEMPLO LTDA|1058|22333444000155|SP|||||
-|0990|4|
+|0150|F001|FORNECEDOR EXEMPLO LTDA|1058|22333444000181|SP|||||
+|0990|5|
 |C001|0|
-|C100|0|0|F001|55|00|1|123|35250612345678000195550010000001231000001236|04052026||2000,00|...|
+|C100|1|0|F001|55|00|1|123|35260512345678000195550010000001231000001237|04052026||2000,00|...|
 |C170|1|SKU-001|...|2000,00|...|01|2000,00|1,65|33,00|01|2000,00|7,60|152,00|...|
-|C990|3|
+|C990|4|
 |M001|0|
 |M200|33,00|0,00|0,00|0,00|33,00|0,00|0,00|0,00|33,00|
 |M600|152,00|0,00|0,00|0,00|152,00|0,00|0,00|0,00|152,00|
-|M990|3|
+|M990|4|
 |9001|0|
 |9900|0000|1|
 |9900|M200|1|
 |9900|M600|1|
 |9900|9999|1|
 |9990|...|
-|9999|18|
+|9999|20|
 ```
 
 The completed file is loaded into the PVA EFD-Contribuições, validated, signed (ICP-Brasil) and transmitted via ReceitaNet.
@@ -146,7 +146,7 @@ The completed file is loaded into the PVA EFD-Contribuições, validated, signed
 
 ---
 
-*Last updated: 2026-06-04 — confirm the active layout version, field codes, and SEFAZ/Receita Federal requirements against the current specifications before use.*
+*Last updated: 2026-09-27 — confirm the active layout version, field codes, and SEFAZ/Receita Federal requirements against the current specifications before use.*
 
 > **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
 
@@ -240,15 +240,15 @@ Layout note: numeric fields use comma `,` as decimal separator; dates are `ddmma
 ```
 |0000|019|0|01052026|31052026|COMERCIO EXEMPLO LTDA|12345678000195|SP|111111111111|3550308|||A|1|
 |0001|0|
-|0150|F001|FORNECEDOR EXEMPLO LTDA|1058|22333444000155||SP|352440|RUA A|100||CENTRO|
+|0150|F001|FORNECEDOR EXEMPLO LTDA|1058|22333444000181||SP|352440|RUA A|100||CENTRO|
 |0190|UN|UNIDADE|
 |0200|SKU-001|CADEIRA DE ESCRITORIO|||UN|00|94013000||0|18,00|||
-|0990|5|
+|0990|6|
 |C001|0|
-|C100|1|0|F001|55|00|1|000000123|35250612345678000195550010000001231000001236|04052026|04052026|2000,00|0|||2000,00|9|0,00|2000,00|360,00|0,00|0,00|0,00|0,00|0,00|0,00|0,00|0,00|
+|C100|1|0|F001|55|00|1|000000123|35260512345678000195550010000001231000001237|04052026|04052026|2000,00|0|||2000,00|9|0,00|2000,00|360,00|0,00|0,00|0,00|0,00|0,00|0,00|0,00|0,00|
 |C170|1|SKU-001|CADEIRA DE ESCRITORIO|10,0000|UN|2000,00|0,00|0|000|5102|||2000,00|18,00|360,00|...|
 |C190|000|5102|18,00|2000,00|2000,00|360,00|0,00|0,00|0,00|0,00|
-|C990|4|
+|C990|5|
 |E001|0|
 |E100|01052026|31052026|
 |E110|360,00|0,00|0,00|150,00|0,00|0,00|0,00|0,00|210,00|0,00|0,00|0,00|
@@ -258,7 +258,7 @@ Layout note: numeric fields use comma `,` as decimal separator; dates are `ddmma
 |9900|C190|1|
 |9900|9999|1|
 |9990|...|
-|9999|23|
+|9999|21|
 ```
 
 The completed file is loaded into the PVA EFD ICMS/IPI, validated, signed (ICP-Brasil) and transmitted via ReceitaNet.
@@ -277,7 +277,7 @@ The completed file is loaded into the PVA EFD ICMS/IPI, validated, signed (ICP-B
 
 ---
 
-*Last updated: 2026-06-04 — confirm the active layout version, field codes, and SEFAZ/Receita Federal requirements against the current specifications before use.*
+*Last updated: 2026-09-27 — confirm the active layout version, field codes, and SEFAZ/Receita Federal requirements against the current specifications before use.*
 
 > **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
 
@@ -379,13 +379,13 @@ Authorization response wraps it as `nfeProc` = `NFe` + `protNFe`.
 <?xml version="1.0" encoding="UTF-8"?>
 <nfeProc xmlns="http://www.portalfiscal.inf.br/nfe" versao="4.00">
   <NFe>
-    <infNFe Id="NFe35250612345678000195550010000001231000001236" versao="4.00">
+    <infNFe Id="NFe35260612345678000195550010000001231000001230" versao="4.00">
       <ide>
         <cUF>35</cUF><cNF>00000123</cNF><natOp>Venda de mercadoria</natOp>
         <mod>55</mod><serie>1</serie><nNF>123</nNF>
         <dhEmi>2026-06-04T10:15:00-03:00</dhEmi><tpNF>1</tpNF><idDest>1</idDest>
         <cMunFG>3550308</cMunFG><tpImp>1</tpImp><tpEmis>1</tpEmis>
-        <cDV>6</cDV><tpAmb>1</tpAmb><finNFe>1</finNFe><indFinal>0</indFinal><indPres>0</indPres>
+        <cDV>0</cDV><tpAmb>1</tpAmb><finNFe>1</finNFe><indFinal>0</indFinal><indPres>0</indPres>
       </ide>
       <emit>
         <CNPJ>12345678000195</CNPJ><xNome>Comercio Exemplo LTDA</xNome>
@@ -393,7 +393,7 @@ Authorization response wraps it as `nfeProc` = `NFe` + `protNFe`.
         <IE>111111111111</IE><CRT>3</CRT>
       </emit>
       <dest>
-        <CNPJ>98765432000110</CNPJ><xNome>Cliente Atacado SA</xNome>
+        <CNPJ>98765432000198</CNPJ><xNome>Cliente Atacado SA</xNome>
         <enderDest><xLgr>Rua Comercio</xLgr><nro>50</nro><xMun>Campinas</xMun><UF>SP</UF><CEP>13010000</CEP><cMun>3509502</cMun></enderDest>
         <indIEDest>1</indIEDest><IE>222222222222</IE>
       </dest>
@@ -424,7 +424,7 @@ Authorization response wraps it as `nfeProc` = `NFe` + `protNFe`.
   <protNFe versao="4.00">
     <infProt>
       <tpAmb>1</tpAmb><verAplic>SP_NFE_PL_009</verAplic>
-      <chNFe>35250612345678000195550010000001231000001236</chNFe>
+      <chNFe>35260612345678000195550010000001231000001230</chNFe>
       <dhRecbto>2026-06-04T10:15:07-03:00</dhRecbto>
       <nProt>135260000000123</nProt><digVal>...</digVal>
       <cStat>100</cStat><xMotivo>Autorizado o uso da NF-e</xMotivo>
@@ -447,7 +447,7 @@ Authorization response wraps it as `nfeProc` = `NFe` + `protNFe`.
 
 ---
 
-*Last updated: 2026-06-04 — confirm the active layout version, field codes, and SEFAZ/Receita Federal requirements against the current specifications before use.*
+*Last updated: 2026-09-27 — confirm the active layout version, field codes, and SEFAZ/Receita Federal requirements against the current specifications before use.*
 
 > **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
 
@@ -534,7 +534,7 @@ NFS-e versao="1.00"          ← authorized result from the ADN
 ```xml
 <?xml version="1.0" encoding="UTF-8"?>
 <DPS xmlns="http://www.sped.fazenda.gov.br/nfse" versao="1.00">
-  <infDPS Id="DPS3550308212345678000195000000000000123">
+  <infDPS Id="DPS355030821234567800019500001000000000000123">
     <tpAmb>1</tpAmb>
     <dhEmi>2026-06-04T11:00:00-03:00</dhEmi>
     <verAplic>NFSe-PadraoNacional-1.00</verAplic>
@@ -547,7 +547,7 @@ NFS-e versao="1.00"          ← authorized result from the ADN
       <regTrib><opSimpNac>1</opSimpNac><regEspTrib>0</regEspTrib></regTrib>
     </prest>
     <toma>
-      <CNPJ>98765432000110</CNPJ><xNome>Cliente Servicos SA</xNome>
+      <CNPJ>98765432000198</CNPJ><xNome>Cliente Servicos SA</xNome>
       <end><endNac><cMun>3509502</cMun><CEP>13010000</CEP></endNac><xLgr>Rua Comercio</xLgr><nro>50</nro></end>
     </toma>
     <serv>
@@ -589,7 +589,7 @@ The ADN returns an authorized `NFSe` with `infNFSe Id="NFS<50 digits>"`, the com
 
 ---
 
-*Last updated: 2026-06-04 — confirm the active layout version, field codes, and SEFAZ/Receita Federal requirements against the current specifications before use.*
+*Last updated: 2026-09-27 — confirm the active layout version, field codes, and SEFAZ/Receita Federal requirements against the current specifications before use.*
 
 > **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
 

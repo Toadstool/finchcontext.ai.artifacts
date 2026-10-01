@@ -69,13 +69,13 @@ e-fapiao (全电发票)
 
 ```
 发票种类: 增值税专用发票 (special VAT e-fapiao)
-发票号码: 24312000000012345678        ← 20-digit, platform-assigned
+发票号码: 26312000000012345678        ← 20-digit, platform-assigned
 开票日期: 2026-05-18
 
 销售方  名称: 上海示例科技有限公司
-        纳税人识别号(统一社会信用代码): 91310115MA1K3XYZ7A
+        纳税人识别号(统一社会信用代码): 91310115MA1K3XYT7N
 购买方  名称: 北京采购贸易有限公司
-        纳税人识别号(统一社会信用代码): 91110108MA00ABCD1B
+        纳税人识别号(统一社会信用代码): 91110108MA00ABCD1U
 
 明细:
   项目名称            税收分类编码        数量    单价        金额        税率   税额
@@ -106,4 +106,4 @@ The seller submits these data through the 电子发票服务平台; the platform
 
 ---
 
-*Last updated: 2026-06-04 — confirm the active schema version, field codes, and portal/API requirements against the current State Taxation Administration (STA) specifications before use.*
+*Last updated: 2026-09-27 — confirm the active schema version, field codes, and portal/API requirements against the current State Taxation Administration (STA) specifications before use.*

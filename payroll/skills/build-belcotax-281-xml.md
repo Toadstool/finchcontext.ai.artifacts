@@ -54,10 +54,10 @@ Zone numbers are year-versioned — pin them to the current BOW documentation.
 ### Input — year-end extracts (income year 2025)
 
 ```
-Declarer: Voorbeeld BV, KBO 0412.345.678, Brussel
+Declarer: Voorbeeld BV, KBO 0412.345.614, Brussel
 281.10 — DE SMET ANNA, NISS 85051512345, Gentsesteenweg 12, 1080 Brussel
   Taxable salary 40,800.00 · précompte 12,240.00 · company car BIK 2,400.00
-281.50 — CONSULT & PARTNERS BV, KBO 0498.765.432, Leuven
+281.50 — CONSULT & PARTNERS BV, KBO 0498.765.486, Leuven
   Fees (honoraires) paid 2025: 15,000.00 · costs reimbursed: 500.00
 ```
 
@@ -65,7 +65,7 @@ Declarer: Voorbeeld BV, KBO 0412.345.678, Brussel
 
 ```json
 {
-  "declarer": {"kbo": "0412345678", "name": "VOORBEELD BV", "incomeYear": 2025},
+  "declarer": {"kbo": "0412345614", "name": "VOORBEELD BV", "incomeYear": 2025},
   "fiches28110": [{
     "niss": "85051512345", "name": "DE SMET ANNA",
     "address": "GENTSESTEENWEG 12, 1080 BRUSSEL", "country": "BE",
@@ -73,7 +73,7 @@ Declarer: Voorbeeld BV, KBO 0412.345.678, Brussel
     "precompteCents": 1224000
   }],
   "fiches28150": [{
-    "kbo": "0498765432", "name": "CONSULT & PARTNERS BV",
+    "kbo": "0498765486", "name": "CONSULT & PARTNERS BV",
     "commissionsCents": 0, "feesCents": 1500000,
     "benefitsCents": 0, "costsCents": 50000, "totalCents": 1550000
   }],
@@ -91,9 +91,9 @@ Declarer: Voorbeeld BV, KBO 0412.345.678, Brussel
 <Verzendingen xmlns="http://www.belcotaxonweb.be/schema">
   <Verzending>
     <Inkomstenjaar>2025</Inkomstenjaar>
-    <Afzender><KboNr>0412345678</KboNr><Naam>VOORBEELD BV</Naam></Afzender>
+    <Afzender><KboNr>0412345614</KboNr><Naam>VOORBEELD BV</Naam></Afzender>
     <Aangifte>
-      <Aangever><KboNr>0412345678</KboNr><Naam>VOORBEELD BV</Naam></Aangever>
+      <Aangever><KboNr>0412345614</KboNr><Naam>VOORBEELD BV</Naam></Aangever>
       <Fiche28110>
         <VolgNr>1</VolgNr>
         <NISS>85051512345</NISS>
@@ -105,7 +105,7 @@ Declarer: Voorbeeld BV, KBO 0412.345.678, Brussel
       </Fiche28110>
       <Fiche28150>
         <VolgNr>2</VolgNr>
-        <KboNr>0498765432</KboNr>
+        <KboNr>0498765486</KboNr>
         <Naam>CONSULT AND PARTNERS BV</Naam>
         <ErelonenCent>1500000</ErelonenCent>
         <KostenCent>50000</KostenCent>
@@ -165,4 +165,4 @@ Verzendingen (shipment)
 
 ---
 
-*Last updated: 2026-07-04 — verify the BOW schema, zone numbering, thresholds, and deadlines against the current FPS Finance Belcotax documentation.*
+*Last updated: 2026-09-27 — verify the BOW schema, zone numbering, thresholds, and deadlines against the current FPS Finance Belcotax documentation.*
