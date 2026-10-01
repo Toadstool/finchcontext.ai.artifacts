@@ -29,7 +29,7 @@ Collect the source data for the Poland Payroll & Workforce Compliance cycle (PDF
 **Region:** poland  
 **Skill ID:** `c4feaa3c-a920-45b3-9d0e-e5dd930e3d8d`
 
-Przekształć miesięczne dane płacowe w deklarację rozliczeniową ZUS DRA oraz imienne raporty ZUS RCA w dokumencie XML KEDU — identyfikacja płatnika, kod tytułu ubezpieczenia, podstawy i składki na ubezpieczenia społeczne (emerytalne, rentowe, chorobowe, wypadkowe) oraz zdrowotne, podział na finansowane przez ubezpieczonego i płatnika, uzgodnienie sum DRA z raportami RCA i przykład gotowy do wysyłki przez Płatnik/ePłatnik do ZUS
+Przekształć miesięczne dane płacowe w deklarację rozliczeniową ZUS DRA oraz imienne raporty ZUS RCA w dokumencie XML KEDU — identyfikacja płatnika, kod tytułu ubezpieczenia, podstawy i składki na ubezpieczenia społeczne (emerytalne, rentowe, chorobowe, wypadkowe) oraz zdrowotne, podział na finansowane przez ubezpieczonego i płatnika, uzgodnienie sum DRA z raportami RCA i zarys przykładu (jeden ubezpieczony) do wysyłki przez Płatnik/ePłatnik do ZUS
 
 **Full skill instructions — Budowa pliku XML ZUS DRA/RCA (rozliczenie składek):**
 
@@ -48,7 +48,7 @@ Przekształć miesięczne dane płacowe w deklarację rozliczeniową ZUS DRA ora
 
 ## When this applies
 
-- Every employer registered as a **płatnik składek** files a monthly DRA + RCA set. The standard deadline is the **20th of the following month** (some entities/JDG: 15th; budget units differ) — confirm the payer category.
+- Every employer registered as a **płatnik składek** files a monthly DRA + RCA set. The standard deadline is the **15th of the following month** (sole traders paying only their own contributions: 20th; budget units differ) — confirm the payer category.
 - DRA may be a standalone settlement; RCA is filed per insured person and **rolls up** into the DRA totals.
 
 ---
@@ -121,7 +121,7 @@ The DRA + RCA are emitted within a KEDU XML and submitted via Płatnik/ePłatnik
 - [ ] **Financed-by-insured vs payer** split correct per fund
 - [ ] **DRA totals reconcile** to the sum of the RCA reports per fund
 - [ ] Health contribution computed on its own base and kept separate from social insurance
-- [ ] Deadline for the payer category met (e.g. 20th of the following month)
+- [ ] Deadline for the payer category met (e.g. 15th of the following month for employers)
 
 ---
 
@@ -178,7 +178,7 @@ KEDU
 ---
 
 ## Data rules
-- **Single payer per KEDU** — every nested document repeats the same NIP/REGON/payer ID; mismatches are rejected by Płatlik validation.
+- **Single payer per KEDU** — every nested document repeats the same NIP/REGON/payer ID; mismatches are rejected by Płatnik validation.
 - **Document ordering & numbering** — each document carries a sequential identifier within the file; the **DRA references the RCA/RSA set** for the same period.
 - **Reconciliation** — DRA totals must equal the sum of the RCA contributions (per fund), and RSA break days must match the reduced bases on the RCA (see the linked skills).
 - **Template versioning** — DRA/RCA/RSA/ZUA/ZWUA/ZZA each follow their **current ZUS template** (revised May 2025); the KEDU header declares the producing program and version, which Płatnik enforces.
@@ -221,7 +221,7 @@ Emitted as one KEDU XML and submitted via Płatnik/ePłatnik (PUE/eZUS) to ZUS; 
 **Region:** poland  
 **Skill ID:** `79e56eb2-ffcf-44b8-be78-ce171fc577b6`
 
-Przekształć zdarzenia kadrowe i dane o przerwach w opłacaniu składek w dokumenty ZUS ZUA (zgłoszenie do ubezpieczeń), ZWUA (wyrejestrowanie) i RSA (imienny raport o wypłaconych świadczeniach i przerwach) w pliku KEDU XML — identyfikacja ubezpieczonego (PESEL), kod tytułu ubezpieczenia, kody przyczyn wyrejestrowania, kody świadczeń/przerw, uzgodnienie z raportem RCA i przykład gotowy do wysyłki przez Płatnik/ePłatnik (PUE/eZUS)
+Przekształć zdarzenia kadrowe i dane o przerwach w opłacaniu składek w dokumenty ZUS ZUA (zgłoszenie do ubezpieczeń), ZWUA (wyrejestrowanie) i RSA (imienny raport o wypłaconych świadczeniach i przerwach) w pliku KEDU XML — identyfikacja ubezpieczonego (PESEL), kod tytułu ubezpieczenia, kody przyczyn wyrejestrowania, kody świadczeń/przerw, uzgodnienie z raportem RCA i zarys przykładu do wysyłki przez Płatnik/ePłatnik (PUE/eZUS)
 
 **Full skill instructions — Budowa raportów ZUS ZUA/ZWUA i RSA (zgłoszenia i przerwy) w pliku KEDU XML:**
 

@@ -29,7 +29,7 @@ Collect the source data for the Japan Corporate Tax & Statutory Reporting cycle 
 **Region:** japan  
 **Skill ID:** `85f06599-b26f-4b77-a660-2109b6789249`
 
-法人または給与の数値を地方税の申告データに変換します — 法人住民税、法人事業税、および個人住民税の特別徴収 — eLTAX のデータ形式で、PCdesk を通じて地方公共団体へ提出します。事業所・税目・課税標準・税率・税額の対応付け、均等割と法人税割、納期、合計の整合、および実例を含みます
+法人または給与の数値を地方税の申告データに変換します — 法人住民税、法人事業税、および個人住民税の特別徴収 — eLTAX のデータ形式で、PCdesk を通じて地方公共団体へ提出します。事業所・税目・課税標準・税率・税額の対応付け、均等割と法人税割、納期、合計の整合、および計算例の概要を含みます
 
 **Full skill instructions — 地方税申告データを作成（eLTAX）:**
 
@@ -117,7 +117,7 @@ Submitted via eLTAX/PCdesk to the relevant local governments.
 **Region:** japan  
 **Skill ID:** `4a569b66-c141-4665-b9c2-60a1adaca414`
 
-会社の財務数値と税務調整を法人税の確定申告（国税庁の e-Tax XML 形式）に対応付けます — 別表（各種付表）と本表、所得金額の計算、税率と税額、地方法人税、欠損金の繰越、納付税額、合計の整合、および電子申告に対応した実例を含みます
+会社の財務数値と税務調整を法人税の確定申告（国税庁の e-Tax XML 形式）に対応付けます — 別表（各種付表）と本表、所得金額の計算、税率と税額、欠損金の繰越、合計の整合、および電子申告向けの計算例の概要を含みます
 
 **Full skill instructions — 法人税確定申告XMLを作成（e-Tax）:**
 
@@ -130,7 +130,7 @@ Submitted via eLTAX/PCdesk to the relevant local governments.
 **Does:** Takes a company's financials and tax adjustments and maps them onto the **corporation-tax return (法人税の確定申告)** in the NTA **e-Tax** XML format — the 別表 (supporting schedules) and main return — for electronic filing.
 **System:** NTA e-Tax (国税) — corporation-tax return (e-Tax schema)
 
-> The Japanese corporation-tax return centres on **別表 (bessjō / appended tables)** — most importantly **別表四 (income adjustment: book profit → taxable income)** and **別表一 (tax computation)** — plus 別表五 (retained earnings / tax on capital) and others. National corporation tax is filed via **e-Tax**; **local** corporate taxes (法人住民税・事業税) go via **eLTAX** separately. Large corporations must e-file. Filed within **2 months** of fiscal year-end (extension possible). Table references below follow the 別表 structure.
+> The Japanese corporation-tax return centres on **別表 (beppyō / appended tables)** — most importantly **別表四 (income adjustment: book profit → taxable income)** and **別表一 (tax computation)** — plus 別表五 (retained earnings and capital / tax payments and provisions) and others. National corporation tax is filed via **e-Tax**; **local** corporate taxes (法人住民税・事業税) go via **eLTAX** separately. Large corporations must e-file. Filed within **2 months** of fiscal year-end (extension possible). Table references below follow the 別表 structure.
 
 ---
 
@@ -162,7 +162,7 @@ Financial statements: 決算書 (B/S, P/L) attached
 - **Taxable income (別表四) = book profit ± tax adjustments**: add back non-deductible items (excess entertainment, excess depreciation, certain taxes/penalties), deduct items not taxable; carried-forward losses (繰越欠損金, 別表七) reduce income subject to the deduction limit.
 - **Corporation tax (別表一) = taxable income × the rate** (a **reduced rate** applies to the income band up to ¥8m for SMEs, the standard rate above — verify current rates), minus tax credits (e.g. R&D 試験研究費).
 - **別表五(一)** tracks tax-basis retained earnings; **別表五(二)** tracks the corporation/local tax and provisions.
-- **Depreciation** is limited to the tax-allowable amount (別表十六); excess over book is adjusted in 別表四.
+- **Depreciation** is limited to the tax-allowable amount (別表十六); any book depreciation above that limit is adjusted in 別表四.
 - Amounts in **JPY** (whole yen); the financial statements (決算書) and 勘定科目内訳明細書 are attached.
 - **Local** corporate taxes are filed separately via **eLTAX** — keep the two channels distinct.
 
@@ -194,7 +194,7 @@ Emitted as the corporation-tax e-Tax XML and filed via e-Tax; local taxes go via
 
 ---
 
-*Last updated: 2026-05-31 — corporation-tax rates, the SME reduced band, loss-carryforward limits, and the 別表/e-Tax schema change; confirm the current rates, adjustment rules, schedules, and the e-Tax schema against current NTA (nta.go.jp) guidance before use.*
+*Last updated: 2026-09-27 — corporation-tax rates, the SME reduced band, loss-carryforward limits, and the 別表/e-Tax schema change; confirm the current rates, adjustment rules, schedules, and the e-Tax schema against current NTA (nta.go.jp) guidance before use.*
 
 > **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
 
@@ -547,7 +547,7 @@ Period FY2025 (corporation). Taxable sales (10%) net 100,000,000
 National output tax: 100,000,000 × 7.8% = 7,800,000
 Input tax credit (qualified invoices): 4,800,000
 National tax due: 7,800,000 − 4,800,000 = 3,000,000
-Local tax: 3,000,000 × 22/78 = 846,153 → 846,100 (rounded)
+Local tax: 3,000,000 × 22/78 = 846,153 → 846,100 (truncated to ¥100)
 Total payable: 3,846,100 (less any interim payments)
 ```
 
@@ -567,7 +567,7 @@ Emitted as the e-Tax consumption-tax XML and filed via e-Tax.
 
 ---
 
-*Last updated: 2026-05-31 — consumption-tax rules (qualified-invoice system, transitional measures) and e-Tax schemas evolve; confirm the current rates, input-credit/簡易課税 rules, transitional measures, and the e-Tax schema against current NTA (nta.go.jp) guidance before use.*
+*Last updated: 2026-09-27 — consumption-tax rules (qualified-invoice system, transitional measures) and e-Tax schemas evolve; confirm the current rates, input-credit/簡易課税 rules, transitional measures, and the e-Tax schema against current NTA (nta.go.jp) guidance before use.*
 
 > **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
 

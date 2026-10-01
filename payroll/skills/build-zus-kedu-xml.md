@@ -35,7 +35,7 @@ KEDU
 ---
 
 ## Data rules
-- **Single payer per KEDU** — every nested document repeats the same NIP/REGON/payer ID; mismatches are rejected by Płatlik validation.
+- **Single payer per KEDU** — every nested document repeats the same NIP/REGON/payer ID; mismatches are rejected by Płatnik validation.
 - **Document ordering & numbering** — each document carries a sequential identifier within the file; the **DRA references the RCA/RSA set** for the same period.
 - **Reconciliation** — DRA totals must equal the sum of the RCA contributions (per fund), and RSA break days must match the reduced bases on the RCA (see the linked skills).
 - **Template versioning** — DRA/RCA/RSA/ZUA/ZWUA/ZZA each follow their **current ZUS template** (revised May 2025); the KEDU header declares the producing program and version, which Płatnik enforces.

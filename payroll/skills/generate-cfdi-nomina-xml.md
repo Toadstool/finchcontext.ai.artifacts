@@ -25,7 +25,7 @@
 |---|---|
 | Employer RFC, name, regime, ZIP, IMSS registro patronal | `Emisor@Rfc/@Nombre/@RegimenFiscal`, `nomina12:Emisor@RegistroPatronal` |
 | Worker RFC, name, CURP, NSS | `Receptor@Rfc/@Nombre`, `nomina12:Receptor@Curp`, `@NumSeguridadSocial` |
-| Employment data | `@FechaInicioRelLaboral`, `@Antiguedad`, `@TipoContrato`, `@TipoRegimen`, `@NumEmpleado`, `@Departamento`, `@Puesto`, `@RiesgoPuesto`, `@PeriodicidadPago`, `@SalarioDiarioIntegrado` |
+| Employment data | `@FechaInicioRelLaboral`, `@Antigüedad`, `@TipoContrato`, `@TipoRegimen`, `@NumEmpleado`, `@Departamento`, `@Puesto`, `@RiesgoPuesto`, `@PeriodicidadPago`, `@SalarioDiarioIntegrado` |
 | Period | `nomina12:Nomina@TipoNomina`, `@FechaPago`, `@FechaInicialPago`, `@FechaFinalPago`, `@NumDiasPagados` |
 | Earnings | `Percepciones/Percepcion` (TipoPercepcion, Clave, Concepto, ImporteGravado, ImporteExento) |
 | Deductions | `Deducciones/Deduccion` (TipoDeduccion, Clave, Concepto, Importe) — ISR (`002`), IMSS (`001`) |
@@ -77,7 +77,7 @@ The PAC then appends `tfd:TimbreFiscalDigital` (UUID).
   SubTotal="10000.00" Descuento="1850.00" Total="8150.00"
   Moneda="MXN" TipoDeComprobante="N" Exportacion="01" LugarExpedicion="64000">
   <cfdi:Emisor Rfc="AAA010101AAA" Nombre="ACME SA DE CV" RegimenFiscal="601"/>
-  <cfdi:Receptor Rfc="MEXJ800101HJ1" Nombre="JUAN PEREZ LOPEZ"
+  <cfdi:Receptor Rfc="PELJ800101HJ2" Nombre="JUAN PEREZ LOPEZ"
     DomicilioFiscalReceptor="64000" RegimenFiscalReceptor="605" UsoCFDI="CN01"/>
   <cfdi:Conceptos>
     <cfdi:Concepto ClaveProdServ="84111505" ClaveUnidad="ACT" Cantidad="1"
@@ -89,8 +89,8 @@ The PAC then appends `tfd:TimbreFiscalDigital` (UUID).
       FechaInicialPago="2026-05-16" FechaFinalPago="2026-05-31" NumDiasPagados="15"
       TotalPercepciones="10000.00" TotalDeducciones="1850.00" TotalOtrosPagos="0.00">
       <nomina12:Emisor RegistroPatronal="B5510768108"/>
-      <nomina12:Receptor Curp="PELJ800101HNLRPN09" NumSeguridadSocial="12345678901"
-        FechaInicioRelLaboral="2020-01-15" Antiguedad="P328W" TipoContrato="01"
+      <nomina12:Receptor Curp="PELJ800101HNLRPN05" NumSeguridadSocial="12345678901"
+        FechaInicioRelLaboral="2020-02-15" Antigüedad="P328W" TipoContrato="01"
         TipoRegimen="02" NumEmpleado="0007" PeriodicidadPago="04"
         SalarioBaseCotApor="640.00" SalarioDiarioIntegrado="666.66"
         ClaveEntFed="NLE" RiesgoPuesto="1"/>
@@ -123,4 +123,4 @@ When subsidio al empleo applies, add `nomina12:OtrosPagos/nomina12:OtroPago Tipo
 
 ---
 
-*Last updated: 2026-06-04 — confirm the active CFDI/SAT schema version, catálogos, and PAC/portal requirements against the current SAT specifications before use.*
+*Last updated: 2026-09-27 — confirm the active CFDI/SAT schema version, catálogos, and PAC/portal requirements against the current SAT specifications before use.*
