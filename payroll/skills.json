@@ -629,12 +629,11 @@
     {
       "uuid": "fe86606f-2aa7-4030-b122-0ca312fa06ac",
       "name": "Build the GOSI contribution & WPS wage file (Mudad)",
-      "description": "Convert monthly payroll into the GOSI contribution figures (employee and employer rates on the contributory wage of basic plus housing within the floor/cap, including SANED unemployment insurance for Saudis and occupational hazards for non-Saudis) and the WPS wage file uploaded via Mudad with per-employee IBAN/bank records and a control total that matches the GOSI-registered wage, with a worked example",
+      "description": "Convert monthly payroll into the GOSI contribution figures (employee and employer rates on the contributory wage of basic plus housing within the floor/cap, including SANED unemployment insurance for Saudis and occupational hazards for non-Saudis) and the WPS wage file uploaded via Mudad with per-employee IBAN/bank records and a control total equal to the sum of the employee records, with the registered wage matching GOSI, and a worked example",
       "tags": [
         "payroll",
         "saudi-arabia",
         "ksa",
-        "zatca",
         "gosi",
         "wps",
         "mudad",
@@ -1464,7 +1463,7 @@
     {
       "uuid": "c4feaa3c-a920-45b3-9d0e-e5dd930e3d8d",
       "name": "Budowa pliku XML ZUS DRA/RCA (rozliczenie składek)",
-      "description": "Przekształć miesięczne dane płacowe w deklarację rozliczeniową ZUS DRA oraz imienne raporty ZUS RCA w dokumencie XML KEDU — identyfikacja płatnika, kod tytułu ubezpieczenia, podstawy i składki na ubezpieczenia społeczne (emerytalne, rentowe, chorobowe, wypadkowe) oraz zdrowotne, podział na finansowane przez ubezpieczonego i płatnika, uzgodnienie sum DRA z raportami RCA i przykład gotowy do wysyłki przez Płatnik/ePłatnik do ZUS",
+      "description": "Przekształć miesięczne dane płacowe w deklarację rozliczeniową ZUS DRA oraz imienne raporty ZUS RCA w dokumencie XML KEDU — identyfikacja płatnika, kod tytułu ubezpieczenia, podstawy i składki na ubezpieczenia społeczne (emerytalne, rentowe, chorobowe, wypadkowe) oraz zdrowotne, podział na finansowane przez ubezpieczonego i płatnika, uzgodnienie sum DRA z raportami RCA i zarys przykładu (jeden ubezpieczony) do wysyłki przez Płatnik/ePłatnik do ZUS",
       "tags": [
         "zus",
         "dra",
@@ -1507,7 +1506,7 @@
     {
       "uuid": "79e56eb2-ffcf-44b8-be78-ce171fc577b6",
       "name": "Budowa raportów ZUS ZUA/ZWUA i RSA (zgłoszenia i przerwy) w pliku KEDU XML",
-      "description": "Przekształć zdarzenia kadrowe i dane o przerwach w opłacaniu składek w dokumenty ZUS ZUA (zgłoszenie do ubezpieczeń), ZWUA (wyrejestrowanie) i RSA (imienny raport o wypłaconych świadczeniach i przerwach) w pliku KEDU XML — identyfikacja ubezpieczonego (PESEL), kod tytułu ubezpieczenia, kody przyczyn wyrejestrowania, kody świadczeń/przerw, uzgodnienie z raportem RCA i przykład gotowy do wysyłki przez Płatnik/ePłatnik (PUE/eZUS)",
+      "description": "Przekształć zdarzenia kadrowe i dane o przerwach w opłacaniu składek w dokumenty ZUS ZUA (zgłoszenie do ubezpieczeń), ZWUA (wyrejestrowanie) i RSA (imienny raport o wypłaconych świadczeniach i przerwach) w pliku KEDU XML — identyfikacja ubezpieczonego (PESEL), kod tytułu ubezpieczenia, kody przyczyn wyrejestrowania, kody świadczeń/przerw, uzgodnienie z raportem RCA i zarys przykładu do wysyłki przez Płatnik/ePłatnik (PUE/eZUS)",
       "tags": [
         "zus",
         "zua",
