@@ -81,7 +81,7 @@ Czesc E/F   certification of residence / treaty basis, signatures
 
 ```
 Naglowek: IFT-2R(12), tax year 2025, purpose = złożenie
-Czesc B: płatnik NIP 1234567890
+Czesc B: płatnik NIP 1234563218
 Czesc C: beneficiary "Foo GmbH", country DE, foreign ID DE12345678
 Czesc D:
    Royalties: gross 200,000 PLN, treaty rate 5% → WHT 10,000 PLN (cert. of residence held)
@@ -104,7 +104,7 @@ Emitted as IFT-2R XML, submitted to KAS via e-Deklaracje, and a copy delivered t
 
 ---
 
-*Last updated: 2026-06-04 — confirm the current IFT-2R variant/version, WHT rates and pay-and-refund thresholds, residence-certificate requirements, rounding, and the deadline against current Ministerstwo Finansów / KAS (podatki.gov.pl) guidance before use.*
+*Last updated: 2026-09-27 — confirm the current IFT-2R variant/version, WHT rates and pay-and-refund thresholds, residence-certificate requirements, rounding, and the deadline against current Ministerstwo Finansów / KAS (podatki.gov.pl) guidance before use.*
 
 > **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
 
@@ -166,7 +166,7 @@ IFT-1R   Per non-resident individual: income, rate (treaty/statutory), tax withh
 ## Worked example (outline)
 
 ```
-PIT-11 (employee PESEL 90010112345, year 2025):
+PIT-11 (employee PESEL 90010112349, year 2025):
    Employment income 84,000.00; koszty 3,000.00; advances collected 6,200.00
    ZUS social (insured part) 11,517.00; health 7,500.00
 PIT-4R 2025: monthly scale advances Jan..Dec → annual total = Σ ≈ payer's collected advances
@@ -189,7 +189,7 @@ Emitted as XML and submitted to KAS via e-Deklaracje; PIT-11 advances reconcile 
 
 ---
 
-*Last updated: 2026-06-04 — confirm the current PIT-11/PIT-4R/PIT-8AR/IFT-1R form versions, koszty categories and rates, contribution treatment, rounding, and deadlines against current Ministerstwo Finansów / KAS (podatki.gov.pl) guidance before use.*
+*Last updated: 2026-09-27 — confirm the current PIT-11/PIT-4R/PIT-8AR/IFT-1R form versions, koszty categories and rates, contribution treatment, rounding, and deadlines against current Ministerstwo Finansów / KAS (podatki.gov.pl) guidance before use.*
 
 > **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
 
@@ -248,7 +248,7 @@ Dział 5       Selected items: exports, investment outlays, inventories, selecte
 
 ## Worked example (outline)
 ```
-DG-1 — REGON 012345678, month 2025-05, PKD 2025 = 25.62.Z (machining)
+DG-1 — REGON 012345675, month 2025-05, PKD 2025 = 25.62.Z (machining)
 Dział 1: total revenue 4,200 (tys. zł); from products 3,900
 Dział 2: sold industrial output 3,850 (tys. zł)
 Dział 3: average paid employment 58; monthly payroll 480 (tys. zł)
@@ -269,7 +269,7 @@ Submitted electronically via the GUS Portal Sprawozdawczy; figures reconcile acr
 
 ---
 
-*Last updated: 2026-06-04 — confirm the current DG-1 form edition, PKD 2025 routing, reporting units/precision, and the monthly deadline against current GUS (stat.gov.pl / Portal Sprawozdawczy) guidance before use.*
+*Last updated: 2026-09-27 — confirm the current DG-1 form edition, PKD 2025 routing, reporting units/precision, and the monthly deadline against current GUS (stat.gov.pl / Portal Sprawozdawczy) guidance before use.*
 
 > **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
 
@@ -328,7 +328,7 @@ Dział 5    Selected categories: persons by age/education, disabled, foreigners 
 
 ## Worked example (outline)
 ```
-Z-06 — REGON 012345678, year 2025, PKD 25.62.Z
+Z-06 — REGON 012345675, year 2025, PKD 25.62.Z
 Dział 1: pracujący at 31.12 = 60 (women 22); full-time 55, part-time 5
 Dział 2: average paid employment 58.0
 Dział 3: gross wages total 5,760 (tys. zł): base 4,900, bonuses 600, overtime 180, awards 80
@@ -349,7 +349,7 @@ Submitted electronically via the GUS Portal Sprawozdawczy; employment and wages 
 
 ---
 
-*Last updated: 2026-06-04 — confirm the current Z-06 form edition, the average-employment computation method, reporting units/precision, and the annual deadline against current GUS (stat.gov.pl / Portal Sprawozdawczy) guidance before use.*
+*Last updated: 2026-09-27 — confirm the current Z-06 form edition, the average-employment computation method, reporting units/precision, and the annual deadline against current GUS (stat.gov.pl / Portal Sprawozdawczy) guidance before use.*
 
 > **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
 

@@ -46,7 +46,7 @@ M-summary lines reconciling to the 2565A input-VAT (levonható) lines
 ## Worked example (outline)
 
 ```
-Period 2026-01, taxpayer adószám=12345678-2-42
+Period 2026-01, taxpayer adószám=12345676-2-42
 M-line: supplier adószám=87654321, invoice no=2026/A/0042,
         adóalap=400,000 HUF, áthárított adó (27%)=108,000 HUF, teljesítés 2026-01-20
 … (one line per deductible domestic invoice) …
@@ -69,4 +69,4 @@ Emitted as the 2565M annex and filed with the 2565A via ÁNYK (→ eÁFA).
 
 ---
 
-*Last updated: 2026-06-02 — the M-sheet itemisation rules, form numbering (2565M) and the eÁFA transition change; confirm the current form version, itemisation rules, and deadlines against current NAV (nav.gov.hu) guidance before use.*
+*Last updated: 2026-09-27 — the M-sheet itemisation rules, form numbering (2565M) and the eÁFA transition change; confirm the current form version, itemisation rules, and deadlines against current NAV (nav.gov.hu) guidance before use.*

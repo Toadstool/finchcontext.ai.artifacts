@@ -131,7 +131,7 @@ cut this year's income tax and build retirement savings.
       "confidence": "medium"
     },
     {
-      "lever": "garde_enfant",
+      "lever": "emploi_domicile",
       "title": "Claim the in-home childcare tax credit",
       "legal_basis": "CGI art. 199 sexdecies",
       "estimated_saving_eur": 4000,
@@ -191,4 +191,4 @@ Mandatory: `taxpayer`, at least one `recommendations[]` entry, `summary.total_es
 - [ ] Every figure flagged for current-year confirmation; missing inputs raised as questions
 - [ ] Output is valid JSON and the disclaimer is present
 
-*Last updated: 2026-06-19 — verify against the current Loi de finances (barème, PASS, plafonds, taux) before use.*
+*Last updated: 2026-09-27 — verify against the current Loi de finances (barème, PASS, plafonds, taux) before use.*

@@ -90,7 +90,7 @@ Convert a payee W-9/W-8 form into a validated withholding determination — comp
 
 ```
 Form W-8BEN-E: Beispiel Software GmbH, corporation, Germany.
-Chapter 4 status: Active NFFE. FTIN DE123456789 (no US TIN).
+Chapter 4 status: Active NFFE. FTIN DE123456788 (no US TIN).
 Part III treaty claim: Germany treaty, royalties article 12, 0% rate,
 LOB box checked: company with an item of income meeting the derivative benefits test... [box: publicly traded corporation].
 Signed 2024-09-12 by CFO.
@@ -102,7 +102,7 @@ Payment: software license royalties, US-source, $80,000/year.
 ```json
 {
   "form": "W-8BEN-E",
-  "payee": { "name": "Beispiel Software GmbH", "entityType": "corporation", "country": "DE", "tin": null, "ftin": "DE123456789" },
+  "payee": { "name": "Beispiel Software GmbH", "entityType": "corporation", "country": "DE", "tin": null, "ftin": "DE123456788" },
   "fatca": { "status": "active_nffe", "withholdable30pct": false },
   "payment": { "incomeType": "royalties", "sourceUS": true, "fdap": true, "amount": 80000 },
   "treatyClaim": { "treaty": "US-Germany", "article": "12", "claimedRate": 0, "lob": "publicly_traded_corporation" },
@@ -183,7 +183,7 @@ Validation record
 - [ ] Expiry date computed; re-solicitation calendar entry suggested
 - [ ] Ambiguous claims escalated — never resolved by assumption
 
-*Last updated: 2026-07-04 — verify current form revisions, treaty rates/LOB provisions (IRS Tax Treaty Tables) and 1042-S code lists against the current instructions before relying on a determination.*
+*Last updated: 2026-09-27 — verify current form revisions, treaty rates/LOB provisions (IRS Tax Treaty Tables) and 1042-S code lists against the current instructions before relying on a determination.*
 
 > **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
 
@@ -1503,7 +1503,7 @@ Withholding agent **GLOBAL CUSTODY BANK** (EIN `98-7654321`, chapter 3 status `0
       <CountryCode>DE</CountryCode>
       <Ch3StatusCode>16</Ch3StatusCode>
       <Ch4StatusCode>15</Ch4StatusCode>
-      <ForeignTIN>DE123456789</ForeignTIN>
+      <ForeignTIN>DE123456788</ForeignTIN>
       <LOBCode>01</LOBCode>
     </Recipient>
   </Form1042S>
@@ -1529,7 +1529,7 @@ Normalisations shown: EIN `98-7654321` → `987654321` (hyphen stripped); recipi
 
 ---
 
-*Last updated: 2026-06-13 — verify the current IRIS Form 1042-S XML schema element names, the income/exemption/chapter-3/chapter-4 status and LOB code lists, the 10-return e-file threshold, and the Form 1042 reconciliation against the current IRS instructions and Publication 1187 before use.*
+*Last updated: 2026-09-27 — verify the current IRIS Form 1042-S XML schema element names, the income/exemption/chapter-3/chapter-4 status and LOB code lists, the 10-return e-file threshold, and the Form 1042 reconciliation against the current IRS instructions and Publication 1187 before use.*
 
 > **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
 

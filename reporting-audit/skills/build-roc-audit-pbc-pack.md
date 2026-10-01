@@ -107,7 +107,7 @@ ROCAuditPack
 ### Input — scope + trial balance (extract)
 
 ```
-Entidade: Exemplo Comercio Lda | NIF 501234567 | Fim de exercício: 2025-12-31
+Entidade: Exemplo Comercio Lda | NIF 501234560 | Fim de exercício: 2025-12-31
 Referencial: SNC | Materialidade de execução: 30.000 | Início trabalho de campo: 2026-03-09
 Balancete (extrato):
   21 Clientes ............. 612.300 (PY 470.000)
@@ -120,7 +120,7 @@ Contacto: Diretora Financeira = M. Sousa
 
 ```json
 {
-  "nif": "501234567", "periodEnd": "2025-12-31", "framework": "SNC", "performanceMateriality": 30000,
+  "nif": "501234560", "periodEnd": "2025-12-31", "framework": "SNC", "performanceMateriality": 30000,
   "captions": [
     { "fsArea": "CLI", "current": 612300.00, "prior": 470000.00 },
     { "fsArea": "INV", "current": 305000.00, "prior": 298000.00 },
@@ -133,7 +133,7 @@ Contacto: Diretora Financeira = M. Sousa
 
 ```json
 {
-  "meta": { "entity": "Exemplo Comercio Lda", "nif": "501234567", "periodEnd": "2025-12-31",
+  "meta": { "entity": "Exemplo Comercio Lda", "nif": "501234560", "periodEnd": "2025-12-31",
             "framework": "SNC", "performanceMateriality": 30000, "fieldworkStart": "2026-03-09" },
   "schedules": [
     { "caption": "Clientes", "current": 612300.00, "prior": 470000.00,
@@ -183,4 +183,4 @@ Normalisations shown: NIF 9 digits; amounts `612.300` → `612300.00`; Clientes 
 
 ---
 
-*Last updated: 2026-06-23 — verify the engagement framework (SNC/IFRS), the OROC/ISA requirements and the firm's PBC template; assertion sets and caption mapping are the ROC's to confirm.*
+*Last updated: 2026-09-27 — verify the engagement framework (SNC/IFRS), the OROC/ISA requirements and the firm's PBC template; assertion sets and caption mapping are the ROC's to confirm.*

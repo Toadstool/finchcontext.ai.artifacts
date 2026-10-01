@@ -63,7 +63,7 @@ KEDU
 Gross base 6,000 PLN; standard codes:
 
 ```
-RCA — insured PESEL=85011512345, title code 0110:
+RCA — insured PESEL=85011512359, title code 0110:
    Pension   base 6000.00 × 19.52% = 1171.20  (insured 585.60 / payer 585.60)
    Disability base 6000.00 × 8%     =  480.00  (insured 90.00 / payer 390.00)
    Sickness  base 6000.00 × 2.45%   =  147.00  (insured)
@@ -90,4 +90,4 @@ The DRA + RCA are emitted within a KEDU XML and submitted via Płatnik/ePłatnik
 
 ---
 
-*Last updated: 2026-05-31 — ZUS contribution rates, base limits, and KEDU templates change; confirm the current DRA/RCA template version, the year's rates and annual base limit, and the payer-specific accident rate and deadline against current ZUS (bip.zus.pl) guidance before use.*
+*Last updated: 2026-09-27 — ZUS contribution rates, base limits, and KEDU templates change; confirm the current DRA/RCA template version, the year's rates and annual base limit, and the payer-specific accident rate and deadline against current ZUS (bip.zus.pl) guidance before use.*

@@ -71,12 +71,12 @@ DAC6_Arrangement (version)
     <InitialDisclosureMA>true</InitialDisclosureMA>
     <Disclosing>
       <ID><Organisation><OrganisationName>Advisory BV</OrganisationName>
-        <TIN issuedBy="NL">NL001234567B01</TIN></Organisation></ID>
+        <TIN issuedBy="NL">NL001234560B01</TIN></Organisation></ID>
       <Capacity>DAC61101</Capacity>
     </Disclosing>
     <RelevantTaxPayers><RelevantTaxpayer>
       <ID><Organisation><OrganisationName>Holdco GmbH</OrganisationName>
-        <TIN issuedBy="DE">DE123456789</TIN></Organisation></ID>
+        <TIN issuedBy="DE">DE123456788</TIN></Organisation></ID>
       <TaxpayerImplementingDate>2025-12-01</TaxpayerImplementingDate>
     </RelevantTaxpayer></RelevantTaxPayers>
     <ConcernedMSs><ConcernedMS>NL</ConcernedMS><ConcernedMS>DE</ConcernedMS></ConcernedMSs>

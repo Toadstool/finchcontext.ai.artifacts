@@ -77,7 +77,7 @@ Amounts in whole EUR (rounded). The combined-nomenclature code (**NC8**) and nat
 Testata: P.IVA 01234567890  Periodo 2026-05  Periodicità M  Sezione INTRA-1 bis
 
 INTRA-1 bis riga 1:
-  Codice IVA controparte ........ DE811234567
+  Codice IVA controparte ........ DE811234565
   Ammontare operazioni (EUR) ..... 15000
   Natura transazione ............. 1            (vendita ferma)
   Nomenclatura combinata (NC8) ... 84713000
@@ -108,4 +108,4 @@ Transmitted to the Agenzia delle Dogane by the 25th of June; the same supply als
 
 ---
 
-*Last updated: 2026-06-04 — confirm the active tracciato/schema version, codici, and Agenzia delle Entrate / SdI requirements against the current specifications before use.*
+*Last updated: 2026-09-28 — confirm the active tracciato/schema version, codici, and Agenzia delle Entrate / SdI requirements against the current specifications before use.*

@@ -72,7 +72,7 @@ The 산출세액 uses the progressive **기본세율** (basic rate schedule). Am
 ## Worked example (one employee, outline)
 
 ```
-귀속연도 2025   사업자등록번호 120-88-00997   사원 홍길동 900101-1******
+귀속연도 2025   사업자등록번호 120-88-00995   사원 홍길동 900101-1******
 
 총급여                                       60,000,000
  − 근로소득공제                              −12,750,000
@@ -110,4 +110,4 @@ The employer settles the difference in the February payroll and files the 근로
 
 ---
 
-*Last updated: 2026-06-04 — confirm the active schema version, field codes, and NTS/HomeTax requirements against the current National Tax Service specifications before use.*
+*Last updated: 2026-09-27 — confirm the active schema version, field codes, and NTS/HomeTax requirements against the current National Tax Service specifications before use.*

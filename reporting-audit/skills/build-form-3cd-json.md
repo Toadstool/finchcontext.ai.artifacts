@@ -66,7 +66,7 @@
 ### Input — extracts (pasted)
 
 ```
-Assessee: Vertex Fabricators Pvt Ltd, PAN AAACV1234F, GSTIN 27AAACV1234F1Z5
+Assessee: Vertex Fabricators Pvt Ltd, PAN AAACV1234F, GSTIN 27AAACV1234F1ZP
 FY 2025-26 (AY 2026-27), audit under 44AB(a), books on Tally at Pune HO.
 Turnover: 12,40,00,000. Net profit: 96,00,000.
 EPF employee share March-2026: due 15-04-2026, paid 22-04-2026, ₹1,20,000.
@@ -82,7 +82,7 @@ Cash purchase 18-08-2025 ₹42,000 from one vendor in one day (40A(3)).
 {
   "partA": {
     "name": "Vertex Fabricators Pvt Ltd", "pan": "AAACV1234F",
-    "gstins": ["27AAACV1234F1Z5"], "ay": "2026-27",
+    "gstins": ["27AAACV1234F1ZP"], "ay": "2026-27",
     "auditClause": "44AB(a)", "status": "Company"
   },
   "clause11": {"books": ["Cash book", "Ledger", "Journal"], "software": "Tally", "location": "Pune HO"},
@@ -113,7 +113,7 @@ Cash purchase 18-08-2025 ₹42,000 from one vendor in one day (40A(3)).
       "assesseeName": "Vertex Fabricators Pvt Ltd",
       "pan": "AAACV1234F",
       "indirectTaxRegistrations": [
-        {"type": "GST", "registrationNo": "27AAACV1234F1Z5", "state": "27"}
+        {"type": "GST", "registrationNo": "27AAACV1234F1ZP", "state": "27"}
       ],
       "assessmentYear": "2026-27",
       "sec44ABClause": "44AB(a)"
@@ -219,4 +219,4 @@ form3CD JSON
 
 ---
 
-*Last updated: 2026-07-04 — verify the current AY's 3CD clause sub-fields, JSON schema, thresholds, and due dates against the e-filing utility and CBDT circulars.*
+*Last updated: 2026-09-27 — verify the current AY's 3CD clause sub-fields, JSON schema, thresholds, and due dates against the e-filing utility and CBDT circulars.*

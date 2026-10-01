@@ -39,7 +39,7 @@ Kontroly / totals   built-in control checks, subtotals and cross-statement ties 
 ---
 ## Worked example (outline)
 ```
-Hlavička: IČO=12345678, NBS code=…, statement=quarterly prudential výkaz, reference 2025-03-31, type=riadny
+Hlavička: IČO=12345679, NBS code=…, statement=quarterly prudential výkaz, reference 2025-03-31, type=riadny
 Body: own funds / capital adequacy section; assets & liabilities section with dimension keys
 Kontroly: section subtotals reconcile; cross-statement ties and logical checks pass
 ```
@@ -55,4 +55,4 @@ Submitted via IS SCP / STATUS with the entity's NBS credentials; validations and
 - [ ] Submitted via IS SCP / STATUS with authorised e-signature by the statement deadline
 
 ---
-*Last updated: 2026-06-04 — confirm the current statement definitions, periodicity, units/rounding, code lists, and deadlines against current Národná banka Slovenska (nbs.sk) and IS SCP technical guidance before use.*
+*Last updated: 2026-09-27 — confirm the current statement definitions, periodicity, units/rounding, code lists, and deadlines against current Národná banka Slovenska (nbs.sk) and IS SCP technical guidance before use.*

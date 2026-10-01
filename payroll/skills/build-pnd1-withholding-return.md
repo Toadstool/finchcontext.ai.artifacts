@@ -81,7 +81,7 @@
 
 ## Worked example (end-to-end)
 
-**Example Co., Ltd.**, employee tax ID **1234567890123**, monthly salary **THB 60,000**, in Social Security, March 2026 (illustrative projection):
+**Example Co., Ltd.**, employee tax ID **1234567890121**, monthly salary **THB 60,000**, in Social Security, March 2026 (illustrative projection):
 
 | Item | THB |
 |---|---|
@@ -95,14 +95,14 @@ P.N.D.1 remittance (this employee) = **THB 3,500**; SSO remittance = 750 + 750 =
 
 ```json
 {
-  "employerTaxId": "0105556000000",
+  "employerTaxId": "0105556000009",
   "period": "2026-03",
   "currency": "THB",
   "pnd1": [
-    { "taxId": "1234567890123", "incomePaid": 60000, "taxWithheld": 3500, "netPaid": 55750 }
+    { "taxId": "1234567890121", "incomePaid": 60000, "taxWithheld": 3500, "netPaid": 55750 }
   ],
   "sso": [
-    { "taxId": "1234567890123", "employee": 750, "employer": 750 }
+    { "taxId": "1234567890121", "employee": 750, "employer": 750 }
   ],
   "pnd1_remittance": 3500
 }
@@ -124,4 +124,4 @@ Normalisations shown: PIT via the projected-annual method (not a flat %); SSO at
 
 ---
 
-*Last updated: 2026-06-24 — verify the current Thai PIT brackets, personal allowances, the employment-expense deduction, the Social Security rate/ceiling and P.N.D.1 filing dates against the active Revenue Department / SSO specification before use.*
+*Last updated: 2026-09-27 — verify the current Thai PIT brackets, personal allowances, the employment-expense deduction, the Social Security rate/ceiling and P.N.D.1 filing dates against the active Revenue Department / SSO specification before use.*

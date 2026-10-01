@@ -48,7 +48,7 @@ Totals        Σ per fund and grand total → amount payable
 ## Worked example (one employee, outline)
 
 ```
-Header: IČO=12345678, employer no.=1234567890, period 2025-05 (v2026 schema once effective)
+Header: IČO=12345679, employer no.=1234567890, period 2025-05 (v2026 schema once effective)
 Insured: rodné číslo …, base 1,000.00 EUR
    pension, disability, sickness, unemployment, guarantee, accident, reserve fund
    employee side + employer side per fund
@@ -70,4 +70,4 @@ Emitted as the MVP XML and submitted via Sociálna poisťovňa e-Služby.
 
 ---
 
-*Last updated: 2026-05-31 — Sociálna poisťovňa rates, the maximum assessment base, and the MVP schema change (v2026 from 01/2026); confirm the current rates, base cap, schema version, and deadline against current Sociálna poisťovňa (socpoist.sk) guidance before use.*
+*Last updated: 2026-09-27 — Sociálna poisťovňa rates, the maximum assessment base, and the MVP schema change (v2026 from 01/2026); confirm the current rates, base cap, schema version, and deadline against current Sociálna poisťovňa (socpoist.sk) guidance before use.*

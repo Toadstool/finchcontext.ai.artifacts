@@ -1244,7 +1244,7 @@ Mandatory: `identificacion`, `ivaDevengado.27`, `ivaDeducible.45`, `resultado.46
 
 ## Worked example (end-to-end)
 
-**Tecnología Norte SL**, NIF `B12345678`, quarterly filer, period **3T 2026**. During the quarter:
+**Tecnología Norte SL**, NIF `B12345674`, quarterly filer, period **3T 2026**. During the quarter:
 
 - Domestic sales: base `30000.00` at 21 % → cuota `6300.00`.
 - One intra-EU acquisition of goods: base `5000.00`, self-assessed output VAT at 21 % `1050.00` (and the same amount deductible).
@@ -1271,7 +1271,7 @@ Devengada (27) = 6300.00 + 1050.00 = `7350.00`. Deducible (45) = 1680.00 + 1050.
   "identificacion": {
     "ejercicio": "2026",
     "periodo": "3T",
-    "nif": "B12345678",
+    "nif": "B12345674",
     "razonSocial": "Tecnología Norte SL",
     "tipoDeclaracion": "I"
   },
@@ -1344,7 +1344,7 @@ Normalisations shown: rate `21%` → tipo `21`; amounts `30.000,00 €` → `300
 
 ---
 
-*Last updated: 2026-06-13 — verify the current Modelo 303 casilla layout, vigent tipos impositivos and recargos, and AEAT filing deadlines against the official Orden ministerial and Sede Electrónica before use.*
+*Last updated: 2026-09-27 — verify the current Modelo 303 casilla layout, vigent tipos impositivos and recargos, and AEAT filing deadlines against the official Orden ministerial and Sede Electrónica before use.*
 
 > **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
 
@@ -1507,28 +1507,28 @@ Each `NIFOperadorIntracomunitario` is the country prefix immediately followed by
 ### Input — March 2026 intra-EU operations (pasted)
 
 ```
-Declarante: Comercial Ejemplo SL   NIF: B12345678
+Declarante: Comercial Ejemplo SL   NIF: B12345674
 Ejercicio 2026, periodo 03 (mensual)
 
 Operaciones del periodo:
-  - Venta de mercaderías a MAISON DUPONT (FR, NIF FR40123456789): 2 facturas, 12.000,00 € + 8.000,00 €  → entrega intracom de bienes
-  - Compra de componentes a BAUTEILE GMBH (DE, NIF DE811234567): 1 factura 5.000,00 €  → adquisición intracom de bienes
+  - Venta de mercaderías a MAISON DUPONT (FR, NIF FR11123456782): 2 facturas, 12.000,00 € + 8.000,00 €  → entrega intracom de bienes
+  - Compra de componentes a BAUTEILE GMBH (DE, NIF DE811234565): 1 factura 5.000,00 €  → adquisición intracom de bienes
   - Servicios de consultoría prestados a ROSSI SRL (IT, NIF IT12345670017): 3.000,00 €  → prestación intracom de servicios
 
 Rectificación de febrero 2026:
-  - MAISON DUPONT (FR40123456789), clave E: declarado 10.000,00 €, importe correcto 9.000,00 €
+  - MAISON DUPONT (FR11123456782), clave E: declarado 10.000,00 €, importe correcto 9.000,00 €
 ```
 
 ### After extraction + normalization (intermediate)
 
 ```
 Declarado rows (aggregated by counterparty + clave):
-  FR40123456789  MAISON DUPONT   clave E   12000.00 + 8000.00 = 20000.00
-  DE811234567    BAUTEILE GMBH   clave A   5000.00
+  FR11123456782  MAISON DUPONT   clave E   12000.00 + 8000.00 = 20000.00
+  DE811234565    BAUTEILE GMBH   clave A   5000.00
   IT12345670017  ROSSI SRL       clave S   3000.00
 
 Rectificacion rows:
-  FR40123456789  MAISON DUPONT   clave E   ejercicio 2026 periodo 02
+  FR11123456782  MAISON DUPONT   clave E   ejercicio 2026 periodo 02
                  BaseImponible 9000.00 / BaseImponibleAnterior 10000.00
 
 Resumen: NumeroOperadores = 3 ; ImporteOperaciones = 20000.00 + 5000.00 + 3000.00 = 28000.00
@@ -1540,20 +1540,20 @@ Resumen: NumeroOperadores = 3 ; ImporteOperaciones = 20000.00 + 5000.00 + 3000.0
 <?xml version="1.0" encoding="UTF-8"?>
 <Modelo349>
   <Declarante>
-    <NIFDeclarante>B12345678</NIFDeclarante>
+    <NIFDeclarante>B12345674</NIFDeclarante>
     <NombreRazon>Comercial Ejemplo SL</NombreRazon>
     <Ejercicio>2026</Ejercicio>
     <Periodo>03</Periodo>
   </Declarante>
   <Declarados>
     <Declarado>
-      <NIFOperadorIntracomunitario>FR40123456789</NIFOperadorIntracomunitario>
+      <NIFOperadorIntracomunitario>FR11123456782</NIFOperadorIntracomunitario>
       <NombreRazon>MAISON DUPONT</NombreRazon>
       <ClaveOperacion>E</ClaveOperacion>
       <BaseImponible>20000.00</BaseImponible>
     </Declarado>
     <Declarado>
-      <NIFOperadorIntracomunitario>DE811234567</NIFOperadorIntracomunitario>
+      <NIFOperadorIntracomunitario>DE811234565</NIFOperadorIntracomunitario>
       <NombreRazon>BAUTEILE GMBH</NombreRazon>
       <ClaveOperacion>A</ClaveOperacion>
       <BaseImponible>5000.00</BaseImponible>
@@ -1567,7 +1567,7 @@ Resumen: NumeroOperadores = 3 ; ImporteOperaciones = 20000.00 + 5000.00 + 3000.0
   </Declarados>
   <Rectificaciones>
     <Rectificacion>
-      <NIFOperadorIntracomunitario>FR40123456789</NIFOperadorIntracomunitario>
+      <NIFOperadorIntracomunitario>FR11123456782</NIFOperadorIntracomunitario>
       <NombreRazon>MAISON DUPONT</NombreRazon>
       <ClaveOperacion>E</ClaveOperacion>
       <EjercicioRectificado>2026</EjercicioRectificado>
@@ -1583,7 +1583,7 @@ Resumen: NumeroOperadores = 3 ; ImporteOperaciones = 20000.00 + 5000.00 + 3000.0
 </Modelo349>
 ```
 
-Normalisations shown: the two MAISON DUPONT invoices aggregated into one `E` row (`12000.00 + 8000.00 = 20000.00`); amounts `12.000,00 €` → `12000.00` (dot decimal, 2dp); NIF-IVA kept with country prefix (`FR40123456789`); operation types mapped to claves (`E`, `A`, `S`); the February correction emitted as a `Rectificacion` carrying the new total `9000.00` and the prior `10000.00`; resumen recomputed (`NumeroOperadores = 3`, `ImporteOperaciones = 28000.00`). Clave `E` total (`20000.00`) reconciles with the Modelo 303 entregas intracomunitarias box; clave `A` (`5000.00`) with the adquisiciones intracom box.
+Normalisations shown: the two MAISON DUPONT invoices aggregated into one `E` row (`12000.00 + 8000.00 = 20000.00`); amounts `12.000,00 €` → `12000.00` (dot decimal, 2dp); NIF-IVA kept with country prefix (`FR11123456782`); operation types mapped to claves (`E`, `A`, `S`); the February correction emitted as a `Rectificacion` carrying the new total `9000.00` and the prior `10000.00`; resumen recomputed (`NumeroOperadores = 3`, `ImporteOperaciones = 28000.00`). Clave `E` total (`20000.00`) reconciles with the Modelo 303 entregas intracomunitarias box; clave `A` (`5000.00`) with the adquisiciones intracom box.
 
 ---
 
@@ -1603,7 +1603,7 @@ Normalisations shown: the two MAISON DUPONT invoices aggregated into one `E` row
 
 ---
 
-*Last updated: 2026-06-13 — verify the current Modelo 349 diseño de registro, clave de operación list, and period thresholds against the AEAT specification before use.*
+*Last updated: 2026-09-28 — verify the current Modelo 349 diseño de registro, clave de operación list, and period thresholds against the AEAT specification before use.*
 
 > **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
 
@@ -1796,7 +1796,7 @@ Every required output element appears above. Repeat `siiLR:RegistroLRFacturasEmi
 
 ## Worked example (end-to-end)
 
-Issuer **Comercial Ejemplo SL** (NIF `B12345678`) issues one ordinary `F1` invoice (series/number `FE2026/000123`) on **15-03-2026**, accrual period **2026 / 03**, under the régimen general (`01`), to customer **Cliente Destino SA** (NIF `A87654321`): taxable base `1000.00` at `21%` → `CuotaRepercutida` `210.00`, `ImporteTotal` `1210.00`.
+Issuer **Comercial Ejemplo SL** (NIF `B12345674`) issues one ordinary `F1` invoice (series/number `FE2026/000123`) on **15-03-2026**, accrual period **2026 / 03**, under the régimen general (`01`), to customer **Cliente Destino SA** (NIF `A87654323`): taxable base `1000.00` at `21%` → `CuotaRepercutida` `210.00`, `ImporteTotal` `1210.00`.
 
 ```xml
 <?xml version="1.0" encoding="UTF-8"?>
@@ -1805,7 +1805,7 @@ Issuer **Comercial Ejemplo SL** (NIF `B12345678`) issues one ordinary `F1` invoi
     <sii:IDVersionSii>1.1</sii:IDVersionSii>
     <sii:Titular>
       <sii:NombreRazon>Comercial Ejemplo SL</sii:NombreRazon>
-      <sii:NIF>B12345678</sii:NIF>
+      <sii:NIF>B12345674</sii:NIF>
     </sii:Titular>
     <sii:TipoComunicacion>A0</sii:TipoComunicacion>
   </sii:Cabecera>
@@ -1816,7 +1816,7 @@ Issuer **Comercial Ejemplo SL** (NIF `B12345678`) issues one ordinary `F1` invoi
     </sii:PeriodoLiquidacion>
     <siiLR:IDFactura>
       <sii:IDEmisorFactura>
-        <sii:NIF>B12345678</sii:NIF>
+        <sii:NIF>B12345674</sii:NIF>
       </sii:IDEmisorFactura>
       <sii:NumSerieFacturaEmisor>FE2026/000123</sii:NumSerieFacturaEmisor>
       <sii:FechaExpedicionFacturaEmisor>15-03-2026</sii:FechaExpedicionFacturaEmisor>
@@ -1828,7 +1828,7 @@ Issuer **Comercial Ejemplo SL** (NIF `B12345678`) issues one ordinary `F1` invoi
       <sii:DescripcionOperacion>Venta de mercaderias y servicios</sii:DescripcionOperacion>
       <sii:Contraparte>
         <sii:NombreRazon>Cliente Destino SA</sii:NombreRazon>
-        <sii:NIF>A87654321</sii:NIF>
+        <sii:NIF>A87654323</sii:NIF>
       </sii:Contraparte>
       <sii:TipoDesglose>
         <sii:DesgloseFactura>
@@ -2061,7 +2061,7 @@ Every required element appears above. Foreign suppliers use `sii:IDOtro` (with `
 
 ## Worked example (end-to-end)
 
-Taxpayer **EMPRESA RECEPTORA SL** (NIF `B12345678`) registers an ordinary received invoice from supplier **PROVEEDOR EJEMPLO SA** (NIF `A87654321`): 2026 period `03`, base 1000.00 at 21% → CuotaSoportada 210.00, fully deductible (CuotaDeducible 210.00), ImporteTotal 1210.00, accounting registration date 18-03-2026.
+Taxpayer **EMPRESA RECEPTORA SL** (NIF `B12345674`) registers an ordinary received invoice from supplier **PROVEEDOR EJEMPLO SA** (NIF `A87654323`): 2026 period `03`, base 1000.00 at 21% → CuotaSoportada 210.00, fully deductible (CuotaDeducible 210.00), ImporteTotal 1210.00, accounting registration date 18-03-2026.
 
 ```xml
 <?xml version="1.0" encoding="UTF-8"?>
@@ -2072,7 +2072,7 @@ Taxpayer **EMPRESA RECEPTORA SL** (NIF `B12345678`) registers an ordinary receiv
     <sii:IDVersionSii>1.1</sii:IDVersionSii>
     <sii:Titular>
       <sii:NombreRazon>EMPRESA RECEPTORA SL</sii:NombreRazon>
-      <sii:NIF>B12345678</sii:NIF>
+      <sii:NIF>B12345674</sii:NIF>
     </sii:Titular>
     <sii:TipoComunicacion>A0</sii:TipoComunicacion>
   </sii:Cabecera>
@@ -2083,7 +2083,7 @@ Taxpayer **EMPRESA RECEPTORA SL** (NIF `B12345678`) registers an ordinary receiv
     </sii:PeriodoLiquidacion>
     <siiLR:IDFactura>
       <sii:IDEmisorFactura>
-        <sii:NIF>A87654321</sii:NIF>
+        <sii:NIF>A87654323</sii:NIF>
       </sii:IDEmisorFactura>
       <sii:NumSerieFacturaEmisor>FRA-2026-0042</sii:NumSerieFacturaEmisor>
       <sii:FechaExpedicionFacturaEmisor>15-03-2026</sii:FechaExpedicionFacturaEmisor>
@@ -2106,7 +2106,7 @@ Taxpayer **EMPRESA RECEPTORA SL** (NIF `B12345678`) registers an ordinary receiv
       <sii:FechaRegContable>18-03-2026</sii:FechaRegContable>
       <sii:Contraparte>
         <sii:NombreRazon>PROVEEDOR EJEMPLO SA</sii:NombreRazon>
-        <sii:NIF>A87654321</sii:NIF>
+        <sii:NIF>A87654323</sii:NIF>
       </sii:Contraparte>
     </siiLR:FacturaRecibida>
   </siiLR:RegistroLRFacturasRecibidas>

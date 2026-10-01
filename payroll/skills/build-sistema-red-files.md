@@ -138,12 +138,12 @@ Each line is a fixed-length record; field positions and lengths follow the TGSS 
 
 ```
 Empresa: Comercial Ejemplo SL
-CCC: 28/1234567/89   Régimen: 0111 (General)
+CCC: 28/1234567/42   Régimen: 0111 (General)
 Período de liquidación: 06/2026   Tipo: L00
 
 Trabajador:
   Nombre: Ana López García
-  NAF: 281234567890   IPF (DNI): 12345678Z
+  NAF: 281234567840   IPF (DNI): 12345678Z
   Grupo de cotización: 05 (administrativo, mensual)
   Tramo: 01/06/2026 a 30/06/2026 (30 días)
   Salario base: 2.000,00 €   Prorrata pagas extra: 333,33 €
@@ -153,9 +153,9 @@ Trabajador:
 ### After extraction + normalization (intermediate)
 
 ```
-CCC normalizado: 28123456789   (régimen 0111)
+CCC normalizado: 28123456742   (régimen 0111)
 Período: 062026   Tipo liquidación: L00
-NAF: 281234567890   IPF: 12345678Z   Grupo: 05
+NAF: 281234567840   IPF: 12345678Z   Grupo: 05
 Tramo: 01062026 - 30062026   Días: 30
 Base contingencias comunes (CC) = 2000.00 + 333.33 = 2333.33  (dentro de topes grupo 05)
 Base contingencias profesionales (CP) = 2333.33
@@ -171,17 +171,17 @@ Cuotas (a calcular/confirmar por la TGSS en el fichero de respuesta):
 ### Output — fichero de bases (SLD segmented flat file)
 
 ```
-CAB SLD PRESENTADOR B12345678 COMERCIAL EJEMPLO SL          AUTRED 00001  062026
-EMP 28123456789 0111 062026 L00 COMERCIAL EJEMPLO SL                          
-TRA 281234567890 12345678Z 05 0010 LOPEZ GARCIA ANA                           
+CAB SLD PRESENTADOR B12345674 COMERCIAL EJEMPLO SL          AUTRED 00001  062026
+EMP 28123456742 0111 062026 L00 COMERCIAL EJEMPLO SL                          
+TRA 281234567840 12345678Z 05 0010 LOPEZ GARCIA ANA                           
 TRM 01062026 30062026 030 BCC 000000233333 BCP 000000233333 BHE 000000000000  
-CRA 281234567890 0500 000000200000                                            
-CRA 281234567890 0501 000000033333                                            
-TOT 28123456789 BCC 000000233333 CEM 000000055067 CTR 000000010967 LIQ 000000066034
+CRA 281234567840 0500 000000200000                                            
+CRA 281234567840 0501 000000033333                                            
+TOT 28123456742 BCC 000000233333 CEM 000000055067 CTR 000000010967 LIQ 000000066034
 FIN 062026 REGISTROS 000007 CONTROL 0000000233333                             
 ```
 
-Normalisations shown: CCC `28/1234567/89` → `28123456789` (11 positions, slashes removed); período `06/2026` → `062026` (mmaaaa); dates → `ddmmaaaa` (`01062026`); amounts to integer cents zero-filled (`2.333,33 €` → `000000233333`); base CC recomputed `2000.00 + 333.33 = 2333.33`; text fields space-padded. The `TOT` líquido (`000000066034` = 660.34) is provisional — it must be reconciled against the TGSS **fichero de respuesta** (DCL/RLC) before the liquidation is confirmed and paid. (Field positions are illustrative; map to the exact TGSS diseño de registro for production.)
+Normalisations shown: CCC `28/1234567/42` → `28123456742` (11 positions, slashes removed); período `06/2026` → `062026` (mmaaaa); dates → `ddmmaaaa` (`01062026`); amounts to integer cents zero-filled (`2.333,33 €` → `000000233333`); base CC recomputed `2000.00 + 333.33 = 2333.33`; text fields space-padded. The `TOT` líquido (`000000066034` = 660.34) is provisional — it must be reconciled against the TGSS **fichero de respuesta** (DCL/RLC) before the liquidation is confirmed and paid. (Field positions are illustrative; map to the exact TGSS diseño de registro for production.)
 
 ---
 
@@ -200,4 +200,4 @@ Normalisations shown: CCC `28/1234567/89` → `28123456789` (11 positions, slash
 
 ---
 
-*Last updated: 2026-06-13 — verify the current TGSS Sistema RED / SLD diseños de registro, contribution tipos and topes (Orden de cotización), and SILTRA file layout against the official Tesorería General de la Seguridad Social specification before use.*
+*Last updated: 2026-09-27 — verify the current TGSS Sistema RED / SLD diseños de registro, contribution tipos and topes (Orden de cotización), and SILTRA file layout against the official Tesorería General de la Seguridad Social specification before use.*

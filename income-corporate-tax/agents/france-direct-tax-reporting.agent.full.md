@@ -86,20 +86,20 @@ Convert fees and commissions paid to third parties into the French DAS2 declarat
 
 ```
 beneficiary_siret,nature,amount
-40303265045,honoraires,12000
-80012345600015,commissions,8000
+30326504500011,honoraires,12000
+80012345700015,commissions,8000
 ```
 
 ### After extraction + normalization (intermediate)
 
 ```json
 {
-  "declarant": { "siret": "55203453400017" },
+  "declarant": { "siret": "55203453000014" },
   "year": 2025,
   "threshold": 1200.00,
   "beneficiaries": [
-    { "id": "40303265045", "honoraires": 12000.00, "commissions": 0.00, "ristournes": 0.00, "avantagesNature": 0.00, "total": 12000.00 },
-    { "id": "80012345600015", "honoraires": 0.00, "commissions": 8000.00, "ristournes": 0.00, "avantagesNature": 0.00, "total": 8000.00 }
+    { "id": "30326504500011", "honoraires": 12000.00, "commissions": 0.00, "ristournes": 0.00, "avantagesNature": 0.00, "total": 12000.00 },
+    { "id": "80012345700015", "honoraires": 0.00, "commissions": 8000.00, "ristournes": 0.00, "avantagesNature": 0.00, "total": 8000.00 }
   ],
   "totals": { "honoraires": 12000.00, "commissions": 8000.00, "grandTotal": 20000.00 }
 }
@@ -163,7 +163,7 @@ DAS2 declaration
 - [ ] Per-beneficiary and grand totals recomputed
 - [ ] Filed through the DSN (or TD bilateral) by the deadline
 
-*Last updated: 2026-06-26 — verify the DAS2 reporting threshold, natures and the DSN/TD filing channel against impots.gouv.fr before filing.*
+*Last updated: 2026-09-27 — verify the DAS2 reporting threshold, natures and the DSN/TD filing channel against impots.gouv.fr before filing.*
 
 > **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
 
@@ -312,7 +312,7 @@ cut this year's income tax and build retirement savings.
       "confidence": "medium"
     },
     {
-      "lever": "garde_enfant",
+      "lever": "emploi_domicile",
       "title": "Claim the in-home childcare tax credit",
       "legal_basis": "CGI art. 199 sexdecies",
       "estimated_saving_eur": 4000,
@@ -372,7 +372,7 @@ Mandatory: `taxpayer`, at least one `recommendations[]` entry, `summary.total_es
 - [ ] Every figure flagged for current-year confirmation; missing inputs raised as questions
 - [ ] Output is valid JSON and the disclaimer is present
 
-*Last updated: 2026-06-19 — verify against the current Loi de finances (barème, PASS, plafonds, taux) before use.*
+*Last updated: 2026-09-27 — verify against the current Loi de finances (barème, PASS, plafonds, taux) before use.*
 
 > **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
 
@@ -384,7 +384,7 @@ Mandatory: `taxpayer`, at least one `recommendations[]` entry, `summary.total_es
 **Region:** france  
 **Skill ID:** `fff5297b-cfca-4dd4-ad23-def72c2eec7b`
 
-Convertissez les comptes annuels et les retraitements fiscaux d'une société en liasse fiscale — la déclaration annuelle de résultats (formulaires fiscaux et tableaux comptables) — transmise à la DGFiP via le canal EDI-TDFC (EDIFACT) par un partenaire EDI — régime réel (BIC/IS), tableaux 2050 et suivants, identifiants SIREN/SIRET, millésime, et un exemple complet prêt à télédéclarer
+Convertissez les comptes annuels et les retraitements fiscaux d'une société en liasse fiscale — la déclaration annuelle de résultats (formulaires fiscaux et tableaux comptables) — transmise à la DGFiP via le canal EDI-TDFC (EDIFACT) par un partenaire EDI — régime réel (BIC/IS), tableaux 2050 et suivants, identifiants SIREN/SIRET, millésime, et un exemple de structure à compléter avant télédéclaration
 
 **Full skill instructions — Générer la liasse fiscale (EDI-TDFC):**
 
@@ -435,7 +435,7 @@ Annexes            participations, etc.
 ## Worked example (IS, réel normal — outline)
 
 ```
-Identification: SIREN=123456789, period 2025, IS, réel normal
+Identification: SIREN=123456782, period 2025, IS, réel normal
 2052/2053: résultat comptable 600,000
 2058-A: + réintégrations 50,000 − déductions 20,000 → résultat fiscal 630,000
 2065: IS = 630,000 × standard rate (− 15% band on the first €42,500 if eligible) − crédits − déficits
@@ -458,7 +458,7 @@ Transmitted as the EDI-TDFC liasse via the partenaire EDI to the DGFiP.
 
 ---
 
-*Last updated: 2026-05-31 — liasse forms, IS rates/bands, and the EDI-TDFC spec change yearly; confirm the current forms, rates, table structure, and the deadline against current DGFiP (impots.gouv.fr) guidance before use.*
+*Last updated: 2026-09-27 — liasse forms, IS rates/bands, and the EDI-TDFC spec change yearly; confirm the current forms, rates, table structure, and the deadline against current DGFiP (impots.gouv.fr) guidance before use.*
 
 > **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
 

@@ -113,7 +113,7 @@ p:FatturaElettronica versione="FPR12"
     </DatiTrasmissione>
     <CedentePrestatore>
       <DatiAnagrafici>
-        <IdFiscaleIVA><IdPaese>DE</IdPaese><IdCodice>DE123456789</IdCodice></IdFiscaleIVA>
+        <IdFiscaleIVA><IdPaese>DE</IdPaese><IdCodice>DE123456788</IdCodice></IdFiscaleIVA>
         <Anagrafica><Denominazione>Lieferant GmbH</Denominazione></Anagrafica>
       </DatiAnagrafici>
       <Sede><Indirizzo>Hauptstrasse 5</Indirizzo><CAP>10115</CAP><Comune>Berlin</Comune><Nazione>DE</Nazione></Sede>
@@ -262,14 +262,14 @@ Standard ordinary VAT rate (aliquota IVA) is **22%**; reduced rates 10%, 5%, 4%.
   xmlns:p="http://ivaservizi.agenziaentrate.gov.it/docs/xsd/fatture/v1.2">
   <FatturaElettronicaHeader>
     <DatiTrasmissione>
-      <IdTrasmittente><IdPaese>IT</IdPaese><IdCodice>01234567890</IdCodice></IdTrasmittente>
+      <IdTrasmittente><IdPaese>IT</IdPaese><IdCodice>01234567897</IdCodice></IdTrasmittente>
       <ProgressivoInvio>00001</ProgressivoInvio>
       <FormatoTrasmissione>FPR12</FormatoTrasmissione>
       <CodiceDestinatario>ABCDEF1</CodiceDestinatario>
     </DatiTrasmissione>
     <CedentePrestatore>
       <DatiAnagrafici>
-        <IdFiscaleIVA><IdPaese>IT</IdPaese><IdCodice>01234567890</IdCodice></IdFiscaleIVA>
+        <IdFiscaleIVA><IdPaese>IT</IdPaese><IdCodice>01234567897</IdCodice></IdFiscaleIVA>
         <Anagrafica><Denominazione>Acme S.r.l.</Denominazione></Anagrafica>
         <RegimeFiscale>RF01</RegimeFiscale>
       </DatiAnagrafici>
@@ -277,7 +277,7 @@ Standard ordinary VAT rate (aliquota IVA) is **22%**; reduced rates 10%, 5%, 4%.
     </CedentePrestatore>
     <CessionarioCommittente>
       <DatiAnagrafici>
-        <IdFiscaleIVA><IdPaese>IT</IdPaese><IdCodice>09876543210</IdCodice></IdFiscaleIVA>
+        <IdFiscaleIVA><IdPaese>IT</IdPaese><IdCodice>09876543217</IdCodice></IdFiscaleIVA>
         <Anagrafica><Denominazione>Cliente S.p.A.</Denominazione></Anagrafica>
       </DatiAnagrafici>
       <Sede><Indirizzo>Via Po 7</Indirizzo><CAP>10124</CAP><Comune>Torino</Comune><Provincia>TO</Provincia><Nazione>IT</Nazione></Sede>
@@ -321,7 +321,7 @@ Standard ordinary VAT rate (aliquota IVA) is **22%**; reduced rates 10%, 5%, 4%.
 </p:FatturaElettronica>
 ```
 
-File name `IT01234567890_00001.xml`; transmitted to SdI (via PEC, web upload, SDICoop/SDIFTP web service) which returns a notification (RC consegna / NS scarto).
+File name `IT01234567897_00001.xml`; transmitted to SdI (via PEC, web upload, SDICoop/SDIFTP web service) which returns a notification (RC consegna / NS scarto).
 
 ---
 
@@ -435,7 +435,7 @@ Amounts in whole EUR (rounded). The combined-nomenclature code (**NC8**) and nat
 Testata: P.IVA 01234567890  Periodo 2026-05  Periodicità M  Sezione INTRA-1 bis
 
 INTRA-1 bis riga 1:
-  Codice IVA controparte ........ DE811234567
+  Codice IVA controparte ........ DE811234565
   Ammontare operazioni (EUR) ..... 15000
   Natura transazione ............. 1            (vendita ferma)
   Nomenclatura combinata (NC8) ... 84713000
@@ -466,7 +466,7 @@ Transmitted to the Agenzia delle Dogane by the 25th of June; the same supply als
 
 ---
 
-*Last updated: 2026-06-04 — confirm the active tracciato/schema version, codici, and Agenzia delle Entrate / SdI requirements against the current specifications before use.*
+*Last updated: 2026-09-28 — confirm the active tracciato/schema version, codici, and Agenzia delle Entrate / SdI requirements against the current specifications before use.*
 
 > **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
 

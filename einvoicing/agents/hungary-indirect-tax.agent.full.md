@@ -290,8 +290,8 @@ vehicle       registration plate (rendszám)
 ## Worked example (outline)
 
 ```
-header:  adószám=12345678-2-42, direction=intra-EU acquisition
-parties: consignor DE VAT DE123456789; consignee HU 12345678-2-42
+header:  adószám=12345676-2-42, direction=intra-EU acquisition
+parties: consignor DE VAT DE123456788; consignee HU 12345676-2-42
 route:   loading Wien → unloading Budapest XI., planned 2026-06-10
 item:    VTSZ 2204 (wine), gross 1,800 kg, value 4,200,000 HUF
 vehicle: rendszám ABC-123
@@ -313,7 +313,7 @@ Submitted to EKÁER before transport; NAV returns the 15-digit EKÁER number to 
 
 ---
 
-*Last updated: 2026-06-04 — confirm the current schema/version, identifiers, rounding, and deadline against current authority (nav.gov.hu) guidance before use.*
+*Last updated: 2026-09-27 — confirm the current schema/version, identifiers, rounding, and deadline against current authority (nav.gov.hu) guidance before use.*
 
 > **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
 
@@ -380,7 +380,7 @@ Footer        item count, totals
 ## Worked example (arrival, one line — outline)
 
 ```
-Header: period 2025-05, flow=arrival (beérkezés), reporter adószám=12345678-2-42
+Header: period 2025-05, flow=arrival (beérkezés), reporter adószám=12345676-2-42
 Line:
    CN8 = 85044090  (static converters)
    partner MS = AT (consignment)
@@ -408,7 +408,7 @@ Emitted as CSV/dataXML and submitted via KSH-ELEKTRA; a separate file covers dis
 
 ---
 
-*Last updated: 2026-05-31 — Intrastat thresholds, the CN nomenclature, and the KSH data structure change yearly; confirm the current thresholds, CN8 codes, required fields, file format, and deadline against current KSH (ksh.hu) guidance before use.*
+*Last updated: 2026-09-27 — Intrastat thresholds, the CN nomenclature, and the KSH data structure change yearly; confirm the current thresholds, CN8 codes, required fields, file format, and deadline against current KSH (ksh.hu) guidance before use.*
 
 > **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
 
@@ -481,7 +481,7 @@ Settlement    Output VAT − deductible input VAT
 ## Worked example (monthly, outline)
 
 ```
-Header: adószám=12345678-2-42, period=2025-05, frequency=monthly, type=eredeti
+Header: adószám=12345676-2-42, period=2025-05, frequency=monthly, type=eredeti
 Output: net 10,000,000 × 27% = 2,700,000 HUF
 Input:  deductible input VAT          1,800,000 HUF
 Settlement: 2,700,000 − 1,800,000 =     900,000 HUF payable (befizetendő)
@@ -504,7 +504,7 @@ Emitted as the year's 2565A ÁNYK XML (or submitted via eÁFA) and filed to NAV.
 
 ---
 
-*Last updated: 2026-05-31 — the VAT return form number changes yearly and NAV is migrating to eÁFA; confirm the current year's form/eÁFA channel, VAT rates, reclaim rules, and the deadline against current NAV (nav.gov.hu) guidance before use.*
+*Last updated: 2026-09-27 — the VAT return form number changes yearly and NAV is migrating to eÁFA; confirm the current year's form/eÁFA channel, VAT rates, reclaim rules, and the deadline against current NAV (nav.gov.hu) guidance before use.*
 
 > **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
 
@@ -568,7 +568,7 @@ M-summary lines reconciling to the 2565A input-VAT (levonható) lines
 ## Worked example (outline)
 
 ```
-Period 2026-01, taxpayer adószám=12345678-2-42
+Period 2026-01, taxpayer adószám=12345676-2-42
 M-line: supplier adószám=87654321, invoice no=2026/A/0042,
         adóalap=400,000 HUF, áthárított adó (27%)=108,000 HUF, teljesítés 2026-01-20
 … (one line per deductible domestic invoice) …
@@ -591,7 +591,7 @@ Emitted as the 2565M annex and filed with the 2565A via ÁNYK (→ eÁFA).
 
 ---
 
-*Last updated: 2026-06-02 — the M-sheet itemisation rules, form numbering (2565M) and the eÁFA transition change; confirm the current form version, itemisation rules, and deadlines against current NAV (nav.gov.hu) guidance before use.*
+*Last updated: 2026-09-27 — the M-sheet itemisation rules, form numbering (2565M) and the eÁFA transition change; confirm the current form version, itemisation rules, and deadlines against current NAV (nav.gov.hu) guidance before use.*
 
 > **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
 
@@ -654,10 +654,10 @@ Triangular:   middle-party triangular transactions flagged
 ## Worked example (outline)
 
 ```
-Header: adószám=12345678-2-42, period 2025-05, monthly, type=eredeti
-Supplies (goods):  AT  ATU12345678  4,000,000 HUF
-Acquisitions:      DE  DE811234567  2,500,000 HUF
-Services supplied: SK  SK2020999888    800,000 HUF
+Header: adószám=12345676-2-42, period 2025-05, monthly, type=eredeti
+Supplies (goods):  AT  ATU12345675  4,000,000 HUF
+Acquisitions:      DE  DE811234565  2,500,000 HUF
+Services supplied: SK  SK2020999882    800,000 HUF
 ```
 
 Emitted as the year's A60 ÁNYK XML and filed to NAV; totals reconcile with the period's VAT return.
@@ -675,7 +675,7 @@ Emitted as the year's A60 ÁNYK XML and filed to NAV; totals reconcile with the 
 
 ---
 
-*Last updated: 2026-05-31 — the A60 form number changes yearly; confirm the current form/schema, VIES requirements, place-of-supply rules, and the deadline against current NAV (nav.gov.hu) guidance before use.*
+*Last updated: 2026-09-27 — the A60 form number changes yearly; confirm the current form/schema, VIES requirements, place-of-supply rules, and the deadline against current NAV (nav.gov.hu) guidance before use.*
 
 > **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
 
@@ -738,7 +738,7 @@ settlement    output VAT − deductible input VAT ± carried-forward credit → 
 ## Worked example (outline)
 
 ```
-header:   adószám=12345678-2-42, period=2026-03, type=eredeti, schemaVersion=<current>
+header:   adószám=12345676-2-42, period=2026-03, type=eredeti, schemaVersion=<current>
 output:   net 10,000,000 × 27% = 2,700,000 HUF
 input:    deductible input VAT          1,800,000 HUF
 settle:   2,700,000 − 1,800,000 =        900,000 HUF payable (befizetendő)
@@ -760,7 +760,7 @@ Pulled draft compared to ledger, overrides applied, then pushed back over the e�
 
 ---
 
-*Last updated: 2026-06-04 — confirm the current schema/version, identifiers, rounding, and deadline against current authority (nav.gov.hu) guidance before use.*
+*Last updated: 2026-09-27 — confirm the current schema/version, identifiers, rounding, and deadline against current authority (nav.gov.hu) guidance before use.*
 
 > **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
 

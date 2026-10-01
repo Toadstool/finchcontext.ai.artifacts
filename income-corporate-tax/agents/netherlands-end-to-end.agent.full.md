@@ -508,7 +508,7 @@ All monetary facts carry `contextRef="ctx"`, `unitRef="EUR"`, and `decimals="0"`
 
 ## Worked example (end-to-end)
 
-A quarterly filer, **Voorbeeld Handel BV**, OB-nummer **NL001234567B01**, tijdvak **Q1 2026** (2026-01-01 → 2026-03-31):
+A quarterly filer, **Voorbeeld Handel BV**, OB-nummer **NL001234560B01**, tijdvak **Q1 2026** (2026-01-01 → 2026-03-31):
 
 | Item | Net omzet | BTW |
 |---|---|---|
@@ -531,7 +531,7 @@ Totals: 5a = 21,000 + 1,800 = **22,800**; 5b = **8,500**; 5c = 5g = **14,300** p
     xlink:href="http://www.nltaxonomie.nl/nt19/bd/20251203/entrypoints/bd-rpt-ob-aangifte.xsd"/>
   <xbrli:context id="ctx">
     <xbrli:entity>
-      <xbrli:identifier scheme="http://www.belastingdienst.nl/omzetbelastingnummer">NL001234567B01</xbrli:identifier>
+      <xbrli:identifier scheme="http://www.belastingdienst.nl/omzetbelastingnummer">NL001234560B01</xbrli:identifier>
     </xbrli:entity>
     <xbrli:period>
       <xbrli:startDate>2026-01-01</xbrli:startDate>
@@ -572,7 +572,7 @@ Normalisations shown: rate `21%` → btw recomputed `21% × 100,000 = 21,000`; `
 
 ---
 
-*Last updated: 2026-06-13 — verify the active Nederlandse Taxonomie (NT) version, the bd-rpt-ob-aangifte entrypoint concepts, rubriek definitions, and Digipoort/SBR submission rules against the current Belastingdienst specification before use.*
+*Last updated: 2026-09-27 — verify the active Nederlandse Taxonomie (NT) version, the bd-rpt-ob-aangifte entrypoint concepts, rubriek definitions, and Digipoort/SBR submission rules against the current Belastingdienst specification before use.*
 
 > **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
 
@@ -639,21 +639,21 @@ Convert intra-EU supplies into the Dutch ICP declaration (Opgaaf ICP) — per-cu
 
 ```
 customer_vat,country,amount,type
-DE811234567,DE,50000,goods
+DE811234565,DE,50000,goods
 FR40303265045,FR,15000,services
-BE0123456789,BE,8000,triangulation
+BE0123456749,BE,8000,triangulation
 ```
 
 ### After extraction + normalization (intermediate)
 
 ```json
 {
-  "supplier": { "vatId": "NL001234567B01" },
+  "supplier": { "vatId": "NL001234560B01" },
   "period": "2026-Q1",
   "lines": [
-    { "customerVatId": "DE811234567", "amount": 50000.00, "type": "goods" },
+    { "customerVatId": "DE811234565", "amount": 50000.00, "type": "goods" },
     { "customerVatId": "FR40303265045", "amount": 15000.00, "type": "services" },
-    { "customerVatId": "BE0123456789", "amount": 8000.00, "type": "triangulation" }
+    { "customerVatId": "BE0123456749", "amount": 8000.00, "type": "triangulation" }
   ],
   "total": 73000.00,
   "reconciliation": { "btw_rubriek_3b": 65000.00, "note": "goods+triangulation 58000 vs 3b; services reported separately" }
@@ -713,7 +713,7 @@ ICP declaration
 - [ ] Total recomputed and reconciled to rubriek 3b of the BTW-aangifte
 - [ ] Period and frequency match the VAT return; filed by the deadline
 
-*Last updated: 2026-06-26 — verify the ICP supply-type indicators, filing frequency and the rubriek 3b reconciliation rule against belastingdienst.nl before submitting.*
+*Last updated: 2026-09-28 — verify the ICP supply-type indicators, filing frequency and the rubriek 3b reconciliation rule against belastingdienst.nl before submitting.*
 
 > **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
 

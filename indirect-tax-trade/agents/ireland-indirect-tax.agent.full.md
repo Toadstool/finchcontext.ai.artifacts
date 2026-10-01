@@ -375,7 +375,7 @@ Convert intra-EU supplies into the Irish VIES statement — per-customer EU VAT 
 
 ```
 customer_vat,amount,kind
-DE811234567,50000,goods
+DE811234565,50000,goods
 FR40303265045,15000,services
 ```
 
@@ -386,7 +386,7 @@ FR40303265045,15000,services
   "supplier": { "vatNumber": "IE1234567T" },
   "period": "2026-03",
   "lines": [
-    { "customerVatId": "DE811234567", "amount": 50000.00, "indicator": 0 },
+    { "customerVatId": "DE811234565", "amount": 50000.00, "indicator": 0 },
     { "customerVatId": "FR40303265045", "amount": 15000.00, "indicator": 2 }
   ],
   "total": 65000.00
@@ -446,7 +446,7 @@ VIES statement
 - [ ] Total reconciled to the VAT3 intra-EU supplies
 - [ ] Filing frequency (monthly/quarterly) correct; filed by the 23rd on ROS
 
-*Last updated: 2026-06-26 — verify the VIES indicators, filing frequency/thresholds and the VAT3 reconciliation against revenue.ie before submitting.*
+*Last updated: 2026-09-28 — verify the VIES indicators, filing frequency/thresholds and the VAT3 reconciliation against revenue.ie before submitting.*
 
 > **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
 

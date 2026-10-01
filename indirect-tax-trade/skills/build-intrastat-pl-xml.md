@@ -51,7 +51,7 @@ Footer        totals, item count
 ## Worked example (dispatch, one line — outline)
 
 ```
-Header: period 2025-05, type=dispatch (wywóz), original, NIP=1234567890
+Header: period 2025-05, type=dispatch (wywóz), original, NIP=1234563218
 Line:
    CN8 = 84713000  (portable computers)
    partner MS = DE (destination)
@@ -80,4 +80,4 @@ Emitted as the Intrastat XML (dispatch) and submitted via PUESC; a separate XML 
 
 ---
 
-*Last updated: 2026-05-31 — Intrastat thresholds, the CN nomenclature, and required fields change yearly; confirm the current thresholds, CN8 codes, field requirements, and the deadline against current KAS / PUESC (puesc.gov.pl) guidance before use.*
+*Last updated: 2026-09-27 — Intrastat thresholds, the CN nomenclature, and required fields change yearly; confirm the current thresholds, CN8 codes, field requirements, and the deadline against current KAS / PUESC (puesc.gov.pl) guidance before use.*

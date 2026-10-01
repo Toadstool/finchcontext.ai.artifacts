@@ -70,7 +70,7 @@
 
 ## Calculation rules
 
-- **Special regimes** (5A/5B/5C): compute tax under the regime vs ordinary taxation; `saving = ordinary − regime` on the affected income. For 5C the exemption is `saving = exempt_share × marginal_rate`.
+- **Special regimes** (5A/5B/5C): compute tax under the regime vs ordinary taxation; `saving = ordinary − regime` on the affected income. For 5C the regime taxes only the non-exempt share, so `saving = tax(income) − tax(income × (1 − exempt_share))`; `income × exempt_share × marginal_rate` holds only when the whole exempt slice sits in the top bracket.
 - **E-payment rule**: `saving = shortfall × penalty_rate` avoided by covering the required e-payment percentage.
 - **Credit/relief levers** (donations, private pension, medical): `saving = eligible_base × rate`, capped.
 - Recompute from the taxpayer's figures; sum into `summary.total_estimated_saving_eur`.
@@ -132,7 +132,7 @@ arrival.
       "assumptions": "Tax credit on a 600 EUR donation above the eligibility threshold",
       "eligibility": "eligible: registered recipient, documented",
       "action": "Report the donation in the annual return",
-      "deadline": "2027-06-30",
+      "deadline": "2026-06-30",
       "confidence": "medium"
     }
   ],
@@ -172,4 +172,4 @@ Mandatory: `taxpayer`, at least one `recommendations[]`, `summary.total_estimate
 - [ ] Every figure flagged for current-year confirmation; missing inputs raised as questions
 - [ ] Output is valid JSON and the disclaimer is present
 
-*Last updated: 2026-06-19 — verify against the current Greek Income Tax Code brackets and special-regime conditions before use.*
+*Last updated: 2026-09-27 — verify against the current Greek Income Tax Code brackets and special-regime conditions before use.*

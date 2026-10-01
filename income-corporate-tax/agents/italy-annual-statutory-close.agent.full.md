@@ -303,7 +303,7 @@ Plus: €300.00 conguaglio refund credit formed in December, offset in the Janua
 {
   "modelYear": 2026,
   "incomeYear": 2025,
-  "sostituto": {"cf": "01234567890", "name": "Esempio S.r.l."},
+  "sostituto": {"cf": "01234567897", "name": "Esempio S.r.l."},
   "quadroST": [
     {"period": "01/2025", "tributo": "1001", "due": 6520.00, "paid": 6520.00, "paidDate": "2025-02-17"},
     {"period": "02/2025", "tributo": "1001", "due": 6480.00, "paid": 6480.00, "paidDate": "2025-03-17"},
@@ -327,7 +327,7 @@ Plus: €300.00 conguaglio refund credit formed in December, offset in the Janua
 ### Output — 770 quadri (schematic; render per the current specifiche tecniche)
 
 ```
-FRONTESPIZIO : CF 01234567890 ESEMPIO S.R.L. — quadri: ST, SV, SX
+FRONTESPIZIO : CF 01234567897 ESEMPIO S.R.L. — quadri: ST, SV, SX
 
 QUADRO ST — Sezione I (erario)
   riga 1: periodo 01/2025 · operate 6.520,00 · tributo 1001 · versato 6.520,00 · 17/02/2025
@@ -404,7 +404,7 @@ Modello 770
 
 ---
 
-*Last updated: 2026-07-04 — verify quadri/column layout, note codes, and the deadline against the current year's Modello 770 istruzioni and specifiche tecniche.*
+*Last updated: 2026-09-27 — verify quadri/column layout, note codes, and the deadline against the current year's Modello 770 istruzioni and specifiche tecniche.*
 
 > **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
 
@@ -610,7 +610,7 @@ Monetary facts carry `contextRef`, `unitRef="EUR"` and `decimals` (e.g. `0` for 
   <link:schemaRef xlink:type="simple"
     xlink:href="http://www.infocamere.it/.../itcc-ci-2018-11-04.xsd"/>
   <xbrli:context id="E2025">
-    <xbrli:entity><xbrli:identifier scheme="http://www.infocamere.it/codicefiscale">01234567890</xbrli:identifier></xbrli:entity>
+    <xbrli:entity><xbrli:identifier scheme="http://www.infocamere.it/codicefiscale">01234567897</xbrli:identifier></xbrli:entity>
     <xbrli:period><xbrli:instant>2025-12-31</xbrli:instant></xbrli:period>
   </xbrli:context>
   <xbrli:unit id="EUR"><xbrli:measure>iso4217:EUR</xbrli:measure></xbrli:unit>
@@ -645,7 +645,7 @@ Monetary facts carry `contextRef`, `unitRef="EUR"` and `decimals` (e.g. `0` for 
 
 ---
 
-*Last updated: 2026-06-04 — confirm the active tracciato/schema version, codici, and Agenzia delle Entrate / SdI requirements against the current specifications before use.*
+*Last updated: 2026-09-27 — confirm the active tracciato/schema version, codici, and Agenzia delle Entrate / SdI requirements against the current specifications before use.*
 
 > **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
 

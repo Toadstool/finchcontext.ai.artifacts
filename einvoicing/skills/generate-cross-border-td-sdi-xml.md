@@ -78,7 +78,7 @@ p:FatturaElettronica versione="FPR12"
     </DatiTrasmissione>
     <CedentePrestatore>
       <DatiAnagrafici>
-        <IdFiscaleIVA><IdPaese>DE</IdPaese><IdCodice>DE123456789</IdCodice></IdFiscaleIVA>
+        <IdFiscaleIVA><IdPaese>DE</IdPaese><IdCodice>DE123456788</IdCodice></IdFiscaleIVA>
         <Anagrafica><Denominazione>Lieferant GmbH</Denominazione></Anagrafica>
       </DatiAnagrafici>
       <Sede><Indirizzo>Hauptstrasse 5</Indirizzo><CAP>10115</CAP><Comune>Berlin</Comune><Nazione>DE</Nazione></Sede>

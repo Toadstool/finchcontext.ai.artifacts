@@ -76,7 +76,7 @@ periodo        : 202606
 cantidad legajos: 1
 
 # Registro de trabajador
-CUIL            : 20281234567
+CUIL            : 20281234561
 modalidad       : 008 (tiempo indeterminado)
 situacion revista: 01 (activo mes completo)
 obra social     : 123456

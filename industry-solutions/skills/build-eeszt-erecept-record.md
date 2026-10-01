@@ -40,7 +40,7 @@ result        EESZT prescription identifier (event id) for later dispensing
 ```
 header:    type=felírás, version=<current>
 prescriber: pecsétszám=12345, institution=<ID>
-patient:   TAJ=123456789, Kiss Anna
+patient:   TAJ=123456788, Kiss Anna
 product:   TTT=<kód>, 1 package, dosage 1×1 daily, jogcím=<támogatási kód>
 result:    EESZT event id=<assigned>
 ```
@@ -57,4 +57,4 @@ The event is recorded in EESZT; the pharmacy retrieves it by the event id, dispe
 - [ ] Sensitive-data handling per EESZT access-control rules
 
 ---
-*Last updated: 2026-06-04 — confirm the current schema/version, identifiers, rounding, and deadline against current authority (eeszt / e-egeszsegugy.gov.hu) guidance before use.*
+*Last updated: 2026-09-27 — confirm the current schema/version, identifiers, rounding, and deadline against current authority (eeszt / e-egeszsegugy.gov.hu) guidance before use.*

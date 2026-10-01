@@ -126,8 +126,8 @@ TDS deposited (24Q): as computed
 gross_salary = 1200000
 income_under_salaries = 1200000 - 75000 = 1125000
 total_income = 1125000
-tax (new-regime slabs, illustrative) = 64500 ; rebate 87A = 0 ; cess 4% = 2580
-total_tax_payable = 67080
+tax (new-regime slabs) = 52500 ; rebate 87A = 52500 (total income ≤ 1200000) ; cess 4% = 0
+total_tax_payable = 0
 ```
 
 ### Output — Form 16 Part B dataset
@@ -148,15 +148,15 @@ total_tax_payable = 67080
   "income_under_salaries": 1125000,
   "chapter_via": [],
   "total_income": 1125000,
-  "tax_on_income": 64500,
-  "rebate_87a": 0,
-  "cess": 2580,
-  "total_tax_payable": 67080,
-  "tds_deducted": 67080
+  "tax_on_income": 52500,
+  "rebate_87a": 52500,
+  "cess": 0,
+  "total_tax_payable": 0,
+  "tds_deducted": 0
 }
 ```
 
-Normalisations shown: gross salary summed `1200000 + 0 + 0`; new-regime standard deduction `75000` applied; income under salaries `1200000 − 75000 = 1125000`; cess `4% × 64500 = 2580`; total tax `64500 + 2580 = 67080`; `tds_deducted` reconciled to 24Q. (Slab tax is illustrative — recompute against the AY 2026-27 slabs.)
+Normalisations shown: gross salary summed `1200000 + 0 + 0`; new-regime standard deduction `75000` applied; income under salaries `1200000 − 75000 = 1125000`; slab tax `5% × 400000 + 10% × 325000 = 52500`; rebate 87A `52500` (total income ≤ 1200000, rebate capped at 60000); cess `4% × (52500 − 52500) = 0`; total tax `0`; `tds_deducted` reconciled to 24Q. (FY 2025-26 new-regime slabs and 87A threshold — recompute for any other year.)
 
 ---
 
@@ -172,4 +172,4 @@ Normalisations shown: gross salary summed `1200000 + 0 + 0`; new-regime standard
 
 ---
 
-*Last updated: 2026-06-13 — verify the assessment year's tax slabs, default-regime rules (115BAC), standard deduction, rebate 87A threshold, and Chapter VI-A limits before use.*
+*Last updated: 2026-09-27 — verify the assessment year's tax slabs, default-regime rules (115BAC), standard deduction, rebate 87A threshold, and Chapter VI-A limits before use.*

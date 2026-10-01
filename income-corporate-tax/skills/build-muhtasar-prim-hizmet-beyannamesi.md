@@ -75,7 +75,7 @@ Dönem 2026-05, İşveren VKN 1234567890, SGK İşyeri Sicil: 2-1234567...
     Ödenecek (stopaj + damga) ..........  47277.00
 
   PRİM VE HİZMET (SGK)
-    Çalışan: TCKN 12345678901, Meslek Kodu 2511.01
+    Çalışan: TCKN 12345678950, Meslek Kodu 2511.01
       Prim gün sayısı ..................       30
       Prim matrahı (taban–tavan içi) ... 30000.00
     (… diğer çalışanlar …)
@@ -98,4 +98,4 @@ Prepared in the **BDP** and submitted via **e-Beyanname**; GİB returns the **ta
 
 ---
 
-*Last updated: 2026-06-04 — confirm the active schema version, field codes, and GİB requirements against the current Gelir İdaresi Başkanlığı (Revenue Administration) specifications before use.*
+*Last updated: 2026-09-27 — confirm the active schema version, field codes, and GİB requirements against the current Gelir İdaresi Başkanlığı (Revenue Administration) specifications before use.*

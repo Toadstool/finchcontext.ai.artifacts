@@ -46,7 +46,7 @@ Czesc E/F   certification of residence / treaty basis, signatures
 
 ```
 Naglowek: IFT-2R(12), tax year 2025, purpose = złożenie
-Czesc B: płatnik NIP 1234567890
+Czesc B: płatnik NIP 1234563218
 Czesc C: beneficiary "Foo GmbH", country DE, foreign ID DE12345678
 Czesc D:
    Royalties: gross 200,000 PLN, treaty rate 5% → WHT 10,000 PLN (cert. of residence held)
@@ -69,4 +69,4 @@ Emitted as IFT-2R XML, submitted to KAS via e-Deklaracje, and a copy delivered t
 
 ---
 
-*Last updated: 2026-06-04 — confirm the current IFT-2R variant/version, WHT rates and pay-and-refund thresholds, residence-certificate requirements, rounding, and the deadline against current Ministerstwo Finansów / KAS (podatki.gov.pl) guidance before use.*
+*Last updated: 2026-09-27 — confirm the current IFT-2R variant/version, WHT rates and pay-and-refund thresholds, residence-certificate requirements, rounding, and the deadline against current Ministerstwo Finansów / KAS (podatki.gov.pl) guidance before use.*

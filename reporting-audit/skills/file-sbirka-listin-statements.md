@@ -48,7 +48,7 @@ Signature / channel data box message OR qualified e-signature via ePodatelna
 ## Worked example (small s.r.o., outline)
 
 ```
-Filer: IČO=12345678, registry court = Městský soud v Praze
+Filer: IČO=12345679, registry court = Městský soud v Praze
 Documents:
    Rozvaha 2025 (PDF), Příloha 2025 (PDF)   [small unaudited: P&L may be omitted]
    Rozhodnutí valné hromady o schválení a rozdělení zisku (PDF)
@@ -70,4 +70,4 @@ Submitted as a data-box message (or via the veřejný rejstřík ePodatelna); th
 
 ---
 
-*Last updated: 2026-06-04 — confirm the current size-category document requirements, accepted formats, the tax-administration onward-filing option, and deadlines against current Ministerstvo spravedlnosti / veřejný rejstřík (justice.cz, or.justice.cz) guidance before use.*
+*Last updated: 2026-09-27 — confirm the current size-category document requirements, accepted formats, the tax-administration onward-filing option, and deadlines against current Ministerstvo spravedlnosti / veřejný rejstřík (justice.cz, or.justice.cz) guidance before use.*

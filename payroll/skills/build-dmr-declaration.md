@@ -131,21 +131,21 @@ Notes: every `Remuneracao` is keyed by `NIF` + `CodRendimento` + `LocalObtencaoR
 
 ## Worked example (end-to-end)
 
-**Exemplo Empregador, Lda.** (NIF `501234567`) files the DMR for **June 2026**, first declaration. One employee, **NIF `198765432`**, was paid employment income (`A`) in the mainland (`C`) of `2000.00` gross, with `300.00` IRS withheld and `220.00` mandatory social-security contributions; no surcharge applies. Header totals: income `2000.00`, IRS `300.00`, surcharge `0.00`.
+**Exemplo Empregador, Lda.** (NIF `501234560`) files the DMR for **June 2026**, first declaration. One employee, **NIF `198765436`**, was paid employment income (`A`) in the mainland (`C`) of `2000.00` gross, with `300.00` IRS withheld and `220.00` mandatory social-security contributions; no surcharge applies. Header totals: income `2000.00`, IRS `300.00`, surcharge `0.00`.
 
 ### Input — payroll export (pasted)
 
 ```
-Empregador: Exemplo Empregador, Lda. | NIF 501 234 567 | Periodo 2026-06 | Tipo: primeira
-Funcionario: NIF 198 765 432 | Cod A | Zona Continente
+Empregador: Exemplo Empregador, Lda. | NIF 501 234 560 | Periodo 2026-06 | Tipo: primeira
+Funcionario: NIF 198 765 436 | Cod A | Zona Continente
   Rendimento bruto 2.000,00 | Retencao IRS 300,00 | Contrib. obrigatorias 220,00 | Sindical 0,00
 ```
 
 ### After extraction + normalisation (intermediate)
 
 ```
-NIFEmpregador 501234567 ; Ano 2026 ; Mes 06 ; TipoDeclaracao 1
-Remuneracao: NIF 198765432 ; CodRendimento A ; Local C ; Valor 2000.00 ; RetencaoIRS 300.00 ;
+NIFEmpregador 501234560 ; Ano 2026 ; Mes 06 ; TipoDeclaracao 1
+Remuneracao: NIF 198765436 ; CodRendimento A ; Local C ; Valor 2000.00 ; RetencaoIRS 300.00 ;
              Sobretaxa 0.00 ; RetencaoSobretaxa 0.00 ; ContribObrigatorias 220.00 ; QuotizacaoSindical 0.00
 Totais: TotalRendimentos 2000.00 ; TotalRetencoesIRS 300.00 ; TotalRetencoesSobretaxa 0.00
 ```
@@ -156,7 +156,7 @@ Totais: TotalRendimentos 2000.00 ; TotalRetencoesIRS 300.00 ; TotalRetencoesSobr
 <?xml version="1.0" encoding="UTF-8"?>
 <DMRAT xmlns="http://www.at.gov.pt/schemas/dmr">
   <Cabecalho>
-    <NIFEmpregador>501234567</NIFEmpregador>
+    <NIFEmpregador>501234560</NIFEmpregador>
     <AnoDeclaracao>2026</AnoDeclaracao>
     <MesDeclaracao>06</MesDeclaracao>
     <TipoDeclaracao>1</TipoDeclaracao>
@@ -167,7 +167,7 @@ Totais: TotalRendimentos 2000.00 ; TotalRetencoesIRS 300.00 ; TotalRetencoesSobr
   </Cabecalho>
   <Quadro>
     <Remuneracao>
-      <NIF>198765432</NIF>
+      <NIF>198765436</NIF>
       <CodRendimento>A</CodRendimento>
       <LocalObtencaoRendimentos>C</LocalObtencaoRendimentos>
       <Valor>2000.00</Valor>
@@ -181,7 +181,7 @@ Totais: TotalRendimentos 2000.00 ; TotalRetencoesIRS 300.00 ; TotalRetencoesSobr
 </DMRAT>
 ```
 
-Normalisations shown: employer NIF `501 234 567` → `501234567`; beneficiary NIF `198 765 432` → `198765432` (9 digits, no spaces); period → `AnoDeclaracao 2026` / `MesDeclaracao 06`; type "primeira" → `TipoDeclaracao 1` (so `ReferenciaDeclaracao` empty); zone "Continente" → `C`; amounts `2.000,00` → `2000.00` (dot decimal, 2 dp); header totals recomputed from the single record (`TotalRendimentos 2000.00`, `TotalRetencoesIRS 300.00`, `TotalRetencoesSobretaxa 0.00`). The Segurança Social side (DRI) is filed separately and is not part of this XML.
+Normalisations shown: employer NIF `501 234 560` → `501234560`; beneficiary NIF `198 765 436` → `198765436` (9 digits, no spaces); period → `AnoDeclaracao 2026` / `MesDeclaracao 06`; type "primeira" → `TipoDeclaracao 1` (so `ReferenciaDeclaracao` empty); zone "Continente" → `C`; amounts `2.000,00` → `2000.00` (dot decimal, 2 dp); header totals recomputed from the single record (`TotalRendimentos 2000.00`, `TotalRetencoesIRS 300.00`, `TotalRetencoesSobretaxa 0.00`). The Segurança Social side (DRI) is filed separately and is not part of this XML.
 
 ---
 
@@ -199,4 +199,4 @@ Normalisations shown: employer NIF `501 234 567` → `501234567`; beneficiary NI
 
 ---
 
-*Last updated: 2026-06-13 — verify the active AT DMR schema, the `CodRendimento`/zone code lists, the applicability of the IRS sobretaxa, and the monthly submission deadline against the current AT specification before use.*
+*Last updated: 2026-09-27 — verify the active AT DMR schema, the `CodRendimento`/zone code lists, the applicability of the IRS sobretaxa, and the monthly submission deadline against the current AT specification before use.*

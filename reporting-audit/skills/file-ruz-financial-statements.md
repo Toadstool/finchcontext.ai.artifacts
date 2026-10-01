@@ -44,7 +44,7 @@ Poznámky (notes):                        structured + textual disclosures
 ## Worked example (outline)
 
 ```
-General: IČO=12345678, ALFA s.r.o., malá účtovná jednotka, balance-sheet date 2025-12-31, riadna
+General: IČO=12345679, ALFA s.r.o., malá účtovná jednotka, balance-sheet date 2025-12-31, riadna
 Súvaha:  Aktíva spolu 4,000,000 = Pasíva spolu 4,000,000  ✓  (+ prior-period column)
 VZaS:    Výnosy 9,000,000 − Náklady 8,500,000 → výsledok hospodárenia 500,000
 Poznámky: structured + textual disclosures; auditor's report attached if required
@@ -65,4 +65,4 @@ The structured statements are filed electronically to the RÚZ.
 
 ---
 
-*Last updated: 2026-05-31 — RÚZ templates, entity-size thresholds, and deadlines may change; confirm the current form template for your entity type, attachment requirements, and the deadline against current Register účtovných závierok / Finančná správa (registeruz.sk, financnasprava.sk) guidance before use.*
+*Last updated: 2026-09-27 — RÚZ templates, entity-size thresholds, and deadlines may change; confirm the current form template for your entity type, attachment requirements, and the deadline against current Register účtovných závierok / Finančná správa (registeruz.sk, financnasprava.sk) guidance before use.*

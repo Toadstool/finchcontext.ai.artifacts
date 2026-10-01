@@ -41,7 +41,7 @@ Dział 5    Selected categories: persons by age/education, disabled, foreigners 
 
 ## Worked example (outline)
 ```
-Z-06 — REGON 012345678, year 2025, PKD 25.62.Z
+Z-06 — REGON 012345675, year 2025, PKD 25.62.Z
 Dział 1: pracujący at 31.12 = 60 (women 22); full-time 55, part-time 5
 Dział 2: average paid employment 58.0
 Dział 3: gross wages total 5,760 (tys. zł): base 4,900, bonuses 600, overtime 180, awards 80
@@ -62,4 +62,4 @@ Submitted electronically via the GUS Portal Sprawozdawczy; employment and wages 
 
 ---
 
-*Last updated: 2026-06-04 — confirm the current Z-06 form edition, the average-employment computation method, reporting units/precision, and the annual deadline against current GUS (stat.gov.pl / Portal Sprawozdawczy) guidance before use.*
+*Last updated: 2026-09-27 — confirm the current Z-06 form edition, the average-employment computation method, reporting units/precision, and the annual deadline against current GUS (stat.gov.pl / Portal Sprawozdawczy) guidance before use.*

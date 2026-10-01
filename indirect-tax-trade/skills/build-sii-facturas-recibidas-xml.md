@@ -172,7 +172,7 @@ Every required element appears above. Foreign suppliers use `sii:IDOtro` (with `
 
 ## Worked example (end-to-end)
 
-Taxpayer **EMPRESA RECEPTORA SL** (NIF `B12345678`) registers an ordinary received invoice from supplier **PROVEEDOR EJEMPLO SA** (NIF `A87654321`): 2026 period `03`, base 1000.00 at 21% → CuotaSoportada 210.00, fully deductible (CuotaDeducible 210.00), ImporteTotal 1210.00, accounting registration date 18-03-2026.
+Taxpayer **EMPRESA RECEPTORA SL** (NIF `B12345674`) registers an ordinary received invoice from supplier **PROVEEDOR EJEMPLO SA** (NIF `A87654323`): 2026 period `03`, base 1000.00 at 21% → CuotaSoportada 210.00, fully deductible (CuotaDeducible 210.00), ImporteTotal 1210.00, accounting registration date 18-03-2026.
 
 ```xml
 <?xml version="1.0" encoding="UTF-8"?>
@@ -183,7 +183,7 @@ Taxpayer **EMPRESA RECEPTORA SL** (NIF `B12345678`) registers an ordinary receiv
     <sii:IDVersionSii>1.1</sii:IDVersionSii>
     <sii:Titular>
       <sii:NombreRazon>EMPRESA RECEPTORA SL</sii:NombreRazon>
-      <sii:NIF>B12345678</sii:NIF>
+      <sii:NIF>B12345674</sii:NIF>
     </sii:Titular>
     <sii:TipoComunicacion>A0</sii:TipoComunicacion>
   </sii:Cabecera>
@@ -194,7 +194,7 @@ Taxpayer **EMPRESA RECEPTORA SL** (NIF `B12345678`) registers an ordinary receiv
     </sii:PeriodoLiquidacion>
     <siiLR:IDFactura>
       <sii:IDEmisorFactura>
-        <sii:NIF>A87654321</sii:NIF>
+        <sii:NIF>A87654323</sii:NIF>
       </sii:IDEmisorFactura>
       <sii:NumSerieFacturaEmisor>FRA-2026-0042</sii:NumSerieFacturaEmisor>
       <sii:FechaExpedicionFacturaEmisor>15-03-2026</sii:FechaExpedicionFacturaEmisor>
@@ -217,7 +217,7 @@ Taxpayer **EMPRESA RECEPTORA SL** (NIF `B12345678`) registers an ordinary receiv
       <sii:FechaRegContable>18-03-2026</sii:FechaRegContable>
       <sii:Contraparte>
         <sii:NombreRazon>PROVEEDOR EJEMPLO SA</sii:NombreRazon>
-        <sii:NIF>A87654321</sii:NIF>
+        <sii:NIF>A87654323</sii:NIF>
       </sii:Contraparte>
     </siiLR:FacturaRecibida>
   </siiLR:RegistroLRFacturasRecibidas>

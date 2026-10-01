@@ -49,21 +49,21 @@
 
 ```
 customer_vat,country,amount,type
-DE811234567,DE,50000,goods
+DE811234565,DE,50000,goods
 FR40303265045,FR,15000,services
-BE0123456789,BE,8000,triangulation
+BE0123456749,BE,8000,triangulation
 ```
 
 ### After extraction + normalization (intermediate)
 
 ```json
 {
-  "supplier": { "vatId": "NL001234567B01" },
+  "supplier": { "vatId": "NL001234560B01" },
   "period": "2026-Q1",
   "lines": [
-    { "customerVatId": "DE811234567", "amount": 50000.00, "type": "goods" },
+    { "customerVatId": "DE811234565", "amount": 50000.00, "type": "goods" },
     { "customerVatId": "FR40303265045", "amount": 15000.00, "type": "services" },
-    { "customerVatId": "BE0123456789", "amount": 8000.00, "type": "triangulation" }
+    { "customerVatId": "BE0123456749", "amount": 8000.00, "type": "triangulation" }
   ],
   "total": 73000.00,
   "reconciliation": { "btw_rubriek_3b": 65000.00, "note": "goods+triangulation 58000 vs 3b; services reported separately" }
@@ -123,4 +123,4 @@ ICP declaration
 - [ ] Total recomputed and reconciled to rubriek 3b of the BTW-aangifte
 - [ ] Period and frequency match the VAT return; filed by the deadline
 
-*Last updated: 2026-06-26 — verify the ICP supply-type indicators, filing frequency and the rubriek 3b reconciliation rule against belastingdienst.nl before submitting.*
+*Last updated: 2026-09-28 — verify the ICP supply-type indicators, filing frequency and the rubriek 3b reconciliation rule against belastingdienst.nl before submitting.*

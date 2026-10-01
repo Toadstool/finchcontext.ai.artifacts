@@ -55,7 +55,7 @@ Settlement    Output VAT − deductible input VAT
 ## Worked example (monthly, outline)
 
 ```
-Header: adószám=12345678-2-42, period=2025-05, frequency=monthly, type=eredeti
+Header: adószám=12345676-2-42, period=2025-05, frequency=monthly, type=eredeti
 Output: net 10,000,000 × 27% = 2,700,000 HUF
 Input:  deductible input VAT          1,800,000 HUF
 Settlement: 2,700,000 − 1,800,000 =     900,000 HUF payable (befizetendő)
@@ -78,4 +78,4 @@ Emitted as the year's 2565A ÁNYK XML (or submitted via eÁFA) and filed to NAV.
 
 ---
 
-*Last updated: 2026-05-31 — the VAT return form number changes yearly and NAV is migrating to eÁFA; confirm the current year's form/eÁFA channel, VAT rates, reclaim rules, and the deadline against current NAV (nav.gov.hu) guidance before use.*
+*Last updated: 2026-09-27 — the VAT return form number changes yearly and NAV is migrating to eÁFA; confirm the current year's form/eÁFA channel, VAT rates, reclaim rules, and the deadline against current NAV (nav.gov.hu) guidance before use.*

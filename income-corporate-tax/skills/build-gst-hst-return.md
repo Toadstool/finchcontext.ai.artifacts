@@ -71,7 +71,7 @@ A quarterly filer in Ontario (HST 13%): $200,000 taxable sales, $26,000 HST coll
 
 ```
 GST/HST NETFILE — Form GST34
-Business Number:        123456789 RT0001
+Business Number:        123456782 RT0001
 Reporting period:       2025-04-01 to 2025-06-30
 
 Line 101  Sales and other revenue ............... 200,000.00

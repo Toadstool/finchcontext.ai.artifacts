@@ -305,7 +305,7 @@ Saldosteuersatz method skips Ziffern 400–479: report turnover in 200/299 and a
 
 ## Worked example (end-to-end)
 
-**Muster GmbH**, MWST-Nr **CHE-123.456.789 MWST**, effective method, Q1 2026:
+**Muster GmbH**, MWST-Nr **CHE-123.456.788 MWST**, effective method, Q1 2026:
 
 | Item | Net CHF | VAT CHF |
 |---|---|---|
@@ -319,7 +319,7 @@ Totals: 299 = 150,000 − 30,000 = **120,000** taxable; 399 = 8,100 + 520 = **8,
 
 ```json
 {
-  "vatNumber": "CHE-123.456.789 MWST",
+  "vatNumber": "CHE-123.456.788 MWST",
   "method": "effective",
   "period": { "year": 2026, "quarter": 1 },
   "currency": "CHF",
@@ -356,7 +356,7 @@ Normalisations shown: output tax recomputed (8.1% × 100,000 = 8,100; 2.6% × 20
 
 ---
 
-*Last updated: 2026-06-24 — verify the current ESTV MWST rates, Ziffer definitions, the effective/Saldosteuersatz rules and SuisseTax submission requirements against the active ESTV specification before use.*
+*Last updated: 2026-09-27 — verify the current ESTV MWST rates, Ziffer definitions, the effective/Saldosteuersatz rules and SuisseTax submission requirements against the active ESTV specification before use.*
 
 > **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
 
@@ -433,7 +433,7 @@ Input tax per accounts: 182,000
 
 ```json
 {
-  "business": { "uid": "CHE-123.456.789 MWST" },
+  "business": { "uid": "CHE-123.456.788 MWST" },
   "year": 2025,
   "turnover": {
     "declared": 4000000.00,
@@ -501,7 +501,7 @@ VAT annual reconciliation
 - [ ] Net correction recomputed and explained
 - [ ] Finalisation correction filed within 180 days of year-end via ESTV
 
-*Last updated: 2026-06-26 — verify the Swiss VAT rates, the finalisation deadline and reconciliation rules (MWSTG art. 72) against estv.admin.ch before filing.*
+*Last updated: 2026-09-27 — verify the Swiss VAT rates, the finalisation deadline and reconciliation rules (MWSTG art. 72) against estv.admin.ch before filing.*
 
 > **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
 
@@ -797,7 +797,7 @@ Convert a payroll register into the Swiss swissdec ELM salary declaration and pe
 
 ```json
 {
-  "employer": { "ahvAccount": "...", "uid": "CHE-123.456.789" },
+  "employer": { "ahvAccount": "...", "uid": "CHE-123.456.788" },
   "period": { "year": 2026, "month": 3 },
   "currency": "CHF",
   "employee": {

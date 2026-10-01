@@ -98,7 +98,7 @@ KEDU
 Gross base 6,000 PLN; standard codes:
 
 ```
-RCA — insured PESEL=85011512345, title code 0110:
+RCA — insured PESEL=85011512359, title code 0110:
    Pension   base 6000.00 × 19.52% = 1171.20  (insured 585.60 / payer 585.60)
    Disability base 6000.00 × 8%     =  480.00  (insured 90.00 / payer 390.00)
    Sickness  base 6000.00 × 2.45%   =  147.00  (insured)
@@ -125,7 +125,7 @@ The DRA + RCA are emitted within a KEDU XML and submitted via Płatnik/ePłatnik
 
 ---
 
-*Last updated: 2026-05-31 — ZUS contribution rates, base limits, and KEDU templates change; confirm the current DRA/RCA template version, the year's rates and annual base limit, and the payer-specific accident rate and deadline against current ZUS (bip.zus.pl) guidance before use.*
+*Last updated: 2026-09-27 — ZUS contribution rates, base limits, and KEDU templates change; confirm the current DRA/RCA template version, the year's rates and annual base limit, and the payer-specific accident rate and deadline against current ZUS (bip.zus.pl) guidance before use.*
 
 > **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
 
@@ -188,8 +188,8 @@ KEDU
 
 ## Worked example (outline)
 ```
-KEDU (płatnik NIP 1234567890, REGON ..., 4 documents)
-  doc 01  ZUA  new hire PESEL 90010112345, title 011000, from 2025-06-01
+KEDU (płatnik NIP 1234563218, REGON ..., 4 documents)
+  doc 01  ZUA  new hire PESEL 90010112349, title 011000, from 2025-06-01
   doc 02  RCA  same insured — June contributions
   doc 03  RSA  same insured — sick-pay break 2025-06-10..16
   doc 04  DRA  payer summary June 2025 = Σ RCA
@@ -209,7 +209,7 @@ Emitted as one KEDU XML and submitted via Płatnik/ePłatnik (PUE/eZUS) to ZUS; 
 
 ---
 
-*Last updated: 2026-06-04 — confirm the current KEDU/Płatnik schema and the DRA/RCA/RSA/ZUA/ZWUA/ZZA template versions (revised May 2025) and deadlines against current ZUS (zus.pl) guidance before use.*
+*Last updated: 2026-09-27 — confirm the current KEDU/Płatnik schema and the DRA/RCA/RSA/ZUA/ZWUA/ZZA template versions (revised May 2025) and deadlines against current ZUS (zus.pl) guidance before use.*
 
 > **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
 
@@ -281,7 +281,7 @@ KEDU (header: płatnik NIP/REGON, producer, document set)
 
 ```
 New hire 2025-06-01, employment contract:
-  ZUA  PESEL=90010112345, kod tytułu=011000, insurances: E,R,C,W,Z, data 2025-06-01
+  ZUA  PESEL=90010112349, kod tytułu=011000, insurances: E,R,C,W,Z, data 2025-06-01
 Sick leave 2025-06-10..2025-06-16 (7 days), 80% sick pay:
   RSA  kod tytułu=011000, kod świadczenia/przerwy=331 (employer sick pay),
        okres 2025-06-10..2025-06-16, dni=7, kwota=…
@@ -304,7 +304,7 @@ Packaged in a KEDU XML and sent via Płatnik/ePłatnik (PUE/eZUS).
 
 ---
 
-*Last updated: 2026-06-02 — ZUS document templates, insurance-title codes, and break/benefit code tables change; confirm the current Płatnik/KEDU schema versions, code tables, and deadlines against current ZUS (zus.pl) guidance before use.*
+*Last updated: 2026-09-27 — ZUS document templates, insurance-title codes, and break/benefit code tables change; confirm the current Płatnik/KEDU schema versions, code tables, and deadlines against current ZUS (zus.pl) guidance before use.*
 
 > **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
 
@@ -365,8 +365,8 @@ KEDU
 
 ## Worked example (outline)
 ```
-ZSWA report year 2025, purpose = original, płatnik NIP 1234567890
-Insured PESEL 80050512345 "Jan Kowalski":
+ZSWA report year 2025, purpose = original, płatnik NIP 1234563218
+Insured PESEL 80050512359 "Jan Kowalski":
    period 2025-01-01..2025-12-31, Annex 1 point 24 (work in special conditions),
    full-time dimension
 ```
@@ -385,7 +385,7 @@ Packaged in a KEDU XML and submitted via Płatnik/ePłatnik (PUE/eZUS); periods 
 
 ---
 
-*Last updated: 2026-06-04 — confirm the current ZSWA template, the Annex 1/2 point catalogue, and the filing deadline against current ZUS (zus.pl) guidance before use.*
+*Last updated: 2026-09-27 — confirm the current ZSWA template, the Annex 1/2 point catalogue, and the filing deadline against current ZUS (zus.pl) guidance before use.*
 
 > **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
 

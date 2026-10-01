@@ -69,7 +69,7 @@ A biweekly employee laid off due to shortage of work:
 
 ```
 Service Canada — Record of Employment (ROE Web)
-Block 5  CRA Payroll Account ...... 123456789RP0001
+Block 5  CRA Payroll Account ...... 123456782RP0001
 Block 8  SIN ...................... 123 456 782
 Block 9  Employee ................. Singh, Amrit
 Block 6  Pay period type .......... Biweekly
@@ -106,4 +106,4 @@ Block 18  Comments ................. Position eliminated.
 
 ---
 
-*Last updated: 2026-06-04 — confirm the active schema version, field codes, and CRA portal requirements against the current Canada Revenue Agency specifications before use.*
+*Last updated: 2026-09-27 — confirm the active schema version, field codes, and CRA portal requirements against the current Canada Revenue Agency specifications before use.*

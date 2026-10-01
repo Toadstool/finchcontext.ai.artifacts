@@ -83,7 +83,7 @@ Totals        Σ per fund and grand total → amount payable
 ## Worked example (one employee, outline)
 
 ```
-Header: IČO=12345678, employer no.=1234567890, period 2025-05 (v2026 schema once effective)
+Header: IČO=12345679, employer no.=1234567890, period 2025-05 (v2026 schema once effective)
 Insured: rodné číslo …, base 1,000.00 EUR
    pension, disability, sickness, unemployment, guarantee, accident, reserve fund
    employee side + employer side per fund
@@ -105,7 +105,7 @@ Emitted as the MVP XML and submitted via Sociálna poisťovňa e-Služby.
 
 ---
 
-*Last updated: 2026-05-31 — Sociálna poisťovňa rates, the maximum assessment base, and the MVP schema change (v2026 from 01/2026); confirm the current rates, base cap, schema version, and deadline against current Sociálna poisťovňa (socpoist.sk) guidance before use.*
+*Last updated: 2026-09-27 — Sociálna poisťovňa rates, the maximum assessment base, and the MVP schema change (v2026 from 01/2026); confirm the current rates, base cap, schema version, and deadline against current Sociálna poisťovňa (socpoist.sk) guidance before use.*
 
 > **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
 
@@ -258,7 +258,7 @@ Súčet / totals      Σ per fund and grand total → amount payable
 
 ## Worked example (outline)
 ```
-Hlavička: IČO=12345678, employer no.=1234567890, period 2025-05 (v2026 schema)
+Hlavička: IČO=12345679, employer no.=1234567890, period 2025-05 (v2026 schema)
 Insured: rodné číslo …, income for period 2025-02, base 800.00 EUR
    pension, disability, sickness, unemployment, guarantee, accident, reserve fund
    employee side + employer side per fund
@@ -278,7 +278,7 @@ Emitted as the VPP XML and submitted via Sociálna poisťovňa e-Služby, alongs
 
 ---
 
-*Last updated: 2026-06-04 — confirm the current schema/version, rates, maximum assessment base, identifiers, rounding, and deadline against current Sociálna poisťovňa (socpoist.sk) guidance before use.*
+*Last updated: 2026-09-27 — confirm the current schema/version, rates, maximum assessment base, identifiers, rounding, and deadline against current Sociálna poisťovňa (socpoist.sk) guidance before use.*
 
 > **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
 
@@ -338,7 +338,7 @@ Per poistenec — repeating, one per event:
 
 ## Worked example (outline)
 ```
-Hlavička: IČO=12345678, insurer=VšZP, employer no.=…
+Hlavička: IČO=12345679, insurer=VšZP, employer no.=…
 Event 1: rodné číslo …, kód=start of insurance, dátum 2025-05-01
 Event 2: rodné číslo …, kód=end of insurance,   dátum 2025-05-31
 (separate notification produced for Dôvera / Union employees)
@@ -357,7 +357,7 @@ Emitted as the Oznámenie XML and submitted via the insurer's ePobočka before t
 
 ---
 
-*Last updated: 2026-06-04 — confirm the current schema/version, event code lists, identifiers, and notification deadline against current health-insurer (vszp.sk / dovera.sk / union.sk) guidance before use.*
+*Last updated: 2026-09-27 — confirm the current schema/version, event code lists, identifiers, and notification deadline against current health-insurer (vszp.sk / dovera.sk / union.sk) guidance before use.*
 
 > **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
 
@@ -420,7 +420,7 @@ Súčet / totals      Σ employee + employer advances → amount payable to that
 
 ## Worked example (outline)
 ```
-Hlavička: IČO=12345678, insurer=VšZP, employer no.=…, period 2025-05, type=riadny
+Hlavička: IČO=12345679, insurer=VšZP, employer no.=…, period 2025-05, type=riadny
 Insured: rodné číslo …, base 1,000.00 EUR
    employee advance (employee rate × base)
    employer advance (employer rate × base)
@@ -441,7 +441,7 @@ Emitted as the Form 514 XML and submitted via the insurer's ePobočka; totals re
 
 ---
 
-*Last updated: 2026-06-04 — confirm the current Form 514 schema/version, premium rates, assessment-base limits, identifiers, rounding, and deadline against current health-insurer (vszp.sk / dovera.sk / union.sk) guidance before use.*
+*Last updated: 2026-09-27 — confirm the current Form 514 schema/version, premium rates, assessment-base limits, identifiers, rounding, and deadline against current health-insurer (vszp.sk / dovera.sk / union.sk) guidance before use.*
 
 > **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
 

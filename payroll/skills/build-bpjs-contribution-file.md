@@ -90,4 +90,4 @@ Uploaded as the monthly iuran file in **SIPP Online** (Ketenagakerjaan) and **e-
 
 ---
 
-*Last updated: 2026-06-04 — confirm the active schema version, field codes, and DJP/Coretax requirements against the current Direktorat Jenderal Pajak specifications before use.*
+*Last updated: 2026-09-27 — confirm the active contribution rates, wage ceilings, JKK risk-class table, and upload layout against the current BPJS Ketenagakerjaan (SIPP Online) and BPJS Kesehatan (e-Dabu) specifications before use.*

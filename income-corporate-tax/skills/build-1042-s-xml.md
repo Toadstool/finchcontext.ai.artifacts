@@ -217,7 +217,7 @@ Withholding agent **GLOBAL CUSTODY BANK** (EIN `98-7654321`, chapter 3 status `0
       <CountryCode>DE</CountryCode>
       <Ch3StatusCode>16</Ch3StatusCode>
       <Ch4StatusCode>15</Ch4StatusCode>
-      <ForeignTIN>DE123456789</ForeignTIN>
+      <ForeignTIN>DE123456788</ForeignTIN>
       <LOBCode>01</LOBCode>
     </Recipient>
   </Form1042S>
@@ -243,4 +243,4 @@ Normalisations shown: EIN `98-7654321` → `987654321` (hyphen stripped); recipi
 
 ---
 
-*Last updated: 2026-06-13 — verify the current IRIS Form 1042-S XML schema element names, the income/exemption/chapter-3/chapter-4 status and LOB code lists, the 10-return e-file threshold, and the Form 1042 reconciliation against the current IRS instructions and Publication 1187 before use.*
+*Last updated: 2026-09-27 — verify the current IRIS Form 1042-S XML schema element names, the income/exemption/chapter-3/chapter-4 status and LOB code lists, the 10-return e-file threshold, and the Form 1042 reconciliation against the current IRS instructions and Publication 1187 before use.*

@@ -75,7 +75,7 @@
 
 - **Sonderausgaben / Werbungskosten** (Rürup, donations, home office): `saving = min(amount, ceiling) × marginal_rate`.
 - **Steuerermäßigung credits** (§35a handwerker/haushaltsnah): `saving = labour_cost × 20%`, capped (€1,200 / €4,000); a direct reduction of tax due.
-- **Spekulationsfrist**: if the holding period is met, `saving = unrealised_gain × (Abgeltungsteuer 25% + Soli + any church tax)` avoided.
+- **Spekulationsfrist**: if the holding period is met, `saving = unrealised_gain × marginal_rate` avoided (§23 gains are taxed at the personal income-tax rate, not the 25% Abgeltungsteuer).
 - **Sparer-Pauschbetrag**: `saving = min(capital_income, allowance) × 26.375%` (incl. *Soli*).
 - Recompute every total from the taxpayer's figures; sum into `summary.total_estimated_saving_eur`.
 
@@ -122,8 +122,8 @@ Goal: cut this year's tax and start retirement saving.
       "lever": "spekulationsfrist",
       "title": "Hold crypto past the one-year period",
       "legal_basis": "EStG 23",
-      "estimated_saving_eur": 1583,
-      "assumptions": "6000 EUR gain that becomes tax-free after 12 months, vs ~26.375% otherwise",
+      "estimated_saving_eur": 2520,
+      "assumptions": "6000 EUR gain that becomes tax-free after 12 months, vs the 42% marginal rate otherwise",
       "eligibility": "eligible: private sale, held over one year at disposal",
       "action": "Defer the sale until the one-year holding period is documented",
       "deadline": "2026-12-31",
@@ -153,7 +153,7 @@ Goal: cut this year's tax and start retirement saving.
     }
   ],
   "summary": {
-    "total_estimated_saving_eur": 6479,
+    "total_estimated_saving_eur": 7416,
     "disclaimer": "Estimates only. Re-confirm all ceilings and rates against the current Jahressteuergesetz; this is not Steuerberatung."
   }
 }
@@ -188,4 +188,4 @@ Mandatory: `taxpayer`, at least one `recommendations[]`, `summary.total_estimate
 - [ ] Every figure flagged for current-year confirmation; missing inputs raised as questions
 - [ ] Output is valid JSON and the disclaimer is present
 
-*Last updated: 2026-06-19 — verify against the current Einkommensteuertarif and Jahressteuergesetz before use.*
+*Last updated: 2026-09-27 — verify against the current Einkommensteuertarif and Jahressteuergesetz before use.*

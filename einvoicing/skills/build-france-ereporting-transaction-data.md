@@ -39,7 +39,7 @@ Récapitulatif: totaux par taux, par type de flux
 ---
 ## Worked example (outline)
 ```
-En-tête: SIREN 123456789, TVA FR32123456789, période 2026-09, flux e-reporting
+En-tête: SIREN 123456782, TVA FR11123456782, période 2026-09, flux e-reporting
 B2C agrégé: base 20% = 50,000 ; TVA = 10,000 ; nb transactions = 1,240
 Intra-UE B2B (exporté/exonéré): base = 30,000 ; motif exonération intra-UE
 Encaissements (services): opération SVC-77, encaissé 2026-09-15, 1,200 TTC, exigibilité TVA

@@ -976,7 +976,7 @@ Footer        totals, item count
 ## Worked example (dispatch, one line — outline)
 
 ```
-Header: period 2025-05, type=dispatch (wywóz), original, NIP=1234567890
+Header: period 2025-05, type=dispatch (wywóz), original, NIP=1234563218
 Line:
    CN8 = 84713000  (portable computers)
    partner MS = DE (destination)
@@ -1005,7 +1005,7 @@ Emitted as the Intrastat XML (dispatch) and submitted via PUESC; a separate XML 
 
 ---
 
-*Last updated: 2026-05-31 — Intrastat thresholds, the CN nomenclature, and required fields change yearly; confirm the current thresholds, CN8 codes, field requirements, and the deadline against current KAS / PUESC (puesc.gov.pl) guidance before use.*
+*Last updated: 2026-09-27 — Intrastat thresholds, the CN nomenclature, and required fields change yearly; confirm the current thresholds, CN8 codes, field requirements, and the deadline against current KAS / PUESC (puesc.gov.pl) guidance before use.*
 
 > **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
 
@@ -1070,14 +1070,14 @@ Part E          Intra-Community SERVICES: per counterparty
 
 ```
 Naglowek: period 2025-05, purpose = złożenie (original)
-Podmiot: NIP = PL1234567890
+Podmiot: NIP = PL1234563218
 Part C (WDT):
-   DE  DE811234567   120,000 PLN
-   CZ  CZ12345678      45,000 PLN
+   DE  DE811234565   120,000 PLN
+   CZ  CZ12345679      45,000 PLN
 Part D (WNT):
-   DE  DE998877665     30,000 PLN
+   DE  DE998877660     30,000 PLN
 Part E (services):
-   FR  FR12345678901   18,000 PLN
+   FR  FR36345678908   18,000 PLN
 ```
 
 Emitted as the VAT-UE XML and submitted through e-Deklaracje to KAS; totals reconcile with the period's JPK_V7M.
@@ -1096,7 +1096,7 @@ Emitted as the VAT-UE XML and submitted through e-Deklaracje to KAS; totals reco
 
 ---
 
-*Last updated: 2026-05-31 — confirm the current VAT-UE/VAT-UEK schema, VIES validity requirements, rounding, and the deadline against current Ministerstwo Finansów / KAS (podatki.gov.pl) guidance before use.*
+*Last updated: 2026-09-28 — confirm the current VAT-UE/VAT-UEK schema, VIES validity requirements, rounding, and the deadline against current Ministerstwo Finansów / KAS (podatki.gov.pl) guidance before use.*
 
 > **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
 

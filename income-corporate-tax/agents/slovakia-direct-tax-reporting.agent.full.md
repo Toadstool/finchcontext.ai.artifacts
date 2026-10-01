@@ -82,7 +82,7 @@ Prílohy                 attachments / supplementary schedules
 
 ## Worked example (outline)
 ```
-Hlavička: DIČ=2020123456, period 2025, type=riadne
+Hlavička: DIČ=2020123457, period 2025, type=riadne
 Accounting profit:        120,000.00
 + non-deductible:          10,000.00
 − exempt income:            5,000.00
@@ -107,7 +107,7 @@ Emitted as the DPPO XML and submitted via eDane; accounting result ties to the R
 
 ---
 
-*Last updated: 2026-06-04 — confirm the current schema/version, identifiers, rounding, and deadline against current authority (financnasprava.sk) guidance before use.*
+*Last updated: 2026-09-27 — confirm the current schema/version, identifiers, rounding, and deadline against current authority (financnasprava.sk) guidance before use.*
 
 > **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
 
@@ -245,7 +245,7 @@ Kontrolné súčty / totals               built-in totals and cross-checks per t
 
 ## Worked example (outline)
 ```
-Identifikácia: IČO=12345678, form=quarterly production survey, period 2025-Q1
+Identifikácia: IČO=12345679, form=quarterly production survey, period 2025-Q1
 Section 1: revenues (in prescribed units), output, headcount
 Section 2: SK NACE activity, region
 Control sums: section totals reconcile; period-over-period checks pass
@@ -264,7 +264,7 @@ Submitted electronically via zber.statistics.sk; portal validations and control 
 
 ---
 
-*Last updated: 2026-06-04 — confirm the current survey form, its sections, units/rounding, code lists, and deadline against current Štatistický úrad SR (statistics.sk / zber.statistics.sk) guidance before use.*
+*Last updated: 2026-09-27 — confirm the current survey form, its sections, units/rounding, code lists, and deadline against current Štatistický úrad SR (statistics.sk / zber.statistics.sk) guidance before use.*
 
 > **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
 
@@ -326,7 +326,7 @@ Poznámky (notes):                        structured + textual disclosures
 ## Worked example (outline)
 
 ```
-General: IČO=12345678, ALFA s.r.o., malá účtovná jednotka, balance-sheet date 2025-12-31, riadna
+General: IČO=12345679, ALFA s.r.o., malá účtovná jednotka, balance-sheet date 2025-12-31, riadna
 Súvaha:  Aktíva spolu 4,000,000 = Pasíva spolu 4,000,000  ✓  (+ prior-period column)
 VZaS:    Výnosy 9,000,000 − Náklady 8,500,000 → výsledok hospodárenia 500,000
 Poznámky: structured + textual disclosures; auditor's report attached if required
@@ -347,7 +347,7 @@ The structured statements are filed electronically to the RÚZ.
 
 ---
 
-*Last updated: 2026-05-31 — RÚZ templates, entity-size thresholds, and deadlines may change; confirm the current form template for your entity type, attachment requirements, and the deadline against current Register účtovných závierok / Finančná správa (registeruz.sk, financnasprava.sk) guidance before use.*
+*Last updated: 2026-09-27 — RÚZ templates, entity-size thresholds, and deadlines may change; confirm the current form template for your entity type, attachment requirements, and the deadline against current Register účtovných závierok / Finančná správa (registeruz.sk, financnasprava.sk) guidance before use.*
 
 > **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
 

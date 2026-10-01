@@ -93,7 +93,7 @@ Invoice
 |---|---|
 | `cac:PartyName/cbc:Name` | trading name |
 | `cac:PostalAddress` | `cbc:StreetName`, `cbc:CityName`, `cbc:PostalZone`, `cac:Country/cbc:IdentificationCode` (`SK`) |
-| `cac:PartyTaxScheme/cbc:CompanyID` | IČ DPH / VAT number (e.g. `SK2020123456`), with `cac:TaxScheme/cbc:ID` = `VAT` |
+| `cac:PartyTaxScheme/cbc:CompanyID` | IČ DPH / VAT number (e.g. `SK2020123457`), with `cac:TaxScheme/cbc:ID` = `VAT` |
 | `cac:PartyLegalEntity/cbc:CompanyID` | IČO (legal registration number) |
 
 ### InvoiceLine
@@ -151,14 +151,14 @@ Invoice
   <cac:AccountingSupplierParty><cac:Party>
     <cac:PartyName><cbc:Name>Acme s.r.o.</cbc:Name></cac:PartyName>
     <cac:PostalAddress><cbc:StreetName>Programátorská 42</cbc:StreetName><cbc:CityName>Bratislava</cbc:CityName><cbc:PostalZone>81101</cbc:PostalZone><cac:Country><cbc:IdentificationCode>SK</cbc:IdentificationCode></cac:Country></cac:PostalAddress>
-    <cac:PartyTaxScheme><cbc:CompanyID>SK2020123456</cbc:CompanyID><cac:TaxScheme><cbc:ID>VAT</cbc:ID></cac:TaxScheme></cac:PartyTaxScheme>
-    <cac:PartyLegalEntity><cbc:RegistrationName>Acme s.r.o.</cbc:RegistrationName><cbc:CompanyID>12345678</cbc:CompanyID></cac:PartyLegalEntity>
+    <cac:PartyTaxScheme><cbc:CompanyID>SK2020123457</cbc:CompanyID><cac:TaxScheme><cbc:ID>VAT</cbc:ID></cac:TaxScheme></cac:PartyTaxScheme>
+    <cac:PartyLegalEntity><cbc:RegistrationName>Acme s.r.o.</cbc:RegistrationName><cbc:CompanyID>12345679</cbc:CompanyID></cac:PartyLegalEntity>
   </cac:Party></cac:AccountingSupplierParty>
   <cac:AccountingCustomerParty><cac:Party>
     <cac:PartyName><cbc:Name>Klient a.s.</cbc:Name></cac:PartyName>
     <cac:PostalAddress><cbc:StreetName>Obchodná 7</cbc:StreetName><cbc:CityName>Košice</cbc:CityName><cbc:PostalZone>04001</cbc:PostalZone><cac:Country><cbc:IdentificationCode>SK</cbc:IdentificationCode></cac:Country></cac:PostalAddress>
-    <cac:PartyTaxScheme><cbc:CompanyID>SK2020654321</cbc:CompanyID><cac:TaxScheme><cbc:ID>VAT</cbc:ID></cac:TaxScheme></cac:PartyTaxScheme>
-    <cac:PartyLegalEntity><cbc:RegistrationName>Klient a.s.</cbc:RegistrationName><cbc:CompanyID>87654321</cbc:CompanyID></cac:PartyLegalEntity>
+    <cac:PartyTaxScheme><cbc:CompanyID>SK2020654328</cbc:CompanyID><cac:TaxScheme><cbc:ID>VAT</cbc:ID></cac:TaxScheme></cac:PartyTaxScheme>
+    <cac:PartyLegalEntity><cbc:RegistrationName>Klient a.s.</cbc:RegistrationName><cbc:CompanyID>87654326</cbc:CompanyID></cac:PartyLegalEntity>
   </cac:Party></cac:AccountingCustomerParty>
   <cac:PaymentMeans><cbc:PaymentMeansCode>30</cbc:PaymentMeansCode><cac:PayeeFinancialAccount><cbc:ID>SK3112000000198742637541</cbc:ID></cac:PayeeFinancialAccount></cac:PaymentMeans>
   <cac:TaxTotal>
@@ -201,7 +201,7 @@ Invoice
 
 ---
 
-*Last updated: 2026-05-26 — confirm the Slovak mandate's go-live date, accepted formats, VAT rates, and the accredited-provider reporting flow against the current Finančná správa / IS EFA specifications before use.*
+*Last updated: 2026-09-27 — confirm the Slovak mandate's go-live date, accepted formats, VAT rates, and the accredited-provider reporting flow against the current Finančná správa / IS EFA specifications before use.*
 
 > **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
 
@@ -264,7 +264,7 @@ Settlement    own tax liability (vlastná daňová povinnosť)  OR  excess deduc
 ## Worked example (monthly, outline)
 
 ```
-Header: IČ DPH=SK2020123456, period 2025-05, type=riadne
+Header: IČ DPH=SK2020123457, period 2025-05, type=riadne
 Output:  base 100,000.00 → VAT 20,000.00 (standard)
 Input:   deductible input VAT 12,000.00
 Settle:  20,000.00 − 12,000.00 = 8,000.00 EUR own tax liability
@@ -286,7 +286,7 @@ Emitted as the VAT-return XML and submitted via eDane, with the matching KVDPH (
 
 ---
 
-*Last updated: 2026-05-31 — Slovak VAT rates and the return schema change; confirm the current schema version, the period's VAT rates, deduction rules, and the deadline against current Finančná správa (financnasprava.sk) guidance before use.*
+*Last updated: 2026-09-27 — Slovak VAT rates and the return schema change; confirm the current schema version, the period's VAT rates, deduction rules, and the deadline against current Finančná správa (financnasprava.sk) guidance before use.*
 
 > **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
 
@@ -353,7 +353,7 @@ Súčet / totals      Σ invoiced/statistical value across items
 
 ## Worked example (outline)
 ```
-Hlavička: IČ DPH=SK2020123456, period 2025-05, flow=prijatie (arrivals), type=riadne
+Hlavička: IČ DPH=SK2020123457, period 2025-05, flow=prijatie (arrivals), type=riadne
 Item 1: CN8=84713000, partner=DE, origin=CN, transaction=11, mass=120 kg, value 8,000
 Item 2: CN8=85285900, partner=CZ, origin=CZ, transaction=11, mass=40 kg, value 2,000
 Totals: 10,000
@@ -373,7 +373,7 @@ Emitted as the Intrastat-SK XML and submitted via the Finančná správa portal;
 
 ---
 
-*Last updated: 2026-06-04 — confirm the current schema/version, identifiers, rounding, CN8 / code lists, thresholds, and deadline against current authority (financnasprava.sk / statistics.sk) guidance before use.*
+*Last updated: 2026-09-27 — confirm the current schema/version, identifiers, rounding, CN8 / code lists, thresholds, and deadline against current authority (financnasprava.sk / statistics.sk) guidance before use.*
 
 > **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
 
@@ -449,10 +449,10 @@ Preveďte podrobné transakcie DPH na kontrolný výkaz DPH (KVDPH) vo formáte 
 ## Worked example (A.1 + B.2 outline)
 
 ```
-Header: IČ DPH=SK2020123456, period=2025-05, type=riadny
-A.1 (issued, output): inv 2025/118, counterparty SK2020999888, date 2025-05-10,
+Header: IČ DPH=SK2020123457, period=2025-05, type=riadny
+A.1 (issued, output): inv 2025/118, counterparty SK2020999882, date 2025-05-10,
      base 10000.00, VAT 2000.00 (20%)
-B.2 (received, input): inv FV-552, supplier SK2020777666, date 2025-05-12,
+B.2 (received, input): inv FV-552, supplier SK2020777660, date 2025-05-12,
      base 4000.00, VAT 800.00 (20%), deductible 800.00
 B.3 (simplified, aggregated): total base 1500.00, total VAT 300.00
 ```
@@ -474,7 +474,7 @@ Emitted as a KVDPHv25 XML and submitted via eDane; figures reconcile to the peri
 
 ---
 
-*Last updated: 2026-05-31 — Slovak VAT rates and the KVDPH schema change; confirm the current KVDPHv25 schema, the period's VAT rates, section rules, and the deadline against current Finančná správa (financnasprava.sk) guidance before use.*
+*Last updated: 2026-09-27 — Slovak VAT rates and the KVDPH schema change; confirm the current KVDPHv25 schema, the period's VAT rates, section rules, and the deadline against current Finančná správa (financnasprava.sk) guidance before use.*
 
 > **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
 
@@ -535,9 +535,9 @@ Súčet / totals      Σ values across all lines
 
 ## Worked example (outline)
 ```
-Hlavička: IČ DPH=SK2020123456, period 2025-05, type=riadny
-Line 1: odberateľ DE811234567, kód 0 (goods),    hodnota 40,000
-Line 2: odberateľ CZ12345678,  kód 2 (services), hodnota 10,000
+Hlavička: IČ DPH=SK2020123457, period 2025-05, type=riadny
+Line 1: odberateľ DE811234565, kód 0 (goods),    hodnota 40,000
+Line 2: odberateľ CZ12345679,  kód 2 (services), hodnota 10,000
 Totals: 50,000
 ```
 Emitted as the SVDPH XML and submitted via eDane; goods total ties to the DPHv intra-EU supplies line for the period.
@@ -555,7 +555,7 @@ Emitted as the SVDPH XML and submitted via eDane; goods total ties to the DPHv i
 
 ---
 
-*Last updated: 2026-06-04 — confirm the current schema/version, identifiers, rounding, and deadline against current authority (financnasprava.sk) guidance before use.*
+*Last updated: 2026-09-28 — confirm the current schema/version, identifiers, rounding, and deadline against current authority (financnasprava.sk) guidance before use.*
 
 > **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
 

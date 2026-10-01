@@ -43,9 +43,9 @@ Súčet / totals      Σ values across all lines
 
 ## Worked example (outline)
 ```
-Hlavička: IČ DPH=SK2020123456, period 2025-05, type=riadny
-Line 1: odberateľ DE811234567, kód 0 (goods),    hodnota 40,000
-Line 2: odberateľ CZ12345678,  kód 2 (services), hodnota 10,000
+Hlavička: IČ DPH=SK2020123457, period 2025-05, type=riadny
+Line 1: odberateľ DE811234565, kód 0 (goods),    hodnota 40,000
+Line 2: odberateľ CZ12345679,  kód 2 (services), hodnota 10,000
 Totals: 50,000
 ```
 Emitted as the SVDPH XML and submitted via eDane; goods total ties to the DPHv intra-EU supplies line for the period.
@@ -63,4 +63,4 @@ Emitted as the SVDPH XML and submitted via eDane; goods total ties to the DPHv i
 
 ---
 
-*Last updated: 2026-06-04 — confirm the current schema/version, identifiers, rounding, and deadline against current authority (financnasprava.sk) guidance before use.*
+*Last updated: 2026-09-28 — confirm the current schema/version, identifiers, rounding, and deadline against current authority (financnasprava.sk) guidance before use.*

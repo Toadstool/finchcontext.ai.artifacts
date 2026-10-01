@@ -97,7 +97,7 @@
 
 ```json
 {
-  "employer": { "ahvAccount": "...", "uid": "CHE-123.456.789" },
+  "employer": { "ahvAccount": "...", "uid": "CHE-123.456.788" },
   "period": { "year": 2026, "month": 3 },
   "currency": "CHF",
   "employee": {

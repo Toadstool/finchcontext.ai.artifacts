@@ -41,11 +41,11 @@
   "docType": "INV",
   "docNo": "INV-2025-0042",
   "docDate": "04/06/2025",
-  "fromGstin": "29AABCU9603R1ZM",
+  "fromGstin": "29AABCU9603R1ZJ",
   "fromTrdName": "Acme Components Pvt Ltd",
   "fromAddr1": "12 Industrial Layout", "fromPlace": "Bengaluru",
   "fromPincode": 560058, "fromStateCode": "29", "actFromStateCode": "29",
-  "toGstin": "27AAACR5055K1Z9",
+  "toGstin": "27AAACS5055K1Z6",
   "toTrdName": "Sahyadri Traders",
   "toAddr1": "44 MIDC", "toPlace": "Pune",
   "toPincode": 411019, "toStateCode": "27", "actToStateCode": "27",
@@ -82,11 +82,11 @@ Key rules: state codes are the 2-digit GST state codes. **Inter-state** (supplie
   "docType": "INV",
   "docNo": "INV-2025-0042",
   "docDate": "04/06/2025",
-  "fromGstin": "29AABCU9603R1ZM",
+  "fromGstin": "29AABCU9603R1ZJ",
   "fromTrdName": "Acme Components Pvt Ltd",
   "fromAddr1": "12 Industrial Layout", "fromPlace": "Bengaluru",
   "fromPincode": 560058, "fromStateCode": "29", "actFromStateCode": "29",
-  "toGstin": "27AAACR5055K1Z9",
+  "toGstin": "27AAACS5055K1Z6",
   "toTrdName": "Sahyadri Traders",
   "toAddr1": "44 MIDC", "toPlace": "Pune",
   "toPincode": 411019, "toStateCode": "27", "actToStateCode": "27",
@@ -136,4 +136,4 @@ Carry the EWB number with the consignment; update Part B on any vehicle change.
 
 ---
 
-*Last updated: 2026-06-04 — confirm the active schema version, field codes, distance/validity rules, and portal/API requirements against the current NIC (ewaybillgst.gov.in) specifications before use.*
+*Last updated: 2026-09-27 — confirm the active schema version, field codes, distance/validity rules, and portal/API requirements against the current NIC (ewaybillgst.gov.in) specifications before use.*
