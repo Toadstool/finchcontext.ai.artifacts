@@ -72,13 +72,14 @@ Convert accounts and tax adjustments into the IRAS Form C-S return — chargeabl
 |---|---|
 | Company UEN / tax reference | `company.taxRef` |
 | Year of Assessment | `yearOfAssessment` |
+| — constant — | `formType` (`"C-S"`) |
 | Revenue | `revenue` |
 | Net profit/(loss) per accounts | `netProfitPerAccounts` |
 | Non-deductible expenses | `addBacks[]` |
 | Non-taxable income | `lessIncome[]` |
 | Capital allowances | `capitalAllowances` |
 | — computed — | `chargeableIncomeBeforeExemption` |
-| — computed — | `exemptAmount`, `chargeableIncome`, `taxPayable` |
+| — computed — | `exemptAmount`, `chargeableIncome`, `taxRate` (0.17), `taxPayable` |
 
 ---
 
@@ -98,7 +99,7 @@ Less: Singapore one-tier dividend income (non-taxable) 20,000
 
 ```json
 {
-  "company": { "taxRef": "200512345C" },
+  "company": { "taxRef": "200512345R" },
   "yearOfAssessment": 2026,
   "formType": "C-S",
   "revenue": 4200000.00,
@@ -112,10 +113,10 @@ Less: Singapore one-tier dividend income (non-taxable) 20,000
   ],
   "capitalAllowances": 95000.00,
   "chargeableIncomeBeforeExemption": 577000.00,
-  "exemptAmount": 92150.00,
-  "chargeableIncome": 484850.00,
+  "exemptAmount": 102500.00,
+  "chargeableIncome": 474500.00,
   "taxRate": 0.17,
-  "taxPayable": 82424.50
+  "taxPayable": 80665.00
 }
 ```
 
@@ -123,7 +124,7 @@ Less: Singapore one-tier dividend income (non-taxable) 20,000
 
 The intermediate is the return payload, keyed into the Form C-S e-Filing screens on myTax Portal.
 
-*Normalisation notes:* `chargeableIncomeBeforeExemption` = 600,000 + 80,000 + 12,000 − 20,000 − 95,000 = **577,000**; the partial exemption (75% of first $10k + 50% of next $190k = $7,500 + $92,500 capped at the band) is computed on chargeable income; `taxPayable` = chargeable income × 17% (before any CIT rebate).
+*Normalisation notes:* `chargeableIncomeBeforeExemption` = 600,000 + 80,000 + 12,000 − 20,000 − 95,000 = **577,000**; the partial exemption (75% of first $10k + 50% of next $190k = $7,500 + $95,000 = **$102,500**, the maximum, because 577,000 exceeds $200,000) gives `chargeableIncome` = 577,000 − 102,500 = **474,500**; `taxPayable` = 474,500 × 17% = **80,665.00** (before any CIT rebate).
 
 ---
 
@@ -133,6 +134,7 @@ The intermediate is the return payload, keyed into the Form C-S e-Filing screens
 Form C-S return
 ├── company (taxRef)
 ├── yearOfAssessment
+├── formType
 ├── revenue
 ├── netProfitPerAccounts
 ├── addBacks[] / lessIncome[]
@@ -140,6 +142,7 @@ Form C-S return
 ├── chargeableIncomeBeforeExemption
 ├── exemptAmount
 ├── chargeableIncome
+├── taxRate
 └── taxPayable
 ```
 
@@ -183,7 +186,7 @@ Form C-S return
 - [ ] Tax payable recomputed at 17% and any CIT rebate applied
 - [ ] Computation reconciles to the financial statements and is validated before e-Filing by 30 November
 
-*Last updated: 2026-06-26 — verify the Form C-S qualifying conditions, exemption bands, CIT rebate and 17% rate for the Year of Assessment against iras.gov.sg before filing.*
+*Last updated: 2026-09-27 — verify the Form C-S qualifying conditions, exemption bands, CIT rebate and 17% rate for the Year of Assessment against iras.gov.sg before filing.*
 
 > **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
 
