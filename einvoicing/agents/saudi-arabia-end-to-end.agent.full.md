@@ -397,7 +397,7 @@ Zakat due = Zakat base × 2.5%   (≈ 2.577% if a Hijri-to-Gregorian day adjustm
 ## Calculation rules
 
 - Amounts in **SAR**.
-- **Rate:** 2.5% of the Zakat base for a 354-day Hijri year; a small uplift (~2.5773%) applies where a 365-day Gregorian year is used.
+- **Rate:** 2.5% of the Zakat base for a 354-day Hijri year; a small uplift (~2.5775%) applies where a 365-day Gregorian year is used.
 - The Zakat base **cannot fall below the adjusted net profit** for the year — if the net-worth result is lower, use adjusted profit.
 - **Deduction of an asset** generally requires that it was financed from the deductible sources; non-qualifying or non-business assets are not deductible.
 - **Mixed ownership:** Zakat on the Saudi/GCC base share; corporate income tax (20%) on the foreign profit share — file both bases consistently.
@@ -443,7 +443,7 @@ Filed on the ZATCA portal within 120 days of the financial year-end.
 
 ---
 
-*Last updated: 2026-06-04 — confirm the active schema version, field codes, and ZATCA requirements against the current Zakat, Tax and Customs Authority specifications before use.*
+*Last updated: 2026-09-27 — confirm the active schema version, field codes, and ZATCA requirements against the current Zakat, Tax and Customs Authority specifications before use.*
 
 > **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
 
@@ -531,7 +531,7 @@ VAT return — VRN 301122334400003 — period 2026-Q1 (Jan–Mar)
   Box 4  exports (zero-rated)    net   400,000.00  output VAT       0.00
   Box 5  exempt sales            net    50,000.00  output VAT       0.00
   Box 7  standard-rated purchases net 800,000.00  input VAT  120,000.00
-  Box 8  reverse charge (imported services) net 100,000.00  VAT 15,000 (out) / 15,000 (in)
+  Box 8  reverse charge (imported services) net 100,000.00  VAT 15,000.00 (out) / 15,000.00 (in)
   ----------------------------------------------------------------------
   Total output VAT = 300,000.00 + 15,000.00 = 315,000.00
   Total input VAT  = 120,000.00 + 15,000.00 = 135,000.00
@@ -567,7 +567,7 @@ Filed on the ZATCA portal by the end of the month following the period.
 **Region:** saudi-arabia  
 **Skill ID:** `fe86606f-2aa7-4030-b122-0ca312fa06ac`
 
-Convert monthly payroll into the GOSI contribution figures (employee and employer rates on the contributory wage of basic plus housing within the floor/cap, including SANED unemployment insurance for Saudis and occupational hazards for non-Saudis) and the WPS wage file uploaded via Mudad with per-employee IBAN/bank records and a control total that matches the GOSI-registered wage, with a worked example
+Convert monthly payroll into the GOSI contribution figures (employee and employer rates on the contributory wage of basic plus housing within the floor/cap, including SANED unemployment insurance for Saudis and occupational hazards for non-Saudis) and the WPS wage file uploaded via Mudad with per-employee IBAN/bank records and a control total equal to the sum of the employee records, with the registered wage matching GOSI, and a worked example
 
 **Full skill instructions — Build the GOSI contribution & WPS wage file (Mudad):**
 

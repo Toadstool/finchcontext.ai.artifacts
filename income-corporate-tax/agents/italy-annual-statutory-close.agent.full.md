@@ -371,8 +371,9 @@ Modello 770
 |---|---|
 | `1001` | Ritenute IRPEF su retribuzioni |
 | `1040` | Ritenute su lavoro autonomo |
-| `1712`/`1713` | Ritenute su TFR (per the current table) |
+| `1712`/`1713` | Imposta sostitutiva sulla rivalutazione del TFR (acconto / saldo) |
 | `3802` | Addizionale regionale |
+| `3847` | Addizionale comunale (acconto) |
 | `3848` | Addizionale comunale (saldo) |
 | `1655` | Recupero trattamento integrativo |
 
@@ -386,7 +387,7 @@ Modello 770
 - **Yearly tie-outs (recompute all three):**
   - Σ ST(1001) = Σ CU dipendenti punto 21;
   - Σ ST(1040) = Σ CU autonomi punto 9;
-  - Σ SV(3802/3848) = Σ CU punti 22/26/27.
+  - Σ SV(3802/3847/3848) = Σ CU punti 22/26/27.
 - **SX continuity:** opening credit + credits formed − used in F24 − refunds = closing credit; closing credit carries to next year's SX1.
 - Dates: payment dates must fall on/before the 16th of the following month (or the next working day) unless a note explains otherwise.
 

@@ -82,7 +82,7 @@ Czesc E/F   certification of residence / treaty basis, signatures
 ```
 Naglowek: IFT-2R(12), tax year 2025, purpose = złożenie
 Czesc B: płatnik NIP 1234563218
-Czesc C: beneficiary "Foo GmbH", country DE, foreign ID DE12345678
+Czesc C: beneficiary "Foo GmbH", country DE, foreign ID DE123456788
 Czesc D:
    Royalties: gross 200,000 PLN, treaty rate 5% → WHT 10,000 PLN (cert. of residence held)
    Interest:  gross 100,000 PLN, exempt (interest-royalties directive) → WHT 0
@@ -144,7 +144,7 @@ Przekształć roczne dane płacowo-zaliczkowe w informacje płatnika w formacie 
 
 ```
 PIT-11   Naglowek (version, tax office, year), Podmiot (payer NIP)
-         Per earner: PESEL/NIP, residence; income by source (E.g. employment, zlecenie)
+         Per earner: PESEL/NIP, residence; income by source (e.g. employment, zlecenie)
          deductible costs (koszty), advances collected, ZUS social & health contributions
 PIT-4R   Payer summary: monthly advances due/collected (progressive scale) Jan–Dec
 PIT-8AR  Payer summary of flat-rate (ryczałt) tax withheld, by income title
@@ -169,7 +169,7 @@ IFT-1R   Per non-resident individual: income, rate (treaty/statutory), tax withh
 PIT-11 (employee PESEL 90010112349, year 2025):
    Employment income 84,000.00; koszty 3,000.00; advances collected 6,200.00
    ZUS social (insured part) 11,517.00; health 7,500.00
-PIT-4R 2025: monthly scale advances Jan..Dec → annual total = Σ ≈ payer's collected advances
+PIT-4R 2025: monthly scale advances Jan..Dec → annual total = Σ = payer's collected advances
 PIT-8AR 2025: flat-rate small-contract tax withheld, by title
 ```
 
