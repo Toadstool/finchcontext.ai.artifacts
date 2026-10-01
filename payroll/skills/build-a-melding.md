@@ -80,7 +80,7 @@
 
 ## Worked example (end-to-end)
 
-**Eksempel AS**, org.nr **999 888 771**, sone I, one employee **fødselsnummer 01018512345**, March 2026:
+**Eksempel AS**, org.nr **999 888 771**, sone I, one employee **fødselsnummer 01018512366**, March 2026:
 
 | Item | NOK |
 |---|---|
@@ -98,7 +98,7 @@
   "sone": "I",
   "recipients": [
     {
-      "id": "01018512345",
+      "id": "01018512366",
       "arbeidsforhold": { "type": "ordinaert", "stillingsprosent": 100 },
       "income": { "fastloenn": 50000, "benefits": 1000 },
       "forskuddstrekk": 15000

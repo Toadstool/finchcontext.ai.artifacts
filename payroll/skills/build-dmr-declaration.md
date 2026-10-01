@@ -23,7 +23,7 @@
 ## Conversion procedure
 
 1. **Read the source.** Accept a payroll export (CSV/JSON one row per employee), a payroll-software report, or pasted figures. For each beneficiary capture: NIF, income code, gross income for the period, IRS withheld, any surcharge, other withholdings, and the zone.
-2. **Extract the entity header.** The employer **NIF** (`NIFEmpregador`), the reference **year** and **month** (`Periodo`), and a declaration type (`1` first / `2` substitution).
+2. **Extract the entity header.** The employer **NIF** (`NIFEmpregador`), the reference **year** and **month** (`AnoDeclaracao` / `MesDeclaracao`), and a declaration type (`1` first / `2` substitution).
 3. **Validate identifiers.** Every NIF is 9 digits. If a beneficiary NIF, an income code, or the withheld amount is missing or ambiguous, **stop and ask** — do not default a NIF or assume the income code.
 4. **Normalise.** Period as `YYYY-MM`; amounts to dot-decimal 2 dp; income codes to the AT letter codes (`A`, `H`, `A1`, …); zone to `C` (Continente), `RA-A` (Açores), `RA-M` (Madeira) — match your schema's zone enumeration.
 5. **Build one record per beneficiary.** Each `Remuneracao` carries `NIF`, `CodRendimento`, `Valor` (income), `RetencaoIRS`, `Sobretaxa` (if any), `ContribObrigatorias`, `RetencaoSobretaxa`, `QuotizacaoSindical`, and `LocalObtencaoRendimentos` (the zone).
@@ -54,7 +54,7 @@
 | Trade-union dues | `Remuneracao/QuotizacaoSindical` |
 | Zone (Continente / Açores / Madeira) | `Remuneracao/LocalObtencaoRendimentos` |
 
-Every required output element appears above. Repeat `Remuneracao` once per beneficiary-and-income-code combination.
+Every required output element appears above. Repeat `Remuneracao` once per beneficiary, income-code and zone combination.
 
 ---
 
@@ -72,7 +72,7 @@ DMRAT  (DMR — AT / IRS declaration)
 │   ├── TotalRetencoesIRS                      (Σ IRS withheld)
 │   └── TotalRetencoesSobretaxa                (Σ surcharge withheld)
 └── Quadro                                     (body — the remuneration table)
-    └── Remuneracao *                          (one per beneficiary + income code)
+    └── Remuneracao *                          (one per beneficiary + income code + zone)
         ├── NIF                                (beneficiary NIF)
         ├── CodRendimento                      (A, A1, H, H1, B, …)
         ├── LocalObtencaoRendimentos           (C | RA-A | RA-M)

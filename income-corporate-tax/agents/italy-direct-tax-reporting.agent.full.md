@@ -629,7 +629,7 @@ QUADRO SX — crediti e compensazioni
   SX1 credito precedente 0,00 · SX4 credito formato 300,00 · compensato in F24 300,00 · residuo 0,00
 ```
 
-Reconciliation shown: every ST/SV row balances due = paid; the December conguaglio refund appears **only** in SX (formed 300,00, used 300,00) — it never silently reduces an ST row. Cross-filing tie-outs: ST tributo 1001 total (33.860,00 across the year's rows) = CU punto 21 totals; tributo 1040 = CU autonomi punto 9 totals.
+Reconciliation shown: every ST/SV row balances due = paid; the December conguaglio refund appears **only** in SX (formed 300,00, used 300,00) — it never silently reduces an ST row. Cross-filing tie-outs: ST tributo 1001 total (27.360,00 across the year's rows) = CU punto 21 totals; tributo 1040 = CU autonomi punto 9 totals.
 
 ---
 

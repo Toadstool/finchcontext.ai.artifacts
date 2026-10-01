@@ -62,15 +62,15 @@ ValorActos0|ValorActosExentos|IVARetenido|IVADevoluciones|...
 
 ---
 
-## Worked example (two suppliers, pipe-delimited, whole pesos)
+## Worked example (three suppliers, pipe-delimited, whole pesos)
 
 ```
 04|85|XAXX010101000||PROVEEDOR NACIONAL SA|||50000|8000|0|0|0|0|0|0|0|0
-04|03|MABC850101AB1||DESPACHO CONTABLE SC|||20000|3200|0|0|0|0|0|0|3200|0
+04|03|MABC850101AB4||DESPACHO CONTABLE SC|||20000|3200|0|0|0|0|0|0|3200|0
 05|85||TAXID-998877|FOREIGN VENDOR LLC|USA|Estadounidense|0|0|0|0|0|0|0|12000|0|0
 ```
 
-Reading line 1: proveedor nacional (`04`), otros (`85`), RFC `XAXX010101000`, base 50,000 at 16% → IVA acreditable 8,000. Line 2: servicios profesionales with 3,200 IVA retenido. The file is uploaded in the SAT DIOT application for the period.
+Reading line 1: proveedor nacional (`04`), otros (`85`), RFC `XAXX010101000`, base 50,000 at 16% → IVA acreditable 8,000. Line 2: servicios profesionales with 3,200 IVA retenido. Line 3: proveedor extranjero (`05`), no RFC, identified by `IDFiscal` `TAXID-998877`, `PaisResidencia` `USA` and `Nacionalidad` `Estadounidense`, with 12,000 in `ValorActosExentos`. The file is uploaded in the SAT DIOT application for the period.
 
 ---
 
@@ -86,4 +86,4 @@ Reading line 1: proveedor nacional (`04`), otros (`85`), RFC `XAXX010101000`, ba
 
 ---
 
-*Last updated: 2026-06-04 — confirm the active CFDI/SAT schema version, catálogos, and PAC/portal requirements against the current SAT specifications before use.*
+*Last updated: 2026-09-27 — confirm the active CFDI/SAT schema version, catálogos, and PAC/portal requirements against the current SAT specifications before use.*

@@ -370,15 +370,15 @@ ValorActos0|ValorActosExentos|IVARetenido|IVADevoluciones|...
 
 ---
 
-## Worked example (two suppliers, pipe-delimited, whole pesos)
+## Worked example (three suppliers, pipe-delimited, whole pesos)
 
 ```
 04|85|XAXX010101000||PROVEEDOR NACIONAL SA|||50000|8000|0|0|0|0|0|0|0|0
-04|03|MABC850101AB1||DESPACHO CONTABLE SC|||20000|3200|0|0|0|0|0|0|3200|0
+04|03|MABC850101AB4||DESPACHO CONTABLE SC|||20000|3200|0|0|0|0|0|0|3200|0
 05|85||TAXID-998877|FOREIGN VENDOR LLC|USA|Estadounidense|0|0|0|0|0|0|0|12000|0|0
 ```
 
-Reading line 1: proveedor nacional (`04`), otros (`85`), RFC `XAXX010101000`, base 50,000 at 16% → IVA acreditable 8,000. Line 2: servicios profesionales with 3,200 IVA retenido. The file is uploaded in the SAT DIOT application for the period.
+Reading line 1: proveedor nacional (`04`), otros (`85`), RFC `XAXX010101000`, base 50,000 at 16% → IVA acreditable 8,000. Line 2: servicios profesionales with 3,200 IVA retenido. Line 3: proveedor extranjero (`05`), no RFC, identified by `IDFiscal` `TAXID-998877`, `PaisResidencia` `USA` and `Nacionalidad` `Estadounidense`, with 12,000 in `ValorActosExentos`. The file is uploaded in the SAT DIOT application for the period.
 
 ---
 
@@ -394,7 +394,7 @@ Reading line 1: proveedor nacional (`04`), otros (`85`), RFC `XAXX010101000`, ba
 
 ---
 
-*Last updated: 2026-06-04 — confirm the active CFDI/SAT schema version, catálogos, and PAC/portal requirements against the current SAT specifications before use.*
+*Last updated: 2026-09-27 — confirm the active CFDI/SAT schema version, catálogos, and PAC/portal requirements against the current SAT specifications before use.*
 
 > **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
 
@@ -498,7 +498,7 @@ The PAC then appends `tfd:TimbreFiscalDigital` (UUID). Carta Porte 3.1 also carr
   </cfdi:Conceptos>
   <cfdi:Complemento>
     <cartaporte31:CartaPorte Version="3.1"
-      IdCCP="CCC4f8b2c10-1d2e-4a3b-9c8d-0e1f2a3b4c5d" TranspInternac="No" TotalDistRec="850">
+      IdCCP="CCCb2c10-1d2e-4a3b-9c8d-0e1f2a3b4c5d" TranspInternac="No" TotalDistRec="850">
       <cartaporte31:Ubicaciones>
         <cartaporte31:Ubicacion TipoUbicacion="Origen" IDUbicacion="OR000001"
           RFCRemitenteDestinatario="AAA010101AAA" FechaHoraSalidaLlegada="2026-06-04T07:00:00">
@@ -520,7 +520,7 @@ The PAC then appends `tfd:TimbreFiscalDigital` (UUID). Carta Porte 3.1 also carr
         </cartaporte31:Autotransporte>
       </cartaporte31:Mercancias>
       <cartaporte31:FiguraTransporte>
-        <cartaporte31:TiposFigura TipoFigura="01" RFCFigura="MEXJ800101HJ1"
+        <cartaporte31:TiposFigura TipoFigura="01" RFCFigura="MEXJ800101HJA"
           NombreFigura="JUAN PEREZ LOPEZ" NumLicencia="A1234567"/>
       </cartaporte31:FiguraTransporte>
     </cartaporte31:CartaPorte>
@@ -544,7 +544,7 @@ For a billed transport service, switch to `TipoDeComprobante="I"`, invoice the f
 
 ---
 
-*Last updated: 2026-06-04 — confirm the active CFDI/SAT schema version, catálogos, and PAC/portal requirements against the current SAT specifications before use.*
+*Last updated: 2026-09-27 — confirm the active CFDI/SAT schema version, catálogos, and PAC/portal requirements against the current SAT specifications before use.*
 
 > **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
 

@@ -13,7 +13,7 @@
 
 ## When this applies
 
-- Every employer registered as a **płatnik składek** files a monthly DRA + RCA set. The standard deadline is the **20th of the following month** (some entities/JDG: 15th; budget units differ) — confirm the payer category.
+- Every employer registered as a **płatnik składek** files a monthly DRA + RCA set. The standard deadline is the **15th of the following month** (sole traders paying only their own contributions: 20th; budget units differ) — confirm the payer category.
 - DRA may be a standalone settlement; RCA is filed per insured person and **rolls up** into the DRA totals.
 
 ---
@@ -86,7 +86,7 @@ The DRA + RCA are emitted within a KEDU XML and submitted via Płatnik/ePłatnik
 - [ ] **Financed-by-insured vs payer** split correct per fund
 - [ ] **DRA totals reconcile** to the sum of the RCA reports per fund
 - [ ] Health contribution computed on its own base and kept separate from social insurance
-- [ ] Deadline for the payer category met (e.g. 20th of the following month)
+- [ ] Deadline for the payer category met (e.g. 15th of the following month for employers)
 
 ---
 

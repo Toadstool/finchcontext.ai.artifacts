@@ -66,7 +66,7 @@ BE0123456749,BE,8000,triangulation
     { "customerVatId": "BE0123456749", "amount": 8000.00, "type": "triangulation" }
   ],
   "total": 73000.00,
-  "reconciliation": { "btw_rubriek_3b": 65000.00, "note": "goods+triangulation 58000 vs 3b; services reported separately" }
+  "reconciliation": { "btw_rubriek_3b": 73000.00, "note": "goods 50000 + services 15000 + triangulation 8000 = 73000 = 3b" }
 }
 ```
 
@@ -74,7 +74,7 @@ BE0123456749,BE,8000,triangulation
 
 The intermediate is the ICP payload, keyed into the Belastingdienst ICP form (or transmitted via SBR). Each line carries the customer VAT number, amount and supply-type indicator.
 
-*Normalisation notes:* amounts are whole euros; the goods + triangulation total must tie to rubriek **3b** of the VAT return (services taxed via reverse charge are listed in the ICP but reconcile to 3b separately depending on type). Validate each VAT number's country prefix against the VIES format.
+*Normalisation notes:* amounts are whole euros; the ICP total (goods + services + triangulation) must tie to rubriek **3b** of the VAT return. Validate each VAT number's country prefix against the VIES format.
 
 ---
 
@@ -109,7 +109,7 @@ ICP declaration
 
 - **Per-customer amount** = sum of net values for that customer and supply type in the period; whole euros.
 - **Total** = sum of all line amounts.
-- **Reconciliation:** intra-EU supplies of goods (+ triangulation) must equal rubriek **3b** of the BTW-aangifte for the period.
+- **Reconciliation:** the ICP total (intra-EU supplies of goods, services and triangulation) must equal rubriek **3b** of the BTW-aangifte for the period.
 - Each customer VAT number must pass the EU format check; recompute every aggregate, never copy a printed total.
 
 ---
