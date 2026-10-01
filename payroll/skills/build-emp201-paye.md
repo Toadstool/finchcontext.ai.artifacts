@@ -85,7 +85,7 @@ LIABILITY
   TOTAL PAYABLE.......................    225 308.64
 
 Payment Reference Number (PRN): 7123456789M202605xx
-Due: on or before 7 June 2026
+Due: on or before 5 June 2026 (7 June 2026 is a Sunday)
 ```
 
 ---
@@ -103,4 +103,4 @@ Due: on or before 7 June 2026
 
 ---
 
-*Last updated: 2026-06-04 — confirm the active schema version, field codes, and SARS eFiling requirements against the current South African Revenue Service specifications before use.*
+*Last updated: 2026-09-27 — confirm the active schema version, field codes, and SARS eFiling requirements against the current South African Revenue Service specifications before use.*

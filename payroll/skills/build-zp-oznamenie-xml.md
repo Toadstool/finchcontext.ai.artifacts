@@ -3,7 +3,7 @@
 ## Skill: Convert insurance start/end/change events into a health-insurer notification
 
 **Region:** Slovakia (Slovensko)
-**Category:** Health care
+**Category:** Health insurance — Zdravotné poistenie (Oznámenie zamestnávateľa)
 **Does:** Takes employee health-insurance start, end and change events and assembles the **Oznámenie zamestnávateľa o poistencoch (employer notification of insured persons)** XML for electronic submission to each relevant health insurer (**VšZP / Dôvera / Union**) via its electronic branch (ePobočka / elektronická pobočka).
 **Spec:** Health insurers (VšZP, Dôvera, Union) — Oznámenie zamestnávateľa XML + XSD (current version), event-code based.
 

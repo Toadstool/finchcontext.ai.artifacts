@@ -54,8 +54,8 @@
 
 ```
 nric,salary,bonus,director_fees,cpf_employee,housing_bik
-S1234567A,72000,12000,0,16320,0
-S7654321B,0,0,40000,0,0
+S1234567D,72000,12000,0,16320,0
+S7654321F,0,0,40000,0,0
 ```
 
 ### After extraction + normalization (intermediate)
@@ -66,7 +66,7 @@ S7654321B,0,0,40000,0,0
   "year": 2025,
   "employees": [
     {
-      "id": "S1234567A",
+      "id": "S1234567D",
       "grossSalary": 72000.00,
       "bonus": 12000.00,
       "directorsFees": 0.00,
@@ -77,7 +77,7 @@ S7654321B,0,0,40000,0,0
       "totalIncome": 84000.00
     },
     {
-      "id": "S7654321B",
+      "id": "S7654321F",
       "grossSalary": 0.00,
       "bonus": 0.00,
       "directorsFees": 40000.00,
@@ -158,4 +158,4 @@ AIS submission
 - [ ] Employer totals reconcile to payroll and CPF records
 - [ ] Records validated through AIS (offline/online) before the 1 March deadline
 
-*Last updated: 2026-06-26 — verify the IR8A/Appendix 8A field set and AIS submission specification for the year of assessment against iras.gov.sg before submitting.*
+*Last updated: 2026-09-27 — verify the IR8A/Appendix 8A field set and AIS submission specification for the year of assessment against iras.gov.sg before submitting.*
