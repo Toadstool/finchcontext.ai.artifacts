@@ -7,7 +7,7 @@
 **Does:** Takes a company's annual financial statements and assembles the **Offenlegung** (publication) filing as **XBRL/XML** using the **Digitaler Finanzbericht** taxonomy, submitted for publication via the Bundesanzeiger / Unternehmensregister (now routed through the **company-data filing** since 2022).
 **Spec:** Bundesanzeiger / Unternehmensregister — Offenlegung, **Digitaler Finanzbericht (DiFin)** XBRL taxonomy (HGB)
 
-> German companies (esp. Kapitalgesellschaften) must **publish** their annual financial statements. Since the 2022 reform, disclosure is filed to the **Unternehmensregister** (no longer directly to the Bundesanzeiger), increasingly via the **Digitaler Finanzbericht** structured (XBRL) route. The scope of what must be published depends on the **size class** (Kleinst/klein/mittelgroß/groß per §267 HGB). This is **publication** — distinct from the **E-Bilanz** (tax) and the **tax returns**. Element names below follow the DiFin/HGB taxonomy.
+> German companies (esp. Kapitalgesellschaften) must **publish** their annual financial statements. Since the 2022 reform, disclosure is filed to the **Unternehmensregister** (no longer directly to the Bundesanzeiger), increasingly via the **Digitaler Finanzbericht** structured (XBRL) route. The scope of what must be published depends on the **size class** (Kleinst/klein/mittelgroß/groß per §§267, 267a HGB). This is **publication** — distinct from the **E-Bilanz** (tax) and the **tax returns**. Element names below follow the DiFin/HGB taxonomy.
 
 ---
 
@@ -32,7 +32,7 @@ Anhang (notes)          structured + textual
 
 ## Data rules
 
-- **Determine the size class** (§267 HGB: Kleinstkapitalgesellschaft / klein / mittelgroß / groß) — it dictates which statements and how much detail must be disclosed (small companies enjoy reliefs; micro entities can deposit rather than publish).
+- **Determine the size class** (§§267, 267a HGB: Kleinstkapitalgesellschaft / klein / mittelgroß / groß) — it dictates which statements and how much detail must be disclosed (small companies enjoy reliefs; micro entities can deposit rather than publish).
 - **Use the Digitaler Finanzbericht (HGB) taxonomy**; tag the balance sheet (and P&L/notes per size) with valid contexts (period + entity) and **EUR** units; the Bilanz must balance.
 - **The published figures are the HGB commercial statements** (not the tax/E-Bilanz figures); ensure consistency with the adopted annual accounts.
 - **Larger companies** additionally publish the management report (Lagebericht) and auditor's report (Bestätigungsvermerk).
@@ -55,7 +55,7 @@ Emitted as a Digitaler Finanzbericht XBRL and filed to the Unternehmensregister 
 
 ## Validation checklist
 
-- [ ] **Size class** (§267 HGB) determined; disclosure extent (which statements/detail) set accordingly
+- [ ] **Size class** (§§267, 267a HGB) determined; disclosure extent (which statements/detail) set accordingly
 - [ ] **Digitaler Finanzbericht (HGB)** taxonomy used; GCD identification correct
 - [ ] **Bilanz balances**; contexts (period + entity) and **EUR** units on facts; prior-year comparatives
 - [ ] Published figures are the **HGB commercial statements**, consistent with the adopted accounts
@@ -64,4 +64,4 @@ Emitted as a Digitaler Finanzbericht XBRL and filed to the Unternehmensregister 
 
 ---
 
-*Last updated: 2026-05-31 — disclosure routing (Unternehmensregister since 2022), the DiFin taxonomy, and size thresholds change; confirm the current filing route, taxonomy version, size-class extent, and deadline against current Bundesanzeiger / Unternehmensregister guidance before use.*
+*Last updated: 2026-09-27 — disclosure routing (Unternehmensregister since 2022), the DiFin taxonomy, and size thresholds change; confirm the current filing route, taxonomy version, size-class extent, and deadline against current Bundesanzeiger / Unternehmensregister guidance before use.*

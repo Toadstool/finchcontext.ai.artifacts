@@ -58,7 +58,7 @@ ITR14
 ## Worked example (summary, outline)
 
 ```
-Tax ref: 9123456789   Year of assessment: 2026   FYE: 2026-02-28
+Tax ref: 9123456783   Year of assessment: 2026   FYE: 2026-02-28
 Net profit per accounts:               2,000,000
 Add: accounting depreciation:           +300,000
 Less: s12C/s11(e) allowances:           -450,000
@@ -83,4 +83,4 @@ Balance payable:                           9,900
 
 ---
 
-*Last updated: 2026-06-04 — confirm the active ITR14 form, the corporate tax rate, assessed-loss and capital-allowance rules against the current South African Revenue Service specifications before use.*
+*Last updated: 2026-09-27 — confirm the active ITR14 form, the corporate tax rate, assessed-loss and capital-allowance rules against the current South African Revenue Service specifications before use.*

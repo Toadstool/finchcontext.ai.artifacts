@@ -5,7 +5,7 @@
 **Region:** Brazil (Brasil)
 **Category:** Accounting — SPED ECD (Escrituração Contábil Digital), Receita Federal, Programa Validador e Assinador (PVA)
 **Does:** Takes the year's chart of accounts, periodic balances and journal entries (ERP/CSV exports) and produces the **ECD** pipe-delimited text file — blocks 0, I, J and 9 — that the company signs and transmits through the SPED PVA, replacing the paper Livro Diário/Razão.
-**Schema version:** ECD record layout (leiaute republished yearly in the Manual de Orientação; layout version is declared in record 0000)
+**Schema version:** ECD record layout (leiaute republished yearly in the Manual de Orientação; layout version is declared in record `I010`)
 
 > The ECD is the **legal accounting book**: block I carries the chart of accounts, monthly balances, and every journal entry; block J the year-end statements. The PVA enforces hard referential rules — every account used in a journal line must exist in I050, debits must equal credits per entry, and I150/I155 balances must roll forward — so this skill recomputes all of them before emitting. Deadline: **last working day of May** of the following year (confirm the current calendar); the file is signed with the company's e-CNPJ certificate in the PVA.
 
@@ -21,7 +21,7 @@
 ## Conversion procedure
 
 1. **Read the source.** Accept trial balances (CSV: account, date, opening/closing balances, D/C), a journal export (CSV/JSON: entry number, date, lines with account/amount/D-C/history), and the chart of accounts with its referential mapping (plano de contas referencial).
-2. **Extract entity data (block 0):** razão social, **CNPJ** (14 digits), NIRE, UF, período (01/01–31/12 or the shorter activity period), layout version, and the bookkeeping type (`G` livro diário completo is the normal case).
+2. **Extract entity data (block 0 and `I010`):** razão social, **CNPJ** (14 digits), NIRE, UF, período (01/01–31/12 or the shorter activity period), layout version, and the bookkeeping type (`G` livro diário completo is the normal case).
 3. **Build block I:**
    - `I050` — one record per account (code, level, type synthetic/analytic, parent, name), plus `I051` mapping each analytic account to the plano referencial;
    - `I150`/`I155` — per period (monthly) the opening balance, total debits, total credits, closing balance per account;
@@ -38,7 +38,8 @@
 
 | From the source | → ECD record |
 |---|---|
-| Entity, CNPJ, period, layout | `0000` |
+| Entity, CNPJ, period | `0000` |
+| Layout version, bookkeeping type | `I010` |
 | Company registry data | `0007`/`0020` (as applicable) |
 | Chart of accounts | `I050` (+ `I051` referencial mapping) |
 | Cost centres | `I100` |
@@ -71,8 +72,8 @@ Plus the chart of accounts and the March balances for the two accounts.
   "entity": {"cnpj": "12345678000195", "name": "EXEMPLO COMERCIO LTDA",
              "uf": "SP", "period": {"from": "2025-01-01", "to": "2025-12-31"}},
   "accounts": [
-    {"code": "1.01.01.01", "name": "Caixa", "type": "A", "level": 4, "nature": "01"},
-    {"code": "1.01.02.01", "name": "Clientes", "type": "A", "level": 4, "nature": "01"}
+    {"code": "1.01.01.01", "name": "Caixa", "type": "A", "level": 2, "nature": "01"},
+    {"code": "1.01.02.01", "name": "Clientes", "type": "A", "level": 2, "nature": "01"}
   ],
   "balancesMarch": [
     {"account": "1.01.01.01", "open": 52000.00, "openDC": "D", "debits": 15000.00,
@@ -96,21 +97,21 @@ Plus the chart of accounts and the March balances for the two accounts.
 |0000|LECD|01012025|31122025|EXEMPLO COMERCIO LTDA|12345678000195|SP|35300000000|3550308|||G|||0|0|
 |I001|0|
 |I010|G|9.00|
-|I050|01012025|01|S|1|1.01|1.01|ATIVO CIRCULANTE|
-|I050|01012025|01|A|4|1.01.01.01|1.01|CAIXA|
-|I050|01012025|01|A|4|1.01.02.01|1.01|CLIENTES|
+|I050|01012025|01|S|1|1.01||ATIVO CIRCULANTE|
+|I050|01012025|01|A|2|1.01.01.01|1.01|CAIXA|
+|I050|01012025|01|A|2|1.01.02.01|1.01|CLIENTES|
 |I150|01032025|31032025|
 |I155|1.01.01.01||52000,00|D|15000,00|0,00|67000,00|D|
 |I155|1.01.02.01||40000,00|D|0,00|15000,00|25000,00|D|
 |I200|1043|10032025|15000,00|N|
 |I250|1.01.01.01||15000,00|D|||Recebimento fatura 231||
 |I250|1.01.02.01||15000,00|C|||Recebimento fatura 231||
-|I990|11|
+|I990|12|
 |J001|0|
 |J100|1|1|A|1.01|ATIVO CIRCULANTE|92000,00|D|92000,00|D|
 |J150|1|1|R|3.01|RECEITA LIQUIDA|350000,00|C|350000,00|C|
 |J900|TERMO DE ENCERRAMENTO|...|
-|J990|4|
+|J990|5|
 |9001|0|
 |9900|0000|1|
 |9900|I155|2|
@@ -143,9 +144,9 @@ ECD (.txt, one record per line, |field|field|…|)
 
 ## Code tables
 
-### Bookkeeping type (0000): `G` diário geral · `R` diário resumido + auxiliares · `A` auxiliar
+### Bookkeeping type (I010): `G` diário geral · `R` diário resumido + auxiliares · `A` auxiliar
 ### Account type (I050): `S` sintética · `A` analítica; nature codes `01` ativo, `02` passivo, `03` PL, `04` resultado, `05`/`09` compensação/outras
-### Entry type (I200): `N` normal · `E` encerramento · `X` transferência
+### Entry type (I200): `N` normal · `E` encerramento · `X` extemporâneo
 
 ---
 
@@ -171,4 +172,4 @@ ECD (.txt, one record per line, |field|field|…|)
 
 ---
 
-*Last updated: 2026-07-04 — verify the current ECD leiaute version, record fields, and deadline against the Manual de Orientação and the PVA in force.*
+*Last updated: 2026-09-27 — verify the current ECD leiaute version, record fields, and deadline against the Manual de Orientação and the PVA in force.*

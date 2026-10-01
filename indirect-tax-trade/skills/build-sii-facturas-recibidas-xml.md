@@ -74,14 +74,14 @@ siiLR:SuministroLRFacturasRecibidas
         │           ├── sii:TipoImpositivo
         │           ├── sii:BaseImponible
         │           └── sii:CuotaSoportada
-        ├── sii:CuotaDeducible            (≤ Σ CuotaSoportada)
+        ├── sii:Contraparte               (the SUPPLIER)
+        │   ├── sii:NombreRazon
+        │   └── sii:NIF
         ├── sii:FechaRegContable          (dd-mm-yyyy; starts the deadline)
-        └── sii:Contraparte               (the SUPPLIER)
-            ├── sii:NombreRazon
-            └── sii:NIF
+        └── sii:CuotaDeducible            (≤ Σ CuotaSoportada)
 ```
 
-Note the prefix split: structural/common elements come from `SuministroInformacion.xsd` (`sii:`), while the two ledger wrappers (`SuministroLRFacturasRecibidas`, `RegistroLRFacturasRecibidas`, `IDFactura`, `FacturaRecibida`) come from `SuministroLR.xsd` (`siiLR:`). In **Facturas Recibidas** the `IDEmisorFactura` and the `Contraparte` are **both the supplier**; the `Titular` is the receiving taxpayer.
+Note the prefix split: structural/common elements come from `SuministroInformacion.xsd` (`sii:`), while the ledger wrapper elements (`SuministroLRFacturasRecibidas`, `RegistroLRFacturasRecibidas`, `IDFactura`, `FacturaRecibida`) come from `SuministroLR.xsd` (`siiLR:`). Keep the XSD element order inside `FacturaRecibida`: `…DesgloseFactura`, `Contraparte`, `FechaRegContable`, `CuotaDeducible`. In **Facturas Recibidas** the `IDEmisorFactura` and the `Contraparte` are **both the supplier**; the `Titular` is the receiving taxpayer.
 
 ---
 
@@ -213,12 +213,12 @@ Taxpayer **EMPRESA RECEPTORA SL** (NIF `B12345674`) registers an ordinary receiv
           </sii:DetalleIVA>
         </sii:DesgloseIVA>
       </sii:DesgloseFactura>
-      <sii:CuotaDeducible>210.00</sii:CuotaDeducible>
-      <sii:FechaRegContable>18-03-2026</sii:FechaRegContable>
       <sii:Contraparte>
         <sii:NombreRazon>PROVEEDOR EJEMPLO SA</sii:NombreRazon>
         <sii:NIF>A87654323</sii:NIF>
       </sii:Contraparte>
+      <sii:FechaRegContable>18-03-2026</sii:FechaRegContable>
+      <sii:CuotaDeducible>210.00</sii:CuotaDeducible>
     </siiLR:FacturaRecibida>
   </siiLR:RegistroLRFacturasRecibidas>
 </siiLR:SuministroLRFacturasRecibidas>
