@@ -29,7 +29,7 @@ Collect the source data for the Slovakia Payroll & Workforce Compliance cycle (P
 **Region:** slovakia  
 **Skill ID:** `de64be03-1c7c-4d90-8cdb-1a12e59f1961`
 
-Preveďte mesačné mzdové údaje na XML mesačný výkaz poistného a príspevkov (MVP) na elektronické podanie do Sociálnej poisťovne cez portál e-Služby — identifikácia zamestnávateľa (IČO, variabilný symbol), riadky zamestnancov s rodným číslom, vymeriavacie základy a sadzby jednotlivých fondov, podiel zamestnanca a zamestnávateľa, kontrola súčtov a vyriešený príklad
+Preveďte mesačné mzdové údaje na XML mesačný výkaz poistného a príspevkov (MVP) na elektronické podanie do Sociálnej poisťovne cez portál e-Služby — identifikácia zamestnávateľa (IČO, variabilný symbol), riadky zamestnancov s rodným číslom, vymeriavacie základy a sadzby jednotlivých fondov, podiel zamestnanca a zamestnávateľa, kontrola súčtov a náčrt príkladu
 
 **Full skill instructions — Vytvoriť mesačný výkaz poistného (Sociálna poisťovňa MVP XML):**
 
@@ -117,7 +117,7 @@ Emitted as the MVP XML and submitted via Sociálna poisťovňa e-Služby.
 **Region:** slovakia  
 **Skill ID:** `af90439f-ac28-4008-a2ce-1eb41f41975e`
 
-Preveďte prihlášky, odhlášky a zmeny zamestnancov na registračný list fyzickej osoby (RLFO) vo formáte XML pre e-Služby Sociálnej poisťovne — identifikácia zamestnávateľa (IČO, odvodové číslo), identifikácia zamestnanca (rodné číslo/BIČ), druh poistenia a typ právneho vzťahu (vrátane dohôd DoVP/DoPČ/DoBPŠ), dátum vzniku/zániku poistenia, príznaky poistení (NP/DP/PvN/GP/UP) a vyriešený príklad pripravený na odoslanie (schéma v2026 platná od 1.11.2025)
+Preveďte prihlášky, odhlášky a zmeny zamestnancov na registračný list fyzickej osoby (RLFO) vo formáte XML pre e-Služby Sociálnej poisťovne — identifikácia zamestnávateľa (IČO, odvodové číslo), identifikácia zamestnanca (rodné číslo/BIČ), druh poistenia a typ právneho vzťahu (vrátane dohôd DoVP/DoPČ/DoBPŠ), dátum vzniku/zániku poistenia, príznaky poistení (NP/DP/PvN/GP/UP) a náčrt príkladu (schéma v2026 platná od 1.11.2025)
 
 **Full skill instructions — Vytvorenie registračného listu fyzickej osoby (RLFO XML) pre Sociálnu poisťovňu:**
 
@@ -206,7 +206,7 @@ Emitted as an RLFO XML and submitted via Sociálna poisťovňa e-Služby (SES).
 **Region:** slovakia  
 **Skill ID:** `79f1ebd6-5e36-439b-85e5-cdfdbd6a844c`
 
-Preveďte nepravidelné a obdobné príjmy na výkaz poistného a príspevkov (VPP) vo formáte XML pre e-Služby Sociálnej poisťovne — identifikácia zamestnávateľa (IČO, odvodové číslo) a poistenca (rodné číslo/BIČ), priznané obdobie, vymeriavací základ, príspevky podľa jednotlivých fondov (starobné, invalidné, nemocenské, poistenie v nezamestnanosti, garančné, úrazové, rezervný fond) s rozdelením na zamestnanca a zamestnávateľa, maximálny vymeriavací základ a súčty splatné, s vyriešeným príkladom (schéma v2026)
+Preveďte nepravidelné príjmy a príjmy za iné obdobie na výkaz poistného a príspevkov (VPP) vo formáte XML pre e-Služby Sociálnej poisťovne — identifikácia zamestnávateľa (IČO, odvodové číslo) a poistenca (rodné číslo/BIČ), priznané obdobie, vymeriavací základ, príspevky podľa jednotlivých fondov (starobné, invalidné, nemocenské, poistenie v nezamestnanosti, garančné, úrazové, rezervný fond) s rozdelením na zamestnanca a zamestnávateľa, maximálny vymeriavací základ a súčty splatné, s náčrtom príkladu (schéma v2026)
 
 **Full skill instructions — Vytvorenie výkazu poistného a príspevkov (VPP XML) pre Sociálnu poisťovňu:**
 
@@ -290,7 +290,7 @@ Emitted as the VPP XML and submitted via Sociálna poisťovňa e-Služby, alongs
 **Region:** slovakia  
 **Skill ID:** `68a96266-a367-4ee6-ab08-fdbda47bf51e`
 
-Preveďte udalosti vzniku, zániku a zmeny zdravotného poistenia zamestnancov na oznámenie zamestnávateľa o poistencoch vo formáte XML pre zdravotné poisťovne VšZP, Dôvera a Union cez ePobočku — identifikácia zamestnávateľa a poistenca (rodné číslo), kód udalosti a dátum udalosti, kategória platiteľa poistného, samostatné oznámenie pre každú poisťovňu, lehota (spravidla 8 dní) a nadväznosť na výkaz preddavkov (dávka 514), s vyriešeným príkladom
+Preveďte udalosti vzniku, zániku a zmeny zdravotného poistenia zamestnancov na oznámenie zamestnávateľa o poistencoch vo formáte XML pre zdravotné poisťovne VšZP, Dôvera a Union cez ePobočku — identifikácia zamestnávateľa a poistenca (rodné číslo), kód udalosti a dátum udalosti, kategória platiteľa poistného, samostatné oznámenie pre každú poisťovňu, lehota (spravidla 8 dní) a nadväznosť na výkaz preddavkov (dávka 514), s náčrtom príkladu
 
 **Full skill instructions — Vytvorenie oznámenia zamestnávateľa o poistencoch (XML) pre zdravotnú poisťovňu:**
 
@@ -369,7 +369,7 @@ Emitted as the Oznámenie XML and submitted via the insurer's ePobočka before t
 **Region:** slovakia  
 **Skill ID:** `ad5db7f2-430d-4d4f-830f-845c0770356d`
 
-Preveďte mesačnú mzdovú agendu na výkaz preddavkov na poistné (dávka 514) vo formáte XML pre zdravotné poisťovne VšZP, Dôvera a Union cez ePobočku — identifikácia zamestnávateľa a poistenca (rodné číslo), vymeriavací základ a sadzba, preddavok zamestnanca a zamestnávateľa, znížená sadzba pre osoby so zdravotným postihnutím, samostatný výkaz pre každú poisťovňu a súčty splatné, s vyriešeným príkladom
+Preveďte mesačnú mzdovú agendu na výkaz preddavkov na poistné (dávka 514) vo formáte XML pre zdravotné poisťovne VšZP, Dôvera a Union cez ePobočku — identifikácia zamestnávateľa a poistenca (rodné číslo), vymeriavací základ a sadzba, preddavok zamestnanca a zamestnávateľa, znížená sadzba pre osoby so zdravotným postihnutím, samostatný výkaz pre každú poisťovňu a súčty splatné, s náčrtom príkladu
 
 **Full skill instructions — Vytvorenie výkazu preddavkov na poistné (dávka 514 XML) pre zdravotnú poisťovňu:**
 

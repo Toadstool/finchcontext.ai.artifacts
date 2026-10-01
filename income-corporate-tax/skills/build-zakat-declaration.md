@@ -45,7 +45,7 @@ Zakat base = (additions) − (deductions)
     − accumulated losses brought forward
 Zakat base is then floored at the adjusted annual profit:
   Zakat base = max(net-worth base, adjusted profit)
-Zakat due = Zakat base × 2.5%   (≈ 2.577% if a Hijri-to-Gregorian day adjustment applies)
+Zakat due = Zakat base × 2.5%   (≈ 2.5777% if a Hijri-to-Gregorian day adjustment applies)
 ```
 
 ---
@@ -53,7 +53,7 @@ Zakat due = Zakat base × 2.5%   (≈ 2.577% if a Hijri-to-Gregorian day adjustm
 ## Calculation rules
 
 - Amounts in **SAR**.
-- **Rate:** 2.5% of the Zakat base for a 354-day Hijri year; a small uplift (~2.5775%) applies where a 365-day Gregorian year is used.
+- **Rate:** 2.5% of the Zakat base for a 354-day Hijri year; a small uplift (2.5% × 365/354 ≈ 2.5777%) applies where a 365-day Gregorian year is used.
 - The Zakat base **cannot fall below the adjusted net profit** for the year — if the net-worth result is lower, use adjusted profit.
 - **Deduction of an asset** generally requires that it was financed from the deductible sources; non-qualifying or non-business assets are not deductible.
 - **Mixed ownership:** Zakat on the Saudi/GCC base share; corporate income tax (20%) on the foreign profit share — file both bases consistently.
@@ -64,7 +64,7 @@ Zakat due = Zakat base × 2.5%   (≈ 2.577% if a Hijri-to-Gregorian day adjustm
 ## Worked example (wholly Saudi-owned, outline)
 
 ```
-Zakat declaration — TIN 300011223400003 — FY 2025 (12 months)
+Zakat declaration — TIN 300011223400003 — FY 2025 (12 months, Gregorian: 365 days)
   Sources of funds (additions):
     Paid-up capital                 10,000,000.00
     Retained earnings                3,500,000.00
@@ -80,10 +80,10 @@ Zakat declaration — TIN 300011223400003 — FY 2025 (12 months)
   Net-worth base                   10,000,000.00
   Adjusted profit floor             2,800,000.00
   Zakat base = max(...)            10,000,000.00
-  Zakat due  = 10,000,000.00 × 2.5% = 250,000.00
+  Zakat due  = 10,000,000.00 × 2.5% × 365/354 = 257,768.36
 ```
 
-Filed on the ZATCA portal within 120 days of the financial year-end.
+For a 354-day Hijri financial year the same base would give 10,000,000.00 × 2.5% = 250,000.00. Filed on the ZATCA portal within 120 days of the financial year-end.
 
 ---
 
