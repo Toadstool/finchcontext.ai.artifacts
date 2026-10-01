@@ -28,7 +28,7 @@
    - prizes and other blocks if present.
    Count each person once per block; a person may appear in several blocks.
 4. **Normalize:** NIFs uppercase without separators; amounts 2-decimal euro; the period to `1T`/`2T`/`3T`/`4T`.
-5. **Compute** the casillas (see the map): block totals from the per-person ledger — never from a pre-summed report alone; **total liquidación** = Σ retenciones of all blocks; subtract prior negative results of the same year only where the rules allow (complementaria logic differs — ask if the user mentions an amended return).
+5. **Compute** the casillas (see the map): block totals from the per-person ledger — never from a pre-summed report alone; **total liquidación** = Σ retenciones of all blocks; deduct the result of the earlier return for the same period (casilla `29`) only on a complementaria — ask if the user mentions an amended return.
 6. **Emit the dataset** and the fixed-width record per *Document structure*.
 7. **Validate** with the checklist; the user files at the Sede (form or file upload) and pays or direct-debits casilla 30.
 

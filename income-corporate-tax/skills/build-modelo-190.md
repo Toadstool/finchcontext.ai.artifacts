@@ -25,7 +25,7 @@
 3. **Extract each perceptor (type-2 records):** NIF (and representative's NIF for minors), full name uppercase, province code, **clave + subclave**, percepciones dinerarias and retenciones, en-especie valuations and ingresos a cuenta, plus the employee-only blocks (contract type, family situation, deductible Social Security, etc.) for clave A.
 4. **Normalize:** names `SURNAME1 SURNAME2, NAME` uppercase without accents per the layout; NIF 9 chars; amounts in **cents, unsigned, zero-padded** with separate sign markers where the design provides them; province codes 2-digit.
 5. **Aggregate per person:** one record per (perceptor × clave × subclave) with the year's totals — merge the four quarters; a professional paid in Q1 and Q3 yields one record.
-6. **Reconcile (the core step):** per clave, Σ retenciones must equal the corresponding 111 casillas summed over the four quarters (clave A/B ↔ casilla 03; clave G ↔ casilla 09; especie ↔ 06/12). **Flag any difference — do not force it.**
+6. **Reconcile (the core step):** per clave, Σ retenciones must equal the corresponding 111 casillas summed over the four quarters (clave A/B/C ↔ casilla 03; clave G/H ↔ casilla 09; especie ↔ 06/12). **Flag any difference — do not force it.**
 7. **Emit the file** per *Document structure* (type-1 + type-2 fixed-width records) and validate with the AEAT informativas checker.
 
 ---

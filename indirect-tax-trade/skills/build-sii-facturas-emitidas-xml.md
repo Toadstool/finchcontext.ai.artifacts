@@ -15,7 +15,7 @@
 
 - A taxpayer enrolled in **SII** (large companies with turnover over €6,010,121.04, VAT groups, monthly REDEME refund registrants, or voluntary adherents) must report each issued invoice to the AEAT electronically.
 - Submitted **near-real-time**: within 4 business days from issuing the invoice (8 days for invoices issued by the recipient or a third party), and never later than the 16th of the month following the accrual period.
-- Excluded: taxpayers not subject to SII (who file the periodic Modelo 303 / annual Modelo 390 ledgers instead), and books other than issued invoices (received invoices use `SuministroLRFacturasRecibidas`, intra-EU goods use `SuministroLRDetOperacionIntracomunitaria`, etc.).
+- Excluded: taxpayers not subject to SII (who file the periodic Modelo 303 / annual Modelo 390 returns instead), and books other than issued invoices (received invoices use `SuministroLRFacturasRecibidas`, intra-EU goods use `SuministroLRDetOperacionIntracomunitaria`, etc.).
 
 ---
 
@@ -77,7 +77,7 @@ siiLR:SuministroLRFacturasEmitidas
                                 └── sii:CuotaRepercutida
 ```
 
-Note the **two namespaces**: the root and the per-invoice `Registro` wrapper use the `siiLR` prefix (`SuministroLR.xsd`); everything inside — header, period, content blocks — uses the `sii` prefix (`SuministroInformacion.xsd`). Use `sii:TipoDesglose/sii:DesgloseTipoOperacion` instead of `sii:DesgloseFactura` when the counterparty is non-established or the operation mixes goods/services. Exempt or non-subject operations use `sii:Exenta` / `sii:NoSujeta` instead of `sii:NoExenta`.
+Note the **two namespaces**: the root, the per-invoice `Registro` wrapper and its `IDFactura` / `FacturaExpedida` blocks use the `siiLR` prefix (`SuministroLR.xsd`); everything else — header, period, and the elements inside those blocks — uses the `sii` prefix (`SuministroInformacion.xsd`). Use `sii:TipoDesglose/sii:DesgloseTipoOperacion` instead of `sii:DesgloseFactura` when the counterparty is non-established or the operation mixes goods/services. Exempt or non-subject operations use `sii:Exenta` / `sii:NoSujeta` instead of `sii:NoExenta`.
 
 ---
 

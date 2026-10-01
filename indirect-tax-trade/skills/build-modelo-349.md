@@ -13,10 +13,10 @@
 
 ## When this applies
 
-- Any taxpayer who performs **intra-Community operations** (entregas/adquisiciones de bienes, prestaciones/adquisiciones de servicios B2B, ventas en consigna, operaciones triangulares, ventas a distancia) must file the Modelo 349 listing each EU counterparty by their VIES VAT number.
+- Any taxpayer who performs **intra-Community operations** (entregas/adquisiciones de bienes, prestaciones/adquisiciones de servicios B2B, ventas en consigna, operaciones triangulares) must file the Modelo 349 listing each EU counterparty by their VIES VAT number.
 - **Period:** monthly as a rule; quarterly if intra-EU supplies of goods did not exceed €50,000 in the quarter or the four previous quarters; annual only in the limited legacy cases. Deadline: by the **20th** of the following month/quarter (4T and December by **30 January**).
 - This is informative — it carries **no payment**. The amounts must reconcile with the Modelo 303 intra-EU boxes and the SII ledgers.
-- Excluded: domestic operations, exports/imports to non-EU (those are exportaciones/DUA, not 349), and B2C distance sales declared under the **OSS/IOSS** one-stop-shop (Modelo 369) rather than the 349 `M`/`H` legacy keys.
+- Excluded: domestic operations, exports/imports to non-EU (those are exportaciones/DUA, not 349), and B2C distance sales (no VIES counterparty), which are declared under the **OSS/IOSS** one-stop-shop (Modelo 369) and never on the 349.
 
 ---
 
@@ -26,7 +26,7 @@
 2. **Extract fields.** For each counterparty + clave combination capture: counterparty name, NIF comunitario (country prefix + number), clave de operación, and the period importe. For rectificaciones also capture the original period (ejercicio + periodo) and the original declared amount. Missing or unverifiable NIF-IVA → **ask**, do not guess.
 3. **Normalize.** Aggregate all invoices for the same counterparty + same clave into a single row (one `Declarado` per counterparty/clave). Amounts in EUR, integer or 2-decimal per the design (dot decimal, no thousands separator). NIF-IVA uppercased, country prefix kept (e.g. `FR`, `DE`).
 4. **Classify the clave.** Map each operation to its clave de operación (E, A, T, S, I, M, H…) using the code table.
-5. **Build the rows.** Emit one `RegistroDeclarado` per counterparty/clave; emit `RegistroRectificacion` rows for corrections to prior periods.
+5. **Build the rows.** Emit one `Declarado` per counterparty/clave; emit `Rectificacion` rows for corrections to prior periods.
 6. **Total and reconcile.** Sum the importes into the resumen; reconcile entregas (E) with Modelo 303 box for entregas intracomunitarias and adquisiciones (A) with the intracom acquisition boxes. Validate against the checklist.
 
 ---
@@ -44,7 +44,10 @@
 | Operation key | `Declarado/ClaveOperacion` |
 | Period amount (base) | `Declarado/BaseImponible` |
 | Triangular operation flag | `Declarado/OperacionIntracomTriangular` |
-| — for a correction: original year | `Rectificacion/EjercicioRectificado` |
+| — for a correction: counterparty VAT number | `Rectificacion/NIFOperadorIntracomunitario` |
+| — counterparty name | `Rectificacion/NombreRazon` |
+| — operation key | `Rectificacion/ClaveOperacion` |
+| — original year | `Rectificacion/EjercicioRectificado` |
 | — original period | `Rectificacion/PeriodoRectificado` |
 | — corrected (new) amount | `Rectificacion/BaseImponible` |
 | — previously declared amount | `Rectificacion/BaseImponibleAnterior` |
@@ -85,7 +88,7 @@ Modelo349
     └── ImporteOperaciones             (Σ BaseImponible)
 ```
 
-A row may also carry `OperacionIntracomTriangular` to flag a triangular operation. Distance-sale keys `M`/`H` are legacy and largely superseded by the OSS (Modelo 369) for B2C.
+A row may also carry `OperacionIntracomTriangular` to flag a triangular operation. Keys `M`/`H` cover deliveries following exempt importations (`H` when made by the fiscal representative); B2C distance sales are not reported on the 349 and go under the OSS (Modelo 369).
 
 ---
 
@@ -100,7 +103,7 @@ A row may also carry `OperacionIntracomTriangular` to flag a triangular operatio
 | `T` | Entregas en otro Estado miembro subsiguientes a adquisiciones intracom exentas en operación triangular |
 | `S` | Prestaciones intracomunitarias de servicios (services supplied) |
 | `I` | Adquisiciones intracomunitarias de servicios (services received) |
-| `M` | Entregas de bienes posteriores a importaciones exentas (representante fiscal — legacy distance/import) |
+| `M` | Entregas de bienes posteriores a importaciones exentas |
 | `H` | Entregas de bienes posteriores a importaciones exentas efectuadas por el representante fiscal |
 | `R` | Transferencias de bienes en el marco de acuerdos de ventas en consigna (call-off stock — envío) |
 | `D` | Devoluciones de bienes desde acuerdos de ventas en consigna |
@@ -235,10 +238,10 @@ Normalisations shown: the two MAISON DUPONT invoices aggregated into one `E` row
 - [ ] Rectificaciones carry both `BaseImponible` (new) and `BaseImponibleAnterior` (prior) plus the original ejercicio/periodo
 - [ ] `Resumen/NumeroOperadores` = row count; `Resumen/ImporteOperaciones` = Σ BaseImponible (recomputed)
 - [ ] Clave `E`/`A`/`S`/`I` totals reconcile with the matching Modelo 303 intra-EU boxes and the SII ledgers
-- [ ] B2C distance sales routed to OSS (Modelo 369), not legacy `M`/`H`, where applicable
+- [ ] B2C distance sales routed to OSS (Modelo 369), not reported on the 349, where applicable
 - [ ] Amounts in EUR, dot decimal, 2dp, no thousands separator; XML well-formed against the current diseño de registro
 - [ ] Filed by the 20th of the following period (30 January for 4T / December) before submission
 
 ---
 
-*Last updated: 2026-09-28 — verify the current Modelo 349 diseño de registro, clave de operación list, and period thresholds against the AEAT specification before use.*
+*Last updated: 2026-09-27 — verify the current Modelo 349 diseño de registro, clave de operación list, and period thresholds against the AEAT specification before use.*

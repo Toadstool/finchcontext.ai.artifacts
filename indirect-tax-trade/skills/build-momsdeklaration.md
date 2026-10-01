@@ -4,7 +4,7 @@
 
 **Region:** Sweden (Sverige)
 **Category:** VAT — Momsdeklaration (mervärdesskatt) via Skatteverket
-**Does:** Takes a period VAT ledger (sales and purchases by rate and scheme) and produces the **Momsdeklaration** figure set keyed to the official **rutor** (boxes 05–49) of the Skatteverket return, ready to enter in *Mina sidor* or upload as an eSKD/SRU file.
+**Does:** Takes a period VAT ledger (sales and purchases by rate and scheme) and produces the **Momsdeklaration** figure set keyed to the official **rutor** (boxes 05–62) of the Skatteverket return, ready to enter in *Mina sidor* or upload as an eSKD/SRU file.
 **Standard:** Skatteverket mervärdesskattedeklaration; e-services (eSKD) / SRU file format. Standard rate **25%**, reduced **12%** and **6%**.
 
 > Sweden is in the EU VAT system: intra-EU acquisitions and reverse charge are self-assessed (output **and** deductible input in the same period). The **momsdeklaration period** is monthly, quarterly or yearly per Skatteverket assignment. Box 49 is the net VAT to pay/recover and is **computed from the other boxes** — every figure must reconcile. Intra-EU goods/services in box 35/39 must tie to the **periodisk sammanställning** (EC Sales List). Amounts are whole **SEK**.
@@ -24,7 +24,7 @@
 
 1. **Read the source.** Accept a VAT ledger as CSV/JSON (date, counterparty, country, net, rate, VAT, scheme tag) or a trial-balance extract. OCR scanned ledgers first.
 2. **Classify each line** by direction (output/input), rate (25/12/6/0), and scheme (domestic, reverse charge, intra-EU goods/services, export, import).
-3. **Aggregate the sales boxes** (05–08): taxable turnover by rate, plus reverse-charge and exempt turnover.
+3. **Aggregate the sales boxes** (05–08): all taxable domestic turnover, whatever the rate, sums into box 05 (the form has no per-rate base boxes); self-supply (uttag), margin-scheme and voluntary-liability rental bases go in 06, 07 and 08. Reverse-charge purchases belong in 20–24 and exempt sales in 35–42.
 4. **Aggregate output VAT** (10–12): VAT on domestic sales by rate.
 5. **Aggregate self-assessed VAT** (30–32, 60–62): output VAT on intra-EU acquisitions, imports and domestic reverse charge.
 6. **Total input VAT** (48): deductible *ingående moms*.
@@ -37,15 +37,16 @@
 
 | From the source | → Ruta | Meaning |
 |---|---|---|
-| Domestic sales taxed at 25% | 05 | Momspliktig försäljning (base) |
-| Domestic sales taxed at 12% | 06 | base |
-| Domestic sales taxed at 6% | 07 | base |
-| Self-supply / other base | 08 | base |
+| Domestic sales taxed at 25%, 12% and 6% (all rates summed) | 05 | Momspliktig försäljning som inte ingår i någon annan ruta (base) |
+| Self-supply (uttag) | 06 | Momspliktiga uttag (base) |
+| Margin-scheme sales | 07 | Beskattningsunderlag vid vinstmarginalbeskattning |
+| Rental income with voluntary tax liability | 08 | Hyresinkomster vid frivillig skattskyldighet (base) |
 | Output VAT 25% | 10 | Utgående moms 25% |
 | Output VAT 12% | 11 | Utgående moms 12% |
 | Output VAT 6% | 12 | Utgående moms 6% |
 | Intra-EU goods bought | 20 | Inköp varor från EU (base) |
-| Intra-EU services bought | 21/22 | Inköp tjänster (base) |
+| Intra-EU services bought | 21 | Inköp av tjänster från ett annat EU-land (base) |
+| Services bought from outside the EU | 22 | Inköp av tjänster från land utanför EU (base) |
 | Import value | 50 | Beskattningsunderlag vid import |
 | Output VAT on EU/import/reverse charge | 30/31/32, 60/61/62 | Self-assessed output VAT by rate |
 | Intra-EU goods sold | 35 | → periodisk sammanställning |
@@ -95,7 +96,7 @@
 | Item | Base SEK | VAT SEK |
 |---|---|---|
 | Domestic sales 25% (05/10) | 100,000 | 25,000 |
-| Domestic sales 12% (06/11) | 20,000 | 2,400 |
+| Domestic sales 12% (05/11) | 20,000 | 2,400 |
 | Intra-EU goods sold (35) | 30,000 | 0 |
 | Deductible input VAT (48) | — | 9,000 |
 
@@ -107,8 +108,7 @@ Box 49 = (25,000 + 2,400) − 9,000 = **SEK 18,400 to pay**.
   "period": { "year": 2026, "month": 3 },
   "currency": "SEK",
   "boxes": {
-    "05": 100000,
-    "06": 20000,
+    "05": 120000,
     "10": 25000,
     "11": 2400,
     "35": 30000,
@@ -118,7 +118,7 @@ Box 49 = (25,000 + 2,400) − 9,000 = **SEK 18,400 to pay**.
 }
 ```
 
-Normalisations shown: output VAT recomputed (25% × 100,000 = 25,000; 12% × 20,000 = 2,400); box 49 = output − input = 18,400; box 35 ties to the periodisk sammanställning.
+Normalisations shown: box 05 = 100,000 + 20,000 = 120,000 (bases of all rates are summed; the VAT is split by rate in boxes 10 and 11); output VAT recomputed (25% × 100,000 = 25,000; 12% × 20,000 = 2,400); box 49 = output − input = 18,400; box 35 ties to the periodisk sammanställning.
 
 ---
 
@@ -134,4 +134,4 @@ Normalisations shown: output VAT recomputed (25% × 100,000 = 25,000; 12% × 20,
 
 ---
 
-*Last updated: 2026-06-24 — verify the current Skatteverket momsdeklaration boxes, rates and the eSKD/SRU submission rules against the active Skatteverket specification before use.*
+*Last updated: 2026-09-27 — verify the current Skatteverket momsdeklaration boxes, rates and the eSKD/SRU submission rules against the active Skatteverket specification before use.*

@@ -36,7 +36,7 @@
 | `plan_empleo` — employment pension plan | Ley 35/2006 art. 52; DA16 | Larger combined cap via employer plan | Up to ≈€8,500 employer-linked, on top of the individual cap |
 | `beckham` — inbound-worker regime | Ley 35/2006 art. 93 | 24% flat to €600k (47% above); foreign income largely excluded | New residency for work; 6-month application window |
 | `vivienda_legacy` — habitual-residence deduction | Ley 35/2006 DT18 | 15% on capped base | Mortgage **before 1 Jan 2013** |
-| `donativos` — donations | Ley 49/2002 art. 19 | 80% on the first slice, 40% above (higher with recurrence) | Eligible entities; documented |
+| `donativos` — donations | Ley 49/2002 art. 19 | 80% on the first €250, 40% above (higher with recurrence) | Eligible entities; documented |
 | `reinversion_vivienda` — main-home reinvestment | Ley 35/2006 art. 38 | Gain exempt if reinvested | Reinvest within 2 years |
 | `exencion_65` — over-65 reinvestment into annuity | Ley 35/2006 art. 38.3 | Gain exempt | Age 65+; annuity within 6 months; cap |
 | `deduccion_autonomica` — community deductions | autonomic IRPF law | Varies by community (rent, birth, education...) | Community-specific conditions |
@@ -113,7 +113,7 @@ No pre-2013 mortgage. Goal: reduce this year's IRPF.
       "assumptions": "8500 EUR employer-linked contribution reduced at 37%",
       "eligibility": "eligible: employer offers a plan de empleo",
       "action": "Enrol in the plan de empleo to use the higher combined ceiling",
-      "deadline": "2025-12-31",
+      "deadline": "2026-12-31",
       "confidence": "high"
     },
     {
@@ -124,15 +124,15 @@ No pre-2013 mortgage. Goal: reduce this year's IRPF.
       "assumptions": "1500 EUR individual contribution reduced at 37%",
       "eligibility": "eligible: individual cap not yet used",
       "action": "Contribute up to the individual ceiling before year end",
-      "deadline": "2025-12-31",
+      "deadline": "2026-12-31",
       "confidence": "high"
     },
     {
       "lever": "donativos",
       "title": "Claim the donation deduction",
       "legal_basis": "Ley 49/2002 art. 19",
-      "estimated_saving_eur": 400,
-      "assumptions": "80% on the first slice of a 500 EUR donation to an eligible entity",
+      "estimated_saving_eur": 300,
+      "assumptions": "80% on the first 250 EUR + 40% on the remaining 250 EUR of a 500 EUR donation to an eligible entity",
       "eligibility": "eligible: registered NGO, documented",
       "action": "Report the donation; check for an additional Madrid autonomic deduction",
       "deadline": "2027-06-30",
@@ -140,7 +140,7 @@ No pre-2013 mortgage. Goal: reduce this year's IRPF.
     }
   ],
   "summary": {
-    "total_estimated_saving_eur": 4100,
+    "total_estimated_saving_eur": 4000,
     "region_note": "Confirm Madrid autonomic deductions and the autonomic share of the tariff",
     "joint_vs_separate_note": "Run tributacion conjunta vs individual to confirm the better filing",
     "disclaimer": "Estimates only. Re-confirm all limits and rates for the current year and comunidad autonoma; this is not asesoramiento fiscal."
@@ -179,4 +179,4 @@ Mandatory: `taxpayer` (incl. `region_ccaa`), at least one `recommendations[]`, `
 - [ ] Every figure flagged for current-year confirmation; missing inputs raised as questions
 - [ ] Output is valid JSON and the disclaimer is present
 
-*Last updated: 2026-06-19 — verify against the current Ley de IRPF, the autonomic tariff and community deductions before use.*
+*Last updated: 2026-09-27 — verify against the current Ley de IRPF, the autonomic tariff and community deductions before use.*

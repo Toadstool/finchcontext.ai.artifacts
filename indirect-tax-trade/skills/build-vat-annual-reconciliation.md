@@ -3,7 +3,7 @@
 ## Skill: Convert the year's VAT figures into the Swiss annual reconciliation dataset
 
 **Region:** Switzerland
-**Category:** VAT — Annual reconciliation (Umsatz- und Bezugsteuerabstimmung / Finalisierung, ESTV)
+**Category:** VAT — Annual reconciliation (Umsatz- und Vorsteuerabstimmung / Finalisierung, ESTV)
 **Does:** Takes the year's filed periodic VAT returns plus the annual accounts and produces the **VAT annual reconciliation** dataset — turnover reconciliation (Umsatzabstimmung), input-tax reconciliation (Vorsteuerabstimmung), and any correction to declare — ready to submit the **Finalisierung** to the **ESTV**.
 **Standard:** ESTV annual VAT reconciliation / finalisation (MWSTG art. 72)
 

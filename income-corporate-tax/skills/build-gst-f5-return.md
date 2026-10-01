@@ -32,8 +32,10 @@
 
 ## Source → GST F5 box map
 
-| From the source | → Box |
+| From the source | → Box / field |
 |---|---|
+| GST registration number / UEN | `registration` |
+| Prescribed accounting period (start and end dates) | `period.start`, `period.end` |
 | Total standard-rated supplies (value, excl. GST) | `box1_standard_rated_supplies` |
 | Total zero-rated supplies | `box2_zero_rated_supplies` |
 | Total exempt supplies | `box3_exempt_supplies` |
@@ -108,7 +110,7 @@ gst_f5
 ### Input — quarterly ledger summary
 
 ```
-GST reg / UEN: 201912345A
+GST reg / UEN: 201912345R
 Period: 1 Apr 2026 – 30 Jun 2026
 Standard-rated supplies: 500,000.00  (output tax 45,000.00)
 Zero-rated supplies (exports): 80,000.00
@@ -128,7 +130,7 @@ Box5 200000.00 ; Box6 45000.00 ; Box7 18000.00 ; Box8 27000.00 ; Box13 580000.00
 
 ```json
 {
-  "registration": "201912345A",
+  "registration": "201912345R",
   "period": { "start": "2026-04-01", "end": "2026-06-30" },
   "box1_standard_rated_supplies": 500000.00,
   "box2_zero_rated_supplies": 80000.00,
@@ -164,4 +166,4 @@ Normalisations shown: dates to `YYYY-MM-DD`; Box 4 recomputed `500000 + 80000 + 
 
 ---
 
-*Last updated: 2026-06-13 — verify the current GST rate, F5 box definitions, and IRAS filing deadlines before use.*
+*Last updated: 2026-09-27 — verify the current GST rate, F5 box definitions, and IRAS filing deadlines before use.*

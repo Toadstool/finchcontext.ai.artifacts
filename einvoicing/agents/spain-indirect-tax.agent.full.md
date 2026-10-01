@@ -1112,7 +1112,7 @@ Convert a VAT ledger into the AEAT Modelo 303 periodic VAT self-assessment box (
 1. **Read the source.** Accept a trial balance / VAT ledger export (CSV/JSON), the SII *Libros registro* aggregates, or pasted period totals. Identify, per VAT rate, the taxable base (base imponible) and output VAT (cuota) for sales, and the deductible input VAT (cuota soportada) for purchases.
 2. **Extract fields.** Pull bases and cuotas split by rate (21 / 10 / 4 %), by operation type (interior, adquisiciones intracomunitarias, inversión del sujeto pasivo, importaciones), recargo de equivalencia amounts, and any quota a compensar carried from prior periods. If a base or rate is missing or ambiguous, **ask** — never invent a figure.
 3. **Normalize.** Amounts in EUR, dot decimal, 2 decimals, no thousands separator. Period code to `1T`–`4T` or `01`–`12`. Year to `yyyy`. NIF uppercased, no spaces.
-4. **Classify each base into its casilla.** Use the *Source → Casilla map* and *Code tables* below. Régimen general devengado occupies bases 01/03/05 and cuotas 02/04/06 for the three current rates; recargo de equivalencia 09–11; adquisiciones intracom 10–11 group; ISP 12–13; importaciones (con IVA diferido) deductible boxes.
+4. **Classify each base into its casilla.** Use the *Source → Casilla map* and *Code tables* below. Régimen general devengado occupies bases 01/04/07, pre-printed tipos 02/05/08 and cuotas 03/06/09 for the three current rates (4 / 10 / 21 %); adquisiciones intracom 10–11; ISP 12–13; modificaciones 14–15; recargo de equivalencia 16–24 (modificaciones 25–26); importaciones (con IVA diferido) deductible boxes.
 5. **Compute.** Recompute every cuota = base × tipo (2dp). Sum devengado (casilla 27), sum deducible (casilla 45), derive régimen general result **casilla 46 = 27 − 45**, then the liquidation **casilla 71**. Never copy a printed cuota — recompute and flag mismatches.
 6. **Determine the result type.** From casilla 71: positive → *a ingresar*; if claiming refund in the last period → *a devolver* (casilla 73); otherwise carry as *a compensar* (casilla 87/88 cuota a compensar).
 7. **Emit the JSON** keyed by casilla (see *Document structure* and the worked example) and **validate** against the checklist.
@@ -1123,16 +1123,17 @@ Convert a VAT ledger into the AEAT Modelo 303 periodic VAT self-assessment box (
 
 | From the source | → Modelo 303 casilla |
 |---|---|
-| Base de operaciones interiores al 21 % | `01` (base), `02` (cuota) |
-| Base de operaciones interiores al 10 % | `03` (base), `04` (cuota) |
-| Base de operaciones interiores al 4 % | `05` (base), `06` (cuota) |
-| Base recargo de equivalencia 5,2 % | `07` (base), `08` (cuota) |
-| Base recargo de equivalencia 1,4 % | `09` (base), `10` (cuota) |
-| Base recargo de equivalencia 0,5 % | `11` (base), `12` (cuota) |
-| Adquisiciones intracomunitarias de bienes y servicios | `10`/`11` group → bases `10`, cuota `11` |
+| Base de operaciones interiores al 21 % | `07` (base), `08` (tipo, pre-printed), `09` (cuota) |
+| Base de operaciones interiores al 10 % | `04` (base), `05` (tipo, pre-printed), `06` (cuota) |
+| Base de operaciones interiores al 4 % | `01` (base), `02` (tipo, pre-printed), `03` (cuota) |
+| Base recargo de equivalencia 5,2 % | `22` (base), `23` (tipo), `24` (cuota) |
+| Base recargo de equivalencia 1,4 % | `19` (base), `20` (tipo), `21` (cuota) |
+| Base recargo de equivalencia 0,5 % | `16` (base), `17` (tipo), `18` (cuota) |
+| Adquisiciones intracomunitarias de bienes y servicios | `10` (base), `11` (cuota) |
 | Otras operaciones con inversión del sujeto pasivo | `12` (base), `13` (cuota) |
 | Modificación bases y cuotas (devengado) | `14` (base), `15` (cuota) |
-| **Total cuota devengada** (Σ 02+04+06+08+10+12+13+15…) | `27` |
+| Modificación bases y cuotas del recargo de equivalencia | `25` (base), `26` (cuota) |
+| **Total cuota devengada** (Σ 03+06+09+11+13+15+18+21+24+26) | `27` |
 | Cuotas soportadas operaciones interiores corrientes | base `28`, cuota `29` |
 | Cuotas soportadas operaciones interiores bienes de inversión | base `30`, cuota `31` |
 | Cuotas soportadas importaciones de bienes corrientes | base `32`, cuota `33` |
@@ -1145,12 +1146,15 @@ Convert a VAT ledger into the AEAT Modelo 303 periodic VAT self-assessment box (
 | Regularización por aplicación del % definitivo de prorrata | `44` |
 | **Total a deducir** (Σ 29+31+33+35+37+39+41+42+43+44) | `45` |
 | **Resultado régimen general** (`27` − `45`) | `46` |
-| **Resultado de la liquidación** (`46` + 64 − 65 + 76 − 77 …) | `71` |
+| **Suma de resultados** (`46` + régimen simplificado result + regularizaciones `76`) | `64` |
+| % atribuible a la Administración del Estado (100 in territorio común) | `65` |
+| Atribuible a la Administración del Estado (`64` × `65` / 100) | `66` |
+| **Resultado de la liquidación** (from `66`, adjusted for the remaining liquidation boxes, e.g. cuotas a compensar applied `78`) | `71` |
 | Cuotas a compensar de periodos anteriores | `78` |
 | Resultado de la liquidación menos compensación | `87`/`88` |
 | Importe a ingresar / a devolver / a compensar | `69`/`72`/`73` group |
 
-> Casilla numbers above follow the current official Modelo 303. Boxes `59`–`68` cover operaciones no sujetas / exportaciones / entregas intracom informativas; boxes `74`–`88` handle the final settlement (resultado, compensación, devolución). Always check the active form, since several boxes have shifted across recent versions (recargo at 5,2/1,4/0,5 % since 2021).
+> Casilla numbers above follow the current official Modelo 303. Boxes `59`–`61` cover operaciones no sujetas / exportaciones / entregas intracom informativas; boxes `64`–`71` and `74`–`88` handle the final settlement (resultado, compensación, devolución). Always check the active form, since several boxes have shifted across recent versions (recargo at 5,2/1,4/0,5 % since 2012).
 
 ---
 
@@ -1163,10 +1167,10 @@ The deliverable is one JSON object. Top-level keys group the casillas:
   "modelo": "303",
   "identificacion": { ejercicio, periodo, nif, razonSocial, tipoDeclaracion },
   "ivaDevengado": {                       // régimen general output VAT
-    "01","02","03","04","05","06",        // interior 21/10/4 %
-    "07"..."12",                          // recargo de equivalencia
+    "01"..."09",                          // interior 4 / 10 / 21 % (base, tipo, cuota)
     "10","11","12","13",                  // intracom + inversión sujeto pasivo
     "14","15",                            // modificaciones
+    "16"..."24","25","26",                // recargo de equivalencia 0,5 / 1,4 / 5,2 % + modificaciones
     "27"                                  // total cuota devengada
   },
   "ivaDeducible": {                        // input VAT
@@ -1175,7 +1179,7 @@ The deliverable is one JSON object. Top-level keys group the casillas:
   },
   "resultado": {
     "46",                                 // régimen general (27 − 45)
-    "64"..."68",                          // regularizaciones / cuotas a compensar
+    "64"..."68",                          // suma de resultados (64), % y cuota atribuible al Estado (65, 66), otras casillas de liquidación
     "69","71",                            // resultado liquidación
     "78","87","88",                       // compensación
     "tipoResultado"                       // "I" a ingresar | "C" a compensar | "D" a devolver
@@ -1212,18 +1216,18 @@ Mandatory: `identificacion`, `ivaDevengado.27`, `ivaDeducible.45`, `resultado.46
 
 | Tipo | Casillas (base / cuota) |
 |---|---|
-| `21` % | `01` / `02` |
-| `10` % | `03` / `04` |
-| `4` % | `05` / `06` |
-| `0` % | exempt / non-subject → informativas `59`–`61`, not `01`–`06` |
+| `21` % | `07` / `09` (tipo `08`) |
+| `10` % | `04` / `06` (tipo `05`) |
+| `4` % | `01` / `03` (tipo `02`) |
+| `0` % | exempt / non-subject → informativas `59`–`61`, not `01`–`09` |
 
 ### Tipos de recargo de equivalencia
 
 | Recargo | Aplica al tipo IVA | Casillas (base / cuota) |
 |---|---|---|
-| `5,2` % | 21 % | `07` / `08` |
-| `1,4` % | 10 % | `09` / `10` |
-| `0,5` % | 4 % | `11` / `12` |
+| `5,2` % | 21 % | `22` / `24` (tipo `23`) |
+| `1,4` % | 10 % | `19` / `21` (tipo `20`) |
+| `0,5` % | 4 % | `16` / `18` (tipo `17`) |
 
 ---
 
@@ -1231,13 +1235,13 @@ Mandatory: `identificacion`, `ivaDevengado.27`, `ivaDeducible.45`, `resultado.46
 
 - **Cuota por tipo** = base imponible × tipo, rounded to 2 decimals. (`1000.00 × 21 % = 210.00`.)
 - **Recargo de equivalencia** = base × tipo de recargo, 2dp. (Only when supplying a retailer under recargo.)
-- **Total cuota devengada (casilla 27)** = Σ of all output cuotas (02+04+06 + recargos 08+10+12 + intracom 11 + ISP 13 + modificaciones 15).
-- **Total a deducir (casilla 45)** = Σ of all deductible cuotas (29+31+33+35+37+39 + 41 ± + 42 + 43 + 44).
+- **Total cuota devengada (casilla 27)** = Σ of all output cuotas (03+06+09 + intracom 11 + ISP 13 + modificaciones 15 + recargos 18+21+24 + modificaciones del recargo 26).
+- **Total a deducir (casilla 45)** = Σ of all deductible cuotas (29+31+33+35+37+39 + 41 + 42 + 43 + 44).
 - **Resultado régimen general (casilla 46)** = `27` − `45`.
-- **Resultado de la liquidación (casilla 71)** = `46` (+ régimen simplificado box 64 − 65, + regularizaciones 76, − cuotas a compensar de periodos anteriores carried in 78). With only general activity and a carry-forward credit: `71` = `46` − `78`.
+- **Suma de resultados (casilla 64)** = `46` (+ régimen simplificado result, + regularizaciones `76`); **atribuible a la Administración del Estado (casilla 66)** = `64` × `65` / 100, with `65` = 100 in territorio común. **Resultado de la liquidación (casilla 71)** derives from `66` (− cuotas a compensar de periodos anteriores applied in `78`). With only general activity, a 100 % state share and a carry-forward credit: `71` = `46` − `78`.
 - **Result type:** `71` > 0 → *a ingresar* (`69`/`71` to casilla **71/72** "Resultado"); `71` < 0 and last period → *a devolver* (casilla **73**); `71` < 0 mid-year → *a compensar* (casilla **87/88**).
 - **Prorrata:** if deduction is partial, apply the deduction percentage before populating cuotas deducibles, and regularize in casilla `44` with the definitive percentage at year-end.
-- **SII reconciliation:** Σ CuotaRepercutida (Libro Facturas Emitidas) should equal the output cuotas; Σ CuotaDeducible (Libro Facturas Recibidas) should equal the deducible cuotas. Flag any divergence.
+- **SII reconciliation:** Σ CuotaRepercutida (Libro Facturas Emitidas) should equal the interior output cuotas (03+06+09 plus recargos 18+21+24); intracom / ISP output cuotas (11, 13) come from invoices received, so they sit in the Libro Facturas Recibidas, whose Σ CuotaDeducible should equal the deducible cuotas (45). Flag any divergence.
 - Always recompute; never copy a printed cuota. Amounts in EUR, dot decimal, 2dp.
 
 ---
@@ -1276,12 +1280,15 @@ Devengada (27) = 6300.00 + 1050.00 = `7350.00`. Deducible (45) = 1680.00 + 1050.
     "tipoDeclaracion": "I"
   },
   "ivaDevengado": {
-    "01": 30000.00,
-    "02": 6300.00,
+    "01": 0.00,
+    "02": 4.00,
     "03": 0.00,
     "04": 0.00,
-    "05": 0.00,
+    "05": 10.00,
     "06": 0.00,
+    "07": 30000.00,
+    "08": 21.00,
+    "09": 6300.00,
     "10": 5000.00,
     "11": 1050.00,
     "12": 0.00,
@@ -1306,9 +1313,9 @@ Devengada (27) = 6300.00 + 1050.00 = `7350.00`. Deducible (45) = 1680.00 + 1050.
   },
   "resultado": {
     "46": 4620.00,
-    "64": 0.00,
-    "65": 0.00,
-    "66": 100.00,
+    "64": 4620.00,
+    "65": 100.00,
+    "66": 4620.00,
     "69": 4620.00,
     "71": 4620.00,
     "78": 0.00,
@@ -1318,13 +1325,13 @@ Devengada (27) = 6300.00 + 1050.00 = `7350.00`. Deducible (45) = 1680.00 + 1050.
   },
   "reconciliacionSII": {
     "devengadoLibroEmitidas": 6300.00,
-    "soportadoLibroRecibidas": 1680.00,
+    "soportadoLibroRecibidas": 2730.00,
     "nota": "Las adquisiciones intracomunitarias (1050.00 devengado y deducible) se reportan en el Libro de Facturas Recibidas y en el Modelo 349."
   }
 }
 ```
 
-Normalisations shown: rate `21%` → tipo `21`; amounts `30.000,00 €` → `30000.00` (dot decimal, 2dp); period `tercer trimestre` → `3T`; cuotas recomputed (`30000.00 × 21 % = 6300.00`); casilla 27 = Σ devengado, casilla 45 = Σ deducible, casilla 46 = `27 − 45`, casilla 71 carried to 46 with no prior credit; `tipoDeclaracion` `I` because `71 > 0`. Box `66` ("% de atribución a la Administración del Estado") is `100.00` for a state-territory taxpayer.
+Normalisations shown: rate `21%` → tipo `21`; amounts `30.000,00 €` → `30000.00` (dot decimal, 2dp); period `tercer trimestre` → `3T`; cuotas recomputed (`30000.00 × 21 % = 6300.00`); casilla 27 = Σ devengado, casilla 45 = Σ deducible, casilla 46 = `27 − 45`, casilla 71 carried to 46 with no prior credit; `tipoDeclaracion` `I` because `71 > 0`. Box `65` ("% atribuible a la Administración del Estado") is `100.00` for a taxpayer in territorio común, so `66` = `64` × `65` / 100 = `64` = `46`. `soportadoLibroRecibidas` = `1680.00` domestic + `1050.00` intracom = `2730.00` (= casilla 45); `devengadoLibroEmitidas` = `6300.00` (= casilla 09).
 
 ---
 
@@ -1332,7 +1339,7 @@ Normalisations shown: rate `21%` → tipo `21`; amounts `30.000,00 €` → `300
 
 - [ ] All bases and rates extracted; AI asked about anything missing or ambiguous (no invented bases, cuotas, or NIF)
 - [ ] Period code correct (`1T`–`4T` quarterly or `01`–`12` monthly) and matches the filer's regime
-- [ ] Each base routed to the correct casilla by rate and operation type (interior 01/03/05, recargo 07–12, intracom 10/11, ISP 12/13)
+- [ ] Each base routed to the correct casilla by rate and operation type (interior 01/04/07, intracom 10/11, ISP 12/13, recargo 16–24)
 - [ ] Every cuota recomputed = base × tipo (2dp); printed cuotas not blindly copied
 - [ ] Casilla `27` = Σ output cuotas; casilla `45` = Σ deductible cuotas
 - [ ] Casilla `46` = `27` − `45`; casilla `71` derived correctly (incl. carry-forward `78` if any)
@@ -1375,10 +1382,10 @@ Convert intra-EU transactions into the AEAT Modelo 349 recapitulative statement 
 
 ## When this applies
 
-- Any taxpayer who performs **intra-Community operations** (entregas/adquisiciones de bienes, prestaciones/adquisiciones de servicios B2B, ventas en consigna, operaciones triangulares, ventas a distancia) must file the Modelo 349 listing each EU counterparty by their VIES VAT number.
+- Any taxpayer who performs **intra-Community operations** (entregas/adquisiciones de bienes, prestaciones/adquisiciones de servicios B2B, ventas en consigna, operaciones triangulares) must file the Modelo 349 listing each EU counterparty by their VIES VAT number.
 - **Period:** monthly as a rule; quarterly if intra-EU supplies of goods did not exceed €50,000 in the quarter or the four previous quarters; annual only in the limited legacy cases. Deadline: by the **20th** of the following month/quarter (4T and December by **30 January**).
 - This is informative — it carries **no payment**. The amounts must reconcile with the Modelo 303 intra-EU boxes and the SII ledgers.
-- Excluded: domestic operations, exports/imports to non-EU (those are exportaciones/DUA, not 349), and B2C distance sales declared under the **OSS/IOSS** one-stop-shop (Modelo 369) rather than the 349 `M`/`H` legacy keys.
+- Excluded: domestic operations, exports/imports to non-EU (those are exportaciones/DUA, not 349), and B2C distance sales (no VIES counterparty), which are declared under the **OSS/IOSS** one-stop-shop (Modelo 369) and never on the 349.
 
 ---
 
@@ -1388,7 +1395,7 @@ Convert intra-EU transactions into the AEAT Modelo 349 recapitulative statement 
 2. **Extract fields.** For each counterparty + clave combination capture: counterparty name, NIF comunitario (country prefix + number), clave de operación, and the period importe. For rectificaciones also capture the original period (ejercicio + periodo) and the original declared amount. Missing or unverifiable NIF-IVA → **ask**, do not guess.
 3. **Normalize.** Aggregate all invoices for the same counterparty + same clave into a single row (one `Declarado` per counterparty/clave). Amounts in EUR, integer or 2-decimal per the design (dot decimal, no thousands separator). NIF-IVA uppercased, country prefix kept (e.g. `FR`, `DE`).
 4. **Classify the clave.** Map each operation to its clave de operación (E, A, T, S, I, M, H…) using the code table.
-5. **Build the rows.** Emit one `RegistroDeclarado` per counterparty/clave; emit `RegistroRectificacion` rows for corrections to prior periods.
+5. **Build the rows.** Emit one `Declarado` per counterparty/clave; emit `Rectificacion` rows for corrections to prior periods.
 6. **Total and reconcile.** Sum the importes into the resumen; reconcile entregas (E) with Modelo 303 box for entregas intracomunitarias and adquisiciones (A) with the intracom acquisition boxes. Validate against the checklist.
 
 ---
@@ -1406,7 +1413,10 @@ Convert intra-EU transactions into the AEAT Modelo 349 recapitulative statement 
 | Operation key | `Declarado/ClaveOperacion` |
 | Period amount (base) | `Declarado/BaseImponible` |
 | Triangular operation flag | `Declarado/OperacionIntracomTriangular` |
-| — for a correction: original year | `Rectificacion/EjercicioRectificado` |
+| — for a correction: counterparty VAT number | `Rectificacion/NIFOperadorIntracomunitario` |
+| — counterparty name | `Rectificacion/NombreRazon` |
+| — operation key | `Rectificacion/ClaveOperacion` |
+| — original year | `Rectificacion/EjercicioRectificado` |
 | — original period | `Rectificacion/PeriodoRectificado` |
 | — corrected (new) amount | `Rectificacion/BaseImponible` |
 | — previously declared amount | `Rectificacion/BaseImponibleAnterior` |
@@ -1447,7 +1457,7 @@ Modelo349
     └── ImporteOperaciones             (Σ BaseImponible)
 ```
 
-A row may also carry `OperacionIntracomTriangular` to flag a triangular operation. Distance-sale keys `M`/`H` are legacy and largely superseded by the OSS (Modelo 369) for B2C.
+A row may also carry `OperacionIntracomTriangular` to flag a triangular operation. Keys `M`/`H` cover deliveries following exempt importations (`H` when made by the fiscal representative); B2C distance sales are not reported on the 349 and go under the OSS (Modelo 369).
 
 ---
 
@@ -1462,7 +1472,7 @@ A row may also carry `OperacionIntracomTriangular` to flag a triangular operatio
 | `T` | Entregas en otro Estado miembro subsiguientes a adquisiciones intracom exentas en operación triangular |
 | `S` | Prestaciones intracomunitarias de servicios (services supplied) |
 | `I` | Adquisiciones intracomunitarias de servicios (services received) |
-| `M` | Entregas de bienes posteriores a importaciones exentas (representante fiscal — legacy distance/import) |
+| `M` | Entregas de bienes posteriores a importaciones exentas |
 | `H` | Entregas de bienes posteriores a importaciones exentas efectuadas por el representante fiscal |
 | `R` | Transferencias de bienes en el marco de acuerdos de ventas en consigna (call-off stock — envío) |
 | `D` | Devoluciones de bienes desde acuerdos de ventas en consigna |
@@ -1597,13 +1607,13 @@ Normalisations shown: the two MAISON DUPONT invoices aggregated into one `E` row
 - [ ] Rectificaciones carry both `BaseImponible` (new) and `BaseImponibleAnterior` (prior) plus the original ejercicio/periodo
 - [ ] `Resumen/NumeroOperadores` = row count; `Resumen/ImporteOperaciones` = Σ BaseImponible (recomputed)
 - [ ] Clave `E`/`A`/`S`/`I` totals reconcile with the matching Modelo 303 intra-EU boxes and the SII ledgers
-- [ ] B2C distance sales routed to OSS (Modelo 369), not legacy `M`/`H`, where applicable
+- [ ] B2C distance sales routed to OSS (Modelo 369), not reported on the 349, where applicable
 - [ ] Amounts in EUR, dot decimal, 2dp, no thousands separator; XML well-formed against the current diseño de registro
 - [ ] Filed by the 20th of the following period (30 January for 4T / December) before submission
 
 ---
 
-*Last updated: 2026-09-28 — verify the current Modelo 349 diseño de registro, clave de operación list, and period thresholds against the AEAT specification before use.*
+*Last updated: 2026-09-27 — verify the current Modelo 349 diseño de registro, clave de operación list, and period thresholds against the AEAT specification before use.*
 
 > **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
 
@@ -1636,7 +1646,7 @@ Convert issued-invoice records into the AEAT SII SuministroLRFacturasEmitidas XM
 
 - A taxpayer enrolled in **SII** (large companies with turnover over €6,010,121.04, VAT groups, monthly REDEME refund registrants, or voluntary adherents) must report each issued invoice to the AEAT electronically.
 - Submitted **near-real-time**: within 4 business days from issuing the invoice (8 days for invoices issued by the recipient or a third party), and never later than the 16th of the month following the accrual period.
-- Excluded: taxpayers not subject to SII (who file the periodic Modelo 303 / annual Modelo 390 ledgers instead), and books other than issued invoices (received invoices use `SuministroLRFacturasRecibidas`, intra-EU goods use `SuministroLRDetOperacionIntracomunitaria`, etc.).
+- Excluded: taxpayers not subject to SII (who file the periodic Modelo 303 / annual Modelo 390 returns instead), and books other than issued invoices (received invoices use `SuministroLRFacturasRecibidas`, intra-EU goods use `SuministroLRDetOperacionIntracomunitaria`, etc.).
 
 ---
 
@@ -1698,7 +1708,7 @@ siiLR:SuministroLRFacturasEmitidas
                                 └── sii:CuotaRepercutida
 ```
 
-Note the **two namespaces**: the root and the per-invoice `Registro` wrapper use the `siiLR` prefix (`SuministroLR.xsd`); everything inside — header, period, content blocks — uses the `sii` prefix (`SuministroInformacion.xsd`). Use `sii:TipoDesglose/sii:DesgloseTipoOperacion` instead of `sii:DesgloseFactura` when the counterparty is non-established or the operation mixes goods/services. Exempt or non-subject operations use `sii:Exenta` / `sii:NoSujeta` instead of `sii:NoExenta`.
+Note the **two namespaces**: the root, the per-invoice `Registro` wrapper and its `IDFactura` / `FacturaExpedida` blocks use the `siiLR` prefix (`SuministroLR.xsd`); everything else — header, period, and the elements inside those blocks — uses the `sii` prefix (`SuministroInformacion.xsd`). Use `sii:TipoDesglose/sii:DesgloseTipoOperacion` instead of `sii:DesgloseFactura` when the counterparty is non-established or the operation mixes goods/services. Exempt or non-subject operations use `sii:Exenta` / `sii:NoSujeta` instead of `sii:NoExenta`.
 
 ---
 
@@ -1963,14 +1973,14 @@ siiLR:SuministroLRFacturasRecibidas
         │           ├── sii:TipoImpositivo
         │           ├── sii:BaseImponible
         │           └── sii:CuotaSoportada
-        ├── sii:CuotaDeducible            (≤ Σ CuotaSoportada)
+        ├── sii:Contraparte               (the SUPPLIER)
+        │   ├── sii:NombreRazon
+        │   └── sii:NIF
         ├── sii:FechaRegContable          (dd-mm-yyyy; starts the deadline)
-        └── sii:Contraparte               (the SUPPLIER)
-            ├── sii:NombreRazon
-            └── sii:NIF
+        └── sii:CuotaDeducible            (≤ Σ CuotaSoportada)
 ```
 
-Note the prefix split: structural/common elements come from `SuministroInformacion.xsd` (`sii:`), while the two ledger wrappers (`SuministroLRFacturasRecibidas`, `RegistroLRFacturasRecibidas`, `IDFactura`, `FacturaRecibida`) come from `SuministroLR.xsd` (`siiLR:`). In **Facturas Recibidas** the `IDEmisorFactura` and the `Contraparte` are **both the supplier**; the `Titular` is the receiving taxpayer.
+Note the prefix split: structural/common elements come from `SuministroInformacion.xsd` (`sii:`), while the ledger wrapper elements (`SuministroLRFacturasRecibidas`, `RegistroLRFacturasRecibidas`, `IDFactura`, `FacturaRecibida`) come from `SuministroLR.xsd` (`siiLR:`). Keep the XSD element order inside `FacturaRecibida`: `…DesgloseFactura`, `Contraparte`, `FechaRegContable`, `CuotaDeducible`. In **Facturas Recibidas** the `IDEmisorFactura` and the `Contraparte` are **both the supplier**; the `Titular` is the receiving taxpayer.
 
 ---
 
@@ -2102,12 +2112,12 @@ Taxpayer **EMPRESA RECEPTORA SL** (NIF `B12345674`) registers an ordinary receiv
           </sii:DetalleIVA>
         </sii:DesgloseIVA>
       </sii:DesgloseFactura>
-      <sii:CuotaDeducible>210.00</sii:CuotaDeducible>
-      <sii:FechaRegContable>18-03-2026</sii:FechaRegContable>
       <sii:Contraparte>
         <sii:NombreRazon>PROVEEDOR EJEMPLO SA</sii:NombreRazon>
         <sii:NIF>A87654323</sii:NIF>
       </sii:Contraparte>
+      <sii:FechaRegContable>18-03-2026</sii:FechaRegContable>
+      <sii:CuotaDeducible>210.00</sii:CuotaDeducible>
     </siiLR:FacturaRecibida>
   </siiLR:RegistroLRFacturasRecibidas>
 </siiLR:SuministroLRFacturasRecibidas>

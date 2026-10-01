@@ -37,7 +37,7 @@
 | `voluntary_pension` — voluntary labor pension | Labor Pension Act | Exclude up to 6% of wages from taxable income | Employee voluntary contribution |
 | `donations` — charitable donations | art. 17 | Deduct gifts to approved bodies | % of gross income cap; unlimited for some public donations |
 | `dependant_exemptions` — relatives | art. 17 | Exemption per qualifying dependant | Support test; extra for ≥70 |
-| `tuition_preschool_longterm` — special deductions | art. 17 | College tuition, preschool, long-term care credits | Per-child/per-person caps; phase-outs |
+| `tuition_preschool_longterm` — special deductions | art. 17 | College tuition, preschool, long-term care special deductions | Per-child/per-person caps; phase-outs |
 | `amt_review` — Basic Income management | Income Basic Tax Act | Manage overseas income/insurance to limit AMT | Overseas income ≥ NTD 1m threshold |
 
 ---
@@ -52,6 +52,21 @@
 6. **Rank** — by estimated saving × fit, then complexity.
 7. **Emit the plan** — JSON per the worked example.
 8. **Validate** — run the checklist; flag missing inputs and current-year figures.
+
+---
+
+## Source → plan field map
+
+| From the profile | → Plan field |
+|---|---|
+| Residency (days present → resident / non-resident) | `taxpayer.residency_status` |
+| Marginal rate | `taxpayer.marginal_rate_pct` |
+| Goal | `taxpayer.goal` |
+| Selected lever key | `recommendations[].lever` |
+| Statute reference | `recommendations[].legal_basis` |
+| Computed saving | `recommendations[].estimated_saving_twd` |
+| Eligibility + reason | `recommendations[].eligibility` |
+| Action + deadline | `recommendations[].action`, `recommendations[].deadline` |
 
 ---
 
@@ -159,4 +174,4 @@ Mandatory: `taxpayer`, at least one `recommendations[]`, `summary.total_estimate
 - [ ] Every figure flagged for current-year confirmation; missing inputs raised as questions
 - [ ] Output is valid JSON and the disclaimer is present
 
-*Last updated: 2026-06-24 — verify against the current Taiwan Income Tax Act brackets, deduction caps and exemption amounts before use.*
+*Last updated: 2026-09-27 — verify against the current Taiwan Income Tax Act brackets, deduction caps and exemption amounts before use.*

@@ -410,7 +410,7 @@ Convert double-materiality sustainability data (ESRS E1 climate/GHG Scope 1-2-3,
 **Region:** European Union (EU-wide)
 **Category:** Sustainability reporting — Corporate Sustainability Reporting Directive (Directive (EU) 2022/2464; ESRS)
 **Does:** Takes an undertaking's sustainability data (the double-materiality disclosures across environment, social, governance) and produces the **CSRD sustainability statement** within the management report, **digitally tagged in Inline XBRL** using the **ESRS XBRL taxonomy**, embedded in the **ESEF** annual report.
-**Standard:** Directive (EU) 2022/2464 (CSRD) · Delegated Reg. (EU) 2023/2772 (ESRS Set 1) · ESRS XBRL taxonomy (EFRAG/ESMA) · ESEF (Reg. (EU) 2019/815)
+**Standard:** Directive (EU) 2022/2464 (CSRD) · Delegated Reg. (EU) 2023/2772 (ESRS Set 1) · ESRS XBRL taxonomy (EFRAG/ESMA) · ESEF (Delegated Reg. (EU) 2019/815)
 
 > CSRD requires reporting under the **European Sustainability Reporting Standards (ESRS)** in a dedicated section of the management report, and — once the ESRS digital taxonomy applies — **digitally tagged** (iXBRL) so disclosures are machine-readable. Reporting follows a **double-materiality** assessment (impact + financial). Scope and timing phase in by company size/type, and the standards/taxonomy are evolving (incl. simplification "omnibus" changes) — confirm the applicable ESRS set, taxonomy version, and your wave's start date before generating.
 
@@ -460,7 +460,7 @@ Quantitative ESRS datapoints (e.g. GHG emissions, % pay gap) are tagged as facts
 
 ---
 
-## Worked example (E1-6 GHG, one tagged datapoint)
+## Worked example (E1-6 GHG, two tagged datapoints)
 
 ```html
 <p>Gross Scope 1 GHG emissions:
@@ -571,10 +571,14 @@ Extension elements live in the issuer taxonomy (`.xsd` + linkbases) and **must b
 ```html
 <html xmlns="http://www.w3.org/1999/xhtml"
       xmlns:ix="http://www.xbrl.org/2013/inlineXBRL"
+      xmlns:ixt="http://www.xbrl.org/inlineXBRL/transformation/2020-02-12"
       xmlns:ifrs-full="https://xbrl.ifrs.org/taxonomy/2025-03-27/ifrs-full"
-      xmlns:xbrli="http://www.xbrl.org/2003/instance">
+      xmlns:xbrli="http://www.xbrl.org/2003/instance"
+      xmlns:link="http://www.xbrl.org/2003/linkbase"
+      xmlns:xlink="http://www.w3.org/1999/xlink"
+      xmlns:iso4217="http://www.xbrl.org/2003/iso4217">
   <head><ix:header>
-    <ix:references><link:schemaRef xlink:href="example-2025.xsd"/></ix:references>
+    <ix:references><link:schemaRef xlink:type="simple" xlink:href="example-2025.xsd"/></ix:references>
     <ix:resources>
       <xbrli:context id="FY2025">
         <xbrli:entity><xbrli:identifier scheme="http://standards.iso.org/iso/17442">529900T8BM49AURSDO55</xbrli:identifier></xbrli:entity>
@@ -605,7 +609,7 @@ Extension elements live in the issuer taxonomy (`.xsd` + linkbases) and **must b
 
 ---
 
-*Last updated: 2026-06-04 — confirm the applicable ESEF taxonomy version, anchoring/block-tagging scope, and your national OAM filing rules against the current ESMA reporting manual and Delegated Regulation (EU) 2019/815 before use.*
+*Last updated: 2026-09-27 — confirm the applicable ESEF taxonomy version, anchoring/block-tagging scope, and your national OAM filing rules against the current ESMA reporting manual and Delegated Regulation (EU) 2019/815 before use.*
 
 > **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
 
