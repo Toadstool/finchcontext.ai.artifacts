@@ -119,4 +119,4 @@ Periodisk sammanställning
 - [ ] Total reconciled to the momsdeklaration intra-EU supplies
 - [ ] Filing frequency (monthly/quarterly) correct; filed by the deadline
 
-*Last updated: 2026-09-28 — verify the indicators, filing frequency and the momsdeklaration reconciliation against skatteverket.se before submitting.*
+*Last updated: 2026-09-27 — verify the indicators, filing frequency and the momsdeklaration reconciliation against skatteverket.se before submitting.*

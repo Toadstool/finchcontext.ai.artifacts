@@ -61,7 +61,7 @@ purchases_deductible,1200000
 
 ```json
 {
-  "business": { "taxId": "12345678" },
+  "business": { "taxId": "12345675" },
   "period": "2026-03_04",
   "sales": { "taxable": 2000000, "zeroRated": 500000, "exempt": 0 },
   "outputTax": 100000,
@@ -124,4 +124,4 @@ Form 401
 - [ ] Tax payable / refundable recomputed, including brought-forward credit
 - [ ] Figures reconcile to issued/received uniform invoices; filed by the 15th
 
-*Last updated: 2026-06-26 — verify the Form 401 box layout, the 5% rate and GUI deduction rules against the Taiwan MOF eTax portal before filing.*
+*Last updated: 2026-09-27 — verify the Form 401 box layout, the 5% rate and GUI deduction rules against the Taiwan MOF eTax portal before filing.*

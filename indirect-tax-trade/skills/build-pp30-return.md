@@ -7,7 +7,7 @@
 **Does:** Takes a monthly VAT ledger (output and input tax from the sales/purchase tax reports) and produces the **P.P.30** figure set — sales base, output tax, purchase base, input tax and the net VAT payable or carried forward — ready to enter in the Revenue Department **e-Filing** portal.
 **Standard:** Thai Revenue Department P.P.30 monthly return; VAT rate **7%** (statutory 10%, reduced to 7% by royal decree — confirm the current rate).
 
-> Thai VAT is filed **monthly**, due by the **15th of the following month** (e-Filing extends ~8 days). The return is built from the **sales tax report (รายงานภาษีขาย)** and **purchase tax report (รายงานภาษีซื้อ)**, which must be maintained per the Revenue Code. Excess input tax can be **refunded or carried forward**. Imports and services from abroad are **self-assessed** via P.P.36 and the input claimed on P.P.30. Amounts are in **THB**.
+> Thai VAT is filed **monthly**, due by the **15th of the following month** (e-Filing extends ~8 days). The return is built from the **sales tax report (รายงานภาษีขาย)** and **purchase tax report (รายงานภาษีซื้อ)**, which must be maintained per the Revenue Code. Excess input tax can be **refunded or carried forward**. Services from abroad are **self-assessed** via P.P.36 (VAT on imported goods is paid to Customs at import) and the input claimed on P.P.30. Amounts are in **THB**.
 
 ---
 
