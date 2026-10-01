@@ -54,7 +54,7 @@ CBC_OECD (version="2.0")
 - **Table 1** is aggregated **per tax jurisdiction** across all constituent entities resident there (not consolidated, not per-entity) using a consistent data source (consolidation pack, separate statutory accounts, or internal management accounts — disclose which in Table 3).
 - **Revenues Total** = Unrelated + Related party revenues; intra-jurisdiction payments are excluded from revenues.
 - `NbEmployees` on a full-time-equivalent basis; monetary amounts in a single `currCode`.
-- Business activities use codes `CBC501` (R&D) … `CBC513` (other) with `CBC512` requiring text in Table 3.
+- Business activities use codes `CBC501` (R&D) … `CBC513` (other) with `CBC513` requiring text in Table 3.
 - `MessageTypeIndic` = `CBC401` new data / `CBC402` corrections; corrections reuse `DocRefId`/`CorrDocRefId` with `DocTypeIndic` OECD2/OECD3.
 
 ---
@@ -107,4 +107,4 @@ CBC_OECD (version="2.0")
 
 ---
 
-*Last updated: 2026-06-04 — confirm the active CbC XML schema version, business-activity codes, and your Member State's filing/notification rules (and the separate public CbCR under Directive (EU) 2021/2101) against current European Commission / OECD specifications before use.*
+*Last updated: 2026-09-27 — confirm the active CbC XML schema version, business-activity codes, and your Member State's filing/notification rules (and the separate public CbCR under Directive (EU) 2021/2101) against current European Commission / OECD specifications before use.*

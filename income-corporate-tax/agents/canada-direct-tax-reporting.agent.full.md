@@ -539,7 +539,7 @@ Submission
   <T5_AMT>
     <elg_div_amt>1000.00</elg_div_amt>        <!-- box 24 actual eligible -->
     <txbl_elg_div_amt>1380.00</txbl_elg_div_amt> <!-- box 25 grossed-up -->
-    <div_tx_cr>207.00</div_tx_cr>              <!-- box 26 dividend tax credit -->
+    <div_tx_cr>207.27</div_tx_cr>              <!-- box 26 dividend tax credit -->
     <int_frm_cdn_src>250.00</int_frm_cdn_src>  <!-- box 13 interest -->
   </T5_AMT>
 </T5Slip>
@@ -559,7 +559,7 @@ Submission
 
 ---
 
-*Last updated: 2026-06-04 — confirm the active T5 / information-return XML schema, box codes, and gross-up/credit rates against the current Canada Revenue Agency specifications before use.*
+*Last updated: 2026-09-27 — confirm the active T5 / information-return XML schema, box codes, and gross-up/credit rates against the current Canada Revenue Agency specifications before use.*
 
 > **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
 

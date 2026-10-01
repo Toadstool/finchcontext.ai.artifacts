@@ -52,9 +52,9 @@ S21.G00.20  Versement organisme (payment to URSSAF / funds: totals, due dates)
 
 ```
 S20: déclaration mensuelle, période 2025-05
-S21.G00.06 Entreprise SIREN=123456789
-S21.G00.11 Établissement SIRET=12345678900012, APE=6201Z
-  S21.G00.30 Individu NIR=1 85 05 75 116 001 23, Dupont Jeanne
+S21.G00.06 Entreprise SIREN=123456782
+S21.G00.11 Établissement SIRET=12345678200010, APE=6201Z
+  S21.G00.30 Individu NIR=2 85 05 75 116 001 09, Dupont Jeanne
     S21.G00.40 Contrat CDI, PCS-ESE=..., 35h
       S21.G00.51 Rémunération brut 3000.00 ; Montant Net Social 2380.00
       S21.G00.78 Bases: plafonnée 3000.00, CSG 2949.00
@@ -80,4 +80,4 @@ Emitted as a NEODeS file and deposited on net-entreprises.fr.
 
 ---
 
-*Last updated: 2026-05-31 — the NEODeS norm changes by annual phase; confirm the current phase's rubrique structure, code lists, PAS handling, and deadlines against the current DSN cahier technique (net-entreprises.fr / dsn-info) before use.*
+*Last updated: 2026-09-27 — the NEODeS norm changes by annual phase; confirm the current phase's rubrique structure, code lists, PAS handling, and deadlines against the current DSN cahier technique (net-entreprises.fr / dsn-info) before use.*

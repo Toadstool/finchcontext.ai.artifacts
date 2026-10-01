@@ -384,9 +384,9 @@ Récapitulatif
 ---
 ## Worked example (outline)
 ```
-En-tête: declarant SIREN=123456789, période 2026-05, expédition, ERTVA
-Ligne 1: TVA client DE811234567, régime 21 (biens), montant 80,000
-Ligne 2: TVA client BE0987654321, régime 30 (services B2B), montant 12,000
+En-tête: declarant SIREN=123456782, période 2026-05, expédition, ERTVA
+Ligne 1: TVA client DE811234565, régime 21 (biens), montant 80,000
+Ligne 2: TVA client BE0987654394, régime 30 (services B2B), montant 12,000
 Récap: total régime 21 = 80,000 ; total régime 30 = 12,000 ; 2 lignes
 ```
 Uploaded as EMEBI-XML (or keyed) into DEBWEB2 and transmitted to the DGDDI; totals tie to CA3 exempt intra-EU lines.
@@ -400,7 +400,7 @@ Uploaded as EMEBI-XML (or keyed) into DEBWEB2 and transmitted to the DGDDI; tota
 - [ ] EMEBI statistical survey handled separately where thresholds met
 - [ ] Filed monthly via DEBWEB2 by the customs deadline
 ---
-*Last updated: 2026-06-04 — confirm the current ERTVA/EMEBI split, DEBWEB2/EMEBI-XML format, régime codes, rounding, and the filing deadline against current DGDDI (douane.gouv.fr) guidance before use.*
+*Last updated: 2026-09-27 — confirm the current ERTVA/EMEBI split, DEBWEB2/EMEBI-XML format, régime codes, rounding, and the filing deadline against current DGDDI (douane.gouv.fr) guidance before use.*
 
 > **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
 
@@ -472,7 +472,7 @@ D — Résultat:
 ## Worked example (monthly, outline)
 
 ```
-Identification: SIRET=12345678900012, period 2025-05, régime réel normal
+Identification: SIRET=12345678200010, period 2025-05, régime réel normal
 A: ligne 01 base 200,000
 B: ligne 08 200,000 × 20% = 40,000 ; ligne 16 TVA brute = 40,000
 C: ligne 20 déductible (biens & services) 15,000 ; ligne 19 immobilisations 3,000 ; ligne 22 = 18,000
@@ -495,7 +495,7 @@ Emitted as the EDI-TVA CA3 message and transmitted via the partenaire EDI to the
 
 ---
 
-*Last updated: 2026-05-31 — confirm the current CA3 line structure, French VAT rates, EDI-TVA EDIFACT specification, refund rules, and the filing deadline against current DGFiP (impots.gouv.fr) guidance before use.*
+*Last updated: 2026-09-27 — confirm the current CA3 line structure, French VAT rates, EDI-TVA EDIFACT specification, refund rules, and the filing deadline against current DGFiP (impots.gouv.fr) guidance before use.*
 
 > **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
 
@@ -561,7 +561,7 @@ Line items (one per commodity/partner):
 ## Worked example (expédition, one line — outline)
 
 ```
-Header: period 2025-05, flow=expédition, SIREN=123456789
+Header: period 2025-05, flow=expédition, SIREN=123456782
 Line:
    NC8 = 22042176  (wine)
    partner MS = BE (destination)
@@ -587,7 +587,7 @@ Emitted as DEBWEB-XML/CSV and uploaded via DEBWEB2; the fiscal intra-EU supply r
 
 ---
 
-*Last updated: 2026-05-31 — the EMEBI sampling, NC nomenclature, and DEBWEB2 spec change; confirm whether you are surveyed, the current NC8 codes, required fields, file format, and deadline against current Douane (douane.gouv.fr) guidance before use.*
+*Last updated: 2026-09-27 — the EMEBI sampling, NC nomenclature, and DEBWEB2 spec change; confirm whether you are surveyed, the current NC8 codes, required fields, file format, and deadline against current Douane (douane.gouv.fr) guidance before use.*
 
 > **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
 

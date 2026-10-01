@@ -50,10 +50,10 @@ returned by ELStAM database (separate response/Änderungsliste):
 ```
 Employer Steuernummer 27/123/45678, processing month 2026-01
 Anmeldung:
-   IdNr 12345678901, DOB 1990-04-12, start 2026-01-01, Hauptarbeitgeber
+   IdNr 12345678911, DOB 1990-04-12, start 2026-01-01, Hauptarbeitgeber
 Abmeldung:
-   IdNr 98765432100, end 2025-12-31, Hauptarbeitgeber
-ELStAM response → IdNr 12345678901: Steuerklasse III, 0,5 Kinderfreibetrag, no church tax
+   IdNr 98765432180, end 2025-12-31, Hauptarbeitgeber
+ELStAM response → IdNr 12345678911: Steuerklasse III, 0,5 Kinderfreibetrag, no church tax
 ```
 
 Transmitted as the ELStAM An-/Abmeldung via ELSTER/ERiC; retrieved features feed the monthly Lohnsteuer calculation.
@@ -72,4 +72,4 @@ Transmitted as the ELStAM An-/Abmeldung via ELSTER/ERiC; retrieved features feed
 
 ---
 
-*Last updated: 2026-06-04 — confirm the current schema/version, identifiers, rounding, and deadline against current authority (elster.de / bmf.bund.de) guidance before use.*
+*Last updated: 2026-09-27 — confirm the current schema/version, identifiers, rounding, and deadline against current authority (elster.de / bmf.bund.de) guidance before use.*
