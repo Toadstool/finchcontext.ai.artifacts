@@ -86,7 +86,7 @@ F24 delega
 └── Saldo finale = Σ debiti − Σ crediti  (importo addebitato)
 ```
 
-Common **codici tributo** (Erario): **6031/6032/6033/6034** periodic VAT (Q1–Q4/annual area); **1040** ritenute lavoro autonomo; **1001** ritenute lavoro dipendente; **2003** saldo IRES; **3800** IRAP. INPS uses **causali contributo** (e.g. **DM10** for dipendenti, **CXX** gestione separata). Always verify against the current tabella.
+Common **codici tributo** (Erario): **6031/6032/6033/6034** periodic VAT (Q1–Q4/annual area); **1040** ritenute lavoro autonomo; **1001** ritenute lavoro dipendente; **2003** saldo IRES. **3800** IRAP goes in the Sezione Regioni (with the codice regione). INPS uses **causali contributo** (e.g. **DM10** for dipendenti, **CXX** gestione separata). Always verify against the current tabella.
 
 ---
 
@@ -316,7 +316,7 @@ Checks shown: share tax = €500,000 × 0.2% (OTC) = €1,000.00; derivative tax
 **Region:** italy  
 **Skill ID:** `d84c2df2-bd2e-4235-9852-696caf53a1b4`
 
-Convert an Italian taxpayer’s income and asset profile into a prioritized tax-optimization plan (JSON) — legal levers (regime forfettario, cedolare secca, previdenza, impatriati) with TUIR basis, estimated saving and deadline.
+Convert an Italian taxpayer’s income and asset profile into a prioritized tax-optimization plan (JSON) — legal levers (regime forfettario, cedolare secca, previdenza, impatriati) with their statutory basis (TUIR and special laws), estimated saving and deadline.
 
 **Full skill instructions — Build an Italy Personal Tax-Optimization Plan (JSON):**
 

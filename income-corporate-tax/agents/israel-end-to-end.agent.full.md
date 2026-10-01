@@ -29,7 +29,7 @@ Collect the source data for the Israel End-to-End Compliance cycle (PDFs, CSVs, 
 **Region:** israel  
 **Skill ID:** `de31ed94-25da-4478-b7c7-a436d7eff5f9`
 
-Convert a Israel taxpayer's income and asset profile into a prioritized tax-optimization plan (JSON) — legal levers with their statutory basis, estimated saving, eligibility and deadline.
+Convert an Israeli taxpayer's income and asset profile into a prioritized tax-optimization plan (JSON) — legal levers with their statutory basis, estimated saving, eligibility and deadline.
 
 **Full skill instructions — Build an Israel Personal Tax-Optimization Plan (JSON):**
 

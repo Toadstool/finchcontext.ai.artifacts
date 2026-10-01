@@ -55,7 +55,7 @@ Convert in-scope transactions into the Italian FTT return (Modello FTT) — shar
 **Region:** italy  
 **Skill ID:** `d84c2df2-bd2e-4235-9852-696caf53a1b4`
 
-Convert an Italian taxpayer’s income and asset profile into a prioritized tax-optimization plan (JSON) — legal levers (regime forfettario, cedolare secca, previdenza, impatriati) with TUIR basis, estimated saving and deadline.
+Convert an Italian taxpayer’s income and asset profile into a prioritized tax-optimization plan (JSON) — legal levers (regime forfettario, cedolare secca, previdenza, impatriati) with their statutory basis (TUIR and special laws), estimated saving and deadline.
 
 [View skill details →](/ai-artifacts/income-corporate-tax/skills/build-italy-tax-optimization-plan.html)
 

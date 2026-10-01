@@ -37,7 +37,7 @@ Convert a PKP's taxable sale into the Faktur Pajak elektronik (e-Faktur) record 
 
 ## Skill: Convert a taxable sale into the e-Faktur Pajak record submitted via DJP e-Faktur / Coretax
 
-**Region:** Indonesia (Indonesia)
+**Region:** Indonesia
 **Category:** E-Invoicing — Faktur Pajak elektronik
 **Does:** Takes ordinary sales data from a Pengusaha Kena Pajak (PKP) and produces the **Faktur Pajak elektronik (e-Faktur)** record — seller/buyer NPWP and NITKU, kode dan nomor seri faktur pajak, DPP and PPN — uploaded to the **DJP e-Faktur** application (now migrating into **Coretax DJP**) where it receives an approval code and QR.
 **System:** e-Faktur (Direktorat Jenderal Pajak) / Coretax DJP
@@ -480,7 +480,7 @@ Convert monthly payroll into the BPJS contribution file for BPJS Ketenagakerjaan
 
 ## Skill: Convert payroll into the BPJS contribution file for Ketenagakerjaan and Kesehatan
 
-**Region:** Indonesia (Indonesia)
+**Region:** Indonesia
 **Category:** Payroll — Jaminan Sosial (social security)
 **Does:** Takes monthly payroll and produces the **BPJS contribution file** — the iuran upload for **BPJS Ketenagakerjaan** (JHT, JP, JKK, JKM) and **BPJS Kesehatan** — splitting iuran between tenaga kerja (employee) and pemberi kerja (employer) on each worker's upah.
 **System:** BPJS Ketenagakerjaan (SIPP Online) & BPJS Kesehatan (e-Dabu / EDABU)

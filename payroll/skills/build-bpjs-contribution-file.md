@@ -2,7 +2,7 @@
 
 ## Skill: Convert payroll into the BPJS contribution file for Ketenagakerjaan and Kesehatan
 
-**Region:** Indonesia (Indonesia)
+**Region:** Indonesia
 **Category:** Payroll — Jaminan Sosial (social security)
 **Does:** Takes monthly payroll and produces the **BPJS contribution file** — the iuran upload for **BPJS Ketenagakerjaan** (JHT, JP, JKK, JKM) and **BPJS Kesehatan** — splitting iuran between tenaga kerja (employee) and pemberi kerja (employer) on each worker's upah.
 **System:** BPJS Ketenagakerjaan (SIPP Online) & BPJS Kesehatan (e-Dabu / EDABU)

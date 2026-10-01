@@ -625,7 +625,7 @@ Convert the year's GST data into the GSTR-9 offline-utility JSON — table-wise 
 
 ## When this applies
 
-- A **regular** registered taxpayer (not composition — they file GSTR-9A; e-commerce TCS operators file GSTR-9B) who was registered for any part of the FY.
+- A **regular** registered taxpayer (not composition — they file the annual GSTR-4; e-commerce TCS operators file GSTR-9B) who was registered for any part of the FY.
 - Filing is **optional** where aggregate turnover ≤ ₹2 crore; **mandatory** above. The reconciliation statement **GSTR-9C** is additionally required where turnover exceeds ₹5 crore.
 - Once filed, GSTR-9 **cannot be revised** — reconcile every table before upload.
 - Late fee applies per day of delay (see calculation rules), capped by turnover slab.
