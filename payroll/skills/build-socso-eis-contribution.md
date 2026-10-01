@@ -53,7 +53,7 @@
 ```
 Employer: Menara Tech Sdn Bhd, PERKESO code A1234567890
 TAN WEI MING   IC 880305105533  wages 4,250.00  (cat 1)
-NURUL AISYAH   IC 910712145566  wages 6,300.00  (cat 1, capped at ceiling)
+NURUL AISYAH BINTI HASSAN  IC 910712145566  wages 6,300.00  (cat 1, capped at ceiling)
 LIM AH KOW     IC 630820105599  wages 3,000.00  (age 62 → cat 2)
 ```
 
@@ -109,8 +109,8 @@ ASSIST submission
 | `1` | Employees under 60 | SOCSO (both shares) + EIS (both shares) |
 | `2` | 60+, or already receiving invalidity pension | SOCSO employer-only (injury); no EIS ≥ 60 |
 
-### Nominal rates behind the schedules (verify current): SOCSO cat 1 ≈ 1.75% employer / 0.5% employee; cat 2 ≈ 1.25% employer; EIS 0.2% + 0.2%; wage ceiling RM 6,000 (recently raised — confirm)
-### Wages (SOCSO definition): salary, **overtime**, commission, service charge, allowances — excludes gratuity/mileage/bonus per the Act's exclusions
+- **Nominal rates behind the schedules (verify current):** SOCSO cat 1 ≈ 1.75% employer / 0.5% employee; cat 2 ≈ 1.25% employer; EIS 0.2% + 0.2%; wage ceiling RM 6,000 (recently raised — confirm)
+- **Wages (SOCSO definition):** salary, **overtime**, commission, service charge, allowances — excludes gratuity/mileage/bonus per the Act's exclusions
 
 ---
 
@@ -134,4 +134,4 @@ ASSIST submission
 
 ---
 
-*Last updated: 2026-07-04 — verify the SOCSO/EIS contribution schedules, wage ceiling, and category rules against current PERKESO publications.*
+*Last updated: 2026-09-27 — verify the SOCSO/EIS contribution schedules, wage ceiling, and category rules against current PERKESO publications.*

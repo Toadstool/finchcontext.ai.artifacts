@@ -102,7 +102,7 @@ eu_acquisitions,23,40000
   "acquisitions": { "23": 40000.00 },
   "purchasesResale": { "23": 300000.00 },
   "purchasesOther": { "23": 90000.00 },
-  "reconciliation": { "vat3_net_payable_year": 96100.00 }
+  "reconciliation": { "vat3_net_payable_year": 101050.00 }
 }
 ```
 
@@ -110,7 +110,7 @@ eu_acquisitions,23,40000
 
 The intermediate is the RTD payload, keyed into the RTD grid on ROS (each rate populates the supplies / acquisitions / purchases-for-resale / other-deductible columns).
 
-*Normalisation notes:* the RTD records **net** values only; VAT is not entered. The implied output/input VAT across all rates must reconcile to the total of the year's VAT3 returns (output VAT ≈ 800,000×23% + 50,000×13.5% = 190,750; input VAT ≈ (300,000+90,000+40,000)×23%).
+*Normalisation notes:* the RTD records **net** values only; VAT is not entered. The implied output/input VAT across all rates must reconcile to the total of the year's VAT3 returns (output VAT ≈ 800,000×23% + 50,000×13.5% = 190,750, plus self-assessed VAT on the EU acquisitions 40,000×23% = 9,200, so T1 ≈ 199,950; input VAT ≈ (300,000+90,000+40,000)×23% = 98,900 = T2; net payable ≈ 101,050).
 
 ---
 
@@ -160,7 +160,7 @@ RTD
 - [ ] Implied VAT reconciles to the year's VAT3 returns
 - [ ] Filed on ROS by the deadline after the accounting period-end
 
-*Last updated: 2026-06-26 — verify the RTD cell layout, current VAT rates and the VAT3 reconciliation against revenue.ie before filing.*
+*Last updated: 2026-09-27 — verify the RTD cell layout, current VAT rates and the VAT3 reconciliation against revenue.ie before filing.*
 
 > **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
 

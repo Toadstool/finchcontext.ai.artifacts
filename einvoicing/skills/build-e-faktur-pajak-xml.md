@@ -2,7 +2,7 @@
 
 ## Skill: Convert a taxable sale into the e-Faktur Pajak record submitted via DJP e-Faktur / Coretax
 
-**Region:** Indonesia (Indonesia)
+**Region:** Indonesia
 **Category:** E-Invoicing — Faktur Pajak elektronik
 **Does:** Takes ordinary sales data from a Pengusaha Kena Pajak (PKP) and produces the **Faktur Pajak elektronik (e-Faktur)** record — seller/buyer NPWP and NITKU, kode dan nomor seri faktur pajak, DPP and PPN — uploaded to the **DJP e-Faktur** application (now migrating into **Coretax DJP**) where it receives an approval code and QR.
 **System:** e-Faktur (Direktorat Jenderal Pajak) / Coretax DJP

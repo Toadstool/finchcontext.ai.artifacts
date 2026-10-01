@@ -34,7 +34,7 @@
 |---|---|---|---|
 | `pension_credit` — pension contributions | Ordinance ss. 45A, 47 | Credit (35%) and deduction on contributions | Recognised salary caps; employee vs self-employed |
 | `keren_hishtalmut` — training fund | Ordinance | Tax-advantaged saving; exempt growth | Deposit caps; self-employed deductible portion |
-| `credit_points` — nekudot zikui | Ordinance s. 34–40 | Direct credit per point (residents, children, etc.) | Family/working-parent points; do not double-claim |
+| `credit_points` — nekudot zikui | Ordinance ss. 34–40 | Direct credit per point (residents, children, etc.) | Family/working-parent points; do not double-claim |
 | `oleh_exemption` — new immigrant / returning resident | Ordinance s. 14 | 10-year exemption on most foreign income | Within the exemption window; status proven |
 | `donations_46` — charitable donations | Ordinance s. 46 | 35% credit above the floor, up to a ceiling | Recognised (s.46) institution; min/max thresholds |
 | `severance_spreading` — pris/peturin | Ordinance s. 8 | Spread severance/lump sums over years | Tax Authority approval |
@@ -85,7 +85,7 @@ fund, donates ILS 5,000 to a recognised charity. Goal: lower this year's tax.
   "currency": "ILS",
   "taxpayer": {
     "residency_status": "resident",
-    "marginal_rate_pct": 31,
+    "marginal_rate_pct": 35,
     "goal": "reduce_current_year_tax"
   },
   "recommendations": [
@@ -160,4 +160,4 @@ Mandatory: `taxpayer`, at least one `recommendations[]`, `summary.total_estimate
 - [ ] Every figure flagged for current-year confirmation; missing inputs raised as questions
 - [ ] Output is valid JSON and the disclaimer is present
 
-*Last updated: 2026-06-24 — verify against the current Income Tax Ordinance brackets, credit-point value and pension/training-fund caps before use.*
+*Last updated: 2026-09-27 — verify against the current Income Tax Ordinance brackets, credit-point value and pension/training-fund caps before use.*

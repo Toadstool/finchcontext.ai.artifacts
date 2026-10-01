@@ -91,7 +91,7 @@ Each record is a **fixed-width line**; field positions and the exact letters are
 
 ## Worked example (end-to-end)
 
-**Osek LADugma Ltd.**, VAT id **512345678**, period 03/2026 (rate 18%):
+**Osek LADugma Ltd.**, VAT id **512345679**, period 03/2026 (rate 18%):
 
 | Item | Base ILS | VAT ILS |
 |---|---|---|
@@ -104,7 +104,7 @@ Net VAT = 180,000 − (18,000 + 54,000) = **₪108,000 to pay**.
 
 ```json
 {
-  "vatId": "512345678",
+  "vatId": "512345679",
   "period": "2026-03",
   "currency": "ILS",
   "rate_pct": 18,
@@ -137,4 +137,4 @@ Normalisations shown: output tax recomputed (18% × 1,000,000 = 180,000) using t
 
 ---
 
-*Last updated: 2026-06-24 — verify the current Israeli VAT rate, the PCN874 record specification, equipment/other input rules and Shaam submission requirements against the active Israel Tax Authority specification before use.*
+*Last updated: 2026-09-27 — verify the current Israeli VAT rate, the PCN874 record specification, equipment/other input rules and Shaam submission requirements against the active Israel Tax Authority specification before use.*

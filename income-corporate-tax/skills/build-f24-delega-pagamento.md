@@ -51,7 +51,7 @@ F24 delega
 └── Saldo finale = Σ debiti − Σ crediti  (importo addebitato)
 ```
 
-Common **codici tributo** (Erario): **6031/6032/6033/6034** periodic VAT (Q1–Q4/annual area); **1040** ritenute lavoro autonomo; **1001** ritenute lavoro dipendente; **2003** saldo IRES; **3800** IRAP. INPS uses **causali contributo** (e.g. **DM10** for dipendenti, **CXX** gestione separata). Always verify against the current tabella.
+Common **codici tributo** (Erario): **6031/6032/6033/6034** periodic VAT (Q1–Q4/annual area); **1040** ritenute lavoro autonomo; **1001** ritenute lavoro dipendente; **2003** saldo IRES. **3800** IRAP goes in the Sezione Regioni (with the codice regione). INPS uses **causali contributo** (e.g. **DM10** for dipendenti, **CXX** gestione separata). Always verify against the current tabella.
 
 ---
 
@@ -67,7 +67,7 @@ Common **codici tributo** (Erario): **6031/6032/6033/6034** periodic VAT (Q1–Q
 ## Worked example (VAT Q1 settlement, partial compensazione)
 
 ```
-Contribuente: CF/P.IVA 01234567890  -  ACME S.R.L.
+Contribuente: CF/P.IVA 01234567897  -  ACME S.R.L.
 
 Sezione Erario
   CodiceTributo  Rateaz.  Anno   ImportiADebito  ImportiACredito
@@ -77,7 +77,7 @@ Sezione Erario
 Totale Erario A debito ... 13200.00
 Totale Erario A credito ..  3200.00
 Saldo finale (addebito) .. 10000.00
-DataVersamento ........... 2026-05-16
+DataVersamento ........... 2026-05-15
 ```
 
 Transmitted via Entratel/Fisconline; €10 000,00 is debited from the indicated account. The 6031 line pays the LIPE Q1 `ImportoDaVersare`.
@@ -97,4 +97,4 @@ Transmitted via Entratel/Fisconline; €10 000,00 is debited from the indicated 
 
 ---
 
-*Last updated: 2026-06-04 — confirm the active tracciato/schema version, codici, and Agenzia delle Entrate / SdI requirements against the current specifications before use.*
+*Last updated: 2026-09-27 — confirm the active tracciato/schema version, codici, and Agenzia delle Entrate / SdI requirements against the current specifications before use.*

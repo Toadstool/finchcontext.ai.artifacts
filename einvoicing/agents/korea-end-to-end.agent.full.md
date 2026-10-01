@@ -548,7 +548,7 @@ Convert payroll and personnel data into the four major social insurances (4대 �
 
 ## When this applies
 
-- An employer (사업장) hires an employee → file an **acquisition report (자격취득신고)** within the statutory window (generally by the day specified by each insurer; 국민연금/건강보험 within the month, 고용/산재 by the 15th of the following month).
+- An employer (사업장) hires an employee → file an **acquisition report (자격취득신고)** within the statutory window (generally by the day specified by each insurer; 국민연금 and 고용/산재 by the 15th of the following month, 건강보험 within 14 days).
 - An employee leaves or pay changes → file a **loss report (자격상실신고)** or remuneration-change report.
 - Monthly: report covered wages so each insurer can assess contributions; 고용·산재 use the 보수총액신고 (annual wage-total report) for reconciliation.
 
@@ -635,7 +635,7 @@ Filed through the 4대사회보험 정보연계센터 (4insure) / EDI; each insu
 
 ---
 
-*Last updated: 2026-09-27 — confirm the active schema version, field codes, and NTS/HomeTax requirements against the current National Tax Service specifications before use.*
+*Last updated: 2026-09-27 — confirm the current contribution rates, 국민연금 base floor/ceiling, report layouts, and filing deadlines against the specifications of the 4대사회보험 정보연계센터 (4insure) and each insurer (국민연금공단, 국민건강보험공단, 근로복지공단) before use.*
 
 > **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
 

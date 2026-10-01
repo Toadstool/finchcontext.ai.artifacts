@@ -137,9 +137,9 @@ e-Data PCB file
 
 ## Code tables
 
-### Identifier priority: income tax number (TIN) → new IC (12 digits) → old IC → passport (with country)
-### Remittance channels: e-PCB/e-Data PCB via MyTax; payment via FPX/bank by the 15th
-### Related year-end filings: **EA form** per employee (by end of February) and **Form E** employer return (by 31 March) — CP39 totals must tie to both
+- **Identifier priority:** income tax number (TIN) → new IC (12 digits) → old IC → passport (with country)
+- **Remittance channels:** e-PCB/e-Data PCB via MyTax; payment via FPX/bank by the 15th
+- **Related year-end filings:** **EA form** per employee (by end of February) and **Form E** employer return (by 31 March) — CP39 totals must tie to both
 
 ---
 
@@ -234,7 +234,7 @@ Convert monthly payroll into the KWSP/EPF Form A CSV — EPF-liable wages and Th
 ```
 Employer: Menara Tech Sdn Bhd, EPF employer no. 1234567
 TAN WEI MING       EPF 22334455  IC 880305105533  wages 4,250.00 (u60)
-NURUL AISYAH       EPF 33445566  IC 910712145566  wages 6,300.00 (u60)
+NURUL AISYAH BINTI HASSAN  EPF 33445566  IC 910712145566  wages 6,300.00 (u60)
 LIM AH KOW         EPF 44556677  IC 630820105599  wages 3,000.00 (age 62)
 ```
 
@@ -291,7 +291,7 @@ Form A submission
 | ≥ 60 (Malaysian) | 0% | ~4% (banded) |
 | Voluntary excess | per election | per election |
 
-### EPF-liable wages: salary, allowances, commission, bonus, arrears — **exclude** overtime, service charge, travel/termination benefits (EPF Act definition)
+**EPF-liable wages:** salary, allowances, commission, bonus, arrears — **exclude** overtime, service charge, travel/termination benefits (EPF Act definition)
 
 ---
 
@@ -314,7 +314,7 @@ Form A submission
 
 ---
 
-*Last updated: 2026-07-04 — verify the Third Schedule bands/rates and the i-Akaun CSV template against current KWSP publications.*
+*Last updated: 2026-09-27 — verify the Third Schedule bands/rates and the i-Akaun CSV template against current KWSP publications.*
 
 > **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
 
@@ -385,7 +385,7 @@ Convert monthly payroll into the PERKESO ASSIST submission — SOCSO and EIS sch
 ```
 Employer: Menara Tech Sdn Bhd, PERKESO code A1234567890
 TAN WEI MING   IC 880305105533  wages 4,250.00  (cat 1)
-NURUL AISYAH   IC 910712145566  wages 6,300.00  (cat 1, capped at ceiling)
+NURUL AISYAH BINTI HASSAN  IC 910712145566  wages 6,300.00  (cat 1, capped at ceiling)
 LIM AH KOW     IC 630820105599  wages 3,000.00  (age 62 → cat 2)
 ```
 
@@ -441,8 +441,8 @@ ASSIST submission
 | `1` | Employees under 60 | SOCSO (both shares) + EIS (both shares) |
 | `2` | 60+, or already receiving invalidity pension | SOCSO employer-only (injury); no EIS ≥ 60 |
 
-### Nominal rates behind the schedules (verify current): SOCSO cat 1 ≈ 1.75% employer / 0.5% employee; cat 2 ≈ 1.25% employer; EIS 0.2% + 0.2%; wage ceiling RM 6,000 (recently raised — confirm)
-### Wages (SOCSO definition): salary, **overtime**, commission, service charge, allowances — excludes gratuity/mileage/bonus per the Act's exclusions
+- **Nominal rates behind the schedules (verify current):** SOCSO cat 1 ≈ 1.75% employer / 0.5% employee; cat 2 ≈ 1.25% employer; EIS 0.2% + 0.2%; wage ceiling RM 6,000 (recently raised — confirm)
+- **Wages (SOCSO definition):** salary, **overtime**, commission, service charge, allowances — excludes gratuity/mileage/bonus per the Act's exclusions
 
 ---
 
@@ -466,7 +466,7 @@ ASSIST submission
 
 ---
 
-*Last updated: 2026-07-04 — verify the SOCSO/EIS contribution schedules, wage ceiling, and category rules against current PERKESO publications.*
+*Last updated: 2026-09-27 — verify the SOCSO/EIS contribution schedules, wage ceiling, and category rules against current PERKESO publications.*
 
 > **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
 

@@ -25,7 +25,7 @@ Header           payer 法人番号, 氏名/名称, 所在地; tax year
 Employee         氏名 (kanji+kana), 住所 (Jan 1), 受給者番号, マイナンバー (個人番号), DOB
 支払金額          gross salary paid (支払金額)
 給与所得控除後     salary income after employment-income deduction
-所得控除の額の合計  total deductions (bas礎/配偶者/扶養/社会保険料/生命保険料 etc.)
+所得控除の額の合計  total deductions (基礎/配偶者/扶養/社会保険料/生命保険料 etc.)
 源泉徴収税額       income tax withheld / settled after 年末調整
 摘要             notes (dependents detail, mid-year joiner, etc.)
 合計表 (national)  給与所得の源泉徴収票等の法定調書合計表
@@ -47,7 +47,7 @@ Employee         氏名 (kanji+kana), 住所 (Jan 1), 受給者番号, マイナ
 ## Worked example (outline)
 
 ```
-Payer: 株式会社サンプル, 法人番号 1234567890123, tax year 2025
+Payer: 株式会社サンプル, 法人番号 9234567890123, tax year 2025
 Employee: 山田 太郎, 個人番号 ************, 住所(1/1) 東京都…
 支払金額: 5,000,000
 給与所得控除後: 3,560,000
@@ -71,4 +71,4 @@ Emitted as the 源泉徴収票 (e-Tax XML) + 法定調書合計表, and the 給�
 
 ---
 
-*Last updated: 2026-06-04 — confirm the current 源泉徴収票 / 給与支払報告書 dataset, deduction amounts, tax brackets, 復興特別所得税 factor, identifiers (マイナンバー/法人番号), rounding, and the January 31 deadline against current NTA (nta.go.jp / e-Tax) and eLTAX (eltax.lta.go.jp) guidance before use.*
+*Last updated: 2026-09-27 — confirm the current 源泉徴収票 / 給与支払報告書 dataset, deduction amounts, tax brackets, 復興特別所得税 factor, identifiers (マイナンバー/法人番号), rounding, and the January 31 deadline against current NTA (nta.go.jp / e-Tax) and eLTAX (eltax.lta.go.jp) guidance before use.*
