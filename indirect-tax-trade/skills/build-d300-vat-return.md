@@ -22,7 +22,7 @@
 ## Conversion procedure
 
 1. **Read the source.** Accept the VAT journals as CSV/JSON, an accounting export, or pasted summaries of sales and purchases by rate. Parse company id, period, and amounts per category.
-2. **Extract fields.** Identify: CUI, company name, fiscal year, reporting month/quarter; taxable base and VAT for domestic supplies by rate (19/9/5); intra-EU supplies and acquisitions; reverse-charge (taxare inversă) operations; exempt/zero-rated; deductible input VAT by rate; any prior-period carry-forward (sold negativ reportat). If a required base or VAT figure is missing, **stop and ask**.
+2. **Extract fields.** Identify: CUI, company name, fiscal year, reporting month/quarter; taxable base and VAT for domestic supplies by rate (21/11 from 1 August 2025; 19/9/5 for earlier periods); intra-EU supplies and acquisitions; reverse-charge (taxare inversă) operations; exempt/zero-rated; deductible input VAT by rate; any prior-period carry-forward (sold negativ reportat). If a required base or VAT figure is missing, **stop and ask**.
 3. **Normalize.** Round every amount to whole RON (the D300 is filed in lei, no decimals). Dates → period as `luna` + `an`. Map each ledger category to its official `rând`.
 4. **Compute.** Recompute VAT = base × rate for each rate; sum collected VAT (TVA colectată), sum deductible VAT (TVA deductibilă); derive the balance: TVA de plată (if collected > deductible) or TVA de recuperat (if deductible > collected), after applying any carried-forward negative.
 5. **Emit the return.** Build `declaratie300` with the populated `rand` rows per the *Document structure*, using the worked example as the template.
@@ -53,6 +53,8 @@
 | VAT to pay (sold pozitiv) | `rand_33` / `rand_38` (TVA de plată) |
 | VAT to refund (sold negativ) | `rand_35` / `rand_40` (TVA de recuperat) |
 | Carried-forward negative balance | `rand_38` (sold negativ reportat) |
+
+The rate-specific rows (`rand_1`–`rand_3`, `rand_24`) follow the 19% / 9% / 5% rates in force until 31 July 2025, as in the worked example (May 2025). For periods from August 2025, when the rates are 21% and 11%, map supplies and purchases to the rows of the D300 model in force for the period.
 
 Row numbers follow the official formular 300 layout; populate only the rows that apply.
 
@@ -90,9 +92,11 @@ The D300 is a flat sequence of numbered `rand` rows (each typically with base `@
 
 | Rate | Applies to |
 |---|---|
-| `19` | Cota standard (standard) |
-| `9` | Aliment, medicamente, apă, cazare hotelieră (reduced) |
-| `5` | Cărți, locuințe sociale, anumite livrări (reduced) |
+| `21` | Cota standard (standard), from 1 August 2025 |
+| `11` | Cota redusă (reduced), from 1 August 2025; replaces the 9% and 5% rates, with limited transitional exceptions |
+| `19` | Cota standard (standard), until 31 July 2025 |
+| `9` | Aliment, medicamente, apă, cazare hotelieră (reduced), until 31 July 2025 |
+| `5` | Cărți, locuințe sociale, anumite livrări (reduced), until 31 July 2025 |
 | `0` | Scutit cu drept de deducere / livrări intracomunitare, export |
 
 ### Period attributes
@@ -141,7 +145,7 @@ The D300 is a flat sequence of numbered `rand` rows (each typically with base `@
 
 ```
 Firma: Exemplu Distributie SRL, CUI 12345674
-Perioada: luna 5, an 2026 (lunar)
+Perioada: luna 5, an 2025 (lunar)
 Jurnal vanzari:
   Livrari interne cota 19%: baza 100.000 lei, TVA 19.000 lei
 Jurnal cumparari:
@@ -154,7 +158,7 @@ Fara sold negativ reportat.
 
 ```json
 {
-  "cif": "12345674", "luna": "5", "an": "2026",
+  "cif": "12345674", "luna": "5", "an": "2025",
   "colectata": {
     "rand_1": { "b": 100000, "v": 19000 },
     "rand_5": { "b": 10000, "v": 1900 }
@@ -174,7 +178,7 @@ Fara sold negativ reportat.
 
 ```xml
 <?xml version="1.0" encoding="UTF-8"?>
-<declaratie300 xmlns="mfp:anaf:dgti:d300:declaratie:v1" cif="12345674" luna="5" an="2026" d_rec="Exemplu Distributie SRL" total_plata_a="11400" sumaramburs="0">
+<declaratie300 xmlns="mfp:anaf:dgti:d300:declaratie:v1" cif="12345674" luna="5" an="2025" d_rec="Exemplu Distributie SRL" total_plata_a="11400" sumaramburs="0">
   <rand_1 b="100000" v="19000"/>
   <rand_5 b="10000" v="1900"/>
   <rand_16 v="20900"/>

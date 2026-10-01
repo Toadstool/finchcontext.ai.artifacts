@@ -53,7 +53,7 @@
 |---|---|
 | Causale of the payment | `1` (causale, letter code) |
 | Gross amount paid in the year | `4` (ammontare lordo corrisposto) |
-| Non-taxable share (e.g. 4% cassa? regime forfetario) | `5`–`7` per the annual instructions |
+| Non-taxable share (e.g. 4% cassa, regime forfetario) | `5`–`7` per the annual instructions |
 | Taxable base | `8` (imponibile) |
 | Withholding on account (20%) | `9` (ritenute a titolo d'acconto) |
 
@@ -66,7 +66,7 @@
 ### Input — payroll + accounts year-end export (pasted)
 
 ```
-Sostituto: Esempio S.r.l., CF 01234567890, Milano
+Sostituto: Esempio S.r.l., CF 01234567897, Milano
 Anno d'imposta 2025 (modello CU 2026)
 
 Dipendente: ROSSI MARIO, CF RSSMRA80A01F205X, tempo indeterminato
@@ -74,7 +74,7 @@ Dipendente: ROSSI MARIO, CF RSSMRA80A01F205X, tempo indeterminato
   Ritenute IRPEF: 7.850,00   Add.le regionale: 561,32
   Add.le comunale acconto: 48,60  saldo: 113,40
 
-Autonomo: BIANCHI LAURA, CF BNCLRA75B41F205Y, causale A (professionista)
+Autonomo: BIANCHI LAURA, CF BNCLRA75B41F205I, causale A (professionista)
   Compensi lordi 2025: 12.000,00   Imponibile: 12.000,00
   Ritenuta d'acconto 20%: 2.400,00
 ```
@@ -85,14 +85,14 @@ Autonomo: BIANCHI LAURA, CF BNCLRA75B41F205Y, causale A (professionista)
 {
   "modelYear": 2026,
   "incomeYear": 2025,
-  "sostituto": {"cf": "01234567890", "name": "Esempio S.r.l.", "comune": "Milano"},
+  "sostituto": {"cf": "01234567897", "name": "Esempio S.r.l.", "comune": "Milano"},
   "dipendenti": [{
     "cf": "RSSMRA80A01F205X", "cognome": "ROSSI", "nome": "MARIO",
     "punti": {"1": 32400.00, "6": 365, "21": 7850.00, "22": 561.32,
               "26": 48.60, "27": 113.40}
   }],
   "autonomi": [{
-    "cf": "BNCLRA75B41F205Y", "cognome": "BIANCHI", "nome": "LAURA",
+    "cf": "BNCLRA75B41F205I", "cognome": "BIANCHI", "nome": "LAURA",
     "punti": {"1": "A", "4": 12000.00, "8": 12000.00, "9": 2400.00}
   }],
   "totals": {"ritenuteDipendenti": 7850.00, "ritenuteAutonomi": 2400.00}
@@ -103,12 +103,12 @@ Autonomo: BIANCHI LAURA, CF BNCLRA75B41F205Y, causale A (professionista)
 
 ```
 Record A  (testata)         : fornitura CU, anno modello 2026, codice fornitore
-Record B  (frontespizio)    : sostituto CF 01234567890, ESEMPIO S.R.L., firmatario
+Record B  (frontespizio)    : sostituto CF 01234567897, ESEMPIO S.R.L., firmatario
 Record C/D (certificazione) : RSSMRA80A01F205X ROSSI MARIO
                               punto 1 = 32400,00 · punto 6 = 365
                               punto 21 = 7850,00 · punto 22 = 561,32
                               punto 26 = 48,60 · punto 27 = 113,40
-Record C/D (certificazione) : BNCLRA75B41F205Y BIANCHI LAURA
+Record C/D (certificazione) : BNCLRA75B41F205I BIANCHI LAURA
                               causale A · punto 4 = 12000,00
                               punto 8 = 12000,00 · punto 9 = 2400,00
 Record Z  (coda)            : record counts per type
@@ -176,4 +176,4 @@ Flusso CU
 
 ---
 
-*Last updated: 2026-07-04 — verify punto numbering, record layout, causale table, and deadlines against the current year's CU model, istruzioni, and specifiche tecniche from Agenzia delle Entrate.*
+*Last updated: 2026-09-27 — verify punto numbering, record layout, causale table, and deadlines against the current year's CU model, istruzioni, and specifiche tecniche from Agenzia delle Entrate.*

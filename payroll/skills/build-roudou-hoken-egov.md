@@ -23,7 +23,7 @@
 ```
 Header           労働保険番号 (14-digit), business name/address, 法人番号, GビズID
 確定保険料        actual annual wages (賃金総額) for the prior insurance year
-   × 労災 rate (industry-specific) + 雇用 rate (一般/農林水産・建設)
+   × 労災 rate (industry-specific) + 雇用 rate (一般/農林水産・清酒製造/建設)
    = definite premium (労災分 + 雇用分)
 概算保険料        estimated wages for the new year × current rates = estimated premium
 一般拠出金        asbestos health-damage relief levy (× 賃金総額)
@@ -47,7 +47,7 @@ Settlement       概算(prior) − 確定 = over/under; + new 概算 + 一般拠
 ## Worked example (outline)
 
 ```
-労働保険番号 13-1-01-123456-000, 法人番号 1234567890123, GビズID
+労働保険番号 13-1-01-123456-000, 法人番号 9234567890123, GビズID
 確定 (FY2024): 賃金総額 50,000,000
    労災 (rate 3/1000): 150,000 ; 雇用 (rate 15.5/1000): 775,000 → 確定 925,000
 概算 prior (FY2024 estimate): 900,000 → 不足額 25,000
@@ -72,4 +72,4 @@ Emitted as the e-Gov 年度更新 declaration (XML/CSV) and filed with payment b
 
 ---
 
-*Last updated: 2026-06-04 — confirm the current 労災/雇用 insurance rates, 一般拠出金 rate, the 年度更新 form and e-Gov (GビズID) format, identifiers, rounding, and the July 10 deadline against current MHLW / 労働局 (mhlw.go.jp / e-gov.go.jp) guidance before use.*
+*Last updated: 2026-09-27 — confirm the current 労災/雇用 insurance rates, 一般拠出金 rate, the 年度更新 form and e-Gov (GビズID) format, identifiers, rounding, and the July 10 deadline against current MHLW / 労働局 (mhlw.go.jp / e-gov.go.jp) guidance before use.*

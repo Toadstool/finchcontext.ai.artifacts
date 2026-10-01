@@ -988,6 +988,8 @@ AuditFile  (xmlns urn:StandardAuditFile-Taxation-Financial:RO)
 | `6` | `0` | Taxare inversă (reverse charge) |
 | `7` | `0` | Neimpozabil / în afara sferei TVA |
 
+The percentages above are the rates in force until 31 July 2025, as in the worked example (May 2025). From 1 August 2025 the standard rate is 21% and the 9% and 5% rates are merged into 11%, with limited transitional exceptions. For those periods, take the codes from the ANAF tax-code nomenclature in force.
+
 ### `MovementType` (MovementOfGoods, D406T — selected)
 
 | Code | Meaning |
@@ -1016,14 +1018,14 @@ AuditFile  (xmlns urn:StandardAuditFile-Taxation-Financial:RO)
 
 ```
 Companie: Exemplu Distributie SRL, CUI 12345674
-Perioada: 2026-05-01 .. 2026-05-31, an fiscal 2026, moneda RON
+Perioada: 2025-05-01 .. 2025-05-31, an fiscal 2025, moneda RON
 Plan de conturi:
   4111 Clienti, sold initial debitor 0,00
   707  Venituri din vanzarea marfurilor, sold initial 0,00
   4427 TVA colectata, sold initial 0,00
 Client: C001 Client Beta SRL, CUI 87654329
-Jurnal vanzari, tranzactia T-2026-05-001, data 2026-05-15:
-  Factura FE-2026-0007 catre Client Beta SRL
+Jurnal vanzari, tranzactia T-2025-05-001, data 2025-05-15:
+  Factura FE-2025-0007 catre Client Beta SRL
   Linia: marfuri, net 1.000,00, TVA 19% = 190,00, total 1.190,00
   Inregistrare: 4111 D 1.190,00 ; 707 C 1.000,00 ; 4427 C 190,00
 ```
@@ -1033,18 +1035,18 @@ Jurnal vanzari, tranzactia T-2026-05-001, data 2026-05-15:
 ```json
 {
   "company": { "name": "Exemplu Distributie SRL", "cui": "12345674" },
-  "period": { "fiscalYear": "2026", "start": "2026-05-01", "end": "2026-05-31", "currency": "RON" },
+  "period": { "fiscalYear": "2025", "start": "2025-05-01", "end": "2025-05-31", "currency": "RON" },
   "accounts": [
     { "id": "4111", "desc": "Clienti", "class": "4", "opening": 0.00 },
     { "id": "707",  "desc": "Venituri din vanzarea marfurilor", "class": "7", "opening": 0.00 },
     { "id": "4427", "desc": "TVA colectata", "class": "4", "opening": 0.00 }
   ],
   "customers": [ { "id": "C001", "name": "Client Beta SRL", "cui": "87654329" } ],
-  "transaction": { "id": "T-2026-05-001", "date": "2026-05-15",
+  "transaction": { "id": "T-2025-05-001", "date": "2025-05-15",
     "lines": [ { "type": "D", "account": "4111", "amount": 1190.00 },
                { "type": "C", "account": "707",  "amount": 1000.00 },
                { "type": "C", "account": "4427", "amount": 190.00 } ] },
-  "salesInvoice": { "no": "FE-2026-0007", "date": "2026-05-15", "customer": "C001",
+  "salesInvoice": { "no": "FE-2025-0007", "date": "2025-05-15", "customer": "C001",
     "net": 1000.00, "taxCode": "1", "taxPct": 19, "vat": 190.00, "gross": 1190.00 },
   "control": { "entries": 1, "totalDebit": 1190.00, "totalCredit": 1190.00 }
 }
@@ -1058,11 +1060,11 @@ Jurnal vanzari, tranzactia T-2026-05-001, data 2026-05-15:
   <Header>
     <AuditFileVersion>2.0</AuditFileVersion>
     <AuditFileCountry>RO</AuditFileCountry>
-    <FiscalYear>2026</FiscalYear>
-    <StartDate>2026-05-01</StartDate>
-    <EndDate>2026-05-31</EndDate>
+    <FiscalYear>2025</FiscalYear>
+    <StartDate>2025-05-01</StartDate>
+    <EndDate>2025-05-31</EndDate>
     <CurrencyCode>RON</CurrencyCode>
-    <DateCreated>2026-06-13</DateCreated>
+    <DateCreated>2025-06-13</DateCreated>
     <TaxAccountingBasis>A</TaxAccountingBasis>
     <Company>
       <Name>Exemplu Distributie SRL</Name>
@@ -1129,10 +1131,10 @@ Jurnal vanzari, tranzactia T-2026-05-001, data 2026-05-15:
       <Description>Jurnal vanzari</Description>
       <Type>SA</Type>
       <Transaction>
-        <TransactionID>T-2026-05-001</TransactionID>
+        <TransactionID>T-2025-05-001</TransactionID>
         <Period>5</Period>
-        <TransactionDate>2026-05-15</TransactionDate>
-        <Description>Factura FE-2026-0007</Description>
+        <TransactionDate>2025-05-15</TransactionDate>
+        <Description>Factura FE-2025-0007</Description>
         <Lines>
           <DebitLine>
             <RecordID>1</RecordID>
@@ -1159,11 +1161,11 @@ Jurnal vanzari, tranzactia T-2026-05-001, data 2026-05-15:
       <TotalDebit>0.00</TotalDebit>
       <TotalCredit>1190.00</TotalCredit>
       <Invoice>
-        <InvoiceNo>FE-2026-0007</InvoiceNo>
+        <InvoiceNo>FE-2025-0007</InvoiceNo>
         <CustomerInfo>
           <CustomerID>C001</CustomerID>
         </CustomerInfo>
-        <InvoiceDate>2026-05-15</InvoiceDate>
+        <InvoiceDate>2025-05-15</InvoiceDate>
         <InvoiceType>FT</InvoiceType>
         <Line>
           <LineNumber>1</LineNumber>
@@ -1247,7 +1249,7 @@ Convert a VAT ledger into the Romanian D300 (Decont de TVA) XML for ANAF — out
 ## Conversion procedure
 
 1. **Read the source.** Accept the VAT journals as CSV/JSON, an accounting export, or pasted summaries of sales and purchases by rate. Parse company id, period, and amounts per category.
-2. **Extract fields.** Identify: CUI, company name, fiscal year, reporting month/quarter; taxable base and VAT for domestic supplies by rate (19/9/5); intra-EU supplies and acquisitions; reverse-charge (taxare inversă) operations; exempt/zero-rated; deductible input VAT by rate; any prior-period carry-forward (sold negativ reportat). If a required base or VAT figure is missing, **stop and ask**.
+2. **Extract fields.** Identify: CUI, company name, fiscal year, reporting month/quarter; taxable base and VAT for domestic supplies by rate (21/11 from 1 August 2025; 19/9/5 for earlier periods); intra-EU supplies and acquisitions; reverse-charge (taxare inversă) operations; exempt/zero-rated; deductible input VAT by rate; any prior-period carry-forward (sold negativ reportat). If a required base or VAT figure is missing, **stop and ask**.
 3. **Normalize.** Round every amount to whole RON (the D300 is filed in lei, no decimals). Dates → period as `luna` + `an`. Map each ledger category to its official `rând`.
 4. **Compute.** Recompute VAT = base × rate for each rate; sum collected VAT (TVA colectată), sum deductible VAT (TVA deductibilă); derive the balance: TVA de plată (if collected > deductible) or TVA de recuperat (if deductible > collected), after applying any carried-forward negative.
 5. **Emit the return.** Build `declaratie300` with the populated `rand` rows per the *Document structure*, using the worked example as the template.
@@ -1278,6 +1280,8 @@ Convert a VAT ledger into the Romanian D300 (Decont de TVA) XML for ANAF — out
 | VAT to pay (sold pozitiv) | `rand_33` / `rand_38` (TVA de plată) |
 | VAT to refund (sold negativ) | `rand_35` / `rand_40` (TVA de recuperat) |
 | Carried-forward negative balance | `rand_38` (sold negativ reportat) |
+
+The rate-specific rows (`rand_1`–`rand_3`, `rand_24`) follow the 19% / 9% / 5% rates in force until 31 July 2025, as in the worked example (May 2025). For periods from August 2025, when the rates are 21% and 11%, map supplies and purchases to the rows of the D300 model in force for the period.
 
 Row numbers follow the official formular 300 layout; populate only the rows that apply.
 
@@ -1315,9 +1319,11 @@ The D300 is a flat sequence of numbered `rand` rows (each typically with base `@
 
 | Rate | Applies to |
 |---|---|
-| `19` | Cota standard (standard) |
-| `9` | Aliment, medicamente, apă, cazare hotelieră (reduced) |
-| `5` | Cărți, locuințe sociale, anumite livrări (reduced) |
+| `21` | Cota standard (standard), from 1 August 2025 |
+| `11` | Cota redusă (reduced), from 1 August 2025; replaces the 9% and 5% rates, with limited transitional exceptions |
+| `19` | Cota standard (standard), until 31 July 2025 |
+| `9` | Aliment, medicamente, apă, cazare hotelieră (reduced), until 31 July 2025 |
+| `5` | Cărți, locuințe sociale, anumite livrări (reduced), until 31 July 2025 |
 | `0` | Scutit cu drept de deducere / livrări intracomunitare, export |
 
 ### Period attributes
@@ -1366,7 +1372,7 @@ The D300 is a flat sequence of numbered `rand` rows (each typically with base `@
 
 ```
 Firma: Exemplu Distributie SRL, CUI 12345674
-Perioada: luna 5, an 2026 (lunar)
+Perioada: luna 5, an 2025 (lunar)
 Jurnal vanzari:
   Livrari interne cota 19%: baza 100.000 lei, TVA 19.000 lei
 Jurnal cumparari:
@@ -1379,7 +1385,7 @@ Fara sold negativ reportat.
 
 ```json
 {
-  "cif": "12345674", "luna": "5", "an": "2026",
+  "cif": "12345674", "luna": "5", "an": "2025",
   "colectata": {
     "rand_1": { "b": 100000, "v": 19000 },
     "rand_5": { "b": 10000, "v": 1900 }
@@ -1399,7 +1405,7 @@ Fara sold negativ reportat.
 
 ```xml
 <?xml version="1.0" encoding="UTF-8"?>
-<declaratie300 xmlns="mfp:anaf:dgti:d300:declaratie:v1" cif="12345674" luna="5" an="2026" d_rec="Exemplu Distributie SRL" total_plata_a="11400" sumaramburs="0">
+<declaratie300 xmlns="mfp:anaf:dgti:d300:declaratie:v1" cif="12345674" luna="5" an="2025" d_rec="Exemplu Distributie SRL" total_plata_a="11400" sumaramburs="0">
   <rand_1 b="100000" v="19000"/>
   <rand_5 b="10000" v="1900"/>
   <rand_16 v="20900"/>

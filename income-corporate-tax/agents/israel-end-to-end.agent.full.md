@@ -69,7 +69,7 @@ Convert a Israel taxpayer's income and asset profile into a prioritized tax-opti
 |---|---|---|---|
 | `pension_credit` — pension contributions | Ordinance ss. 45A, 47 | Credit (35%) and deduction on contributions | Recognised salary caps; employee vs self-employed |
 | `keren_hishtalmut` — training fund | Ordinance | Tax-advantaged saving; exempt growth | Deposit caps; self-employed deductible portion |
-| `credit_points` — nekudot zikui | Ordinance s. 34–40 | Direct credit per point (residents, children, etc.) | Family/working-parent points; do not double-claim |
+| `credit_points` — nekudot zikui | Ordinance ss. 34–40 | Direct credit per point (residents, children, etc.) | Family/working-parent points; do not double-claim |
 | `oleh_exemption` — new immigrant / returning resident | Ordinance s. 14 | 10-year exemption on most foreign income | Within the exemption window; status proven |
 | `donations_46` — charitable donations | Ordinance s. 46 | 35% credit above the floor, up to a ceiling | Recognised (s.46) institution; min/max thresholds |
 | `severance_spreading` — pris/peturin | Ordinance s. 8 | Spread severance/lump sums over years | Tax Authority approval |
@@ -120,7 +120,7 @@ fund, donates ILS 5,000 to a recognised charity. Goal: lower this year's tax.
   "currency": "ILS",
   "taxpayer": {
     "residency_status": "resident",
-    "marginal_rate_pct": 31,
+    "marginal_rate_pct": 35,
     "goal": "reduce_current_year_tax"
   },
   "recommendations": [
@@ -195,7 +195,7 @@ Mandatory: `taxpayer`, at least one `recommendations[]`, `summary.total_estimate
 - [ ] Every figure flagged for current-year confirmation; missing inputs raised as questions
 - [ ] Output is valid JSON and the disclaimer is present
 
-*Last updated: 2026-06-24 — verify against the current Income Tax Ordinance brackets, credit-point value and pension/training-fund caps before use.*
+*Last updated: 2026-09-27 — verify against the current Income Tax Ordinance brackets, credit-point value and pension/training-fund caps before use.*
 
 > **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
 
@@ -304,7 +304,7 @@ Each record is a **fixed-width line**; field positions and the exact letters are
 
 ## Worked example (end-to-end)
 
-**Osek LADugma Ltd.**, VAT id **512345678**, period 03/2026 (rate 18%):
+**Osek LADugma Ltd.**, VAT id **512345679**, period 03/2026 (rate 18%):
 
 | Item | Base ILS | VAT ILS |
 |---|---|---|
@@ -317,7 +317,7 @@ Net VAT = 180,000 − (18,000 + 54,000) = **₪108,000 to pay**.
 
 ```json
 {
-  "vatId": "512345678",
+  "vatId": "512345679",
   "period": "2026-03",
   "currency": "ILS",
   "rate_pct": 18,
@@ -350,7 +350,7 @@ Normalisations shown: output tax recomputed (18% × 1,000,000 = 180,000) using t
 
 ---
 
-*Last updated: 2026-06-24 — verify the current Israeli VAT rate, the PCN874 record specification, equipment/other input rules and Shaam submission requirements against the active Israel Tax Authority specification before use.*
+*Last updated: 2026-09-27 — verify the current Israeli VAT rate, the PCN874 record specification, equipment/other input rules and Shaam submission requirements against the active Israel Tax Authority specification before use.*
 
 > **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
 

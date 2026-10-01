@@ -102,7 +102,7 @@ Common **codici tributo** (Erario): **6031/6032/6033/6034** periodic VAT (Q1–Q
 ## Worked example (VAT Q1 settlement, partial compensazione)
 
 ```
-Contribuente: CF/P.IVA 01234567890  -  ACME S.R.L.
+Contribuente: CF/P.IVA 01234567897  -  ACME S.R.L.
 
 Sezione Erario
   CodiceTributo  Rateaz.  Anno   ImportiADebito  ImportiACredito
@@ -112,7 +112,7 @@ Sezione Erario
 Totale Erario A debito ... 13200.00
 Totale Erario A credito ..  3200.00
 Saldo finale (addebito) .. 10000.00
-DataVersamento ........... 2026-05-16
+DataVersamento ........... 2026-05-15
 ```
 
 Transmitted via Entratel/Fisconline; €10 000,00 is debited from the indicated account. The 6031 line pays the LIPE Q1 `ImportoDaVersare`.
@@ -132,7 +132,7 @@ Transmitted via Entratel/Fisconline; €10 000,00 is debited from the indicated 
 
 ---
 
-*Last updated: 2026-06-04 — confirm the active tracciato/schema version, codici, and Agenzia delle Entrate / SdI requirements against the current specifications before use.*
+*Last updated: 2026-09-27 — confirm the active tracciato/schema version, codici, and Agenzia delle Entrate / SdI requirements against the current specifications before use.*
 
 > **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
 
@@ -456,7 +456,7 @@ fund and 1,500 EUR of medical expenses. Goal: lower the overall tax burden.
       "assumptions": "3000 EUR deducted at 35% (only if staying on the ordinary regime)",
       "eligibility": "conditional: deduction is lost under the forfettario regime",
       "action": "If remaining ordinary, top up toward the 5164.57 EUR ceiling before year end",
-      "deadline": "2025-12-31",
+      "deadline": "2026-12-31",
       "confidence": "medium"
     }
   ],
@@ -497,7 +497,7 @@ Mandatory: `taxpayer`, at least one `recommendations[]`, `summary.total_estimate
 - [ ] Every figure flagged for current-year confirmation; missing inputs raised as questions
 - [ ] Output is valid JSON and the disclaimer is present
 
-*Last updated: 2026-06-19 — verify against the current IRPEF scaglioni and Legge di Bilancio before use.*
+*Last updated: 2026-09-27 — verify against the current IRPEF scaglioni and Legge di Bilancio before use.*
 
 > **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
 

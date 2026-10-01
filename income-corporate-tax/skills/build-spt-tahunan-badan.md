@@ -2,7 +2,7 @@
 
 ## Skill: Convert annual financials into the SPT Tahunan PPh Badan 1771 corporate return
 
-**Region:** Indonesia (Indonesia)
+**Region:** Indonesia
 **Category:** Tax — PPh Badan (corporate income tax)
 **Does:** Takes a company's annual financial statements and tax adjustments and maps them onto the **SPT Tahunan PPh Badan (formulir 1771)** — penghasilan kena pajak and PPh terutang — filed as **e-SPT / e-Form** via DJP (now migrating into **Coretax DJP**).
 **System:** e-SPT / e-Form 1771 (Direktorat Jenderal Pajak) / Coretax DJP

@@ -7,7 +7,7 @@
 **Does:** Takes the downloaded **GSTR-2B JSON** and the buyer's **purchase register** and produces an invoice-level **ITC reconciliation report** (JSON) — match status, mismatches, ineligible ITC under section 17(5), a vendor follow-up list, and the eligible ITC figures for GSTR-3B table 4.
 **Standard:** GSTN GSTR-2B (auto-drafted ITC statement) reconciled to books; output feeds GSTR-3B Table 4.
 
-> GSTR-2B is a **static** monthly statement (generated on the 14th). ITC is generally available only for invoices appearing in GSTR-2B (Rule 36(4) / section 16(2)(aa)). The AI matches and classifies; the taxpayer confirms eligibility and follows up with vendors before claiming. Verify cut-off dates and the current Rule 16(4) time limit.
+> GSTR-2B is a **static** monthly statement (generated on the 14th). ITC is generally available only for invoices appearing in GSTR-2B (Rule 36(4) / section 16(2)(aa)). The AI matches and classifies; the taxpayer confirms eligibility and follows up with vendors before claiming. Verify cut-off dates and the current section 16(4) time limit.
 
 ---
 
@@ -98,7 +98,7 @@ itc_reconciliation
 ## Calculation rules
 
 - **Tolerance**: |taxable_2b − taxable_books| ≤ ₹1 and each tax head ≤ ₹1 ⇒ `matched`; otherwise `mismatch_value`.
-- **Eligible ITC** = Σ tax heads of `matched`/`mismatch` lines that are `eligible` **and** present in 2B.
+- **Eligible ITC** = Σ tax heads of `matched`/`mismatch_value` lines that are `eligible` **and** present in 2B.
 - **Ineligible ITC (17(5))** = Σ tax heads flagged `blocked_17_5` (report in 4D1; if availed then reversed, also reflect in 4B).
 - **GSTR-3B 4A5** = eligible IGST/CGST/SGST/cess available from 2B for the period.
 - Recompute every total from the line set; flag mismatches with the books.
@@ -110,11 +110,13 @@ itc_reconciliation
 ### Input — GSTR-2B (excerpt) + purchase register
 
 ```
-GSTR-2B b2b: 27ABCDE1234F1Z5 | INV-101 | 2026-05-10 | taxable 100000 | IGST 18000
+GSTR-2B b2b:
+  27ABCDE1234F1Z0 | INV-101 | 2026-05-10 | taxable 100000 | IGST 18000
+  27MNOPQ4321K1Z9 | INV-55  | 2026-05-08 | taxable 20000  | CGST 1800 SGST 1800
 Purchase register:
-  27ABCDE1234F1Z5 | INV-101 | 2026-05-10 | taxable 100000 | IGST 18000 | eligible
-  27ZZZZZ9999Z1Z9 | INV-77  | 2026-05-12 | taxable 50000  | IGST 9000  | eligible   (not in 2B)
-  27MNOPQ4321K1Z2 | INV-55  | 2026-05-08 | taxable 20000  | CGST 1800 SGST 1800 | blocked_17_5 (staff catering)
+  27ABCDE1234F1Z0 | INV-101 | 2026-05-10 | taxable 100000 | IGST 18000 | eligible
+  27ZZZZZ9999Z1Z8 | INV-77  | 2026-05-12 | taxable 50000  | IGST 9000  | eligible   (not in 2B)
+  27MNOPQ4321K1Z9 | INV-55  | 2026-05-08 | taxable 20000  | CGST 1800 SGST 1800 | blocked_17_5 (staff catering)
 ```
 
 ### After matching + classification (intermediate)
@@ -130,20 +132,20 @@ eligible ITC: IGST 18000 ; ineligible 17(5): 3600
 
 ```json
 {
-  "gstin": "27AAAAA0000A1Z5",
+  "gstin": "27AAAAA0000A1Z2",
   "period": "052026",
   "lines": [
-    { "gstin": "27ABCDE1234F1Z5", "invoice_no": "INV-101", "invoice_date": "2026-05-10",
+    { "gstin": "27ABCDE1234F1Z0", "invoice_no": "INV-101", "invoice_date": "2026-05-10",
       "taxable_2b": 100000, "taxable_books": 100000,
       "tax_2b": { "igst": 18000, "cgst": 0, "sgst": 0, "cess": 0 },
       "tax_books": { "igst": 18000, "cgst": 0, "sgst": 0, "cess": 0 },
       "status": "matched", "eligibility": "eligible" },
-    { "gstin": "27ZZZZZ9999Z1Z9", "invoice_no": "INV-77", "invoice_date": "2026-05-12",
+    { "gstin": "27ZZZZZ9999Z1Z8", "invoice_no": "INV-77", "invoice_date": "2026-05-12",
       "taxable_2b": 0, "taxable_books": 50000,
       "tax_2b": { "igst": 0, "cgst": 0, "sgst": 0, "cess": 0 },
       "tax_books": { "igst": 9000, "cgst": 0, "sgst": 0, "cess": 0 },
       "status": "in_books_not_in_2b", "eligibility": "eligible" },
-    { "gstin": "27MNOPQ4321K1Z2", "invoice_no": "INV-55", "invoice_date": "2026-05-08",
+    { "gstin": "27MNOPQ4321K1Z9", "invoice_no": "INV-55", "invoice_date": "2026-05-08",
       "taxable_2b": 20000, "taxable_books": 20000,
       "tax_2b": { "igst": 0, "cgst": 1800, "sgst": 1800, "cess": 0 },
       "tax_books": { "igst": 0, "cgst": 1800, "sgst": 1800, "cess": 0 },
@@ -159,7 +161,7 @@ eligible ITC: IGST 18000 ; ineligible 17(5): 3600
     "4D1": { "igst": 0, "cgst": 1800, "sgst": 1800, "cess": 0 }
   },
   "vendor_followup": [
-    { "gstin": "27ZZZZZ9999Z1Z9", "issue": "in_books_not_in_2b", "invoices": ["INV-77"] }
+    { "gstin": "27ZZZZZ9999Z1Z8", "issue": "in_books_not_in_2b", "invoices": ["INV-77"] }
   ]
 }
 ```
@@ -176,8 +178,8 @@ Normalisations shown: keys built as GSTIN+invoice+date; INV-77 deferred (not in 
 - [ ] Eligible ITC counts only invoices present in GSTR-2B (Rule 36(4) / 16(2)(aa))
 - [ ] GSTR-3B Table 4 figures (4A5, 4B, 4D1) reconcile to the summary
 - [ ] Vendor follow-up list covers all in-books-not-in-2B and mismatches
-- [ ] Totals recomputed from lines; ITC time-limit (Rule 16(4)) considered before claiming
+- [ ] Totals recomputed from lines; ITC time-limit (section 16(4)) considered before claiming
 
 ---
 
-*Last updated: 2026-06-13 — verify current ITC eligibility rules (36(4), 16(2)(aa), 16(4)), section 17(5) list, and GSTR-3B Table 4 structure before use.*
+*Last updated: 2026-09-27 — verify current ITC eligibility rules (36(4), 16(2)(aa), 16(4)), section 17(5) list, and GSTR-3B Table 4 structure before use.*

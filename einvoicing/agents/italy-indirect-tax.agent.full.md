@@ -363,7 +363,7 @@ Convert intra-EU movements of goods and services into the elenchi riepilogativi 
 **Region:** Italy (Italia)
 **Category:** Tax / Statistics — operazioni intracomunitarie
 **Does:** Takes intra-EU movements of goods and services and produces the **elenchi riepilogativi INTRASTAT** (modelli **INTRA-1** for cessioni/services rendered, **INTRA-2** for acquisti/services received) submitted telematically to the **Agenzia delle Dogane e dei Monopoli** (ADM) for fiscal and statistical reporting.
-**Standard:** Agenzia delle Dogane — modelli INTRA-1/INTRA-2 (tracciato telematico, scambio dati EDI/SdI ADM)
+**Standard:** Agenzia delle Dogane — modelli INTRA-1/INTRA-2 (tracciato telematico, scambio dati EDI ADM)
 
 > INTRASTAT reports intra-EU trade. Following the 2018–2022 simplifications, the **acquisti** (INTRA-2 bis goods) returns are now largely **statistical-only** above thresholds; **services received** (INTRA-2 quater) follow their own thresholds; cessioni di beni (INTRA-1 bis) and services rendered (INTRA-1 quater) remain fiscal+statistical. Filing is **monthly or quarterly** depending on quarterly transaction volumes, due by the **25th** of the following period. Confirm current thresholds and the ADM tracciato before sending.
 
@@ -404,7 +404,7 @@ Periodicity is monthly if quarterly intra-EU operations exceed the threshold (�
 
 ## File structure
 
-The telematic file is a fixed-record text/EDI file (or via the ADM/SdI channel) with a header record and detail records per section:
+The telematic file is a fixed-record text/EDI file (or via the ADM telematic channel) with a header record and detail records per section:
 
 ```
 EDI INTRASTAT file (Agenzia delle Dogane)
@@ -432,7 +432,7 @@ Amounts in whole EUR (rounded). The combined-nomenclature code (**NC8**) and nat
 ## Worked example (INTRA-1 bis — one cessione di beni, monthly)
 
 ```
-Testata: P.IVA 01234567890  Periodo 2026-05  Periodicità M  Sezione INTRA-1 bis
+Testata: P.IVA 01234567897  Periodo 2026-05  Periodicità M  Sezione INTRA-1 bis
 
 INTRA-1 bis riga 1:
   Codice IVA controparte ........ DE811234565
@@ -466,7 +466,7 @@ Transmitted to the Agenzia delle Dogane by the 25th of June; the same supply als
 
 ---
 
-*Last updated: 2026-09-28 — confirm the active tracciato/schema version, codici, and Agenzia delle Entrate / SdI requirements against the current specifications before use.*
+*Last updated: 2026-09-28 — confirm the active tracciato/schema version, codici, and Agenzia delle Dogane e dei Monopoli (ADM) requirements against the current specifications before use.*
 
 > **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
 
@@ -498,7 +498,7 @@ Convert a period's VAT settlement figures into the Comunicazione delle Liquidazi
 ## When this applies
 
 - A Partita IVA holder under ordinary VAT accounting must report each `LiquidazionePeriodica` for the quarter (one `Modulo` per month for monthly filers, one per quarter for trimestrali).
-- Submitted **quarterly**: Q1 by 31 May, Q2 by 30 September, Q3 by 30 November, Q4 by the annual VAT return deadline (the last LIPE can be embedded in the Dichiarazione IVA).
+- Submitted **quarterly**: Q1 by 31 May, Q2 by 16 September, Q3 by 30 November, Q4 by the annual VAT return deadline (the last LIPE can be embedded in the Dichiarazione IVA).
 - Excluded: subjects with no obligation to file the annual VAT return, or periods with no operations and no carried credit.
 
 ---
@@ -563,9 +563,9 @@ Comunicazione  identificativoSW=...
 <Comunicazione xmlns="urn:www.agenziaentrate.gov.it:specificheTecniche:sco:ivp"
                identificativoSW="EE">
   <Frontespizio>
-    <CodiceFiscale>01234567890</CodiceFiscale>
+    <CodiceFiscale>01234567897</CodiceFiscale>
     <AnnoImposta>2026</AnnoImposta>
-    <PartitaIVA>01234567890</PartitaIVA>
+    <PartitaIVA>01234567897</PartitaIVA>
     <CodiceFiscaleDichiarante>RSSMRA80A01F205X</CodiceFiscaleDichiarante>
     <CodiceCaricaDichiarante>1</CodiceCaricaDichiarante>
     <FirmaDichiarazione>1</FirmaDichiarazione>
@@ -596,12 +596,12 @@ The `ImportoDaVersare` of 13 200,00 is then paid via **F24** with the matching c
 - [ ] `TotaleOperazioniAttive/Passive` are imponibili (net), not VAT amounts
 - [ ] `IvaDovuta`/`IvaCredito` = `IvaEsigibile` − `IvaDetratta`; prior credit/debit and `Acconto` applied
 - [ ] `ImportoDaVersare` or `ImportoACredito` populated (not both), reconciling with the registri IVA
-- [ ] Quarterly deadlines met (Q1 31 May, Q2 30 Sep, Q3 30 Nov, Q4 with the annual return)
+- [ ] Quarterly deadlines met (Q1 31 May, Q2 16 Sep, Q3 30 Nov, Q4 with the annual return)
 - [ ] Figures reconcile with the F24 paid and the annual Dichiarazione IVA; passes Entratel controlli
 
 ---
 
-*Last updated: 2026-06-04 — confirm the active tracciato/schema version, codici, and Agenzia delle Entrate / SdI requirements against the current specifications before use.*
+*Last updated: 2026-09-27 — confirm the active tracciato/schema version, codici, and Agenzia delle Entrate / SdI requirements against the current specifications before use.*
 
 > **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
 

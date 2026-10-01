@@ -146,7 +146,7 @@ Convert withholding-tax data into e-Bupot Unifikasi electronic bukti potong for 
 
 ## Skill: Convert withholding data into e-Bupot Unifikasi evidence and the SPT Masa PPh Unifikasi
 
-**Region:** Indonesia (Indonesia)
+**Region:** Indonesia
 **Category:** Tax — Pemotongan/Pemungutan PPh (withholding)
 **Does:** Takes withholding-tax data and produces the **e-Bupot Unifikasi** electronic withholding evidence (**bukti potong**) for **PPh Pasal 23, 26, 4 ayat (2) and 15**, plus the consolidated **SPT Masa PPh Unifikasi** filed via DJP.
 **System:** e-Bupot Unifikasi (Direktorat Jenderal Pajak) / Coretax DJP
@@ -256,7 +256,7 @@ Convert a company's annual financials and koreksi fiskal into the SPT Tahunan PP
 
 ## Skill: Convert annual financials into the SPT Tahunan PPh Badan 1771 corporate return
 
-**Region:** Indonesia (Indonesia)
+**Region:** Indonesia
 **Category:** Tax — PPh Badan (corporate income tax)
 **Does:** Takes a company's annual financial statements and tax adjustments and maps them onto the **SPT Tahunan PPh Badan (formulir 1771)** — penghasilan kena pajak and PPh terutang — filed as **e-SPT / e-Form** via DJP (now migrating into **Coretax DJP**).
 **System:** e-SPT / e-Form 1771 (Direktorat Jenderal Pajak) / Coretax DJP
@@ -372,7 +372,7 @@ Convert a PKP's monthly output and input VAT into the SPT Masa PPN formulir 1111
 
 ## Skill: Convert a period's VAT data into the SPT Masa PPN 1111 return filed via DJP / Coretax
 
-**Region:** Indonesia (Indonesia)
+**Region:** Indonesia
 **Category:** Tax — Pajak Pertambahan Nilai (VAT)
 **Does:** Takes a PKP's monthly output and input VAT and maps it onto the **SPT Masa PPN (formulir 1111)** — faktur keluaran (PPN keluaran) and faktur masukan (PPN masukan) — filed via **DJP / Coretax DJP**.
 **System:** e-Faktur / Coretax DJP — SPT Masa PPN 1111
@@ -417,7 +417,7 @@ Convert a PKP's monthly output and input VAT into the SPT Masa PPN formulir 1111
 - **PPN keluaran** = sum of PPN on faktur keluaran for the masa (effective rate via the 11/12 DPP base under the current mechanism — see the e-Faktur skill).
 - **PPN masukan dapat dikreditkan** = sum of creditable input VAT on valid faktur masukan; input VAT on non-business/blocked items is not creditable.
 - **PPN kurang/(lebih) bayar** = PPN keluaran − PPN masukan dapat dikreditkan.
-  - Positive → **PPN harus disetor** (pay by the 15th-area deadline before reporting; confirm current due dates).
+  - Positive → **PPN harus disetor** (pay by the end of the following month, before reporting; confirm current due dates).
   - Negative → **lebih bayar**, either **dikompensasikan** to the next masa or claimed as **restitusi** (refund).
 - Late faktur masukan may be credited within the window allowed (generally up to 3 months) if not yet expensed.
 
@@ -460,7 +460,7 @@ Prepopulated and filed through e-Faktur / Coretax DJP; the kurang bayar is paid 
 
 ---
 
-*Last updated: 2026-06-04 — confirm the active schema version, field codes, and DJP/Coretax requirements against the current Direktorat Jenderal Pajak specifications before use.*
+*Last updated: 2026-09-27 — confirm the active schema version, field codes, and DJP/Coretax requirements against the current Direktorat Jenderal Pajak specifications before use.*
 
 > **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
 

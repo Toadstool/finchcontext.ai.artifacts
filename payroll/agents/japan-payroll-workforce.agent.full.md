@@ -60,7 +60,7 @@ Header           payer 法人番号, 氏名/名称, 所在地; tax year
 Employee         氏名 (kanji+kana), 住所 (Jan 1), 受給者番号, マイナンバー (個人番号), DOB
 支払金額          gross salary paid (支払金額)
 給与所得控除後     salary income after employment-income deduction
-所得控除の額の合計  total deductions (bas礎/配偶者/扶養/社会保険料/生命保険料 etc.)
+所得控除の額の合計  total deductions (基礎/配偶者/扶養/社会保険料/生命保険料 etc.)
 源泉徴収税額       income tax withheld / settled after 年末調整
 摘要             notes (dependents detail, mid-year joiner, etc.)
 合計表 (national)  給与所得の源泉徴収票等の法定調書合計表
@@ -82,7 +82,7 @@ Employee         氏名 (kanji+kana), 住所 (Jan 1), 受給者番号, マイナ
 ## Worked example (outline)
 
 ```
-Payer: 株式会社サンプル, 法人番号 1234567890123, tax year 2025
+Payer: 株式会社サンプル, 法人番号 9234567890123, tax year 2025
 Employee: 山田 太郎, 個人番号 ************, 住所(1/1) 東京都…
 支払金額: 5,000,000
 給与所得控除後: 3,560,000
@@ -106,7 +106,7 @@ Emitted as the 源泉徴収票 (e-Tax XML) + 法定調書合計表, and the 給�
 
 ---
 
-*Last updated: 2026-06-04 — confirm the current 源泉徴収票 / 給与支払報告書 dataset, deduction amounts, tax brackets, 復興特別所得税 factor, identifiers (マイナンバー/法人番号), rounding, and the January 31 deadline against current NTA (nta.go.jp / e-Tax) and eLTAX (eltax.lta.go.jp) guidance before use.*
+*Last updated: 2026-09-27 — confirm the current 源泉徴収票 / 給与支払報告書 dataset, deduction amounts, tax brackets, 復興特別所得税 factor, identifiers (マイナンバー/法人番号), rounding, and the January 31 deadline against current NTA (nta.go.jp / e-Tax) and eLTAX (eltax.lta.go.jp) guidance before use.*
 
 > **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
 
@@ -147,7 +147,7 @@ Emitted as the 源泉徴収票 (e-Tax XML) + 法定調書合計表, and the 給�
 ```
 Header           労働保険番号 (14-digit), business name/address, 法人番号, GビズID
 確定保険料        actual annual wages (賃金総額) for the prior insurance year
-   × 労災 rate (industry-specific) + 雇用 rate (一般/農林水産・建設)
+   × 労災 rate (industry-specific) + 雇用 rate (一般/農林水産・清酒製造/建設)
    = definite premium (労災分 + 雇用分)
 概算保険料        estimated wages for the new year × current rates = estimated premium
 一般拠出金        asbestos health-damage relief levy (× 賃金総額)
@@ -171,7 +171,7 @@ Settlement       概算(prior) − 確定 = over/under; + new 概算 + 一般拠
 ## Worked example (outline)
 
 ```
-労働保険番号 13-1-01-123456-000, 法人番号 1234567890123, GビズID
+労働保険番号 13-1-01-123456-000, 法人番号 9234567890123, GビズID
 確定 (FY2024): 賃金総額 50,000,000
    労災 (rate 3/1000): 150,000 ; 雇用 (rate 15.5/1000): 775,000 → 確定 925,000
 概算 prior (FY2024 estimate): 900,000 → 不足額 25,000
@@ -196,7 +196,7 @@ Emitted as the e-Gov 年度更新 declaration (XML/CSV) and filed with payment b
 
 ---
 
-*Last updated: 2026-06-04 — confirm the current 労災/雇用 insurance rates, 一般拠出金 rate, the 年度更新 form and e-Gov (GビズID) format, identifiers, rounding, and the July 10 deadline against current MHLW / 労働局 (mhlw.go.jp / e-gov.go.jp) guidance before use.*
+*Last updated: 2026-09-27 — confirm the current 労災/雇用 insurance rates, 一般拠出金 rate, the 年度更新 form and e-Gov (GビズID) format, identifiers, rounding, and the July 10 deadline against current MHLW / 労働局 (mhlw.go.jp / e-gov.go.jp) guidance before use.*
 
 > **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
 
@@ -221,7 +221,7 @@ Emitted as the e-Gov 年度更新 declaration (XML/CSV) and filed with payment b
 **Does:** Takes employee data and assembles the **social-insurance (社会保険: 健康保険・厚生年金保険) notifications** — qualification acquisition (資格取得届), loss (資格喪失届), and remuneration/change notifications — in the **e-Gov** electronic-application format (XML/CSV via the 届書作成プログラム) submitted to the Japan Pension Service / MHLW.
 **Spec:** Japan Pension Service / MHLW — e-Gov 電子申請 (GビズID), 届書作成プログラム CSV/XML
 
-> Social insurance in Japan bundles **health insurance (健康保険)** and **employees' pension (厚生年金保険)**; employers notify the **Japan Pension Service (日本年金機構)** of employee events electronically via **e-Gov** (authenticated with **GビズID**) or the 届書作成プログラム. This is distinct from **labour insurance (労働保険:** workers' comp + employment insurance, filed separately). Field names below follow the notification structure.
+> Social insurance in Japan bundles **health insurance (健康保険)** and **employees' pension (厚生年金保険)**; employers notify the **Japan Pension Service (日本年金機構)** of employee events electronically via **e-Gov** (authenticated with **GビズID**) or the 届書作成プログラム. This is distinct from **labour insurance** (労働保険: workers' comp + employment insurance, filed separately). Field names below follow the notification structure.
 
 ---
 

@@ -2,7 +2,7 @@
 
 ## Skill: Convert withholding data into e-Bupot Unifikasi evidence and the SPT Masa PPh Unifikasi
 
-**Region:** Indonesia (Indonesia)
+**Region:** Indonesia
 **Category:** Tax — Pemotongan/Pemungutan PPh (withholding)
 **Does:** Takes withholding-tax data and produces the **e-Bupot Unifikasi** electronic withholding evidence (**bukti potong**) for **PPh Pasal 23, 26, 4 ayat (2) and 15**, plus the consolidated **SPT Masa PPh Unifikasi** filed via DJP.
 **System:** e-Bupot Unifikasi (Direktorat Jenderal Pajak) / Coretax DJP

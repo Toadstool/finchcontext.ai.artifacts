@@ -5,7 +5,7 @@
 **Region:** Italy (Italia)
 **Category:** Tax / Statistics — operazioni intracomunitarie
 **Does:** Takes intra-EU movements of goods and services and produces the **elenchi riepilogativi INTRASTAT** (modelli **INTRA-1** for cessioni/services rendered, **INTRA-2** for acquisti/services received) submitted telematically to the **Agenzia delle Dogane e dei Monopoli** (ADM) for fiscal and statistical reporting.
-**Standard:** Agenzia delle Dogane — modelli INTRA-1/INTRA-2 (tracciato telematico, scambio dati EDI/SdI ADM)
+**Standard:** Agenzia delle Dogane — modelli INTRA-1/INTRA-2 (tracciato telematico, scambio dati EDI ADM)
 
 > INTRASTAT reports intra-EU trade. Following the 2018–2022 simplifications, the **acquisti** (INTRA-2 bis goods) returns are now largely **statistical-only** above thresholds; **services received** (INTRA-2 quater) follow their own thresholds; cessioni di beni (INTRA-1 bis) and services rendered (INTRA-1 quater) remain fiscal+statistical. Filing is **monthly or quarterly** depending on quarterly transaction volumes, due by the **25th** of the following period. Confirm current thresholds and the ADM tracciato before sending.
 
@@ -46,7 +46,7 @@ Periodicity is monthly if quarterly intra-EU operations exceed the threshold (�
 
 ## File structure
 
-The telematic file is a fixed-record text/EDI file (or via the ADM/SdI channel) with a header record and detail records per section:
+The telematic file is a fixed-record text/EDI file (or via the ADM telematic channel) with a header record and detail records per section:
 
 ```
 EDI INTRASTAT file (Agenzia delle Dogane)
@@ -74,7 +74,7 @@ Amounts in whole EUR (rounded). The combined-nomenclature code (**NC8**) and nat
 ## Worked example (INTRA-1 bis — one cessione di beni, monthly)
 
 ```
-Testata: P.IVA 01234567890  Periodo 2026-05  Periodicità M  Sezione INTRA-1 bis
+Testata: P.IVA 01234567897  Periodo 2026-05  Periodicità M  Sezione INTRA-1 bis
 
 INTRA-1 bis riga 1:
   Codice IVA controparte ........ DE811234565
@@ -108,4 +108,4 @@ Transmitted to the Agenzia delle Dogane by the 25th of June; the same supply als
 
 ---
 
-*Last updated: 2026-09-28 — confirm the active tracciato/schema version, codici, and Agenzia delle Entrate / SdI requirements against the current specifications before use.*
+*Last updated: 2026-09-28 — confirm the active tracciato/schema version, codici, and Agenzia delle Dogane e dei Monopoli (ADM) requirements against the current specifications before use.*

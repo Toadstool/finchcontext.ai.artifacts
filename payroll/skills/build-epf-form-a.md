@@ -53,7 +53,7 @@
 ```
 Employer: Menara Tech Sdn Bhd, EPF employer no. 1234567
 TAN WEI MING       EPF 22334455  IC 880305105533  wages 4,250.00 (u60)
-NURUL AISYAH       EPF 33445566  IC 910712145566  wages 6,300.00 (u60)
+NURUL AISYAH BINTI HASSAN  EPF 33445566  IC 910712145566  wages 6,300.00 (u60)
 LIM AH KOW         EPF 44556677  IC 630820105599  wages 3,000.00 (age 62)
 ```
 
@@ -110,7 +110,7 @@ Form A submission
 | ≥ 60 (Malaysian) | 0% | ~4% (banded) |
 | Voluntary excess | per election | per election |
 
-### EPF-liable wages: salary, allowances, commission, bonus, arrears — **exclude** overtime, service charge, travel/termination benefits (EPF Act definition)
+**EPF-liable wages:** salary, allowances, commission, bonus, arrears — **exclude** overtime, service charge, travel/termination benefits (EPF Act definition)
 
 ---
 
@@ -133,4 +133,4 @@ Form A submission
 
 ---
 
-*Last updated: 2026-07-04 — verify the Third Schedule bands/rates and the i-Akaun CSV template against current KWSP publications.*
+*Last updated: 2026-09-27 — verify the Third Schedule bands/rates and the i-Akaun CSV template against current KWSP publications.*

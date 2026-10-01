@@ -102,9 +102,9 @@ e-Data PCB file
 
 ## Code tables
 
-### Identifier priority: income tax number (TIN) → new IC (12 digits) → old IC → passport (with country)
-### Remittance channels: e-PCB/e-Data PCB via MyTax; payment via FPX/bank by the 15th
-### Related year-end filings: **EA form** per employee (by end of February) and **Form E** employer return (by 31 March) — CP39 totals must tie to both
+- **Identifier priority:** income tax number (TIN) → new IC (12 digits) → old IC → passport (with country)
+- **Remittance channels:** e-PCB/e-Data PCB via MyTax; payment via FPX/bank by the 15th
+- **Related year-end filings:** **EA form** per employee (by end of February) and **Form E** employer return (by 31 March) — CP39 totals must tie to both
 
 ---
 

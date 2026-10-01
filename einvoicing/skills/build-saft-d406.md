@@ -139,6 +139,8 @@ AuditFile  (xmlns urn:StandardAuditFile-Taxation-Financial:RO)
 | `6` | `0` | Taxare inversă (reverse charge) |
 | `7` | `0` | Neimpozabil / în afara sferei TVA |
 
+The percentages above are the rates in force until 31 July 2025, as in the worked example (May 2025). From 1 August 2025 the standard rate is 21% and the 9% and 5% rates are merged into 11%, with limited transitional exceptions. For those periods, take the codes from the ANAF tax-code nomenclature in force.
+
 ### `MovementType` (MovementOfGoods, D406T — selected)
 
 | Code | Meaning |
@@ -167,14 +169,14 @@ AuditFile  (xmlns urn:StandardAuditFile-Taxation-Financial:RO)
 
 ```
 Companie: Exemplu Distributie SRL, CUI 12345674
-Perioada: 2026-05-01 .. 2026-05-31, an fiscal 2026, moneda RON
+Perioada: 2025-05-01 .. 2025-05-31, an fiscal 2025, moneda RON
 Plan de conturi:
   4111 Clienti, sold initial debitor 0,00
   707  Venituri din vanzarea marfurilor, sold initial 0,00
   4427 TVA colectata, sold initial 0,00
 Client: C001 Client Beta SRL, CUI 87654329
-Jurnal vanzari, tranzactia T-2026-05-001, data 2026-05-15:
-  Factura FE-2026-0007 catre Client Beta SRL
+Jurnal vanzari, tranzactia T-2025-05-001, data 2025-05-15:
+  Factura FE-2025-0007 catre Client Beta SRL
   Linia: marfuri, net 1.000,00, TVA 19% = 190,00, total 1.190,00
   Inregistrare: 4111 D 1.190,00 ; 707 C 1.000,00 ; 4427 C 190,00
 ```
@@ -184,18 +186,18 @@ Jurnal vanzari, tranzactia T-2026-05-001, data 2026-05-15:
 ```json
 {
   "company": { "name": "Exemplu Distributie SRL", "cui": "12345674" },
-  "period": { "fiscalYear": "2026", "start": "2026-05-01", "end": "2026-05-31", "currency": "RON" },
+  "period": { "fiscalYear": "2025", "start": "2025-05-01", "end": "2025-05-31", "currency": "RON" },
   "accounts": [
     { "id": "4111", "desc": "Clienti", "class": "4", "opening": 0.00 },
     { "id": "707",  "desc": "Venituri din vanzarea marfurilor", "class": "7", "opening": 0.00 },
     { "id": "4427", "desc": "TVA colectata", "class": "4", "opening": 0.00 }
   ],
   "customers": [ { "id": "C001", "name": "Client Beta SRL", "cui": "87654329" } ],
-  "transaction": { "id": "T-2026-05-001", "date": "2026-05-15",
+  "transaction": { "id": "T-2025-05-001", "date": "2025-05-15",
     "lines": [ { "type": "D", "account": "4111", "amount": 1190.00 },
                { "type": "C", "account": "707",  "amount": 1000.00 },
                { "type": "C", "account": "4427", "amount": 190.00 } ] },
-  "salesInvoice": { "no": "FE-2026-0007", "date": "2026-05-15", "customer": "C001",
+  "salesInvoice": { "no": "FE-2025-0007", "date": "2025-05-15", "customer": "C001",
     "net": 1000.00, "taxCode": "1", "taxPct": 19, "vat": 190.00, "gross": 1190.00 },
   "control": { "entries": 1, "totalDebit": 1190.00, "totalCredit": 1190.00 }
 }
@@ -209,11 +211,11 @@ Jurnal vanzari, tranzactia T-2026-05-001, data 2026-05-15:
   <Header>
     <AuditFileVersion>2.0</AuditFileVersion>
     <AuditFileCountry>RO</AuditFileCountry>
-    <FiscalYear>2026</FiscalYear>
-    <StartDate>2026-05-01</StartDate>
-    <EndDate>2026-05-31</EndDate>
+    <FiscalYear>2025</FiscalYear>
+    <StartDate>2025-05-01</StartDate>
+    <EndDate>2025-05-31</EndDate>
     <CurrencyCode>RON</CurrencyCode>
-    <DateCreated>2026-06-13</DateCreated>
+    <DateCreated>2025-06-13</DateCreated>
     <TaxAccountingBasis>A</TaxAccountingBasis>
     <Company>
       <Name>Exemplu Distributie SRL</Name>
@@ -280,10 +282,10 @@ Jurnal vanzari, tranzactia T-2026-05-001, data 2026-05-15:
       <Description>Jurnal vanzari</Description>
       <Type>SA</Type>
       <Transaction>
-        <TransactionID>T-2026-05-001</TransactionID>
+        <TransactionID>T-2025-05-001</TransactionID>
         <Period>5</Period>
-        <TransactionDate>2026-05-15</TransactionDate>
-        <Description>Factura FE-2026-0007</Description>
+        <TransactionDate>2025-05-15</TransactionDate>
+        <Description>Factura FE-2025-0007</Description>
         <Lines>
           <DebitLine>
             <RecordID>1</RecordID>
@@ -310,11 +312,11 @@ Jurnal vanzari, tranzactia T-2026-05-001, data 2026-05-15:
       <TotalDebit>0.00</TotalDebit>
       <TotalCredit>1190.00</TotalCredit>
       <Invoice>
-        <InvoiceNo>FE-2026-0007</InvoiceNo>
+        <InvoiceNo>FE-2025-0007</InvoiceNo>
         <CustomerInfo>
           <CustomerID>C001</CustomerID>
         </CustomerInfo>
-        <InvoiceDate>2026-05-15</InvoiceDate>
+        <InvoiceDate>2025-05-15</InvoiceDate>
         <InvoiceType>FT</InvoiceType>
         <Line>
           <LineNumber>1</LineNumber>
