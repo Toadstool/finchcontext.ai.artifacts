@@ -27,7 +27,7 @@ Collect the source data for the Japan Corporate Tax & Statutory Reporting cycle 
 **Region:** japan  
 **Skill ID:** `85f06599-b26f-4b77-a660-2109b6789249`
 
-法人または給与の数値を地方税の申告データに変換します — 法人住民税、法人事業税、および個人住民税の特別徴収 — eLTAX のデータ形式で、PCdesk を通じて地方公共団体へ提出します。事業所・税目・課税標準・税率・税額の対応付け、均等割と法人税割、納期、合計の整合、および実例を含みます
+法人または給与の数値を地方税の申告データに変換します — 法人住民税、法人事業税、および個人住民税の特別徴収 — eLTAX のデータ形式で、PCdesk を通じて地方公共団体へ提出します。事業所・税目・課税標準・税率・税額の対応付け、均等割と法人税割、納期、合計の整合、および計算例の概要を含みます
 
 [View skill details →](/ai-artifacts/income-corporate-tax/skills/build-eltax-local-tax.html)
 
@@ -41,7 +41,7 @@ Collect the source data for the Japan Corporate Tax & Statutory Reporting cycle 
 **Region:** japan  
 **Skill ID:** `4a569b66-c141-4665-b9c2-60a1adaca414`
 
-会社の財務数値と税務調整を法人税の確定申告（国税庁の e-Tax XML 形式）に対応付けます — 別表（各種付表）と本表、所得金額の計算、税率と税額、地方法人税、欠損金の繰越、納付税額、合計の整合、および電子申告に対応した実例を含みます
+会社の財務数値と税務調整を法人税の確定申告（国税庁の e-Tax XML 形式）に対応付けます — 別表（各種付表）と本表、所得金額の計算、税率と税額、欠損金の繰越、合計の整合、および電子申告向けの計算例の概要を含みます
 
 [View skill details →](/ai-artifacts/income-corporate-tax/skills/build-houjinzei-etax-xml.html)
 

@@ -61,7 +61,7 @@ The PAC then appends `tfd:TimbreFiscalDigital` (UUID). Carta Porte 3.1 also carr
 
 - `CartaPorte/@TotalDistRec` = Σ of each destination `Ubicacion/@DistanciaRecorrida` (kilometres).
 - `Mercancias/@PesoBrutoTotal` = Σ of each `Mercancia/@PesoEnKg`; `@NumTotalMercancias` = count of `Mercancia` nodes.
-- For `TipoDeComprobante="T"` the `Comprobante@SubTotal`/`@Total` are `0` and lines carry no taxes; for `I` the transport fee is invoiced with IVA 16% as a normal CFDI.
+- For `TipoDeComprobante="T"` the `Comprobante@SubTotal`/`@Total` are `0` and lines carry no taxes; for `I` the transport fee is invoiced with IVA 16% as a normal CFDI (a persona moral client withholds 4% IVA on road freight, shown in `Impuestos/Retenciones`).
 - Origin `FechaHoraSalidaLlegada` must precede destination arrival; distances and weights are positive.
 
 ---
@@ -108,7 +108,7 @@ The PAC then appends `tfd:TimbreFiscalDigital` (UUID). Carta Porte 3.1 also carr
         </cartaporte31:Autotransporte>
       </cartaporte31:Mercancias>
       <cartaporte31:FiguraTransporte>
-        <cartaporte31:TiposFigura TipoFigura="01" RFCFigura="MEXJ800101HJA"
+        <cartaporte31:TiposFigura TipoFigura="01" RFCFigura="PELJ800101HJ2"
           NombreFigura="JUAN PEREZ LOPEZ" NumLicencia="A1234567"/>
       </cartaporte31:FiguraTransporte>
     </cartaporte31:CartaPorte>
@@ -116,7 +116,7 @@ The PAC then appends `tfd:TimbreFiscalDigital` (UUID). Carta Porte 3.1 also carr
 </cfdi:Comprobante>
 ```
 
-For a billed transport service, switch to `TipoDeComprobante="I"`, invoice the freight with IVA 16%, and set `ClaveProdServ="78101801"` (servicio de transporte de carga por carretera).
+For a billed transport service, switch to `TipoDeComprobante="I"`, invoice the freight with IVA 16% (plus the 4% IVA retention when the client is a persona moral), and set `ClaveProdServ="78101801"` (servicio de transporte de carga por carretera).
 
 ---
 

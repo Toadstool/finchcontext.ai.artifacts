@@ -567,7 +567,7 @@ Filed on the ZATCA portal by the end of the month following the period.
 **Region:** saudi-arabia  
 **Skill ID:** `fe86606f-2aa7-4030-b122-0ca312fa06ac`
 
-Convert monthly payroll into the GOSI contribution figures (employee and employer rates on the contributory wage of basic plus housing within the floor/cap, including SANED unemployment insurance for Saudis and occupational hazards for non-Saudis) and the WPS wage file uploaded via Mudad with per-employee IBAN/bank records and a control total that matches the GOSI-registered wage, with a worked example
+Convert monthly payroll into the GOSI contribution figures (employee and employer rates on the contributory wage of basic plus housing within the floor/cap, including SANED unemployment insurance for Saudis and occupational hazards for non-Saudis) and the WPS wage file uploaded via Mudad with per-employee IBAN/bank records and a control total equal to the sum of the employee records, with the registered wage matching GOSI, and a worked example
 
 **Full skill instructions — Build the GOSI contribution & WPS wage file (Mudad):**
 

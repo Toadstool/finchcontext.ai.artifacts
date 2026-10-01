@@ -147,7 +147,7 @@ The `Collectief` block appears once per tijdvak; `Nominatief` repeats once per i
 
 ## Worked example (end-to-end)
 
-Employer **Voorbeeld Werkgever BV**, loonheffingennummer **123456789L01**, tijdvak **maart 2026** (2026-03-01 → 2026-03-31), one employee: **J. Jansen**, BSN **111222333**, born 1990-05-12, income relationship `1`, soort IKV `15`. Loon LB/PH €3.520,00, loon SV/Zvw €3.520,00, ingehouden loonheffing €820,00. Contract is permanent → **Awf laag**. Premies (already computed at the year's percentages): Awf €92,84, Aof €228,80, Whk €43,12, Zvw €232,32. Period totals equal this single employee's amounts; `TotaalGeneraleAangifte` = 820,00 + 92,84 + 228,80 + 43,12 + 232,32 = €1.417,08.
+Employer **Voorbeeld Werkgever BV**, loonheffingennummer **123456789L01**, tijdvak **maart 2026** (2026-03-01 → 2026-03-31), one employee: **J. Jansen**, BSN **111222333**, born 1990-05-12, income relationship `1`, soort IKV `15`. Loon LB/PH €3.520,00, loon SV/Zvw €3.520,00, ingehouden loonheffing €820,00. Contract is permanent → **Awf laag**. Premies (illustrative amounts; in a real run compute them from the year's percentages): Awf €92,84, Aof €228,80, Whk €43,12, Zvw €232,32. Period totals equal this single employee's amounts; `TotaalGeneraleAangifte` = 820,00 + 92,84 + 228,80 + 43,12 + 232,32 = €1.417,08.
 
 ```xml
 <?xml version="1.0" encoding="UTF-8"?>
