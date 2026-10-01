@@ -105,11 +105,14 @@ as complete even without an `<?xml` declaration or `xmlns`.
 Two strictness tiers:
 
 1. **Universal (already on):** every complete JSON example parses as JSON;
-   every complete XML example is well-formed; every ```` ```csv ```` example
-   parses with a header and consistently-wide data rows. *These already caught
+   every complete XML example is well-formed, including inline-XBRL (XHTML)
+   reports fenced as ```` ```html ```` once they declare their namespaces; every
+   ```` ```csv ```` example parses with a header and consistently-wide data rows. *These already caught
    real bugs — an Italian XBRL example using `xlink:` without declaring
    `xmlns:xlink`, and an e-discovery custodian-map CSV whose unquoted
-   `Doe, Jane` split every data row one field wide of the header.*
+   `Doe, Jane` split every data row one field wide of the header. Covering
+   ```` ```html ```` blocks found two more ESEF reports using `link:`/`xlink:`
+   (and `iso4217:`, `ixt:`) without declaring them.*
 2. **Schema-backed (opt-in, grows per format):** validate the example against
    the official schema. Add coverage by dropping a schema under
    `tests/examples/schemas/<region>/` and registering it in `SCHEMA_MAP` (JSON)
@@ -143,8 +146,8 @@ Two strictness tiers:
 ### Coverage ledger
 
 `test_coverage.py` asserts that **every one of the 513 skills** is either
-touched by a Layer 2 validator (302 today) or explicitly registered in
-`tests/examples/prose_only_examples.txt` (211 today) — skills whose worked
+touched by a Layer 2 validator (304 today) or explicitly registered in
+`tests/examples/prose_only_examples.txt` (209 today) — skills whose worked
 example is a prose outline or teaching fragment with nothing machine-checkable
 (e.g. the Czech DPHDP3 skill shows a line-by-line summary, not literal XML).
 Like Layer 1's `KNOWN_ORPHANS`, the ledger must match reality exactly: a new
