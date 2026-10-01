@@ -24,7 +24,7 @@
 
 1. **Read the source.** Accept a VAT ledger as CSV/JSON (date, counterparty, country, net amount, rate, VAT amount, method tag) or a trial-balance extract. OCR/`pdftotext` scanned ledgers first.
 2. **Determine the method.** Effective method reports output tax minus input tax (Vorsteuer); Saldosteuersatz applies an ESTV-assigned flat rate to gross turnover with **no** input-tax deduction.
-3. **Classify turnover.** Split total agreed/collected consideration (Ziffer 200) into taxable, zero-rated exports, exempt and non-consideration, then deductions (Ziffer 235) to reach taxable turnover (Ziffer 299).
+3. **Classify turnover.** Split total agreed/collected consideration (Ziffer 200) into taxable, zero-rated exports, exempt and non-consideration, then total deductions (Ziffer 289) to reach taxable turnover (Ziffer 299).
 4. **Apply rates.** Compute output tax per rate (8.1% / 2.6% / 3.8%) into Ziffern 302/312/342.
 5. **Add Bezugsteuer.** Acquisition tax on services bought from abroad → Ziffer 382.
 6. **Deduct input tax** (effective only): input VAT on materials/services (400) and investments (405) → total Vorsteuer (479).
@@ -41,8 +41,9 @@
 | Non-taxable / abroad services | 221 | Leistungen im Ausland |
 | Zero-rated exports | 220 | Steuerbefreite Leistungen (Art. 23) |
 | Exempt-without-credit | 230 | Ausgenommene Leistungen (Art. 21) |
-| Deductions subtotal | 235 | Sum of 220–230 etc. |
-| Taxable turnover | 299 | 200 − 235 |
+| Price reductions (Skonti, Rabatte) | 235 | Entgeltsminderungen |
+| Total deductions | 289 | Total der Abzüge (220–280) |
+| Taxable turnover | 299 | 200 − 289 |
 | Turnover × 8.1% | 302 | Output tax, standard rate |
 | Turnover × 2.6% | 312 | Output tax, reduced rate |
 | Turnover × 3.8% | 342 | Output tax, lodging rate |
@@ -50,6 +51,7 @@
 | Total tax due | 399 | 302+312+342+382 |
 | Input tax on goods/services | 400 | Vorsteuer Material/Dienstleistungen |
 | Input tax on investments | 405 | Vorsteuer Investitionen |
+| Subsequent input-tax deduction (Einlageentsteuerung) | 410 | Art. 32 MWSTG |
 | Corrections / own use | 415/420 | Vorsteuerkorrekturen / -kürzungen |
 | Total input tax | 479 | Total Vorsteuer |
 | Amount payable | 500 | 399 − 479 (if positive) |
@@ -83,7 +85,7 @@ Saldosteuersatz method skips Ziffern 400–479: report turnover in 200/299 and a
 
 - **Output tax per rate** = net turnover × rate, in CHF (round to CHF 0.01). 8.1% × CHF 100,000 = CHF 8,100.
 - **Ziffer 399 (total tax)** = 302 + 312 + 342 + 382 (Bezugsteuer).
-- **Ziffer 479 (total Vorsteuer)** = 400 + 405 − corrections (415) − reductions (420).
+- **Ziffer 479 (total Vorsteuer)** = 400 + 405 + 410 − corrections (415) − reductions (420).
 - **Amount due (500)** = 399 − 479; a negative result is a credit (510).
 - **Bezugsteuer**: self-assess tax on services acquired from non-Swiss suppliers; deductible as input tax in the same period if the activity is taxable.
 - **Saldosteuersatz**: tax = gross turnover (incl. VAT) × assigned flat rate; no separate input-tax deduction.
@@ -114,6 +116,7 @@ Totals: 299 = 150,000 − 30,000 = **120,000** taxable; 399 = 8,100 + 520 = **8,
   "figures": {
     "200": 150000.00,
     "220": 30000.00,
+    "289": 30000.00,
     "299": 120000.00,
     "302": 8100.00,
     "312": 520.00,
@@ -126,7 +129,7 @@ Totals: 299 = 150,000 − 30,000 = **120,000** taxable; 399 = 8,100 + 520 = **8,
 }
 ```
 
-Normalisations shown: output tax recomputed (8.1% × 100,000 = 8,100; 2.6% × 20,000 = 520); 299 = 200 − exports; 399 = Σ output tax; 500 = 399 − 479. The MWST-Nr is the UID with the `MWST` suffix.
+Normalisations shown: output tax recomputed (8.1% × 100,000 = 8,100; 2.6% × 20,000 = 520); 289 = exports (220); 299 = 200 − 289; 399 = Σ output tax; 500 = 399 − 479. The MWST-Nr is the UID with the `MWST` suffix.
 
 ---
 

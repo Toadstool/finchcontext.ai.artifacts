@@ -49,7 +49,7 @@
 ```
 customer_vat,amount_sek,kind
 DE811234565,500000,goods
-FI12345678,150000,services
+FI12345671,150000,services
 ```
 
 ### After extraction + normalization (intermediate)
@@ -60,7 +60,7 @@ FI12345678,150000,services
   "period": "2026-03",
   "lines": [
     { "customerVatId": "DE811234565", "amount": 500000, "indicator": "goods" },
-    { "customerVatId": "FI12345678", "amount": 150000, "indicator": "services" }
+    { "customerVatId": "FI12345671", "amount": 150000, "indicator": "services" }
   ],
   "total": 650000
 }
