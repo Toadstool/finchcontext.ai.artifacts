@@ -27,7 +27,7 @@
 2. **Identify the employer and tijdvak.** Capture the loonheffingennummer (BSN/RSIN + `L` + sub-number), the aangiftetijdvak (start/end dates), and the assigned sector/premium settings.
 3. **Build one `Nominatief` record per employee.** Key each on the **BSN** (or, if no BSN, the personeelsnummer plus identifying data). Fill the *inkomstenverhouding* (income relationship) with loon SV, loon LB/PH, the ingehouden loonheffing, and the premium bases for Awf, Aof, Whk and Zvw.
 4. **Classify the Awf premium.** Tag each income relationship as **Awf hoog** or **Awf laag** (low when there is a written, indefinite, non-on-call contract) — this drives the WW-Awf percentage applied.
-5. **Aggregate the `Collectief`.** Sum the ingehouden loonheffing and each premie across all `Nominatief` records to produce the period totals and the `TotaalGenAang` (total payable).
+5. **Aggregate the `Collectief`.** Sum the ingehouden loonheffing and each premie across all `Nominatief` records to produce the period totals and the `TotaalGeneraleAangifte` (total payable).
 6. **Apply corrections.** For a prior-period fix, emit a correction `Nominatief` referencing the original tijdvak; never silently overwrite.
 7. **Emit the XML and validate.** Build the `Loonaangifte` message, then run the checklist; confirm `Collectief` = Σ `Nominatief`.
 
@@ -78,9 +78,10 @@ Loonaangifte                                       (root message)
             └── Nominatief                          (one per employee, repeatable)
                 └── Werknemer
                     ├── BurgerservicenummerWerknemer  (BSN)
-                    ├── Voorletters / Achternaam / Geboortedatum
+                    ├── Voorletters / SignificantDeelVanDeAchternaam / Geboortedatum
                     └── Inkomstenverhouding          (income relationship)
                         ├── InkomstenverhoudingNr
+                        ├── DatumAanvangInkomstenverhouding
                         ├── CodeSoortInkomstenverhouding
                         ├── LoonLoonbelastingVolksverzekeringen
                         ├── LoonSV / LoonZvw
@@ -212,4 +213,4 @@ Normalisations shown: amounts to eurocenten (`€3.520,00` → `352000`, `€820
 
 ---
 
-*Last updated: 2026-06-13 — verify the current-year Belastingdienst Gegevensspecificaties Aangifte Loonheffingen (element names, code lists, Awf/Aof/Whk/Zvw percentages) and Digipoort delivery rules before use.*
+*Last updated: 2026-09-27 — verify the current-year Belastingdienst Gegevensspecificaties Aangifte Loonheffingen (element names, code lists, Awf/Aof/Whk/Zvw percentages) and Digipoort delivery rules before use.*

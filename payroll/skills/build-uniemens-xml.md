@@ -114,4 +114,4 @@ The aggregate contribution (net of conguagli) is paid with **F24** by 16 June 20
 
 ---
 
-*Last updated: 2026-09-27 — confirm the active tracciato/schema version, codici, and Agenzia delle Entrate / SdI requirements against the current specifications before use.*
+*Last updated: 2026-09-27 — confirm the active tracciato/schema version, codici, and INPS requirements against the current specifications before use.*

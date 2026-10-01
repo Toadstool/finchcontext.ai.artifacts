@@ -50,7 +50,7 @@ Period FY2025 (corporation). Taxable sales (10%) net 100,000,000
 National output tax: 100,000,000 × 7.8% = 7,800,000
 Input tax credit (qualified invoices): 4,800,000
 National tax due: 7,800,000 − 4,800,000 = 3,000,000
-Local tax: 3,000,000 × 22/78 = 846,153 → 846,100 (rounded)
+Local tax: 3,000,000 × 22/78 = 846,153 → 846,100 (truncated to ¥100)
 Total payable: 3,846,100 (less any interim payments)
 ```
 
@@ -70,4 +70,4 @@ Emitted as the e-Tax consumption-tax XML and filed via e-Tax.
 
 ---
 
-*Last updated: 2026-05-31 — consumption-tax rules (qualified-invoice system, transitional measures) and e-Tax schemas evolve; confirm the current rates, input-credit/簡易課税 rules, transitional measures, and the e-Tax schema against current NTA (nta.go.jp) guidance before use.*
+*Last updated: 2026-09-27 — consumption-tax rules (qualified-invoice system, transitional measures) and e-Tax schemas evolve; confirm the current rates, input-credit/簡易課税 rules, transitional measures, and the e-Tax schema against current NTA (nta.go.jp) guidance before use.*

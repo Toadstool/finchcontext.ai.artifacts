@@ -151,7 +151,7 @@ Flusso CU
 |---|---|
 | `1001` | Ritenute su retribuzioni (dipendenti) |
 | `1040` | Ritenute su redditi di lavoro autonomo |
-| `3802` / `3848` | Addizionale regionale / comunale |
+| `3802` / `3847` / `3848` | Addizionale regionale / comunale acconto / comunale saldo |
 
 ---
 
@@ -170,7 +170,7 @@ Flusso CU
 - [ ] Punti mapped against the **current** model-year instructions (numbering drifts yearly)
 - [ ] Autonomi: punto 9 recomputed as 20% of punto 8; causale from the current table
 - [ ] Dipendenti: giorni detrazioni ≤ 365/366; addizionali recomputed and reconciled
-- [ ] Totals tie to F24 codici tributo 1001/1040/3802/3848 payments and to the 770 ST rows — discrepancies flagged, not smoothed
+- [ ] Totals tie to F24 codici tributo 1001/1040/3802/3847/3848 payments and to the 770 ST rows — discrepancies flagged, not smoothed
 - [ ] Flusso rendered per the current specifiche tecniche and passed through the Entratel control procedure without errors
 - [ ] Transmission by 16 March (or the current year's deadline) and copies delivered to percipienti
 

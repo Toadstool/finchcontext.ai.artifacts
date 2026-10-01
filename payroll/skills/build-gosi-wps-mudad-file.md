@@ -4,7 +4,7 @@
 
 **Region:** Saudi Arabia (المملكة العربية السعودية)
 **Category:** Payroll — Social insurance (GOSI) & Wage Protection (WPS / Mudad)
-**Does:** Takes monthly payroll and produces two outputs: the **GOSI contribution** figures (employee + employer rates, including SANED unemployment insurance) reported to the General Organization for Social Insurance, and the **WPS wage file** uploaded via **Mudad** so the Ministry of Human Resources (HRSD) can verify salaries against GOSI-registered wages.
+**Does:** Takes monthly payroll and produces two outputs: the **GOSI contribution** figures (employee + employer rates, including SANED unemployment insurance) reported to the General Organization for Social Insurance, and the **WPS wage file** uploaded via **Mudad** so the Ministry of Human Resources and Social Development (HRSD) can verify salaries against GOSI-registered wages.
 **System:** GOSI portal + Mudad (Wage Protection System)
 
 > GOSI contributions are based on the registered **contributory wage** (basic salary + housing allowance), generally between a **floor and a cap** (commonly SAR 1,500 minimum and SAR 45,000 maximum). Rates differ by nationality: **Saudi** employees attract Annuities (pensions), occupational hazards, and **SANED** unemployment insurance; **non-Saudi** employees attract occupational hazards only. WPS via Mudad must match the GOSI-registered wage and be paid through licensed channels. The phased GOSI reform changes rates for newer entrants — confirm the current rate table and wage definition before use.
@@ -90,4 +90,4 @@ GOSI contributions settled on the GOSI portal; the WPS wage file uploaded via Mu
 
 ---
 
-*Last updated: 2026-06-04 — confirm the active schema version, field codes, and ZATCA requirements against the current Zakat, Tax and Customs Authority specifications before use.*
+*Last updated: 2026-09-27 — confirm the current GOSI rate table and contributory-wage definition, the Mudad/WPS file specification, and the monthly deadlines against current GOSI and HRSD/Mudad guidance before use.*
