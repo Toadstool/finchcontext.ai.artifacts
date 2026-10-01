@@ -186,7 +186,7 @@ Flusso CU
 |---|---|
 | `1001` | Ritenute su retribuzioni (dipendenti) |
 | `1040` | Ritenute su redditi di lavoro autonomo |
-| `3802` / `3848` | Addizionale regionale / comunale |
+| `3802` / `3847` / `3848` | Addizionale regionale / comunale acconto / comunale saldo |
 
 ---
 
@@ -205,7 +205,7 @@ Flusso CU
 - [ ] Punti mapped against the **current** model-year instructions (numbering drifts yearly)
 - [ ] Autonomi: punto 9 recomputed as 20% of punto 8; causale from the current table
 - [ ] Dipendenti: giorni detrazioni ≤ 365/366; addizionali recomputed and reconciled
-- [ ] Totals tie to F24 codici tributo 1001/1040/3802/3848 payments and to the 770 ST rows — discrepancies flagged, not smoothed
+- [ ] Totals tie to F24 codici tributo 1001/1040/3802/3847/3848 payments and to the 770 ST rows — discrepancies flagged, not smoothed
 - [ ] Flusso rendered per the current specifiche tecniche and passed through the Entratel control procedure without errors
 - [ ] Transmission by 16 March (or the current year's deadline) and copies delivered to percipienti
 
@@ -343,7 +343,7 @@ QUADRO SX — crediti e compensazioni
   SX1 credito precedente 0,00 · SX4 credito formato 300,00 · compensato in F24 300,00 · residuo 0,00
 ```
 
-Reconciliation shown: every ST/SV row balances due = paid; the December conguaglio refund appears **only** in SX (formed 300,00, used 300,00) — it never silently reduces an ST row. Cross-filing tie-outs: ST tributo 1001 total (33.860,00 across the year's rows) = CU punto 21 totals; tributo 1040 = CU autonomi punto 9 totals.
+Reconciliation shown: every ST/SV row balances due = paid; the December conguaglio refund appears **only** in SX (formed 300,00, used 300,00) — it never silently reduces an ST row. Cross-filing tie-outs: ST tributo 1001 total (27.360,00 across the year's rows) = CU punto 21 totals; tributo 1040 = CU autonomi punto 9 totals.
 
 ---
 
@@ -473,7 +473,7 @@ F24 delega
 └── Saldo finale = Σ debiti − Σ crediti  (importo addebitato)
 ```
 
-Common **codici tributo** (Erario): **6031/6032/6033/6034** periodic VAT (Q1–Q4/annual area); **1040** ritenute lavoro autonomo; **1001** ritenute lavoro dipendente; **2003** saldo IRES; **3800** IRAP. INPS uses **causali contributo** (e.g. **DM10** for dipendenti, **CXX** gestione separata). Always verify against the current tabella.
+Common **codici tributo** (Erario): **6031/6032/6033/6034** periodic VAT (Q1–Q4/annual area); **1040** ritenute lavoro autonomo; **1001** ritenute lavoro dipendente; **2003** saldo IRES. **3800** IRAP goes in the Sezione Regioni (with the codice regione). INPS uses **causali contributo** (e.g. **DM10** for dipendenti, **CXX** gestione separata). Always verify against the current tabella.
 
 ---
 
@@ -489,7 +489,7 @@ Common **codici tributo** (Erario): **6031/6032/6033/6034** periodic VAT (Q1–Q
 ## Worked example (VAT Q1 settlement, partial compensazione)
 
 ```
-Contribuente: CF/P.IVA 01234567890  -  ACME S.R.L.
+Contribuente: CF/P.IVA 01234567897  -  ACME S.R.L.
 
 Sezione Erario
   CodiceTributo  Rateaz.  Anno   ImportiADebito  ImportiACredito
@@ -499,7 +499,7 @@ Sezione Erario
 Totale Erario A debito ... 13200.00
 Totale Erario A credito ..  3200.00
 Saldo finale (addebito) .. 10000.00
-DataVersamento ........... 2026-05-16
+DataVersamento ........... 2026-05-15
 ```
 
 Transmitted via Entratel/Fisconline; €10 000,00 is debited from the indicated account. The 6031 line pays the LIPE Q1 `ImportoDaVersare`.
@@ -519,7 +519,7 @@ Transmitted via Entratel/Fisconline; €10 000,00 is debited from the indicated 
 
 ---
 
-*Last updated: 2026-06-04 — confirm the active tracciato/schema version, codici, and Agenzia delle Entrate / SdI requirements against the current specifications before use.*
+*Last updated: 2026-09-27 — confirm the active tracciato/schema version, codici, and Agenzia delle Entrate / SdI requirements against the current specifications before use.*
 
 > **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
 

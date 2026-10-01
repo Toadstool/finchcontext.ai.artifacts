@@ -279,7 +279,7 @@ Each **DD** row references the **CD** challan it is paid under; the sum of DD TD
 
 - Per deductee: `TDS = amount paid × applicable rate` for the section; **no/invalid PAN → 206AA higher rate** (flag remark `C`).
 - **Challan total** = TDS + surcharge + education cess + interest + fee deposited under that BSR/serial/date.
-- Sum of deductee TDS mapped to a challan must **reconcile** to that challan's TDS; total deducted across the return must equal the total deposited (else short/late and **Section 234E** late-filing fee / interest).
+- Sum of deductee TDS mapped to a challan must **reconcile** to that challan's TDS; total deducted across the return must equal the total deposited (else interest on the short/late deposit; a late-filed return also attracts the **Section 234E** late-filing fee).
 - Form 24Q **Annexure II** (Q4) must reconcile salary-wise tax to the TDS reported across all four quarters.
 
 ---

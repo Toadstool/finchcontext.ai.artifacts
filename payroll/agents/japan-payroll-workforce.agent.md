@@ -41,7 +41,7 @@ Collect the source data for the Japan Payroll & Workforce Compliance cycle (PDFs
 **Region:** japan  
 **Skill ID:** `7c429424-3876-494c-bd5a-d3644d2cdc41`
 
-年間の賃金総額を労働保険の年度更新申告書（確定保険料・概算保険料）に変換し、GビズID認証によりe-Gov電子申請（API XML／CSV）として厚生労働省・労働局へ提出する形式を組み立てます — 労災保険（業種別料率）と雇用保険（一般／農林水産・建設）の賃金区分、労働保険番号（14桁）・法人番号、一般拠出金、概算と確定の差額精算、延納（最大3分割）、円の端数切り捨て、6月1日〜7月10日の申告・納付に対応した作成例を含みます
+年間の賃金総額を労働保険の年度更新申告書（確定保険料・概算保険料）に変換し、GビズID認証によりe-Gov電子申請（API XML／CSV）として厚生労働省・労働局へ提出する形式を組み立てます — 労災保険（業種別料率）と雇用保険（一般／農林水産・清酒製造／建設）の賃金区分、労働保険番号（14桁）・法人番号、一般拠出金、概算と確定の差額精算、延納（最大3分割）、円の端数切り捨て、6月1日〜7月10日の申告・納付に対応した作成例を含みます
 
 [View skill details →](/ai-artifacts/payroll/skills/build-roudou-hoken-egov.html)
 
@@ -55,7 +55,7 @@ Collect the source data for the Japan Payroll & Workforce Compliance cycle (PDFs
 **Region:** japan  
 **Skill ID:** `33b8bc3b-dc05-41c3-b26e-6346f95dfee8`
 
-従業員データを社会保険（健康保険・厚生年金保険）の届出（資格取得届・資格喪失届・算定基礎届・月額変更届・賞与支払届）に変換し、e-Gov電子申請（GビズID）または届書作成プログラムのCSV/XMLで日本年金機構へ提出します — 事業所整理記号、基礎年金番号/マイナンバーによる従業員特定、報酬の等級表からの標準報酬月額の決定、資格取得は5日以内、被扶養者、計算例を含みます
+従業員データを社会保険（健康保険・厚生年金保険）の届出（資格取得届・資格喪失届・算定基礎届・月額変更届・賞与支払届）に変換し、e-Gov電子申請（GビズID）または届書作成プログラムのCSV/XMLで日本年金機構へ提出します — 事業所整理記号、基礎年金番号/マイナンバーによる従業員特定、報酬の等級表からの標準報酬月額の決定、資格取得は5日以内、被扶養者、作成例を含みます
 
 [View skill details →](/ai-artifacts/payroll/skills/build-shakai-hoken-egov.html)
 

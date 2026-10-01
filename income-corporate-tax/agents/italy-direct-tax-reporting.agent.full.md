@@ -86,7 +86,7 @@ F24 delega
 └── Saldo finale = Σ debiti − Σ crediti  (importo addebitato)
 ```
 
-Common **codici tributo** (Erario): **6031/6032/6033/6034** periodic VAT (Q1–Q4/annual area); **1040** ritenute lavoro autonomo; **1001** ritenute lavoro dipendente; **2003** saldo IRES; **3800** IRAP. INPS uses **causali contributo** (e.g. **DM10** for dipendenti, **CXX** gestione separata). Always verify against the current tabella.
+Common **codici tributo** (Erario): **6031/6032/6033/6034** periodic VAT (Q1–Q4/annual area); **1040** ritenute lavoro autonomo; **1001** ritenute lavoro dipendente; **2003** saldo IRES. **3800** IRAP goes in the Sezione Regioni (with the codice regione). INPS uses **causali contributo** (e.g. **DM10** for dipendenti, **CXX** gestione separata). Always verify against the current tabella.
 
 ---
 
@@ -102,7 +102,7 @@ Common **codici tributo** (Erario): **6031/6032/6033/6034** periodic VAT (Q1–Q
 ## Worked example (VAT Q1 settlement, partial compensazione)
 
 ```
-Contribuente: CF/P.IVA 01234567890  -  ACME S.R.L.
+Contribuente: CF/P.IVA 01234567897  -  ACME S.R.L.
 
 Sezione Erario
   CodiceTributo  Rateaz.  Anno   ImportiADebito  ImportiACredito
@@ -112,7 +112,7 @@ Sezione Erario
 Totale Erario A debito ... 13200.00
 Totale Erario A credito ..  3200.00
 Saldo finale (addebito) .. 10000.00
-DataVersamento ........... 2026-05-16
+DataVersamento ........... 2026-05-15
 ```
 
 Transmitted via Entratel/Fisconline; €10 000,00 is debited from the indicated account. The 6031 line pays the LIPE Q1 `ImportoDaVersare`.
@@ -132,7 +132,7 @@ Transmitted via Entratel/Fisconline; €10 000,00 is debited from the indicated 
 
 ---
 
-*Last updated: 2026-06-04 — confirm the active tracciato/schema version, codici, and Agenzia delle Entrate / SdI requirements against the current specifications before use.*
+*Last updated: 2026-09-27 — confirm the active tracciato/schema version, codici, and Agenzia delle Entrate / SdI requirements against the current specifications before use.*
 
 > **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
 
@@ -316,7 +316,7 @@ Checks shown: share tax = €500,000 × 0.2% (OTC) = €1,000.00; derivative tax
 **Region:** italy  
 **Skill ID:** `d84c2df2-bd2e-4235-9852-696caf53a1b4`
 
-Convert an Italian taxpayer’s income and asset profile into a prioritized tax-optimization plan (JSON) — legal levers (regime forfettario, cedolare secca, previdenza, impatriati) with TUIR basis, estimated saving and deadline.
+Convert an Italian taxpayer’s income and asset profile into a prioritized tax-optimization plan (JSON) — legal levers (regime forfettario, cedolare secca, previdenza, impatriati) with their statutory basis (TUIR and special laws), estimated saving and deadline.
 
 **Full skill instructions — Build an Italy Personal Tax-Optimization Plan (JSON):**
 
@@ -456,7 +456,7 @@ fund and 1,500 EUR of medical expenses. Goal: lower the overall tax burden.
       "assumptions": "3000 EUR deducted at 35% (only if staying on the ordinary regime)",
       "eligibility": "conditional: deduction is lost under the forfettario regime",
       "action": "If remaining ordinary, top up toward the 5164.57 EUR ceiling before year end",
-      "deadline": "2025-12-31",
+      "deadline": "2026-12-31",
       "confidence": "medium"
     }
   ],
@@ -497,7 +497,7 @@ Mandatory: `taxpayer`, at least one `recommendations[]`, `summary.total_estimate
 - [ ] Every figure flagged for current-year confirmation; missing inputs raised as questions
 - [ ] Output is valid JSON and the disclaimer is present
 
-*Last updated: 2026-06-19 — verify against the current IRPEF scaglioni and Legge di Bilancio before use.*
+*Last updated: 2026-09-27 — verify against the current IRPEF scaglioni and Legge di Bilancio before use.*
 
 > **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
 
@@ -629,7 +629,7 @@ QUADRO SX — crediti e compensazioni
   SX1 credito precedente 0,00 · SX4 credito formato 300,00 · compensato in F24 300,00 · residuo 0,00
 ```
 
-Reconciliation shown: every ST/SV row balances due = paid; the December conguaglio refund appears **only** in SX (formed 300,00, used 300,00) — it never silently reduces an ST row. Cross-filing tie-outs: ST tributo 1001 total (33.860,00 across the year's rows) = CU punto 21 totals; tributo 1040 = CU autonomi punto 9 totals.
+Reconciliation shown: every ST/SV row balances due = paid; the December conguaglio refund appears **only** in SX (formed 300,00, used 300,00) — it never silently reduces an ST row. Cross-filing tie-outs: ST tributo 1001 total (27.360,00 across the year's rows) = CU punto 21 totals; tributo 1040 = CU autonomi punto 9 totals.
 
 ---
 
