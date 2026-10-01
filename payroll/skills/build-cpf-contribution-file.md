@@ -38,13 +38,15 @@
 | Employer CPF Submission Number | `employer.csn` |
 | Contribution month | `contributionMonth` (`YYYY-MM`) |
 | Employee NRIC/FIN | `employees[].id` |
-| Citizenship / PR status & PR commencement | `employees[].status`, `prYear` |
+| Citizenship / PR status & PR commencement | `employees[].status` (`SC` / `PR1` / `PR2` / `PR3` — PR year derived from the commencement date) |
 | Date of birth → age in month | `employees[].ageBand` |
 | Monthly salary | `employees[].ordinaryWages` (pre-cap) |
 | Bonuses / one-off pay | `employees[].additionalWages` |
 | Race/religion election | `employees[].communityFund.scheme` |
 | — computed — | `employees[].cpf.total`, `cpf.employee`, `cpf.employer` |
+| — computed — | `employees[].ordinaryWagesCapped` (OW after the OW ceiling) |
 | — computed — | `employees[].communityFund.amount` |
+| — computed — | `totals.cpf`, `totals.communityFund`, `totals.payable` |
 
 ---
 
@@ -54,8 +56,8 @@
 
 ```
 nric,status,dob,salary,bonus,fund
-S1234567A,SC,1990-05-02,5000,0,CDAC
-S7654321B,PR3,1985-11-20,8000,2000,SINDA
+S1234567D,SC,1990-05-02,5000,0,CDAC
+S7654321F,PR3,1985-11-20,8000,2000,SINDA
 ```
 
 ### After extraction + normalization (intermediate)
@@ -66,7 +68,7 @@ S7654321B,PR3,1985-11-20,8000,2000,SINDA
   "contributionMonth": "2026-05",
   "employees": [
     {
-      "id": "S1234567A",
+      "id": "S1234567D",
       "status": "SC",
       "ageBand": "55_and_below",
       "ordinaryWages": 5000.00,
@@ -76,17 +78,17 @@ S7654321B,PR3,1985-11-20,8000,2000,SINDA
       "communityFund": { "scheme": "CDAC", "amount": 1.50 }
     },
     {
-      "id": "S7654321B",
+      "id": "S7654321F",
       "status": "PR3",
       "ageBand": "55_and_below",
       "ordinaryWages": 8000.00,
-      "ordinaryWagesCapped": 7400.00,
+      "ordinaryWagesCapped": 8000.00,
       "additionalWages": 2000.00,
-      "cpf": { "total": 3478.00, "employee": 1880.00, "employer": 1598.00 },
+      "cpf": { "total": 3700.00, "employee": 2000.00, "employer": 1700.00 },
       "communityFund": { "scheme": "SINDA", "amount": 9.00 }
     }
   ],
-  "totals": { "cpf": 5328.00, "communityFund": 10.50, "payable": 5338.50 }
+  "totals": { "cpf": 5550.00, "communityFund": 10.50, "payable": 5560.50 }
 }
 ```
 
@@ -94,7 +96,7 @@ S7654321B,PR3,1985-11-20,8000,2000,SINDA
 
 The intermediate above is the submission payload: keyed per employee into CPF EZPay (or uploaded as the EZPay import file). The employer pays `totals.payable` by GIRO/PayNow.
 
-*Normalisation notes:* OW for the PR employee is capped at the **$7,400** Ordinary Wage ceiling before CPF (`8000 → 7400`); CPF totals are rounded to the dollar with cents dropped from the **employee** share; community-fund amounts come from the scheme's wage-band table.
+*Normalisation notes:* OW for the PR employee (`8000`) is tested against the **$8,000** Ordinary Wage ceiling before CPF — it is exactly at the ceiling, so nothing is dropped (any higher monthly OW would be capped); CPF totals are rounded to the dollar with cents dropped from the **employee** share; community-fund amounts come from the scheme's wage-band table.
 
 ---
 
@@ -140,7 +142,7 @@ CPF submission
 
 ## Calculation rules
 
-- **OW subject to CPF** = min(monthly OW, OW ceiling). The OW ceiling is **$7,400/month** (from 1 Jan 2026 under the phased increase).
+- **OW subject to CPF** = min(monthly OW, OW ceiling). The OW ceiling is **$8,000/month** from 1 Jan 2026 (the final step of the phased increase; it was $7,400 during 2025).
 - **AW ceiling** = $102,000 − total OW subject to CPF for the year; AW above the ceiling attracts no CPF.
 - **Total CPF** = (OW capped + AW within ceiling) × total rate for the age band/status; **round to the nearest dollar**.
 - **Employee share** = wages × employee rate, **cents dropped** (rounded down to the dollar); **employer share** = total − employee.
@@ -159,4 +161,4 @@ CPF submission
 - [ ] Employer total and payable reconcile to the sum of per-employee figures
 - [ ] Figures cross-checked against the official CPF contribution calculator before EZPay submission
 
-*Last updated: 2026-06-26 — verify CPF rates, the Ordinary Wage ceiling, and community-fund bands for the contribution month against cpf.gov.sg before submitting.*
+*Last updated: 2026-09-27 — verify CPF rates, the Ordinary Wage ceiling, and community-fund bands for the contribution month against cpf.gov.sg before submitting.*
