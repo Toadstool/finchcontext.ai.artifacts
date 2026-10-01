@@ -96,7 +96,7 @@ PeriodsWorked     |12
 4005|21600
 4102|96420
 4116|4368
-4141|2126
+4141|4251
 4142|5200
 
 # Reconciliation note: certificate 4102 totals across all employees must
@@ -118,4 +118,4 @@ PeriodsWorked     |12
 
 ---
 
-*Last updated: 2026-06-04 — confirm the active schema version, field codes, and SARS eFiling requirements against the current South African Revenue Service specifications before use.*
+*Last updated: 2026-09-27 — confirm the active schema version, field codes, and SARS eFiling requirements against the current South African Revenue Service specifications before use.*

@@ -47,7 +47,7 @@ Czesc E/F   certification of residence / treaty basis, signatures
 ```
 Naglowek: IFT-2R(12), tax year 2025, purpose = złożenie
 Czesc B: płatnik NIP 1234563218
-Czesc C: beneficiary "Foo GmbH", country DE, foreign ID DE12345678
+Czesc C: beneficiary "Foo GmbH", country DE, foreign ID DE123456788
 Czesc D:
    Royalties: gross 200,000 PLN, treaty rate 5% → WHT 10,000 PLN (cert. of residence held)
    Interest:  gross 100,000 PLN, exempt (interest-royalties directive) → WHT 0

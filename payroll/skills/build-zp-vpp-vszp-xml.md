@@ -3,7 +3,7 @@
 ## Skill: Convert monthly payroll into a health-insurer premium advance statement
 
 **Region:** Slovakia (Slovensko)
-**Category:** Health care
+**Category:** Health insurance — Zdravotné poistenie (dávka 514)
 **Does:** Takes a month's payroll and assembles the **Výkaz preddavkov na poistné (statement of premium advances, dávka 514)** XML — the monthly employer health-insurance premium statement — for electronic submission to each relevant health insurer (**VšZP / Dôvera / Union**) via its electronic branch (ePobočka / elektronická pobočka).
 **Spec:** Health insurers (VšZP, Dôvera, Union) — Výkaz preddavkov **Form 514** XML + XSD (current version)
 

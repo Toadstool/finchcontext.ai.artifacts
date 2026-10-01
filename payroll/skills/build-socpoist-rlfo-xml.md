@@ -49,10 +49,10 @@ Per employee (typ: prihláška / odhláška / zmena):
 ```
 Employer IČO=31333532, odvodové číslo=1234567890
 New hire 2025-11-03, regular-income employment:
-  typ=prihláška, rodné číslo=900101/1234, druh=zamestnanec s pravidelným príjmom,
+  typ=prihláška, rodné číslo=900101/1239, druh=zamestnanec s pravidelným príjmom,
   insurances: NP, DP, PvN, GP, UP, dátum vzniku=2025-11-03
 Termination 2026-02-28:
-  typ=odhláška, rodné číslo=900101/1234, dátum zániku=2026-02-28
+  typ=odhláška, rodné číslo=900101/1239, dátum zániku=2026-02-28
 ```
 
 Emitted as an RLFO XML and submitted via Sociálna poisťovňa e-Služby (SES).
@@ -71,4 +71,4 @@ Emitted as an RLFO XML and submitted via Sociálna poisťovňa e-Služby (SES).
 
 ---
 
-*Last updated: 2026-06-02 — the RLFO structure changed from 1.11.2025 and v2026 schemas apply; confirm the current RLFO schema version, insurance/legal-relationship type codes, and deadlines against current Sociálna poisťovňa (socpoist.sk) guidance before use.*
+*Last updated: 2026-09-27 — the RLFO structure changed from 1.11.2025 and v2026 schemas apply; confirm the current RLFO schema version, insurance/legal-relationship type codes, and deadlines against current Sociálna poisťovňa (socpoist.sk) guidance before use.*

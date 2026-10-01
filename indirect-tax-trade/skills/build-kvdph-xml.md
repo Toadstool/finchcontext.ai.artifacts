@@ -39,7 +39,7 @@
 | Header | VAT payer IČ DPH, name, tax period (month/quarter + year), statement type (riadny/opravný/dodatočný) |
 | Counterparty | counterparty IČ DPH (for A.1/B.2 etc.) |
 | Invoice | invoice number, date of supply / tax point |
-| Amounts | tax base and VAT amount per applicable rate (20% / 10%); for some sections, the deductible portion |
+| Amounts | tax base and VAT amount per applicable rate (standard 23% from 1 January 2025, plus the reduced rates in force); for some sections, the deductible portion |
 | Codes | commodity code for reverse-charge sections; correction references for C.1/C.2 |
 
 ---
@@ -60,10 +60,10 @@
 ```
 Header: IČ DPH=SK2020123457, period=2025-05, type=riadny
 A.1 (issued, output): inv 2025/118, counterparty SK2020999882, date 2025-05-10,
-     base 10000.00, VAT 2000.00 (20%)
+     base 10000.00, VAT 2300.00 (23%)
 B.2 (received, input): inv FV-552, supplier SK2020777660, date 2025-05-12,
-     base 4000.00, VAT 800.00 (20%), deductible 800.00
-B.3 (simplified, aggregated): total base 1500.00, total VAT 300.00
+     base 4000.00, VAT 920.00 (23%), deductible 920.00
+B.3 (simplified, aggregated): total base 1500.00, total VAT 345.00
 ```
 
 Emitted as a KVDPHv25 XML and submitted via eDane; figures reconcile to the period's VAT return.

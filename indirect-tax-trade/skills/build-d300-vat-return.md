@@ -95,7 +95,7 @@ The D300 is a flat sequence of numbered `rand` rows (each typically with base `@
 | `21` | Cota standard (standard), from 1 August 2025 |
 | `11` | Cota redusă (reduced), from 1 August 2025; replaces the 9% and 5% rates, with limited transitional exceptions |
 | `19` | Cota standard (standard), until 31 July 2025 |
-| `9` | Aliment, medicamente, apă, cazare hotelieră (reduced), until 31 July 2025 |
+| `9` | Alimente, medicamente, apă, cazare hotelieră (reduced), until 31 July 2025 |
 | `5` | Cărți, locuințe sociale, anumite livrări (reduced), until 31 July 2025 |
 | `0` | Scutit cu drept de deducere / livrări intracomunitare, export |
 

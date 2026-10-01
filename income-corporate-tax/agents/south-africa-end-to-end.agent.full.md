@@ -254,14 +254,14 @@ Convert sales and purchase data into the VAT201 return submitted via SARS eFilin
 
 | Input | Used for |
 |---|---|
-| Standard-rated sales (excl. VAT) and output VAT at 15% | Field 1 / 4 |
-| Zero-rated supplies (exports, certain foodstuffs, fuel) | Field 2 |
+| Standard-rated sales (incl. VAT) and output VAT at 15% | Field 1 / 4 |
+| Zero-rated supplies (exports, certain foodstuffs, fuel) | Field 2 / 2A |
 | Exempt and non-supplies (e.g. residential rent, financial services) | Field 3 |
-| Capital goods sold / change in use adjustments | Field 1A / 12 |
-| Standard-rated purchases & expenses with valid tax invoices | Field 14 / 15 |
-| Capital goods acquired (input VAT) | Field 14A / 15A |
+| Capital goods sold / change in use adjustments | Field 1A / 4A |
+| Standard-rated purchases & expenses with valid tax invoices | Field 14A / 15A |
+| Capital goods acquired (input VAT) | Field 14 / 15 |
 | Imports + VAT paid to Customs (with valid documents) | Field 15A |
-| Adjustments (bad debts recovered/written off, apportionment) | Field 18 |
+| Adjustments (bad debts recovered/written off, apportionment) | Field 4A / 16 |
 | Eligible diesel litres purchased (qualifying activities) | Field 5 / 5A |
 
 ---
@@ -342,7 +342,7 @@ Payment uses the VAT Payment Reference Number (PRN) shown on the eFiling assessm
 
 ## Validation checklist
 
-- [ ] Correct tax period and category (A/B monthly-pairing, C monthly) selected
+- [ ] Correct tax period and category (A/B two-monthly, C monthly) selected
 - [ ] Output tax Field 4 = (Field 1 + 1A) x 15/115, to whole Rand
 - [ ] Zero-rated (Field 2/2A) supported by export/zero-rate documentation
 - [ ] Every input-tax claim backed by a valid tax invoice or Customs import document
@@ -353,7 +353,7 @@ Payment uses the VAT Payment Reference Number (PRN) shown on the eFiling assessm
 
 ---
 
-*Last updated: 2026-06-04 — confirm the active schema version, field codes, and SARS eFiling requirements against the current South African Revenue Service specifications before use.*
+*Last updated: 2026-09-27 — confirm the active schema version, field codes, and SARS eFiling requirements against the current South African Revenue Service specifications before use.*
 
 > **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
 
@@ -456,7 +456,7 @@ LIABILITY
   TOTAL PAYABLE.......................    225 308.64
 
 Payment Reference Number (PRN): 7123456789M202605xx
-Due: on or before 7 June 2026
+Due: on or before 5 June 2026 (7 June 2026 is a Sunday)
 ```
 
 ---
@@ -474,7 +474,7 @@ Due: on or before 7 June 2026
 
 ---
 
-*Last updated: 2026-06-04 — confirm the active schema version, field codes, and SARS eFiling requirements against the current South African Revenue Service specifications before use.*
+*Last updated: 2026-09-27 — confirm the active schema version, field codes, and SARS eFiling requirements against the current South African Revenue Service specifications before use.*
 
 > **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
 
@@ -588,7 +588,7 @@ PeriodsWorked     |12
 4005|21600
 4102|96420
 4116|4368
-4141|2126
+4141|4251
 4142|5200
 
 # Reconciliation note: certificate 4102 totals across all employees must
@@ -610,7 +610,7 @@ PeriodsWorked     |12
 
 ---
 
-*Last updated: 2026-06-04 — confirm the active schema version, field codes, and SARS eFiling requirements against the current South African Revenue Service specifications before use.*
+*Last updated: 2026-09-27 — confirm the active schema version, field codes, and SARS eFiling requirements against the current South African Revenue Service specifications before use.*
 
 > **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
 
