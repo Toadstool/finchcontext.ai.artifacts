@@ -50,7 +50,7 @@
 
 ```
 type,doc_no,date,counterparty_id,amount,vat
-invoice,1001,2026-03-04,514999999,10000,1700
+invoice,1001,2026-03-04,514999994,10000,1800
 journal,JE-55,2026-03-04,,10000,
 ```
 
@@ -58,7 +58,7 @@ journal,JE-55,2026-03-04,,10000,
 
 ```json
 {
-  "business": { "fileNumber": "514123456", "softwareReg": "12345678" },
+  "business": { "fileNumber": "512345679", "softwareReg": "12345678" },
   "period": { "from": "2026-01-01", "to": "2026-03-31" },
   "records": {
     "A100": 1,
@@ -69,7 +69,7 @@ journal,JE-55,2026-03-04,,10000,
     "Z900": 1
   },
   "documents": [
-    { "type": "C100", "docNo": "1001", "date": "20260304", "counterparty": "514999999", "amount": 10000.00, "vat": 1700.00 }
+    { "type": "C100", "docNo": "1001", "date": "20260304", "counterparty": "514999994", "amount": 10000.00, "vat": 1800.00 }
   ],
   "ini": { "totalRecords": 6, "byType": { "A100": 1, "C100": 1, "D110": 1, "B100": 1, "B110": 1, "Z900": 1 } }
 }
@@ -78,11 +78,12 @@ journal,JE-55,2026-03-04,,10000,
 ### Output — BKMVDATA.txt (fixed-position records, illustrative)
 
 ```
-A100000000001514123456...20260101
-C100000000002514123456...100120260304514999999...
+A100000000001512345679...20260101
+C100000000002512345679...100120260304514999994...
 D110000000003...1001...10000...
 B100000000004...JE-55...
-Z900000000006514123456...
+B110000000005...
+Z900000000006512345679...
 ```
 
 And the matching `INI.txt` records each record-type code with its count and the grand total (here 6).
@@ -143,4 +144,4 @@ Uniform file (two files)
 - [ ] Field positions, codes and date format match the 1.31 specification
 - [ ] File produced from certified software and validatable on demand for the ITA
 
-*Last updated: 2026-06-26 — verify the record types, field positions and INI control totals against the Israel Tax Authority uniform-structure (מבנה אחיד) 1.31 specification before relying on the export.*
+*Last updated: 2026-09-27 — verify the record types, field positions and INI control totals against the Israel Tax Authority uniform-structure (מבנה אחיד) 1.31 specification before relying on the export.*

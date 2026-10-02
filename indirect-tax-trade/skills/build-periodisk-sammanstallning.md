@@ -49,7 +49,7 @@
 ```
 customer_vat,amount_sek,kind
 DE811234565,500000,goods
-FI12345671,150000,services
+FI12345678,150000,services
 ```
 
 ### After extraction + normalization (intermediate)
@@ -60,7 +60,7 @@ FI12345671,150000,services
   "period": "2026-03",
   "lines": [
     { "customerVatId": "DE811234565", "amount": 500000, "indicator": "goods" },
-    { "customerVatId": "FI12345671", "amount": 150000, "indicator": "services" }
+    { "customerVatId": "FI12345678", "amount": 150000, "indicator": "services" }
   ],
   "total": 650000
 }
@@ -119,4 +119,4 @@ Periodisk sammanställning
 - [ ] Total reconciled to the momsdeklaration intra-EU supplies
 - [ ] Filing frequency (monthly/quarterly) correct; filed by the deadline
 
-*Last updated: 2026-09-27 — verify the indicators, filing frequency and the momsdeklaration reconciliation against skatteverket.se before submitting.*
+*Last updated: 2026-09-28 — verify the indicators, filing frequency and the momsdeklaration reconciliation against skatteverket.se before submitting.*

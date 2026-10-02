@@ -22,7 +22,7 @@
 ## Conversion procedure
 
 1. **Read the source.** Accept the commercial invoice / packing list (extracted text), the arrival notice (importing carrier, vessel, port, dates), and the classification sheet (HTS numbers, rates, any FTA claim). Ask for the importer of record number and bond type if missing.
-2. **Build the header (blocks 1–28)** — entry number (11-digit filer code + entry + check digit), entry type, port code, dates (entry, import, export), transport (mode, carrier, B/L), country of origin and export, and the parties (IOR, consignee, surety/bond).
+2. **Build the header (blocks 1–26)** — entry number (3-character filer code + 7-digit entry number + check digit), entry type, port code, dates (entry, import, export), transport (mode, carrier, B/L), country of origin and export, and the parties (IOR, consignee, surety/bond).
 3. **Build each HTS line (column 27–34 blocks)** — HTS 10-digit, line description, quantities in the HTS units, **entered value** (transaction value: price paid + assists/packing − allowed deductions like international freight when included), rate, and special-program indicator for any FTA claim.
 4. **Recompute duty per line** — ad valorem (value × rate), specific (quantity × rate), or compound.
 5. **Recompute fees** — **MPF** 0.3464% of entered value (min/max per current CBP notice) and **HMF** 0.125% for vessel imports; add any ADD/CVD if the user supplies a case number and rate.
@@ -37,19 +37,19 @@
 |---|---|
 | Filer + entry number | 1 (Entry Number) |
 | Entry type 01 | 2 |
-| Port of entry code | 5 |
-| Import/entry dates | 3, 7 |
-| Bond / surety | 4 |
-| B/L or AWB | 9 |
+| Port of entry code | 6 |
+| Import/entry dates | 7, 11 |
+| Bond / surety | 4, 5 |
+| B/L or AWB | 12 |
 | Country of origin / export | 10, 14 |
-| Importing carrier + mode | 12, 13, 16 |
+| Importing carrier + mode | 8, 9 |
 | Importer of record no. / consignee no. | 23, 22 |
 | HTS number + description | 27–28 |
 | Quantity in HTS units | 29 (A) |
 | Entered value | 30 (A) |
 | Rate / SPI | 31, 27 prefix |
 | Duty + fees per line | 32 |
-| Totals | 35 (entered value), 37 (duty), 38 (other), 39 (fees), 40 (total) |
+| Totals | 35 (entered value), 37 (duty), 38 (tax), 39 (other: MPF/HMF fees), 40 (total) |
 
 ---
 
@@ -88,7 +88,7 @@ price paid USD 14,400 FOB Shanghai. No FTA claim. Entry no. 316-1234567-8.
       "lineNo": 1,
       "hts": "6912004400",
       "description": "Ceramic mugs",
-      "quantity": { "value": 1200, "unit": "DOZ_PCS_CONVERTED", "note": "confirm HTS unit (doz. pcs.) and convert: 1200 pcs = 100 doz" },
+      "quantity": { "value": 100, "unit": "DOZ_PCS_CONVERTED", "note": "confirm HTS unit (doz. pcs.) and convert: 1200 pcs = 100 doz" },
       "enteredValue": 14400,
       "spi": null,
       "rate": { "type": "ad_valorem", "pct": 9.8 },
@@ -140,7 +140,7 @@ Entry summary (7501)
 | `11` | Informal |
 | `21` | Warehouse |
 
-### Mode of transport (block 16, selection)
+### Mode of transport (block 9, selection)
 
 | Code | Mode |
 |---|---|
@@ -181,4 +181,4 @@ Entry summary (7501)
 - [ ] Totals equal the sum of lines; filing deadline (release + 10 working days) and ACH payment noted
 - [ ] Dataset reviewed by the licensed broker / IOR before ABI transmission
 
-*Last updated: 2026-07-04 — verify the current MPF min/max amounts, HTS revision, and 7501 block instructions (CBP Form 7501 Instructions / CATAIR AE chapter) at cbp.gov before filing.*
+*Last updated: 2026-09-27 — verify the current MPF min/max amounts, HTS revision, and 7501 block instructions (CBP Form 7501 Instructions / CATAIR AE chapter) at cbp.gov before filing.*

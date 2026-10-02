@@ -11,7 +11,7 @@
 
 ---
 ## When this applies
-- A business moves goods **from NI to the EU (Dispatches/Arrivals)** above the annual thresholds.
+- A business moves goods **between NI and the EU (Dispatches/Arrivals)** above the annual thresholds.
 - **2025 thresholds:** Arrivals £500,000; Dispatches £250,000 — declarations required once exceeded, continuing for the rest of the year.
 - Monthly: due by the **21st of the month** following the reference period.
 - Out of scope: GB↔EU trade, services, and below-threshold traders.
