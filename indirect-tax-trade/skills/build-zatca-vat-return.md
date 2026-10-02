@@ -70,7 +70,7 @@ VAT return — VRN 301122334400003 — period 2026-Q1 (Jan–Mar)
   Box 4  exports (zero-rated)    net   400,000.00  output VAT       0.00
   Box 5  exempt sales            net    50,000.00  output VAT       0.00
   Box 7  standard-rated purchases net 800,000.00  input VAT  120,000.00
-  Box 8  reverse charge (imported services) net 100,000.00  VAT 15,000 (out) / 15,000 (in)
+  Box 8  reverse charge (imported services) net 100,000.00  VAT 15,000.00 (out) / 15,000.00 (in)
   ----------------------------------------------------------------------
   Total output VAT = 300,000.00 + 15,000.00 = 315,000.00
   Total input VAT  = 120,000.00 + 15,000.00 = 135,000.00

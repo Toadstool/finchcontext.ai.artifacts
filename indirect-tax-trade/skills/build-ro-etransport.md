@@ -37,11 +37,11 @@
 | Declarant CUI | `eTransport/@codDeclarant` |
 | Reference / internal no | `eTransport/@refDeclarant` |
 | Operation type code | `declaratie/@codTipOperatiune` |
-| Operation scope/purpose code | `declaratie/@codScopOperatiune` |
+| Operation scope/purpose code | `declaratie/@codScopOperatiune`, `bun/@codScopOperatiune` |
 | Sender CUI + name | `partiImplicate/expeditor/@cui`, `@denumire` |
-| Sender address (county/locality/street) | `expeditor/locStart/...` |
+| Sender address (county/locality/street) | `locStart/locatie/...` |
 | Recipient CUI/foreign id + name | `partiImplicate/beneficiar/@cui`, `@denumire` |
-| Recipient address | `beneficiar/locFinal/...` |
+| Recipient address | `locFinal/locatie/...` |
 | Goods line CN/NC code | `bunuriTransportate/bun/@codTarifar` |
 | Goods description | `bun/@denumireMarfa` |
 | Gross weight (kg) | `bun/@greutateBruta` |
@@ -50,7 +50,8 @@
 | Goods value (RON) | `bun/@valoareLeiFaraTva` |
 | Vehicle plate | `dateTransport/@nrVehicul` |
 | Trailer plate | `dateTransport/@nrRemorca1` |
-| Transporter CUI | `dateTransport/@codTaraOrgTransport`, `@codOrgTransport` |
+| Transporter CUI | `dateTransport/@codOrgTransport` |
+| Transporter name | `dateTransport/@denumireOrgTransport` |
 | Transport country code | `dateTransport/@codTaraOrgTransport` |
 | Loading place + date | `locStart/...`, `dateTransport/@dataTransport` |
 | Unloading place | `locFinal/...` |
@@ -67,7 +68,7 @@ eTransport  (xmlns mfp:anaf:dgti:eTransport:declaratie:v2; @codDeclarant, @refDe
     ├── partiImplicate
     │   ├── expeditor   (@codTara, @cui, @denumire; address attrs)
     │   └── beneficiar  (@codTara, @cui, @denumire; address attrs)
-    ├── locStart        (loading: codJudet, codLocalitate, denumireLocalitate, strada, ...)
+    ├── locStart        (loading: one locatie child — @codJudet, @codLocalitate, @denumireLocalitate, @strada, @numar ...)
     ├── locFinal        (unloading: same shape)
     ├── bunuriTransportate
     │   └── bun  (1..n)  (@codScopOperatiune, @codTarifar, @denumireMarfa,
@@ -151,12 +152,13 @@ eTransport  (xmlns mfp:anaf:dgti:eTransport:declaratie:v2; @codDeclarant, @refDe
 
 ```
 Declarant CUI: RO12345674
+Nr. comanda: ORD-2026-0015
 Tip operatiune: transport national (30), scop: comercializare (101)
-Expeditor: Exemplu Distributie SRL, CUI RO12345674, Bucuresti
-Beneficiar: Client Beta SRL, CUI RO87654329, Cluj-Napoca, jud. Cluj
+Expeditor: Exemplu Distributie SRL, CUI RO12345674, Str. Victoriei 10, Bucuresti
+Beneficiar: Client Beta SRL, CUI RO87654329, Calea Mosilor 5, Cluj-Napoca, jud. Cluj
 Marfa: zahar, cod tarifar 1701, cantitate 800 kg, greutate bruta 850 kg,
        greutate neta 800 kg, valoare fara TVA 6.400,00 lei
-Vehicul: B123ABC, transportator CUI RO55667789
+Vehicul: B123ABC, transportator Transport Gama SRL, CUI RO55667789
 Data transport: 2026-06-15, incarcare Bucuresti, descarcare Cluj-Napoca
 ```
 
@@ -168,13 +170,16 @@ Data transport: 2026-06-15, incarcare Bucuresti, descarcare Cluj-Napoca
   "refDeclarant": "ORD-2026-0015",
   "codTipOperatiune": "30",
   "codScopOperatiune": "101",
-  "expeditor": { "cui": "RO12345674", "denumire": "Exemplu Distributie SRL", "judet": "40" },
-  "beneficiar": { "cui": "RO87654329", "denumire": "Client Beta SRL", "judet": "12" },
+  "expeditor": { "cui": "RO12345674", "denumire": "Exemplu Distributie SRL", "judet": "40",
+                 "localitate": "Bucuresti", "strada": "Str. Victoriei", "numar": "10" },
+  "beneficiar": { "cui": "RO87654329", "denumire": "Client Beta SRL", "judet": "12",
+                  "localitate": "Cluj-Napoca", "strada": "Calea Mosilor", "numar": "5" },
   "bunuri": [ { "codTarifar": "1701", "denumire": "Zahar", "cantitate": 800,
                 "um": "KGM", "greutateNeta": 800.00, "greutateBruta": 850.00,
                 "valoareLeiFaraTva": 6400.00 } ],
   "transport": { "dataTransport": "2026-06-15", "nrVehicul": "B123ABC",
-                 "codTaraOrgTransport": "RO", "codOrgTransport": "55667789" },
+                 "codTaraOrgTransport": "RO", "codOrgTransport": "55667789",
+                 "denumireOrgTransport": "Transport Gama SRL" },
   "totals": { "greutateBruta": 850.00, "valoare": 6400.00 }
 }
 ```
@@ -198,7 +203,7 @@ Data transport: 2026-06-15, incarcare Bucuresti, descarcare Cluj-Napoca
     <bunuriTransportate>
       <bun codScopOperatiune="101" codTarifar="1701" denumireMarfa="Zahar" cantitate="800" codUnitateMasura="KGM" greutateNeta="800.00" greutateBruta="850.00" valoareLeiFaraTva="6400.00"/>
     </bunuriTransportate>
-    <dateTransport dataTransport="2026-06-15" nrVehicul="B123ABC" codTaraOrgTransport="RO" codOrgTransport="55667789" denumireOrgTransport="Exemplu Distributie SRL"/>
+    <dateTransport dataTransport="2026-06-15" nrVehicul="B123ABC" codTaraOrgTransport="RO" codOrgTransport="55667789" denumireOrgTransport="Transport Gama SRL"/>
   </declaratie>
 </eTransport>
 ```

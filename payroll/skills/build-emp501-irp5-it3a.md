@@ -62,7 +62,7 @@ GROSS / NET TOTALS
 
 ## Calculation rules
 
-- Each certificate's income source codes must sum to the gross totals (3696 + taxable codes = 3699 basis); deduction codes are reported separately.
+- Each certificate's income source codes must sum to the gross totals (taxable codes = 3699; non-taxable codes = 3696); deduction codes are reported separately.
 - The EMP501 must reconcile on three legs that all agree: **certificate totals = EMP201 liabilities declared = payments made to SARS** (PAYE, SDL, UIF separately).
 - IRP5 is issued where employees' tax (4102 PAYE) was deducted; **IT3(a)** is issued where no tax was deducted (with a reason code, e.g. earnings below threshold, independent contractor).
 - UIF code 4141 reflects the combined employee + employer 1% + 1%; SDL 4142 reflects 1% of leviable amount.
@@ -96,7 +96,7 @@ PeriodsWorked     |12
 4005|21600
 4102|96420
 4116|4368
-4141|2126
+4141|4251
 4142|5200
 
 # Reconciliation note: certificate 4102 totals across all employees must
@@ -118,4 +118,4 @@ PeriodsWorked     |12
 
 ---
 
-*Last updated: 2026-06-04 — confirm the active schema version, field codes, and SARS eFiling requirements against the current South African Revenue Service specifications before use.*
+*Last updated: 2026-09-27 — confirm the active schema version, field codes, and SARS eFiling requirements against the current South African Revenue Service specifications before use.*

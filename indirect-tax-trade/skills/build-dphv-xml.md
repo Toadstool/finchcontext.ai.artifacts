@@ -46,9 +46,9 @@ Settlement    own tax liability (vlastná daňová povinnosť)  OR  excess deduc
 
 ```
 Header: IČ DPH=SK2020123457, period 2025-05, type=riadne
-Output:  base 100,000.00 → VAT 20,000.00 (standard)
+Output:  base 100,000.00 → VAT 23,000.00 (standard 23%)
 Input:   deductible input VAT 12,000.00
-Settle:  20,000.00 − 12,000.00 = 8,000.00 EUR own tax liability
+Settle:  23,000.00 − 12,000.00 = 11,000.00 EUR own tax liability
 ```
 
 Emitted as the VAT-return XML and submitted via eDane, with the matching KVDPH (and SVDPH if intra-EU supplies occurred).

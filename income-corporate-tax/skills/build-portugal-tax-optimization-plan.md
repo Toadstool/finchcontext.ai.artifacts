@@ -7,7 +7,7 @@
 **Does:** Takes a taxpayer's income, household and assets and produces a ranked JSON plan of legal optimisation levers — each with its statutory basis (Código do IRS), an estimated saving, an eligibility test, the action and the deadline.
 **Schema version:** plan/1.0
 
-> Decision-support, not *aconselhamento fiscal*. IRS *escalões*, *deduções à coleta* and the special regimes change with each *Orçamento do Estado* — every figure is a template the AI must re-confirm for the current year. The classic NHR is closed to new entrants; the successor **IFICI** has its own scope. Never invent a limit or rate; ask for missing inputs. Stay lawful (CGT *cláusula geral antiabuso*, LGT art. 38).
+> Decision-support, not *aconselhamento fiscal*. IRS *escalões*, *deduções à coleta* and the special regimes change with each *Orçamento do Estado* — every figure is a template the AI must re-confirm for the current year. The classic NHR is closed to new entrants; the successor **IFICI** has its own scope. Never invent a limit or rate; ask for missing inputs. Stay lawful (GAAR: *cláusula geral antiabuso*, LGT art. 38).
 
 ---
 
