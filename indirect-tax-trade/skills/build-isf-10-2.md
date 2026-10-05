@@ -13,7 +13,7 @@
 
 ## When this applies
 
-- Every ocean shipment destined to the US (including FROB and IE/TE moves, which use the shorter ISF-5 — flag those, don't build them here).
+- Every ocean shipment destined to the US (except FROB and IE/TE moves, which use the shorter ISF-5 — flag those, don't build them here).
 - Gathering the 10 elements from the commercial chain: PO, supplier master, forwarder booking, HTS classification.
 - Not the entry (7501 skill) and not the export EEI (AES skill).
 
