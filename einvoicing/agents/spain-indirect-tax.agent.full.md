@@ -1102,7 +1102,7 @@ Convert a VAT ledger into the AEAT Modelo 303 periodic VAT self-assessment box (
 
 - Any taxable person (empresario o profesional) under the **régimen general** (or simplified-with-general activity) of Spanish IVA who must self-assess output and input VAT for a settlement period.
 - **Period (casilla equivalent in the header):** monthly (filers in REDEME, large companies > €6,010,121.04, VAT groups) or quarterly (everyone else). Quarterly periods are `1T`–`4T`; monthly are `01`–`12`.
-- **Deadlines:** quarterly — by the 20th of April, July, October, and (4T) **30 January**; monthly — by the 30th of the following month (February for December, with the 20-Feb / 28-Feb SII nuances). Domiciled direct-debit payment closes 5 days earlier (the 15th / 25th).
+- **Deadlines:** quarterly — by the 20th of April, July, October, and (4T) **30 January**; monthly — by the 30th of the following month (January's return by the last day of February; December's by 30 January). Domiciled direct-debit payment closes 5 days earlier (the 15th / 25th).
 - Excluded: taxpayers wholly under régimen simplificado (Modelo 303 simplificado / 322 for VAT groups), recargo-de-equivalencia retailers with no general activity (they do not file 303 for that activity), and anyone reporting EC sales (those go on **Modelo 349**, reconciled here).
 
 ---
@@ -1147,7 +1147,7 @@ Convert a VAT ledger into the AEAT Modelo 303 periodic VAT self-assessment box (
 | **Total a deducir** (Σ 29+31+33+35+37+39+41+42+43+44) | `45` |
 | **Resultado régimen general** (`27` − `45`) | `46` |
 | **Suma de resultados** (`46` + régimen simplificado result + regularizaciones `76`) | `64` |
-| % atribuible a la Administración del Estado (100 in territorio común) | `65` |
+| % atribuible a la Administración del Estado (100 when the taxpayer files only with the State, i.e. no foral-territory share) | `65` |
 | Atribuible a la Administración del Estado (`64` × `65` / 100) | `66` |
 | **Resultado de la liquidación** (from `66`, adjusted for the remaining liquidation boxes, e.g. cuotas a compensar applied `78`) | `71` |
 | Cuotas a compensar de periodos anteriores | `78` |
@@ -1238,10 +1238,10 @@ Mandatory: `identificacion`, `ivaDevengado.27`, `ivaDeducible.45`, `resultado.46
 - **Total cuota devengada (casilla 27)** = Σ of all output cuotas (03+06+09 + intracom 11 + ISP 13 + modificaciones 15 + recargos 18+21+24 + modificaciones del recargo 26).
 - **Total a deducir (casilla 45)** = Σ of all deductible cuotas (29+31+33+35+37+39 + 41 + 42 + 43 + 44).
 - **Resultado régimen general (casilla 46)** = `27` − `45`.
-- **Suma de resultados (casilla 64)** = `46` (+ régimen simplificado result, + regularizaciones `76`); **atribuible a la Administración del Estado (casilla 66)** = `64` × `65` / 100, with `65` = 100 in territorio común. **Resultado de la liquidación (casilla 71)** derives from `66` (− cuotas a compensar de periodos anteriores applied in `78`). With only general activity, a 100 % state share and a carry-forward credit: `71` = `46` − `78`.
+- **Suma de resultados (casilla 64)** = `46` (+ régimen simplificado result, + regularizaciones `76`); **atribuible a la Administración del Estado (casilla 66)** = `64` × `65` / 100, with `65` = 100 when the taxpayer files only with the State (no foral-territory share). **Resultado de la liquidación (casilla 71)** derives from `66` (− cuotas a compensar de periodos anteriores applied in `78`). With only general activity, a 100 % state share and a carry-forward credit: `71` = `46` − `78`.
 - **Result type:** `71` > 0 → *a ingresar* (`69`/`71` to casilla **71/72** "Resultado"); `71` < 0 and last period → *a devolver* (casilla **73**); `71` < 0 mid-year → *a compensar* (casilla **87/88**).
 - **Prorrata:** if deduction is partial, apply the deduction percentage before populating cuotas deducibles, and regularize in casilla `44` with the definitive percentage at year-end.
-- **SII reconciliation:** Σ CuotaRepercutida (Libro Facturas Emitidas) should equal the interior output cuotas (03+06+09 plus recargos 18+21+24); intracom / ISP output cuotas (11, 13) come from invoices received, so they sit in the Libro Facturas Recibidas, whose Σ CuotaDeducible should equal the deducible cuotas (45). Flag any divergence.
+- **SII reconciliation:** Σ CuotaRepercutida (Libro Facturas Emitidas) should equal the interior output cuotas (03+06+09), and Σ CuotaRecargoEquivalencia the recargos (18+21+24); intracom / ISP output cuotas (11, 13) come from invoices received, so they sit in the Libro Facturas Recibidas, whose Σ CuotaDeducible should equal the deducible cuotas (45). Flag any divergence.
 - Always recompute; never copy a printed cuota. Amounts in EUR, dot decimal, 2dp.
 
 ---
@@ -1331,7 +1331,7 @@ Devengada (27) = 6300.00 + 1050.00 = `7350.00`. Deducible (45) = 1680.00 + 1050.
 }
 ```
 
-Normalisations shown: rate `21%` → tipo `21`; amounts `30.000,00 €` → `30000.00` (dot decimal, 2dp); period `tercer trimestre` → `3T`; cuotas recomputed (`30000.00 × 21 % = 6300.00`); casilla 27 = Σ devengado, casilla 45 = Σ deducible, casilla 46 = `27 − 45`, casilla 71 carried to 46 with no prior credit; `tipoDeclaracion` `I` because `71 > 0`. Box `65` ("% atribuible a la Administración del Estado") is `100.00` for a taxpayer in territorio común, so `66` = `64` × `65` / 100 = `64` = `46`. `soportadoLibroRecibidas` = `1680.00` domestic + `1050.00` intracom = `2730.00` (= casilla 45); `devengadoLibroEmitidas` = `6300.00` (= casilla 09).
+Normalisations shown: rate `21%` → tipo `21`; amounts `30.000,00 €` → `30000.00` (dot decimal, 2dp); period `tercer trimestre` → `3T`; cuotas recomputed (`30000.00 × 21 % = 6300.00`); casilla 27 = Σ devengado, casilla 45 = Σ deducible, casilla 46 = `27 − 45`, casilla 71 carried to 46 with no prior credit; `tipoDeclaracion` `I` because `71 > 0`. Box `65` ("% atribuible a la Administración del Estado") is `100.00` for a taxpayer that files only with the State (no foral-territory share), so `66` = `64` × `65` / 100 = `64` = `46`. `soportadoLibroRecibidas` = `1680.00` domestic + `1050.00` intracom = `2730.00` (= casilla 45); `devengadoLibroEmitidas` = `6300.00` (= casilla 09).
 
 ---
 
@@ -1613,7 +1613,7 @@ Normalisations shown: the two MAISON DUPONT invoices aggregated into one `E` row
 
 ---
 
-*Last updated: 2026-09-27 — verify the current Modelo 349 diseño de registro, clave de operación list, and period thresholds against the AEAT specification before use.*
+*Last updated: 2026-09-28 — verify the current Modelo 349 diseño de registro, clave de operación list, and period thresholds against the AEAT specification before use.*
 
 > **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
 

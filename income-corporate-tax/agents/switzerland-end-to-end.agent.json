@@ -21,7 +21,7 @@
       "skillId": "6ed94f05-9a6c-4277-ba2c-79957df0cb7c",
       "region": "switzerland",
       "skillFile": "income-corporate-tax/skills/build-switzerland-tax-optimization-plan.md",
-      "description": "Convert a Switzerland taxpayer's income and asset profile into a prioritized tax-optimization plan (JSON) — legal levers with their statutory basis, estimated saving, eligibility and deadline."
+      "description": "Convert a Swiss taxpayer's income and asset profile into a prioritized tax-optimization plan (JSON) — legal levers with their statutory basis, estimated saving, eligibility and deadline."
     },
     {
       "order": 3,
@@ -39,7 +39,7 @@
       "skillId": "4e804a14-df6f-4d33-bf3a-588cb59dfabb",
       "region": "switzerland",
       "skillFile": "indirect-tax-trade/skills/build-vat-annual-reconciliation.md",
-      "description": "Convert the year's VAT returns and accounts into the Swiss annual reconciliation (Umsatz- und Bezugsteuerabstimmung / Finalisierung) — turnover and input-tax differences and the net correction — for ESTV"
+      "description": "Convert the year's VAT returns and accounts into the Swiss annual reconciliation (Umsatz- und Vorsteuerabstimmung / Finalisierung) — turnover and input-tax differences and the net correction — for ESTV"
     },
     {
       "order": 5,

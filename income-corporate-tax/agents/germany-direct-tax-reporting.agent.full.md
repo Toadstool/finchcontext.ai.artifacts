@@ -387,7 +387,7 @@ Gewerbesteuererklärung
 **Region:** germany  
 **Skill ID:** `53d3cf30-f5ef-4af1-ab88-71bbbaaab224`
 
-Konvertieren Sie den Jahresabschluss eines Unternehmens in die Offenlegung als XBRL/XML nach der Taxonomie des Digitalen Finanzberichts (DiFin) — Bilanz, Gewinn- und Verlustrechnung und Anhang, Stammdaten und Geschäftsjahr, größenabhängige Erleichterungen — eingereicht zur Veröffentlichung über die Unternehmensregister-/Bundesanzeiger-Meldung (company-data filing seit 2022), mit durchgearbeitetem Beispiel
+Konvertieren Sie den Jahresabschluss eines Unternehmens in die Offenlegung als XBRL/XML nach der Taxonomie des Digitalen Finanzberichts (DiFin) — Bilanz, Gewinn- und Verlustrechnung und Anhang, Stammdaten und Geschäftsjahr, größenabhängige Erleichterungen — eingereicht zur Veröffentlichung über das Unternehmensregister (seit 2022 Einreichung beim Betreiber des Unternehmensregisters), mit Beispiel
 
 **Full skill instructions — Offenlegung im Bundesanzeiger erzeugen (XBRL):**
 
@@ -397,7 +397,7 @@ Konvertieren Sie den Jahresabschluss eines Unternehmens in die Offenlegung als X
 
 **Region:** Germany (Deutschland)
 **Category:** Financial statements — Offenlegung (disclosure)
-**Does:** Takes a company's annual financial statements and assembles the **Offenlegung** (publication) filing as **XBRL/XML** using the **Digitaler Finanzbericht** taxonomy, submitted for publication via the Bundesanzeiger / Unternehmensregister (now routed through the **company-data filing** since 2022).
+**Does:** Takes a company's annual financial statements and assembles the **Offenlegung** (publication) filing as **XBRL/XML** using the **Digitaler Finanzbericht** taxonomy, submitted for publication via the Bundesanzeiger / Unternehmensregister (since 2022 filed with the **Unternehmensregister**).
 **Spec:** Bundesanzeiger / Unternehmensregister — Offenlegung, **Digitaler Finanzbericht (DiFin)** XBRL taxonomy (HGB)
 
 > German companies (esp. Kapitalgesellschaften) must **publish** their annual financial statements. Since the 2022 reform, disclosure is filed to the **Unternehmensregister** (no longer directly to the Bundesanzeiger), increasingly via the **Digitaler Finanzbericht** structured (XBRL) route. The scope of what must be published depends on the **size class** (Kleinst/klein/mittelgroß/groß per §§267, 267a HGB). This is **publication** — distinct from the **E-Bilanz** (tax) and the **tax returns**. Element names below follow the DiFin/HGB taxonomy.

@@ -210,7 +210,7 @@ BLANKETTER.SRU
 **Region:** sweden  
 **Skill ID:** `8fc224ee-63d7-4800-a8b2-0d77fb5bad63`
 
-Convert a Sweden taxpayer's income and asset profile into a prioritized tax-optimization plan (JSON) — legal levers with their statutory basis, estimated saving, eligibility and deadline.
+Convert a Swedish taxpayer's income and asset profile into a prioritized tax-optimization plan (JSON) — legal levers with their statutory basis, estimated saving, eligibility and deadline.
 
 **Full skill instructions — Build a Sweden Personal Tax-Optimization Plan (JSON):**
 

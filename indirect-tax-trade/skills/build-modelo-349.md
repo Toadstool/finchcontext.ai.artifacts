@@ -244,4 +244,4 @@ Normalisations shown: the two MAISON DUPONT invoices aggregated into one `E` row
 
 ---
 
-*Last updated: 2026-09-27 — verify the current Modelo 349 diseño de registro, clave de operación list, and period thresholds against the AEAT specification before use.*
+*Last updated: 2026-09-28 — verify the current Modelo 349 diseño de registro, clave de operación list, and period thresholds against the AEAT specification before use.*

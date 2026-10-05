@@ -29,7 +29,7 @@ Collect the source data for the Switzerland End-to-End Compliance cycle (PDFs, C
 **Region:** switzerland  
 **Skill ID:** `6ed94f05-9a6c-4277-ba2c-79957df0cb7c`
 
-Convert a Switzerland taxpayer's income and asset profile into a prioritized tax-optimization plan (JSON) — legal levers with their statutory basis, estimated saving, eligibility and deadline.
+Convert a Swiss taxpayer's income and asset profile into a prioritized tax-optimization plan (JSON) — legal levers with their statutory basis, estimated saving, eligibility and deadline.
 
 **Full skill instructions — Build a Switzerland Personal Tax-Optimization Plan (JSON):**
 
@@ -386,7 +386,7 @@ Normalisations shown: output tax recomputed (8.1% × 100,000 = 8,100; 2.6% × 20
 **Region:** switzerland  
 **Skill ID:** `4e804a14-df6f-4d33-bf3a-588cb59dfabb`
 
-Convert the year's VAT returns and accounts into the Swiss annual reconciliation (Umsatz- und Bezugsteuerabstimmung / Finalisierung) — turnover and input-tax differences and the net correction — for ESTV
+Convert the year's VAT returns and accounts into the Swiss annual reconciliation (Umsatz- und Vorsteuerabstimmung / Finalisierung) — turnover and input-tax differences and the net correction — for ESTV
 
 **Full skill instructions — Build the Swiss VAT Annual Reconciliation:**
 
