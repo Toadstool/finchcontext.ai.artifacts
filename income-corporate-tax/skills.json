@@ -432,7 +432,7 @@
     {
       "uuid": "36d98405-8562-459d-9d42-1682071e0d37",
       "name": "Vytvorenie daňového priznania k dani z príjmov právnickej osoby (DPPO XML)",
-      "description": "Preveďte ročnú daňovú kalkuláciu spoločnosti na daňové priznanie k dani z príjmov právnickej osoby (DPPO) vo formáte XML pre Finančnú správu (eDane) — DIČ, IČO, zdaňovacie obdobie a SK NACE, výsledok hospodárenia, pripočítateľné a odpočítateľné položky, odpočet daňovej straty, základ dane a daň podľa platnej sadzby za rok 2025, úľavy a zápočet dane, preddavky a vysporiadanie na úhradu/preplatok a zosúladenie s účtovnou závierkou v RÚZ, s vyriešeným príkladom",
+      "description": "Preveďte ročnú daňovú kalkuláciu spoločnosti na daňové priznanie k dani z príjmov právnickej osoby (DPPO) vo formáte XML pre Finančnú správu (eDane) — DIČ, IČO, zdaňovacie obdobie a SK NACE, výsledok hospodárenia, pripočítateľné a odpočítateľné položky, odpočet daňovej straty, základ dane a daň podľa platnej sadzby za rok 2025, úľavy a zápočet dane, preddavky a vysporiadanie na úhradu/preplatok a zosúladenie s účtovnou závierkou v RÚZ, s ukážkovým príkladom",
       "tags": [
         "dppo",
         "danove priznanie",
@@ -1235,7 +1235,7 @@
     {
       "uuid": "8fc224ee-63d7-4800-a8b2-0d77fb5bad63",
       "name": "Build a Sweden Personal Tax-Optimization Plan (JSON)",
-      "description": "Convert a Sweden taxpayer's income and asset profile into a prioritized tax-optimization plan (JSON) — legal levers with their statutory basis, estimated saving, eligibility and deadline.",
+      "description": "Convert a Swedish taxpayer's income and asset profile into a prioritized tax-optimization plan (JSON) — legal levers with their statutory basis, estimated saving, eligibility and deadline.",
       "tags": [
         "sweden",
         "se",
@@ -1252,7 +1252,7 @@
     {
       "uuid": "6ed94f05-9a6c-4277-ba2c-79957df0cb7c",
       "name": "Build a Switzerland Personal Tax-Optimization Plan (JSON)",
-      "description": "Convert a Switzerland taxpayer's income and asset profile into a prioritized tax-optimization plan (JSON) — legal levers with their statutory basis, estimated saving, eligibility and deadline.",
+      "description": "Convert a Swiss taxpayer's income and asset profile into a prioritized tax-optimization plan (JSON) — legal levers with their statutory basis, estimated saving, eligibility and deadline.",
       "tags": [
         "switzerland",
         "ch",
