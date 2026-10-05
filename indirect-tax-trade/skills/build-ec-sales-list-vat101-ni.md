@@ -7,7 +7,7 @@
 **Does:** Takes a business's B2B supplies of **goods** moved from **Northern Ireland to VAT-registered customers in the EU** and assembles the **EC Sales List (form VAT101)** for HMRC's online / structured submission, listing each customer's country code, VAT number and value.
 **Spec:** HMRC **EC Sales List (VAT101)** — online form / CSV/XML upload (Windsor Framework, NI goods only)
 
-> Reports the value of intra-EU goods supplies under the **Northern Ireland Protocol / Windsor Framework**. Since Brexit, ESL applies in GB **only** to NI goods movements (XI VAT numbers); services and GB-origin goods are out of scope. Element names follow the VAT101 form, not a verbatim schema.
+> Reports the value of intra-EU goods supplies under the **Northern Ireland Protocol / Windsor Framework**. Since Brexit, ESL applies in the UK **only** to NI goods movements (XI VAT numbers); services and GB-origin goods are out of scope. Element names follow the VAT101 form, not a verbatim schema.
 
 ---
 ## When this applies
@@ -39,7 +39,7 @@ Total value of all lines
 ## Worked example (outline)
 ```
 XI VAT 123 4567 89, period 06/2026
-  IE  6388047V   12,500   indicator 0
+  IE  1234567T   12,500   indicator 0
   DE  811569869  8,000    indicator 0
   FR  40123456824 3,200   indicator 2 (triangulation)
   Total: 23,700

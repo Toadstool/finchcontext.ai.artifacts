@@ -36,7 +36,7 @@
 | From the source | → EEI element |
 |---|---|
 | Exporter name/EIN/address | `usppi.name`, `usppi.id` (EIN), `usppi.address` |
-| Foreign buyer | `ultimateConsignee.*` + `consigneeType` |
+| Foreign buyer | `ultimateConsignee.*` (including `type`) |
 | Related-party flag | `relatedParty` |
 | Departure date / port / mode / carrier | `transport.*` |
 | Product code | `lines[].scheduleB` (10-digit) |
@@ -58,7 +58,7 @@ Example Machinery Inc, EIN 12-3456789, 500 Industrial Way, Houston TX 77001
 Sold to: Maquinaria del Sur S.A., Av. Reforma 100, Mexico City, MX (unrelated)
 2 industrial centrifugal pumps, Schedule B 8413.70.2005, 480 kg net,
 unit price $8,400 — total $16,800; inland freight to Port of Houston $400.
-Ocean via carrier SCAC EXMP, ETD 2026-07-20, no export license required (EAR99).
+Ocean (containerized) via carrier SCAC EXMP, ETD 2026-07-20, no export license required (EAR99).
 ```
 
 ### Output — EEI dataset (AESDirect-ready)
@@ -70,7 +70,7 @@ Ocean via carrier SCAC EXMP, ETD 2026-07-20, no export license required (EAR99).
   "ultimateConsignee": { "name": "Maquinaria del Sur S.A.", "address": "Av. Reforma 100, Mexico City", "country": "MX", "type": "direct_consumer" },
   "relatedParty": false,
   "routedExport": false,
-  "transport": { "mode": "40", "modeMeaning": "vessel", "carrierScac": "EXMP", "portOfExport": "5301", "portMeaning": "Houston, TX", "departureDate": "2026-07-20", "destinationCountry": "MX" },
+  "transport": { "mode": "11", "modeMeaning": "vessel, containerized", "carrierScac": "EXMP", "portOfExport": "5301", "portMeaning": "Houston, TX", "departureDate": "2026-07-20", "destinationCountry": "MX" },
   "lines": [
     {
       "scheduleB": "8413702005",
@@ -89,7 +89,7 @@ Ocean via carrier SCAC EXMP, ETD 2026-07-20, no export license required (EAR99).
 }
 ```
 
-*Normalisation notes:* EIN `12-3456789` → `123456789`; Schedule B dotted `8413.70.2005` → `8413702005`; **value = 16,800 + 400 inland freight = 17,200** (FTR §30.6 — recomputed, not the bare invoice total); mode `40` = vessel; `C33` = No License Required, carried from the user's EAR99 statement.
+*Normalisation notes:* EIN `12-3456789` → `123456789`; Schedule B dotted `8413.70.2005` → `8413702005`; **value = 16,800 + 400 inland freight = 17,200** (FTR §30.6 — recomputed, not the bare invoice total); mode `11` = vessel, containerized; `C33` = No License Required, carried from the user's EAR99 statement.
 
 ---
 
@@ -116,11 +116,12 @@ EEI filing
 
 | Code | Mode |
 |---|---|
-| `10` | Vessel, containerized (some guides: use 10/11 per AESTIR) |
-| `40` | Vessel (non-specified) — *verify against current AESTIR appendix* |
-| `41` | Air |
-| `30` | Truck |
-| `20` | Rail |
+| `10` | Vessel, non-containerized |
+| `11` | Vessel, containerized |
+| `40` | Air, non-containerized |
+| `41` | Air, containerized |
+| `30` | Truck, non-containerized |
+| `20` | Rail, non-containerized |
 
 ### Export information code (selection)
 
@@ -159,4 +160,4 @@ EEI filing
 - [ ] License code/ECCN taken from the user's determination — never inferred by the AI
 - [ ] Reminder issued: file in ACE AESDirect, obtain the ITN pre-departure, annotate the transport document
 
-*Last updated: 2026-07-04 — verify the current AESTIR appendices (mode, EIC and license-code lists), Schedule B revision and FTR thresholds at census.gov/trade and cbp.gov before filing.*
+*Last updated: 2026-09-27 — verify the current AESTIR appendices (mode, EIC and license-code lists), Schedule B revision and FTR thresholds at census.gov/trade and cbp.gov before filing.*

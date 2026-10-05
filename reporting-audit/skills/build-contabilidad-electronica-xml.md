@@ -14,7 +14,7 @@
 ## When this applies
 
 - Taxpayers required to keep electronic accounting send the **Catálogo de Cuentas** when it is first set up or modified, and the **Balanza de Comprobación** **monthly** (legal persons generally by the 3rd day, physical persons by the 5th day, of the second following month).
-- A **balanza de cierre** (annual closing trial balance, `TipoEnvio="C"`) is filed after year-end adjustments.
+- A **balanza de cierre** (annual closing trial balance) is filed after year-end adjustments.
 - The SAT may additionally request **Pólizas del periodo** and **Auxiliares** (the `PLZ`/auxiliary schemas) on review.
 
 ---
@@ -53,7 +53,7 @@ Both files carry namespaces under `http://www.sat.gob.mx/esquemas/ContabilidadE/
 - Balanza per account: `SaldoFin = SaldoIni ± (Debe − Haber)` per the account's nature (debit-nature: `SaldoIni + Debe − Haber`; credit-nature: `SaldoIni − Debe + Haber`).
 - Σ `Debe` across all accounts = Σ `Haber` (the trial balance must balance) for the period's movements.
 - Every `NumCta` in the balanza must be present in the active catálogo; `Nivel` reflects the account hierarchy depth.
-- Amounts in MXN to 2 decimals; the closing balanza (`TipoEnvio="C"`) includes year-end adjustment entries.
+- Amounts in MXN to 2 decimals; the closing balanza includes year-end adjustment entries.
 
 ---
 
@@ -100,4 +100,4 @@ Each file is signed with the **e.firma (FIEL)** and uploaded through the **Buzó
 
 ---
 
-*Last updated: 2026-06-04 — confirm the active CFDI/SAT schema version, catálogos, and PAC/portal requirements against the current SAT specifications before use.*
+*Last updated: 2026-09-27 — confirm the active Anexo 24 schema version, código agrupador, and Buzón Tributario requirements against the current SAT specifications before use.*

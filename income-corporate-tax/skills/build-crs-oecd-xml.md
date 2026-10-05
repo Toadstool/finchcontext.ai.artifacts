@@ -22,7 +22,7 @@
 ## Build procedure
 
 1. **Read the source** — account register: account number, balance, currency, account-holder identity (name, address, residence country, TIN, date of birth), account type, and payments by type (interest/dividends/gross proceeds/other).
-2. **Build the message header (`MessageSpec`)** — sending company IN, transmitting & receiving country, reporting period (year-end date), message type (`CRS701`), and a unique `MessageRefId`.
+2. **Build the message header (`MessageSpec`)** — sending company IN, transmitting & receiving country, reporting period (year-end date), message type (`CRS`) with `MessageTypeIndic` (`CRS701`), and a unique `MessageRefId`.
 3. **Build the `ReportingFI`** — the FI's name, address, residence country, and IN; set `DocTypeIndic` (`OECD1` new data, `OECD0` resend, `OECD2/3` correction/void).
 4. **Build each `AccountReport`** — account number, `DocRefId`, account holder (Individual or Organisation) with `ResCountryCode` + `TIN`, controlling persons (for passive NFEs), account balance, and `Payment` blocks.
 5. **Normalize** — dates `YYYY-MM-DD`; `ResCountryCode`/currency as ISO codes; TIN with `issuedBy`; omit-reason codes where a TIN is unavailable.
@@ -119,7 +119,7 @@ Use the account-holder's residence-jurisdiction TIN. Where none exists, follow t
 
 ### Input — one reportable individual account
 
-Holder: *Maria Schmidt*, resident **DE**, TIN `DE0123456789`, DOB 1980-05-12; account `CH93-0000-0000-0000-1` balance €85,000.00; interest paid €1,250.00.
+Holder: *Maria Schmidt*, resident **DE**, TIN `12345678911`, DOB 1980-05-12; account `CH9300762011623852957` balance €85,000.00; interest paid €1,250.00.
 
 ### Output — CRS XML
 
@@ -127,7 +127,7 @@ Holder: *Maria Schmidt*, resident **DE**, TIN `DE0123456789`, DOB 1980-05-12; ac
 <?xml version="1.0" encoding="UTF-8"?>
 <CRS_OECD xmlns="urn:oecd:ties:crs:v3" version="3.0">
   <MessageSpec>
-    <SendingCompanyIN>CHE123456789</SendingCompanyIN>
+    <SendingCompanyIN>CHE123456788</SendingCompanyIN>
     <TransmittingCountry>CH</TransmittingCountry>
     <ReceivingCountry>DE</ReceivingCountry>
     <MessageType>CRS</MessageType>
@@ -138,7 +138,7 @@ Holder: *Maria Schmidt*, resident **DE**, TIN `DE0123456789`, DOB 1980-05-12; ac
   <CrsBody>
     <ReportingFI>
       <ResCountryCode>CH</ResCountryCode>
-      <IN issuedBy="CH">CHE123456789</IN>
+      <IN issuedBy="CH">CHE123456788</IN>
       <Name>Alpine Private Bank AG</Name>
       <Address>
         <CountryCode>CH</CountryCode>
@@ -155,11 +155,11 @@ Holder: *Maria Schmidt*, resident **DE**, TIN `DE0123456789`, DOB 1980-05-12; ac
           <DocTypeIndic>OECD1</DocTypeIndic>
           <DocRefId>CH2025-AR-0001</DocRefId>
         </DocSpec>
-        <AccountNumber>CH9300000000000001</AccountNumber>
+        <AccountNumber>CH9300762011623852957</AccountNumber>
         <AccountHolder>
           <Individual>
             <ResCountryCode>DE</ResCountryCode>
-            <TIN issuedBy="DE">DE0123456789</TIN>
+            <TIN issuedBy="DE">12345678911</TIN>
             <Name>
               <FirstName>Maria</FirstName>
               <LastName>Schmidt</LastName>
@@ -198,4 +198,4 @@ Holder: *Maria Schmidt*, resident **DE**, TIN `DE0123456789`, DOB 1980-05-12; ac
 
 ---
 
-*Last updated: 2026-06-12 — confirm the CRS schema version (v2.0 vs v3.0), your jurisdiction's local wrapper/portal rules, and current TIN-omission handling before submission.*
+*Last updated: 2026-09-27 — confirm the CRS schema version (v2.0 vs v3.0), your jurisdiction's local wrapper/portal rules, and current TIN-omission handling before submission.*

@@ -56,7 +56,7 @@ GovTalkMessage
 
 ```
 Header: PeriodEnd = 2026-05-05, contractor UTR ...
-Subcontractor: ABC Bricklaying Ltd, UTR=1234567890, verified (20%)
+Subcontractor: ABC Bricklaying Ltd, UTR=2234567890, verified (20%)
    Total payments        = 10,000.00
    Cost of materials     =  2,000.00
    Amount deducted       = (10,000 − 2,000) × 20% = 1,600.00

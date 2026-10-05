@@ -56,7 +56,7 @@ Monetary facts carry `contextRef`, `unitRef="EUR"` and `decimals` (e.g. `0` for 
 ## Calculation rules
 
 - **Stato Patrimoniale must balance:** `Totale attivo` = `Totale passivo` (Patrimonio netto + Fondi + TFR + Debiti + Ratei e risconti).
-- **Conto Economico:** `Risultato prima delle imposte` = (Valore della produzione − Costi della produzione) ± proventi/oneri finanziari; `Utile/Perdita d'esercizio` = risultato − imposte, and must equal the corresponding Patrimonio netto line.
+- **Conto Economico:** `Risultato prima delle imposte` = (Valore della produzione − Costi della produzione) ± proventi/oneri finanziari ± rettifiche di valore di attività e passività finanziarie; `Utile/Perdita d'esercizio` = risultato − imposte, and must equal the corresponding Patrimonio netto line.
 - Each fact requires both the **current** and **prior-year comparative** context.
 - Amounts in EUR; signs and the taxonomy's calculation linkbase relationships must hold (totals = sum of children).
 
@@ -108,4 +108,4 @@ Monetary facts carry `contextRef`, `unitRef="EUR"` and `decimals` (e.g. `0` for 
 
 ---
 
-*Last updated: 2026-09-27 — confirm the active tracciato/schema version, codici, and Agenzia delle Entrate / SdI requirements against the current specifications before use.*
+*Last updated: 2026-09-27 — confirm the active tracciato/schema version, codici, and InfoCamere / Registro delle Imprese requirements against the current specifications before use.*
