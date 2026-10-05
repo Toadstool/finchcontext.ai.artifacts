@@ -213,7 +213,7 @@ Emitted as a VYUCTSD XML and submitted via EPO/MOJE daně (data box for mandator
 **Region:** czech  
 **Skill ID:** `789096f3-390b-47f1-81c3-799649442072`
 
-Převeďte konsolidovanou výroční zprávu podle IFRS na ESEF inline XBRL (XHTML + vložený XBRL) — jednotný evropský formát pro emitenty na regulovaném trhu: značkování primárních výkazů po jednotlivých položkách a blokové značkování příloh, kontexty (období + LEI), měnové jednotky, ukotvení rozšiřujících prvků na taxonomii IFRS/ESEF, sazení výpočtové linkbase a validace, s příkladem pro zveřejnění (dohled ČNB)
+Převeďte konsolidovanou výroční zprávu podle IFRS na ESEF inline XBRL (XHTML + vložený XBRL) — jednotný evropský formát pro emitenty na regulovaném trhu: značkování primárních výkazů po jednotlivých položkách a blokové značkování příloh, kontexty (období + LEI), měnové jednotky, ukotvení rozšiřujících prvků na taxonomii IFRS/ESEF, kontrola součtů ve výpočtové linkbase a validace, s příkladem pro zveřejnění (dohled ČNB)
 
 **Full skill instructions — Vytvoření výroční zprávy v ESEF (inline XBRL):**
 
@@ -224,7 +224,7 @@ Převeďte konsolidovanou výroční zprávu podle IFRS na ESEF inline XBRL (XHT
 **Region:** Czech Republic (Česká republika)
 **Category:** Financial statements — ESEF disclosure
 **Does:** Takes a listed issuer's consolidated IFRS annual report and tags it as **ESEF Inline XBRL (XHTML + embedded XBRL)** — the EU Single Electronic Format — for disclosure (filed with the issuer's home regulator / ČNB supervision and the regulated-market storage mechanism).
-**Spec:** ESEF Regulatory Technical Standards (Commission Delegated Regulation 2019/815) — Inline XBRL + the **ESEF taxonomy** (IFRS-based, annual release)
+**Spec:** ESEF Regulatory Technical Standards (Commission Delegated Regulation (EU) 2019/815) — Inline XBRL + the **ESEF taxonomy** (IFRS-based, annual release)
 
 > ESEF is mandatory across the EU for **issuers on regulated markets** preparing **consolidated IFRS** statements: the annual financial report is an **XHTML** document with the primary financial statements tagged in **Inline XBRL** and (progressively) the notes **block-tagged**. The ESEF taxonomy extends the **IFRS Taxonomy** and is updated annually. This is an EU-wide pattern — the same skill applies to other regulated markets (NBS/SK, MNB/HU) with the issuer's home-state filing channel.
 
@@ -265,10 +265,10 @@ Inline XBRL facts:
 ## Worked example (one fact, inline)
 
 ```html
-<!-- Total assets of CZK 5,250 thousand at 31 Dec 2025 (consolidated) -->
+<!-- Total assets of CZK 5,250 thousand at 31 Dec 2025 (consolidated); contextRef = instant context carrying the entity LEI -->
 <ix:nonFraction
    name="ifrs-full:Assets"
-   contextRef="c-2025-12-31"            <!-- instant; entity LEI context -->
+   contextRef="c-2025-12-31"
    unitRef="czk"
    decimals="-3"
    scale="3"
@@ -292,7 +292,7 @@ With the entity LEI + period contexts and CZK unit declared in the iXBRL header;
 
 ---
 
-*Last updated: 2026-05-31 — the ESEF/IFRS taxonomy and note-tagging scope update annually; confirm the current taxonomy year, anchoring and block-tagging requirements, and the home-state (ČNB) filing channel against current ESMA ESEF and ČNB guidance before filing.*
+*Last updated: 2026-09-27 — the ESEF/IFRS taxonomy and note-tagging scope update annually; confirm the current taxonomy year, anchoring and block-tagging requirements, and the home-state (ČNB) filing channel against current ESMA ESEF and ČNB guidance before filing.*
 
 > **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
 

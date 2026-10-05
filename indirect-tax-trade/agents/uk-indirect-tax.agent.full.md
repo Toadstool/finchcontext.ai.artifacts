@@ -99,7 +99,7 @@ Convert commercial shipment documents into a CDS declaration data-element set (g
 Seller: Shenzhen Bright Electronics Co., Shenzhen CN
 Buyer:  Thames Retail Ltd, London — EORI GB123456789000
 Invoice INV-8891, 2026-06-18, CIF London, USD 24,000.00
-1,200 units LED desk lamps, HS 9405.20, net 960 kg, gross 1,080 kg,
+1,200 units LED desk lamps, HS 9405.21, net 960 kg, gross 1,080 kg,
 40 cartons. Sea freight, container TCLU1234567.
 (No preference claim — CN origin, UKGT rate applies.)
 ```
@@ -120,7 +120,7 @@ Invoice INV-8891, 2026-06-18, CIF London, USD 24,000.00
                 "fxRate": 0.7850, "customsValueGBP": 18840.00},
   "items": [{
     "description_6_8": "LED desk lamps",
-    "commodity_6_14": "94052040", "taric_6_15": "00",
+    "commodity_6_14": "94052100", "taric_6_15": "00",
     "packages_6_9": "CT", "packageCount_6_10": 40,
     "netKg_6_1": 960.0, "grossKg_6_5": 1080.0,
     "price_4_14": 24000.00,
@@ -144,7 +144,7 @@ DE 4/1  CIF London                  DE 4/10 USD   DE 4/11 24000.00
 DE 4/14 24000.00                    DE 4/16 1     DE 4/17 100 (no preference)
 DE 5/8  GB    DE 5/14 CN            DE 5/23 GBAUFXTFXTFXT
 DE 6/1  960 kg   DE 6/5 1080 kg     DE 6/8  LED desk lamps
-DE 6/9  CT       DE 6/10 40         DE 6/14 94052040   DE 6/15 00
+DE 6/9  CT       DE 6/10 40         DE 6/14 94052100   DE 6/15 00
 DE 7/4  1 (sea)  DE 7/10 TCLU1234567
 
 Tax lines (recomputed):
@@ -153,7 +153,7 @@ Tax lines (recomputed):
   Import VAT (B00): (£18,840.00 + £885.48) × 20% = £3,945.10
 ```
 
-Cross-checks shown: the CIF Incoterm means no separate freight addition (method 1 value = invoice total converted at the customs exchange rate); the duty rate is looked up on the UK Trade Tariff for `9405 20 40` / CN origin — CDS recalculates these on acceptance, and our figures are the reasonableness check against its response.
+Cross-checks shown: the CIF Incoterm means no separate freight addition (method 1 value = invoice total converted at the customs exchange rate); the duty rate is looked up on the UK Trade Tariff for `9405 21 00` / CN origin — CDS recalculates these on acceptance, and our figures are the reasonableness check against its response.
 
 ---
 
@@ -205,7 +205,7 @@ CDS declaration
 
 ---
 
-*Last updated: 2026-07-04 — verify procedure/document/AI code appendices, tariff rates, and the customs exchange rate against the current UK Trade Tariff (CDS volume 3) before submission.*
+*Last updated: 2026-09-27 — verify procedure/document/AI code appendices, tariff rates, and the customs exchange rate against the current UK Trade Tariff (CDS volume 3) before submission.*
 
 > **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
 
@@ -230,7 +230,7 @@ Assemble a business's B2B supplies of goods moved from Northern Ireland to VAT-r
 **Does:** Takes a business's B2B supplies of **goods** moved from **Northern Ireland to VAT-registered customers in the EU** and assembles the **EC Sales List (form VAT101)** for HMRC's online / structured submission, listing each customer's country code, VAT number and value.
 **Spec:** HMRC **EC Sales List (VAT101)** — online form / CSV/XML upload (Windsor Framework, NI goods only)
 
-> Reports the value of intra-EU goods supplies under the **Northern Ireland Protocol / Windsor Framework**. Since Brexit, ESL applies in GB **only** to NI goods movements (XI VAT numbers); services and GB-origin goods are out of scope. Element names follow the VAT101 form, not a verbatim schema.
+> Reports the value of intra-EU goods supplies under the **Northern Ireland Protocol / Windsor Framework**. Since Brexit, ESL applies in the UK **only** to NI goods movements (XI VAT numbers); services and GB-origin goods are out of scope. Element names follow the VAT101 form, not a verbatim schema.
 
 ---
 ## When this applies
@@ -262,7 +262,7 @@ Total value of all lines
 ## Worked example (outline)
 ```
 XI VAT 123 4567 89, period 06/2026
-  IE  6388047V   12,500   indicator 0
+  IE  1234567T   12,500   indicator 0
   DE  811569869  8,000    indicator 0
   FR  40123456824 3,200   indicator 2 (triangulation)
   Total: 23,700
@@ -309,7 +309,7 @@ Assemble a business's movements of goods between Northern Ireland and the EU int
 
 ---
 ## When this applies
-- A business moves goods **from NI to the EU (Dispatches/Arrivals)** above the annual thresholds.
+- A business moves goods **between NI and the EU (Dispatches/Arrivals)** above the annual thresholds.
 - **2025 thresholds:** Arrivals £500,000; Dispatches £250,000 — declarations required once exceeded, continuing for the rest of the year.
 - Monthly: due by the **21st of the month** following the reference period.
 - Out of scope: GB↔EU trade, services, and below-threshold traders.
@@ -414,7 +414,7 @@ Assemble a taxpayer's finalised year-end figures, adjustments and other income i
 ---
 ## Worked example (outline)
 ```
-Sole trader 2026-27, NINO QQ123456C, UTR 1234567890
+Sole trader 2026-27, NINO QQ123456C, UTR 2234567890
   Quarterly updates Q1-Q4 submitted (cumulative)
   Annual adjustments: capital allowances main pool £3,200; disallowable £450
   Trigger calculation (finalDeclaration) -> calculationId c0ffee...; liability £4,812.40

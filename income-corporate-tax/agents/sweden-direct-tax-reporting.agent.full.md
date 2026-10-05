@@ -69,7 +69,8 @@ Convert a Swedish AB's books into INK2 SRU files — INFO.SRU plus BLANKETTER.SR
 
 | From the books | → SRU target |
 |---|---|
-| Org.nr + fiscal year | `#IDENTITET <orgnr> <period>` |
+| Org.nr (+ file creation date and time) | `#IDENTITET <orgnr> <date> <time>` |
+| Fiscal year | blankett identifier `#BLANKETT INK2R-<year>P4` / `INK2S-<year>P4` |
 | Net turnover (BAS 30xx–37xx) | INK2R income-statement code (e.g. `7410`-series SRU code) |
 | Personnel costs (BAS 70xx–76xx) | INK2R cost code |
 | Total assets / equity | INK2R balance codes |
@@ -156,10 +157,10 @@ BLANKETTER.SRU
 ```
 INFO.SRU        (sender identity + file manifest)
 BLANKETTER.SRU
-├── #BLANKETT INK2R-<year>   räkenskapsschema (BS/P&L per SRU codes)
-│   ├── #IDENTITET orgnr datetime
+├── #BLANKETT INK2R-<year>P4   räkenskapsschema (BS/P&L per SRU codes)
+│   ├── #IDENTITET orgnr date time
 │   └── #UPPGIFT <sru-code> <value> …
-├── #BLANKETT INK2S-<year>   tax adjustments → taxable income
+├── #BLANKETT INK2S-<year>P4   tax adjustments → taxable income
 └── #FIL_SLUT
 ```
 
@@ -197,7 +198,7 @@ BLANKETTER.SRU
 - [ ] `INFO.SRU` sender identity and file manifest consistent with `BLANKETTER.SRU`
 - [ ] Test upload accepted by Skatteverket's filöverföring test service before live filing
 
-*Last updated: 2026-07-04 — SRU codes, the INK2 form set and the corporate rate are year-specific; verify against skatteverket.se (SRU-koder and filöverföring specifications) before filing.*
+*Last updated: 2026-09-27 — SRU codes, the INK2 form set and the corporate rate are year-specific; verify against skatteverket.se (SRU-koder and filöverföring specifications) before filing.*
 
 > **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
 
@@ -209,7 +210,7 @@ BLANKETTER.SRU
 **Region:** sweden  
 **Skill ID:** `8fc224ee-63d7-4800-a8b2-0d77fb5bad63`
 
-Convert a Sweden taxpayer's income and asset profile into a prioritized tax-optimization plan (JSON) — legal levers with their statutory basis, estimated saving, eligibility and deadline.
+Convert a Swedish taxpayer's income and asset profile into a prioritized tax-optimization plan (JSON) — legal levers with their statutory basis, estimated saving, eligibility and deadline.
 
 **Full skill instructions — Build a Sweden Personal Tax-Optimization Plan (JSON):**
 
@@ -250,11 +251,11 @@ Convert a Sweden taxpayer's income and asset profile into a prioritized tax-opti
 | `state_tax_management` — stay below the skiktgräns | IL ch. 65 | Avoid the 20% state tax on the margin | Defer bonus / pension salary-exchange below the threshold |
 | `pension_salary_exchange` — löneväxling | IL; pension rules | Swap salary for tjänstepension pre-tax | Keep gross above the SGI ceiling; employer scheme |
 | `isk_vs_depa` — investment account choice | IL ch. 42; ISK Act | Flat schablonintäkt vs 30% on realised gains | Best when returns exceed the schablon base |
-| `ror_rut` — ROT/RUT deduction | IL ch. 67 | Tax reduction on labour cost of home/household work | Annual cap; approved provider |
+| `rot_rut` — ROT/RUT deduction | IL ch. 67 | Tax reduction on labour cost of home/household work | Annual cap; approved provider |
 | `interest_deduction` — capital deficit | IL ch. 42 | 30% reduction on interest paid (21% above SEK 100k) | Documented interest cost |
 | `private_pension_business` — egenavgift/pension for self-employed | IL | Deduct private pension (self-employed only) | Up to the deductible limit |
 | `income_smoothing_business` — periodiseringsfond | IL ch. 30 | Defer up to 30% (sole trader) of profit | Reverse within 6 years |
-| `gift_basered` — capital-loss harvesting | IL ch. 44 | Net losses against capital gains | Realise before year end |
+| `loss_harvesting` — capital-loss harvesting | IL ch. 44 | Net losses against capital gains | Realise before year end |
 
 ---
 
@@ -267,6 +268,21 @@ Convert a Sweden taxpayer's income and asset profile into a prioritized tax-opti
 5. **Rank** — by estimated saving × fit, then complexity.
 6. **Emit the plan** — JSON per the worked example.
 7. **Validate** — run the checklist; flag missing inputs and current-year figures.
+
+---
+
+## Source → plan field map
+
+| From the profile | → Plan field |
+|---|---|
+| Municipality | `taxpayer.municipality` |
+| Residency status | `taxpayer.residency_status` |
+| Marginal rate (municipal + state) | `taxpayer.marginal_rate_pct` |
+| Selected lever key | `recommendations[].lever` |
+| Statute reference | `recommendations[].legal_basis` |
+| Computed saving | `recommendations[].estimated_saving_sek` |
+| Eligibility + reason | `recommendations[].eligibility` |
+| Action + deadline | `recommendations[].action`, `recommendations[].deadline` |
 
 ---
 
@@ -317,7 +333,7 @@ home renovation labour this year. Goal: reduce this year's tax.
       "confidence": "medium"
     },
     {
-      "lever": "ror_rut",
+      "lever": "rot_rut",
       "title": "Claim the ROT deduction on renovation labour",
       "legal_basis": "Inkomstskattelagen ch. 67",
       "estimated_saving_sek": 18000,
@@ -376,7 +392,7 @@ Mandatory: `taxpayer`, at least one `recommendations[]`, `summary.total_estimate
 - [ ] Every figure flagged for current-year confirmation; missing inputs raised as questions
 - [ ] Output is valid JSON and the disclaimer is present
 
-*Last updated: 2026-06-24 — verify against the current Inkomstskattelagen, the skiktgräns, the ISK schablonintäkt rate and ROT/RUT caps before use.*
+*Last updated: 2026-09-27 — verify against the current Inkomstskattelagen, the skiktgräns, the ISK schablonintäkt rate and ROT/RUT caps before use.*
 
 > **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
 

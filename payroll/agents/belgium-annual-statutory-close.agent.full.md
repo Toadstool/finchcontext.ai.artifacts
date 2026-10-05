@@ -445,7 +445,7 @@ Convert a trial balance into the NBB Central Balance Sheet Office annual account
 | Current assets | `29/58` (stocks `3`, receivables `40/41`, cash `54/58`) |
 | Equity | `10/15` (capital `10`, reserves `13`, result carried `14`) |
 | Provisions | `16` |
-| Debts | `17/49` (financial `17`, trade `44`, tax/social `45`) |
+| Debts | `17/49` (payable after more than one year `17`; short-term financial `43`, trade `44`, tax/social `45`) |
 | Turnover | `70` |
 | Goods/services/other costs | `60`, `61`, `64` |
 | Personnel costs | `62` |

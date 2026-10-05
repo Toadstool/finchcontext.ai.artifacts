@@ -63,7 +63,7 @@ Convert quarterly payroll and professional-fee withholding into the AEAT Modelo 
    - prizes and other blocks if present.
    Count each person once per block; a person may appear in several blocks.
 4. **Normalize:** NIFs uppercase without separators; amounts 2-decimal euro; the period to `1T`/`2T`/`3T`/`4T`.
-5. **Compute** the casillas (see the map): block totals from the per-person ledger — never from a pre-summed report alone; **total liquidación** = Σ retenciones of all blocks; subtract prior negative results of the same year only where the rules allow (complementaria logic differs — ask if the user mentions an amended return).
+5. **Compute** the casillas (see the map): block totals from the per-person ledger — never from a pre-summed report alone; **total liquidación** = Σ retenciones of all blocks; deduct the result of the earlier return for the same period (casilla `29`) only on a complementaria — ask if the user mentions an amended return.
 6. **Emit the dataset** and the fixed-width record per *Document structure*.
 7. **Validate** with the checklist; the user files at the Sede (form or file upload) and pays or direct-debits casilla 30.
 
@@ -241,7 +241,7 @@ Convert the year's per-perceptor withholding ledger into the AEAT Modelo 190 fix
 3. **Extract each perceptor (type-2 records):** NIF (and representative's NIF for minors), full name uppercase, province code, **clave + subclave**, percepciones dinerarias and retenciones, en-especie valuations and ingresos a cuenta, plus the employee-only blocks (contract type, family situation, deductible Social Security, etc.) for clave A.
 4. **Normalize:** names `SURNAME1 SURNAME2, NAME` uppercase without accents per the layout; NIF 9 chars; amounts in **cents, unsigned, zero-padded** with separate sign markers where the design provides them; province codes 2-digit.
 5. **Aggregate per person:** one record per (perceptor × clave × subclave) with the year's totals — merge the four quarters; a professional paid in Q1 and Q3 yields one record.
-6. **Reconcile (the core step):** per clave, Σ retenciones must equal the corresponding 111 casillas summed over the four quarters (clave A/B ↔ casilla 03; clave G ↔ casilla 09; especie ↔ 06/12). **Flag any difference — do not force it.**
+6. **Reconcile (the core step):** per clave, Σ retenciones must equal the corresponding 111 casillas summed over the four quarters (clave A/B/C ↔ casilla 03; clave G/H ↔ casilla 09; especie ↔ 06/12). **Flag any difference — do not force it.**
 7. **Emit the file** per *Document structure* (type-1 + type-2 fixed-width records) and validate with the AEAT informativas checker.
 
 ---
@@ -428,8 +428,8 @@ Convert annual accounts and tax adjustments into the AEAT Modelo 200 (Impuesto s
 1. **Read the source.** Accept the cuentas anuales (balance + pérdidas y ganancias), a trial balance, or pasted figures: the resultado contable antes de impuestos / después de impuestos, the gasto por impuesto, the list of ajustes extracontables, BINs pending, deducciones, retenciones, and pagos fraccionados.
 2. **Extract fields.** Capture the resultado de la cuenta de pérdidas y ganancias (casilla 500), every ajuste (aumento / disminución, permanente / temporario) with its amount, the BINs available and the year they arose, the tipo de gravamen, deducciones y bonificaciones, retenciones e ingresos a cuenta, and pagos fraccionados (Modelo 202). If an ajuste or BIN is ambiguous, **ask** — do not invent.
 3. **Normalize.** Amounts in EUR, dot decimal, 2 decimals, no thousands separator. NIF uppercased; ejercicio as `yyyy`.
-4. **Bridge resultado → base imponible.** Start from casilla 500; add aumentos and subtract disminuciones (casillas of ajustes) to reach the base imponible antes de compensación (casilla 550), then subtract BINs (casilla 547) to reach the base imponible (casilla 552). Recompute — never copy a printed base.
-5. **Compute the cuota.** Apply the tipo de gravamen (casilla 558) to get cuota íntegra (casilla 562); subtract deducciones por doble imposición and bonificaciones (cuota íntegra ajustada, casilla 592); subtract deducciones para incentivar (casilla 582…) to cuota líquida (casilla 592); subtract retenciones (casilla 595) and pagos fraccionados (casilla 599) to the líquido a ingresar/devolver (casilla 621).
+4. **Bridge resultado → base imponible.** Start from casilla 500; add aumentos and subtract disminuciones (casillas of ajustes) and any reserva de capitalización (casilla 1032) to reach the base imponible antes de compensación (casilla 551), then subtract BINs (casilla 547) to reach the base imponible (casilla 552). Recompute — never copy a printed base.
+5. **Compute the cuota.** Apply the tipo de gravamen (casilla 558) to get cuota íntegra (casilla 562); subtract deducciones por doble imposición and bonificaciones (cuota íntegra ajustada, casilla 582); subtract deducciones para incentivar (casilla 588…) to cuota líquida (casilla 592); subtract retenciones (casilla 595) and pagos fraccionados (casilla 599) to the cuota diferencial (casilla 611), then add any incrementos to reach the líquido a ingresar/devolver (casilla 621).
 6. **Emit the JSON** keyed by casilla (see output structure and worked example) and **validate** against the checklist, reconciling casilla 500 with the cuenta de pérdidas y ganancias of the cuentas anuales.
 
 ---
@@ -474,30 +474,32 @@ Boxes with no data are omitted. The casilla numbers follow the current official 
 
 ```
 Modelo200 (JSON object)
+├── modelo                          ("200")
 ├── identificacion                  (nif, razonSocial, ejercicio, periodoImpositivo)
 ├── resultadoContable
 │   └── casilla500                  (resultado de pérdidas y ganancias)
 ├── ajustesExtracontables
-│   ├── aumentos                    (301/303/305/307…)  → total 417
-│   ├── disminuciones               (302/304/306/308…)  → total 418
-│   └── reservaCapitalizacion       (1032)
+│   ├── aumentos                    (casilla301/303/305/307…)  → total casilla417
+│   ├── disminuciones               (casilla302/304/306/308…)  → total casilla418
+│   └── reservaCapitalizacion       (casilla1032)
 ├── baseImponible
-│   ├── baseAntesCompensacion       (551)
-│   ├── compensacionBINs            (547)
+│   ├── casilla551                  (base antes de compensación)
+│   ├── casilla547                  (compensación de BINs)
 │   └── casilla552                  (base imponible)
 ├── liquidacion
-│   ├── tipoGravamen                (558)
-│   ├── cuotaIntegra                (562)
-│   ├── deduccionesBonificaciones   (567/570/588…)
-│   ├── cuotaLiquida                (592)
-│   ├── retenciones                 (595)
-│   ├── pagosFraccionados           (599)
-│   ├── cuotaDiferencial            (611)
-│   └── liquidoIngresarDevolver     (621)
-└── reconciliacionCuentasAnuales    (resultadoPyG, vínculo con depósito de cuentas)
+│   ├── casilla558                  (tipo de gravamen)
+│   ├── casilla562                  (cuota íntegra)
+│   ├── casilla567 / 570 / 588…     (deducciones y bonificaciones)
+│   ├── casilla592                  (cuota líquida)
+│   ├── casilla595                  (retenciones)
+│   ├── casilla599                  (pagos fraccionados)
+│   ├── casilla611                  (cuota diferencial)
+│   ├── casilla621                  (líquido a ingresar / a devolver)
+│   └── tipoResultado               ("a ingresar" / "a devolver" / "cuota cero")
+└── reconciliacionCuentasAnuales    (resultadoPyG, nota)
 ```
 
-Mandatory: `identificacion`, `casilla500`, `casilla552`, `tipoGravamen`, `cuotaIntegra`, `cuotaLiquida`, and `liquidoIngresarDevolver`.
+Mandatory: `identificacion`, `casilla500`, `casilla552`, `casilla558`, `casilla562`, `casilla592`, and `casilla621`.
 
 ---
 
@@ -513,7 +515,8 @@ Mandatory: `identificacion`, `casilla500`, `casilla552`, `tipoGravamen`, `cuotaI
 | `20` | Cooperativas fiscalmente protegidas (resultado cooperativo) |
 | `30` | Entidades de crédito y de hidrocarburos |
 | `10` | Entidades sin fines lucrativos (Ley 49/2002) |
-| `1` | SOCIMI / determinadas instituciones de inversión colectiva |
+| `1` | Determinadas instituciones de inversión colectiva |
+| `0` | SOCIMI en régimen fiscal especial (Ley 11/2009) |
 
 ### Tipo de ajuste extracontable
 
@@ -574,15 +577,13 @@ Pagos fraccionados (Modelo 202): 18.000,00 €
 ### After extraction + normalization (intermediate)
 
 ```
-casilla 500 (resultado contable) = 150000.00 + 50000.00 = 200000.00   (antes de impuestos)
-Aumentos: IS contabilizado 50000.00 (301) + multa 3000.00 (303) = 53000.00 → casilla 417 = 53000.00
-Wait — el IS contable ya está fuera del resultado antes de impuestos; aquí partimos del resultado ANTES de impuestos.
-Ajuste IS (301) = 50000.00 (aumento, gasto IS no deducible) ; multa (303) = 3000.00
+casilla 500 (resultado de la cuenta de pérdidas y ganancias, DESPUÉS de impuestos) = 150000.00
+  (resultado antes de impuestos = 150000.00 + 50000.00 = 200000.00; el gasto por IS se reincorpora con el ajuste 301)
+Aumentos: IS contabilizado (301) = 50000.00 ; multa no deducible (303) = 3000.00
   → total aumentos (417) = 53000.00
-Disminuciones: dividendos exentos (304) = 20000.00 → casilla 418 = 20000.00
-Tomando casilla 500 como resultado contable ANTES de impuestos = 150000.00:
-  base antes compensación (551) = 150000.00 + 53000.00 − 20000.00 = 183000.00
-  Nota: si 500 fuese el resultado DESPUÉS de impuestos (200000−50000=150000), el ajuste 301 reincorpora el IS.
+Disminuciones: dividendos exentos (304) = 20000.00 → total disminuciones (418) = 20000.00
+base antes compensación (551) = 150000.00 + 53000.00 − 20000.00 = 183000.00
+  (comprobación desde el resultado antes de impuestos: 200000.00 + 3000.00 − 20000.00 = 183000.00)
 compensación BIN (547) = 10000.00
 base imponible (552) = 183000.00 − 10000.00 = 173000.00
 cuota íntegra (562) = 173000.00 × 25 % = 43250.00
@@ -714,7 +715,7 @@ Convert a Spanish taxpayer’s income and asset profile into a prioritized tax-o
 | `plan_empleo` — employment pension plan | Ley 35/2006 art. 52; DA16 | Larger combined cap via employer plan | Up to ≈€8,500 employer-linked, on top of the individual cap |
 | `beckham` — inbound-worker regime | Ley 35/2006 art. 93 | 24% flat to €600k (47% above); foreign income largely excluded | New residency for work; 6-month application window |
 | `vivienda_legacy` — habitual-residence deduction | Ley 35/2006 DT18 | 15% on capped base | Mortgage **before 1 Jan 2013** |
-| `donativos` — donations | Ley 49/2002 art. 19 | 80% on the first slice, 40% above (higher with recurrence) | Eligible entities; documented |
+| `donativos` — donations | Ley 49/2002 art. 19 | 80% on the first €250, 40% above (higher with recurrence) | Eligible entities; documented |
 | `reinversion_vivienda` — main-home reinvestment | Ley 35/2006 art. 38 | Gain exempt if reinvested | Reinvest within 2 years |
 | `exencion_65` — over-65 reinvestment into annuity | Ley 35/2006 art. 38.3 | Gain exempt | Age 65+; annuity within 6 months; cap |
 | `deduccion_autonomica` — community deductions | autonomic IRPF law | Varies by community (rent, birth, education...) | Community-specific conditions |
@@ -791,7 +792,7 @@ No pre-2013 mortgage. Goal: reduce this year's IRPF.
       "assumptions": "8500 EUR employer-linked contribution reduced at 37%",
       "eligibility": "eligible: employer offers a plan de empleo",
       "action": "Enrol in the plan de empleo to use the higher combined ceiling",
-      "deadline": "2025-12-31",
+      "deadline": "2026-12-31",
       "confidence": "high"
     },
     {
@@ -802,15 +803,15 @@ No pre-2013 mortgage. Goal: reduce this year's IRPF.
       "assumptions": "1500 EUR individual contribution reduced at 37%",
       "eligibility": "eligible: individual cap not yet used",
       "action": "Contribute up to the individual ceiling before year end",
-      "deadline": "2025-12-31",
+      "deadline": "2026-12-31",
       "confidence": "high"
     },
     {
       "lever": "donativos",
       "title": "Claim the donation deduction",
       "legal_basis": "Ley 49/2002 art. 19",
-      "estimated_saving_eur": 400,
-      "assumptions": "80% on the first slice of a 500 EUR donation to an eligible entity",
+      "estimated_saving_eur": 300,
+      "assumptions": "80% on the first 250 EUR + 40% on the remaining 250 EUR of a 500 EUR donation to an eligible entity",
       "eligibility": "eligible: registered NGO, documented",
       "action": "Report the donation; check for an additional Madrid autonomic deduction",
       "deadline": "2027-06-30",
@@ -818,7 +819,7 @@ No pre-2013 mortgage. Goal: reduce this year's IRPF.
     }
   ],
   "summary": {
-    "total_estimated_saving_eur": 4100,
+    "total_estimated_saving_eur": 4000,
     "region_note": "Confirm Madrid autonomic deductions and the autonomic share of the tariff",
     "joint_vs_separate_note": "Run tributacion conjunta vs individual to confirm the better filing",
     "disclaimer": "Estimates only. Re-confirm all limits and rates for the current year and comunidad autonoma; this is not asesoramiento fiscal."
@@ -857,7 +858,7 @@ Mandatory: `taxpayer` (incl. `region_ccaa`), at least one `recommendations[]`, `
 - [ ] Every figure flagged for current-year confirmation; missing inputs raised as questions
 - [ ] Output is valid JSON and the disclaimer is present
 
-*Last updated: 2026-06-19 — verify against the current Ley de IRPF, the autonomic tariff and community deductions before use.*
+*Last updated: 2026-09-27 — verify against the current Ley de IRPF, the autonomic tariff and community deductions before use.*
 
 > **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
 

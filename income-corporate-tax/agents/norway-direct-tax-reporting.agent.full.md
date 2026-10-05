@@ -430,7 +430,7 @@ Convert adopted Norwegian annual accounts into the Regnskapsregisteret filing da
 
 | From the accounts | → filing field |
 |---|---|
-| Org.nr / fiscal year / size class | `entity.*`, `sizeClass` |
+| Org.nr / fiscal year / size class | `entity.*`, `fiscalYear`, `sizeClass` |
 | Driftsinntekter | `resultat.driftsinntekter` |
 | Driftskostnader | `resultat.driftskostnader` |
 | Driftsresultat | `resultat.driftsresultat` (recomputed) |

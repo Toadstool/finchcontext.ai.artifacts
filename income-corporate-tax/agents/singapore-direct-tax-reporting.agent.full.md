@@ -42,7 +42,7 @@ Convert accounts and tax adjustments into the IRAS Form C-S return — chargeabl
 **Does:** Takes a company's financial statements and tax adjustments and produces the **Form C-S** return dataset — revenue, adjusted profit/loss, the chargeable income computation, exempt amount, and tax payable — ready to e-File on **myTax Portal**.
 **Standard:** IRAS Form C-S (companies with annual revenue ≤ S$5 million meeting the qualifying conditions)
 
-> The AI computes the tax figures from the data you provide; it does **not** file. e-File Form C-S on **myTax Portal** by **30 November** of the Year of Assessment. Confirm the company qualifies for Form C-S (revenue ≤ S$5m, only Singapore-dollar income taxed at 17%, no claims for carry-back/group relief/investment allowance/foreign tax credit); otherwise file Form C or Form C-S (Lite). Validate the computation against IRAS guidance before filing.
+> The AI computes the tax figures from the data you provide; it does **not** file. e-File Form C-S on **myTax Portal** by **30 November** of the Year of Assessment. Confirm the company qualifies for Form C-S (revenue ≤ S$5m, only Singapore-dollar income taxed at 17%, no claims for carry-back/group relief/investment allowance/foreign tax credit); otherwise file Form C (Form C-S (Lite) is only the shorter variant of Form C-S for qualifying companies with revenue ≤ S$200,000). Validate the computation against IRAS guidance before filing.
 
 ---
 
@@ -57,7 +57,7 @@ Convert accounts and tax adjustments into the IRAS Form C-S return — chargeabl
 ## Conversion procedure
 
 1. **Read the source.** Accept financial statements (P&L, balance sheet) as CSV/JSON/PDF text, plus a tax-adjustment schedule. Identify the YA and the financial year-end.
-2. **Confirm eligibility** for Form C-S (revenue ≤ S$5m and the other qualifying conditions). If not met, stop and tell the user to use Form C / C-S (Lite).
+2. **Confirm eligibility** for Form C-S (revenue ≤ S$5m and the other qualifying conditions). If not met, stop and tell the user to use Form C.
 3. **Start from net profit per accounts**; add back non-deductible expenses; deduct non-taxable income and further deductions; apply capital allowances.
 4. **Arrive at adjusted profit / chargeable income before exempt amount.**
 5. **Apply the partial tax exemption** (or the start-up exemption if eligible), then the **17%** rate, then any rebate, to get tax payable.
@@ -99,7 +99,7 @@ Less: Singapore one-tier dividend income (non-taxable) 20,000
 
 ```json
 {
-  "company": { "taxRef": "200512345R" },
+  "company": { "taxRef": "200512345C" },
   "yearOfAssessment": 2026,
   "formType": "C-S",
   "revenue": 4200000.00,
@@ -236,8 +236,10 @@ Convert sales and purchase data into the IRAS GST F5 return boxes (JSON) — sta
 
 ## Source → GST F5 box map
 
-| From the source | → Box |
+| From the source | → Box / field |
 |---|---|
+| GST registration number / UEN | `registration` |
+| Prescribed accounting period (start and end dates) | `period.start`, `period.end` |
 | Total standard-rated supplies (value, excl. GST) | `box1_standard_rated_supplies` |
 | Total zero-rated supplies | `box2_zero_rated_supplies` |
 | Total exempt supplies | `box3_exempt_supplies` |

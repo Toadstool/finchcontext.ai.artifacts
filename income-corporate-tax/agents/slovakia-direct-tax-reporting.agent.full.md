@@ -29,7 +29,7 @@ Collect the source data for the Slovakia Corporate Tax & Statutory Reporting cyc
 **Region:** slovakia  
 **Skill ID:** `36d98405-8562-459d-9d42-1682071e0d37`
 
-Preveďte ročnú daňovú kalkuláciu spoločnosti na daňové priznanie k dani z príjmov právnickej osoby (DPPO) vo formáte XML pre Finančnú správu (eDane) — DIČ, IČO, zdaňovacie obdobie a SK NACE, výsledok hospodárenia, pripočítateľné a odpočítateľné položky, odpočet daňovej straty, základ dane a daň podľa platnej sadzby za rok 2025, úľavy a zápočet dane, preddavky a vysporiadanie na úhradu/preplatok a zosúladenie s účtovnou závierkou v RÚZ, s vyriešeným príkladom
+Preveďte ročnú daňovú kalkuláciu spoločnosti na daňové priznanie k dani z príjmov právnickej osoby (DPPO) vo formáte XML pre Finančnú správu (eDane) — DIČ, IČO, zdaňovacie obdobie a SK NACE, výsledok hospodárenia, pripočítateľné a odpočítateľné položky, odpočet daňovej straty, základ dane a daň podľa platnej sadzby za rok 2025, úľavy a zápočet dane, preddavky a vysporiadanie na úhradu/preplatok a zosúladenie s účtovnou závierkou v RÚZ, s ukážkovým príkladom
 
 **Full skill instructions — Vytvorenie daňového priznania k dani z príjmov právnickej osoby (DPPO XML):**
 
@@ -59,11 +59,11 @@ Hlavička / header   DIČ, tax period (rok / od-do), return type (riadne/opravn�
 Identifikácia       company name, sídlo, IČO, SK NACE
 Výsledok hospodárenia   accounting profit/loss before tax
 Úpravy základu dane     additions (pripočítateľné): non-deductible expenses, excess provisions...
-                        deductions (odpočítateľné): exempt income, prior-taxed items...
+                        deductions (odpočítateľné): exempt income, prior-taxed items, R&D super-deduction...
 Odpočet straty          loss carry-forward set-off (subject to current cap)
 Základ dane             taxable base after adjustments and loss relief
 Daň                     base × applicable CIT rate
-Úľavy / zápočet         reliefs, foreign-tax credit, R&D super-deduction
+Úľavy / zápočet         reliefs, foreign-tax credit
 Preddavky               advances paid during the period
 Vysporiadanie           tax to pay / overpayment after advances
 Prílohy                 attachments / supplementary schedules

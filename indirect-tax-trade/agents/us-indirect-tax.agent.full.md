@@ -71,7 +71,7 @@ Convert export shipment documents into the Electronic Export Information dataset
 | From the source | → EEI element |
 |---|---|
 | Exporter name/EIN/address | `usppi.name`, `usppi.id` (EIN), `usppi.address` |
-| Foreign buyer | `ultimateConsignee.*` + `consigneeType` |
+| Foreign buyer | `ultimateConsignee.*` (including `type`) |
 | Related-party flag | `relatedParty` |
 | Departure date / port / mode / carrier | `transport.*` |
 | Product code | `lines[].scheduleB` (10-digit) |
@@ -93,7 +93,7 @@ Example Machinery Inc, EIN 12-3456789, 500 Industrial Way, Houston TX 77001
 Sold to: Maquinaria del Sur S.A., Av. Reforma 100, Mexico City, MX (unrelated)
 2 industrial centrifugal pumps, Schedule B 8413.70.2005, 480 kg net,
 unit price $8,400 — total $16,800; inland freight to Port of Houston $400.
-Ocean via carrier SCAC EXMP, ETD 2026-07-20, no export license required (EAR99).
+Ocean (containerized) via carrier SCAC EXMP, ETD 2026-07-20, no export license required (EAR99).
 ```
 
 ### Output — EEI dataset (AESDirect-ready)
@@ -105,7 +105,7 @@ Ocean via carrier SCAC EXMP, ETD 2026-07-20, no export license required (EAR99).
   "ultimateConsignee": { "name": "Maquinaria del Sur S.A.", "address": "Av. Reforma 100, Mexico City", "country": "MX", "type": "direct_consumer" },
   "relatedParty": false,
   "routedExport": false,
-  "transport": { "mode": "40", "modeMeaning": "vessel", "carrierScac": "EXMP", "portOfExport": "5301", "portMeaning": "Houston, TX", "departureDate": "2026-07-20", "destinationCountry": "MX" },
+  "transport": { "mode": "11", "modeMeaning": "vessel, containerized", "carrierScac": "EXMP", "portOfExport": "5301", "portMeaning": "Houston, TX", "departureDate": "2026-07-20", "destinationCountry": "MX" },
   "lines": [
     {
       "scheduleB": "8413702005",
@@ -124,7 +124,7 @@ Ocean via carrier SCAC EXMP, ETD 2026-07-20, no export license required (EAR99).
 }
 ```
 
-*Normalisation notes:* EIN `12-3456789` → `123456789`; Schedule B dotted `8413.70.2005` → `8413702005`; **value = 16,800 + 400 inland freight = 17,200** (FTR §30.6 — recomputed, not the bare invoice total); mode `40` = vessel; `C33` = No License Required, carried from the user's EAR99 statement.
+*Normalisation notes:* EIN `12-3456789` → `123456789`; Schedule B dotted `8413.70.2005` → `8413702005`; **value = 16,800 + 400 inland freight = 17,200** (FTR §30.6 — recomputed, not the bare invoice total); mode `11` = vessel, containerized; `C33` = No License Required, carried from the user's EAR99 statement.
 
 ---
 
@@ -151,11 +151,12 @@ EEI filing
 
 | Code | Mode |
 |---|---|
-| `10` | Vessel, containerized (some guides: use 10/11 per AESTIR) |
-| `40` | Vessel (non-specified) — *verify against current AESTIR appendix* |
-| `41` | Air |
-| `30` | Truck |
-| `20` | Rail |
+| `10` | Vessel, non-containerized |
+| `11` | Vessel, containerized |
+| `40` | Air, non-containerized |
+| `41` | Air, containerized |
+| `30` | Truck, non-containerized |
+| `20` | Rail, non-containerized |
 
 ### Export information code (selection)
 
@@ -194,7 +195,7 @@ EEI filing
 - [ ] License code/ECCN taken from the user's determination — never inferred by the AI
 - [ ] Reminder issued: file in ACE AESDirect, obtain the ITN pre-departure, annotate the transport document
 
-*Last updated: 2026-07-04 — verify the current AESTIR appendices (mode, EIC and license-code lists), Schedule B revision and FTR thresholds at census.gov/trade and cbp.gov before filing.*
+*Last updated: 2026-09-27 — verify the current AESTIR appendices (mode, EIC and license-code lists), Schedule B revision and FTR thresholds at census.gov/trade and cbp.gov before filing.*
 
 > **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
 
@@ -234,7 +235,7 @@ Convert import invoice and arrival data into the CBP Form 7501 entry-summary dat
 ## Conversion procedure
 
 1. **Read the source.** Accept the commercial invoice / packing list (extracted text), the arrival notice (importing carrier, vessel, port, dates), and the classification sheet (HTS numbers, rates, any FTA claim). Ask for the importer of record number and bond type if missing.
-2. **Build the header (blocks 1–28)** — entry number (11-digit filer code + entry + check digit), entry type, port code, dates (entry, import, export), transport (mode, carrier, B/L), country of origin and export, and the parties (IOR, consignee, surety/bond).
+2. **Build the header (blocks 1–26)** — entry number (3-character filer code + 7-digit entry number + check digit), entry type, port code, dates (entry, import, export), transport (mode, carrier, B/L), country of origin and export, and the parties (IOR, consignee, surety/bond).
 3. **Build each HTS line (column 27–34 blocks)** — HTS 10-digit, line description, quantities in the HTS units, **entered value** (transaction value: price paid + assists/packing − allowed deductions like international freight when included), rate, and special-program indicator for any FTA claim.
 4. **Recompute duty per line** — ad valorem (value × rate), specific (quantity × rate), or compound.
 5. **Recompute fees** — **MPF** 0.3464% of entered value (min/max per current CBP notice) and **HMF** 0.125% for vessel imports; add any ADD/CVD if the user supplies a case number and rate.
@@ -249,19 +250,19 @@ Convert import invoice and arrival data into the CBP Form 7501 entry-summary dat
 |---|---|
 | Filer + entry number | 1 (Entry Number) |
 | Entry type 01 | 2 |
-| Port of entry code | 5 |
-| Import/entry dates | 3, 7 |
-| Bond / surety | 4 |
-| B/L or AWB | 9 |
+| Port of entry code | 6 |
+| Import/entry dates | 7, 11 |
+| Bond / surety | 4, 5 |
+| B/L or AWB | 12 |
 | Country of origin / export | 10, 14 |
-| Importing carrier + mode | 12, 13, 16 |
+| Importing carrier + mode | 8, 9 |
 | Importer of record no. / consignee no. | 23, 22 |
 | HTS number + description | 27–28 |
 | Quantity in HTS units | 29 (A) |
 | Entered value | 30 (A) |
 | Rate / SPI | 31, 27 prefix |
 | Duty + fees per line | 32 |
-| Totals | 35 (entered value), 37 (duty), 38 (other), 39 (fees), 40 (total) |
+| Totals | 35 (entered value), 37 (duty), 38 (tax), 39 (other: MPF/HMF fees), 40 (total) |
 
 ---
 
@@ -300,7 +301,7 @@ price paid USD 14,400 FOB Shanghai. No FTA claim. Entry no. 316-1234567-8.
       "lineNo": 1,
       "hts": "6912004400",
       "description": "Ceramic mugs",
-      "quantity": { "value": 1200, "unit": "DOZ_PCS_CONVERTED", "note": "confirm HTS unit (doz. pcs.) and convert: 1200 pcs = 100 doz" },
+      "quantity": { "value": 100, "unit": "DOZ_PCS_CONVERTED", "note": "confirm HTS unit (doz. pcs.) and convert: 1200 pcs = 100 doz" },
       "enteredValue": 14400,
       "spi": null,
       "rate": { "type": "ad_valorem", "pct": 9.8 },
@@ -352,7 +353,7 @@ Entry summary (7501)
 | `11` | Informal |
 | `21` | Warehouse |
 
-### Mode of transport (block 16, selection)
+### Mode of transport (block 9, selection)
 
 | Code | Mode |
 |---|---|
@@ -393,7 +394,7 @@ Entry summary (7501)
 - [ ] Totals equal the sum of lines; filing deadline (release + 10 working days) and ACH payment noted
 - [ ] Dataset reviewed by the licensed broker / IOR before ABI transmission
 
-*Last updated: 2026-07-04 — verify the current MPF min/max amounts, HTS revision, and 7501 block instructions (CBP Form 7501 Instructions / CATAIR AE chapter) at cbp.gov before filing.*
+*Last updated: 2026-09-27 — verify the current MPF min/max amounts, HTS revision, and 7501 block instructions (CBP Form 7501 Instructions / CATAIR AE chapter) at cbp.gov before filing.*
 
 > **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
 
@@ -424,7 +425,7 @@ Convert booking and supplier data into the ISF-10 dataset keyed to the lowest bi
 
 ## When this applies
 
-- Every ocean shipment destined to the US (including FROB and IE/TE moves, which use the shorter ISF-5 — flag those, don't build them here).
+- Every ocean shipment destined to the US (except FROB and IE/TE moves, which use the shorter ISF-5 — flag those, don't build them here).
 - Gathering the 10 elements from the commercial chain: PO, supplier master, forwarder booking, HTS classification.
 - Not the entry (7501 skill) and not the export EEI (AES skill).
 

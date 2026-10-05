@@ -469,12 +469,12 @@ Convert financial statements into SEC EDGAR Inline XBRL — facts (nonFraction/n
 ## Worked example (one revenue fact, inline)
 
 ```html
-<!-- "$1,234" thousands of revenue for FY2025 -->
+<!-- "$1,234" thousands of revenue for FY2025; contextRef FY2025 = duration 2025-01-01..2025-12-31, entity CIK 0001234567; unitRef usd = iso4217:USD -->
 Revenue:
 <ix:nonFraction
    name="us-gaap:Revenues"
-   contextRef="FY2025"            <!-- duration 2025-01-01..2025-12-31, entity CIK 0001234567 -->
-   unitRef="usd"                  <!-- iso4217:USD -->
+   contextRef="FY2025"
+   unitRef="usd"
    decimals="-3"
    scale="3"
    format="ixt:num-dot-decimal">1,234</ix:nonFraction>
@@ -498,7 +498,7 @@ With contexts/units declared in the hidden `<ix:header>` (`FY2025` period + enti
 
 ---
 
-*Last updated: 2026-05-31 — the US-GAAP taxonomy and EDGAR Filer Manual update annually; confirm the current taxonomy year, element selection, iXBRL formatting, and EDGAR submission rules against the current SEC EDGAR Filer Manual and FASB taxonomy before filing.*
+*Last updated: 2026-09-27 — the US-GAAP taxonomy and EDGAR Filer Manual update annually; confirm the current taxonomy year, element selection, iXBRL formatting, and EDGAR submission rules against the current SEC EDGAR Filer Manual and FASB taxonomy before filing.*
 
 > **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
 

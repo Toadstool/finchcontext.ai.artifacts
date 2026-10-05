@@ -41,7 +41,7 @@ Convert a Swedish AB's books into INK2 SRU files — INFO.SRU plus BLANKETTER.SR
 **Region:** sweden  
 **Skill ID:** `8fc224ee-63d7-4800-a8b2-0d77fb5bad63`
 
-Convert a Sweden taxpayer's income and asset profile into a prioritized tax-optimization plan (JSON) — legal levers with their statutory basis, estimated saving, eligibility and deadline.
+Convert a Swedish taxpayer's income and asset profile into a prioritized tax-optimization plan (JSON) — legal levers with their statutory basis, estimated saving, eligibility and deadline.
 
 [View skill details →](/ai-artifacts/income-corporate-tax/skills/build-sweden-tax-optimization-plan.html)
 

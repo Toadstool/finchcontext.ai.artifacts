@@ -55,7 +55,7 @@ Convert trade-income data into the German Gewerbesteuererklärung — §8 add-ba
 **Region:** germany  
 **Skill ID:** `53d3cf30-f5ef-4af1-ab88-71bbbaaab224`
 
-Konvertieren Sie den Jahresabschluss eines Unternehmens in die Offenlegung als XBRL/XML nach der Taxonomie des Digitalen Finanzberichts (DiFin) — Bilanz, Gewinn- und Verlustrechnung und Anhang, Stammdaten und Geschäftsjahr, größenabhängige Erleichterungen — eingereicht zur Veröffentlichung über die Unternehmensregister-/Bundesanzeiger-Meldung (company-data filing seit 2022), mit durchgearbeitetem Beispiel
+Konvertieren Sie den Jahresabschluss eines Unternehmens in die Offenlegung als XBRL/XML nach der Taxonomie des Digitalen Finanzberichts (DiFin) — Bilanz, Gewinn- und Verlustrechnung und Anhang, Stammdaten und Geschäftsjahr, größenabhängige Erleichterungen — eingereicht zur Veröffentlichung über das Unternehmensregister (seit 2022 Einreichung beim Betreiber des Unternehmensregisters), mit Beispiel
 
 [View skill details →](/ai-artifacts/reporting-audit/skills/generate-bundesanzeiger-offenlegung-xbrl.html)
 

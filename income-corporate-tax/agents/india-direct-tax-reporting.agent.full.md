@@ -672,7 +672,7 @@ xbrli:xbrl
 ### Input — audited financials (₹, in lakhs)
 
 ```
-CIN L17110MH1973PLC019786, Sample Industries Ltd, FY 2025-04-01 to 2026-03-31, INR, Lakhs, Ind-AS
+CIN L99999MH2000PLC123456, Sample Industries Ltd, FY 2025-04-01 to 2026-03-31, INR, Lakhs, Ind-AS
   Equity 8,500 ; Non-current liabilities 3,200 ; Current liabilities 2,300 → Equity & liabilities 14,000
   Non-current assets 9,000 ; Current assets 5,000 → Assets 14,000
   Revenue from operations 22,000 ; Total expenses 18,500 ; Profit before tax 3,500 ;
@@ -692,13 +692,13 @@ CIN L17110MH1973PLC019786, Sample Industries Ltd, FY 2025-04-01 to 2026-03-31, I
       xlink:href="http://www.mca.gov.in/XBRL/2025/IndAS/CnI/IndAS-CnI-entry.xsd"/>
   <xbrli:context id="iBS">
     <xbrli:entity>
-      <xbrli:identifier scheme="http://www.mca.gov.in/CIN">L17110MH1973PLC019786</xbrli:identifier>
+      <xbrli:identifier scheme="http://www.mca.gov.in/CIN">L99999MH2000PLC123456</xbrli:identifier>
     </xbrli:entity>
     <xbrli:period><xbrli:instant>2026-03-31</xbrli:instant></xbrli:period>
   </xbrli:context>
   <xbrli:context id="dPL">
     <xbrli:entity>
-      <xbrli:identifier scheme="http://www.mca.gov.in/CIN">L17110MH1973PLC019786</xbrli:identifier>
+      <xbrli:identifier scheme="http://www.mca.gov.in/CIN">L99999MH2000PLC123456</xbrli:identifier>
     </xbrli:entity>
     <xbrli:period><xbrli:startDate>2025-04-01</xbrli:startDate><xbrli:endDate>2026-03-31</xbrli:endDate></xbrli:period>
   </xbrli:context>

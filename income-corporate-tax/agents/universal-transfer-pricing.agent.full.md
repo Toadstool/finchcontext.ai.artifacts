@@ -185,7 +185,7 @@ Convert intercompany and benchmarking data into a structured OECD Local File —
 
 **Region:** Global
 **Category:** Transfer Pricing — OECD BEPS Action 13 Local File
-**Does:** Takes a entity's intercompany transactions, functional analysis inputs and benchmarking data and produces a structured **Local File** dataset — the local entity, its controlled transactions, the functional/risk analysis, the selected transfer-pricing method and the arm's-length results — following the OECD Transfer Pricing Documentation (Annex II to Chapter V) outline.
+**Does:** Takes an entity's intercompany transactions, functional analysis inputs and benchmarking data and produces a structured **Local File** dataset — the local entity, its controlled transactions, the functional/risk analysis, the selected transfer-pricing method and the arm's-length results — following the OECD Transfer Pricing Documentation (Annex II to Chapter V) outline.
 **Standard:** OECD Transfer Pricing Guidelines, BEPS Action 13, Local File (Annex II, Chapter V)
 
 > The AI assembles and structures the Local File from your data; it does **not** replace a qualified transfer-pricing analysis or local-law specifics. Content, thresholds and the filing/retention deadline vary by country (many require it with, or on demand after, the corporate tax return). Validate against local TP documentation rules and ensure the benchmarking supports the arm's-length conclusion.
@@ -222,7 +222,7 @@ Convert intercompany and benchmarking data into a structured OECD Local File —
 | Functions / assets / risks | `controlledTransactions[].far` |
 | Selected method + PLI | `controlledTransactions[].method` |
 | Comparables / arm's-length range | `controlledTransactions[].economicAnalysis` |
-| Tested result | `controlledTransactions[].testedResult` |
+| Tested result | `controlledTransactions[].testedResult` (+ computed `withinRange`) |
 
 ---
 
@@ -371,13 +371,15 @@ Convert MNE constituent-entity data into the OECD GIR XML — jurisdictional ETR
 
 | From the source | → GIR element |
 |---|---|
+| Sending entity / transmitting country / message type | `GIR/MessageSpec` (`SendingEntityIN`, `TransmittingCountry`, `MessageType`) |
 | Filing MNE group name / UPE | `GIR/MNEGroup/UPE/Name`, `.../TIN` |
-| Reporting fiscal year | `GIR/ReportingPeriod` |
-| Constituent entity name/TIN/jurisdiction | `CEDetails/ConstituentEntity` (`Name`, `TIN`, `ResCountryCode`) |
+| Reporting fiscal year | `GIR/MessageSpec/ReportingPeriod` |
+| Constituent entity name/TIN/jurisdiction/type | `CEDetails/ConstituentEntity` (`Name`, `TIN`, `ResCountryCode`, `EntityType`) |
 | Per-jurisdiction GloBE income | `JurisdictionalReporting/.../GloBEIncome` |
 | Adjusted covered taxes | `JurisdictionalReporting/.../AdjustedCoveredTaxes` |
 | Computed ETR | `.../ETR` |
 | Substance-based income exclusion | `.../SBIE` |
+| Excess profit (net GloBE income − SBIE) | `.../ExcessProfit` |
 | Top-up tax | `.../TopUpTaxAmount` |
 | QDMTT paid | `.../QDMTT` |
 | Safe-harbour election | `.../SafeHarbour/Type` |
@@ -388,7 +390,7 @@ Convert MNE constituent-entity data into the OECD GIR XML — jurisdictional ETR
 
 ```
 GIR
-├── MessageSpec        (SendingEntity, TransmittingCountry, ReportingPeriod, MessageType)
+├── MessageSpec        (SendingEntityIN, TransmittingCountry, ReportingPeriod, MessageType)
 └── MNEGroup
     ├── UPE            (Name, TIN, ResCountryCode)
     ├── CEDetails      (each ConstituentEntity: Name, TIN, ResCountryCode, EntityType)

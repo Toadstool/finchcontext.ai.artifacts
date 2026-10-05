@@ -55,7 +55,7 @@ Převeďte roční data o sražené a zálohové dani na vyúčtování daně z 
 **Region:** czech  
 **Skill ID:** `789096f3-390b-47f1-81c3-799649442072`
 
-Převeďte konsolidovanou výroční zprávu podle IFRS na ESEF inline XBRL (XHTML + vložený XBRL) — jednotný evropský formát pro emitenty na regulovaném trhu: značkování primárních výkazů po jednotlivých položkách a blokové značkování příloh, kontexty (období + LEI), měnové jednotky, ukotvení rozšiřujících prvků na taxonomii IFRS/ESEF, sazení výpočtové linkbase a validace, s příkladem pro zveřejnění (dohled ČNB)
+Převeďte konsolidovanou výroční zprávu podle IFRS na ESEF inline XBRL (XHTML + vložený XBRL) — jednotný evropský formát pro emitenty na regulovaném trhu: značkování primárních výkazů po jednotlivých položkách a blokové značkování příloh, kontexty (období + LEI), měnové jednotky, ukotvení rozšiřujících prvků na taxonomii IFRS/ESEF, kontrola součtů ve výpočtové linkbase a validace, s příkladem pro zveřejnění (dohled ČNB)
 
 [View skill details →](/ai-artifacts/reporting-audit/skills/build-cnb-esef-xhtml.html)
 
