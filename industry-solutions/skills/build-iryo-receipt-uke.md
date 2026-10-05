@@ -47,7 +47,7 @@ SY  傷病名          diagnosis (傷病名コード / ICD-aligned), 開始日, 
 ## Worked example (outline)
 
 ```
-IR  点数表=1(医科), 医療機関コード=…, 請求年月=2026-01, 提出先=社会保険診療報酬支払基金
+IR  点数表=1(医科), 医療機関コード=…, 請求年月=2026-02(2026-01診療分), 提出先=社会保険診療報酬支払基金
 RE  患者 外来, 給付割合=70/30
 HO  保険者番号=06123456, 記号・番号=…, 一部負担金=… 
 SY  傷病名=急性上気道炎, 開始日=2026-01-08, 主病
@@ -72,4 +72,4 @@ Emitted as `RECEIPTC.UKE` and submitted via online請求 to 支払基金 / 国�
 
 ---
 
-*Last updated: 2026-06-02 — the MHLW 記録条件仕様, point tariffs (診療報酬改定), and master code tables change on a fixed revision cycle; confirm the current UKE record spec, masters, and submission rules against current 支払基金 (ssk.or.jp) / 国保中央会 guidance before use.*
+*Last updated: 2026-09-27 — the MHLW 記録条件仕様, point tariffs (診療報酬改定), and master code tables change on a fixed revision cycle; confirm the current UKE record spec, masters, and submission rules against current 支払基金 (ssk.or.jp) / 国保中央会 guidance before use.*
