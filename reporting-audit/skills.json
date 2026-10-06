@@ -131,7 +131,7 @@
     {
       "uuid": "0c087cf3-4247-4360-abfa-159e56030cef",
       "name": "Construir la Contabilidad Electrónica (Catálogo + Balanza) XML",
-      "description": "Convierta el catálogo de cuentas y la balanza en los entregables XML de Contabilidad Electrónica del SAT (Anexo 24) —el Catálogo de Cuentas (catalogocuentas:Catalogo) con código agrupador y el Balanza de Comprobación mensual (BCE:Balanza) con saldos inicial, debe, haber y final—, firmados con la e.firma (FIEL) y enviados por el Buzón Tributario, con reglas de cálculo y un ejemplo trabajado",
+      "description": "Convierta el catálogo de cuentas y la balanza en los entregables XML de Contabilidad Electrónica del SAT (Anexo 24) —el Catálogo de Cuentas (catalogocuentas:Catalogo) con código agrupador y la Balanza de Comprobación mensual (BCE:Balanza) con saldos inicial, debe, haber y final—, firmados con la e.firma (FIEL) y enviados por el Buzón Tributario, con reglas de cálculo y un ejemplo trabajado",
       "tags": [
         "mexico",
         "méxico",
@@ -525,7 +525,6 @@
         "ifrs",
         "mnb",
         "bet",
-        "ksei",
         "lei",
         "eves beszamolo",
         "magyarorszag",
@@ -763,7 +762,7 @@
         "israel",
         "bkmvdata",
         "saf-t",
-        "mvne-ahid",
+        "mivne-ahid",
         "build"
       ],
       "region": "israel",
