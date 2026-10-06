@@ -46,6 +46,7 @@ Encaissements (services): opération SVC-77, encaissé 2026-09-15, 1,200 TTC, ex
 Récap: total base 20% 50,000 ; total exonéré 30,000
 ```
 Transmitted to the DGFiP through the certified PDP; totals reconcile with the CA3 for the period and pre-fill the VAT return.
+
 ---
 ## Validation checklist
 - [ ] Émetteur SIREN/SIRET and numéro de TVA intracommunautaire present

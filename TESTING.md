@@ -38,7 +38,9 @@ Location: `tests/structural/*.test.mjs`, shared loader in `tests/lib/skills.mjs`
 - **`content.test.mjs`** — each skill starts with an H1, has a `## Skill:`
   restatement (the build extracts HowTo steps from headings), a fenced code
   block, a worked-example section, a validation checklist, and a `Last updated`
-  footer. The template is enforced for **every** skill — `SECTION_EXCEPTIONS`
+  footer. It also rejects setext headings: a line of text directly above a
+  `---` rule renders as an H2, so it needs a blank line before the rule. The
+  template is enforced for **every** skill — `SECTION_EXCEPTIONS`
   (in `tests/lib/skills.mjs`) is currently empty; add an entry only with a
   reviewed justification, never to silence a fixable gap.
 - **`build.test.mjs`** — the site is built up front by `tests/lib/global-setup.mjs`

@@ -42,6 +42,7 @@ Ligne 2: TVA client BE0987654394, régime 30 (services B2B), montant 12,000
 Récap: total régime 21 = 80,000 ; total régime 30 = 12,000 ; 2 lignes
 ```
 Uploaded as EMEBI-XML (or keyed) into DEBWEB2 and transmitted to the DGDDI; totals tie to CA3 exempt intra-EU lines.
+
 ---
 ## Validation checklist
 - [ ] Declarant SIREN, period (month/year), flux = expédition, type = ERTVA correct
