@@ -28,13 +28,13 @@ index.xml (DataSet)
       URL                      data file name in the ZIP (e.g. buchungen.csv)
       Name / Description       human label of the table
       Validity / Range         date range covered
-      DecimalSymbol / Digit    "," and "."
-      VariableLength / Fixed   record format
+      DecimalSymbol / DigitGroupingSymbol   "," and "."
+      VariableLength / FixedLength          record format
       VariablePrimaryKey       key column(s)
-      Column (per field)
+      VariableColumn / FixedColumn (per field)
          Name, Description, DataType (Numeric/AlphaNumeric/Date)
          Accuracy (decimals), Format (date mask), MaxLength
-ZIP package: index.xml + Gdpdu-01-09-2004.dtd + the data files
+ZIP package: index.xml + gdpdu-01-09-2004.dtd + the data files
 ```
 
 ---
@@ -58,7 +58,10 @@ Table "Buchungen" -> buchungen.csv (variable length, ; delimiter, decimal ",")
    Column Datum     Date          Format DD.MM.YYYY
    Column Konto     AlphaNumeric  MaxLength 8
    Column Betrag    Numeric       Accuracy 2
-ZIP: index.xml + Gdpdu-01-09-2004.dtd + buchungen.csv + konten.csv
+Table "Konten" -> konten.csv (variable length, ; delimiter)
+   Column Konto     AlphaNumeric  MaxLength 8   (primary key)
+   Column Bezeichnung AlphaNumeric MaxLength 60
+ZIP: index.xml + gdpdu-01-09-2004.dtd + buchungen.csv + konten.csv
 ```
 
 The package is handed to the Betriebsprüfer for IDEA import; table totals reconcile to the GuV/Bilanz and the VAT returns for 2025.
@@ -77,4 +80,4 @@ The package is handed to the Betriebsprüfer for IDEA import; table totals recon
 
 ---
 
-*Last updated: 2026-06-04 — confirm the current schema/version, identifiers, rounding, and deadline against current authority (bmf.bund.de / GoBD) guidance before use.*
+*Last updated: 2026-09-27 — confirm the current schema/version, identifiers, rounding, and deadline against current authority (bmf.bund.de / GoBD) guidance before use.*

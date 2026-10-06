@@ -63,13 +63,13 @@ ImageKey, VolumeLabel, FullPath\Image.tif, DocBreak(Y/blank), , , PageCount
 - `PageCount` appears on the document's first page.
 
 ```
-ABC000001,VOL001,\IMAGES\001\ABC000001.tif,Y,,,3
-ABC000002,VOL001,\IMAGES\001\ABC000002.tif,,,,
+ABC000001,VOL001,\IMAGES\001\ABC000001.tif,Y,,,1
+ABC000002,VOL001,\IMAGES\001\ABC000002.tif,Y,,,3
 ABC000003,VOL001,\IMAGES\001\ABC000003.tif,,,,
-ABC000004,VOL001,\IMAGES\001\ABC000004.tif,Y,,,1
+ABC000004,VOL001,\IMAGES\001\ABC000004.tif,,,,
 ```
 
-(A 3-page document `ABC000001–003` then a 1-page document `ABC000004`.)
+(A 1-page document `ABC000001` then a 3-page document `ABC000002–004`.)
 
 ---
 
@@ -87,10 +87,10 @@ ABC000004,VOL001,\IMAGES\001\ABC000004.tif,Y,,,1
 
 ```
 þBEGBATESþ¶þENDBATESþ¶þBEGATTACHþ¶þENDATTACHþ¶þCUSTODIANþ¶þFROMþ¶þSUBJECTþ¶þDATESENTþ¶þNATIVEPATHþ¶þPAGECOUNTþ
-þABC000001þ¶þABC000003þ¶þABC000001þ¶þABC000004þ¶þDoe, Janeþ¶þjane@acme.comþ¶þQ1 forecastþ¶þ01/15/2025þ¶þ\NATIVE\001\ABC000001.msgþ¶þ3þ
+þABC000001þ¶þABC000001þ¶þABC000001þ¶þABC000004þ¶þDoe, Janeþ¶þjane@acme.comþ¶þQ1 forecastþ¶þ01/15/2025þ¶þ\NATIVE\001\ABC000001.msgþ¶þ1þ
 ```
 
-(Email `ABC000001–ABC000003` with a one-page attachment `ABC000004`; family range `BEGATTACH ABC000001 → ENDATTACH ABC000004`. These are the same four pages as the OPT sample above.)
+(One-page email `ABC000001` with a three-page attachment `ABC000002–ABC000004`; family range `BEGATTACH ABC000001 → ENDATTACH ABC000004`. These are the same four pages as the OPT sample above.)
 
 ---
 

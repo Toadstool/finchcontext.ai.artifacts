@@ -45,10 +45,10 @@ Data rows: one per line item, each ending []
 ```
 LEDES1998B[]
 INVOICE_DATE|INVOICE_NUMBER|...|CLIENT_MATTER_ID[]
-20260531|INV-2026-044|ACME|M-1001|3120.00|20260501|20260531|May fees|1|F|3.00|0.00|975.00|20260512|L210|||TK-07|Review disclosure docs|FIRM01|325.00|J Smith|Associate|M-1001[]
-20260531|INV-2026-044|ACME|M-1001|3120.00|...|2|E|1.00|0.00|45.00|20260520|||E118|Court filing fee|FIRM01|45.00|||M-1001[]
+20260531|INV-2026-044|ACME|M-1001|1020.00|20260501|20260531|May fees|1|F|3.00|0.00|975.00|20260512|L320||A104|TK-07|Review disclosure docs|FIRM01|325.00|J Smith|Associate|M-1001[]
+20260531|INV-2026-044|ACME|M-1001|1020.00|20260501|20260531|May fees|2|E|1.00|0.00|45.00|20260520||E112|||Court filing fee|FIRM01|45.00|||M-1001[]
 ```
-Invoice total £3,120.00 reconciles to line totals; uploaded to the client's e-billing portal.
+Invoice total £1,020.00 (975.00 + 45.00) reconciles to line totals; uploaded to the client's e-billing portal.
 
 ---
 ## Validation checklist
@@ -61,4 +61,4 @@ Invoice total £3,120.00 reconciles to line totals; uploaded to the client's e-b
 - [ ] VAT handled per client e-billing requirements
 
 ---
-*Last updated: 2026-06-04 — confirm the current LEDES 1998B layout, UTBMS code set and client e-billing rules against current authority (ledes.org) guidance before use.*
+*Last updated: 2026-09-27 — confirm the current LEDES 1998B layout, UTBMS code set and client e-billing rules against current authority (ledes.org) guidance before use.*
