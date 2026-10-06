@@ -67,6 +67,7 @@ IPTReturn
 ├── standardRate   (premiums, rate, tax)
 ├── higherRate     (premiums, rate, tax)
 ├── adjustments    (credits, refunds, prior-period)
+├── exemptPremiumsForReconciliation   (not taxed)
 └── netTaxPayable
 ```
 

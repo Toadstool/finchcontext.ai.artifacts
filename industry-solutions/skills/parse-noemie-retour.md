@@ -37,13 +37,14 @@ Récapitulatif: nb factures payées / rejetées, total payé, total rejeté
 ## Worked example (outline)
 ```
 En-tête: caisse 751, PS RPPS 10100000001, date retour 2026-05-20
-Virement réf VIR2026051200 : total payé 138.40, date 2026-05-21
+Virement réf VIR2026051200 : total payé 17.50, date 2026-05-21
 Facture lot 042 / fact 0007 : NIR 1 85 05 75 116 084, soins 2026-05-02,
    demandé 25.00, payé 17.50 (RSP: ticket modérateur 30%)
 Facture lot 042 / fact 0008 : demandé 23.00, payé 0.00, rejet code 21 (droits clos)
 Récap: 1 payée, 1 rejetée; total payé 17.50
 ```
 Rejected invoice 0008 is queued for correction and re-télétransmission; paid lines clear the FSE receivable.
+
 ---
 ## Validation checklist
 - [ ] Émetteur (caisse) and destinataire (PS RPPS/AM/FINESS) identified
@@ -54,4 +55,4 @@ Rejected invoice 0008 is queued for correction and re-télétransmission; paid l
 - [ ] Rejects routed for correction and re-télétransmission
 - [ ] Return pulled from the correct SESAM-Vitale/AMO exchange channel
 ---
-*Last updated: 2026-06-04 — confirm the current NOEMIE 580 / RSP return layout, reason codes, and reconciliation rules against current Assurance Maladie (ameli.fr) and SESAM-Vitale guidance before use.*
+*Last updated: 2026-09-27 — confirm the current NOEMIE 580 / RSP return layout, reason codes, and reconciliation rules against current Assurance Maladie (ameli.fr) and SESAM-Vitale guidance before use.*
