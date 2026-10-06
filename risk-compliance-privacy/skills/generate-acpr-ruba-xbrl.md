@@ -43,6 +43,7 @@ Fact: ratio de solvabilité CET1 = 0.145 (pure)
 COREP own funds total tie-out; AnaCredit instruments in companion flow
 ```
 Validated against the RUBA/EBA taxonomy and uploaded to OneGate for transmission to the ACPR / Banque de France.
+
 ---
 ## Validation checklist
 - [ ] Entity identified by CIB and LEI; correct date d'arrêté and period type

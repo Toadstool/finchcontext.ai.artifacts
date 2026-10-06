@@ -111,7 +111,7 @@ Draft (excerpt):
 # Contextual Review — CA Breach-Notice Draft
 **Audience:** affected CA consumers · **Purpose:** § 1798.82 individual notice
 **Lens:** legal (rule set: Cal. Civ. Code § 1798.82(d), user-supplied)
-**Recommendation: HOLD** — blockers F1–F4 (statutory content missing). Flag to counsel.
+**Recommendation: HOLD** — blockers F1–F3 (statutory content missing). Flag to counsel.
 
 | # | Sev | Where | Issue → why it matters → recommended edit |
 |---|-----|-------|---|
@@ -184,7 +184,7 @@ context-review v1
 - **Rules in, rules out** — every finding cites the criterion it breaches; a concern with no criterion behind it is a `minor` suggestion at most, clearly labelled as such.
 - **Why-it-matters is audience-specific** — written in terms of the profiled reader and purpose, not generic quality ("the reader cannot judge their exposure", not "this is unclear").
 - **Every finding gets a concrete edit** — quoted replacement text or a one-line instruction; never just "improve this".
-- **Verdict is mechanical** — any `blocker` ⇒ `hold`; only `major`/`minor` ⇒ `send-after-edits`; none ⇒ `send`.
+- **Verdict is mechanical** — any `blocker` ⇒ `hold`; otherwise any `major` ⇒ `send-after-edits`; only `minor` findings or none ⇒ `send`.
 - Under `financial`, recompute every figure against supplied source data; under `legal`, review only against confirmed, user-supplied rule text and route conclusions to counsel.
 
 ---

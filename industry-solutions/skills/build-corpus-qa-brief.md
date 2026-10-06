@@ -51,9 +51,9 @@
 | Retrieval report | `retrieval.method`, `retrieval.terms[]`, `retrieval.scope`, `retrieval.hits` |
 | Evidence bearing on the question | `evidence[]` → `{ claim, docId, ref, verification }` |
 | Excluded near-matches | `nearMisses[]` → `{ docId, why }` |
-| Conflicting facts | `conflicts[]` → `{ subject, positionA, positionB, refs[] }` |
+| Conflicting facts | `conflicts[]` → `{ subject, positionA, positionB, refs[], note }` |
 | The synthesis | `answer.direct`, `answer.detail`, `answer.arithmetic` (aggregates) |
-| Search limits + plan ledger | `coverage.statement`, `coverage.searchedDocs`, `coverage.corpusDocs` |
+| Search limits + plan ledger | `coverage.statement`, `coverage.searchedDocs`, `coverage.corpusDocs`, `coverage.gaps` |
 | Overall assessment | `confidence.code`, `confidence.reason` |
 
 ---
@@ -120,7 +120,7 @@ amendment's precedence is a legal judgement, not a corpus fact.
 | Amended: 90 days' notice, any time | D0490115 §2 | full text ✓ |
 
 **Coverage:** searched the full digest layer — 4,210,000 digested documents of
-5,000,000 inventoried (790,000 are duplicates/excluded/unreadable per the corpus
+5,000,000 inventoried (790,000 are duplicates/excluded/convert-first per the corpus
 ledger). 41 Nordica hits; 3 bearing on the question; 1 near-miss listed.
 **Confidence: HIGH** — all load-bearing claims verified against full text; known
 conflict disclosed. Not covered: the 302 unreadable scans pending OCR could

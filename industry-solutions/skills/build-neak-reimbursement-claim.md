@@ -40,7 +40,7 @@ summary       Σ gross, Σ co-payment, Σ claimed subsidy for the period
 header:  NEAK pharmacy code=<ID>, period=2026-05, type=eredeti, version=<current>
 item:    TTT=<kód>, qty 1, eRecept ref=<EESZT id>, jogcím=<kód>
          gross 3,000 HUF − co-payment 900 HUF = claimed subsidy 2,100 HUF
-summary: Σ claimed subsidy = 2,100 HUF (period total)
+summary: Σ gross = 3,000 HUF, Σ co-payment = 900 HUF, Σ claimed subsidy = 2,100 HUF (period total)
 ```
 Submitted to NEAK for the settlement period; reconciled against EESZT dispensing events and the subsidy register before payment.
 

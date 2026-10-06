@@ -2,7 +2,13 @@
 // template so the build (HowTo steps, FAQ, copy-to-clipboard) works and readers
 // get a consistent document.
 import { describe, it, expect } from "vitest";
+import { marked } from "marked";
 import { allSkills, readSkillBody, SECTION_EXCEPTIONS } from "../lib/skills.mjs";
+
+// A line of text directly above a `---` (or `===`) line is a setext heading in
+// Markdown, so a closing sentence written right above a section rule renders
+// as an H2. Skills use ATX headings only.
+const SETEXT_RAW = /\n {0,3}(?:=+|-+)[ \t]*\n*$/;
 
 const skills = allSkills();
 
@@ -18,6 +24,14 @@ describe("skill document structure", () => {
 
       it("has a '## Skill:' restatement (drives the build's step extraction)", () => {
         expect(/^##\s+Skill:/m.test(md)).toBe(true);
+      });
+
+      it("has no setext heading (text directly above a `---` rule renders as an H2)", () => {
+        const setext = marked
+          .lexer(md, { gfm: true })
+          .filter((t) => t.type === "heading" && SETEXT_RAW.test(t.raw))
+          .map((t) => t.text.slice(0, 80));
+        expect(setext).toEqual([]);
       });
 
       const wantCode = !SECTION_EXCEPTIONS.codeBlock.has(rel);

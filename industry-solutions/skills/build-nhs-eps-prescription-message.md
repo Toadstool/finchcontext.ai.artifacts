@@ -41,7 +41,7 @@ Provenance / digital signature (Smartcard / advanced electronic signature)
 ## Worked example (outline)
 ```
 Acute prescription, prescriber GMC 1234567 at GP practice ODS A12345
-  Patient NHS 943 476 5919, Amoxicillin 500mg capsules (dm+d AMP code), qty 21
+  Patient NHS 943 476 5919, Amoxicillin 500mg capsules (dm+d VMP code), qty 21
   Dosage: 1 capsule three times a day for 7 days
   Nominated dispenser ODS FA123 (community pharmacy)
   Signed via Smartcard -> sent to Spine EPS endpoint
@@ -59,4 +59,4 @@ Submitted to the NHS Spine via the EPS (FHIR) API; the dispenser downloads it at
 - [ ] Message conforms to **SCCI0052** / current EPS FHIR profile
 
 ---
-*Last updated: 2026-06-04 — confirm the current schema/version, identifiers, coding and standards against current authority (nhs.uk / NHS Digital EPS API) guidance before use.*
+*Last updated: 2026-09-27 — confirm the current schema/version, identifiers, coding and standards against current authority (nhs.uk / NHS England EPS API) guidance before use.*

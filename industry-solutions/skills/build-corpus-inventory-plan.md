@@ -40,7 +40,7 @@
 4. **Choose tiers** — assign each document class a processing tier: `T1 full-digest` (substantive documents), `T2 light-digest` (routine/templated documents — same schema, shorter budgets), `T3 convert-first` (OCR/transcribe, then re-enter as T1/T2). Tiers change *depth*, never *coverage*: every non-excluded document is digested.
 5. **Cut the shards and batches** — pick a batch size the run environment can hold (documents per run or tokens per run). Compute `batches = ceil(docs ÷ batchSize)` per tier, group batches into named shards (`shard-0001` …), and define the deterministic assignment rule (e.g. sort by path, fill sequentially) so any worker can reproduce the layout.
 6. **Fix the digest contract** — state the digest schema version (`corpus-digest v1`), the topic taxonomy (supplied or drafted), and the per-record budgets the map runs must obey, so every batch's output merges cleanly.
-7. **Build the coverage ledger** — the invariant of the whole job: `inventory = to-digest + duplicates + excluded + convert-first`, with each bucket's count recomputed from the rules above. Include the QA sample plan (e.g. re-digest a random 0.5 % of batches and compare).
+7. **Build the coverage ledger** — the invariant of the whole job: `inventory = to-digest + duplicates + excluded + convert-first`, with each bucket's count recomputed from the rules above. Include the QA sample plan (e.g. re-digest a random 0.5% of batches and compare).
 8. **Model the workload** — runs required, runs per worker per day, elapsed days at the stated parallelism; show the arithmetic. **Emit the output** per the schema below and **validate** against the checklist.
 
 ---
@@ -53,10 +53,11 @@
 | Checksums / name-size-date | `dedupe.method`, `dedupe.estimatedDuplicates` |
 | Exclusion rules applied | `exclusions[]` → `{ rule, count }` |
 | Tier assignment rules | `tiers[]` → `{ tier, appliesTo, depth, docCount }` |
-| Batch capacity constraint | `batching.batchSize`, `batching.batches`, `batching.shards[]` |
-| Goal & question types | `digestContract.schema`, `digestContract.taxonomy[]`, `digestContract.qaFields[]` |
+| Batch capacity constraint | `batching.batchSize`, `batching.batches`, `batching.shards[]`, `batching.assignment` |
+| Goal & question types | `digestContract.schema`, `digestContract.taxonomy[]`, `digestContract.qaFields[]`, `digestContract.budgets` |
 | Ledger arithmetic | `coverageLedger` (all buckets + `checksum` row) |
-| Workers & deadline | `workload.runs`, `workload.parallelism`, `workload.elapsedDays` |
+| Workers & deadline | `workload.runs`, `workload.parallelism`, `workload.runsPerDay`, `workload.elapsedDays` |
+| QA sample policy | `qaPlan` (sample %, method, divergence threshold) |
 
 ---
 
@@ -75,7 +76,7 @@ Extension counts (from export): pdf 1,910,000 · msg/eml 2,300,000 · docx 410,0
 xlsx 210,000 · tif/jpg (no text layer) 140,000 · other/system 30,000
 Exact-duplicate sha256 matches: 620,000 rows (12.4%)
 Goal: corpus summary by topic & counterparty; Q&A over obligations, dates, amounts.
-Capacity: 200 documents per digest run; 40 parallel runs/day sustained.
+Capacity: 200 documents per digest run; 40 parallel workers, each sustaining 25 runs/day.
 ```
 
 ### After profiling + rules (intermediate)
@@ -98,7 +99,7 @@ Capacity: 200 documents per digest run; 40 parallel runs/day sustained.
                       "checksum": "620000 + 30000 + 140000 + 4210000 = 5000000 ✓" },
   "batching": { "batchSize": 200, "batches": 21050, "assignment": "sort by path, fill sequentially",
                 "shards": "211 shards of ≤100 batches (shard-0001 … shard-0211)" },
-  "workload": { "runs": 21050, "parallelism": 40, "runsPerDay": 40,
+  "workload": { "runs": 21050, "parallelism": 40, "runsPerDay": 25,
                 "elapsedDays": "ceil(21050 ÷ (40 × 25 runs/worker/day)) = 22" }
 }
 ```
@@ -109,8 +110,8 @@ Capacity: 200 documents per digest run; 40 parallel runs/day sustained.
 # Corpus Plan — Archive Summarization & Q&A · corpus-plan v1 · 2026-07-21
 
 **Inventory:** 5,000,000 docs · 3.42 TB · emails 46% · pdf 38% · office 12% · images 3% · system <1%
-**Coverage ledger:** 620,000 duplicates + 30,000 excluded + 140,000 convert-first
-+ 4,210,000 to digest = **5,000,000 ✓** (recomputed)
+**Coverage ledger:** 620,000 duplicates + 30,000 excluded + 140,000 convert-first +
+4,210,000 to digest = **5,000,000 ✓** (recomputed)
 
 **Tiers:** T1 full digest — 1,650,000 · T2 light digest — 2,560,000 · T3 OCR-then-digest — 140,000
 **Batching:** 200 docs/run → **21,050 batches** in 211 shards; assignment = path-sorted, sequential.
