@@ -413,7 +413,7 @@ Assemble a party's inventory of electronically stored information into a complet
 
 ---
 ## When this applies
-- Multi-track cases (typically outside the Business & Property Courts disclosure pilot/PD57AD) where the parties must address electronic disclosure under **CPR 31**.
+- Multi-track cases (typically outside the Business & Property Courts, where PD57AD applies instead) where the parties must address electronic disclosure under **CPR 31**.
 - Ordered or agreed to be completed and served, usually **not less than 14 days before** the first Case Management Conference.
 - Must be verified by a **statement of truth** signed by a person with knowledge of the ESI.
 

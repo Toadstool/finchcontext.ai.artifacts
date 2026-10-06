@@ -608,7 +608,7 @@ Convert a processed document set into Concordance DAT (delimited metadata) + Opt
 **Does:** Takes a processed ESI document set and assembles the **Concordance DAT** (delimited metadata) and **Opticon OPT** (image cross-reference) load files — the de-facto standard pair for importing documents, metadata, and images into Concordance, Relativity, and most review platforms.
 **Spec:** Concordance DAT (Concordance default delimiters) + Opticon OPT image load file (industry standard)
 
-> DAT/OPT is an **industry convention**, not a published government schema. The single most common failure is **delimiter handling** — Concordance's defaults are non-printable ASCII characters chosen so they never collide with document text. Always confirm the **receiving party's load-file specification** (field list, order, delimiters, date format, path style) before delivery; many ESI protocols dictate it exactly.
+> DAT/OPT is an **industry convention**, not a published government schema. The single most common failure is **delimiter handling** — Concordance's defaults are unusual ASCII/extended-ASCII characters (20, 254, 174) chosen so they rarely collide with document text. Always confirm the **receiving party's load-file specification** (field list, order, delimiters, date format, path style) before delivery; many ESI protocols dictate it exactly.
 
 ---
 
@@ -628,9 +628,10 @@ Convert a processed document set into Concordance DAT (delimited metadata) + Opt
 |---|---|---|
 | Field separator | `¶` | 20 (0x14) |
 | Text qualifier (quote) | `þ` | 254 (0xFE) |
-| In-field newline / multi-value | `®` | 174 (0xAE) |
+| In-field newline (replaces a hard line break inside a value) | `®` | 174 (0xAE) |
+| Multi-value separator | `;` | 59 (0x3B) |
 
-The **first row of the DAT is the header** (field names, same delimiters). Every value is wrapped in the text qualifier; multi-value fields (e.g. multiple recipients) separate entries with the newline character.
+The **first row of the DAT is the header** (field names, same delimiters). Every value is wrapped in the text qualifier; multi-value fields (e.g. multiple recipients) separate entries with the multi-value separator (`;`), and any line break inside a value is replaced with the newline character (`®`).
 
 ---
 
@@ -687,10 +688,10 @@ ABC000004,VOL001,\IMAGES\001\ABC000004.tif,Y,,,1
 
 ```
 þBEGBATESþ¶þENDBATESþ¶þBEGATTACHþ¶þENDATTACHþ¶þCUSTODIANþ¶þFROMþ¶þSUBJECTþ¶þDATESENTþ¶þNATIVEPATHþ¶þPAGECOUNTþ
-þABC000001þ¶þABC000001þ¶þABC000001þ¶þABC000002þ¶þDoe, Janeþ¶þjane@acme.comþ¶þQ1 forecastþ¶þ01/15/2025þ¶þ\NATIVE\001\ABC000001.msgþ¶þ1þ
+þABC000001þ¶þABC000003þ¶þABC000001þ¶þABC000004þ¶þDoe, Janeþ¶þjane@acme.comþ¶þQ1 forecastþ¶þ01/15/2025þ¶þ\NATIVE\001\ABC000001.msgþ¶þ3þ
 ```
 
-(Email `ABC000001` with a one-page attachment `ABC000002`; family range `BEGATTACH ABC000001 → ENDATTACH ABC000002`.)
+(Email `ABC000001–ABC000003` with a one-page attachment `ABC000004`; family range `BEGATTACH ABC000001 → ENDATTACH ABC000004`. These are the same four pages as the OPT sample above.)
 
 ---
 
@@ -698,7 +699,7 @@ ABC000004,VOL001,\IMAGES\001\ABC000004.tif,Y,,,1
 
 - [ ] **Receiving party's load-file spec confirmed** (field list/order, delimiters, date format, path style, time zone)
 - [ ] DAT header row present; every data row has the **same field count** and order as the header
-- [ ] Concordance delimiters consistent (field ¶ 20 / quote þ 254 / multi-value ® 174) or the agreed alternates
+- [ ] Concordance delimiters consistent (field ¶ 20 / quote þ 254 / newline ® 174 / multi-value ; 59) or the agreed alternates
 - [ ] `BEGBATES`/`ENDBATES` match the OPT page ranges and `DocBreak=Y` boundaries
 - [ ] **Family** fields `BEGATTACH`/`ENDATTACH` set for every family member
 - [ ] `NATIVEPATH`/`TEXTPATH`/image paths resolve to real files; hashes present
@@ -707,7 +708,7 @@ ABC000004,VOL001,\IMAGES\001\ABC000004.tif,Y,,,1
 
 ---
 
-*Last updated: 2026-05-31 — DAT/OPT is an industry convention; confirm the exact field set, delimiters, date/time format, path style, and the OPT layout against the receiving party's load-file specification / ESI protocol before use.*
+*Last updated: 2026-09-27 — DAT/OPT is an industry convention; confirm the exact field set, delimiters, date/time format, path style, and the OPT layout against the receiving party's load-file specification / ESI protocol before use.*
 
 > **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
 

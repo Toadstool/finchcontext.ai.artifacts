@@ -732,16 +732,18 @@ If a hash, count, or transfer record is missing or ambiguous, **ask** — do not
 
 | From the source | → Manifest / log field |
 |---|---|
+| Matter name, collecting party, collection window | `matter.name`, `matter.collectedBy`, `matter.window` |
+| Item reference (`COL-001`, `COL-002`, … one per manifest row) | `items[].id` (repeated in `custodyLog[].item`) |
 | Custodian name | `items[].custodian` |
 | Data source + type | `items[].source`, `items[].sourceType` |
 | Tool / method | `items[].method` |
 | Collector | `items[].collectedBy` |
 | Collection date | `items[].collectedOn` |
-| Item & doc counts | `items[].itemCount`, `items[].docCount` |
+| Item & doc counts | `items[].itemCount`; `items[].docCount` only when the tool reports documents separately from items (omitted in the worked example) |
 | Volume | `items[].sizeGB` |
 | Acquisition hash | `items[].hash.value`, `items[].hash.algorithm` |
-| Transfer events | `custodyLog[]` (from, to, at, medium, verifiedHash, match) |
-| Exceptions | `exceptions[]` (item, type, disposition) |
+| Transfer events | `custodyLog[]` (item, from, to, at, medium, verifiedHash, match) |
+| Exceptions | `exceptions[]` (custodian, source, type, disposition) |
 
 ---
 
@@ -772,7 +774,8 @@ If a hash, count, or transfer record is missing or ambiguous, **ask** — do not
 ## Calculation rules
 
 - **Hash match** = acquisition hash equals every later verification hash for the same item (same algorithm). Any mismatch is a blocking flag.
-- **Totals**: `totalItems = Σ items[].itemCount`, `totalDocs = Σ items[].docCount`, `totalGB = Σ items[].sizeGB` (2 decimals). Recompute; never copy a printed grand total.
+- **Totals**: `totals.items = Σ items[].itemCount`, `totals.docs = Σ items[].docCount` (only when `docCount` is reported), `totals.sizeGB = Σ items[].sizeGB` (2 decimals). Recompute; never copy a printed grand total.
+- **Flags**: `totals.hashMismatches` = number of `custodyLog[]` events with `match: false`; `totals.openExceptions` = number of `exceptions[]` not yet resolved.
 - **Chain completeness**: every item must have an unbroken, chronologically ordered custody chain from acquisition to current holder — a gap (receiving party of one event ≠ releasing party of the next) is a flag.
 
 ---
@@ -839,7 +842,7 @@ Checks shown: totals 48,210 + 12,050 + 30,400 = 90,660 items; 22.40 + 9.10 + 3.7
 
 ---
 
-*Last updated: 2026-07-11 — collection tooling and hash conventions vary by vendor; confirm the tool's export fields and the receiving party's verification procedure, and align the manifest with the matter's FRCP 26(f) ESI protocol before certifying.*
+*Last updated: 2026-09-27 — collection tooling and hash conventions vary by vendor; confirm the tool's export fields and the receiving party's verification procedure, and align the manifest with the matter's FRCP 26(f) ESI protocol before certifying.*
 
 > **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
 

@@ -81,6 +81,7 @@ TaxSubtotal 20%: base 1,000.00, TVA 200.00
 LegalMonetaryTotal: HT 1,000.00, TVA 200.00, TTC 1,200.00
 ```
 Validated against EN 16931 + French CTC rules and transmitted to the buyer through the certified PDP; lifecycle statuses and VAT data are reported to the DGFiP.
+
 ---
 ## Validation checklist
 - [ ] Format is a socle format (UBL 2.1 / CII / Factur-X) aligned to EN 16931
@@ -155,6 +156,7 @@ Encaissements (services): opération SVC-77, encaissé 2026-09-15, 1,200 TTC, ex
 Récap: total base 20% 50,000 ; total exonéré 30,000
 ```
 Transmitted to the DGFiP through the certified PDP; totals reconcile with the CA3 for the period and pre-fill the VAT return.
+
 ---
 ## Validation checklist
 - [ ] Émetteur SIREN/SIRET and numéro de TVA intracommunautaire present
@@ -390,6 +392,7 @@ Ligne 2: TVA client BE0987654394, régime 30 (services B2B), montant 12,000
 Récap: total régime 21 = 80,000 ; total régime 30 = 12,000 ; 2 lignes
 ```
 Uploaded as EMEBI-XML (or keyed) into DEBWEB2 and transmitted to the DGDDI; totals tie to CA3 exempt intra-EU lines.
+
 ---
 ## Validation checklist
 - [ ] Declarant SIREN, period (month/year), flux = expédition, type = ERTVA correct
