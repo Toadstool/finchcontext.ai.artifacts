@@ -70,10 +70,12 @@ If the Upjohn warning status is unknown, **ask** — its presence is material to
 ### Input — interview notes
 
 ```
-Witness: R. Patel, Deal Desk Analyst. Date 2026-02-26. Interviewers: J. Okafor (counsel), L. Sims.
-Upjohn given and acknowledged. Topics: discount approvals, the Q1 deal, communications with A. Chen.
-Notes: Patel says he applied the discount after Chen's email; believed it was approved; "I never
-sign off on pricing myself." Will provide the approval thread. Calm, cooperative.
+Witness: R. Patel, Deal Desk Analyst. Date 2026-02-26, remote (video). Interviewers: J. Okafor
+(counsel), L. Sims (investigator). Upjohn given and acknowledged. Topics: discount approvals, the
+Q1 deal, communications with A. Chen.
+Notes: Patel says he applied the discount after Chen's email proposing it; believed Chen had approved
+it; "I never sign off on pricing myself." Will provide the approval email thread. Calm, cooperative.
+Open: reconcile with CRM note OPP-8891; possible re-interview after document review.
 ```
 
 ### Output — interview memo (Markdown)

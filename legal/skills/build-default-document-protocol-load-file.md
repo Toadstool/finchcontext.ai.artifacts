@@ -15,7 +15,7 @@
 
 - Parties giving discovery in Federal Court proceedings (and courts adopting a similar protocol).
 - Exchange of a metadata load file plus a text folder and (where applicable) native/image folders.
-- Document IDs follow the agreed scheme (e.g. `PARTY.BOX.FOLDER.NNNNNN`).
+- Document IDs follow the agreed scheme (e.g. `PARTY.BOX.FOLDER.NNNN`).
 
 ---
 
@@ -55,7 +55,9 @@ If a required field (Document ID, document date) is missing or a family relation
 | Email/document type | `DOCUMENT_TYPE` |
 | Author / from | `AUTHOR` |
 | To / Cc / Bcc | `RECIPIENT` / `COPYEE` / `BCC` |
+| Subject / title | `SUBJECT` |
 | Custodian | `CUSTODIAN` |
+| Number of pages | `PAGES` |
 | Extracted text path | `TEXT_PATH` |
 | Native file path | `NATIVE_PATH` |
 
@@ -101,7 +103,8 @@ discovery exchange
 ```
 Doc ABC.001.001.0001  Email  2026-01-15  From: jane@acme.com  To: bob@beta.com, sam@beta.com
    Subject "Settlement, draft terms"  Custodian: Jane Doe  2 pages
-Doc ABC.001.001.0002  Attachment (of 0001)  2026-01-14  Title "Draft terms v3.docx"  3 pages
+Doc ABC.001.001.0002  Attachment (of 0001)  2026-01-14  Title "Draft terms v3.docx"  Author: jane@acme.com
+   Custodian: Jane Doe  3 pages
 ```
 
 ### Output — DDMP load file (CSV)
