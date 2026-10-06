@@ -51,13 +51,14 @@ If a required field (invoice number, client ID, line total) is missing, **ask** 
 | Invoice number | `INVOICE_NUMBER` |
 | Client ID | `CLIENT_ID` |
 | Matter ID | `LAW_FIRM_MATTER_ID` |
+| Invoice description (or a billing-period summary) | `INVOICE_DESCRIPTION` |
 | Line total | `LINE_ITEM_TOTAL` |
 | UTBMS task code | `LINE_ITEM_TASK_CODE` |
 | UTBMS activity/expense code | `LINE_ITEM_ACTIVITY_CODE` / `LINE_ITEM_EXPENSE_CODE` |
 | Hours / units | `LINE_ITEM_NUMBER_OF_UNITS` |
 | Rate | `LINE_ITEM_UNIT_COST` |
 | Timekeeper | `TIMEKEEPER_ID` / `TIMEKEEPER_NAME` / `TIMEKEEPER_CLASSIFICATION` |
-| GST rate / amount | `LINE_ITEM_TAX_RATE` / `LINE_ITEM_TAX_TOTAL` |
+| GST rate / amount | Forward charge: a separate tax line (`EXP/FEE/INV_ADJ_TYPE` = `E`, e.g. code `E124`); reverse charge: not added to the invoice total, as in the worked example. `LINE_ITEM_TAX_RATE` / `LINE_ITEM_TAX_TOTAL` only if the client's spec adds them (they are not among the 24 LEDES 1998B fields) |
 
 ---
 
@@ -71,7 +72,7 @@ LEDES1998B[]
 ...
 ```
 
-Every data row has the same field count as the header and ends with `[]`.
+Every data row has the same field count as the header (24 in LEDES 1998B) and ends with `[]`.
 
 ---
 
@@ -84,9 +85,11 @@ Every data row has the same field count as the header and ends with `[]`.
 | `L120` | Analysis / strategy |
 | `L210` | Pleadings |
 | `A102` | Research |
+| `A103` | Draft/revise |
 | `A104` | Review/analyze |
 | `E101` | Copying |
 | `E106` | Online research |
+| `E124` | Other (e.g. a separate tax line, where GST is charged on the invoice) |
 
 ### Indian GST on legal services (illustrative)
 
