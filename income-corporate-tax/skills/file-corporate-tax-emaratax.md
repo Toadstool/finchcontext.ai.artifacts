@@ -40,7 +40,7 @@ Net tax payable
 
 - **Taxable income = accounting net profit ± adjustments**: add back non-deductible expenses, remove **exempt income** (e.g. qualifying dividends / participation exemption), apply the **interest deduction limitation**, and make **transfer-pricing** arm's-length adjustments for related-party/connected-person dealings.
 - **Rate:** **0%** on taxable income up to **AED 375,000**, **9%** above. A **Qualifying Free Zone Person** pays **0% on Qualifying Income** and 9% on non-qualifying income — the split must be substantiated (substance, de minimis).
-- **Small Business Relief:** if revenue is under the threshold (AED 3m, for the eligible periods) the person may elect to be treated as having **no taxable income** — simplifying the return.
+- **Small Business Relief:** if revenue does not exceed the threshold (AED 3m, for the eligible periods) the person may elect to be treated as having **no taxable income** — simplifying the return.
 - **Tax groups:** a UAE tax group files a single consolidated return (eliminating intra-group transactions) where elected.
 - Amounts in **AED**; the figures must reconcile to the financial statements; a **foreign tax credit** may reduce the liability.
 
@@ -67,11 +67,11 @@ Submitted via EmaraTax within 9 months of the period end.
 - [ ] **Corporate Tax TRN** registered; tax period and entity type (incl. **Free Zone** status) correct
 - [ ] Taxable income = accounting profit ± adjustments (add-backs, **exempt income**, interest limitation, TP)
 - [ ] **Rate** applied: 0% up to AED 375,000, 9% above; **Free Zone Qualifying Income** split substantiated where claimed
-- [ ] **Small Business Relief** election considered/applied if under the revenue threshold
+- [ ] **Small Business Relief** election considered/applied if revenue does not exceed the threshold
 - [ ] Tax-group consolidation handled where elected; foreign tax credit applied
 - [ ] Figures **reconcile to the financial statements**; AED amounts
 - [ ] Filed and paid via **EmaraTax within 9 months** of the period end
 
 ---
 
-*Last updated: 2026-05-31 — UAE Corporate Tax rules (Free Zone Qualifying Income, Small Business Relief thresholds, interest limitation) are evolving via FTA decisions; confirm the current rates, reliefs, and return structure against current FTA EmaraTax (tax.gov.ae) guidance before use.*
+*Last updated: 2026-09-27 — UAE Corporate Tax rules (Free Zone Qualifying Income, Small Business Relief thresholds, interest limitation) are evolving via FTA decisions; confirm the current rates, reliefs, and return structure against current FTA EmaraTax (tax.gov.ae) guidance before use.*

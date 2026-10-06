@@ -44,11 +44,11 @@
 | Country of origin / export | 10, 14 |
 | Importing carrier + mode | 8, 9 |
 | Importer of record no. / consignee no. | 23, 22 |
-| HTS number + description | 27–28 |
-| Quantity in HTS units | 29 (A) |
-| Entered value | 30 (A) |
-| Rate / SPI | 31, 27 prefix |
-| Duty + fees per line | 32 |
+| HTS number + description | 29 (A), 28 |
+| Quantity in HTS units | 31 |
+| Entered value | 32 (A) |
+| Rate / SPI | 33 (A), 27 prefix |
+| Duty + fees per line | 34 |
 | Totals | 35 (entered value), 37 (duty), 38 (tax), 39 (other: MPF/HMF fees), 40 (total) |
 
 ---

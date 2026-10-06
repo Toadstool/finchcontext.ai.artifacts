@@ -7,7 +7,7 @@
 **Does:** Takes commercial shipment data (invoice, packing list, transport docs) and produces a structured **SAD / Single-Window** import (or export) declaration dataset — HS classification, customs-value build-up from the Incoterm, origin/preference, procedure codes, and per-item duty/VAT lines, aligned with the **WCO Data Model** and the EU SAD box structure.
 **Schema version:** WCO Data Model 3.x / EU Single Administrative Document (Annex B UCC-IA box set)
 
-> The AI assembles the declaration dataset from your documents; it does not transmit to a customs authority and is **not** a customs-broker substitute. HS classification, valuation method, and preference eligibility carry legal liability — have a licensed customs broker confirm the classification, procedure codes and valuation before lodging in the national system (e.g. EU AES/ICS2 national import systems, CDS, ABI/ACE).
+> The AI assembles the declaration dataset from your documents; it does not transmit to a customs authority and is **not** a customs-broker substitute. HS classification, valuation method, and preference eligibility carry legal liability — have a licensed customs broker confirm the classification, procedure codes and valuation before lodging in the national system (e.g. EU Member States' national import/export systems, CDS, ABI/ACE).
 
 ---
 
