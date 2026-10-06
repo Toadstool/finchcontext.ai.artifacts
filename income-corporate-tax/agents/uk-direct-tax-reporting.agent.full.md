@@ -29,7 +29,7 @@ Collect the source data for the United Kingdom Corporate Tax & Statutory Reporti
 **Region:** uk  
 **Skill ID:** `a251d823-b869-4fa2-ad71-aacffe4bab51`
 
-Convert subcontractor payment and deduction records into the HMRC Construction Industry Scheme CIS300 monthly return GovTalk XML — IRmark/EmpRefs envelope, per-subcontractor gross payment, materials and deduction at 20%/30%/0% (verified/unverified/gross), verification numbers, monthly declarations, mandatory nil returns from 6 April 2026, and a worked example due by the 19th
+Convert subcontractor payment and deduction records into the HMRC Construction Industry Scheme CIS300 monthly return GovTalk XML — IRmark/EmpRefs envelope, per-subcontractor gross payment, materials and deduction at 20%/30%/0% (verified/unverified/gross), verification numbers, monthly declarations, mandatory nil returns from 6 April 2026, the 19th-of-the-month deadline, and a worked example
 
 **Full skill instructions — Build CIS300 Monthly Return (Construction Industry Scheme) XML:**
 

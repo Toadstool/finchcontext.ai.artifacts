@@ -294,7 +294,7 @@ Summary:
 
 ```
 Matter 2025-014 (hold issued 2025-03-01, ACTIVE) — 12 custodians, grace 5 business days
-Summary: 10/12 acknowledged (83%); 2 overdue; 1 in escalation; 1 departed-at-risk
+Summary: 9/12 acknowledged (75%); 2 overdue; 1 in escalation; 1 departed-at-risk
 Exceptions:
   R. Roe      overdue 9 days, 2 reminders → ESCALATE (system hold applied, so data preserved)
   T. Smith    not acknowledged, DEPARTED 2025-04-15 → DEPARTED-AT-RISK: confirm mailbox was
@@ -317,7 +317,7 @@ Exceptions:
 
 ---
 
-*Last updated: 2026-05-31 — confirm grace-period and escalation thresholds with counsel; the report supports a reasonable-steps showing under FRCP 37(e) but does not itself satisfy the preservation duty. Verify hold-system export fields against your platform (Exterro/Relativity/ZL/Purview).*
+*Last updated: 2026-09-27 — confirm grace-period and escalation thresholds with counsel; the report supports a reasonable-steps showing under FRCP 37(e) but does not itself satisfy the preservation duty. Verify hold-system export fields against your platform (Exterro/Relativity/ZL/Purview).*
 
 > **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
 

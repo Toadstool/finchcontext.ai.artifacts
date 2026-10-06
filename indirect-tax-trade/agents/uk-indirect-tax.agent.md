@@ -55,7 +55,7 @@ Assemble a business's B2B supplies of goods moved from Northern Ireland to VAT-r
 **Region:** uk  
 **Skill ID:** `77f6114a-7d3e-45be-bfd5-5731765a678a`
 
-Assemble a business's movements of goods between Northern Ireland and the EU into the Intrastat supplementary declaration for HMRC's uktradeinfo service / CSV upload — 8-digit CN commodity codes, partner Member State, net mass and GBP values, NI-only scope and 2025 thresholds (Arrivals £500k / Dispatches £250k), with a worked example due by the 21st.
+Assemble a business's movements of goods between Northern Ireland and the EU into the Intrastat supplementary declaration for HMRC's uktradeinfo service / CSV upload — 8-digit CN commodity codes, partner Member State, net mass and GBP values, NI-only scope and 2025 thresholds (Arrivals £500k / Dispatches £250k), due by the 21st of the following month, with a worked example.
 
 [View skill details →](/ai-artifacts/indirect-tax-trade/skills/build-intrastat-ni-declaration.html)
 

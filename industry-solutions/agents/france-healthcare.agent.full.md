@@ -39,7 +39,7 @@ Transformez une synthèse patient en Volet de Synthèse Médicale (VSM) au forma
 
 **Region:** France
 **Category:** Health care
-**Does:** Takes a structured patient summary and assembles the **Volet de Synthèse Médicale (VSM)** as an **HL7 CDA R2** document conforming to the **CI-SIS** (Cadre d'Interopérabilité des Systèmes d'Information de Santé), identified by the patient **INS-i**, for deposit into the **DMP** within Mon espace santé via the ANS.
+**Does:** Takes a structured patient summary and assembles the **Volet de Synthèse Médicale (VSM)** as an **HL7 CDA R2** document conforming to the **CI-SIS** (Cadre d'Interopérabilité des Systèmes d'Information de Santé), identified by the patient's qualified **INS**, for deposit into the **DMP** within Mon espace santé via the ANS.
 **Spec:** ANS — CI-SIS / HL7 CDA R2 VSM template; INS identity (current version)
 
 > The **VSM** is the medical synthesis (problems, treatments, allergies, antecedents) authored by the treating physician and fed to the patient's **DMP** (Dossier Médical Partagé) inside **Mon espace santé**. It is a structured **CDA R2** document under the **CI-SIS**, with the patient identified by the qualified **INS** (matricule INS + OID). Element names below follow the CDA/CI-SIS VSM template, not a verbatim XSD.
@@ -54,7 +54,7 @@ Transformez une synthèse patient en Volet de Synthèse Médicale (VSM) au forma
 ```
 ClinicalDocument (CDA R2)
    templateId           CI-SIS VSM template OID
-   recordTarget/patient INS-i: id matricule + OID INS, nom de naissance, sexe, date naissance
+   recordTarget/patient INS: id matricule + OID INS, nom de naissance, sexe, date naissance
    author               PS: RPPS/identifiant national, Pro Santé Connect / CPS
    custodian            établissement / structure (FINESS/SIRET)
    structuredBody
@@ -66,7 +66,7 @@ ClinicalDocument (CDA R2)
 ```
 ---
 ## Data rules
-- The **INS-i** identity (matricule + OID, nom de naissance, prénom, sexe, date et lieu de naissance) must be **qualifiée** before the document is published; an unqualified identity must not be used.
+- The **INS** identity (matricule + OID, nom de naissance, prénom, sexe, date et lieu de naissance) must be **qualifiée** before the document is published; an unqualified identity must not be used.
 - Author and custodian carry **RPPS** (practitioner) and **FINESS/SIRET** (structure); authentication via **CPS / Pro Santé Connect**.
 - Clinical content is coded with reference terminologies (**CIM-10**, **SNOMED CT**, **CIP/ATC** for drugs) per CI-SIS jeux de valeurs.
 - The CDA must validate against the **CI-SIS VSM** template (schematron/MOS) before submission; UTF-8 encoding and required header elements present.
@@ -75,7 +75,7 @@ ClinicalDocument (CDA R2)
 ## Worked example (outline)
 ```
 ClinicalDocument templateId=CI-SIS VSM
-recordTarget INS: 1 85 05 75 116 084 (matricule INS, OID 1.2.250.1.213.1.4.8),
+recordTarget INS: 2 85 05 75 116 001 09 (matricule INS, OID 1.2.250.1.213.1.4.8),
    nom naissance MARTIN, F, 1985-05-12
 author RPPS 10100000001 (via Pro Santé Connect)
 custodian FINESS 750000001
@@ -84,6 +84,7 @@ Traitements: Metformine 1000 mg (CIP ...)
 Allergies: Pénicilline
 ```
 Validated against the CI-SIS VSM template and deposited into the patient's DMP in Mon espace santé via the ANS-referenced service.
+
 ---
 ## Validation checklist
 - [ ] Patient identified by **INS qualifiée** (matricule + OID, nom de naissance)
@@ -94,7 +95,7 @@ Validated against the CI-SIS VSM template and deposited into the patient's DMP i
 - [ ] Correct setId/versionNumber for update vs replacement in DMP
 - [ ] Submitted via a DMP/Mon espace santé-compatible LPS
 ---
-*Last updated: 2026-06-04 — confirm the current CI-SIS VSM CDA template, INS rules, terminologies, and DMP/Mon espace santé integration requirements against current ANS (ans.gouv.fr) guidance before use.*
+*Last updated: 2026-09-27 — confirm the current CI-SIS VSM CDA template, INS rules, terminologies, and DMP/Mon espace santé integration requirements against current ANS (ans.gouv.fr) guidance before use.*
 
 > **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
 
@@ -133,7 +134,7 @@ Convertissez un acte de soins en feuille de soins électronique (FSE) au format 
 ## Structure (B2 → records)
 
 ```
-Lot/Header  emetteur (PS) identifiers, organisme destinataire, dates, numéro de lot
+Lot/Header  émetteur (PS) identifiers, organisme destinataire, dates, numéro de lot
 FSE (per care sheet):
    Assuré/Bénéficiaire   NIR (numéro de sécurité sociale) + rang, date de naissance
                          caisse de rattachement (grand régime + caisse + centre)
@@ -152,7 +153,7 @@ FSE (per care sheet):
 - **Patient identification** — the **NIR + rang de naissance** and caisse de rattachement must come from the Carte Vitale; mismatches cause NOEMIE rejections.
 - **Act coding** — use **CCAM** for technical/procedural acts and **NGAP** for clinical acts; apply the official **base de remboursement** and any coefficient.
 - **Reimbursement split** — compute **part AMO** at the applicable **taux** (e.g. exonération for **ALD**, maternité, AT/MP), the **ticket modérateur**, **participation forfaitaire** and **franchises**, and the **part AMC** where a complémentaire is managed.
-- **Securisation** — the FSE is signed with the **CPS** and the Carte Vitale; an unsecured (dégradé) mode requires the SCOR scanned supporting pieces.
+- **Sécurisation** — the FSE is signed with the **CPS** and the Carte Vitale; an unsecured (dégradé) mode requires the SCOR scanned supporting pieces.
 - **SCOR** — attach scanned **pièces justificatives** (prescription, accord préalable) referenced from the FSE.
 
 ---
@@ -236,13 +237,14 @@ Récapitulatif: nb factures payées / rejetées, total payé, total rejeté
 ## Worked example (outline)
 ```
 En-tête: caisse 751, PS RPPS 10100000001, date retour 2026-05-20
-Virement réf VIR2026051200 : total payé 138.40, date 2026-05-21
+Virement réf VIR2026051200 : total payé 17.50, date 2026-05-21
 Facture lot 042 / fact 0007 : NIR 1 85 05 75 116 084, soins 2026-05-02,
    demandé 25.00, payé 17.50 (RSP: ticket modérateur 30%)
 Facture lot 042 / fact 0008 : demandé 23.00, payé 0.00, rejet code 21 (droits clos)
 Récap: 1 payée, 1 rejetée; total payé 17.50
 ```
 Rejected invoice 0008 is queued for correction and re-télétransmission; paid lines clear the FSE receivable.
+
 ---
 ## Validation checklist
 - [ ] Émetteur (caisse) and destinataire (PS RPPS/AM/FINESS) identified
@@ -253,7 +255,7 @@ Rejected invoice 0008 is queued for correction and re-télétransmission; paid l
 - [ ] Rejects routed for correction and re-télétransmission
 - [ ] Return pulled from the correct SESAM-Vitale/AMO exchange channel
 ---
-*Last updated: 2026-06-04 — confirm the current NOEMIE 580 / RSP return layout, reason codes, and reconciliation rules against current Assurance Maladie (ameli.fr) and SESAM-Vitale guidance before use.*
+*Last updated: 2026-09-27 — confirm the current NOEMIE 580 / RSP return layout, reason codes, and reconciliation rules against current Assurance Maladie (ameli.fr) and SESAM-Vitale guidance before use.*
 
 > **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
 

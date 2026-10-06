@@ -222,7 +222,7 @@ Alakítsa át a társaság éves beszámolóját elektronikus e-beszámoló adat
 ## When this applies
 
 - A company files its **approved** annual report electronically by the statutory deadline — generally within **5 months** of the balance-sheet date (by 31 May for a calendar year); some entities differ.
-- The submission includes the mérleg, eredménykimutatás, kiegészítő melléklet, and (where applicable) the auditor's report and a publication of the adózott eredmény allocation.
+- The submission includes the mérleg, eredménykimutatás, kiegészítő melléklet, and (where applicable) the auditor's report and the resolution on the adózott eredmény allocation.
 
 ---
 
