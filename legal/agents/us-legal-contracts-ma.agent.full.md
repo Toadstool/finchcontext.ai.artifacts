@@ -84,7 +84,7 @@ If a key clause is missing, record it as `null`/`not present` — do not infer a
 | Title / type | `title` / `type` |
 | Parties | `parties[]` |
 | Effective / term dates | `term{}` |
-| Renewal / notice | `term.renewal` / `term.noticePeriod` |
+| Renewal / notice | `term.renewal` / `term.noticePeriodDays` |
 | Value / payment | `commercials{}` |
 | Each key clause | `clauses{}` (summary + `ref`) |
 
@@ -135,7 +135,7 @@ Liability capped at 12 months' fees; no consequential damages (§11). Governed b
     "indemnity": null,
     "ip": null,
     "confidentiality": null,
-    "termination": { "summary": "Termination for convenience via non-renewal notice", "ref": "§12.1" },
+    "termination": { "summary": "Non-renewal only: either party may stop auto-renewal on 60 days' notice; no termination for convenience in the extract", "ref": "§12.1" },
     "governingLaw": { "summary": "New York", "ref": "§18" }
   }
 }
@@ -156,7 +156,7 @@ Checks shown: each present clause carries its section reference (`§14.2`, `§11
 
 ---
 
-*Last updated: 2026-06-20 — clause interpretation is contract- and jurisdiction-specific; an abstract is a summary, not legal advice — confirm key terms against the executed contract and with counsel before relying on the metadata for renewals or risk decisions.*
+*Last updated: 2026-09-27 — clause interpretation is contract- and jurisdiction-specific; an abstract is a summary, not legal advice — confirm key terms against the executed contract and with counsel before relying on the metadata for renewals or risk decisions.*
 
 > **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
 
@@ -231,7 +231,7 @@ If the playbook lacks a position for a clause present in the contract, **ask** o
 
 ## Calculation rules
 
-- Each reviewed clause yields a `status` of `meets-standard`, `within-fallback`, `deviation`, or `dealbreaker`.
+- Each reviewed clause yields a `status` of `meets-standard`, `within-fallback`, `deviation`, `dealbreaker`, or `no-playbook-position` (the playbook has no position for that clause).
 - **Risk** is taken from the playbook/risk scale; `dealbreaker` items are always escalated.
 - Every `deviation`/`dealbreaker` carries a **redline-ready note** with the preferred position.
 
@@ -259,7 +259,7 @@ Contract: Liability uncapped (§11). Governing law: England & Wales (§18). Paym
       "fallback": "Cap = 24 months' fees",
       "status": "dealbreaker",
       "risk": "high",
-      "note": "Reject uncapped liability. Insert cap at 12 months' fees (fallback 24); exclude consequential damages. (§11)"
+      "note": "Reject uncapped liability. Insert cap at 12 months' fees (fallback 24). (§11)"
     },
     {
       "topic": "Governing law",
@@ -277,7 +277,7 @@ Contract: Liability uncapped (§11). Governing law: England & Wales (§18). Paym
       "fallback": null,
       "status": "no-playbook-position",
       "risk": "low",
-      "note": "No playbook position; net 60 is commercially acceptable — confirm with finance. (§5)"
+      "note": "No playbook position for payment terms; refer net 60 to finance and the reviewing lawyer for a position. (§5)"
     }
   ]
 }
@@ -298,7 +298,7 @@ Checks shown: the uncapped liability and non-US governing law are flagged `dealb
 
 ---
 
-*Last updated: 2026-06-20 — review output depends on the organisation's playbook and is not legal advice; confirm risk ratings, fallback acceptability and final positions with the reviewing lawyer, and keep the playbook current.*
+*Last updated: 2026-09-27 — review output depends on the organisation's playbook and is not legal advice; confirm risk ratings, fallback acceptability and final positions with the reviewing lawyer, and keep the playbook current.*
 
 > **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
 
@@ -506,9 +506,9 @@ If a document's workstream or an issue's severity is unclear, **ask** — do not
 ```
 Target: Beacon LLC. Buy-side diligence.
  DR-1.2 Cap table (corporate) — clean
- DR-3.4 Top-10 customer contracts (commercial) — DR-3.4a has change-of-control termination → red flag (high; affects deal certainty)
- DR-5.1 IP assignment agreements (IP) — 2 founders' assignments missing → follow-up
- DR-7.3 Data processing agreements (data/privacy) — no SCCs for US transfer → red flag (medium)
+ DR-3.4 Top-10 customer contracts (commercial) — DR-3.4a has change-of-control termination → red flag (high; affects deal certainty / value)
+ DR-5.1 IP assignment agreements (IP) — 2 founders' assignments missing → red flag (medium; IP ownership) + follow-up
+ DR-7.3 Data processing agreements (data/privacy) — no SCCs for US transfer → red flag (medium; compliance risk / condition)
 ```
 
 ### Output — due-diligence index (CSV)
@@ -516,7 +516,7 @@ Target: Beacon LLC. Buy-side diligence.
 ```csv
 DOC_REF,TITLE,WORKSTREAM,ISSUE,SEVERITY,IMPACT,FOLLOW_UP
 DR-1.2,Cap table,Corporate,,,,
-DR-3.4,"Top-10 customer contracts",Commercial,"Change-of-control termination in a top customer contract",high,"Deal certainty / value",
+DR-3.4,"Top-10 customer contracts",Commercial,"Change-of-control termination in a top customer contract (DR-3.4a)",high,"Deal certainty / value",
 DR-5.1,IP assignment agreements,IP,"Two founders' IP assignments missing",medium,"IP ownership","Request executed founder assignments"
 DR-7.3,Data processing agreements,Data/Privacy,"No SCCs for US transfer",medium,"Compliance risk / condition",
 ```
@@ -620,9 +620,9 @@ If a rep calls for a schedule but no exceptions are supplied, **ask** or mark "N
 
 ```
 SPA reps calling for schedules:
- §3.7 Material Contracts — exceptions: MSA Atlas/Beacon (change-of-control termination) [DR-3.4a]
+ §3.7 Material Contracts — exceptions: MSA Atlas Corp / Beacon LLC dated 2026-03-01 (customer may terminate on a change of control) [DR-3.4a]
  §3.9 Litigation — exceptions: none
- §3.12 Intellectual Property — exceptions: 2 founder IP assignments outstanding [DR-5.1]
+ §3.12 Intellectual Property — exceptions: IP assignments outstanding for 2 founders (J. Okafor; M. Diaz), executed assignments to be delivered at or before Closing [DR-5.1]
 ```
 
 ### Output — disclosure schedules (Markdown)

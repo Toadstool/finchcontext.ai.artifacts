@@ -4,7 +4,7 @@
 
 **Region:** United States (the structure is jurisdiction-neutral)
 **Category:** Legal — Business of Law (matter budgeting)
-**Does:** Takes a matter plan and produces a structured **phased budget** on the ABA/**UTBMS** litigation (or transactional) code set — budgeted fees and hours by phase/task, with accruals-to-date, estimate-at-completion (EAC), and variance flags — for legal-spend management and outside-counsel budgeting.
+**Does:** Takes a matter plan and produces a structured **phased budget** on the ABA/**UTBMS** litigation (or transactional) code set — budgeted fees and hours by phase/task, with actuals-to-date, estimate-at-completion (EAC), and variance flags — for legal-spend management and outside-counsel budgeting.
 **Standard:** Legal Data Intelligence model (Business of Law — matter management / pricing) · ABA/UTBMS phase-task code set · LEDES
 
 > Phased budgeting maps planned work to **UTBMS** phases (e.g. L100 Case Assessment, L200 Pre-Trial Pleadings, L300 Discovery, L400 Trial Preparation) so budget-vs-actual can be tracked against the same codes that appear on LEDES invoices. The AI builds and tracks the budget from the inputs; rate and scope assumptions are confirmed by the matter owner.
@@ -52,7 +52,7 @@ If a phase's planned hours or rate is missing, **ask** — do not assume effort 
 | Billed to date | `phases[].actualToDate` |
 | Estimate-to-complete | `phases[].etc` |
 | EAC | `phases[].eac` |
-| Variance flag | `phases[].variance` |
+| Variance (EAC − budget) and flag | `phases[].variance` / `phases[].flagged` |
 
 ---
 
@@ -60,7 +60,7 @@ If a phase's planned hours or rate is missing, **ask** — do not assume effort 
 
 - **Budgeted fees (phase)** = planned hours × rate.
 - **EAC (phase)** = actual-to-date + estimate-to-complete; **variance** = EAC − budget.
-- A phase is **flagged** when |variance| exceeds the tolerance (e.g. 10%).
+- A phase is **flagged** when |variance| ÷ phase budget exceeds the tolerance (e.g. 10%); a variance exactly at the tolerance is not flagged.
 - **Total budget** = Σ phase budgets; recompute every figure.
 
 ---
@@ -82,7 +82,7 @@ Matter M-44 (litigation), USD, tolerance 10%.
 {
   "matter": { "id": "M-44", "type": "litigation", "currency": "USD", "tolerancePct": 10 },
   "phases": [
-    { "code": "L100", "name": "Case Assessment", "budgetedFees": 20000, "actualToDate": 22000, "etc": 0, "eac": 22000, "variance": 2000, "flagged": true },
+    { "code": "L100", "name": "Case Assessment", "budgetedFees": 20000, "actualToDate": 22000, "etc": 0, "eac": 22000, "variance": 2000, "flagged": false },
     { "code": "L300", "name": "Discovery", "budgetedFees": 135000, "actualToDate": 90000, "etc": 60000, "eac": 150000, "variance": 15000, "flagged": true },
     { "code": "L400", "name": "Trial Preparation", "budgetedFees": 100000, "actualToDate": 0, "etc": 100000, "eac": 100000, "variance": 0, "flagged": false }
   ],
@@ -90,7 +90,7 @@ Matter M-44 (litigation), USD, tolerance 10%.
 }
 ```
 
-Checks shown: L100 budget 40×$500 = $20,000, EAC $22,000, variance +$2,000 (>10%, flagged); L300 budget 300×$450 = $135,000, EAC = 90,000 + 60,000 = $150,000, variance +$15,000 (>10%, flagged); total budget $255,000 = 20k+135k+100k; total EAC $272,000.
+Checks shown: L100 budget 40×$500 = $20,000, EAC $22,000, variance +$2,000 (= 10.0% of budget, not above the 10% tolerance, so not flagged); L300 budget 300×$450 = $135,000, EAC = 90,000 + 60,000 = $150,000, variance +$15,000 (11.1% of budget, >10%, flagged); total budget $255,000 = 20k+135k+100k; total EAC $272,000.
 
 ---
 
@@ -105,4 +105,4 @@ Checks shown: L100 budget 40×$500 = $20,000, EAC $22,000, variance +$2,000 (>10
 
 ---
 
-*Last updated: 2026-06-20 — UTBMS phase sets and rate/scope assumptions are matter-specific; confirm the code set, planned hours and rates with the matter owner and outside counsel, and reconcile actuals to the LEDES invoices before relying on the budget.*
+*Last updated: 2026-09-27 — UTBMS phase sets and rate/scope assumptions are matter-specific; confirm the code set, planned hours and rates with the matter owner and outside counsel, and reconcile actuals to the LEDES invoices before relying on the budget.*

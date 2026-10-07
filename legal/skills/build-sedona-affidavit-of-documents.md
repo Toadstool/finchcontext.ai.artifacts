@@ -98,8 +98,8 @@ Affidavit of Documents
 
 ```
 DOC-0001  2025-11-02  Email   relevant, not privileged  "Purchase order, revised"  → produce, Bates BELL000123
-DOC-0014  2025-11-09  Memo    relevant, privileged      solicitor-client legal advice re: claim
-DOC-0027  2025-08-01  Contract  was held, lost in office move 2026-01, no copy retained
+DOC-0014  2025-11-09  Memo    relevant, privileged      "Internal memo re: claim assessment" — solicitor-client legal advice re: claim
+DOC-0027  2025-08-01  Contract  "Executed supply contract" — was held, lost in office move 2026-01, no copy retained
 ```
 
 ### Output — Affidavit of Documents schedule (CSV)

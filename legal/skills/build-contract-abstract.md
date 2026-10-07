@@ -49,7 +49,7 @@ If a key clause is missing, record it as `null`/`not present` — do not infer a
 | Title / type | `title` / `type` |
 | Parties | `parties[]` |
 | Effective / term dates | `term{}` |
-| Renewal / notice | `term.renewal` / `term.noticePeriod` |
+| Renewal / notice | `term.renewal` / `term.noticePeriodDays` |
 | Value / payment | `commercials{}` |
 | Each key clause | `clauses{}` (summary + `ref`) |
 
@@ -100,7 +100,7 @@ Liability capped at 12 months' fees; no consequential damages (§11). Governed b
     "indemnity": null,
     "ip": null,
     "confidentiality": null,
-    "termination": { "summary": "Termination for convenience via non-renewal notice", "ref": "§12.1" },
+    "termination": { "summary": "Non-renewal only: either party may stop auto-renewal on 60 days' notice; no termination for convenience in the extract", "ref": "§12.1" },
     "governingLaw": { "summary": "New York", "ref": "§18" }
   }
 }
@@ -121,4 +121,4 @@ Checks shown: each present clause carries its section reference (`§14.2`, `§11
 
 ---
 
-*Last updated: 2026-06-20 — clause interpretation is contract- and jurisdiction-specific; an abstract is a summary, not legal advice — confirm key terms against the executed contract and with counsel before relying on the metadata for renewals or risk decisions.*
+*Last updated: 2026-09-27 — clause interpretation is contract- and jurisdiction-specific; an abstract is a summary, not legal advice — confirm key terms against the executed contract and with counsel before relying on the metadata for renewals or risk decisions.*

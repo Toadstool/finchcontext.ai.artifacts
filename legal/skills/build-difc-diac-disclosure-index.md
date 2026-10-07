@@ -19,7 +19,7 @@
 ## Structure (documents → index)
 ```
 Per document (rendered as PDF/A) and one CSV row (following IBA Art. 3 fields):
-  DocID                exhibit / bates reference (unique, sequential)
+  DocID                exhibit / Bates reference (unique, sequential)
   Filename             the PDF/A file name
   Date                 document date (ISO YYYY-MM-DD)
   Author / From        author or sender

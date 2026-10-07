@@ -50,7 +50,7 @@ If the privilege posture or who directs the work is unclear, **ask** — privile
 | From the source | → Memo section |
 |---|---|
 | Allegation summary | Background / Trigger |
-| Questions to answer | Issues & Scope |
+| Questions to answer | Issues |
 | Units/period/geos | Scope |
 | Custodians/systems | Preservation & Collection |
 | Interviewees | Interview Plan (with Upjohn) |
