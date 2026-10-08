@@ -125,13 +125,17 @@ APPEARANCES: For Plaintiff: D. Chen (examining). For Defendant: M. Reyes.
               "caption": "Harbor Peak Outfitters, Inc. v. Novex Supply Co.",
               "caseNo": "2:26-cv-04412", "court": "E.D. Pa.", "video": true,
               "examining": "D. Chen (Plaintiff)", "defending": "M. Reyes (Defendant)" },
+  "examinationMap": [
+    { "examiner": "D. Chen (Plaintiff)", "topic": "Notice of coupling defect", "span": "45:12-46:06; 88:20-88:24" },
+    { "examiner": "D. Chen (Plaintiff)", "topic": "Shipping decision", "span": "71:10-71:14" }
+  ],
   "keyTestimony": [
     { "issue": "notice of defect", "type": "candidate-admission",
-      "entry": "Novex received the failing lab report on 2025-03-03: \"We got the lab report on March 3rd, 2025.\"", "ref": "45:12-45:14" },
+      "entry": "Novex received the failing lab report on 2025-03-03: \"We got the lab report on March 3rd, 2025.\" Cross-ref 88:20-88:24.", "ref": "45:12-45:14" },
     { "issue": "post-notice shipments", "type": "candidate-admission",
       "entry": "Shipments continued through April after the report: \"Yes. Through April.\"", "ref": "45:16-45:18" },
     { "issue": "notice of defect", "type": "contradiction",
-      "entry": "At 45:14 report received 3/3 (implies directly); at 88:24 concedes it \"may have sat with QA\" first — cross-ref 45:12-45:14 ↔ 88:20-88:24.", "ref": "88:20-88:24" }
+      "entry": "At 45:14 report received 3/3; at 88:24 states it \"may have sat with QA\" first — cross-ref 45:12-45:14 ↔ 88:20-88:24.", "ref": "88:20-88:24" }
   ],
   "exhibits": [ { "no": 7, "description": "lab report (per witness: the March 3, 2025 report)", "marked": "46:02", "discussed": "46:02-46:06" } ],
   "objections": [ { "ground": "calls for speculation", "by": "Reyes", "answerGiven": true, "ref": "71:11" } ]
@@ -144,6 +148,9 @@ APPEARANCES: For Plaintiff: D. Chen (examining). For Defendant: M. Reyes.
 # Deposition Summary — Robert Ostrowski, Vol. I · 2026-06-18 (videotaped)
 *Harbor Peak Outfitters, Inc. v. Novex Supply Co.*, No. 2:26-cv-04412 (E.D. Pa.)
 Examining: D. Chen (Pl.) · Defending: M. Reyes (Def.)
+
+## Examination map
+D. Chen (Pl.): Notice of coupling defect 45:12–46:06, 88:20–24 · Shipping decision 71:10–14
 
 ## Topical summary
 **Notice of coupling defect.** Witness testified Novex received the failing
@@ -291,7 +298,7 @@ If the user wants deadlines but supplies no rule inputs, list the response oblig
 
 | From the document | → Field |
 |---|---|
-| Caption page | `caption{ court, parties[], caseNo, judge, docTitle, filed }` |
+| Caption page | `caption{ court, parties[], caseNo, judge, docTitle, filed, ecf }` |
 | Document character | `classification{ type, posture }` |
 | Counts / arguments / holdings | `items[]` → `{ n, kind, statement, disposition?, ref }` |
 | Prayer / conclusion / order text | `relief[]` → `{ sought/granted, description, amount?, ref }` |
@@ -307,7 +314,8 @@ If the user wants deadlines but supplies no rule inputs, list the response oblig
 ```
 UNITED STATES DISTRICT COURT, EASTERN DISTRICT OF PENNSYLVANIA
 HARBOR PEAK OUTFITTERS, INC., Plaintiff, v. NOVEX SUPPLY CO., Defendant.
-No. 2:26-cv-04412-JMR. MEMORANDUM AND ORDER — filed July 1, 2026 (ECF 34).
+No. 2:26-cv-04412-JMR. MEMORANDUM AND ORDER on Defendant's Rule 12(b)(6) motion
+to dismiss — filed July 1, 2026 (ECF 34).
 
 p.6  Count I (breach of contract): motion DENIED. The complaint plausibly
      alleges breach of §4.2's testing warranty.

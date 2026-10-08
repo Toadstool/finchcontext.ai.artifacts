@@ -443,9 +443,10 @@ Convert annual accounts into the Cuentas Anuales XBRL instance (taxonomía PGC) 
 ```
 xbrli:xbrl
 ├── link:schemaRef  href="…/pgc-cuentas-2026.xsd" (current-year entry point)
-├── xbrli:context  id="D-2026"  (current year)
+├── xbrli:context  id="D-2026"  (current year, Balance)
 │     ├── entity/identifier scheme="http://www.rmc.es/cif" → CIF
-│     └── period/instant 2026-12-31 (Balance) | startDate–endDate (PyG)
+│     └── period/instant 2026-12-31
+├── xbrli:context  id="P-2026"  (current year, PyG: period/startDate 2026-01-01 – endDate 2026-12-31)
 ├── xbrli:context  id="D-2025"  (prior-year comparative)
 ├── xbrli:unit  id="EUR"  → iso4217:EUR
 ├── Identification facts: denominación, CIF, modelo

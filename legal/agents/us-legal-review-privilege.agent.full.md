@@ -239,7 +239,7 @@ Convert case facts and requests for production into a structured review coding p
 - **Responsiveness must be a testable decision tree**, tied to the RFPs and the date range — not "use your judgment." Ambiguous documents route to a defined escalation, not to inconsistent coding.
 - **Make tag sets mutually exclusive where they should be** (Responsive / Not Responsive / Unreviewable) and additive where layered (issue codes, designations) — and forbid contradictory combinations (e.g. Not Responsive + Hot).
 - **Privilege escalation is explicit:** any document touching counsel names/domains or legal-advice content goes to a **privilege-QC** queue with the AC/WP basis captured — feeds the privilege log directly.
-- **Confidentiality tiers** map to the protective order (Confidential, Highly Confidential–AEO) and **PII/PHI** tags route to redaction.
+- **Confidentiality tiers** map to the protective order (Confidential, Highly Confidential - AEO) and **PII/PHI** tags route to redaction.
 - **Bake in QC:** define the sampling method (stratified random), sample rate, and an acceptable **overturn/error rate**; record reviewer-disagreement handling. For **TAR**, state the training/validation approach so it ties to a TAR validation report.
 - **Version and date** the protocol; note changes across rolling productions so the process is defensible.
 
@@ -253,7 +253,7 @@ RESPONSIVE if: within 2023-01-01..present AND discusses Beta supply agreement, p
 ISSUE CODES:   ISS-Pricing, ISS-Delivery, ISS-Breach, ISS-Damages (apply all that fit).
 PRIVILEGE:     Any doc to/from m.lee@acme.com or "@law-firm.com", or reflecting legal advice
                → tag Potentially Privileged-Escalate → privilege QC sets AC / WP-opinion.
-DESIGNATIONS:  Pricing/cost docs → Highly Confidential-AEO; HR/medical → Contains PII/PHI → redaction.
+DESIGNATIONS:  Pricing/cost docs → Highly Confidential - AEO; HR/medical → Contains PII/PHI → redaction.
 HOT:           Admission of late delivery or knowing breach → Hot + notify lead within 24h.
 QC:            10% stratified sample of each reviewer's Responsive/Not-Responsive calls;
                re-train if overturn rate > 5%.
@@ -515,7 +515,7 @@ Convert PII/PHI detection results plus court redaction rules into a per-document
 | Financial-account number | last **4** digits only |
 | Date of birth | **year** only |
 | Name of a minor | **initials** only |
-| (Home address, in criminal cases) | city and state only |
+| (Home address — Fed. R. Crim. P. 49.1, criminal cases only) | city and state only |
 
 Protective orders and local rules may add categories (medical, trade secret, source code) and stricter forms.
 
@@ -562,7 +562,7 @@ Protective orders and local rules may add categories (medical, trade secret, sou
 DOC000123 / ABC000451:
   R1  page 1  text_pattern SSN \d{3}-\d{2}-(\d{4})  → partial, keep last 4
               basis "FRCP 5.2 - SSN"  code PII-SSN   burn_in+scrub
-  R2  page 2  region_coordinates {x:120,y:300,w:240,h:18} (scanned acct no.)
+  R2  page 2  region_coordinates {x:120,y:300,width:240,height:18} (scanned acct no.)
               → full, basis "FRCP 5.2 - financial account"  code PII-ACCT  burn_in+scrub
 Apply identically to DOC000123's 2 near-duplicates (DOC000130, DOC000401).
 ```
@@ -584,7 +584,7 @@ Exported as a Relativity Redact / Nuix / Everlaw import set; tool applies, then 
 
 ---
 
-*Last updated: 2026-05-31 — instructions are applied by a redaction tool and require human QC; confirm permitted redaction forms and metadata handling against current FRCP 5.2, the case protective order, and the target platform's redaction-import schema before production.*
+*Last updated: 2026-09-27 — instructions are applied by a redaction tool and require human QC; confirm permitted redaction forms and metadata handling against current FRCP 5.2, the case protective order, and the target platform's redaction-import schema before production.*
 
 > **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
 

@@ -475,9 +475,9 @@ If a request item lacks an owner or due date, **ask** — every item needs accou
 
 ```
 Regulator: State AG. Matter SAG-2026-44. Deadline 2026-05-30.
-1) All pricing policies 2023-2025 (documents) — owner J.Okafor — produced ACME000001-000540
+1) All pricing policies 2023-2025 (documents) — owner J.Okafor — produced ACME000001-000540, due 2026-04-30
 2) Org charts, sales leadership (documents) — owner L.Sims — in progress, due 2026-05-10
-3) Customer complaint logs (data) — owner P.Rao — withheld, objection: overbroad/unduly burdensome
+3) Customer complaint logs (data) — owner P.Rao — withheld, due 2026-05-15, objection: overbroad/unduly burdensome
 ```
 
 ### Output — response tracker (CSV)
@@ -486,10 +486,10 @@ Regulator: State AG. Matter SAG-2026-44. Deadline 2026-05-30.
 ITEM,REQUEST,TYPE,OWNER,STATUS,DUE_DATE,PRODUCTION_REF,OBJECTION
 1,"Pricing policies, 2023-2025",documents,J.Okafor,produced,2026-04-30,ACME000001-ACME000540,
 2,"Org charts, sales leadership",documents,L.Sims,in-progress,2026-05-10,,
-3,Customer complaint logs,data,P.Rao,withheld,2026-05-15,,"Overbroad and unduly burdensome; not proportional"
+3,Customer complaint logs,data,P.Rao,withheld,2026-05-15,,"Overbroad and unduly burdensome"
 ```
 
-Checks shown: one row per numbered item; the `produced` item carries a Bates range; the `withheld` item carries an objection; fields with commas (e.g. `"Pricing policies, 2023-2025"`) are quoted; every row has the same 8 columns.
+Checks shown: one row per numbered item; the `produced` item carries a Bates range; the `withheld` item carries an objection; fields with commas (e.g. `"Pricing policies, 2023-2025"`) are quoted; every row has the same 8 columns. Normalisation: `ACME000001-000540` expanded to `ACME000001-ACME000540`; `in progress` → `in-progress`; objection text expanded from `overbroad/unduly burdensome` without adding grounds.
 
 ---
 
