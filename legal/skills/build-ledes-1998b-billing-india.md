@@ -117,7 +117,7 @@ Every data row has the same field count as the header (24 in LEDES 1998B) and en
 ```
 Invoice INV-2026-118, date 2026-02-28, client ZENCORP, matter ZC-77, firm 30012 (INR, intra-state MH, GST 18% RCM)
   2026-02-05 TK R.Iyer (Partner, ID 7001) L120/A104 advisory note 4.0h @ 12,000.00
-  2026-02-11 TK S.Khan (Associate, ID 7012) L210/A102 draft petition 6.0h @ 6,000.00
+  2026-02-11 TK S.Khan (Associate, ID 7012) L210/A103 draft petition 6.0h @ 6,000.00
   Disbursement 2026-02-14 E106 online research 1 unit @ 2,500.00
 ```
 

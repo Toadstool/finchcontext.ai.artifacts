@@ -70,7 +70,7 @@ If the playbook lacks a position for a clause present in the contract, **ask** o
 ```
 Playbook: Liability cap standard = 12 months' fees (fallback: 24 months; dealbreaker: uncapped).
           Governing law standard = New York (fallback: Delaware; dealbreaker: non-US).
-Contract: Liability uncapped (§11). Governing law: England & Wales (§18). Payment net 60 (no playbook position).
+Contract: Liability uncapped (§11). Governing law: England & Wales (§18). Payment net 60 (§5; no playbook position).
 ```
 
 ### Output — issues list (JSON)

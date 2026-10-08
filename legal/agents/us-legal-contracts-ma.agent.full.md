@@ -135,7 +135,7 @@ Liability capped at 12 months' fees; no consequential damages (§11). Governed b
     "indemnity": null,
     "ip": null,
     "confidentiality": null,
-    "termination": { "summary": "Non-renewal only: either party may stop auto-renewal on 60 days' notice; no termination for convenience in the extract", "ref": "§12.1" },
+    "termination": { "summary": "Either party may stop auto-renewal on 60 days' notice; no termination for convenience in the extract", "ref": "§12.1" },
     "governingLaw": { "summary": "New York", "ref": "§18" }
   }
 }
@@ -244,7 +244,7 @@ If the playbook lacks a position for a clause present in the contract, **ask** o
 ```
 Playbook: Liability cap standard = 12 months' fees (fallback: 24 months; dealbreaker: uncapped).
           Governing law standard = New York (fallback: Delaware; dealbreaker: non-US).
-Contract: Liability uncapped (§11). Governing law: England & Wales (§18). Payment net 60 (no playbook position).
+Contract: Liability uncapped (§11). Governing law: England & Wales (§18). Payment net 60 (§5; no playbook position).
 ```
 
 ### Output — issues list (JSON)
