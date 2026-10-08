@@ -30,6 +30,7 @@ IY  医薬品          drug code (YJ/レセ電コード), amount, 点数, count
 TO  特定器材        device/material code, quantity, 点数
 CO  コメント        comment code + free text (justification, conditions)
 SY  傷病名          diagnosis (傷病名コード / ICD-aligned), 開始日, 転帰, 主病フラグ
+GO  診療報酬請求書  file trailer (last record): 総件数 (receipt count), 総合計点数 (total points)
 ```
 
 ---
@@ -53,6 +54,7 @@ HO  保険者番号=06123456, 記号・番号=…, 一部負担金=…
 SY  傷病名=急性上気道炎, 開始日=2026-01-08, 主病
 SI  初診料 …点 ×1 (2026-01-08)
 IY  内服薬 … 点 ×処方
+GO  総件数=1, 総合計点数=…
 → レセプト合計点数 × ¥10 → 保険者負担 + 患者一部負担金
 ```
 

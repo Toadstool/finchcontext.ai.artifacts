@@ -46,6 +46,7 @@ If an approved rate or a rule is missing, **ask** — do not assume a cap or a n
 
 | From the source | → Field |
 |---|---|
+| Invoice id / firm / matter | `invoice{}` |
 | Invoice line | `lines[]` |
 | Rule violated | `lines[].exception` |
 | Billed amount | `lines[].billed` |
@@ -69,7 +70,7 @@ If an approved rate or a rule is missing, **ask** — do not assume a cap or a n
 ### Input — invoice vs OCG
 
 ```
-OCG: Partner approved rate $700 (cap). No-charge tasks: A111 "other" admin/clerical.
+OCG: Partner approved rate $700 (cap); Associate approved rate $450 (cap). No-charge tasks: A111 "other" admin/clerical.
 Invoice INV-908, firm 12345, matter M-44:
  L1 2026-02-03 Partner 8801 L120/A104 review 2.0h @ $750 = $1,500
  L2 2026-02-04 Partner 8801 A111 "update internal tracker" 1.0h @ $700 = $700
@@ -83,14 +84,14 @@ Invoice INV-908, firm 12345, matter M-44:
   "invoice": { "id": "INV-908", "firm": "12345", "matter": "M-44" },
   "lines": [
     { "line": "L1", "billed": 1500.00, "exception": "Rate $750 exceeds approved partner rate $700", "adjustment": 100.00, "allowed": 1400.00 },
-    { "line": "L2", "billed": 700.00, "exception": "No-charge task code A111 (administrative)", "adjustment": 700.00, "allowed": 0.00 },
+    { "line": "L2", "billed": 700.00, "exception": "No-charge activity code A111 (administrative)", "adjustment": 700.00, "allowed": 0.00 },
     { "line": "L3", "billed": 1200.00, "exception": null, "adjustment": 0.00, "allowed": 1200.00 }
   ],
   "summary": { "totalBilled": 3400.00, "totalAdjustment": 800.00, "totalAllowed": 2600.00 }
 }
 ```
 
-Checks shown: L1 rate adjustment = 2.0h × ($750 − $700) = $100; L2 fully disallowed as a no-charge A111 task = $700; L3 compliant; total adjustment $800 = 100 + 700; total allowed $2,600 = 3,400 − 800.
+Checks shown: L1 rate adjustment = 2.0h × ($750 − $700) = $100; L2 fully disallowed as a no-charge A111 activity = $700; L3 compliant ($400 is within the $450 Associate cap); total adjustment $800 = 100 + 700; total allowed $2,600 = 3,400 − 800.
 
 ---
 

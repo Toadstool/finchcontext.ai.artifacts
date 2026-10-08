@@ -48,7 +48,7 @@ If a category's objection or search scope is unclear, **ask** — do not assert 
 |---|---|
 | Category number | `CATEGORY` |
 | Category text | `REQUEST` |
-| Response posture | `RESPONSE` |
+| Response posture (will-produce / object / partial) | `RESPONSE` = `produce` / `object` / `partial` |
 | Objection basis | `OBJECTION` |
 | Sources searched | `SEARCH` |
 | Bates range | `PRODUCTION_REF` |
@@ -71,8 +71,8 @@ If a category's objection or search scope is unclear, **ask** — do not assert 
 ```
 Case Beacon v. Atlas. Requesting party: Beacon. Response due 2026-05-20.
 1) Communications re: the supply agreement, 2024-2025 — will produce; searched email of 3 custodians; ACME010001-010220; 4 withheld (privilege)
-2) Internal financial projections — object: trade secret / not relevant
-3) Board minutes referencing Beacon — partial; object to non-referencing portions; ACME010221-010230
+2) Internal financial projections — object: trade secret / not relevant; 0 withheld (privilege)
+3) Board minutes referencing Beacon — partial; object to non-referencing portions; searched board minute book; ACME010221-010230; 0 withheld (privilege)
 ```
 
 ### Output — response index (CSV)
@@ -80,7 +80,7 @@ Case Beacon v. Atlas. Requesting party: Beacon. Response due 2026-05-20.
 ```csv
 CATEGORY,REQUEST,RESPONSE,OBJECTION,SEARCH,PRODUCTION_REF,WITHHELD_PRIV
 1,"Communications re: the supply agreement, 2024-2025",produce,,"Email, 3 custodians",ACME010001-ACME010220,4
-2,Internal financial projections,object,"Trade secret; not relevant or proportional",,,0
+2,Internal financial projections,object,"Trade secret; not relevant",,,0
 3,Board minutes referencing Beacon,partial,"Object to non-referencing portions","Board minute book",ACME010221-ACME010230,0
 ```
 

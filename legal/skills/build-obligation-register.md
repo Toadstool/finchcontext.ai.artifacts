@@ -70,11 +70,11 @@ If an obligation lacks a date or trigger, **ask** or mark `trigger-based` — do
 ### Input — executed contract obligations
 
 ```
-MSA Atlas/Beacon (C-1180):
- - Supplier delivers a monthly service report by the 5th (§7.2) — owner: Vendor Mgr
- - Customer pays invoices net 30 (§5) — owner: AP
- - Renewal notice 60 days before 2028-02-28 expiry (§12.1) — owner: Contract Mgr
- - 99.5% uptime SLA; 5% credit per 0.5% miss (§9) — owner: Service Mgr
+MSA Atlas (Customer) / Beacon (Supplier) (C-1180):
+ - Supplier delivers a monthly service report by the 5th (§7.2); persistent failure is a material breach — owner: Vendor Mgr
+ - Customer pays invoices net 30 (§5); late payment bears interest — owner: AP
+ - Customer gives written renewal/non-renewal notice 60 days before 2028-02-28 expiry (§12.1); auto-renews if missed — owner: Contract Mgr
+ - Supplier meets a 99.5% monthly uptime SLA; 5% credit per 0.5% miss (§9) — owner: Service Mgr
 ```
 
 ### Output — obligation register (CSV)
