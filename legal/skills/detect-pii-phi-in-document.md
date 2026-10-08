@@ -39,7 +39,7 @@ Detect these **plus** NIST SP 800-122 PII (e.g. SSN, passport, financial account
 {
   "document_id": "DOC000123",
   "bates": "ABC000451",
-  "page": 3,
+  "page": 1,
   "span": { "start": 1204, "end": 1215 },
   "entity_type": "US_SSN",
   "entity_value_hash": "sha256:9f86d0...",
@@ -69,7 +69,7 @@ Detect these **plus** NIST SP 800-122 PII (e.g. SSN, passport, financial account
 ```
 DOC000123 (Bates ABC000451–453) — 4 entities detected:
   p1  US_SSN            "***-**-6789"   conf 0.98  [FRCP_5.2, HIPAA, CCPA]  → high
-  p1  DOB               "**/**/1984"    conf 0.95  [HIPAA, CCPA]            → medium
+  p1  DOB               "**/**/1984"    conf 0.95  [FRCP_5.2, HIPAA, CCPA]  → medium
   p2  FINANCIAL_ACCOUNT "****1234" (Luhn ok) conf 0.92 [FRCP_5.2, CCPA]    → high
   p3  EMAIL             "j***@acme.com" conf 0.99  [HIPAA, CCPA]           → low
 → feeds build-redaction-instruction-set: redact the SSN (last 4 ok), full account, DOB→year
@@ -90,4 +90,4 @@ DOC000123 (Bates ABC000451–453) — 4 entities detected:
 
 ---
 
-*Last updated: 2026-05-31 — detection is decision-support requiring attorney review; confirm the identifier set and handling against current NIST SP 800-122, HIPAA §164.514(b)(2), CCPA §1798.140(v), FRCP 5.2, and any case-specific protective order before production.*
+*Last updated: 2026-09-27 — detection is decision-support requiring attorney review; confirm the identifier set and handling against current NIST SP 800-122, HIPAA §164.514(b)(2), CCPA §1798.140(v), FRCP 5.2, and any case-specific protective order before production.*

@@ -43,10 +43,11 @@
     "bates_continuity":      { "status": "pass", "gaps": [], "overlaps": [] },
     "count_reconciliation":  { "status": "fail", "volume": 1040, "loadfile_rows": 1039, "delta": 1 },
     "loadfile_validation":   { "status": "pass", "field_count": 28, "missing_required": [] },
-    "redaction_completeness":{ "status": "warn", "docs_flagged": 14, "verified": 13, "exceptions": ["BETA0009055"] },
+    "redaction_completeness":{ "status": "fail", "docs_flagged": 14, "verified": 13, "exceptions": ["BETA0009055"] },
     "native_integrity":      { "status": "pass", "natives": 22, "hash_mismatches": [] },
     "privilege_crossref":    { "status": "pass", "withheld_present": [], "redacted_logged": true },
-    "confidentiality":       { "status": "pass", "undesignated": [] }
+    "confidentiality":       { "status": "pass", "undesignated": [] },
+    "format_conformity":     { "status": "pass", "deviations": [] }
   },
   "overall": "HOLD - resolve count delta and BETA0009055 redaction before release"
 }
@@ -71,7 +72,7 @@
 VOL003 (BETA0008001–0011200) QC:
   ✔ Bates continuous, families intact
   ✘ Count reconciliation: volume 1040 vs load file 1039 → 1 missing (attachment BETA0009101 not in DAT)
-  ⚠ Redaction: 13/14 verified; BETA0009055 image redacted but text layer still contains the SSN
+  ✘ Redaction: 13/14 verified; BETA0009055 image redacted but text layer still contains the SSN
   ✔ Native integrity (22 natives, hashes match)
   ✔ No privileged docs in volume; redacted-for-privilege docs match the privilege log
 → OVERALL: HOLD — add BETA0009101 to load file; re-scrub BETA0009055 text layer; re-QC, then RELEASE
@@ -88,6 +89,7 @@ VOL003 (BETA0008001–0011200) QC:
 - [ ] **Native** slip-sheets resolve; **hashes** match source; files open
 - [ ] **Privilege** cross-check: no withheld/privileged doc produced in the clear; redacted-priv docs logged
 - [ ] **Confidentiality** designations complete on images and in the load file
+- [ ] **Format** conforms to the ESI protocol (native vs image, metadata field list, text/OCR present)
 - [ ] Redaction/privilege failures treated as **blocking**; overall HOLD/RELEASE set; exceptions documented
 
 ---
