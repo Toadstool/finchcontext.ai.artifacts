@@ -94,7 +94,7 @@ If a counterparty or related entity is unknown, **ask** — conflicts checks dep
 
 - The **conflicts party list** includes our entity, all counterparties, and known related/adverse entities.
 - Triage assigns a **risk level** and **value band**; high-risk/high-value matters flag for approval.
-- The record is `conflicts: pending` until the check is run; intake does not clear conflicts.
+- The record is `conflictsCheck.status: pending` until the check is run; intake does not clear conflicts.
 
 ---
 
@@ -104,8 +104,9 @@ If a counterparty or related entity is unknown, **ask** — conflicts checks dep
 
 ```
 Requester: Sales Ops (D. Marsh), 2026-02-20. Need: review and negotiate a reseller agreement with
-Beacon LLC (and its parent Beacon Holdings) for the EMEA region. Est. value $1.2M/yr. Urgency: 2 weeks.
-Known adverse: none. Suggested: Commercial Contracts team.
+Beacon LLC (and its parent Beacon Holdings) for the EMEA region. Our entity: Our Company Inc.
+Desired outcome: signed reseller agreement. Est. value $1.2M/yr. Risk: medium; no regulatory
+exposure. Urgency: 2 weeks. Known adverse: none. Suggested: Commercial Contracts team.
 ```
 
 ### Output — matter intake record (JSON)
@@ -136,7 +137,7 @@ Checks shown: the conflicts party list includes our entity, the counterparty **a
 
 - [ ] Requester, matter type/description and desired outcome captured
 - [ ] **Conflicts party list** includes our entity, counterparties and related/adverse entities
-- [ ] `conflicts: pending` — intake does **not** clear conflicts
+- [ ] `conflictsCheck.status: pending` — intake does **not** clear conflicts
 - [ ] Risk level and value band assigned; high-risk/high-value flagged for approval
 - [ ] Routing suggested; output is valid JSON
 - [ ] Missing parties flagged (conflicts depend on a complete list)
@@ -424,6 +425,7 @@ If an approved rate or a rule is missing, **ask** — do not assume a cap or a n
 
 | From the source | → Field |
 |---|---|
+| Invoice id / firm / matter | `invoice{}` |
 | Invoice line | `lines[]` |
 | Rule violated | `lines[].exception` |
 | Billed amount | `lines[].billed` |
@@ -447,7 +449,7 @@ If an approved rate or a rule is missing, **ask** — do not assume a cap or a n
 ### Input — invoice vs OCG
 
 ```
-OCG: Partner approved rate $700 (cap). No-charge tasks: A111 "other" admin/clerical.
+OCG: Partner approved rate $700 (cap); Associate approved rate $450 (cap). No-charge tasks: A111 "other" admin/clerical.
 Invoice INV-908, firm 12345, matter M-44:
  L1 2026-02-03 Partner 8801 L120/A104 review 2.0h @ $750 = $1,500
  L2 2026-02-04 Partner 8801 A111 "update internal tracker" 1.0h @ $700 = $700
@@ -461,14 +463,14 @@ Invoice INV-908, firm 12345, matter M-44:
   "invoice": { "id": "INV-908", "firm": "12345", "matter": "M-44" },
   "lines": [
     { "line": "L1", "billed": 1500.00, "exception": "Rate $750 exceeds approved partner rate $700", "adjustment": 100.00, "allowed": 1400.00 },
-    { "line": "L2", "billed": 700.00, "exception": "No-charge task code A111 (administrative)", "adjustment": 700.00, "allowed": 0.00 },
+    { "line": "L2", "billed": 700.00, "exception": "No-charge activity code A111 (administrative)", "adjustment": 700.00, "allowed": 0.00 },
     { "line": "L3", "billed": 1200.00, "exception": null, "adjustment": 0.00, "allowed": 1200.00 }
   ],
   "summary": { "totalBilled": 3400.00, "totalAdjustment": 800.00, "totalAllowed": 2600.00 }
 }
 ```
 
-Checks shown: L1 rate adjustment = 2.0h × ($750 − $700) = $100; L2 fully disallowed as a no-charge A111 task = $700; L3 compliant; total adjustment $800 = 100 + 700; total allowed $2,600 = 3,400 − 800.
+Checks shown: L1 rate adjustment = 2.0h × ($750 − $700) = $100; L2 fully disallowed as a no-charge A111 activity = $700; L3 compliant ($400 is within the $450 Associate cap); total adjustment $800 = 100 + 700; total allowed $2,600 = 3,400 − 800.
 
 ---
 
@@ -505,7 +507,7 @@ Convert a matter plan into a phased budget on the ABA/UTBMS code set — budgete
 
 **Region:** United States (the structure is jurisdiction-neutral)
 **Category:** Legal — Business of Law (matter budgeting)
-**Does:** Takes a matter plan and produces a structured **phased budget** on the ABA/**UTBMS** litigation (or transactional) code set — budgeted fees and hours by phase/task, with accruals-to-date, estimate-at-completion (EAC), and variance flags — for legal-spend management and outside-counsel budgeting.
+**Does:** Takes a matter plan and produces a structured **phased budget** on the ABA/**UTBMS** litigation (or transactional) code set — budgeted fees and hours by phase/task, with actuals-to-date, estimate-at-completion (EAC), and variance flags — for legal-spend management and outside-counsel budgeting.
 **Standard:** Legal Data Intelligence model (Business of Law — matter management / pricing) · ABA/UTBMS phase-task code set · LEDES
 
 > Phased budgeting maps planned work to **UTBMS** phases (e.g. L100 Case Assessment, L200 Pre-Trial Pleadings, L300 Discovery, L400 Trial Preparation) so budget-vs-actual can be tracked against the same codes that appear on LEDES invoices. The AI builds and tracks the budget from the inputs; rate and scope assumptions are confirmed by the matter owner.
@@ -553,7 +555,7 @@ If a phase's planned hours or rate is missing, **ask** — do not assume effort 
 | Billed to date | `phases[].actualToDate` |
 | Estimate-to-complete | `phases[].etc` |
 | EAC | `phases[].eac` |
-| Variance flag | `phases[].variance` |
+| Variance (EAC − budget) and flag | `phases[].variance` / `phases[].flagged` |
 
 ---
 
@@ -561,7 +563,7 @@ If a phase's planned hours or rate is missing, **ask** — do not assume effort 
 
 - **Budgeted fees (phase)** = planned hours × rate.
 - **EAC (phase)** = actual-to-date + estimate-to-complete; **variance** = EAC − budget.
-- A phase is **flagged** when |variance| exceeds the tolerance (e.g. 10%).
+- A phase is **flagged** when |variance| ÷ phase budget exceeds the tolerance (e.g. 10%); a variance exactly at the tolerance is not flagged.
 - **Total budget** = Σ phase budgets; recompute every figure.
 
 ---
@@ -583,7 +585,7 @@ Matter M-44 (litigation), USD, tolerance 10%.
 {
   "matter": { "id": "M-44", "type": "litigation", "currency": "USD", "tolerancePct": 10 },
   "phases": [
-    { "code": "L100", "name": "Case Assessment", "budgetedFees": 20000, "actualToDate": 22000, "etc": 0, "eac": 22000, "variance": 2000, "flagged": true },
+    { "code": "L100", "name": "Case Assessment", "budgetedFees": 20000, "actualToDate": 22000, "etc": 0, "eac": 22000, "variance": 2000, "flagged": false },
     { "code": "L300", "name": "Discovery", "budgetedFees": 135000, "actualToDate": 90000, "etc": 60000, "eac": 150000, "variance": 15000, "flagged": true },
     { "code": "L400", "name": "Trial Preparation", "budgetedFees": 100000, "actualToDate": 0, "etc": 100000, "eac": 100000, "variance": 0, "flagged": false }
   ],
@@ -591,7 +593,7 @@ Matter M-44 (litigation), USD, tolerance 10%.
 }
 ```
 
-Checks shown: L100 budget 40×$500 = $20,000, EAC $22,000, variance +$2,000 (>10%, flagged); L300 budget 300×$450 = $135,000, EAC = 90,000 + 60,000 = $150,000, variance +$15,000 (>10%, flagged); total budget $255,000 = 20k+135k+100k; total EAC $272,000.
+Checks shown: L100 budget 40×$500 = $20,000, EAC $22,000, variance +$2,000 (= 10.0% of budget, not above the 10% tolerance, so not flagged); L300 budget 300×$450 = $135,000, EAC = 90,000 + 60,000 = $150,000, variance +$15,000 (11.1% of budget, >10%, flagged); total budget $255,000 = 20k+135k+100k; total EAC $272,000.
 
 ---
 
@@ -606,7 +608,7 @@ Checks shown: L100 budget 40×$500 = $20,000, EAC $22,000, variance +$2,000 (>10
 
 ---
 
-*Last updated: 2026-06-20 — UTBMS phase sets and rate/scope assumptions are matter-specific; confirm the code set, planned hours and rates with the matter owner and outside counsel, and reconcile actuals to the LEDES invoices before relying on the budget.*
+*Last updated: 2026-09-27 — UTBMS phase sets and rate/scope assumptions are matter-specific; confirm the code set, planned hours and rates with the matter owner and outside counsel, and reconcile actuals to the LEDES invoices before relying on the budget.*
 
 > **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
 
@@ -659,7 +661,7 @@ If the period or scope is unclear, **ask** — totals must tie to a defined peri
 
 1. **Read the source** — e-billing data (CSV/JSON/pasted).
 2. **Aggregate** — total spend; by matter, firm, practice, timekeeper level.
-3. **Compute rates** — blended rate = fees ÷ hours per dimension.
+3. **Compute rates** — blended rate = hourly fees ÷ hours per dimension (AFA fees are excluded from the rate base).
 4. **Mix** — hourly vs AFA share.
 5. **Variance** — actual vs budget where budgets supplied.
 6. **Emit the summary** and **validate** that breakdowns reconcile to the total.
@@ -681,7 +683,7 @@ If the period or scope is unclear, **ask** — totals must tie to a defined peri
 
 ## Calculation rules
 
-- **Blended rate** = fees ÷ hours (per dimension).
+- **Blended rate** = hourly fees ÷ hours (per dimension); AFA fees are excluded from the rate base — state this methodology.
 - Each breakdown's amounts **sum to the total spend** (within rounding).
 - **AFA share** = AFA fees ÷ total fees; **budget variance** = actual − budget.
 - Recompute every figure; flag any breakdown that does not reconcile.
@@ -707,7 +709,7 @@ Period 2026-Q1, USD.
   "currency": "USD",
   "totalSpend": 500000,
   "byFirm": [
-    { "firm": "Firm A", "spend": 350000, "hours": 560, "blendedRate": 625.00 },
+    { "firm": "Firm A", "spend": 350000, "hours": 560, "blendedRate": 464.29 },
     { "firm": "Firm B", "spend": 150000, "hours": 300, "blendedRate": 500.00 }
   ],
   "byPractice": [
@@ -730,14 +732,14 @@ Checks shown: total spend $500,000 = byFirm (350k + 150k) = byPractice (350k + 1
 
 - [ ] Totals tie to a **defined period and population**; nothing fabricated
 - [ ] Each breakdown (firm, practice, level) **sums to total spend** within rounding
-- [ ] Blended rates = fees ÷ hours; AFA share computed
+- [ ] Blended rates = hourly fees ÷ hours; AFA share computed
 - [ ] Budget variance = actual − budget where budgets supplied
 - [ ] Output is valid JSON; methodology (e.g. AFA exclusion from rate base) stated
 - [ ] Discrepancies flagged rather than smoothed
 
 ---
 
-*Last updated: 2026-06-20 — spend metrics depend on the completeness of the e-billing data and the chosen methodology (rate base, AFA treatment); confirm the period, scope and definitions with legal operations before relying on the analytics.*
+*Last updated: 2026-09-27 — spend metrics depend on the completeness of the e-billing data and the chosen methodology (rate base, AFA treatment); confirm the period, scope and definitions with legal operations before relying on the analytics.*
 
 > **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
 

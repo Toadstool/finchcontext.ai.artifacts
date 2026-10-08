@@ -1183,7 +1183,7 @@ Entidade: Exemplo Comercio Lda | NIF 501234560 | Fim de exercício: 2025-12-31
 Referencial: SNC | Materialidade de execução: 30.000 | Início trabalho de campo: 2026-03-09
 Balancete (extrato):
   21 Clientes ............. 612.300 (PY 470.000)
-  31 Inventários .......... 305.000 (PY 298.000)
+  32 Mercadorias .......... 305.000 (PY 298.000)
   71 Vendas ............. 4.180.000 (PY 3.900.000)
 Contacto: Diretora Financeira = M. Sousa
 ```
@@ -1213,7 +1213,7 @@ Contacto: Diretora Financeira = M. Sousa
       "lines": [ { "account": "21", "description": "Clientes", "current": 612300.00, "prior": 470000.00 } ] },
     { "caption": "Inventários", "current": 305000.00, "prior": 298000.00,
       "movement": 7000.00, "movementPct": 2.3, "flag": "Focus",
-      "lines": [ { "account": "31", "description": "Inventários", "current": 305000.00, "prior": 298000.00 } ] },
+      "lines": [ { "account": "32", "description": "Mercadorias", "current": 305000.00, "prior": 298000.00 } ] },
     { "caption": "Vendas", "current": 4180000.00, "prior": 3900000.00,
       "movement": 280000.00, "movementPct": 7.2, "flag": "Focus",
       "lines": [ { "account": "71", "description": "Vendas", "current": 4180000.00, "prior": 3900000.00 } ] }

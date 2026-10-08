@@ -29,7 +29,7 @@ Collect the source data for the Germany Healthcare Data Exchange cycle (PDFs, CS
 **Region:** germany  
 **Skill ID:** `81011797-16fd-4475-8381-6d2119639299`
 
-Erstellen Sie aus einem Fehlzeit-Ereignis den eAU-Arbeitgeberabruf — eine strukturierte Abrufanfrage, die der Arbeitgeber über das Entgeltabrechnungs-/DEÜV-Verfahren via KIM/TI an die Krankenkasse sendet, um den Datensatz der elektronischen Arbeitsunfähigkeitsbescheinigung (eAU) abzurufen — Versichertennummer, Betriebsnummer, Beginn/Ende der Arbeitsunfähigkeit, Erstbescheinigung/Folgebescheinigung, Abruf pro Fehlzeit, mit Beispiel
+Erstellen Sie aus einem Fehlzeit-Ereignis den eAU-Arbeitgeberabruf — eine strukturierte Abrufanfrage, die der Arbeitgeber über das Entgeltabrechnungs-/DEÜV-Verfahren an die Krankenkasse sendet, um den Datensatz der elektronischen Arbeitsunfähigkeitsbescheinigung (eAU) abzurufen — Versicherungsnummer (SV-Nummer), Betriebsnummer, Beginn/Ende der Arbeitsunfähigkeit, Erstbescheinigung/Folgebescheinigung, Abruf pro Fehlzeit, mit Beispiel
 
 **Full skill instructions — eAU-Arbeitgeberabruf erstellen:**
 
@@ -84,7 +84,7 @@ response (eAU dataset returned by the Krankenkasse):
 
 ```
 Employer BBNR 12345678, Krankenkasse IK 109500969
-Employee SV-Nr. 65170839J003, request date 2026-03-10 (initial)
+Employee SV-Nr. 65170839J005, request date 2026-03-10 (initial)
 Response from Krankenkasse:
    eAU vorhanden
    AU Beginn 2026-03-09, voraussichtliches Ende 2026-03-15

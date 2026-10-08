@@ -140,7 +140,7 @@ Convert Technology-Assisted Review (predictive-coding) metrics into a defensibil
 **Region:** United States
 **Category:** Legal / eDiscovery
 **Does:** Takes the outputs and metrics of a Technology-Assisted Review (TAR / predictive coding) effort and assembles a **validation report** — seed/training detail, recall and precision estimates, elusion testing, and a defensibility statement — for disclosure to opposing counsel or the court and to satisfy ESI-protocol obligations.
-**Authority:** EDRM Technology-Assisted Review · The Sedona Conference *TAR Case Law Primer* / TAR perspectives · *Da Silva Moore v. Publicis Groupe* (SDNY 2012) · *Rio Tinto plc v. Vale S.A.* (SDNY 2016)
+**Authority:** EDRM Technology-Assisted Review · The Sedona Conference *TAR Case Law Primer* / TAR perspectives · *Da Silva Moore v. Publicis Groupe* (SDNY 2012) · *Rio Tinto plc v. Vale S.A.* (SDNY 2015)
 
 > Courts accept TAR where the **process is reasonable and validated**, not where a particular tool is used — *Rio Tinto* framed the question as the **reasonableness and transparency** of the process. This report documents that the review met a defensible **recall** target via statistically sound sampling. Metric targets and disclosure scope are **case- and protocol-specific** (this is a Medium-confidence skill) — confirm against the ESI protocol and current case law before relying on it.
 
@@ -227,7 +227,7 @@ Conclusion: recall target (≥80%) met; low elusion rate supports completeness. 
 
 ---
 
-*Last updated: 2026-05-31 — TAR validation metrics, recall targets, and disclosure obligations are case- and protocol-specific; confirm the statistical approach and what must be disclosed against the case ESI protocol, current FRCP, and TAR case law (Da Silva Moore, Rio Tinto) and Sedona Conference guidance before relying on the report.*
+*Last updated: 2026-09-27 — TAR validation metrics, recall targets, and disclosure obligations are case- and protocol-specific; confirm the statistical approach and what must be disclosed against the case ESI protocol, current FRCP, and TAR case law (Da Silva Moore, Rio Tinto) and Sedona Conference guidance before relying on the report.*
 
 > **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
 
@@ -288,10 +288,11 @@ Convert a production volume + load files into a pre-delivery QC report — Bates
     "bates_continuity":      { "status": "pass", "gaps": [], "overlaps": [] },
     "count_reconciliation":  { "status": "fail", "volume": 1040, "loadfile_rows": 1039, "delta": 1 },
     "loadfile_validation":   { "status": "pass", "field_count": 28, "missing_required": [] },
-    "redaction_completeness":{ "status": "warn", "docs_flagged": 14, "verified": 13, "exceptions": ["BETA0009055"] },
+    "redaction_completeness":{ "status": "fail", "docs_flagged": 14, "verified": 13, "exceptions": ["BETA0009055"] },
     "native_integrity":      { "status": "pass", "natives": 22, "hash_mismatches": [] },
     "privilege_crossref":    { "status": "pass", "withheld_present": [], "redacted_logged": true },
-    "confidentiality":       { "status": "pass", "undesignated": [] }
+    "confidentiality":       { "status": "pass", "undesignated": [] },
+    "format_conformity":     { "status": "pass", "deviations": [] }
   },
   "overall": "HOLD - resolve count delta and BETA0009055 redaction before release"
 }
@@ -316,7 +317,7 @@ Convert a production volume + load files into a pre-delivery QC report — Bates
 VOL003 (BETA0008001–0011200) QC:
   ✔ Bates continuous, families intact
   ✘ Count reconciliation: volume 1040 vs load file 1039 → 1 missing (attachment BETA0009101 not in DAT)
-  ⚠ Redaction: 13/14 verified; BETA0009055 image redacted but text layer still contains the SSN
+  ✘ Redaction: 13/14 verified; BETA0009055 image redacted but text layer still contains the SSN
   ✔ Native integrity (22 natives, hashes match)
   ✔ No privileged docs in volume; redacted-for-privilege docs match the privilege log
 → OVERALL: HOLD — add BETA0009101 to load file; re-scrub BETA0009055 text layer; re-QC, then RELEASE
@@ -333,6 +334,7 @@ VOL003 (BETA0008001–0011200) QC:
 - [ ] **Native** slip-sheets resolve; **hashes** match source; files open
 - [ ] **Privilege** cross-check: no withheld/privileged doc produced in the clear; redacted-priv docs logged
 - [ ] **Confidentiality** designations complete on images and in the load file
+- [ ] **Format** conforms to the ESI protocol (native vs image, metadata field list, text/OCR present)
 - [ ] Redaction/privilege failures treated as **blocking**; overall HOLD/RELEASE set; exceptions documented
 
 ---
@@ -664,13 +666,13 @@ ImageKey, VolumeLabel, FullPath\Image.tif, DocBreak(Y/blank), , , PageCount
 - `PageCount` appears on the document's first page.
 
 ```
-ABC000001,VOL001,\IMAGES\001\ABC000001.tif,Y,,,3
-ABC000002,VOL001,\IMAGES\001\ABC000002.tif,,,,
+ABC000001,VOL001,\IMAGES\001\ABC000001.tif,Y,,,1
+ABC000002,VOL001,\IMAGES\001\ABC000002.tif,Y,,,3
 ABC000003,VOL001,\IMAGES\001\ABC000003.tif,,,,
-ABC000004,VOL001,\IMAGES\001\ABC000004.tif,Y,,,1
+ABC000004,VOL001,\IMAGES\001\ABC000004.tif,,,,
 ```
 
-(A 3-page document `ABC000001–003` then a 1-page document `ABC000004`.)
+(A 1-page document `ABC000001` then a 3-page document `ABC000002–004`.)
 
 ---
 
@@ -688,10 +690,10 @@ ABC000004,VOL001,\IMAGES\001\ABC000004.tif,Y,,,1
 
 ```
 þBEGBATESþ¶þENDBATESþ¶þBEGATTACHþ¶þENDATTACHþ¶þCUSTODIANþ¶þFROMþ¶þSUBJECTþ¶þDATESENTþ¶þNATIVEPATHþ¶þPAGECOUNTþ
-þABC000001þ¶þABC000003þ¶þABC000001þ¶þABC000004þ¶þDoe, Janeþ¶þjane@acme.comþ¶þQ1 forecastþ¶þ01/15/2025þ¶þ\NATIVE\001\ABC000001.msgþ¶þ3þ
+þABC000001þ¶þABC000001þ¶þABC000001þ¶þABC000004þ¶þDoe, Janeþ¶þjane@acme.comþ¶þQ1 forecastþ¶þ01/15/2025þ¶þ\NATIVE\001\ABC000001.msgþ¶þ1þ
 ```
 
-(Email `ABC000001–ABC000003` with a one-page attachment `ABC000004`; family range `BEGATTACH ABC000001 → ENDATTACH ABC000004`. These are the same four pages as the OPT sample above.)
+(One-page email `ABC000001` with a three-page attachment `ABC000002–ABC000004`; family range `BEGATTACH ABC000001 → ENDATTACH ABC000004`. These are the same four pages as the OPT sample above.)
 
 ---
 

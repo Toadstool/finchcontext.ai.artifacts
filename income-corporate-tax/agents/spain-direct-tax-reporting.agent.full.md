@@ -1012,7 +1012,7 @@ Monetary facts carry `contextRef`, `unitRef="EUR"` and `decimals` (e.g. `2` for 
     </xbrli:period>
   </xbrli:context>
 
-  <!-- Current year: duration context for Cuenta de Perdidas y Ganancias -->
+  <!-- Current year: duration context for Cuenta de Pérdidas y Ganancias -->
   <xbrli:context id="P-2026">
     <xbrli:entity>
       <xbrli:identifier scheme="http://www.rmc.es/cif">B12345674</xbrli:identifier>
@@ -1050,7 +1050,7 @@ Monetary facts carry `contextRef`, `unitRef="EUR"` and `decimals` (e.g. `2` for 
   <pgc:Activo contextRef="D-2025" unitRef="EUR" decimals="2">460000.00</pgc:Activo>
   <pgc:PatrimonioNetoYPasivo contextRef="D-2025" unitRef="EUR" decimals="2">460000.00</pgc:PatrimonioNetoYPasivo>
 
-  <!-- Cuenta de Perdidas y Ganancias (duration) -->
+  <!-- Cuenta de Pérdidas y Ganancias (duration) -->
   <pgc:ImporteNetoCifraNegocios contextRef="P-2026" unitRef="EUR" decimals="2">800000.00</pgc:ImporteNetoCifraNegocios>
   <pgc:ResultadoEjercicio contextRef="P-2026" unitRef="EUR" decimals="2">50000.00</pgc:ResultadoEjercicio>
 

@@ -60,7 +60,7 @@ Convert a review platform's per-term search results into a negotiation-ready Sea
 | Matter | matter name/id, ESI protocol reference, negotiation round |
 | Corpus | searchable population (docs after de-dup/NIST/date culling) |
 | Per term | term string (with connectors), documents with hits, unique hits (documents hit by this term only), documents with hits **including families** |
-| Aggregate | total documents hitting ≥1 term (with families) — the review population |
+| Aggregate | total documents hitting ≥1 term, and the same total including families (the review population) |
 | Thresholds | over-broad flag threshold (e.g. term hits > 15% of corpus), agreed by counsel |
 
 If unique-hit or family-inclusive counts were not exported, **ask** — they change the negotiation.
@@ -83,6 +83,7 @@ If unique-hit or family-inclusive counts were not exported, **ask** — they cha
 
 | From the source | → Report field |
 |---|---|
+| Matter name, negotiation round, ESI protocol reference | `matter.name`, `matter.round`, `matter.esiProtocolRef` |
 | Searchable population | `corpus.searchableDocs` |
 | Term string | `terms[].term` |
 | Docs with hits | `terms[].hits` |
@@ -90,6 +91,9 @@ If unique-hit or family-inclusive counts were not exported, **ask** — they cha
 | Hits incl. families | `terms[].hitsWithFamilies` |
 | Combined ≥1-term count | `aggregate.docsWithAnyHit`, `aggregate.withFamilies` |
 | Threshold | `thresholds.overBroadPct` → `terms[].flag` |
+| *(computed)* Hit rate | `terms[].hitRatePct` |
+| *(drafted)* Negotiation note per term | `terms[].note` |
+| *(taken from the family-inclusive combined count)* Review population | `reviewPopulation` |
 
 ---
 
@@ -329,7 +333,7 @@ Detect these **plus** NIST SP 800-122 PII (e.g. SSN, passport, financial account
 {
   "document_id": "DOC000123",
   "bates": "ABC000451",
-  "page": 3,
+  "page": 1,
   "span": { "start": 1204, "end": 1215 },
   "entity_type": "US_SSN",
   "entity_value_hash": "sha256:9f86d0...",
@@ -359,7 +363,7 @@ Detect these **plus** NIST SP 800-122 PII (e.g. SSN, passport, financial account
 ```
 DOC000123 (Bates ABC000451–453) — 4 entities detected:
   p1  US_SSN            "***-**-6789"   conf 0.98  [FRCP_5.2, HIPAA, CCPA]  → high
-  p1  DOB               "**/**/1984"    conf 0.95  [HIPAA, CCPA]            → medium
+  p1  DOB               "**/**/1984"    conf 0.95  [FRCP_5.2, HIPAA, CCPA]  → medium
   p2  FINANCIAL_ACCOUNT "****1234" (Luhn ok) conf 0.92 [FRCP_5.2, CCPA]    → high
   p3  EMAIL             "j***@acme.com" conf 0.99  [HIPAA, CCPA]           → low
 → feeds build-redaction-instruction-set: redact the SSN (last 4 ok), full account, DOB→year
@@ -380,7 +384,7 @@ DOC000123 (Bates ABC000451–453) — 4 entities detected:
 
 ---
 
-*Last updated: 2026-05-31 — detection is decision-support requiring attorney review; confirm the identifier set and handling against current NIST SP 800-122, HIPAA §164.514(b)(2), CCPA §1798.140(v), FRCP 5.2, and any case-specific protective order before production.*
+*Last updated: 2026-09-27 — detection is decision-support requiring attorney review; confirm the identifier set and handling against current NIST SP 800-122, HIPAA §164.514(b)(2), CCPA §1798.140(v), FRCP 5.2, and any case-specific protective order before production.*
 
 > **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
 
@@ -448,7 +452,7 @@ document_id: ACME000123
   contains_special_category: Y   (health — Art. 9)
   legal_basis_for_production: litigation necessity (US matter)
   transfer_mechanism: SCCs (controller-to-processor) + supplementary measures
-  minimization_applied: redact health note, pseudonymise non-party names
+  minimization_applied: pseudonymise non-party names (health-note redaction pending)
   minimization_needed_flag: Y -> action: apply redaction before production
   transfer_justification_flag: N (SCCs in place)
   reviewer: A.Reviewer  DPO_sign_off: pending  date: 2026-06-04
@@ -660,12 +664,12 @@ disposition_notes
 ## Worked example (two entries)
 
 ```
-log_id  date        from           to                 subject/description                                   basis  w/r
-P-0001  2025-02-10  J. Doe (VP)    M. Lee, Esq (GC)   Email seeking legal advice re: Beta breach claim       AC     Withheld
-P-0002  2025-02-12  M. Lee, Esq    J. Doe; R. Roe     Memo analyzing litigation risk & strategy (Beta)       WP-opinion  Withheld
+log_id  date        from           to                 subject/description                                   basis  wp_type  w/r
+P-0001  2025-02-10  J. Doe (VP)    M. Lee, Esq (GC)   Email seeking legal advice re: Beta breach claim       AC     -        fully withheld
+P-0002  2025-02-12  M. Lee, Esq    J. Doe; R. Roe     Memo analyzing litigation risk & strategy (Beta)       WP     opinion  fully withheld
 ```
 
-(Both name the attorney (M. Lee, GC); P-0001 is an AC request for advice; P-0002 is opinion work product prepared in anticipation of the Beta dispute.)
+(Both name the attorney (M. Lee, GC); P-0001 is an AC request for advice; P-0002 is opinion work product prepared in anticipation of the Beta dispute. Column labels are abbreviated: `to` = `recipients_to`, `basis` = `privilege_basis`, `wp_type` = `work_product_type`, `w/r` = `withheld_or_redacted`.)
 
 ---
 

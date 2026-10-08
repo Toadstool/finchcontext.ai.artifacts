@@ -62,7 +62,7 @@ The Freedom of Information Act (5 U.S.C. § 552) gives any person the right to r
 | Statute | 5 U.S.C. § 552 (FOIA); 5 U.S.C. § 552a (Privacy Act for records about yourself) |
 | Scope | Federal executive branch agencies only — does not cover Congress, federal courts, the President's immediate staff, or state/local governments |
 | Who can request | Any person — U.S. citizen or not; individual or organization |
-| Response deadline | 20 business days (standard); 10 additional days allowed for "unusual circumstances" |
+| Response deadline | 20 business days (standard); 10 additional business days allowed for "unusual circumstances" |
 | Fee categories | Commercial, news media, educational/scientific institution, other (affects fee waivers) |
 
 ---
@@ -157,7 +157,7 @@ If the agency denies records, withholds more than expected, or fails to respond:
 
 1. **Administrative Appeal** — file within the agency's deadline (typically 90 days from denial; check the denial letter). Address to the agency's appellate authority named in the denial.
 2. **OGIS Mediation** — Office of Government Information Services offers free mediation; can be pursued alongside or instead of administrative appeal.
-3. **Litigation** — file in U.S. District Court after exhausting administrative remedies (or after constructive denial due to agency inaction). Venue options: D.C. District Court, or the district where requester resides or has principal place of business.
+3. **Litigation** — file in U.S. District Court after exhausting administrative remedies (or after constructive denial due to agency inaction). Venue options (5 U.S.C. § 552(a)(4)(B)): D.C. District Court, the district where the requester resides or has its principal place of business, or the district where the records are located.
 
 ---
 
@@ -165,7 +165,7 @@ If the agency denies records, withholds more than expected, or fails to respond:
 
 Available when requester demonstrates:
 - Compelling need involving imminent threat to life or physical safety
-- Urgency to inform the public about actual or alleged federal government activity (for news media requesters)
+- Urgency to inform the public about actual or alleged federal government activity (for requesters primarily engaged in disseminating information, such as the news media)
 
 Submit a written certification of the basis for expedited processing with the request.
 
@@ -205,7 +205,8 @@ the records will be used to prepare reporting for [publication].
 Expedited processing: I request expedited processing under 5 U.S.C.
 § 552(a)(6)(E) because there is an urgency to inform the public about actual or
 alleged federal government activity, and I am primarily engaged in
-disseminating information. I certify that the foregoing is true and correct.
+disseminating information. I certify that the foregoing is true and correct to
+the best of my knowledge and belief.
 
 If you deny any part of this request, please cite each exemption relied on and
 release all reasonably segregable non-exempt portions. If fees apply despite
@@ -268,7 +269,7 @@ FOIA covers only federal agencies. For state and local records:
 
 ---
 
-*Last updated: 2026-05-24*
+*Last updated: 2026-09-27 — deadlines, appeal periods, fee rules and contact points vary by agency and change over time; confirm them against the agency's own FOIA regulations and denial letter (or with counsel) before relying on this guide.*
 
 > **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
 
@@ -569,7 +570,7 @@ If a category's objection or search scope is unclear, **ask** — do not assert 
 |---|---|
 | Category number | `CATEGORY` |
 | Category text | `REQUEST` |
-| Response posture | `RESPONSE` |
+| Response posture (will-produce / object / partial) | `RESPONSE` = `produce` / `object` / `partial` |
 | Objection basis | `OBJECTION` |
 | Sources searched | `SEARCH` |
 | Bates range | `PRODUCTION_REF` |
@@ -592,8 +593,8 @@ If a category's objection or search scope is unclear, **ask** — do not assert 
 ```
 Case Beacon v. Atlas. Requesting party: Beacon. Response due 2026-05-20.
 1) Communications re: the supply agreement, 2024-2025 — will produce; searched email of 3 custodians; ACME010001-010220; 4 withheld (privilege)
-2) Internal financial projections — object: trade secret / not relevant
-3) Board minutes referencing Beacon — partial; object to non-referencing portions; ACME010221-010230
+2) Internal financial projections — object: trade secret / not relevant; 0 withheld (privilege)
+3) Board minutes referencing Beacon — partial; object to non-referencing portions; searched board minute book; ACME010221-010230; 0 withheld (privilege)
 ```
 
 ### Output — response index (CSV)
@@ -601,7 +602,7 @@ Case Beacon v. Atlas. Requesting party: Beacon. Response due 2026-05-20.
 ```csv
 CATEGORY,REQUEST,RESPONSE,OBJECTION,SEARCH,PRODUCTION_REF,WITHHELD_PRIV
 1,"Communications re: the supply agreement, 2024-2025",produce,,"Email, 3 custodians",ACME010001-ACME010220,4
-2,Internal financial projections,object,"Trade secret; not relevant or proportional",,,0
+2,Internal financial projections,object,"Trade secret; not relevant",,,0
 3,Board minutes referencing Beacon,partial,"Object to non-referencing portions","Board minute book",ACME010221-ACME010230,0
 ```
 

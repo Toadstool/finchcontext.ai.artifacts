@@ -596,20 +596,23 @@ If a required count or rate is missing, **ask** — do not assume a de-dup rate 
 
 | From the source | → Report field |
 |---|---|
+| Matter name, scope, date range | `matter{}` (`name`, `scope`, `dateRange`) |
+| Collected totals | `collected{}` (`totalDocs`, `totalGB`) |
 | Per-custodian counts | `custodians[]` |
 | Source volumes | `sources[]` |
 | File-type counts | `fileTypes{}` |
-| Cull rates | `culling{}` |
+| Cull rates | `cullFunnel[]` (one entry per stage: `stage`, `rate`, `docs`) |
 | Remaining after cull | `reviewPopulation` |
-| Rate / unit cost | `costModel{}` → `estimatedCost` |
+| Rate / unit cost | `costModel{}` (`reviewHours`, `reviewCost`, `hostingMonthly`, plus the rates used) |
 
 ---
 
 ## Calculation rules
 
-- **Cull funnel** is sequential: `afterDedup = total × (1 − dedupPct)`, then NIST, then date range, then keyword.
+- **Cull funnel** is sequential: `afterDedup = total × (1 − dedupPct)`, then NIST and date range the same way (`× (1 − pct)`), then keyword, which keeps only the hits (`afterKeyword = afterDateRange × keywordHitPct`). Each `cullFunnel[].rate` is the fraction removed at that stage (keyword stage: `1 − keywordHitPct`).
 - **Review population** = documents surviving all applied cull stages.
 - **Review hours** = review population ÷ docs-per-hour; **review cost** = hours × hourly rate (or population × per-doc rate).
+- **Hosting per month** = hosted GB × $/GB/month (the worked example hosts the full 180 GB collected).
 - Recompute every figure from the inputs; flag any total that does not reconcile.
 
 ---
@@ -667,7 +670,7 @@ Checks shown: dedup 250,000 × 0.70 = 175,000; NIST × 0.95 = 166,250; date-rang
 
 ---
 
-*Last updated: 2026-06-20 — EDA culling assumptions and unit costs are matter-specific; confirm de-dup/NIST/date/keyword rates and review/hosting rates with the team, and align the funnel to the EDRM and the Legal Data Intelligence model before relying on the projection.*
+*Last updated: 2026-09-27 — EDA culling assumptions and unit costs are matter-specific; confirm de-dup/NIST/date/keyword rates and review/hosting rates with the team, and align the funnel to the EDRM and the Legal Data Intelligence model before relying on the projection.*
 
 > **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
 
