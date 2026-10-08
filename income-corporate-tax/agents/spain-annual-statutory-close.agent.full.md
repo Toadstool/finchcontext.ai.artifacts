@@ -443,9 +443,10 @@ Convert annual accounts into the Cuentas Anuales XBRL instance (taxonomía PGC) 
 ```
 xbrli:xbrl
 ├── link:schemaRef  href="…/pgc-cuentas-2026.xsd" (current-year entry point)
-├── xbrli:context  id="D-2026"  (current year)
+├── xbrli:context  id="D-2026"  (current year, Balance)
 │     ├── entity/identifier scheme="http://www.rmc.es/cif" → CIF
-│     └── period/instant 2026-12-31 (Balance) | startDate–endDate (PyG)
+│     └── period/instant 2026-12-31
+├── xbrli:context  id="P-2026"  (current year, PyG: period/startDate 2026-01-01 – endDate 2026-12-31)
 ├── xbrli:context  id="D-2025"  (prior-year comparative)
 ├── xbrli:unit  id="EUR"  → iso4217:EUR
 ├── Identification facts: denominación, CIF, modelo
@@ -539,7 +540,7 @@ Monetary facts carry `contextRef`, `unitRef="EUR"` and `decimals` (e.g. `2` for 
     </xbrli:period>
   </xbrli:context>
 
-  <!-- Current year: duration context for Cuenta de Perdidas y Ganancias -->
+  <!-- Current year: duration context for Cuenta de Pérdidas y Ganancias -->
   <xbrli:context id="P-2026">
     <xbrli:entity>
       <xbrli:identifier scheme="http://www.rmc.es/cif">B12345674</xbrli:identifier>
@@ -577,7 +578,7 @@ Monetary facts carry `contextRef`, `unitRef="EUR"` and `decimals` (e.g. `2` for 
   <pgc:Activo contextRef="D-2025" unitRef="EUR" decimals="2">460000.00</pgc:Activo>
   <pgc:PatrimonioNetoYPasivo contextRef="D-2025" unitRef="EUR" decimals="2">460000.00</pgc:PatrimonioNetoYPasivo>
 
-  <!-- Cuenta de Perdidas y Ganancias (duration) -->
+  <!-- Cuenta de Pérdidas y Ganancias (duration) -->
   <pgc:ImporteNetoCifraNegocios contextRef="P-2026" unitRef="EUR" decimals="2">800000.00</pgc:ImporteNetoCifraNegocios>
   <pgc:ResultadoEjercicio contextRef="P-2026" unitRef="EUR" decimals="2">50000.00</pgc:ResultadoEjercicio>
 

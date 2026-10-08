@@ -49,7 +49,7 @@ If the user wants deadlines but supplies no rule inputs, list the response oblig
 
 | From the document | → Field |
 |---|---|
-| Caption page | `caption{ court, parties[], caseNo, judge, docTitle, filed }` |
+| Caption page | `caption{ court, parties[], caseNo, judge, docTitle, filed, ecf }` |
 | Document character | `classification{ type, posture }` |
 | Counts / arguments / holdings | `items[]` → `{ n, kind, statement, disposition?, ref }` |
 | Prayer / conclusion / order text | `relief[]` → `{ sought/granted, description, amount?, ref }` |
@@ -65,7 +65,8 @@ If the user wants deadlines but supplies no rule inputs, list the response oblig
 ```
 UNITED STATES DISTRICT COURT, EASTERN DISTRICT OF PENNSYLVANIA
 HARBOR PEAK OUTFITTERS, INC., Plaintiff, v. NOVEX SUPPLY CO., Defendant.
-No. 2:26-cv-04412-JMR. MEMORANDUM AND ORDER — filed July 1, 2026 (ECF 34).
+No. 2:26-cv-04412-JMR. MEMORANDUM AND ORDER on Defendant's Rule 12(b)(6) motion
+to dismiss — filed July 1, 2026 (ECF 34).
 
 p.6  Count I (breach of contract): motion DENIED. The complaint plausibly
      alleges breach of §4.2's testing warranty.

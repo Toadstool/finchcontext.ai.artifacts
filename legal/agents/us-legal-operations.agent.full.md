@@ -94,7 +94,7 @@ If a counterparty or related entity is unknown, **ask** — conflicts checks dep
 
 - The **conflicts party list** includes our entity, all counterparties, and known related/adverse entities.
 - Triage assigns a **risk level** and **value band**; high-risk/high-value matters flag for approval.
-- The record is `conflicts: pending` until the check is run; intake does not clear conflicts.
+- The record is `conflictsCheck.status: pending` until the check is run; intake does not clear conflicts.
 
 ---
 
@@ -104,8 +104,9 @@ If a counterparty or related entity is unknown, **ask** — conflicts checks dep
 
 ```
 Requester: Sales Ops (D. Marsh), 2026-02-20. Need: review and negotiate a reseller agreement with
-Beacon LLC (and its parent Beacon Holdings) for the EMEA region. Est. value $1.2M/yr. Urgency: 2 weeks.
-Known adverse: none. Suggested: Commercial Contracts team.
+Beacon LLC (and its parent Beacon Holdings) for the EMEA region. Our entity: Our Company Inc.
+Desired outcome: signed reseller agreement. Est. value $1.2M/yr. Risk: medium; no regulatory
+exposure. Urgency: 2 weeks. Known adverse: none. Suggested: Commercial Contracts team.
 ```
 
 ### Output — matter intake record (JSON)
@@ -136,7 +137,7 @@ Checks shown: the conflicts party list includes our entity, the counterparty **a
 
 - [ ] Requester, matter type/description and desired outcome captured
 - [ ] **Conflicts party list** includes our entity, counterparties and related/adverse entities
-- [ ] `conflicts: pending` — intake does **not** clear conflicts
+- [ ] `conflictsCheck.status: pending` — intake does **not** clear conflicts
 - [ ] Risk level and value band assigned; high-risk/high-value flagged for approval
 - [ ] Routing suggested; output is valid JSON
 - [ ] Missing parties flagged (conflicts depend on a complete list)
@@ -424,6 +425,7 @@ If an approved rate or a rule is missing, **ask** — do not assume a cap or a n
 
 | From the source | → Field |
 |---|---|
+| Invoice id / firm / matter | `invoice{}` |
 | Invoice line | `lines[]` |
 | Rule violated | `lines[].exception` |
 | Billed amount | `lines[].billed` |
@@ -447,7 +449,7 @@ If an approved rate or a rule is missing, **ask** — do not assume a cap or a n
 ### Input — invoice vs OCG
 
 ```
-OCG: Partner approved rate $700 (cap). No-charge tasks: A111 "other" admin/clerical.
+OCG: Partner approved rate $700 (cap); Associate approved rate $450 (cap). No-charge tasks: A111 "other" admin/clerical.
 Invoice INV-908, firm 12345, matter M-44:
  L1 2026-02-03 Partner 8801 L120/A104 review 2.0h @ $750 = $1,500
  L2 2026-02-04 Partner 8801 A111 "update internal tracker" 1.0h @ $700 = $700
@@ -461,14 +463,14 @@ Invoice INV-908, firm 12345, matter M-44:
   "invoice": { "id": "INV-908", "firm": "12345", "matter": "M-44" },
   "lines": [
     { "line": "L1", "billed": 1500.00, "exception": "Rate $750 exceeds approved partner rate $700", "adjustment": 100.00, "allowed": 1400.00 },
-    { "line": "L2", "billed": 700.00, "exception": "No-charge task code A111 (administrative)", "adjustment": 700.00, "allowed": 0.00 },
+    { "line": "L2", "billed": 700.00, "exception": "No-charge activity code A111 (administrative)", "adjustment": 700.00, "allowed": 0.00 },
     { "line": "L3", "billed": 1200.00, "exception": null, "adjustment": 0.00, "allowed": 1200.00 }
   ],
   "summary": { "totalBilled": 3400.00, "totalAdjustment": 800.00, "totalAllowed": 2600.00 }
 }
 ```
 
-Checks shown: L1 rate adjustment = 2.0h × ($750 − $700) = $100; L2 fully disallowed as a no-charge A111 task = $700; L3 compliant; total adjustment $800 = 100 + 700; total allowed $2,600 = 3,400 − 800.
+Checks shown: L1 rate adjustment = 2.0h × ($750 − $700) = $100; L2 fully disallowed as a no-charge A111 activity = $700; L3 compliant ($400 is within the $450 Associate cap); total adjustment $800 = 100 + 700; total allowed $2,600 = 3,400 − 800.
 
 ---
 

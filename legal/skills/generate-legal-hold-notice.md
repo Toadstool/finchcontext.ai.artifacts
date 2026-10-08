@@ -7,7 +7,7 @@
 **Does:** Takes the trigger facts of a dispute and a custodian roster and generates a structured **litigation hold (legal hold) notice** — the preservation directive that suspends routine deletion and instructs custodians to preserve relevant ESI, scoped to meet the FRCP 37(e) spoliation-avoidance standard.
 **Authority:** FRCP 37(e) · *Zubulake v. UBS Warburg* (SDNY 2004) · The Sedona Principles, 3rd ed. (2017)
 
-> The duty to preserve attaches when litigation is **reasonably anticipated** — often *before* a complaint is filed. The hold notice is the primary defensible record that the duty was met; **FRCP 37(e)** lets a court impose sanctions (up to an adverse-inference instruction) for ESI lost through failure to take reasonable preservation steps. This produces the **notice and tracking structure**; legal counsel owns scope and timing decisions.
+> The duty to preserve attaches when litigation is **reasonably anticipated** — often *before* a complaint is filed. The hold notice is the primary defensible record that the duty was met; **FRCP 37(e)** lets a court order curative measures for ESI lost through failure to take reasonable preservation steps and, on a finding of intent to deprive, impose an adverse-inference instruction, dismissal or default judgment. This produces the **notice and tracking structure**; legal counsel owns scope and timing decisions.
 
 ---
 
@@ -68,7 +68,7 @@ Date range:    2023-01-01 → present
 Topics:        Beta supply agreement, pricing disputes, delivery delays, related emails/chats
 Custodians:    J. Doe (VP Procurement), R. Roe (Contracts Mgr), team distribution list
 Data types:    Outlook mail + calendar, OneDrive/SharePoint, Teams chat, mobile texts, contract DB
-IT actions:    Purview In-Place Hold on the 3 mailboxes + Teams; suspend 90-day auto-delete
+IT actions:    Purview eDiscovery hold on the 3 mailboxes + Teams; suspend 90-day auto-delete
 Acknowledge:   Reply-to-confirm within 5 business days; reminders at 30/60 days
 ```
 
@@ -89,4 +89,4 @@ This becomes a complete hold notice (sections 1–9) plus an acknowledgment-trac
 
 ---
 
-*Last updated: 2026-05-31 — this generates a hold notice and tracking structure; scope, timing, and release are legal judgments. Confirm against current FRCP 37(e), controlling case law in your jurisdiction, and the Sedona Principles before issuing.*
+*Last updated: 2026-09-27 — this generates a hold notice and tracking structure; scope, timing, and release are legal judgments. Confirm against current FRCP 37(e), controlling case law in your jurisdiction, and the Sedona Principles before issuing.*

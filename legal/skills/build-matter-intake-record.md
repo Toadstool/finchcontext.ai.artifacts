@@ -59,7 +59,7 @@ If a counterparty or related entity is unknown, **ask** — conflicts checks dep
 
 - The **conflicts party list** includes our entity, all counterparties, and known related/adverse entities.
 - Triage assigns a **risk level** and **value band**; high-risk/high-value matters flag for approval.
-- The record is `conflicts: pending` until the check is run; intake does not clear conflicts.
+- The record is `conflictsCheck.status: pending` until the check is run; intake does not clear conflicts.
 
 ---
 
@@ -69,8 +69,9 @@ If a counterparty or related entity is unknown, **ask** — conflicts checks dep
 
 ```
 Requester: Sales Ops (D. Marsh), 2026-02-20. Need: review and negotiate a reseller agreement with
-Beacon LLC (and its parent Beacon Holdings) for the EMEA region. Est. value $1.2M/yr. Urgency: 2 weeks.
-Known adverse: none. Suggested: Commercial Contracts team.
+Beacon LLC (and its parent Beacon Holdings) for the EMEA region. Our entity: Our Company Inc.
+Desired outcome: signed reseller agreement. Est. value $1.2M/yr. Risk: medium; no regulatory
+exposure. Urgency: 2 weeks. Known adverse: none. Suggested: Commercial Contracts team.
 ```
 
 ### Output — matter intake record (JSON)
@@ -101,7 +102,7 @@ Checks shown: the conflicts party list includes our entity, the counterparty **a
 
 - [ ] Requester, matter type/description and desired outcome captured
 - [ ] **Conflicts party list** includes our entity, counterparties and related/adverse entities
-- [ ] `conflicts: pending` — intake does **not** clear conflicts
+- [ ] `conflictsCheck.status: pending` — intake does **not** clear conflicts
 - [ ] Risk level and value band assigned; high-risk/high-value flagged for approval
 - [ ] Routing suggested; output is valid JSON
 - [ ] Missing parties flagged (conflicts depend on a complete list)

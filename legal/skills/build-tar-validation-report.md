@@ -5,7 +5,7 @@
 **Region:** United States
 **Category:** Legal / eDiscovery
 **Does:** Takes the outputs and metrics of a Technology-Assisted Review (TAR / predictive coding) effort and assembles a **validation report** — seed/training detail, recall and precision estimates, elusion testing, and a defensibility statement — for disclosure to opposing counsel or the court and to satisfy ESI-protocol obligations.
-**Authority:** EDRM Technology-Assisted Review · The Sedona Conference *TAR Case Law Primer* / TAR perspectives · *Da Silva Moore v. Publicis Groupe* (SDNY 2012) · *Rio Tinto plc v. Vale S.A.* (SDNY 2016)
+**Authority:** EDRM Technology-Assisted Review · The Sedona Conference *TAR Case Law Primer* / TAR perspectives · *Da Silva Moore v. Publicis Groupe* (SDNY 2012) · *Rio Tinto plc v. Vale S.A.* (SDNY 2015)
 
 > Courts accept TAR where the **process is reasonable and validated**, not where a particular tool is used — *Rio Tinto* framed the question as the **reasonableness and transparency** of the process. This report documents that the review met a defensible **recall** target via statistically sound sampling. Metric targets and disclosure scope are **case- and protocol-specific** (this is a Medium-confidence skill) — confirm against the ESI protocol and current case law before relying on it.
 
@@ -92,4 +92,4 @@ Conclusion: recall target (≥80%) met; low elusion rate supports completeness. 
 
 ---
 
-*Last updated: 2026-05-31 — TAR validation metrics, recall targets, and disclosure obligations are case- and protocol-specific; confirm the statistical approach and what must be disclosed against the case ESI protocol, current FRCP, and TAR case law (Da Silva Moore, Rio Tinto) and Sedona Conference guidance before relying on the report.*
+*Last updated: 2026-09-27 — TAR validation metrics, recall targets, and disclosure obligations are case- and protocol-specific; confirm the statistical approach and what must be disclosed against the case ESI protocol, current FRCP, and TAR case law (Da Silva Moore, Rio Tinto) and Sedona Conference guidance before relying on the report.*
