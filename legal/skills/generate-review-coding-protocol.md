@@ -59,7 +59,7 @@
 - **Responsiveness must be a testable decision tree**, tied to the RFPs and the date range — not "use your judgment." Ambiguous documents route to a defined escalation, not to inconsistent coding.
 - **Make tag sets mutually exclusive where they should be** (Responsive / Not Responsive / Unreviewable) and additive where layered (issue codes, designations) — and forbid contradictory combinations (e.g. Not Responsive + Hot).
 - **Privilege escalation is explicit:** any document touching counsel names/domains or legal-advice content goes to a **privilege-QC** queue with the AC/WP basis captured — feeds the privilege log directly.
-- **Confidentiality tiers** map to the protective order (Confidential, Highly Confidential–AEO) and **PII/PHI** tags route to redaction.
+- **Confidentiality tiers** map to the protective order (Confidential, Highly Confidential - AEO) and **PII/PHI** tags route to redaction.
 - **Bake in QC:** define the sampling method (stratified random), sample rate, and an acceptable **overturn/error rate**; record reviewer-disagreement handling. For **TAR**, state the training/validation approach so it ties to a TAR validation report.
 - **Version and date** the protocol; note changes across rolling productions so the process is defensible.
 
@@ -73,7 +73,7 @@ RESPONSIVE if: within 2023-01-01..present AND discusses Beta supply agreement, p
 ISSUE CODES:   ISS-Pricing, ISS-Delivery, ISS-Breach, ISS-Damages (apply all that fit).
 PRIVILEGE:     Any doc to/from m.lee@acme.com or "@law-firm.com", or reflecting legal advice
                → tag Potentially Privileged-Escalate → privilege QC sets AC / WP-opinion.
-DESIGNATIONS:  Pricing/cost docs → Highly Confidential-AEO; HR/medical → Contains PII/PHI → redaction.
+DESIGNATIONS:  Pricing/cost docs → Highly Confidential - AEO; HR/medical → Contains PII/PHI → redaction.
 HOT:           Admission of late delivery or knowing breach → Hot + notify lead within 24h.
 QC:            10% stratified sample of each reviewer's Responsive/Not-Responsive calls;
                re-train if overturn rate > 5%.

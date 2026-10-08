@@ -34,7 +34,7 @@ Protective orders and local rules may add categories (medical, trade secret, sou
 
 ## Output structure (JSON/XML per redaction)
 
-```jsonc
+```json
 {
   "document_id": "DOC000123",
   "bates": "ABC000451",

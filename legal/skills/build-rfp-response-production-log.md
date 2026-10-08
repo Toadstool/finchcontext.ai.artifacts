@@ -47,6 +47,7 @@ If a request's position or an agreed narrowing is not stated, **ask** — do not
 
 | From the source | → Log field |
 |---|---|
+| Matter, RFP set, responding party, service / response dates | `matter{}` |
 | RFP number | `requests[].rfp` |
 | Request text | `requests[].summary` |
 | Response position | `requests[].position` |
@@ -55,6 +56,8 @@ If a request's position or an agreed narrowing is not stated, **ask** — do not
 | Volume / date / Bates | `productions[]`, `requests[].produced[]` |
 | Confidentiality | `productions[].confidentiality` |
 | Completion status | `requests[].status` |
+| Computed counts (from the ranges) | `requests[].produced[].docs`, `requests[].producedDocs` |
+| Computed totals and gap flags | `totals{}`, `flags[]` |
 
 ---
 
@@ -82,7 +85,7 @@ If a request's position or an agreed narrowing is not stated, **ask** — do not
 
 ## Calculation rules
 
-- **Docs per Bates range** = last number − first number + 1 (same prefix and padding); **per-request produced count** = Σ over its ranges.
+- **Docs per Bates range** = last number − first number + 1 (same prefix and padding), valid when each document carries one Bates number; if images are numbered per page, that figure is pages, so take the document count from the production record and flag the difference; **per-request produced count** = Σ over its ranges.
 - **Coverage flag**: `position` ∈ {`produce`, `produce-as-limited`} and `produced` empty ⇒ flag `no-production-yet` (blocking for a `complete` status).
 - **Cross-check**: every Bates range cited under a request must fall inside a volume in `productions[]`; every volume must be cited by ≥1 request or flagged `unmapped-volume`.
 - Recompute every count from the ranges; never copy a printed total.
@@ -101,7 +104,8 @@ Matter "Project Atlas" — Plaintiff's RFP Set 1 to Atlas Corp (served 2026-04-0
   RFP 3: All personnel files of the sales team. Position: withhold on objection (proportionality, privacy).
 Productions: VOL001 2026-06-01 ATLAS-00000001–ATLAS-00004500 (Confidential; RFPs 1, 2)
              VOL002 2026-07-01 ATLAS-00004501–ATLAS-00006200 (Confidential; RFP 1)
-  Board minutes span ATLAS-00000001–ATLAS-00000180 within VOL001. RFP 1: rolling; RFP 2: complete.
+  Within VOL001: RFP 2 (board minutes) = ATLAS-00000001–ATLAS-00000180; RFP 1 = ATLAS-00000181–ATLAS-00004500.
+  RFP 1: rolling; RFP 2: complete.
 ```
 
 ### Output — RFP response & production log (JSON)
@@ -158,4 +162,4 @@ Checks shown: VOL001 range count 4,500 − 1 + 1 = 4,500 split as 180 (RFP 2) + 
 
 ---
 
-*Last updated: 2026-07-11 — response conventions and range-splitting practice vary by matter; confirm agreed narrowings and rolling-production commitments with counsel, and reconcile this log against the production QC report and transmittal letters before certifying completeness.*
+*Last updated: 2026-09-27 — response conventions and range-splitting practice vary by matter; confirm agreed narrowings and rolling-production commitments with counsel, and reconcile this log against the production QC report and transmittal letters before certifying completeness.*

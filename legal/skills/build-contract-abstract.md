@@ -100,7 +100,7 @@ Liability capped at 12 months' fees; no consequential damages (§11). Governed b
     "indemnity": null,
     "ip": null,
     "confidentiality": null,
-    "termination": { "summary": "Non-renewal only: either party may stop auto-renewal on 60 days' notice; no termination for convenience in the extract", "ref": "§12.1" },
+    "termination": { "summary": "Either party may stop auto-renewal on 60 days' notice; no termination for convenience in the extract", "ref": "§12.1" },
     "governingLaw": { "summary": "New York", "ref": "§18" }
   }
 }
