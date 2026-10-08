@@ -392,7 +392,7 @@ Convert a period's sales and purchase data into the Turkish KDV1 VAT return prep
 
 - VAT-registered taxpayers reporting their **own** output and input VAT for the period (KDV1).
 - Filed **monthly** (some special regimes differ); deadline generally the **28th** of the month following the period.
-- Reverse-charge VAT the taxpayer owes as **sorumlu** (e.g. on services from abroad) goes on **KDV2**, not here; KDV1 may then claim it back as indirme.
+- Reverse-charge VAT the taxpayer owes as **sorumlu** (e.g. on services from abroad) goes on **KDV2**, not here; KDV1 may then claim it back as indirim.
 
 ---
 

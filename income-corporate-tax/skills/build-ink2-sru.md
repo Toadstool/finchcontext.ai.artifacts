@@ -34,7 +34,8 @@
 
 | From the books | → SRU target |
 |---|---|
-| Org.nr + fiscal year | `#IDENTITET <orgnr> <period>` |
+| Org.nr (+ file creation date and time) | `#IDENTITET <orgnr> <date> <time>` |
+| Fiscal year | blankett identifier `#BLANKETT INK2R-<year>P4` / `INK2S-<year>P4` |
 | Net turnover (BAS 30xx–37xx) | INK2R income-statement code (e.g. `7410`-series SRU code) |
 | Personnel costs (BAS 70xx–76xx) | INK2R cost code |
 | Total assets / equity | INK2R balance codes |
@@ -121,10 +122,10 @@ BLANKETTER.SRU
 ```
 INFO.SRU        (sender identity + file manifest)
 BLANKETTER.SRU
-├── #BLANKETT INK2R-<year>   räkenskapsschema (BS/P&L per SRU codes)
-│   ├── #IDENTITET orgnr datetime
+├── #BLANKETT INK2R-<year>P4   räkenskapsschema (BS/P&L per SRU codes)
+│   ├── #IDENTITET orgnr date time
 │   └── #UPPGIFT <sru-code> <value> …
-├── #BLANKETT INK2S-<year>   tax adjustments → taxable income
+├── #BLANKETT INK2S-<year>P4   tax adjustments → taxable income
 └── #FIL_SLUT
 ```
 
@@ -162,4 +163,4 @@ BLANKETTER.SRU
 - [ ] `INFO.SRU` sender identity and file manifest consistent with `BLANKETTER.SRU`
 - [ ] Test upload accepted by Skatteverket's filöverföring test service before live filing
 
-*Last updated: 2026-07-04 — SRU codes, the INK2 form set and the corporate rate are year-specific; verify against skatteverket.se (SRU-koder and filöverföring specifications) before filing.*
+*Last updated: 2026-09-27 — SRU codes, the INK2 form set and the corporate rate are year-specific; verify against skatteverket.se (SRU-koder and filöverföring specifications) before filing.*

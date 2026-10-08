@@ -445,7 +445,7 @@ Convert a trial balance into the NBB Central Balance Sheet Office annual account
 | Current assets | `29/58` (stocks `3`, receivables `40/41`, cash `54/58`) |
 | Equity | `10/15` (capital `10`, reserves `13`, result carried `14`) |
 | Provisions | `16` |
-| Debts | `17/49` (financial `17`, trade `44`, tax/social `45`) |
+| Debts | `17/49` (payable after more than one year `17`; short-term financial `43`, trade `44`, tax/social `45`) |
 | Turnover | `70` |
 | Goods/services/other costs | `60`, `61`, `64` |
 | Personnel costs | `62` |
@@ -467,7 +467,7 @@ MAR 40 trade receivables ......... 118,000.00 D
 MAR 55 banks .....................  64,500.00 D
 MAR 10 capital ................... 100,000.00 C
 MAR 14 accumulated profits ....... 152,300.00 C
-MAR 44 trade payables ............  86,700.00 C
+MAR 44 trade payables ............ 113,400.00 C
 MAR 70 turnover .................. 910,000.00 C
 MAR 60/61 goods & services ....... 655,000.00 D
 MAR 62 personnel costs ........... 163,200.00 D  (= DmfA + fiches year total)
@@ -486,7 +486,7 @@ Result of the year (9904): 66,800.00 profit → appropriation: carried forward
     "29_58_currentAssets": 182500.00,
     "totalAssets": 432500.00,
     "10_15_equity": 319100.00,
-    "17_49_debts": 86700.00,
+    "17_49_debts": 113400.00,
     "totalEquityLiabilities": 432500.00,
     "note": "equity = 100000 capital + 152300 carried + 66800 result appropriated 2025"
   },
@@ -508,6 +508,7 @@ Result of the year (9904): 66,800.00 profit → appropriation: carried forward
 ```xml
 <?xml version="1.0" encoding="UTF-8"?>
 <xbrl xmlns="http://www.xbrl.org/2003/instance"
+      xmlns:iso4217="http://www.xbrl.org/2003/iso4217"
       xmlns:pfs="http://www.nbb.be/be/fr/pfs/ci/vkt">
   <context id="CY"><entity><identifier scheme="http://www.kbo.be">0412345614</identifier></entity>
     <period><startDate>2025-01-01</startDate><endDate>2025-12-31</endDate></period></context>
@@ -515,7 +516,7 @@ Result of the year (9904): 66,800.00 profit → appropriation: carried forward
   <pfs:FixedAssets contextRef="CY" unitRef="EUR" decimals="2">250000.00</pfs:FixedAssets>
   <pfs:CurrentAssets contextRef="CY" unitRef="EUR" decimals="2">182500.00</pfs:CurrentAssets>
   <pfs:Equity contextRef="CY" unitRef="EUR" decimals="2">319100.00</pfs:Equity>
-  <pfs:AmountsPayable contextRef="CY" unitRef="EUR" decimals="2">86700.00</pfs:AmountsPayable>
+  <pfs:AmountsPayable contextRef="CY" unitRef="EUR" decimals="2">113400.00</pfs:AmountsPayable>
   <pfs:Turnover contextRef="CY" unitRef="EUR" decimals="2">910000.00</pfs:Turnover>
   <pfs:RemunerationSocialSecurityPensions contextRef="CY" unitRef="EUR" decimals="2">163200.00</pfs:RemunerationSocialSecurityPensions>
   <pfs:GainLossPeriod contextRef="CY" unitRef="EUR" decimals="2">66800.00</pfs:GainLossPeriod>
@@ -542,7 +543,7 @@ CBSO annual accounts (per model MIC/VKT/VOL)
 
 ## Code tables
 
-### Models: `MIC` micro · `VKT` abbreviated · `VOL` full — per the Code of Companies' size criteria (balance-sheet total, turnover, headcount; verify current thresholds)
+### Models: `MIC` micro · `VKT` abbreviated · `VOL` full — per the Code of Companies and Associations' size criteria (balance-sheet total, turnover, headcount; verify current thresholds)
 ### Key rubriek codes: `20/28` fixed assets · `29/58` current assets · `10/15` equity · `16` provisions · `17/49` debts · `70` turnover · `62` personnel · `9901`/`9904` results
 
 ---

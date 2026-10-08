@@ -24,11 +24,11 @@ Hlavička / header   DIČ, tax period (rok / od-do), return type (riadne/opravn�
 Identifikácia       company name, sídlo, IČO, SK NACE
 Výsledok hospodárenia   accounting profit/loss before tax
 Úpravy základu dane     additions (pripočítateľné): non-deductible expenses, excess provisions...
-                        deductions (odpočítateľné): exempt income, prior-taxed items...
+                        deductions (odpočítateľné): exempt income, prior-taxed items, R&D super-deduction...
 Odpočet straty          loss carry-forward set-off (subject to current cap)
 Základ dane             taxable base after adjustments and loss relief
 Daň                     base × applicable CIT rate
-Úľavy / zápočet         reliefs, foreign-tax credit, R&D super-deduction
+Úľavy / zápočet         reliefs, foreign-tax credit
 Preddavky               advances paid during the period
 Vysporiadanie           tax to pay / overpayment after advances
 Prílohy                 attachments / supplementary schedules

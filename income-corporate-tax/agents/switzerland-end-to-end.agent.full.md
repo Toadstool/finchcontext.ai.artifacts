@@ -29,7 +29,7 @@ Collect the source data for the Switzerland End-to-End Compliance cycle (PDFs, C
 **Region:** switzerland  
 **Skill ID:** `6ed94f05-9a6c-4277-ba2c-79957df0cb7c`
 
-Convert a Switzerland taxpayer's income and asset profile into a prioritized tax-optimization plan (JSON) — legal levers with their statutory basis, estimated saving, eligibility and deadline.
+Convert a Swiss taxpayer's income and asset profile into a prioritized tax-optimization plan (JSON) — legal levers with their statutory basis, estimated saving, eligibility and deadline.
 
 **Full skill instructions — Build a Switzerland Personal Tax-Optimization Plan (JSON):**
 
@@ -68,7 +68,7 @@ Convert a Switzerland taxpayer's income and asset profile into a prioritized tax
 | Lever | Statutory basis | Indicative benefit | Key eligibility / cap (verify) |
 |---|---|---|---|
 | `pillar_3a` — tied private pension | DBG art. 33; BVG | Deduct contribution at marginal rate | Annual cap (employee vs self-employed without Pillar 2) |
-| `pillar_2_buyin` — pension fund buy-in | BVG art. 9; DBG art. 33 | Deduct the buy-in; tax-free growth | Up to the fund's *Einkaufspotenzial*; 3-yr lock before lump-sum |
+| `pillar_2_buyin` — pension fund buy-in | BVG art. 79b; DBG art. 33 | Deduct the buy-in; tax-free growth | Up to the fund's *Einkaufspotenzial*; 3-yr lock before lump-sum |
 | `property_maintenance` — property upkeep | DBG art. 32 | Deduct actual or flat-rate maintenance | Owner-occupier with Eigenmietwert |
 | `mortgage_interest` — debt interest | DBG art. 33 | Deduct interest on private debt | Capped at investment income + CHF 50,000 |
 | `staggered_3a_withdrawal` — phased payout | cantonal law | Lower the lump-sum tax on 3a/2 | Spread withdrawals across tax years |
@@ -87,6 +87,21 @@ Convert a Switzerland taxpayer's income and asset profile into a prioritized tax
 5. **Rank** — by estimated saving × fit, then complexity.
 6. **Emit the plan** — JSON per the worked example.
 7. **Validate** — run the checklist; flag missing inputs and current-year figures.
+
+---
+
+## Source → plan field map
+
+| From the profile | → Plan field |
+|---|---|
+| Canton | `taxpayer.canton` |
+| Residency status | `taxpayer.residency_status` |
+| Combined marginal rate (federal + cantonal + communal) | `taxpayer.marginal_rate_pct` |
+| Selected lever key | `recommendations[].lever` |
+| Statute reference | `recommendations[].legal_basis` |
+| Computed saving | `recommendations[].estimated_saving_chf` |
+| Eligibility + reason | `recommendations[].eligibility` |
+| Action + deadline | `recommendations[].action`, `recommendations[].deadline` |
 
 ---
 
@@ -137,7 +152,7 @@ flat she lives in with a mortgage. Goal: cut this year's tax bill.
     {
       "lever": "pillar_2_buyin",
       "title": "Buy into the Pillar 2 pension fund",
-      "legal_basis": "BVG art. 9; DBG art. 33",
+      "legal_basis": "BVG art. 79b; DBG art. 33",
       "estimated_saving_chf": 3000,
       "assumptions": "Voluntary buy-in deducted at the marginal rate; respect the 3-year lock before any lump-sum",
       "eligibility": "conditional: confirm the fund's Einkaufspotenzial on the pension certificate",
@@ -194,7 +209,7 @@ Mandatory: `taxpayer`, at least one `recommendations[]`, `summary.total_estimate
 - [ ] Every figure flagged for current-year confirmation; missing inputs raised as questions
 - [ ] Output is valid JSON and the disclaimer is present
 
-*Last updated: 2026-06-24 — verify against the current DBG/StHG and cantonal rules, Pillar 3a/2 caps and the resident canton's multipliers before use.*
+*Last updated: 2026-09-27 — verify against the current DBG/StHG and cantonal rules, Pillar 3a/2 caps and the resident canton's multipliers before use.*
 
 > **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
 
@@ -236,7 +251,7 @@ Convert a VAT ledger into the Swiss MWST-Abrechnung figure set for ESTV SuisseTa
 
 1. **Read the source.** Accept a VAT ledger as CSV/JSON (date, counterparty, country, net amount, rate, VAT amount, method tag) or a trial-balance extract. OCR/`pdftotext` scanned ledgers first.
 2. **Determine the method.** Effective method reports output tax minus input tax (Vorsteuer); Saldosteuersatz applies an ESTV-assigned flat rate to gross turnover with **no** input-tax deduction.
-3. **Classify turnover.** Split total agreed/collected consideration (Ziffer 200) into taxable, zero-rated exports, exempt and non-consideration, then deductions (Ziffer 235) to reach taxable turnover (Ziffer 299).
+3. **Classify turnover.** Split total agreed/collected consideration (Ziffer 200) into taxable, zero-rated exports, exempt and non-consideration, then total deductions (Ziffer 289) to reach taxable turnover (Ziffer 299).
 4. **Apply rates.** Compute output tax per rate (8.1% / 2.6% / 3.8%) into Ziffern 302/312/342.
 5. **Add Bezugsteuer.** Acquisition tax on services bought from abroad → Ziffer 382.
 6. **Deduct input tax** (effective only): input VAT on materials/services (400) and investments (405) → total Vorsteuer (479).
@@ -253,8 +268,9 @@ Convert a VAT ledger into the Swiss MWST-Abrechnung figure set for ESTV SuisseTa
 | Non-taxable / abroad services | 221 | Leistungen im Ausland |
 | Zero-rated exports | 220 | Steuerbefreite Leistungen (Art. 23) |
 | Exempt-without-credit | 230 | Ausgenommene Leistungen (Art. 21) |
-| Deductions subtotal | 235 | Sum of 220–230 etc. |
-| Taxable turnover | 299 | 200 − 235 |
+| Price reductions (Skonti, Rabatte) | 235 | Entgeltsminderungen |
+| Total deductions | 289 | Total der Abzüge (220–280) |
+| Taxable turnover | 299 | 200 − 289 |
 | Turnover × 8.1% | 302 | Output tax, standard rate |
 | Turnover × 2.6% | 312 | Output tax, reduced rate |
 | Turnover × 3.8% | 342 | Output tax, lodging rate |
@@ -262,6 +278,7 @@ Convert a VAT ledger into the Swiss MWST-Abrechnung figure set for ESTV SuisseTa
 | Total tax due | 399 | 302+312+342+382 |
 | Input tax on goods/services | 400 | Vorsteuer Material/Dienstleistungen |
 | Input tax on investments | 405 | Vorsteuer Investitionen |
+| Subsequent input-tax deduction (Einlageentsteuerung) | 410 | Art. 32 MWSTG |
 | Corrections / own use | 415/420 | Vorsteuerkorrekturen / -kürzungen |
 | Total input tax | 479 | Total Vorsteuer |
 | Amount payable | 500 | 399 − 479 (if positive) |
@@ -295,7 +312,7 @@ Saldosteuersatz method skips Ziffern 400–479: report turnover in 200/299 and a
 
 - **Output tax per rate** = net turnover × rate, in CHF (round to CHF 0.01). 8.1% × CHF 100,000 = CHF 8,100.
 - **Ziffer 399 (total tax)** = 302 + 312 + 342 + 382 (Bezugsteuer).
-- **Ziffer 479 (total Vorsteuer)** = 400 + 405 − corrections (415) − reductions (420).
+- **Ziffer 479 (total Vorsteuer)** = 400 + 405 + 410 − corrections (415) − reductions (420).
 - **Amount due (500)** = 399 − 479; a negative result is a credit (510).
 - **Bezugsteuer**: self-assess tax on services acquired from non-Swiss suppliers; deductible as input tax in the same period if the activity is taxable.
 - **Saldosteuersatz**: tax = gross turnover (incl. VAT) × assigned flat rate; no separate input-tax deduction.
@@ -326,6 +343,7 @@ Totals: 299 = 150,000 − 30,000 = **120,000** taxable; 399 = 8,100 + 520 = **8,
   "figures": {
     "200": 150000.00,
     "220": 30000.00,
+    "289": 30000.00,
     "299": 120000.00,
     "302": 8100.00,
     "312": 520.00,
@@ -338,7 +356,7 @@ Totals: 299 = 150,000 − 30,000 = **120,000** taxable; 399 = 8,100 + 520 = **8,
 }
 ```
 
-Normalisations shown: output tax recomputed (8.1% × 100,000 = 8,100; 2.6% × 20,000 = 520); 299 = 200 − exports; 399 = Σ output tax; 500 = 399 − 479. The MWST-Nr is the UID with the `MWST` suffix.
+Normalisations shown: output tax recomputed (8.1% × 100,000 = 8,100; 2.6% × 20,000 = 520); 289 = exports (220); 299 = 200 − 289; 399 = Σ output tax; 500 = 399 − 479. The MWST-Nr is the UID with the `MWST` suffix.
 
 ---
 
@@ -368,7 +386,7 @@ Normalisations shown: output tax recomputed (8.1% × 100,000 = 8,100; 2.6% × 20
 **Region:** switzerland  
 **Skill ID:** `4e804a14-df6f-4d33-bf3a-588cb59dfabb`
 
-Convert the year's VAT returns and accounts into the Swiss annual reconciliation (Umsatz- und Bezugsteuerabstimmung / Finalisierung) — turnover and input-tax differences and the net correction — for ESTV
+Convert the year's VAT returns and accounts into the Swiss annual reconciliation (Umsatz- und Vorsteuerabstimmung / Finalisierung) — turnover and input-tax differences and the net correction — for ESTV
 
 **Full skill instructions — Build the Swiss VAT Annual Reconciliation:**
 
@@ -377,7 +395,7 @@ Convert the year's VAT returns and accounts into the Swiss annual reconciliation
 ## Skill: Convert the year's VAT figures into the Swiss annual reconciliation dataset
 
 **Region:** Switzerland
-**Category:** VAT — Annual reconciliation (Umsatz- und Bezugsteuerabstimmung / Finalisierung, ESTV)
+**Category:** VAT — Annual reconciliation (Umsatz- und Vorsteuerabstimmung / Finalisierung, ESTV)
 **Does:** Takes the year's filed periodic VAT returns plus the annual accounts and produces the **VAT annual reconciliation** dataset — turnover reconciliation (Umsatzabstimmung), input-tax reconciliation (Vorsteuerabstimmung), and any correction to declare — ready to submit the **Finalisierung** to the **ESTV**.
 **Standard:** ESTV annual VAT reconciliation / finalisation (MWSTG art. 72)
 

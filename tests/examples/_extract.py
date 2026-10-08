@@ -55,6 +55,12 @@ class Skill:
                 out.append(b)
             elif not set(_NS_PREFIX.findall(b)) - {"xml"}:
                 out.append(b)
+        # Inline XBRL reports (ESEF, EDGAR, CSRD…) are XHTML, fenced as ```html.
+        # Once a block declares its namespaces it is a complete document and
+        # must be well-formed XML too; bare ``<ix:nonFraction>`` snippets and
+        # plain HTML stay out.
+        for lang in ("html", "xhtml"):
+            out.extend(b for b in self.blocks(lang) if "xmlns" in b)
         return out
 
     def complete_json(self) -> list[str]:

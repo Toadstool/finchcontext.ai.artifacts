@@ -42,7 +42,6 @@ czech/indirect-tax-trade/build-dphdp3-xml.md
 czech/indirect-tax-trade/build-dphkh1-xml.md
 czech/indirect-tax-trade/build-souhrnne-hlaseni-xml.md
 czech/income-corporate-tax/build-vyuctsd-xml.md
-european-union/reporting-audit/build-esef-annual-report-ixbrl.md
 european-union/reporting-audit/build-csrd-esrs-digital-tagging-xbrl.md
 france/income-corporate-tax/build-liasse-fiscale-edi-tdfc.md
 france/einvoicing/build-france-einvoice-ubl-for-pdp.md
@@ -210,7 +209,6 @@ us/legal/generate-bates-number-plan.md
 us/legal/generate-legal-hold-notice.md
 us/payroll/file-new-hire-report.md
 us/reporting-audit/build-edgar-ixbrl.md
-european-union/industry-solutions/build-ifrs17-esef-tagging.md
 india/payments-banking/build-nach-mandate-file.md
 australia/payments-banking/build-becs-aba-file.md
 brazil/payments-banking/build-cnab240-file.md

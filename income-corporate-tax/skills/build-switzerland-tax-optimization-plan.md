@@ -33,7 +33,7 @@
 | Lever | Statutory basis | Indicative benefit | Key eligibility / cap (verify) |
 |---|---|---|---|
 | `pillar_3a` — tied private pension | DBG art. 33; BVG | Deduct contribution at marginal rate | Annual cap (employee vs self-employed without Pillar 2) |
-| `pillar_2_buyin` — pension fund buy-in | BVG art. 9; DBG art. 33 | Deduct the buy-in; tax-free growth | Up to the fund's *Einkaufspotenzial*; 3-yr lock before lump-sum |
+| `pillar_2_buyin` — pension fund buy-in | BVG art. 79b; DBG art. 33 | Deduct the buy-in; tax-free growth | Up to the fund's *Einkaufspotenzial*; 3-yr lock before lump-sum |
 | `property_maintenance` — property upkeep | DBG art. 32 | Deduct actual or flat-rate maintenance | Owner-occupier with Eigenmietwert |
 | `mortgage_interest` — debt interest | DBG art. 33 | Deduct interest on private debt | Capped at investment income + CHF 50,000 |
 | `staggered_3a_withdrawal` — phased payout | cantonal law | Lower the lump-sum tax on 3a/2 | Spread withdrawals across tax years |
@@ -52,6 +52,21 @@
 5. **Rank** — by estimated saving × fit, then complexity.
 6. **Emit the plan** — JSON per the worked example.
 7. **Validate** — run the checklist; flag missing inputs and current-year figures.
+
+---
+
+## Source → plan field map
+
+| From the profile | → Plan field |
+|---|---|
+| Canton | `taxpayer.canton` |
+| Residency status | `taxpayer.residency_status` |
+| Combined marginal rate (federal + cantonal + communal) | `taxpayer.marginal_rate_pct` |
+| Selected lever key | `recommendations[].lever` |
+| Statute reference | `recommendations[].legal_basis` |
+| Computed saving | `recommendations[].estimated_saving_chf` |
+| Eligibility + reason | `recommendations[].eligibility` |
+| Action + deadline | `recommendations[].action`, `recommendations[].deadline` |
 
 ---
 
@@ -102,7 +117,7 @@ flat she lives in with a mortgage. Goal: cut this year's tax bill.
     {
       "lever": "pillar_2_buyin",
       "title": "Buy into the Pillar 2 pension fund",
-      "legal_basis": "BVG art. 9; DBG art. 33",
+      "legal_basis": "BVG art. 79b; DBG art. 33",
       "estimated_saving_chf": 3000,
       "assumptions": "Voluntary buy-in deducted at the marginal rate; respect the 3-year lock before any lump-sum",
       "eligibility": "conditional: confirm the fund's Einkaufspotenzial on the pension certificate",
@@ -159,4 +174,4 @@ Mandatory: `taxpayer`, at least one `recommendations[]`, `summary.total_estimate
 - [ ] Every figure flagged for current-year confirmation; missing inputs raised as questions
 - [ ] Output is valid JSON and the disclaimer is present
 
-*Last updated: 2026-06-24 — verify against the current DBG/StHG and cantonal rules, Pillar 3a/2 caps and the resident canton's multipliers before use.*
+*Last updated: 2026-09-27 — verify against the current DBG/StHG and cantonal rules, Pillar 3a/2 caps and the resident canton's multipliers before use.*

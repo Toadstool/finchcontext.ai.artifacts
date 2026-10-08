@@ -32,8 +32,10 @@
 
 ## Source → GST F5 box map
 
-| From the source | → Box |
+| From the source | → Box / field |
 |---|---|
+| GST registration number / UEN | `registration` |
+| Prescribed accounting period (start and end dates) | `period.start`, `period.end` |
 | Total standard-rated supplies (value, excl. GST) | `box1_standard_rated_supplies` |
 | Total zero-rated supplies | `box2_zero_rated_supplies` |
 | Total exempt supplies | `box3_exempt_supplies` |

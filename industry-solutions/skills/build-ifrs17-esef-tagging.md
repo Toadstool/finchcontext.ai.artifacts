@@ -90,9 +90,13 @@ Extension concepts (e.g. a bespoke CSM-movement line) live in the issuer taxonom
 <html xmlns="http://www.w3.org/1999/xhtml"
       xmlns:ix="http://www.xbrl.org/2013/inlineXBRL"
       xmlns:ifrs-full="https://xbrl.ifrs.org/taxonomy/2025-03-27/ifrs-full"
-      xmlns:xbrli="http://www.xbrl.org/2003/instance">
+      xmlns:ixt="http://www.xbrl.org/inlineXBRL/transformation/2020-02-12"
+      xmlns:xbrli="http://www.xbrl.org/2003/instance"
+      xmlns:link="http://www.xbrl.org/2003/linkbase"
+      xmlns:xlink="http://www.w3.org/1999/xlink"
+      xmlns:iso4217="http://www.xbrl.org/2003/iso4217">
   <head><ix:header>
-    <ix:references><link:schemaRef xlink:href="insurer-2025.xsd"/></ix:references>
+    <ix:references><link:schemaRef xlink:type="simple" xlink:href="insurer-2025.xsd"/></ix:references>
     <ix:resources>
       <xbrli:context id="AsAt2025">
         <xbrli:entity><xbrli:identifier scheme="http://standards.iso.org/iso/17442">529900T8BM49AURSDO55</xbrli:identifier></xbrli:entity>
@@ -126,4 +130,4 @@ Normalisation shown: LEI used as the `iso/17442` entity identifier; the figure d
 
 ---
 
-*Last updated: 2026-06-20 — the IFRS Accounting Taxonomy (IFRS 17 elements), ESEF block-tagging scope and the ESMA reporting manual are updated annually; confirm the applicable taxonomy version, anchoring/block-tagging scope and your national OAM filing rules before use.*
+*Last updated: 2026-09-27 — the IFRS Accounting Taxonomy (IFRS 17 elements), ESEF block-tagging scope and the ESMA reporting manual are updated annually; confirm the applicable taxonomy version, anchoring/block-tagging scope and your national OAM filing rules before use.*
