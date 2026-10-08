@@ -154,7 +154,7 @@
     {
       "uuid": "084a5ecc-402d-44e8-b8a9-852aad5707c0",
       "name": "Build a Board Briefing Pack Pre-Read",
-      "description": "Convert an agenda and its source documents into a board pre-read — one agenda-keyed brief per item marked decision vs information, each with a BLUF summary, the ask, and source anchors",
+      "description": "Convert an agenda and its source documents into a board pre-read — one agenda-keyed brief per item marked decision, information or noting, each with a BLUF summary, the ask, and source anchors",
       "tags": [
         "document-intelligence",
         "board-pack",
@@ -348,14 +348,12 @@
     {
       "uuid": "81011797-16fd-4475-8381-6d2119639299",
       "name": "eAU-Arbeitgeberabruf erstellen",
-      "description": "Erstellen Sie aus einem Fehlzeit-Ereignis den eAU-Arbeitgeberabruf — eine strukturierte Abrufanfrage, die der Arbeitgeber über das Entgeltabrechnungs-/DEÜV-Verfahren via KIM/TI an die Krankenkasse sendet, um den Datensatz der elektronischen Arbeitsunfähigkeitsbescheinigung (eAU) abzurufen — Versichertennummer, Betriebsnummer, Beginn/Ende der Arbeitsunfähigkeit, Erstbescheinigung/Folgebescheinigung, Abruf pro Fehlzeit, mit Beispiel",
+      "description": "Erstellen Sie aus einem Fehlzeit-Ereignis den eAU-Arbeitgeberabruf — eine strukturierte Abrufanfrage, die der Arbeitgeber über das Entgeltabrechnungs-/DEÜV-Verfahren an die Krankenkasse sendet, um den Datensatz der elektronischen Arbeitsunfähigkeitsbescheinigung (eAU) abzurufen — Versicherungsnummer (SV-Nummer), Betriebsnummer, Beginn/Ende der Arbeitsunfähigkeit, Erstbescheinigung/Folgebescheinigung, Abruf pro Fehlzeit, mit Beispiel",
       "tags": [
         "eau",
         "arbeitsunfaehigkeitsbescheinigung",
         "arbeitgeberabruf",
         "krankenkasse",
-        "kim",
-        "ti",
         "gkv",
         "deutschland",
         "datensatz",
@@ -367,7 +365,7 @@
     {
       "uuid": "077744f3-f180-43c0-a38b-18105eff8989",
       "name": "EESZT eRecept (eVény) felírási esemény létrehozása",
-      "description": "Alakítsa át az orvosi gyógyszerrendelést EESZT (Elektronikus Egészségügyi Szolgáltatási Tér) eRecept / eVény felírási eseménnyé — a felíró orvos (pecsétszám) és intézmény, a beteg TAJ szerinti azonosítása, a rendelt készítmény (pl. TTT-kód), adagolás és támogatási jogcím, valamint a kiváltáskor használt EESZT eseményazonosító, a módosítás/visszavonás kezelésével és az érzékeny egészségügyi adatok védelmi szabályaival, kidolgozott példával",
+      "description": "Alakítsa át az orvosi gyógyszerrendelést EESZT (Elektronikus Egészségügyi Szolgáltatási Tér) eRecept / eVény felírási eseménnyé — a felíró orvos (pecsétszám) és intézmény, a beteg TAJ szerinti azonosítása, a rendelt készítmény (pl. TTT-kód), adagolás és támogatási jogcím, valamint a kiváltáskor használt EESZT eseményazonosító, a módosítás/visszavonás kezelésével és az érzékeny egészségügyi adatok védelmi szabályaival, vázlatos példával",
       "tags": [
         "eeszt",
         "erecept",
@@ -387,7 +385,7 @@
     {
       "uuid": "b070506e-9435-4d8e-8acd-26efd5b4888a",
       "name": "EESZT egészségügyi esemény (EHR) rekord létrehozása",
-      "description": "Alakítsa át a klinikai ellátási eseményt (vizsgálat, ellátás, felvétel, elbocsátás, dokumentum) EESZT-be jelentendő egészségügyi eseménnyé — a szolgáltató és szolgáltatási pont, a beteg TAJ szerinti azonosítása, az esemény típusa és időpontja, a BNO diagnózis- és beavatkozáskódok, a kezelőorvos (pecsétszám) és a csatolt egészségügyi dokumentumok (pl. zárójelentés), az önrendelkezési / hozzáférési és adatvédelmi szabályok betartásával, kidolgozott példával",
+      "description": "Alakítsa át a klinikai ellátási eseményt (vizsgálat, ellátás, felvétel, elbocsátás, dokumentum) EESZT-be jelentendő egészségügyi eseménnyé — a szolgáltató és szolgáltatási pont, a beteg TAJ szerinti azonosítása, az esemény típusa és időpontja, a BNO diagnózis- és beavatkozáskódok, a kezelőorvos (pecsétszám) és a csatolt egészségügyi dokumentumok (pl. zárójelentés), az önrendelkezési / hozzáférési és adatvédelmi szabályok betartásával, vázlatos példával",
       "tags": [
         "eeszt",
         "egeszsegugyi esemeny",
