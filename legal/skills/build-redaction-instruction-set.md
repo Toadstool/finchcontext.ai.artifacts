@@ -26,7 +26,7 @@
 | Financial-account number | last **4** digits only |
 | Date of birth | **year** only |
 | Name of a minor | **initials** only |
-| (Home address, in criminal cases) | city and state only |
+| (Home address — Fed. R. Crim. P. 49.1, criminal cases only) | city and state only |
 
 Protective orders and local rules may add categories (medical, trade secret, source code) and stricter forms.
 
@@ -34,7 +34,7 @@ Protective orders and local rules may add categories (medical, trade secret, sou
 
 ## Output structure (JSON/XML per redaction)
 
-```json
+```jsonc
 {
   "document_id": "DOC000123",
   "bates": "ABC000451",
@@ -73,7 +73,7 @@ Protective orders and local rules may add categories (medical, trade secret, sou
 DOC000123 / ABC000451:
   R1  page 1  text_pattern SSN \d{3}-\d{2}-(\d{4})  → partial, keep last 4
               basis "FRCP 5.2 - SSN"  code PII-SSN   burn_in+scrub
-  R2  page 2  region_coordinates {x:120,y:300,w:240,h:18} (scanned acct no.)
+  R2  page 2  region_coordinates {x:120,y:300,width:240,height:18} (scanned acct no.)
               → full, basis "FRCP 5.2 - financial account"  code PII-ACCT  burn_in+scrub
 Apply identically to DOC000123's 2 near-duplicates (DOC000130, DOC000401).
 ```
@@ -95,4 +95,4 @@ Exported as a Relativity Redact / Nuix / Everlaw import set; tool applies, then 
 
 ---
 
-*Last updated: 2026-05-31 — instructions are applied by a redaction tool and require human QC; confirm permitted redaction forms and metadata handling against current FRCP 5.2, the case protective order, and the target platform's redaction-import schema before production.*
+*Last updated: 2026-09-27 — instructions are applied by a redaction tool and require human QC; confirm permitted redaction forms and metadata handling against current FRCP 5.2, the case protective order, and the target platform's redaction-import schema before production.*
