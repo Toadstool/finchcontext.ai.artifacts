@@ -69,7 +69,7 @@ Convert a long report and its decision context into a one-page BLUF executive su
 **Region:** universal  
 **Skill ID:** `084a5ecc-402d-44e8-b8a9-852aad5707c0`
 
-Convert an agenda and its source documents into a board pre-read — one agenda-keyed brief per item marked decision vs information, each with a BLUF summary, the ask, and source anchors
+Convert an agenda and its source documents into a board pre-read — one agenda-keyed brief per item marked decision, information or noting, each with a BLUF summary, the ask, and source anchors
 
 [View skill details →](/ai-artifacts/industry-solutions/skills/build-board-briefing-pack.html)
 

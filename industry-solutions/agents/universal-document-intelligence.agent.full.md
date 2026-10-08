@@ -682,7 +682,7 @@ exec-summary v1 (one page, in order)
 **Region:** universal  
 **Skill ID:** `084a5ecc-402d-44e8-b8a9-852aad5707c0`
 
-Convert an agenda and its source documents into a board pre-read — one agenda-keyed brief per item marked decision vs information, each with a BLUF summary, the ask, and source anchors
+Convert an agenda and its source documents into a board pre-read — one agenda-keyed brief per item marked decision, information or noting, each with a BLUF summary, the ask, and source anchors
 
 **Full skill instructions — Build a Board Briefing Pack Pre-Read:**
 

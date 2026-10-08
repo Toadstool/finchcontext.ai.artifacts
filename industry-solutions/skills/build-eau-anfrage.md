@@ -49,7 +49,7 @@ response (eAU dataset returned by the Krankenkasse):
 
 ```
 Employer BBNR 12345678, Krankenkasse IK 109500969
-Employee SV-Nr. 65170839J003, request date 2026-03-10 (initial)
+Employee SV-Nr. 65170839J005, request date 2026-03-10 (initial)
 Response from Krankenkasse:
    eAU vorhanden
    AU Beginn 2026-03-09, voraussichtliches Ende 2026-03-15
