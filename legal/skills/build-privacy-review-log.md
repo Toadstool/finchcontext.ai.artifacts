@@ -50,7 +50,7 @@ document_id: ACME000123
   contains_special_category: Y   (health — Art. 9)
   legal_basis_for_production: litigation necessity (US matter)
   transfer_mechanism: SCCs (controller-to-processor) + supplementary measures
-  minimization_applied: redact health note, pseudonymise non-party names
+  minimization_applied: pseudonymise non-party names (health-note redaction pending)
   minimization_needed_flag: Y -> action: apply redaction before production
   transfer_justification_flag: N (SCCs in place)
   reviewer: A.Reviewer  DPO_sign_off: pending  date: 2026-06-04
