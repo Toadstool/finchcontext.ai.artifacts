@@ -7,7 +7,7 @@
 **Does:** Takes a company's statutory accounts and assembles the **iXBRL accounts** for online filing to **Companies House**, tagging the financial statements against the FRC taxonomy (the same iXBRL accounts used in the CT600 package).
 **Spec:** **Companies House** online filing — **iXBRL** accounts against the **FRC taxonomy suite** (FRS 101/102/105, full/micro/small)
 
-> Files the annual accounts that must be delivered to the registrar. The iXBRL accounts here are the same component embedded in the HMRC CT600 package (see corporation-tax/generate-ct600-and-ixbrl-accounts). Tag/element names follow the FRC taxonomy, not a verbatim schema.
+> Files the annual accounts that must be delivered to the registrar. The iXBRL accounts here are the same component embedded in the HMRC CT600 package (see income-corporate-tax/generate-ct600-and-ixbrl-accounts). Tag/element names follow the FRC taxonomy, not a verbatim schema.
 
 ---
 ## When this applies

@@ -77,7 +77,7 @@ If a spec, custodian set, or deadline is missing, **ask** — do not assume the 
 ```
 Transaction: Atlas/Beacon. Agency: FTC. Issued 2026-02-02. Target substantial compliance: 2026-06-01.
 Spec 4 (documents): pricing & discount strategy docs, custodians A.Chen/R.Patel/M.Diaz, source email+CLM, terms {discount, side letter, pricing}, TAR for ranking; status in progress
-Spec 11 (data): transaction-level sales data 2023-2025, source ERP; status not started
+Spec 11 (data): transaction-level sales data 2023-2025, source ERP, structured extract by date range; status not started
 Privilege: two-pass review + privilege log (not yet served)
 Rolling productions planned: rolling-1 on 2026-04-15, rolling-2 on 2026-05-15
 ```

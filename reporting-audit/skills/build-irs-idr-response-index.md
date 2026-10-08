@@ -37,13 +37,16 @@
 | IDR number | `meta.idrNumber` |
 | Date issued / due date | `meta.dateIssued`, `meta.dueDate` |
 | Examiner / agent | `meta.examiner` |
+| Taxpayer / tax period(s) | `meta.taxpayer`, `meta.taxPeriods` |
+| Production (Bates) prefix | `meta.batesPrefix` |
 | IDR line item number | `rows[].itemNo` |
 | IDR item text | `rows[].request` |
 | Responsive document id / title | `rows[].docId`, `rows[].docTitle` |
 | Bates range | `rows[].batesStart`, `rows[].batesEnd` |
 | Page count | `rows[].pages` |
 | Status / privilege basis | `rows[].status`, `rows[].privilegeBasis` |
-| Totals | `summary.docCount`, `summary.pageCount`, `summary.withheldCount` |
+| Withheld documents | `privilegeLog[]` (`docId`, `basis`, `description`) |
+| Totals / coverage | `summary.docCount`, `summary.pageCount`, `summary.withheldCount`, `summary.itemsAddressed`, `summary.itemsTotal` |
 
 ---
 

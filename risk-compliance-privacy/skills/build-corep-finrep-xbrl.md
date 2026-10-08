@@ -107,7 +107,7 @@ xbrli:xbrl
 ### Input — own-funds working
 
 ```
-Institution LEI 549300XYZABC12345678, reference date 2025-12-31, consolidated, IFRS
+Institution LEI 213800LBM6PT85IGM996, reference date 2025-12-31, consolidated, IFRS
   CET1 capital = 4,200,000,000 ; Total own funds = 5,600,000,000
   Total risk exposure amount (TREA) = 30,000,000,000
   → CET1 ratio = 4,200 / 30,000 = 14.00% ; Total capital ratio = 5,600 / 30,000 = 18.67%
@@ -132,7 +132,7 @@ Institution LEI 549300XYZABC12345678, reference date 2025-12-31, consolidated, I
   </find:fIndicators>
   <xbrli:context id="c1">
     <xbrli:entity>
-      <xbrli:identifier scheme="http://standards.iso.org/iso/17442">549300XYZABC12345678</xbrli:identifier>
+      <xbrli:identifier scheme="http://standards.iso.org/iso/17442">213800LBM6PT85IGM996</xbrli:identifier>
     </xbrli:entity>
     <xbrli:period><xbrli:instant>2025-12-31</xbrli:instant></xbrli:period>
   </xbrli:context>

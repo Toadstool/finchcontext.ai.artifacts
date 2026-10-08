@@ -132,13 +132,13 @@ R-06, Forge Tools,       3950.00
     { "itemId": "R-01", "description": "Acme Wholesale", "amount": 142500.00, "hitAmount": "", "certainty": true },
     { "itemId": "R-02", "description": "Borealis Foods", "amount": 31000.00, "hitAmount": "", "certainty": true },
     { "itemId": "R-03", "description": "Crest Retail", "amount": 18750.00, "hitAmount": "", "certainty": true },
-    { "itemId": "R-04", "description": "Delta Supplies", "amount": 9600.00, "hitAmount": 178500.00, "certainty": false },
-    { "itemId": "R-05", "description": "Echo Pharma", "amount": 7200.00, "hitAmount": 191750.00, "certainty": false }
+    { "itemId": "R-04", "description": "Delta Supplies", "amount": 9600.00, "hitAmount": 4200.00, "certainty": false },
+    { "itemId": "R-06", "description": "Forge Tools", "amount": 3950.00, "hitAmount": 17512.50, "certainty": false }
   ]
 }
 ```
 
-Normalisations shown: population value `Σ = 213,000.00`; sample size `n = ceil(3.00 × 213000 ÷ (50000 − 5000×1.6)) = ceil(639000 ÷ 42000) = ceil(15.21) = 16`; interval `SI = 213000 ÷ 16 = 13312.50`; items ≥ `13,312.50` (R-01, R-02, R-03) selected with certainty and removed; systematic monetary selection from random start `4,200.00` steps through the remaining cumulative amounts (R-04 reached at cumulative `≈178,500`, R-05 at `≈191,750`). Every amount recomputed from the listing.
+Normalisations shown: population value `Σ = 213,000.00`; sample size `n = ceil(3.00 × 213000 ÷ (50000 − 5000×1.6)) = ceil(639000 ÷ 42000) = ceil(15.21) = 16`; interval `SI = 213000 ÷ 16 = 13312.50`; items ≥ `13,312.50` (R-01, R-02, R-03) selected with certainty and removed; systematic monetary selection from random start `4,200.00` steps by `13,312.50` through the cumulative amounts of the remaining items (R-04 `0–9,600`, R-05 `9,600–16,800`, R-06 `16,800–20,750`): hit `4,200.00` → R-04; hit `4,200.00 + 13,312.50 = 17,512.50` → R-06; the next hit `30,825.00` exceeds the remaining `20,750.00`, so R-05 is not selected. Every amount recomputed from the listing.
 
 ---
 
@@ -154,4 +154,4 @@ Normalisations shown: population value `Σ = 213,000.00`; sample size `n = ceil(
 
 ---
 
-*Last updated: 2026-06-23 — verify the firm's reliability and expansion factors and confirm MUS is appropriate (overstatement testing of positive balances) before use.*
+*Last updated: 2026-09-27 — verify the firm's reliability and expansion factors and confirm MUS is appropriate (overstatement testing of positive balances) before use.*

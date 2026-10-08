@@ -120,7 +120,8 @@ Document
 Reporting counterparty LEI 529900T8BM49AURSDO55 (financial, pays fixed),
 other counterparty LEI 213800LBM6PT85IGM996.
 EUR interest-rate swap, notional 50,000,000 EUR, UPI EZ9P2VQ6KXYZ, asset class INTR,
-effective 2026-03-02, maturity 2031-03-02, action NEWT, UTI E52YYY...0001, value -120,000 EUR.
+effective 2026-03-02, maturity 2031-03-02, action NEWT, UTI 529900T8BM49AURSDO55SWAP00000001,
+mark-to-market value -120,000 EUR as of 2026-03-02.
 ```
 
 ### Output — auth.030 (extract)
@@ -144,7 +145,7 @@ effective 2026-03-02, maturity 2031-03-02, action NEWT, UTI E52YYY...0001, value
               <AsstClss>INTR</AsstClss>
             </CtrctData>
             <TxData>
-              <UnqTxIdr>E52YYYTUWXYZ0000000000000000001</UnqTxIdr>
+              <UnqTxIdr>529900T8BM49AURSDO55SWAP00000001</UnqTxIdr>
               <ActnTp>NEWT</ActnTp>
               <NtnlAmt><Amt Ccy="EUR">50000000</Amt></NtnlAmt>
               <FctvDt>2026-03-02</FctvDt>

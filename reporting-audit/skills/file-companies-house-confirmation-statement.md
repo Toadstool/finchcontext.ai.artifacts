@@ -55,7 +55,7 @@ SIC codes: 62012 (business and domestic software development) — confirmed
 Statement of capital: 100 ordinary shares £1 each, fully paid — confirmed
 Shareholders: J. Doe 60, R. Roe 40 — confirmed (no transfers)
 Shares traded on a market: No
-PSC: J. Doe — ownership of 60% of shares → confirmed
+PSC: J. Doe — ownership of 60% of shares; R. Roe — ownership of 40% of shares → confirmed
 Registered email address provided; lawful-purpose statement confirmed
 Declaration: director
 ```
@@ -76,4 +76,4 @@ Submitted to Companies House as the CS01.
 
 ---
 
-*Last updated: 2026-05-31 — Companies House requirements are changing under the Economic Crime and Corporate Transparency Act (registered email, identity verification, lawful-purpose statements); confirm the current CS01 fields, ECCTA obligations, and the filing window against current Companies House (gov.uk) guidance before use.*
+*Last updated: 2026-09-27 — Companies House requirements are changing under the Economic Crime and Corporate Transparency Act (registered email, identity verification, lawful-purpose statements); confirm the current CS01 fields, ECCTA obligations, and the filing window against current Companies House (gov.uk) guidance before use.*

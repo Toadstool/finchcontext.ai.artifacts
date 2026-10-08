@@ -79,7 +79,7 @@ If unique-hit or family-inclusive counts were not exported, **ask** — they cha
 ### Input — platform search-term report
 
 ```
-Matter "Project Atlas" — round 2, corpus 133,000 docs (post de-dup/NIST/date)
+Matter "Project Atlas" — round 2, ESI Protocol §7 (search methodology), corpus 133,000 docs (post de-dup/NIST/date)
   "pricing w/5 (fix* OR align*)"   hits 4,120 | unique 1,890 | w/fam 6,300
   "rebate*"                        hits 22,600 | unique 9,400 | w/fam 30,150
   "atlas AND launch"               hits 2,480 | unique 610  | w/fam 3,890

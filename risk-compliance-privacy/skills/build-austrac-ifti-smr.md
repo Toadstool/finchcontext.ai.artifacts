@@ -113,6 +113,7 @@ RE 100123456 (Example Remittance Pty Ltd). Outgoing international transfer 2026-
 Amount AUD 18,500.00 (= USD 12,100.00). Ordering customer: Liam Carter, 5 King St, Sydney NSW,
 DOB 1982-09-30. Beneficiary: Hugo Martins, account PT50000201231234567890154, Lisbon, country PT.
 Instructing institution: Example Remittance; beneficiary institution: Banco PT.
+Report reference IFTI-2026-02-0099; reporting date 2026-02-13.
 ```
 
 ### Output — AUSTRAC IFTI XML (extract)
@@ -157,7 +158,7 @@ Normalisation shown: amount carried as **AUD 18,500.00** with the foreign leg `U
 ## Validation checklist
 
 - [ ] Correct **report type** (IFTI/SMR/TTR) and **current AUSTRAC specification/schema**
-- [ ] RE number and report reference present; reporting within the deadline (TTR/IFTI 10 business days; SMR 3 days / 24h)
+- [ ] RE number and report reference present; reporting within the deadline (TTR/IFTI 10 business days; SMR 3 business days / 24h)
 - [ ] Ordering customer and beneficiary parties present with identifiers; **AUD amount** (plus foreign ccy where applicable)
 - [ ] ISO country codes; dates `YYYY-MM-DD`
 - [ ] **SMR** includes a grounds-for-suspicion narrative and indicator(s)

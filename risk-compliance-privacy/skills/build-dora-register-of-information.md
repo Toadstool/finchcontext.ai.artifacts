@@ -22,7 +22,7 @@
 
 1. **Read the source.** Accept vendor-management/contract-register exports (CSV/XLSX→CSV/JSON), procurement extracts, or pasted contract lists. Multiple sources are normal (contracts, vendor master, function catalogue) — join them on vendor and contract IDs.
 2. **Extract the entity scope (B_01.x):** reporting entity name, **LEI**, entity type, competent authority, consolidation scope, and the group entities using the services.
-3. **Extract contractual arrangements (B_02.x):** for each arrangement a **unique reference number**, type (standalone/master/subsequent), start/renewal/termination data, governing law country, annual expense/estimated cost, and the service recipient entities.
+3. **Extract contractual arrangements (B_02.x):** for each arrangement a **unique reference number**, type (standalone/overarching/subsequent), start/renewal/termination data, governing law country, annual expense/estimated cost, and the service recipient entities.
 4. **Extract ICT providers (B_05.x):** legal name, **identifier** (LEI preferred; else EUID/national/other + code type), headquarters country, whether it is an intra-group provider, and its ultimate parent.
 5. **Extract services & functions (B_02.02, B_06.01):** ICT service type code per arrangement, the **function identifier** and name it supports, the licensed activity, and the **criticality assessment** (critical-or-important flag + reasoning date), data-location countries (storage/processing) and sensitiveness.
 6. **Extract supply-chain links (B_05.02):** rank in the chain (direct = 1, subcontractor = 2…), linking each subcontractor to the arrangement and the provider above it.
@@ -60,35 +60,36 @@
 ### Input — vendor-management export (pasted)
 
 ```
-Entity: Alfa Bank Europe SA, LEI 529900ABCDEF12345678, credit institution, CA: ECB
+Entity: Alfa Bank Europe SA (Luxembourg, LU), LEI 529900ABCDEF12345697, credit institution, CA: ECB
 Contract CTR-2026-014 (standalone) with CloudCore Ireland Ltd,
-LEI 635400XYZDEF98765432, Dublin IE. Cloud hosting (IaaS) for core banking.
+LEI 635400XYZDEF98765492, Dublin IE. Cloud hosting (IaaS) for core banking.
 Function: F-PAY "Payment processing" (licensed activity: payment services),
 critical: yes (assessed 2026-03-15). Data stored IE, processed IE+DE.
 Start 2024-07-01, renews annually, 90-day notice. Cost EUR 1,250,000 / year.
-Subcontractor: DataVault GmbH (LEI 391200QWERTZ12345678), Frankfurt DE,
+Subcontractor: DataVault GmbH (LEI 391200QWERTZ12345676), Frankfurt DE,
 rank 2, provides backup storage under CTR-2026-014.
+Both providers are external (not intra-group).
 ```
 
 ### After extraction + normalization (intermediate)
 
 ```json
 {
-  "entity": {"lei": "529900ABCDEF12345678", "name": "Alfa Bank Europe SA",
+  "entity": {"lei": "529900ABCDEF12345697", "name": "Alfa Bank Europe SA",
              "type": "credit_institution", "authority": "ECB", "country": "LU"},
   "arrangements": [{
     "ref": "CTR-2026-014", "type": "standalone",
     "start": "2024-07-01", "noticeDays": 90,
     "annualCost": 1250000.00, "currency": "EUR",
     "serviceType": "S03_CLOUD_IAAS",
-    "provider": "635400XYZDEF98765432",
+    "provider": "635400XYZDEF98765492",
     "function": "F-PAY",
     "dataStorage": ["IE"], "dataProcessing": ["IE", "DE"]
   }],
   "providers": [
-    {"id": "635400XYZDEF98765432", "idType": "LEI", "name": "CloudCore Ireland Ltd",
+    {"id": "635400XYZDEF98765492", "idType": "LEI", "name": "CloudCore Ireland Ltd",
      "country": "IE", "intraGroup": false, "rank": 1},
-    {"id": "391200QWERTZ12345678", "idType": "LEI", "name": "DataVault GmbH",
+    {"id": "391200QWERTZ12345676", "idType": "LEI", "name": "DataVault GmbH",
      "country": "DE", "intraGroup": false, "rank": 2, "under": "CTR-2026-014"}
   ],
   "functions": [{"id": "F-PAY", "name": "Payment processing",
@@ -110,20 +111,20 @@ CTR-2026-014,standalone,,EUR,1250000.00
 
 ```csv
 arrangement_ref,provider_id,ict_service_type,function_id,start_date,notice_period_days,storage_countries,processing_countries
-CTR-2026-014,635400XYZDEF98765432,S03_CLOUD_IAAS,F-PAY,2024-07-01,90,IE,IE;DE
+CTR-2026-014,635400XYZDEF98765492,S03_CLOUD_IAAS,F-PAY,2024-07-01,90,IE,IE;DE
 ```
 
 `B_05.01.csv` — providers · `B_05.02.csv` — chain · `B_06.01.csv` — functions:
 
 ```csv
 provider_id,provider_id_type,provider_name,country,intra_group
-635400XYZDEF98765432,LEI,CloudCore Ireland Ltd,IE,false
-391200QWERTZ12345678,LEI,DataVault GmbH,DE,false
+635400XYZDEF98765492,LEI,CloudCore Ireland Ltd,IE,false
+391200QWERTZ12345676,LEI,DataVault GmbH,DE,false
 ```
 
 ```csv
 arrangement_ref,rank,provider_id,provider_above
-CTR-2026-014,2,391200QWERTZ12345678,635400XYZDEF98765432
+CTR-2026-014,2,391200QWERTZ12345676,635400XYZDEF98765492
 ```
 
 ```csv

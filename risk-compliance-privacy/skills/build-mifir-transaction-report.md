@@ -118,6 +118,7 @@ Document
 Executing firm LEI 529900T8BM49AURSDO55, client (legal person) buyer LEI 213800LBM6PT85IGM996
 Sold by firm own account. ISIN DE0007100000, 500 shares @ 71.25 EUR, venue XETR (MIC XETR),
 trade 2026-02-10T09:31:07.123456Z, capacity DEAL, not a short sale.
+Transaction reference TRN20260210000123; submitting entity is the executing firm.
 ```
 
 ### Output — auth.016 (extract)
