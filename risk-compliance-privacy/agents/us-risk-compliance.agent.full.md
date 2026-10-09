@@ -72,8 +72,8 @@ Each record carries: unique ID, name, **type** (Individual / Entity / Vessel / A
 - **Match names against primary + ALL aliases (AKA/FKA)** — many true hits match only an alias.
 - **Use fuzzy matching** (e.g. Jaro-Winkler / token-set / edit distance) with a tuned **threshold**; emit a **match score**. Exact-only screening misses misspellings and transliterations.
 - **Disambiguate with secondary identifiers** when present (DOB, nationality, passport/national ID, address, vessel IMO) to raise/lower confidence and cut false positives.
-- **Apply the 50% Rule:** screen ownership data so entities majority-owned by SDNs are treated as blocked even if not separately listed.
-- **Decision:** above-threshold hits become **potential matches** for analyst review → **block** (SDN: block property & reject), **reject** (some programs), or **clear** (false positive) with a documented rationale.
+- **Apply the 50% Rule:** screen ownership data so entities owned **50% or more**, directly or indirectly and in the aggregate, by one or more blocked persons are treated as blocked even if not separately listed.
+- **Decision:** above-threshold hits become **potential matches** for analyst review → **block** (SDN match: block the property and report it to OFAC), **reject** (some programs), or **clear** (false positive) with a documented rationale.
 
 ---
 
@@ -113,7 +113,7 @@ Normalize → "ivan ivanov"
 Candidates: SDN UID 12345 "IVANOV, Ivan" (AKA) program UKRAINE-EO13662, type Individual, DOB 1970-xx-xx
 Name score (token-set Jaro-Winkler) = 0.93 ≥ threshold 0.85
 Secondary: DOB year matches (1970) → confidence raised
-→ POTENTIAL MATCH → route to analyst → if confirmed: BLOCK, reject the payment, file an OFAC blocking report within 10 business days
+→ POTENTIAL MATCH → route to analyst → if confirmed: BLOCK the funds and file an OFAC blocking report within 10 business days
 ```
 
 ---
@@ -131,7 +131,7 @@ Secondary: DOB year matches (1970) → confidence raised
 
 ---
 
-*Last updated: 2026-05-31 — OFAC lists change frequently and sanctions are strict-liability; confirm the current SDN/Consolidated/SDN-Advanced file formats, the 50% Rule guidance, and blocking/reporting obligations against current Treasury OFAC guidance, and have a qualified analyst review matches, before acting.*
+*Last updated: 2026-09-27 — OFAC lists change frequently and sanctions are strict-liability; confirm the current SDN/Consolidated/SDN-Advanced file formats, the 50% Rule guidance, and blocking/reporting obligations against current Treasury OFAC guidance, and have a qualified analyst review matches, before acting.*
 
 > **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
 
@@ -207,6 +207,7 @@ Customer John A Doe (SSN 123-45-6789, checking 1001, customer since 2019, occupa
 made cash deposits of $9,500 on 2026-03-02, $9,700 on 2026-03-03 and $9,400 on 2026-03-04,
 each just under $10,000. Teller noted customer asked about reporting thresholds.
 Detected by AML monitoring 2026-03-05. Indicators: structuring.
+Account remains open and is under enhanced monitoring.
 ```
 
 ### After extraction + normalization (intermediate)
@@ -230,7 +231,7 @@ Detected by AML monitoring 2026-03-05. Indicators: structuring.
     "fromDate": "2026-03-02",
     "toDate": "2026-03-04",
     "totalAmount": 28600.00,
-    "classifications": [{ "type": "structuring", "subtype": "alters_transaction_below_ctr_threshold" }]
+    "classifications": [{ "type": "structuring", "subtype": "transactions_below_ctr_threshold" }]
   },
   "narrative": "First Example Bank NA is filing this SAR to report cash deposits structured to evade the CTR threshold. Between 03/02/2026 and 03/04/2026, John A Doe made three cash deposits ($9,500; $9,700; $9,400) totaling $28,600 to checking account 1001, each just below $10,000. The customer asked a teller about reporting thresholds. The activity was detected by automated monitoring on 03/05/2026. The account remains open and under enhanced monitoring."
 }
@@ -261,7 +262,7 @@ Detected by AML monitoring 2026-03-05. Indicators: structuring.
         <TotalAmount>28600</TotalAmount>
         <Classification>
           <TypeCode>Structuring</TypeCode>
-          <SubtypeCode>AltersTransactionBelowCTRThreshold</SubtypeCode>
+          <SubtypeCode>TransactionsBelowCTRThreshold</SubtypeCode>
         </Classification>
       </SuspiciousActivity>
       <Narrative>First Example Bank NA is filing this SAR to report cash deposits structured to evade the CTR threshold. Between 03/02/2026 and 03/04/2026, John A Doe made three cash deposits ($9,500; $9,700; $9,400) totaling $28,600 to checking account 1001, each just below $10,000. The customer asked a teller about reporting thresholds. The activity was detected by automated monitoring on 03/05/2026. The account remains open and under enhanced monitoring.</Narrative>
@@ -309,7 +310,7 @@ EFilingBatchXML
 
 | Type | Examples of subtypes |
 |---|---|
-| `Structuring` | Alters/cancels transaction to avoid CTR or BSA recordkeeping threshold |
+| `Structuring` | Alters/cancels transaction to avoid CTR or BSA recordkeeping requirement; transaction(s) below the CTR or BSA recordkeeping threshold; suspicious customer inquiry about BSA requirements |
 | `MoneyLaundering` | Funnel account, trade-based, suspicious EFT/wire, shell-company activity |
 | `Fraud` | ACH, check, credit/debit card, wire, mail, healthcare, securities |
 | `IdentityTheft` | Account takeover, synthetic identity |
@@ -321,7 +322,7 @@ EFilingBatchXML
 
 ## Calculation rules
 
-- **Deadline** = date of initial detection + **30 calendar days** (+ **60** only if no subject is identified).
+- **Deadline** = date of initial detection + **30 calendar days** (**60** days in total, only if no subject is identified).
 - **TotalAmount** = sum of every transaction in the activity date range; recompute from the transaction list, never copy a case-file total.
 - One SAR covers **one continuing pattern**: for continuing activity, file follow-up SARs every **120 days** covering the new period, and say so in the narrative.
 - Threshold check by filer type: bank $5,000 (suspect known) / $25,000 (unknown); MSB $2,000; insider abuse any amount. If below threshold, tell the user filing is voluntary.
@@ -338,7 +339,7 @@ EFilingBatchXML
 - [ ] Filing deadline computed from the detection date (30/60 days) and reported to the user
 - [ ] XML well-formed and validated against the current FinCEN SAR schema before BSA E-Filing submission
 
-*Last updated: 2026-07-04 — verify the FinCEN SAR (Form 111) BSA E-Filing XML schema version, activity type/subtype code list and filer thresholds against bsaefiling.fincen.gov before submitting.*
+*Last updated: 2026-09-27 — verify the FinCEN SAR (Form 111) BSA E-Filing XML schema version, activity type/subtype code list and filer thresholds against bsaefiling.fincen.gov before submitting.*
 
 > **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
 
@@ -392,8 +393,9 @@ Convert cash-transaction data into a FinCEN Currency Transaction Report (Form 11
 | From the source | → CTR element |
 |---|---|
 | Filing institution name + EIN | `FilingInstitution/Name`, `EIN` |
-| Person name | `Party[role=Person]/Name` |
-| Person TIN / ID | `Party/TIN`, `IdentificationDocument` |
+| Person name | `CurrencyTransaction/Person/Name` |
+| Person role | `CurrencyTransaction/Person/Role` |
+| Person TIN / ID | `CurrencyTransaction/Person/TIN`, `CurrencyTransaction/Person/IdentificationDocument` |
 | Cash-in amount | `CurrencyTransaction/CashInAmount` |
 | Cash-out amount | `CurrencyTransaction/CashOutAmount` |
 | Account number | `Account/AccountNumber` |
@@ -562,7 +564,7 @@ Convert a large cash-receipt record into the Form 8300 BSA e-file — payer iden
 | Payer ID document (type, number, issuer) | Part I item 14 (`IdentificationDocument`) |
 | Person on whose behalf conducted | Part II (`OnBehalfOf/...`) |
 | Date cash received / total cash | Part III items 28–29 (`TransactionDate`, `TotalCashAmount`) |
-| Installment / related-transaction flag | Part III item 31 (`MultiplePayments`) |
+| Installment / related-transaction flag | Part III item 30 (`MultiplePayments`) |
 | Payment breakdown | Part III item 32 (`CashBreakdown/...`) |
 | Transaction type | Part III item 33–34 (`TransactionTypeCode`) |
 | Suspicious indicator | Item 1b (`SuspiciousTransaction`) |
@@ -714,7 +716,7 @@ EFilingBatchXML
 - [ ] 15-day filing deadline and January 31 payer-statement deadline computed and reported
 - [ ] XML well-formed and validated against the current BSA 8300 schema before BSA E-Filing submission
 
-*Last updated: 2026-07-04 — verify the Form 8300 BSA E-Filing schema, the e-file mandate scope and the designated-reporting-transaction definitions against bsaefiling.fincen.gov and the current IRS Form 8300 instructions before submitting.*
+*Last updated: 2026-09-27 — verify the Form 8300 BSA E-Filing schema, the e-file mandate scope and the designated-reporting-transaction definitions against bsaefiling.fincen.gov and the current IRS Form 8300 instructions before submitting.*
 
 > **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
 
@@ -777,8 +779,9 @@ FinCEN Batch (EFilingBatchXML)
       role: Filer (Part I — identity, TIN, address, filer type)
       role: Principal Joint Owner (Part III, if applicable)
       role: Owner/Authority subject (Part IV, signature authority)
-    Account                        (repeating — Part II financial-interest /
-                                     Part III signature-authority accounts)
+    Account                        (repeating — Part II separately owned /
+                                     Part III jointly owned /
+                                     Part IV signature-authority accounts)
       AccountNumberText, AccountMaximumValueAmountText
       Party role = Account institution (foreign bank name + address + country)
 ```
@@ -788,7 +791,7 @@ FinCEN Batch (EFilingBatchXML)
 ## Data rules
 
 - **Maximum account value** is the largest value the account reached during the year, **converted to U.S. dollars** using the Treasury year-end exchange rate (or another verifiable rate); report whole dollars, rounded up. Mark the **"value unknown"** indicator only when the maximum genuinely cannot be determined.
-- **Financial interest (Part II)** vs **signature authority only (Part III/IV)** are reported in distinct account/party groupings — keep them separate.
+- **Financial interest (Part II separately owned / Part III jointly owned)** vs **signature authority only (Part IV)** are reported in distinct account/party groupings — keep them separate.
 - **Consolidated / 25+ accounts:** if a filer has **financial interest in 25+ accounts** (or signature authority over 25+), set the count indicator and the per-account detail may be summarized per the instructions — but records must be retained.
 - **Amended filings** must carry the prior **BSA Identifier** and the amended flag; **late filings** include a reason-for-late code.
 - The batch must conform to the FinCEN XML schema (element order, country/state code lists, date formats `YYYYMMDD`); the transmitter receives a **BSA Identifier** acknowledgment per accepted filing.
@@ -823,7 +826,7 @@ Aggregate $55,000 > $10,000 → FBAR required; both accounts reported under fina
 - [ ] **Aggregate** max value of all foreign accounts **> $10,000** at any point in the year (filing actually required)
 - [ ] Current **FinCEN FBAR batch XML schema** used; `FormTypeCode = FBARX`; transmitter party present
 - [ ] Filer identity complete (TIN + type, name, DOB for individuals, address, filer type)
-- [ ] **Financial interest (Part II)** vs **signature authority (Part III/IV)** accounts in the correct groupings
+- [ ] **Financial interest (Part II/III)** vs **signature authority (Part IV)** accounts in the correct groupings
 - [ ] Each account: number, **max value in USD** (whole dollars, rounded up), and foreign **institution + country**
 - [ ] 25+ accounts / consolidated indicators set where applicable; records retained
 - [ ] Amended filings carry the prior **BSA Identifier** + amended flag; late filings include a reason code
@@ -831,7 +834,7 @@ Aggregate $55,000 > $10,000 → FBAR required; both accounts reported under fina
 
 ---
 
-*Last updated: 2026-05-31 — the FBAR is filed with FinCEN (not the IRS); confirm element names, the current FinCEN XML batch schema version, code lists, exchange-rate guidance, and deadlines against the current FinCEN BSA E-Filing FBAR batch user guide before use.*
+*Last updated: 2026-09-27 — the FBAR is filed with FinCEN (not the IRS); confirm element names, the current FinCEN XML batch schema version, code lists, exchange-rate guidance, and deadlines against the current FinCEN BSA E-Filing FBAR batch user guide before use.*
 
 > **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
 
@@ -904,10 +907,10 @@ Reporting company:
   U.S. registration = Delaware
   TIN = foreign tax ID (issuing country GB) / EIN if assigned
   U.S. address = 100 Market St, Wilmington DE 19801
-Company applicant: (registered after 2024-01-01) Jane Roe, DOB, address,
+Company applicant: (registered on/after 2024-01-01) Jane Roe, DOB, address,
   UK passport #, image
 Beneficial owner: John Smith — 40% ownership + CEO (substantial control)
-  DOB, residential address, US passport #, image
+  DOB, residential address, UK passport #, image
 ```
 Submitted through the FinCEN BOI E-Filing System as a BOIR — **only if** the foreign-company obligation applies and no exemption is available.
 
@@ -923,7 +926,7 @@ Submitted through the FinCEN BOI E-Filing System as a BOIR — **only if** the f
 - [ ] Update/correction filed within **30 days**; submitted via FinCEN BOI E-Filing System
 
 ---
-*Last updated: 2026-06-04 — LOW confidence: the March 2025 interim final rule exempts U.S.-formed entities and the foreign-company obligation remains subject to litigation and possible rulemaking. Confirm whether any filing obligation exists, plus element names, the current BOIR schema, exemptions, and deadlines, against current FinCEN BOI E-Filing guidance (fincen.gov) and counsel before use.*
+*Last updated: 2026-09-27 — LOW confidence: the March 2025 interim final rule exempts U.S.-formed entities and the foreign-company obligation remains subject to litigation and possible rulemaking. Confirm whether any filing obligation exists, plus element names, the current BOIR schema, exemptions, and deadlines, against current FinCEN BOI E-Filing guidance (fincen.gov) and counsel before use.*
 
 > **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
 
@@ -948,7 +951,7 @@ Convert account-holder data into the FATCA Report (Form 8966) XML for IDES — M
 **Does:** Takes reportable-account data and produces the **FATCA Report (Form 8966) XML** in the IRS FATCA XML v2.0 schema for transmission through the International Data Exchange Service (IDES).
 **Schema version:** IRS FATCA XML v2.0 — `urn:oecd:ties:fatca:v2`
 
-> The AI builds the report payload only. IDES requires the file to be **signed, compressed, and AES/RSA-encrypted** with the IRS public key and packaged per the IDES User Guide — those steps happen in your transmission tooling, not here. Validate against the FATCA XML v2.0 XSD before packaging. Reporting is annual; a Reporting Period of `YYYY-12-31`.
+> The AI builds the report payload only. IDES requires the file to be **signed, compressed, and AES/RSA-encrypted** with the IRS public key and packaged per the IDES User Guide — those steps happen in your transmission tooling, not here. Validate against the FATCA XML v2.0 XSD before packaging. Reporting is annual; the Reporting Period is `YYYY-12-31`.
 
 > This skill assists with **authorized, legitimate tax-reporting compliance** only.
 
@@ -958,7 +961,7 @@ Convert account-holder data into the FATCA Report (Form 8966) XML for IDES — M
 
 - A **Foreign Financial Institution (FFI)**, a Model 2 IGA FFI, or a withholding agent reports U.S. accounts (or pooled/aggregate reporting) directly to the IRS via IDES.
 - Model 1 IGA filers usually send to their **host tax authority** in the same schema; the wrapper/transmission differs but the `FATCA_OECD` payload is the same.
-- Use for new reports (`FATCA1`), nil reports (`FATCA3`), and corrections/amendments/voids (`FATCA2`/`FATCA4`) via `DocTypeIndic`.
+- Use for new reports (`FATCA1` / `DocTypeIndic` `FATCA11`), nil reports (`NilReport`), and corrections/voids/amendments (`DocTypeIndic` `FATCA12`/`FATCA13`/`FATCA14`).
 
 ---
 
@@ -1071,9 +1074,9 @@ FATCA_OECD (version 2.0)
 ### Input — one reportable individual account
 
 ```
-Reporting FI: Example Bank Ltd, Germany, GIIN S519K4.99999.SL.276
+Reporting FI: Example Bank Ltd, Hauptstrasse 1, 60311 Frankfurt, Germany, GIIN S519K4.99999.SL.276
 Reporting period: 2025
-Account: CH9300762011623852957, holder Maria Schmidt, US TIN 123-45-6789
+Account: CH9300762011623852957, holder Maria Schmidt, Hauptstrasse 1, 60311 Frankfurt, Germany, US TIN 123-45-6789
 Balance: 250000 USD ; Dividends paid: 1200 USD
 ```
 
@@ -1157,14 +1160,14 @@ Normalisations shown: U.S. TIN `123-45-6789` → `123456789`; reporting year `20
 - [ ] `MessageRefId` unique; every `DocRefId` globally unique and GIIN-prefixed
 - [ ] `MessageTypeIndic` correct (FATCA1 new vs FATCA2/3/4) and `DocTypeIndic` consistent
 - [ ] Corrections set `CorrDocRefId` to the prior `DocRefId`
-- [ ] `ReportingPeriod` = `YYYY-12-31`; country codes ISO-3166-2; currency ISO-4217
+- [ ] `ReportingPeriod` = `YYYY-12-31`; country codes ISO-3166-1 alpha-2; currency ISO-4217
 - [ ] U.S. TIN present (9 digits, no hyphens) or the documented missing-TIN handling applied
 - [ ] Payment types/amounts reconcile to source; balances at period end
 - [ ] XML validates against FATCA XML v2.0 XSD before IDES packaging (sign/compress/encrypt)
 
 ---
 
-*Last updated: 2026-06-13 — verify the active FATCA XML schema version, DocTypeIndic/MessageTypeIndic code lists, and IDES packaging requirements before use.*
+*Last updated: 2026-09-27 — verify the active FATCA XML schema version, DocTypeIndic/MessageTypeIndic code lists, and IDES packaging requirements before use.*
 
 > **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
 
@@ -1233,7 +1236,7 @@ If a required MDRM line or the report form is unclear, **ask** — do not defaul
 | Total assets | `RCFD2170` (031) / `RCON2170` (041/051) |
 | Total deposits | `RCON2200` |
 | Total loans and leases, net | `RCFD2122` |
-| Total equity capital | `RCFD3210` |
+| Total bank equity capital (RC item 27.a) | `RCFD3210` |
 | Net income | `RIAD4340` |
 | Common equity tier 1 capital | `RCFAP859` (RC-R) |
 
@@ -1333,7 +1336,7 @@ Checks shown: total assets `RCON2170` 1,000,000,000 = total liabilities `RCON294
 
 - [ ] Correct **report form** (031/041/051) and **current quarter taxonomy/edits**
 - [ ] RSSD ID, FDIC cert and report date present; entity identifier correct
-- [ ] Balance sheet **RC line 12 = RC line 28** (assets = liabilities + equity)
+- [ ] Balance sheet **RC line 12 = RC line 29** (total assets = total liabilities and equity capital)
 - [ ] RI foots to net income (RIAD4340) on a year-to-date duration context
 - [ ] RC-R capital and ratios reconcile (capital ÷ RWA; leverage)
 - [ ] Instance well-formed and passes CDR **validity and quality edits**
@@ -1341,7 +1344,7 @@ Checks shown: total assets `RCON2170` 1,000,000,000 = total liabilities `RCON294
 
 ---
 
-*Last updated: 2026-06-20 — FFIEC Call Report forms, the CDR XBRL taxonomy and the validity/quality edits change every quarter; confirm the current report form, MDRM items, taxonomy and edits against FFIEC/CDR instructions before use.*
+*Last updated: 2026-09-27 — FFIEC Call Report forms, the CDR XBRL taxonomy and the validity/quality edits change every quarter; confirm the current report form, MDRM items, taxonomy and edits against FFIEC/CDR instructions before use.*
 
 > **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
 
@@ -1441,7 +1444,7 @@ Springfield, IL 62704
 
 RE: Unclaimed property notice — uncashed check, $410.00
 
-Our records show check no. 10218 issued to you on 2023-04-15 for $410.00
+Our records show a check issued to you on 2023-04-15 for $410.00
 remains uncashed. Under the Illinois Revised Uniform Unclaimed Property Act,
 we must transfer this property to the Illinois State Treasurer as unclaimed
 property unless you contact us by 2026-10-02.
@@ -1632,7 +1635,7 @@ Holder: Lakeview Manufacturing Inc., FEIN 34-1234567, incorporated DE 1998-05-20
 
 ```
 HOLDER  |TAXID 341234567|LAKEVIEW MANUFACTURING INC|INC DE 19980520|RPT-YEAR 2026|RPT-TYPE A|
-PROPERTY|MILLER|JANET|R|412 OAK ST|DAYTON|OH|45402|CK13|SO|19220914->20220914|CHECK 10412|AMT 0000018250|
+PROPERTY|MILLER|JANET|R|412 OAK ST|DAYTON|OH|45402|CK13|SO|20220914|CHECK 10412|AMT 0000018250|
 PROPERTY|BRIGHT SUPPLY CO|||88 CANAL RD|TOLEDO|OH|43604|CK13|SO|20221102|CHECK 10577|AMT 0000094000|
 SUMINFO |RECORDS 000002|AMOUNT 0000112250|SHARES 0|
 ```

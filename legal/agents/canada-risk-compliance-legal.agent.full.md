@@ -42,7 +42,7 @@ Convert a suspicion case or large-cash transactions into a FINTRAC STR/LCTR batc
 **Does:** Takes a suspicion case or large-cash transactions and produces a **FINTRAC** report — a **Suspicious Transaction Report (STR)** or **Large Cash Transaction Report (LCTR)** — as the **FINTRAC batch XML** for submission through the **FINTRAC Web Reporting System (FWR) / API batch** under the PCMLTFA.
 **Standard:** Proceeds of Crime (Money Laundering) and Terrorist Financing Act (PCMLTFA) & Regulations · FINTRAC reporting specifications (STR/LCTR) · FINTRAC batch schema (current reporting system)
 
-> **Reporting entities** must file **STRs**, **LCTRs** (cash ≥ CAD 10,000), **EFTRs** (electronic funds transfers ≥ CAD 10,000) and other reports with **FINTRAC**. The current system uses a structured **batch** format: a report header (reporting entity, report type), the **transaction(s)** with **starting/completing actions**, the **conductors/on-behalf-of** parties and accounts, and — for an STR — the **reasons for suspicion** and any **ML/TF indicators**. FINTRAC's reporting specifications and code lists are **versioned** — confirm the **current FINTRAC report specification and schema** before generating.
+> **Reporting entities** must file **STRs**, **LCTRs** (cash ≥ CAD 10,000), **EFTRs** (international electronic funds transfers ≥ CAD 10,000) and other reports with **FINTRAC**. The current system uses a structured **batch** format: a report header (reporting entity, report type), the **transaction(s)** with **starting/completing actions**, the **conductors/on-behalf-of** parties and accounts, and — for an STR — the **reasons for suspicion** and any **ML/TF indicators**. FINTRAC's reporting specifications and code lists are **versioned** — confirm the **current FINTRAC report specification and schema** before generating.
 
 ---
 
@@ -148,6 +148,7 @@ RE 87654321 (Example Bank), location Toronto ON. LCTR.
 Transaction 2026-02-11 11:05, CAD 14,200.00 cash deposit.
 Conductor: Marc Tremblay, DOB 1979-04-22, 22 Yonge St Toronto ON, occupation contractor,
 ID driver's licence ON-T1234-56789. Completing action: credit to account 003-12345-6789012.
+Report reference LCTR-2026-02-0457; reporting date 2026-02-12.
 ```
 
 ### Output — FINTRAC batch XML (extract)
@@ -200,7 +201,7 @@ Normalisation shown: amount `CAD 14,200.00` is ≥ CAD 10,000, triggering the **
 
 ---
 
-*Last updated: 2026-06-20 — FINTRAC report specifications, the batch schema and code lists are updated as the reporting system evolves; confirm the current STR/LCTR specification, schema and thresholds against FINTRAC guidance before submitting.*
+*Last updated: 2026-09-27 — FINTRAC report specifications, the batch schema and code lists are updated as the reporting system evolves; confirm the current STR/LCTR specification, schema and thresholds against FINTRAC guidance before submitting.*
 
 > **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
 

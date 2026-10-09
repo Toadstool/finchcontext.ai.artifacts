@@ -439,7 +439,7 @@ Convert current- and prior-year trial balances into audit lead schedules (CSV + 
 1. **Read the source.** Accept current-year TB and prior-year TB (CSV/JSON: account, description, balance), plus an optional grouping map and planning/performance materiality. Parse all accounts.
 2. **Group accounts.** Map every account to an FS caption via the grouping map; if no map is given, infer from account description and ask the reviewer to confirm. **Never silently drop an account.**
 3. **Normalize.** Amounts → dot decimal, 2 decimals, debit positive / credit negative (state the sign convention). Account IDs as strings.
-4. **Compute.** Per caption: current total, prior total, movement = current − prior, movement % = movement ÷ |prior| (blank if prior = 0). Flag `> performance materiality` or `|movement %| ≥ 25%` for focus.
+4. **Compute.** Per caption: current total, prior total, movement = current − prior, movement % = movement ÷ |prior| (blank if prior = 0). Flag `|current| > performance materiality` or `|movement %| ≥ 25%` for focus.
 5. **Reconcile.** Sum of all caption totals must equal the TB net (zero for a balanced TB); surface any out-of-balance.
 6. **Emit & validate.** Produce CSV + JSON per *Document structure*; run the *Validation checklist*.
 
@@ -538,7 +538,7 @@ Account, Description,            CY,        PY
         { "account": "1210", "description": "Trade debtors - retail", "current": 60250.00, "prior": 55000.00 }
       ] },
     { "caption": "Other receivables", "current": 41000.00, "prior": 39000.00,
-      "movement": 2000.00, "movementPct": 5.1, "flag": "",
+      "movement": 2000.00, "movementPct": 5.1, "flag": "Focus",
       "lines": [
         { "account": "1250", "description": "Prepayments", "current": 41000.00, "prior": 39000.00 }
       ] }
@@ -547,7 +547,7 @@ Account, Description,            CY,        PY
 }
 ```
 
-Normalisations shown: amounts to 2 decimals; `1200`+`1210` grouped to "Trade receivables" (current `880250.00`); movement `880250 − 665000 = 215250.00`, movement % `215250 ÷ 665000 = 32.4%` → `Focus` (> 25% and > performance materiality `37,500`); "Other receivables" `5.1%` → no flag. (`inBalance:false` here because only the receivables extract is shown, not a full TB.)
+Normalisations shown: amounts to 2 decimals; `1200`+`1210` grouped to "Trade receivables" (current `880250.00`); movement `880250 − 665000 = 215250.00`, movement % `215250 ÷ 665000 = 32.4%` → `Focus` (> 25% and > performance materiality `37,500`); "Other receivables" `5.1%` (< 25%) but `41,000` > performance materiality `37,500` → `Focus`. (`inBalance:false` here because only the receivables extract is shown, not a full TB.)
 
 ---
 
@@ -563,7 +563,7 @@ Normalisations shown: amounts to 2 decimals; `1200`+`1210` grouped to "Trade rec
 
 ---
 
-*Last updated: 2026-06-23 — verify the engagement grouping map, sign convention and materiality thresholds before use.*
+*Last updated: 2026-09-27 — verify the engagement grouping map, sign convention and materiality thresholds before use.*
 
 > **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
 
@@ -713,13 +713,13 @@ R-06, Forge Tools,       3950.00
     { "itemId": "R-01", "description": "Acme Wholesale", "amount": 142500.00, "hitAmount": "", "certainty": true },
     { "itemId": "R-02", "description": "Borealis Foods", "amount": 31000.00, "hitAmount": "", "certainty": true },
     { "itemId": "R-03", "description": "Crest Retail", "amount": 18750.00, "hitAmount": "", "certainty": true },
-    { "itemId": "R-04", "description": "Delta Supplies", "amount": 9600.00, "hitAmount": 178500.00, "certainty": false },
-    { "itemId": "R-05", "description": "Echo Pharma", "amount": 7200.00, "hitAmount": 191750.00, "certainty": false }
+    { "itemId": "R-04", "description": "Delta Supplies", "amount": 9600.00, "hitAmount": 4200.00, "certainty": false },
+    { "itemId": "R-06", "description": "Forge Tools", "amount": 3950.00, "hitAmount": 17512.50, "certainty": false }
   ]
 }
 ```
 
-Normalisations shown: population value `Σ = 213,000.00`; sample size `n = ceil(3.00 × 213000 ÷ (50000 − 5000×1.6)) = ceil(639000 ÷ 42000) = ceil(15.21) = 16`; interval `SI = 213000 ÷ 16 = 13312.50`; items ≥ `13,312.50` (R-01, R-02, R-03) selected with certainty and removed; systematic monetary selection from random start `4,200.00` steps through the remaining cumulative amounts (R-04 reached at cumulative `≈178,500`, R-05 at `≈191,750`). Every amount recomputed from the listing.
+Normalisations shown: population value `Σ = 213,000.00`; sample size `n = ceil(3.00 × 213000 ÷ (50000 − 5000×1.6)) = ceil(639000 ÷ 42000) = ceil(15.21) = 16`; interval `SI = 213000 ÷ 16 = 13312.50`; items ≥ `13,312.50` (R-01, R-02, R-03) selected with certainty and removed; systematic monetary selection from random start `4,200.00` steps by `13,312.50` through the cumulative amounts of the remaining items (R-04 `0–9,600`, R-05 `9,600–16,800`, R-06 `16,800–20,750`): hit `4,200.00` → R-04; hit `4,200.00 + 13,312.50 = 17,512.50` → R-06; the next hit `30,825.00` exceeds the remaining `20,750.00`, so R-05 is not selected. Every amount recomputed from the listing.
 
 ---
 
@@ -735,7 +735,7 @@ Normalisations shown: population value `Σ = 213,000.00`; sample size `n = ceil(
 
 ---
 
-*Last updated: 2026-06-23 — verify the firm's reliability and expansion factors and confirm MUS is appropriate (overstatement testing of positive balances) before use.*
+*Last updated: 2026-09-27 — verify the firm's reliability and expansion factors and confirm MUS is appropriate (overstatement testing of positive balances) before use.*
 
 > **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
 
@@ -958,7 +958,7 @@ Convert accumulated audit misstatements into an ISA 450 SUM — factual/judgemen
 **Does:** Takes the misstatements accumulated during the audit (factual, judgemental, projected), the corrections management has made, and the engagement's materiality levels, and produces a structured **Summary of Uncorrected Misstatements** (JSON) — per-item effects on profit, assets, liabilities and equity, current-period vs. prior-period turnaround under both the iron-curtain and rollover methods, aggregation against materiality, and the conclusion inputs for the engagement team and those charged with governance.
 **Schema version:** Generic SUM/SAD schema (ISA 450 aligned); deterministic given the same inputs.
 
-> The AI aggregates, classifies and computes; it does **not** conclude whether the financial statements are materially misstated — that judgement, and the qualitative evaluation (ISA 450.11(b), A21), belong to the engagement team. Misstatement amounts must come from the audit workpapers; the clearly-trivial threshold and materiality levels come from the ISA 320 memo. If an amount, a classification, or a threshold is missing, ask — never estimate a misstatement.
+> The AI aggregates, classifies and computes; it does **not** conclude whether the financial statements are materially misstated — that judgement, and the qualitative evaluation (ISA 450.11(a), A21), belong to the engagement team. Misstatement amounts must come from the audit workpapers; the clearly-trivial threshold and materiality levels come from the ISA 320 memo. If an amount, a classification, or a threshold is missing, ask — never estimate a misstatement.
 
 ---
 
@@ -1032,7 +1032,7 @@ Items below the clearly-trivial threshold are excluded from accumulation (per IS
 
 ## Calculation rules
 
-- **Per item**: profit effect + balance-sheet effects as recorded in the workpapers; sign convention: overstatement of profit is positive.
+- **Per item**: profit effect + balance-sheet effects as recorded in the workpapers; sign convention: an overstatement of an element (profit, assets, liabilities, equity) is positive and an understatement negative, so each item satisfies assets = liabilities + equity (an unrecorded liability is a negative liabilities effect).
 - **Rollover aggregate (profit)** = Σ current-period profit effects + Σ prior-period turnaround effects.
 - **Iron-curtain aggregate (profit)** = Σ cumulative uncorrected effects at period end (turnaround excluded).
 - **Both methods are computed and shown** — a misstatement material under either method must be flagged (the "dual method" discipline).
@@ -1048,8 +1048,8 @@ Items below the clearly-trivial threshold are excluded from accumulation (per IS
 ```
 Entity "Northgate Manufacturing Ltd", FY 2026-12-31, EUR
   Materiality (from ISA 320 memo): overall 190,000; performance 133,000; clearly trivial 9,000
-  M-01 factual (WP F-12): unrecorded supplier credit — profit +42,000, liabilities -42,000
-  M-02 projected (WP D-07): receivables MUS projection — profit +61,000, assets -61,000
+  M-01 factual (WP F-12): unrecorded supplier invoice — profit +42,000, liabilities -42,000
+  M-02 projected (WP D-07): receivables MUS projection — profit +61,000, assets +61,000
   M-03 judgemental (WP G-03): warranty-provision estimate difference — profit +35,000, liabilities -35,000
   M-04 factual (WP F-15): cut-off sale — 7,500 (below clearly trivial)
   PY-01 prior-year uncorrected accrual 28,000 reversed this period — profit turnaround -28,000
@@ -1068,11 +1068,11 @@ Entity "Northgate Manufacturing Ltd", FY 2026-12-31, EUR
   ],
   "items": [
     { "id": "M-01", "type": "factual", "source": "WP F-12",
-      "description": "Unrecorded supplier credit note",
+      "description": "Unrecorded supplier invoice",
       "effects": { "profit": 42000, "assets": 0, "liabilities": -42000, "equity": 42000 }, "flags": [] },
     { "id": "M-02", "type": "projected", "source": "WP D-07",
       "description": "Projected receivables overstatement (MUS)",
-      "effects": { "profit": 61000, "assets": -61000, "liabilities": 0, "equity": 61000 }, "flags": [] },
+      "effects": { "profit": 61000, "assets": 61000, "liabilities": 0, "equity": 61000 }, "flags": [] },
     { "id": "M-03", "type": "judgemental", "source": "WP G-03",
       "description": "Warranty provision estimate difference",
       "effects": { "profit": 35000, "assets": 0, "liabilities": -35000, "equity": 35000 }, "flags": [] },
@@ -1082,8 +1082,8 @@ Entity "Northgate Manufacturing Ltd", FY 2026-12-31, EUR
       "effects": { "profit": -28000, "assets": 0, "liabilities": 0, "equity": 0 }, "flags": [] }
   ],
   "evaluation": {
-    "rollover":    { "profit": 110000, "assets": -61000, "liabilities": -77000, "equity": 138000 },
-    "ironCurtain": { "profit": 138000, "assets": -61000, "liabilities": -77000, "equity": 138000 },
+    "rollover":    { "profit": 110000, "assets": 61000, "liabilities": -77000, "equity": 138000 },
+    "ironCurtain": { "profit": 138000, "assets": 61000, "liabilities": -77000, "equity": 138000 },
     "flags": [
       { "level": "proximity", "method": "iron-curtain", "measure": "profit",
         "detail": "138,000 is 104% of performance materiality (133,000) and 73% of overall (190,000)" },
@@ -1114,7 +1114,7 @@ Checks shown: rollover profit 42,000 + 61,000 + 35,000 − 28,000 = 110,000; iro
 
 ---
 
-*Last updated: 2026-07-12 — dual-method (iron-curtain/rollover) practice and the 80% proximity convention are firm-methodology-specific; confirm the engagement methodology, tie the levels to the current ISA 320 memo revision, and align the communication schedule with ISA 260 requirements before issuing.*
+*Last updated: 2026-09-27 — dual-method (iron-curtain/rollover) practice and the 80% proximity convention are firm-methodology-specific; confirm the engagement methodology, tie the levels to the current ISA 320 memo revision, and align the communication schedule with ISA 260 requirements before issuing.*
 
 > **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
 

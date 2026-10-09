@@ -42,7 +42,7 @@ Convert matter trigger facts and a custodian roster into a court-defensible liti
 **Does:** Takes the trigger facts of a dispute and a custodian roster and generates a structured **litigation hold (legal hold) notice** — the preservation directive that suspends routine deletion and instructs custodians to preserve relevant ESI, scoped to meet the FRCP 37(e) spoliation-avoidance standard.
 **Authority:** FRCP 37(e) · *Zubulake v. UBS Warburg* (SDNY 2004) · The Sedona Principles, 3rd ed. (2017)
 
-> The duty to preserve attaches when litigation is **reasonably anticipated** — often *before* a complaint is filed. The hold notice is the primary defensible record that the duty was met; **FRCP 37(e)** lets a court order curative measures for ESI lost through failure to take reasonable preservation steps and, on a finding of intent to deprive, impose an adverse-inference instruction, dismissal or default judgment. This produces the **notice and tracking structure**; legal counsel owns scope and timing decisions.
+> The duty to preserve attaches when litigation is **reasonably anticipated** — often *before* a complaint is filed. The hold notice is the primary defensible record that the duty was met; **FRCP 37(e)** lets a court order curative measures on a finding of prejudice for ESI lost through failure to take reasonable preservation steps and, only on a finding of intent to deprive, impose an adverse-inference instruction, dismissal or default judgment. This produces the **notice and tracking structure**; legal counsel owns scope and timing decisions.
 
 ---
 

@@ -628,7 +628,7 @@ Convert a suspicious-activity case into a South African FIC goAML STR/SAR XML �
 
 # Build a FIC Suspicious Transaction Report (goAML XML)
 
-## Skill: Convert a suspicious-activity case into a South African FIC goAML STR/STN XML
+## Skill: Convert a suspicious-activity case into a South African FIC goAML STR/SAR XML
 
 **Region:** South Africa
 **Category:** AML — FIC suspicious & unusual transaction reporting (goAML)
@@ -738,10 +738,10 @@ report
 ### Input — case
 
 ```
-Reporting entity 7001 (Example Bank), officer T. Mokoena (Compliance).
-Transaction TX-55120 on 2026-02-09, ZAR 245,000.00:
-  from: account 62012345678 (client J. Dlamini) → to: account abroad, country MU, electronic transfer
-Subject: Jabu Dlamini, DOB 1987-05-04, ID 8705045800087, nationality ZA.
+Reporting entity 7001 (Example Bank), officer Thabo Mokoena (Compliance Officer); report submitted 2026-02-10 09:00.
+Transaction TX-55120 on 2026-02-09 14:22 at Johannesburg, ZAR 245,000.00:
+  from: account 62012345678 (client J. Dlamini) → to: account MU000999888 at Foreign Bank, country MU, electronic transfer
+Subject: Jabu Dlamini, DOB 1985-03-12, ID 8503125012083, nationality ZA.
 Indicator: rapid pass-through inconsistent with profile. Reason: layering of unexplained funds.
 ```
 
@@ -774,8 +774,8 @@ Indicator: rapid pass-through inconsistent with profile. Reason: layering of une
           <t_person>
             <first_name>Jabu</first_name>
             <last_name>Dlamini</last_name>
-            <birthdate>1987-05-04</birthdate>
-            <ssn>8705045800087</ssn>
+            <birthdate>1985-03-12</birthdate>
+            <ssn>8503125012083</ssn>
             <nationality1>ZA</nationality1>
           </t_person>
         </signatory>
@@ -809,7 +809,7 @@ Normalisation shown: `amount_local` in ZAR with two decimals; the customer side 
 
 ---
 
-*Last updated: 2026-06-20 — the FIC goAML schema version, report codes and indicator lists are updated by the Financial Intelligence Centre; confirm the current schema, codes and reporting obligations against FIC guidance before submitting.*
+*Last updated: 2026-09-27 — the FIC goAML schema version, report codes and indicator lists are updated by the Financial Intelligence Centre; confirm the current schema, codes and reporting obligations against FIC guidance before submitting.*
 
 > **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
 

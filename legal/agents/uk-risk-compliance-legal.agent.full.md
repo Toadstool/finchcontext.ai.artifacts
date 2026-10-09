@@ -107,8 +107,8 @@ If identity is unverified or scope is ambiguous, **ask** — the clock starts on
 ```
 Requester: J. Adeyemi (employee). Received 2026-02-03, identity verified 2026-02-04.
 Searched: HR system, email, case notes; terms {Adeyemi, employee id 4471}.
-Docs: D-01 appraisal (discloses); D-02 email mentioning a colleague (redact third-party);
-      D-03 legal advice on a grievance (withhold — legal privilege).
+Docs: D-01 appraisal, from HR (discloses); D-02 email mentioning a colleague, from email (redact third-party);
+      D-03 legal advice on a grievance, from case notes (withhold — legal privilege).
 ```
 
 ### Output — DSAR response & disclosure log (JSON)
@@ -178,7 +178,7 @@ Assemble a firm's prudential and financial data into a regulatory return as XBRL
 
 ---
 ## When this applies
-- A **PRA/FCA-authorised firm** (bank, investment firm, building society, insurer) reporting periodic prudential returns.
+- A **PRA/FCA-authorised firm** (bank, investment firm, building society) reporting periodic prudential returns. Insurers file Solvency II returns against the EIOPA taxonomy, which this skill does not cover.
 - Returns such as **COREP** (own funds, large exposures, leverage), **FINREP** (financial reporting), and PRA-specific templates.
 - Frequency varies by return: monthly, quarterly, semi-annual or annual per the reporting calendar and remittance dates.
 
@@ -205,7 +205,7 @@ XBRL instance:
 ---
 ## Worked example (outline)
 ```
-Firm LEI 213800XXXXXXXXXXXX12, COREP own funds, ref date 2026-03-31
+Firm LEI 213800LBM6PT85IGM996, COREP own funds, ref date 2026-03-31
   Template C 01.00: CET1 capital £42.5m, Tier 1 £45.0m, Total own funds £52.0m
   Filing indicators: C_01.00 = true, C_02.00 = true
   unit iso4217:GBP; context period instant 2026-03-31
@@ -224,7 +224,7 @@ Submitted as an XBRL instance via RegData (FCA) or BEEDS (BoE) by the remittance
 - [ ] Submitted to **RegData / BEEDS** by the remittance date
 
 ---
-*Last updated: 2026-06-04 — confirm the current schema/version, taxonomy, identifiers and remittance dates against current authority (fca.org.uk, bankofengland.co.uk, EBA) guidance before use.*
+*Last updated: 2026-09-27 — confirm the current schema/version, taxonomy, identifiers and remittance dates against current authority (fca.org.uk, bankofengland.co.uk, EBA) guidance before use.*
 
 > **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
 

@@ -156,7 +156,7 @@ D. Chen (Pl.): Notice of coupling defect 45:12–46:06, 88:20–24 · Shipping d
 **Notice of coupling defect.** Witness testified Novex received the failing
 lab report on March 3, 2025 (45:12–14) and that shipments to Harbor Peak
 continued "through April" (45:16–18). Identified Exhibit 7 as that report
-(46:02–06). Later conceded the report "may have sat with QA" before reaching
+(46:02–06). Later stated the report "may have sat with QA" before reaching
 him (88:20–24).
 **Shipping decision.** Could not recall who decided to continue shipping
 (71:10–14; objection: speculation, answer given).
@@ -164,15 +164,15 @@ him (88:20–24).
 ## Key-testimony index
 | Issue | Type | Testimony | p:l |
 |---|---|---|---|
-| Notice of defect | candidate admission | report received 2025-03-03 | 45:12–14 |
+| Notice of defect | candidate admission | report received 2025-03-03 (cross-ref 88:20–24) | 45:12–14 |
 | Post-notice shipments | candidate admission | continued "through April" | 45:16–18 |
 | Notice of defect | contradiction ↔ 45:12–14 | report "may have sat with QA" first | 88:20–24 |
 
 ## Exhibits: Ex. 7 — lab report; marked 46:02, discussed 46:02–06.
-## Objections: speculation (Reyes) 71:11 — answer given. No instructions not to answer, Vol. I.
+## Objections: speculation (Reyes) 71:11 — answer given. No instructions not to answer in the excerpt.
 ```
 
-Normalisations shown: `March 3rd, 2025` → `2025-03-03` in structured data, verbatim inside quotes; every entry ends in a `page:line` range; contradiction indexed at **both** locations, labelled `candidate`, not concluded.
+Normalisations shown: `March 3rd, 2025` → `2025-03-03` in structured data, verbatim inside quotes; every entry ends in a `page:line` range; the contradiction is indexed at **both** locations (cross-referenced each way) and not resolved, while admissions are labelled `candidate`.
 
 ---
 
