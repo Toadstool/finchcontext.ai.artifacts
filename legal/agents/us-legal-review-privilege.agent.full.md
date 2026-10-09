@@ -114,7 +114,7 @@ If unique-hit or family-inclusive counts were not exported, **ask** — they cha
 ### Input — platform search-term report
 
 ```
-Matter "Project Atlas" — round 2, corpus 133,000 docs (post de-dup/NIST/date)
+Matter "Project Atlas" — round 2, ESI Protocol §7 (search methodology), corpus 133,000 docs (post de-dup/NIST/date)
   "pricing w/5 (fix* OR align*)"   hits 4,120 | unique 1,890 | w/fam 6,300
   "rebate*"                        hits 22,600 | unique 9,400 | w/fam 30,150
   "atlas AND launch"               hits 2,480 | unique 610  | w/fam 3,890
@@ -409,7 +409,7 @@ Convert document-review results and production specs into a cross-border privacy
 **Does:** Takes document-review results and production specifications and assembles a **cross-border privacy review log** (CSV or JSON) that records, per document, the personal-data categories present, the data-subject jurisdiction, the legal basis for production, the minimization applied, and the transfer mechanism — flagging documents that need **minimization** or a **transfer-mechanism justification** before production to a foreign party.
 **Spec:** GDPR Art. 5(1)(c) (data minimisation) · CCPA §1798.100 · HIPAA minimum-necessary §164.502(b)
 
-> Cross-border discovery sits at the collision of U.S. broad-disclosure rules and foreign data-protection law. Producing EU/EEA personal data to a U.S. party is a **restricted transfer** requiring a lawful basis (e.g., SCCs, adequacy, or a narrow litigation derogation) and **data minimisation** under GDPR Art. 5(1)(c); CCPA and HIPAA impose their own minimum-necessary and notice constraints. This log is a **privacy-review and tracking artifact**, not legal advice — counsel and the DPO own the legal-basis and transfer-mechanism determinations. **Medium confidence.** Field names below follow the log's columns, not a regulatory schema. The duty is to minimise, document, and justify before production.
+> Cross-border discovery sits at the collision of U.S. broad-disclosure rules and foreign data-protection law. Producing EU/EEA personal data to a U.S. party is a **restricted transfer** requiring a lawful basis and a transfer mechanism (e.g., SCCs, adequacy, or a narrow litigation derogation) and **data minimisation** under GDPR Art. 5(1)(c); CCPA and HIPAA impose their own minimum-necessary and notice constraints. This log is a **privacy-review and tracking artifact**, not legal advice — counsel and the DPO own the legal-basis and transfer-mechanism determinations. **Medium confidence.** Field names below follow the log's columns, not a regulatory schema. The duty is to minimise, document, and justify before production.
 
 ---
 ## When this applies
@@ -471,7 +471,7 @@ Document is held from production until the health-note redaction is applied and 
 - [ ] Reviewer and **DPO/counsel sign-off** captured with date for the audit trail
 
 ---
-*Last updated: 2026-06-04 — this is a privacy-review and tracking artifact, not legal advice; cross-border transfer mechanisms and litigation derogations are counsel/DPO determinations. Confirm against current GDPR (Art. 5(1)(c), 9, 49), the applicable SCCs/adequacy status, CCPA §1798.100, HIPAA §164.502(b), and relevant authority guidance before any production.*
+*Last updated: 2026-09-27 — this is a privacy-review and tracking artifact, not legal advice; cross-border transfer mechanisms and litigation derogations are counsel/DPO determinations. Confirm against current GDPR (Art. 5(1)(c), 9, 49), the applicable SCCs/adequacy status, CCPA §1798.100, HIPAA §164.502(b), and relevant authority guidance before any production.*
 
 > **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
 

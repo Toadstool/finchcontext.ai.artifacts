@@ -37,7 +37,7 @@ If a request's position or an agreed narrowing is not stated, **ask** — do not
 2. **Extract per-request rows** — RFP number, a faithful one-line summary of the request, the response position, and each objection exactly as taken.
 3. **Map productions** — attach to each request every production volume and Bates range produced in answer to it (a volume may answer many requests; a request may span volumes).
 4. **Normalize** — Bates ranges as `PREFIX-######## – PREFIX-########` with fixed-width padding preserved; dates ISO `YYYY-MM-DD`; positions and statuses from the code tables.
-5. **Compute** — per-request produced-document counts from the Bates ranges (end − start + 1 per range, summed); flag any request whose position is `produce` or `produce-as-limited` but has no Bates range; flag Bates ranges cited to a request but absent from the production record.
+5. **Compute** — per-request produced-document counts from the Bates ranges (end − start + 1 per range, summed, when each document carries one Bates number; see the calculation rules for page-numbered images); flag any request whose position is `produce` or `produce-as-limited` but has no Bates range; flag Bates ranges cited to a request but absent from the production record.
 6. **Emit the log** using the worked example as the template.
 7. **Validate** against the checklist below.
 
@@ -154,7 +154,7 @@ Checks shown: VOL001 range count 4,500 − 1 + 1 = 4,500 split as 180 (RFP 2) + 
 - [ ] Every RFP in the set appears exactly once with a faithful summary
 - [ ] Response positions and objections copied from the served responses — never inferred
 - [ ] Bates ranges normalised with padding preserved; dates ISO-normalised
-- [ ] Per-range and per-request document counts recomputed from the range arithmetic
+- [ ] Per-range and per-request document counts recomputed from the range arithmetic (or taken from the production record and flagged where images are numbered per page)
 - [ ] Every produce-position request has ranges or a `no-production-yet` flag; no `complete` status with a gap
 - [ ] Every cited range falls inside a logged volume; unmapped volumes flagged
 - [ ] Withheld requests carry the FRCP 34(b)(2)(C) withholding statement

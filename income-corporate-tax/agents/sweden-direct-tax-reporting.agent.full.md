@@ -404,7 +404,7 @@ Mandatory: `taxpayer`, at least one `recommendations[]`, `summary.total_estimate
 **Region:** sweden  
 **Skill ID:** `19049030-cb37-45c1-898f-64abf793b1a3`
 
-Convert adopted Swedish annual accounts into the Bolagsverket digital arsredovisning — K2/K3 taxonomy iXBRL tagging, recomputed balance equality and the fastställelseintyg
+Convert adopted Swedish annual accounts into the Bolagsverket digital årsredovisning — K2/K3 taxonomy iXBRL tagging, recomputed balance equality and the fastställelseintyg
 
 **Full skill instructions — Build the Digital Annual Report (Bolagsverket iXBRL):**
 

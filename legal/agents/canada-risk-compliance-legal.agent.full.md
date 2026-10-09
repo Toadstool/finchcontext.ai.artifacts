@@ -201,7 +201,7 @@ Normalisation shown: amount `CAD 14,200.00` is ≥ CAD 10,000, triggering the **
 
 ---
 
-*Last updated: 2026-06-20 — FINTRAC report specifications, the batch schema and code lists are updated as the reporting system evolves; confirm the current STR/LCTR specification, schema and thresholds against FINTRAC guidance before submitting.*
+*Last updated: 2026-09-27 — FINTRAC report specifications, the batch schema and code lists are updated as the reporting system evolves; confirm the current STR/LCTR specification, schema and thresholds against FINTRAC guidance before submitting.*
 
 > **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
 
