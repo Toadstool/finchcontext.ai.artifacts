@@ -38,7 +38,7 @@
 ---
 ## Worked example (outline)
 ```
-Sole trader 2026-27, NINO QQ123456C, UTR 1234567890
+Sole trader 2026-27, NINO QQ123456C, UTR 2234567890
   Quarterly updates Q1-Q4 submitted (cumulative)
   Annual adjustments: capital allowances main pool £3,200; disallowable £450
   Trigger calculation (finalDeclaration) -> calculationId c0ffee...; liability £4,812.40

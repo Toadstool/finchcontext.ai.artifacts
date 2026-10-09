@@ -57,7 +57,7 @@ Convert reportable-account data into the OECD CRS XML schema v3 — reporting FI
 ## Build procedure
 
 1. **Read the source** — account register: account number, balance, currency, account-holder identity (name, address, residence country, TIN, date of birth), account type, and payments by type (interest/dividends/gross proceeds/other).
-2. **Build the message header (`MessageSpec`)** — sending company IN, transmitting & receiving country, reporting period (year-end date), message type (`CRS701`), and a unique `MessageRefId`.
+2. **Build the message header (`MessageSpec`)** — sending company IN, transmitting & receiving country, reporting period (year-end date), message type (`CRS`) with `MessageTypeIndic` (`CRS701`), and a unique `MessageRefId`.
 3. **Build the `ReportingFI`** — the FI's name, address, residence country, and IN; set `DocTypeIndic` (`OECD1` new data, `OECD0` resend, `OECD2/3` correction/void).
 4. **Build each `AccountReport`** — account number, `DocRefId`, account holder (Individual or Organisation) with `ResCountryCode` + `TIN`, controlling persons (for passive NFEs), account balance, and `Payment` blocks.
 5. **Normalize** — dates `YYYY-MM-DD`; `ResCountryCode`/currency as ISO codes; TIN with `issuedBy`; omit-reason codes where a TIN is unavailable.
@@ -154,7 +154,7 @@ Use the account-holder's residence-jurisdiction TIN. Where none exists, follow t
 
 ### Input — one reportable individual account
 
-Holder: *Maria Schmidt*, resident **DE**, TIN `DE0123456789`, DOB 1980-05-12; account `CH93-0000-0000-0000-1` balance €85,000.00; interest paid €1,250.00.
+Holder: *Maria Schmidt*, resident **DE**, TIN `12345678911`, DOB 1980-05-12; account `CH9300762011623852957` balance €85,000.00; interest paid €1,250.00.
 
 ### Output — CRS XML
 
@@ -162,7 +162,7 @@ Holder: *Maria Schmidt*, resident **DE**, TIN `DE0123456789`, DOB 1980-05-12; ac
 <?xml version="1.0" encoding="UTF-8"?>
 <CRS_OECD xmlns="urn:oecd:ties:crs:v3" version="3.0">
   <MessageSpec>
-    <SendingCompanyIN>CHE123456789</SendingCompanyIN>
+    <SendingCompanyIN>CHE123456788</SendingCompanyIN>
     <TransmittingCountry>CH</TransmittingCountry>
     <ReceivingCountry>DE</ReceivingCountry>
     <MessageType>CRS</MessageType>
@@ -173,7 +173,7 @@ Holder: *Maria Schmidt*, resident **DE**, TIN `DE0123456789`, DOB 1980-05-12; ac
   <CrsBody>
     <ReportingFI>
       <ResCountryCode>CH</ResCountryCode>
-      <IN issuedBy="CH">CHE123456789</IN>
+      <IN issuedBy="CH">CHE123456788</IN>
       <Name>Alpine Private Bank AG</Name>
       <Address>
         <CountryCode>CH</CountryCode>
@@ -190,11 +190,11 @@ Holder: *Maria Schmidt*, resident **DE**, TIN `DE0123456789`, DOB 1980-05-12; ac
           <DocTypeIndic>OECD1</DocTypeIndic>
           <DocRefId>CH2025-AR-0001</DocRefId>
         </DocSpec>
-        <AccountNumber>CH9300000000000001</AccountNumber>
+        <AccountNumber>CH9300762011623852957</AccountNumber>
         <AccountHolder>
           <Individual>
             <ResCountryCode>DE</ResCountryCode>
-            <TIN issuedBy="DE">DE0123456789</TIN>
+            <TIN issuedBy="DE">12345678911</TIN>
             <Name>
               <FirstName>Maria</FirstName>
               <LastName>Schmidt</LastName>
@@ -233,7 +233,7 @@ Holder: *Maria Schmidt*, resident **DE**, TIN `DE0123456789`, DOB 1980-05-12; ac
 
 ---
 
-*Last updated: 2026-06-12 — confirm the CRS schema version (v2.0 vs v3.0), your jurisdiction's local wrapper/portal rules, and current TIN-omission handling before submission.*
+*Last updated: 2026-09-27 — confirm the CRS schema version (v2.0 vs v3.0), your jurisdiction's local wrapper/portal rules, and current TIN-omission handling before submission.*
 
 > **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
 
@@ -258,14 +258,14 @@ Convert group per-jurisdiction data into the OECD CbC XML Schema v2.0 report —
 **Does:** Takes the multinational group's per-jurisdiction Table 1 data (revenues, profit, taxes, capital, employees, assets), the Table 2 entity list with activity codes, and Table 3 notes, and produces the **CBC_OECD** XML report for filing with the reporting entity's tax authority (the schema most non-EU jurisdictions and exchange systems accept).
 **Schema version:** OECD CbC XML Schema v2.0 (`urn:oecd:ties:cbc:v2`)
 
-> This is the OECD-schema counterpart of the EU DAC4 skill (`income-corporate-tax/skills/build-cbcr-dac4-xml.md`) — same three tables, different envelope. Applies to groups with consolidated revenue ≥ **EUR 750 million** (or local equivalent); filed within **12 months of the fiscal year-end** by the UPE or surrogate. The CbC figures are the same per-jurisdiction data the Pillar Two GloBE computation and the TP Master/Local files must not contradict — reconcile across the three before filing (see `build-pillar2-globe-information-return.md`, `transfer-pricing/…`). DocRefIds must be globally unique and follow the receiving jurisdiction's pattern; corrections reference the original ids.
+> This is the OECD-schema counterpart of the EU DAC4 skill (`income-corporate-tax/skills/build-cbcr-dac4-xml.md`) — same three tables, different envelope. Applies to groups with consolidated revenue ≥ **EUR 750 million** (or local equivalent); filed within **12 months of the fiscal year-end** by the UPE or surrogate. The CbC figures are the same per-jurisdiction data the Pillar Two GloBE computation and the TP Master/Local files must not contradict — reconcile across the three before filing (see `build-pillar2-globe-information-return.md`, `build-tp-master-file.md`, `build-tp-local-file.md`). DocRefIds must be globally unique and follow the receiving jurisdiction's pattern; corrections reference the original ids.
 
 ---
 
 ## When this applies
 
 - Ultimate parent entities (or surrogate parents / local-filing constituent entities) of groups over the threshold, annually, in jurisdictions using the OECD schema for domestic filing and CbC MCAA exchange.
-- Message types: new data (`CBC401`-style resend rules per jurisdiction) vs corrections (`OECD2`/`OECD3` DocTypeIndics).
+- Message types: new data (`CBC401`, plus resend rules per jurisdiction) vs corrections (`CBC402` with `OECD2`/`OECD3` DocTypeIndics).
 
 ---
 
@@ -295,8 +295,8 @@ Convert group per-jurisdiction data into the OECD CbC XML Schema v2.0 report —
 | Cash tax paid / tax accrued | `Summary/TaxPaid` / `TaxAccrued` |
 | Stated capital / accumulated earnings | `Summary/Capital` / `Earnings` |
 | Employees / tangible assets | `Summary/NbEmployees` / `Assets` |
-| Entity list per jurisdiction | `ConstEntities/ConstEntity` (name, TIN, IncorpCountryCode) |
-| Entity activities | `ConstEntity/BizActivities` (`CBC5xx`) |
+| Entity list per jurisdiction | `ConstEntities/ConstEntity` (ResCountryCode, TIN, Name) + `ConstEntities/IncorpCountryCode` |
+| Entity activities | `ConstEntities/BizActivities` (`CBC5xx`) |
 | Notes | `AdditionalInfo` |
 | Correction linkage | `DocSpec/DocTypeIndic` + `DocRefId`/`CorrDocRefId` |
 
@@ -307,7 +307,7 @@ Convert group per-jurisdiction data into the OECD CbC XML Schema v2.0 report —
 ### Input — consolidation extract (FY ended 2025-12-31, USD)
 
 ```
-Group: Meridian Holdings plc (UPE, GB, TIN 1234567890)
+Group: Meridian Holdings plc (UPE, GB, TIN 2234567890)
 GB: unrelated rev 420,000,000; related 15,000,000; PBT 61,000,000;
     tax paid 12,400,000; accrued 13,100,000; capital 50,000,000;
     earnings 210,000,000; employees 1,850; assets 190,000,000
@@ -325,7 +325,7 @@ SG: unrelated 96,000,000; related 40,000,000; PBT 22,500,000;
   "messageSpec": {"transmitting": "GB", "receiving": "GB", "type": "CBC",
                   "refId": "GB2026GB-MERIDIAN-001", "periodEnd": "2025-12-31",
                   "currency": "USD"},
-  "reportingEntity": {"name": "Meridian Holdings plc", "tin": "1234567890",
+  "reportingEntity": {"name": "Meridian Holdings plc", "tin": "2234567890",
                       "resCountry": "GB", "role": "CBC701"},
   "reports": [
     {"jurisdiction": "GB",
@@ -334,8 +334,8 @@ SG: unrelated 96,000,000; related 40,000,000; PBT 22,500,000;
                  "capital": 50000000, "earnings": 210000000,
                  "employees": 1850, "assets": 190000000},
      "entities": [
-       {"name": "Meridian Holdings plc", "tin": "1234567890", "activities": ["CBC512", "CBC513"]},
-       {"name": "Meridian UK Ltd", "tin": "9876543210", "activities": ["CBC504"]}
+       {"name": "Meridian Holdings plc", "tin": "2234567890", "activities": ["CBC511", "CBC506"]},
+       {"name": "Meridian UK Ltd", "tin": "8876543210", "activities": ["CBC504"]}
      ]},
     {"jurisdiction": "SG",
      "summary": {"unrelated": 96000000, "related": 40000000, "total": 136000000,
@@ -343,7 +343,7 @@ SG: unrelated 96,000,000; related 40,000,000; PBT 22,500,000;
                  "capital": 5000000, "earnings": 34000000,
                  "employees": 240, "assets": 12000000},
      "entities": [
-       {"name": "Meridian Asia Pte Ltd", "tin": "201512345A", "activities": ["CBC505", "CBC510"]}
+       {"name": "Meridian Asia Pte Ltd", "tin": "201512345A", "activities": ["CBC505", "CBC506"]}
      ]}
   ]
 }
@@ -356,7 +356,7 @@ SG: unrelated 96,000,000; related 40,000,000; PBT 22,500,000;
 <cbc:CBC_OECD xmlns:cbc="urn:oecd:ties:cbc:v2"
               xmlns:stf="urn:oecd:ties:cbcstf:v5" version="2.0">
   <cbc:MessageSpec>
-    <cbc:SendingEntityIN>1234567890</cbc:SendingEntityIN>
+    <cbc:SendingEntityIN>2234567890</cbc:SendingEntityIN>
     <cbc:TransmittingCountry>GB</cbc:TransmittingCountry>
     <cbc:ReceivingCountry>GB</cbc:ReceivingCountry>
     <cbc:MessageType>CBC</cbc:MessageType>
@@ -369,7 +369,7 @@ SG: unrelated 96,000,000; related 40,000,000; PBT 22,500,000;
     <cbc:ReportingEntity>
       <cbc:Entity>
         <cbc:ResCountryCode>GB</cbc:ResCountryCode>
-        <cbc:TIN issuedBy="GB">1234567890</cbc:TIN>
+        <cbc:TIN issuedBy="GB">2234567890</cbc:TIN>
         <cbc:Name>Meridian Holdings plc</cbc:Name>
       </cbc:Entity>
       <cbc:ReportingRole>CBC701</cbc:ReportingRole>
@@ -400,23 +400,27 @@ SG: unrelated 96,000,000; related 40,000,000; PBT 22,500,000;
       </cbc:Summary>
       <cbc:ConstEntities>
         <cbc:ConstEntity>
-          <cbc:TIN issuedBy="GB">1234567890</cbc:TIN>
+          <cbc:ResCountryCode>GB</cbc:ResCountryCode>
+          <cbc:TIN issuedBy="GB">2234567890</cbc:TIN>
           <cbc:Name>Meridian Holdings plc</cbc:Name>
-          <cbc:BizActivities>CBC512</cbc:BizActivities>
-          <cbc:BizActivities>CBC513</cbc:BizActivities>
         </cbc:ConstEntity>
+        <cbc:BizActivities>CBC511</cbc:BizActivities>
+        <cbc:BizActivities>CBC506</cbc:BizActivities>
+      </cbc:ConstEntities>
+      <cbc:ConstEntities>
         <cbc:ConstEntity>
-          <cbc:TIN issuedBy="GB">9876543210</cbc:TIN>
+          <cbc:ResCountryCode>GB</cbc:ResCountryCode>
+          <cbc:TIN issuedBy="GB">8876543210</cbc:TIN>
           <cbc:Name>Meridian UK Ltd</cbc:Name>
-          <cbc:BizActivities>CBC504</cbc:BizActivities>
         </cbc:ConstEntity>
+        <cbc:BizActivities>CBC504</cbc:BizActivities>
       </cbc:ConstEntities>
     </cbc:CbcReports>
   </cbc:CbcBody>
 </cbc:CBC_OECD>
 ```
 
-(The SG `CbcReports` block repeats the same shape with its own `DocRefId`.) Invariants shown: `Total` = `Unrelated` + `Related` per row; every amount carries the one reporting currency; DocRefIds unique and derived from the MessageRefId.
+(The SG `CbcReports` block repeats the same shape with its own `DocRefId`.) Invariants shown: `Total` = `Unrelated` + `Related` per row; every amount carries the one reporting currency; DocRefIds unique and derived from the MessageRefId; `ConstEntities` repeats once per constituent entity, with `BizActivities` beside (not inside) `ConstEntity`.
 
 ---
 
@@ -455,9 +459,9 @@ CBC_OECD (urn:oecd:ties:cbc:v2)
 | `CBC508` | Internal group finance |
 | `CBC509` | Regulated financial services |
 | `CBC510` | Insurance |
-| `CBC512` | Holding shares |
-| `CBC513` | Dormant |
-| `CBC511`/`CBC514` | Other (describe in Table 3) |
+| `CBC511` | Holding shares |
+| `CBC512` | Dormant |
+| `CBC513` | Other (describe in Table 3) |
 
 ---
 
@@ -483,7 +487,7 @@ CBC_OECD (urn:oecd:ties:cbc:v2)
 
 ---
 
-*Last updated: 2026-07-04 — verify the schema version, receiving jurisdiction's DocRefId/naming rules, and threshold against the current OECD CbC user guide and local guidance.*
+*Last updated: 2026-09-27 — verify the schema version, receiving jurisdiction's DocRefId/naming rules, and threshold against the current OECD CbC user guide and local guidance.*
 
 > **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
 

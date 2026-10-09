@@ -4,7 +4,7 @@
 
 **Region:** Global
 **Category:** Transfer Pricing — OECD BEPS Action 13 Local File
-**Does:** Takes a entity's intercompany transactions, functional analysis inputs and benchmarking data and produces a structured **Local File** dataset — the local entity, its controlled transactions, the functional/risk analysis, the selected transfer-pricing method and the arm's-length results — following the OECD Transfer Pricing Documentation (Annex II to Chapter V) outline.
+**Does:** Takes an entity's intercompany transactions, functional analysis inputs and benchmarking data and produces a structured **Local File** dataset — the local entity, its controlled transactions, the functional/risk analysis, the selected transfer-pricing method and the arm's-length results — following the OECD Transfer Pricing Documentation (Annex II to Chapter V) outline.
 **Standard:** OECD Transfer Pricing Guidelines, BEPS Action 13, Local File (Annex II, Chapter V)
 
 > The AI assembles and structures the Local File from your data; it does **not** replace a qualified transfer-pricing analysis or local-law specifics. Content, thresholds and the filing/retention deadline vary by country (many require it with, or on demand after, the corporate tax return). Validate against local TP documentation rules and ensure the benchmarking supports the arm's-length conclusion.
@@ -41,7 +41,7 @@
 | Functions / assets / risks | `controlledTransactions[].far` |
 | Selected method + PLI | `controlledTransactions[].method` |
 | Comparables / arm's-length range | `controlledTransactions[].economicAnalysis` |
-| Tested result | `controlledTransactions[].testedResult` |
+| Tested result | `controlledTransactions[].testedResult` (+ computed `withinRange`) |
 
 ---
 

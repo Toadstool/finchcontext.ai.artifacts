@@ -36,13 +36,15 @@
 
 | From the source | → GIR element |
 |---|---|
+| Sending entity / transmitting country / message type | `GIR/MessageSpec` (`SendingEntityIN`, `TransmittingCountry`, `MessageType`) |
 | Filing MNE group name / UPE | `GIR/MNEGroup/UPE/Name`, `.../TIN` |
-| Reporting fiscal year | `GIR/ReportingPeriod` |
-| Constituent entity name/TIN/jurisdiction | `CEDetails/ConstituentEntity` (`Name`, `TIN`, `ResCountryCode`) |
+| Reporting fiscal year | `GIR/MessageSpec/ReportingPeriod` |
+| Constituent entity name/TIN/jurisdiction/type | `CEDetails/ConstituentEntity` (`Name`, `TIN`, `ResCountryCode`, `EntityType`) |
 | Per-jurisdiction GloBE income | `JurisdictionalReporting/.../GloBEIncome` |
 | Adjusted covered taxes | `JurisdictionalReporting/.../AdjustedCoveredTaxes` |
 | Computed ETR | `.../ETR` |
 | Substance-based income exclusion | `.../SBIE` |
+| Excess profit (net GloBE income − SBIE) | `.../ExcessProfit` |
 | Top-up tax | `.../TopUpTaxAmount` |
 | QDMTT paid | `.../QDMTT` |
 | Safe-harbour election | `.../SafeHarbour/Type` |
@@ -53,7 +55,7 @@
 
 ```
 GIR
-├── MessageSpec        (SendingEntity, TransmittingCountry, ReportingPeriod, MessageType)
+├── MessageSpec        (SendingEntityIN, TransmittingCountry, ReportingPeriod, MessageType)
 └── MNEGroup
     ├── UPE            (Name, TIN, ResCountryCode)
     ├── CEDetails      (each ConstituentEntity: Name, TIN, ResCountryCode, EntityType)

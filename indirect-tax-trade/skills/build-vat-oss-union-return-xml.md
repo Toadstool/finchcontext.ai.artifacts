@@ -60,7 +60,7 @@ OSSReturn
 
 ```xml
 <OSSReturn>
-  <VATIdentificationNumber>IE1234567A</VATIdentificationNumber>
+  <VATIdentificationNumber>IE1234567T</VATIdentificationNumber>
   <MemberStateOfIdentification>IE</MemberStateOfIdentification>
   <Period><Quarter>1</Quarter><Year>2026</Year></Period>
   <SuppliesFromMSID>
@@ -98,4 +98,4 @@ OSSReturn
 
 ---
 
-*Last updated: 2026-06-04 — confirm your Member State of Identification's OSS submission format/schema, the current per-Member-State VAT rates, and the OSS/IOSS scheme rules against the current European Commission and national tax-authority specifications before use.*
+*Last updated: 2026-09-27 — confirm your Member State of Identification's OSS submission format/schema, the current per-Member-State VAT rates, and the OSS/IOSS scheme rules against the current European Commission and national tax-authority specifications before use.*

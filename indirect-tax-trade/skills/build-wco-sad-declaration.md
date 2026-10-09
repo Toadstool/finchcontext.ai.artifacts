@@ -7,7 +7,7 @@
 **Does:** Takes commercial shipment data (invoice, packing list, transport docs) and produces a structured **SAD / Single-Window** import (or export) declaration dataset — HS classification, customs-value build-up from the Incoterm, origin/preference, procedure codes, and per-item duty/VAT lines, aligned with the **WCO Data Model** and the EU SAD box structure.
 **Schema version:** WCO Data Model 3.x / EU Single Administrative Document (Annex B UCC-IA box set)
 
-> The AI assembles the declaration dataset from your documents; it does not transmit to a customs authority and is **not** a customs-broker substitute. HS classification, valuation method, and preference eligibility carry legal liability — have a licensed customs broker confirm the classification, procedure codes and valuation before lodging in the national system (e.g. EU AES/ICS2 national import systems, CDS, ABI/ACE).
+> The AI assembles the declaration dataset from your documents; it does not transmit to a customs authority and is **not** a customs-broker substitute. HS classification, valuation method, and preference eligibility carry legal liability — have a licensed customs broker confirm the classification, procedure codes and valuation before lodging in the national system (e.g. EU Member States' national import/export systems, CDS, ABI/ACE).
 
 ---
 
@@ -24,7 +24,7 @@
 1. **Read the source** — commercial invoice (parties, Incoterm, value, currency), packing list (gross/net mass, packages), transport document (mode, country of dispatch), and any preference/origin proof.
 2. **Identify parties and the procedure** — exporter/consignor, importer/consignee, declarant/representative; the requested + previous procedure code (SAD Box 37).
 3. **Classify each item** — assign the HS/commodity code (CN8 / 10-digit TARIC for the EU); record description, origin country, gross/net mass.
-4. **Build the customs value** — start from the invoice value and adjust to the valuation basis (CIF for the EU): add freight/insurance to the named place per the Incoterm; deduct post-importation costs.
+4. **Build the customs value** — start from the invoice value and adjust to the valuation basis (CIF for the EU): add freight/insurance to the place of introduction per the Incoterm; deduct post-importation costs.
 5. **Determine duty & import VAT** — apply the duty rate for the HS code/origin (less any preference), then import VAT on (customs value + duty + other charges).
 6. **Assemble header + item lines** — totals (packages, gross mass, invoice value) in the header; one line per HS item.
 7. **Emit the dataset** — structured JSON keyed to SAD boxes, per the worked example.
@@ -60,7 +60,7 @@
 ```
 Declaration
 ├── header
-│   ├── type (IM/EX), totalProcedure
+│   ├── type (IM/EX), declarationProcedure
 │   ├── declarant / exporter / importer
 │   ├── countryDispatch / countryDestination
 │   ├── incoterm, invoiceValue, currency
@@ -146,7 +146,7 @@ One line of electronics, HS `8517.62.00`, origin **CN**, into the EU (**DE**); i
   "items": [
     {
       "itemNo": 1,
-      "description": "Base stations for cellular networks",
+      "description": "Network switches and routers",
       "commodityCode": "8517620000",
       "originCountry": "CN",
       "grossMass": 520.0,
@@ -179,4 +179,4 @@ Valuation note: CIF value used directly as the customs value; import VAT base = 
 
 ---
 
-*Last updated: 2026-06-12 — confirm the national Single-Window message schema, current TARIC/HS rates, and procedure-code set with a licensed customs broker before lodging.*
+*Last updated: 2026-09-27 — confirm the national Single-Window message schema, current TARIC/HS rates, and procedure-code set with a licensed customs broker before lodging.*

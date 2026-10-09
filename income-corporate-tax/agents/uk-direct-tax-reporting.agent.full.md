@@ -29,7 +29,7 @@ Collect the source data for the United Kingdom Corporate Tax & Statutory Reporti
 **Region:** uk  
 **Skill ID:** `a251d823-b869-4fa2-ad71-aacffe4bab51`
 
-Convert subcontractor payment and deduction records into the HMRC Construction Industry Scheme CIS300 monthly return GovTalk XML — IRmark/EmpRefs envelope, per-subcontractor gross payment, materials and deduction at 20%/30%/0% (verified/unverified/gross), verification numbers, monthly declarations, mandatory nil returns from 6 April 2026, and a worked example due by the 19th
+Convert subcontractor payment and deduction records into the HMRC Construction Industry Scheme CIS300 monthly return GovTalk XML — IRmark/EmpRefs envelope, per-subcontractor gross payment, materials and deduction at 20%/30%/0% (verified/unverified/gross), verification numbers, monthly declarations, mandatory nil returns from 6 April 2026, the 19th-of-the-month deadline, and a worked example
 
 **Full skill instructions — Build CIS300 Monthly Return (Construction Industry Scheme) XML:**
 
@@ -91,7 +91,7 @@ GovTalkMessage
 
 ```
 Header: PeriodEnd = 2026-05-05, contractor UTR ...
-Subcontractor: ABC Bricklaying Ltd, UTR=1234567890, verified (20%)
+Subcontractor: ABC Bricklaying Ltd, UTR=2234567890, verified (20%)
    Total payments        = 10,000.00
    Cost of materials     =  2,000.00
    Amount deducted       = (10,000 − 2,000) × 20% = 1,600.00
@@ -168,7 +168,7 @@ iXBRL Computations      tax computations tagged with the CT computational taxono
 ## Calculation rules
 
 - **Compute PCTCT** by adjusting accounting profit for tax (add back disallowables, capital allowances instead of depreciation, deduct/relieve losses) — the **computations** evidence this and are tagged in iXBRL.
-- **Corporation Tax** is charged at the applicable rate(s): currently a **main rate (25%)** with the **small profits rate (19%)** and **marginal relief** between the lower/upper limits (limits divided by the number of associated companies) — verify the rates/limits for the financial year(s) the period spans (apportion across FY boundaries).
+- **Corporation Tax** is charged at the applicable rate(s): currently a **main rate (25%)** with the **small profits rate (19%)** and **marginal relief** between the lower/upper limits (limits divided by 1 plus the number of associated companies) — verify the rates/limits for the financial year(s) the period spans (apportion across FY boundaries).
 - **Reliefs/credits** (R&D under the merged/ERIS schemes via CT600L, group relief, losses) reduce the liability; capital allowances (AIA, full expensing) are claimed in the computation.
 - **The three parts must be consistent:** CT600 entries reconcile to the iXBRL computations, which reconcile to the iXBRL accounts (turnover, profit).
 - iXBRL: every tagged fact needs a context (period + entity) and the accounts/computations must validate against the correct taxonomy.
@@ -183,7 +183,7 @@ Trading profit (accounts) 800,000; add back depreciation 50,000; capital allowan
 → PCTCT 730,000
 Tax @ 25% main rate = 182,500 (no marginal relief; profit > upper limit)
 Less R&D / reliefs as applicable → tax payable
-iXBRL accounts (FRC 102 taxonomy) + iXBRL computations attached, reconciling to the CT600
+iXBRL accounts (FRC taxonomy, FRS 102 entry point) + iXBRL computations attached, reconciling to the CT600
 ```
 
 Submitted as the CT600 + iXBRL accounts + iXBRL computations to HMRC Corporation Tax online.
@@ -202,7 +202,7 @@ Submitted as the CT600 + iXBRL accounts + iXBRL computations to HMRC Corporation
 
 ---
 
-*Last updated: 2026-05-31 — CT rates, limits, reliefs (e.g. R&D scheme changes), and taxonomies change each financial year; confirm the current rates/limits, supplementary pages, and iXBRL taxonomy versions against current HMRC Corporation Tax guidance before use.*
+*Last updated: 2026-09-27 — CT rates, limits, reliefs (e.g. R&D scheme changes), and taxonomies change each financial year; confirm the current rates/limits, supplementary pages, and iXBRL taxonomy versions against current HMRC Corporation Tax guidance before use.*
 
 > **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
 

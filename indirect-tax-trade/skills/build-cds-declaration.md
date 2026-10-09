@@ -64,7 +64,7 @@
 Seller: Shenzhen Bright Electronics Co., Shenzhen CN
 Buyer:  Thames Retail Ltd, London — EORI GB123456789000
 Invoice INV-8891, 2026-06-18, CIF London, USD 24,000.00
-1,200 units LED desk lamps, HS 9405.20, net 960 kg, gross 1,080 kg,
+1,200 units LED desk lamps, HS 9405.21, net 960 kg, gross 1,080 kg,
 40 cartons. Sea freight, container TCLU1234567.
 (No preference claim — CN origin, UKGT rate applies.)
 ```
@@ -85,7 +85,7 @@ Invoice INV-8891, 2026-06-18, CIF London, USD 24,000.00
                 "fxRate": 0.7850, "customsValueGBP": 18840.00},
   "items": [{
     "description_6_8": "LED desk lamps",
-    "commodity_6_14": "94052040", "taric_6_15": "00",
+    "commodity_6_14": "94052100", "taric_6_15": "00",
     "packages_6_9": "CT", "packageCount_6_10": 40,
     "netKg_6_1": 960.0, "grossKg_6_5": 1080.0,
     "price_4_14": 24000.00,
@@ -109,7 +109,7 @@ DE 4/1  CIF London                  DE 4/10 USD   DE 4/11 24000.00
 DE 4/14 24000.00                    DE 4/16 1     DE 4/17 100 (no preference)
 DE 5/8  GB    DE 5/14 CN            DE 5/23 GBAUFXTFXTFXT
 DE 6/1  960 kg   DE 6/5 1080 kg     DE 6/8  LED desk lamps
-DE 6/9  CT       DE 6/10 40         DE 6/14 94052040   DE 6/15 00
+DE 6/9  CT       DE 6/10 40         DE 6/14 94052100   DE 6/15 00
 DE 7/4  1 (sea)  DE 7/10 TCLU1234567
 
 Tax lines (recomputed):
@@ -118,7 +118,7 @@ Tax lines (recomputed):
   Import VAT (B00): (£18,840.00 + £885.48) × 20% = £3,945.10
 ```
 
-Cross-checks shown: the CIF Incoterm means no separate freight addition (method 1 value = invoice total converted at the customs exchange rate); the duty rate is looked up on the UK Trade Tariff for `9405 20 40` / CN origin — CDS recalculates these on acceptance, and our figures are the reasonableness check against its response.
+Cross-checks shown: the CIF Incoterm means no separate freight addition (method 1 value = invoice total converted at the customs exchange rate); the duty rate is looked up on the UK Trade Tariff for `9405 21 00` / CN origin — CDS recalculates these on acceptance, and our figures are the reasonableness check against its response.
 
 ---
 
@@ -170,4 +170,4 @@ CDS declaration
 
 ---
 
-*Last updated: 2026-07-04 — verify procedure/document/AI code appendices, tariff rates, and the customs exchange rate against the current UK Trade Tariff (CDS volume 3) before submission.*
+*Last updated: 2026-09-27 — verify procedure/document/AI code appendices, tariff rates, and the customs exchange rate against the current UK Trade Tariff (CDS volume 3) before submission.*
