@@ -142,7 +142,7 @@ xbrli:xbrl
 ### Input — own-funds working
 
 ```
-Institution LEI 549300XYZABC12345678, reference date 2025-12-31, consolidated, IFRS
+Institution LEI 213800LBM6PT85IGM996, reference date 2025-12-31, consolidated, IFRS
   CET1 capital = 4,200,000,000 ; Total own funds = 5,600,000,000
   Total risk exposure amount (TREA) = 30,000,000,000
   → CET1 ratio = 4,200 / 30,000 = 14.00% ; Total capital ratio = 5,600 / 30,000 = 18.67%
@@ -167,7 +167,7 @@ Institution LEI 549300XYZABC12345678, reference date 2025-12-31, consolidated, I
   </find:fIndicators>
   <xbrli:context id="c1">
     <xbrli:entity>
-      <xbrli:identifier scheme="http://standards.iso.org/iso/17442">549300XYZABC12345678</xbrli:identifier>
+      <xbrli:identifier scheme="http://standards.iso.org/iso/17442">213800LBM6PT85IGM996</xbrli:identifier>
     </xbrli:entity>
     <xbrli:period><xbrli:instant>2025-12-31</xbrli:instant></xbrli:period>
   </xbrli:context>
@@ -354,7 +354,7 @@ Convert ICT third-party contract data into the DORA Register of Information xBRL
 
 1. **Read the source.** Accept vendor-management/contract-register exports (CSV/XLSX→CSV/JSON), procurement extracts, or pasted contract lists. Multiple sources are normal (contracts, vendor master, function catalogue) — join them on vendor and contract IDs.
 2. **Extract the entity scope (B_01.x):** reporting entity name, **LEI**, entity type, competent authority, consolidation scope, and the group entities using the services.
-3. **Extract contractual arrangements (B_02.x):** for each arrangement a **unique reference number**, type (standalone/master/subsequent), start/renewal/termination data, governing law country, annual expense/estimated cost, and the service recipient entities.
+3. **Extract contractual arrangements (B_02.x):** for each arrangement a **unique reference number**, type (standalone/overarching/subsequent), start/renewal/termination data, governing law country, annual expense/estimated cost, and the service recipient entities.
 4. **Extract ICT providers (B_05.x):** legal name, **identifier** (LEI preferred; else EUID/national/other + code type), headquarters country, whether it is an intra-group provider, and its ultimate parent.
 5. **Extract services & functions (B_02.02, B_06.01):** ICT service type code per arrangement, the **function identifier** and name it supports, the licensed activity, and the **criticality assessment** (critical-or-important flag + reasoning date), data-location countries (storage/processing) and sensitiveness.
 6. **Extract supply-chain links (B_05.02):** rank in the chain (direct = 1, subcontractor = 2…), linking each subcontractor to the arrangement and the provider above it.
@@ -392,35 +392,36 @@ Convert ICT third-party contract data into the DORA Register of Information xBRL
 ### Input — vendor-management export (pasted)
 
 ```
-Entity: Alfa Bank Europe SA, LEI 529900ABCDEF12345678, credit institution, CA: ECB
+Entity: Alfa Bank Europe SA (Luxembourg, LU), LEI 529900ABCDEF12345697, credit institution, CA: ECB
 Contract CTR-2026-014 (standalone) with CloudCore Ireland Ltd,
-LEI 635400XYZDEF98765432, Dublin IE. Cloud hosting (IaaS) for core banking.
+LEI 635400XYZDEF98765492, Dublin IE. Cloud hosting (IaaS) for core banking.
 Function: F-PAY "Payment processing" (licensed activity: payment services),
 critical: yes (assessed 2026-03-15). Data stored IE, processed IE+DE.
 Start 2024-07-01, renews annually, 90-day notice. Cost EUR 1,250,000 / year.
-Subcontractor: DataVault GmbH (LEI 391200QWERTZ12345678), Frankfurt DE,
+Subcontractor: DataVault GmbH (LEI 391200QWERTZ12345676), Frankfurt DE,
 rank 2, provides backup storage under CTR-2026-014.
+Both providers are external (not intra-group).
 ```
 
 ### After extraction + normalization (intermediate)
 
 ```json
 {
-  "entity": {"lei": "529900ABCDEF12345678", "name": "Alfa Bank Europe SA",
+  "entity": {"lei": "529900ABCDEF12345697", "name": "Alfa Bank Europe SA",
              "type": "credit_institution", "authority": "ECB", "country": "LU"},
   "arrangements": [{
     "ref": "CTR-2026-014", "type": "standalone",
     "start": "2024-07-01", "noticeDays": 90,
     "annualCost": 1250000.00, "currency": "EUR",
     "serviceType": "S03_CLOUD_IAAS",
-    "provider": "635400XYZDEF98765432",
+    "provider": "635400XYZDEF98765492",
     "function": "F-PAY",
     "dataStorage": ["IE"], "dataProcessing": ["IE", "DE"]
   }],
   "providers": [
-    {"id": "635400XYZDEF98765432", "idType": "LEI", "name": "CloudCore Ireland Ltd",
+    {"id": "635400XYZDEF98765492", "idType": "LEI", "name": "CloudCore Ireland Ltd",
      "country": "IE", "intraGroup": false, "rank": 1},
-    {"id": "391200QWERTZ12345678", "idType": "LEI", "name": "DataVault GmbH",
+    {"id": "391200QWERTZ12345676", "idType": "LEI", "name": "DataVault GmbH",
      "country": "DE", "intraGroup": false, "rank": 2, "under": "CTR-2026-014"}
   ],
   "functions": [{"id": "F-PAY", "name": "Payment processing",
@@ -442,20 +443,20 @@ CTR-2026-014,standalone,,EUR,1250000.00
 
 ```csv
 arrangement_ref,provider_id,ict_service_type,function_id,start_date,notice_period_days,storage_countries,processing_countries
-CTR-2026-014,635400XYZDEF98765432,S03_CLOUD_IAAS,F-PAY,2024-07-01,90,IE,IE;DE
+CTR-2026-014,635400XYZDEF98765492,S03_CLOUD_IAAS,F-PAY,2024-07-01,90,IE,IE;DE
 ```
 
 `B_05.01.csv` — providers · `B_05.02.csv` — chain · `B_06.01.csv` — functions:
 
 ```csv
 provider_id,provider_id_type,provider_name,country,intra_group
-635400XYZDEF98765432,LEI,CloudCore Ireland Ltd,IE,false
-391200QWERTZ12345678,LEI,DataVault GmbH,DE,false
+635400XYZDEF98765492,LEI,CloudCore Ireland Ltd,IE,false
+391200QWERTZ12345676,LEI,DataVault GmbH,DE,false
 ```
 
 ```csv
 arrangement_ref,rank,provider_id,provider_above
-CTR-2026-014,2,391200QWERTZ12345678,635400XYZDEF98765432
+CTR-2026-014,2,391200QWERTZ12345676,635400XYZDEF98765492
 ```
 
 ```csv
@@ -619,10 +620,12 @@ If the lawful basis or a key risk is missing, **ask** — necessity and risk are
 ### Input — processing description
 
 ```
-New: AI-based monitoring of customer-service calls (speech-to-text + sentiment) to score agent quality.
-Large scale; voice data (special category? — biometric only if voiceprint used: no voiceprint here).
+New: AI-based monitoring of customer-service calls (speech-to-text + sentiment) to score agent quality, for QA and training.
+Large scale, all recorded calls; flow: call recording → transcription → sentiment model → QA dashboard.
+Data subjects: agents, customers. Voice data (special category? — biometric only if voiceprint used: no voiceprint here).
 Basis: legitimate interests. Risks: intrusive monitoring of staff; inaccurate scoring; secondary use.
-Mitigations: notice, opt-out for QA sampling, no automated decisions, retention 90 days, access controls.
+Mitigations: notice, opt-out for QA sampling, QA sampling rather than 100% scoring, no automated decisions,
+human review of scores, model accuracy monitoring, purpose limitation, retention 90 days, access controls.
 ```
 
 ### Output — DPIA (JSON)
@@ -803,7 +806,8 @@ Document
 Reporting counterparty LEI 529900T8BM49AURSDO55 (financial, pays fixed),
 other counterparty LEI 213800LBM6PT85IGM996.
 EUR interest-rate swap, notional 50,000,000 EUR, UPI EZ9P2VQ6KXYZ, asset class INTR,
-effective 2026-03-02, maturity 2031-03-02, action NEWT, UTI E52YYY...0001, value -120,000 EUR.
+effective 2026-03-02, maturity 2031-03-02, action NEWT, UTI 529900T8BM49AURSDO55SWAP00000001,
+mark-to-market value -120,000 EUR as of 2026-03-02.
 ```
 
 ### Output — auth.030 (extract)
@@ -827,7 +831,7 @@ effective 2026-03-02, maturity 2031-03-02, action NEWT, UTI E52YYY...0001, value
               <AsstClss>INTR</AsstClss>
             </CtrctData>
             <TxData>
-              <UnqTxIdr>E52YYYTUWXYZ0000000000000000001</UnqTxIdr>
+              <UnqTxIdr>529900T8BM49AURSDO55SWAP00000001</UnqTxIdr>
               <ActnTp>NEWT</ActnTp>
               <NtnlAmt><Amt Ccy="EUR">50000000</Amt></NtnlAmt>
               <FctvDt>2026-03-02</FctvDt>
@@ -953,9 +957,11 @@ If the awareness time or risk level is unknown, **ask** — the 72-hour clock an
 ### Input — breach facts
 
 ```
-Became aware 2026-02-18 09:00. A misconfigured bucket exposed a customer export
+Became aware 2026-02-18 09:00 UTC. A misconfigured bucket exposed a customer export
 (names, emails, order history) of ~12,000 customers; no passwords/financial data.
-Bucket secured 2026-02-18 10:30; access logs under review. Risk assessed: high (large scale).
+Bucket secured 2026-02-18 10:30; access logs under review. Risk assessed: high (large scale);
+likely consequences: spam/phishing targeting. DPO contact: dpo@example.com;
+customer contact point: privacy@example.com.
 ```
 
 ### Output — breach notification datasets (JSON)
@@ -1140,6 +1146,7 @@ Document
 Executing firm LEI 529900T8BM49AURSDO55, client (legal person) buyer LEI 213800LBM6PT85IGM996
 Sold by firm own account. ISIN DE0007100000, 500 shares @ 71.25 EUR, venue XETR (MIC XETR),
 trade 2026-02-10T09:31:07.123456Z, capacity DEAL, not a short sale.
+Transaction reference TRN20260210000123; submitting entity is the executing firm.
 ```
 
 ### Output — auth.016 (extract)
@@ -1298,7 +1305,7 @@ If a lawful basis or transfer mechanism is missing, **ask** — these are mandat
 
 ```csv
 ACTIVITY,ROLE,PURPOSE,LAWFUL_BASIS,DATA_SUBJECTS,DATA_CATEGORIES,RECIPIENTS,TRANSFERS,RETENTION,TOMS
-Payroll,Controller,Pay staff and meet tax obligations,"Legal obligation; contract",Employees,"Name, bank details, salary, tax id","Tax authority, payroll processor","US — Standard Contractual Clauses",7 years,"Encryption, access control"
+Payroll,Controller,Pay staff,"Legal obligation; contract",Employees,"Name, bank details, salary, tax id","Tax authority, payroll processor","US — Standard Contractual Clauses",7 years,"Encryption, access control"
 Marketing emails,Controller,Direct marketing,Consent,Prospects,"Name, email",Email platform (EU),None,Until consent withdrawn,Access control
 ```
 

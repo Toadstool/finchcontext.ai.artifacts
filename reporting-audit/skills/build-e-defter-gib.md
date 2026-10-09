@@ -23,8 +23,8 @@
 
 | Input | XBRL-GL element |
 |---|---|
-| Entity VKN/TCKN, title, period start/end | `gl-cor:entityPhysicalLocation*`, `gl-bus` entity data |
-| Journal entry id (fiş no) and date | `gl-cor:entryNumber`, `gl-cor:entryDate` |
+| Entity VKN/TCKN, title, period start/end | `organizationIdentifier`, `organizationDescription` (in `gl-cor:entityInformation`); `gl-cor:periodCoveredStart`, `gl-cor:periodCoveredEnd` (in `gl-cor:documentInfo`) |
+| Journal entry id (fiş no) and date | `gl-cor:entryNumber`, `gl-cor:enteredDate` |
 | Line: account code (hesap kodu), name | `gl-cor:accountMainID`, `gl-cor:accountMainDescription` |
 | Debit / credit amounts (borç / alacak) | `gl-cor:amount` + `gl-cor:debitCreditCode` (D/C) |
 | Document type and reference (belge türü / no) | `gl-cor:documentType`, `gl-cor:documentNumber` |
@@ -41,7 +41,7 @@ Account codes follow the Turkish uniform chart of accounts (**Tek Düzen Hesap P
 e-Defter package (per book, per period)
 ├── Yevmiye Defteri  (xbrli:xbrl, XBRL-GL)
 │   └── gl-cor:accountingEntries
-│       └── gl-cor:entryHeader (entryNumber, entryDate, entryComment)
+│       └── gl-cor:entryHeader (entryNumber, enteredDate, entryComment)
 │           └── gl-cor:entryDetail (account, amount, debitCreditCode, document...)
 ├── Büyük Defter  (xbrli:xbrl, XBRL-GL — same entries grouped by account)
 ├── Yevmiye Beratı (edefter:berat — period, file hash, signature)
@@ -133,4 +133,4 @@ Entry balances: borç 12000.00 = alacak (10000.00 + 2000.00). Sign each book, bu
 
 ---
 
-*Last updated: 2026-06-04 — confirm the active schema version, field codes, and GİB requirements against the current Gelir İdaresi Başkanlığı (Revenue Administration) specifications before use.*
+*Last updated: 2026-09-27 — confirm the active schema version, field codes, and GİB requirements against the current Gelir İdaresi Başkanlığı (Revenue Administration) specifications before use.*

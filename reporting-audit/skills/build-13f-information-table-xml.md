@@ -13,7 +13,7 @@
 
 ## When this applies
 
-- Quarterly 13F-HR for a manager over the $100M threshold (and the two following quarters even if the value falls).
+- Quarterly 13F-HR for a manager whose 13(f) securities reached the $100M threshold on the last trading day of any month of a calendar year: the year-end report and the reports for the first three quarters of the next year are due even if the value falls.
 - Building the information table + cover summary from custodian data; combining sub-account records into issuer-level entries.
 - Not for Schedule 13D/13G ownership disclosure or Section 16 forms (separate skill).
 
@@ -146,7 +146,7 @@ Widget Industries,COM,98765R109,50000,18.00,SOLE,0,50000,0
 - **Aggregation key** = issuer + class + CUSIP + discretion + otherManager + putCall; never leave duplicate keys as separate entries.
 - **Voting**: Sole + Shared + None = share amount per entry.
 - **Summary**: entry count and value total recomputed from the table; a mismatch with the portfolio system is reported, not silently accepted.
-- Report even if the value fell below $100M in the two quarters after last exceeding it.
+- Report for the year-end and the first three quarters of the next year even if the value fell below $100M after a month-end that exceeded it.
 
 ---
 
@@ -159,4 +159,4 @@ Widget Industries,COM,98765R109,50000,18.00,SOLE,0,50000,0
 - [ ] Voting authority splits sum to the share amounts
 - [ ] Deadline (quarter end + 45 days) stated; XML validates against the EDGAR 13F schema
 
-*Last updated: 2026-07-04 — verify the current EDGAR 13F XML schema, the whole-dollar value convention and the quarterly official 13(f) list at sec.gov before submitting.*
+*Last updated: 2026-09-27 — verify the current EDGAR 13F XML schema, the whole-dollar value convention and the quarterly official 13(f) list at sec.gov before submitting.*

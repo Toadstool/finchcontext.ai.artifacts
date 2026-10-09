@@ -435,7 +435,7 @@ Convert adopted Swedish annual accounts into the Bolagsverket digital arsredovis
 2. **Choose the taxonomy** — K2 or K3, current version; confirm the company qualifies for K2 (small-company thresholds) if K2 was used.
 3. **Tag the primary statements** — every P&L and balance line to its taxonomy element with the right sign convention, period (duration vs instant) and comparative-year values.
 4. **Tag the management report and notes** — text blocks plus the structured items (average employees, equity movements, result disposition).
-5. **Recompute the arithmetic** — P&L subtotals, balance-sheet equality (assets = equity + liabilities), equity roll-forward (opening + result + transactions = closing) and that the result-disposition proposal matches free equity.
+5. **Recompute the arithmetic** — P&L subtotals, balance-sheet equality (assets = equity + untaxed reserves + provisions + liabilities), equity roll-forward (opening + result + transactions = closing) and that the result-disposition proposal matches free equity.
 6. **Attach the fastställelseintyg** — adoption date, AGM date, certifier identity, and the standard certification text with the original-signature statement.
 7. **Emit the iXBRL/XHTML package** and run the checklist (Bolagsverket's test service validates before live submission).
 
@@ -495,6 +495,7 @@ Disposition: balanseras i ny räkning.
 
 ```xml
 <div xmlns:ix="http://www.xbrl.org/2013/inlineXBRL"
+     xmlns:ixt="http://www.xbrl.org/inlineXBRL/transformation/2010-04-20"
      xmlns:se-gen-base="http://www.taxonomier.se/se/fr/gen-base/2021-10-31"
      xmlns:xbrli="http://www.xbrl.org/2003/instance">
   <span>Nettoomsättning:
@@ -559,7 +560,7 @@ Digital årsredovisning (iXBRL/XHTML)
 - [ ] Fastställelseintyg complete (AGM date, certifier, original-signature statement)
 - [ ] Package passes Bolagsverket's validation/test service; filed within 7 months of FYE
 
-*Last updated: 2026-07-04 — verify the current K2/K3 taxonomy versions and Bolagsverket's digital-filing technical requirements (taxonomier.se, bolagsverket.se) before submitting.*
+*Last updated: 2026-09-27 — verify the current K2/K3 taxonomy versions and Bolagsverket's digital-filing technical requirements (taxonomier.se, bolagsverket.se) before submitting.*
 
 > **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
 

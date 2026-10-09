@@ -35,15 +35,18 @@
 | From the source | → Target field |
 |---|---|
 | Entity / period | `meta.entity`, `meta.periodStart`, `meta.periodEnd` |
+| Scoring parameters (team-confirmed) | `meta.threshold`, `meta.weights`, `meta.businessHours` |
 | Journal entry id | `entries[].entryId` |
 | Effective / post date | `entries[].effectiveDate`, `entries[].postDate` |
 | User / post time | `entries[].user`, `entries[].postTime` |
 | Source (manual/auto) | `entries[].source` |
 | Accounts touched | `entries[].accounts` |
 | Debit / credit amount | `entries[].amount` |
+| Memo / description | `entries[].description` |
 | Triggered characteristics | `entries[].flags[]` |
 | Risk score | `entries[].score` |
 | Selected for testing | `entries[].selected` |
+| Population / selected count / flag counts | `summary.population`, `summary.selectedCount`, `summary.byFlag` |
 
 ---
 
@@ -120,7 +123,8 @@ JE-5570, 2025-12-31, 2026-01-04, controller, 21:05, Manual, 1500,    7900,    10
 ```json
 {
   "meta": { "entity": "Meridian Manufacturing Inc", "periodStart": "2025-01-01", "periodEnd": "2025-12-31",
-            "threshold": 5, "businessHours": "08:00-18:00 Mon-Fri" },
+            "threshold": 5, "weights": { "MANUAL": 2, "PERIODEND": 2, "ROUND": 1, "AFTERHOURS": 2, "SELDOM": 2, "UNUSUALPAIR": 3, "BACKDATED": 3 },
+            "businessHours": "08:00-18:00 Mon-Fri" },
   "entries": [
     { "entryId": "JE-5567", "effectiveDate": "2025-12-31", "postDate": "2025-12-31", "user": "jdoe",
       "postTime": "19:42", "source": "Manual", "accounts": ["4000","1200"], "amount": 250000.00,

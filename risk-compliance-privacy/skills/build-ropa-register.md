@@ -88,7 +88,7 @@ If a lawful basis or transfer mechanism is missing, **ask** — these are mandat
 
 ```csv
 ACTIVITY,ROLE,PURPOSE,LAWFUL_BASIS,DATA_SUBJECTS,DATA_CATEGORIES,RECIPIENTS,TRANSFERS,RETENTION,TOMS
-Payroll,Controller,Pay staff and meet tax obligations,"Legal obligation; contract",Employees,"Name, bank details, salary, tax id","Tax authority, payroll processor","US — Standard Contractual Clauses",7 years,"Encryption, access control"
+Payroll,Controller,Pay staff,"Legal obligation; contract",Employees,"Name, bank details, salary, tax id","Tax authority, payroll processor","US — Standard Contractual Clauses",7 years,"Encryption, access control"
 Marketing emails,Controller,Direct marketing,Consent,Prospects,"Name, email",Email platform (EU),None,Until consent withdrawn,Access control
 ```
 

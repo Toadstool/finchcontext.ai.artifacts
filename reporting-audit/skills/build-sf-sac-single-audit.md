@@ -37,10 +37,11 @@
 |---|---|
 | Auditee EIN / UEI / period | Part I General Info |
 | Auditor firm / EIN | Part I (auditor block) |
-| SEFA rows | Part II Federal Awards (`aln`, `programName`, `clusterName`, `directAward`, `passThroughEntity`, `amountExpended`) |
+| SEFA rows | Part II Federal Awards (`aln`, `programName`, `cluster`, `direct`, `passThroughEntity`, `amountExpended`) |
 | Subaward amounts | Part II `passThroughAmount` |
-| Major-program flags + audit type | Part II `majorProgram`, `typeOfAudit` |
-| Findings | Part III (`findingRefNumber`, `complianceRequirement`, `materialWeakness`, `questionedCosts`…) |
+| Major-program flags + Type A/B | Part II `majorProgram`, `typeAB` |
+| Audit type (single / program-specific) | Part I `auditType` |
+| Findings | Part III (`ref`, `awardRows`, `complianceRequirement`, `materialWeakness`, `questionedCosts`…) |
 | Opinions / low-risk status | Part I/III report answers |
 | CAP / summary schedule of prior findings | attachment flags |
 

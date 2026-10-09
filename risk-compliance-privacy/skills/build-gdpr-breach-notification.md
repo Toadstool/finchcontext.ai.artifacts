@@ -73,9 +73,11 @@ If the awareness time or risk level is unknown, **ask** — the 72-hour clock an
 ### Input — breach facts
 
 ```
-Became aware 2026-02-18 09:00. A misconfigured bucket exposed a customer export
+Became aware 2026-02-18 09:00 UTC. A misconfigured bucket exposed a customer export
 (names, emails, order history) of ~12,000 customers; no passwords/financial data.
-Bucket secured 2026-02-18 10:30; access logs under review. Risk assessed: high (large scale).
+Bucket secured 2026-02-18 10:30; access logs under review. Risk assessed: high (large scale);
+likely consequences: spam/phishing targeting. DPO contact: dpo@example.com;
+customer contact point: privacy@example.com.
 ```
 
 ### Output — breach notification datasets (JSON)
