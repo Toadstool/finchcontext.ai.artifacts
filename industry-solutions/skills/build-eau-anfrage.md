@@ -4,10 +4,10 @@
 
 **Region:** Germany (Deutschland)
 **Category:** Health care
-**Does:** Takes an employee absence event and assembles the **eAU Arbeitgeberabruf** — a structured retrieval request that the employer (via its payroll/DEÜV system) sends to the employee's statutory health insurer (Krankenkasse) over KIM / the Telematikinfrastruktur (TI) to pull the elektronische Arbeitsunfähigkeitsbescheinigung (eAU) dataset.
+**Does:** Takes an employee absence event and assembles the **eAU Arbeitgeberabruf** — a structured retrieval request that the employer (via its payroll/DEÜV system) sends to the employee's statutory health insurer (Krankenkasse) to pull the elektronische Arbeitsunfähigkeitsbescheinigung (eAU) dataset.
 **Spec:** GKV / gkv-datenaustausch.de — eAU Arbeitgeberverfahren (current Datensatz/version)
 
-> Since the abolition of the paper "yellow note", the doctor transmits the AU to the Krankenkasse and the **employer pulls** the certificate data (start/end of incapacity, follow-up flag, accident indicator) electronically rather than the employee handing it in. The request is sent **per absence event** once the employer is aware of the incapacity. Element names below follow the eAU dataset and not a verbatim XSD.
+> Since the abolition of the paper "yellow note", the doctor transmits the AU to the Krankenkasse (over KIM / the Telematikinfrastruktur) and the **employer pulls** the certificate data (start/end of incapacity, follow-up flag, accident indicator) electronically rather than the employee handing it in. The request is sent **per absence event** once the employer is aware of the incapacity. Element names below follow the eAU dataset and not a verbatim XSD.
 
 ---
 
@@ -41,7 +41,7 @@ response (eAU dataset returned by the Krankenkasse):
 - A retrieval may only be sent where an **employment relationship and a known incapacity** exist; mass/speculative pulls are not permitted.
 - The Krankenkasse responds asynchronously: the answer may be "**eAU vorhanden**" with dates, "**liegt noch nicht vor**" (retry later), or "**keine AU**"; build retry/handling logic accordingly.
 - Returned **dates drive Entgeltfortzahlung** (up to 6 weeks) and must reconcile with payroll absence records; the follow-up indicator chains successive certificates.
-- Transmission is over **KIM / TI** secure channels per the GKV data-exchange rules; do not send by ordinary email.
+- The employer's request goes over the secure GKV data-exchange channel of its payroll/DEÜV system (certified payroll software or sv.net), not over KIM / TI (which carry only the doctor's transmission to the Krankenkasse); do not send by ordinary email.
 
 ---
 
@@ -56,7 +56,7 @@ Response from Krankenkasse:
    Erstbescheinigung, no accident indicator
 ```
 
-Sent as the eAU Arbeitgeberabruf over KIM/TI to the Krankenkasse; returned dates feed Entgeltfortzahlung and payroll absence tracking.
+Sent as the eAU Arbeitgeberabruf from the payroll/DEÜV system to the Krankenkasse; returned dates feed Entgeltfortzahlung and payroll absence tracking.
 
 ---
 
@@ -68,8 +68,8 @@ Sent as the eAU Arbeitgeberabruf over KIM/TI to the Krankenkasse; returned dates
 - [ ] Response handling for **vorhanden / liegt noch nicht vor / keine AU** with retry
 - [ ] Returned AU start/end and **follow-up indicator** reconciled with payroll absence
 - [ ] Dates feed **Entgeltfortzahlung** (6-week) calculation
-- [ ] Transmitted over **KIM / TI** secure channel per GKV rules
+- [ ] Transmitted over the secure payroll/DEÜV data-exchange channel (certified payroll software or sv.net) per GKV rules, not ordinary email and not KIM / TI
 
 ---
 
-*Last updated: 2026-06-04 — confirm the current schema/version, identifiers, rounding, and deadline against current authority (gkv-datenaustausch.de / gematik.de) guidance before use.*
+*Last updated: 2026-09-27 — confirm the current schema/version, identifiers, rounding, and deadline against current authority (gkv-datenaustausch.de / gematik.de) guidance before use.*

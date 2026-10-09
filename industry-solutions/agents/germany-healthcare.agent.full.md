@@ -29,7 +29,7 @@ Collect the source data for the Germany Healthcare Data Exchange cycle (PDFs, CS
 **Region:** germany  
 **Skill ID:** `81011797-16fd-4475-8381-6d2119639299`
 
-Erstellen Sie aus einem Fehlzeit-Ereignis den eAU-Arbeitgeberabruf — eine strukturierte Abrufanfrage, die der Arbeitgeber über das Entgeltabrechnungs-/DEÜV-Verfahren via KIM/TI an die Krankenkasse sendet, um den Datensatz der elektronischen Arbeitsunfähigkeitsbescheinigung (eAU) abzurufen — Versichertennummer, Betriebsnummer, Beginn/Ende der Arbeitsunfähigkeit, Erstbescheinigung/Folgebescheinigung, Abruf pro Fehlzeit, mit Beispiel
+Erstellen Sie aus einem Fehlzeit-Ereignis den eAU-Arbeitgeberabruf — eine strukturierte Abrufanfrage, die der Arbeitgeber über das Entgeltabrechnungs-/DEÜV-Verfahren an die Krankenkasse sendet, um den Datensatz der elektronischen Arbeitsunfähigkeitsbescheinigung (eAU) abzurufen — Versicherungsnummer (SV-Nummer), Betriebsnummer, Beginn/Ende der Arbeitsunfähigkeit, Erstbescheinigung/Folgebescheinigung, Abruf pro Fehlzeit, mit Beispiel
 
 **Full skill instructions — eAU-Arbeitgeberabruf erstellen:**
 
@@ -39,10 +39,10 @@ Erstellen Sie aus einem Fehlzeit-Ereignis den eAU-Arbeitgeberabruf — eine stru
 
 **Region:** Germany (Deutschland)
 **Category:** Health care
-**Does:** Takes an employee absence event and assembles the **eAU Arbeitgeberabruf** — a structured retrieval request that the employer (via its payroll/DEÜV system) sends to the employee's statutory health insurer (Krankenkasse) over KIM / the Telematikinfrastruktur (TI) to pull the elektronische Arbeitsunfähigkeitsbescheinigung (eAU) dataset.
+**Does:** Takes an employee absence event and assembles the **eAU Arbeitgeberabruf** — a structured retrieval request that the employer (via its payroll/DEÜV system) sends to the employee's statutory health insurer (Krankenkasse) to pull the elektronische Arbeitsunfähigkeitsbescheinigung (eAU) dataset.
 **Spec:** GKV / gkv-datenaustausch.de — eAU Arbeitgeberverfahren (current Datensatz/version)
 
-> Since the abolition of the paper "yellow note", the doctor transmits the AU to the Krankenkasse and the **employer pulls** the certificate data (start/end of incapacity, follow-up flag, accident indicator) electronically rather than the employee handing it in. The request is sent **per absence event** once the employer is aware of the incapacity. Element names below follow the eAU dataset and not a verbatim XSD.
+> Since the abolition of the paper "yellow note", the doctor transmits the AU to the Krankenkasse (over KIM / the Telematikinfrastruktur) and the **employer pulls** the certificate data (start/end of incapacity, follow-up flag, accident indicator) electronically rather than the employee handing it in. The request is sent **per absence event** once the employer is aware of the incapacity. Element names below follow the eAU dataset and not a verbatim XSD.
 
 ---
 
@@ -76,7 +76,7 @@ response (eAU dataset returned by the Krankenkasse):
 - A retrieval may only be sent where an **employment relationship and a known incapacity** exist; mass/speculative pulls are not permitted.
 - The Krankenkasse responds asynchronously: the answer may be "**eAU vorhanden**" with dates, "**liegt noch nicht vor**" (retry later), or "**keine AU**"; build retry/handling logic accordingly.
 - Returned **dates drive Entgeltfortzahlung** (up to 6 weeks) and must reconcile with payroll absence records; the follow-up indicator chains successive certificates.
-- Transmission is over **KIM / TI** secure channels per the GKV data-exchange rules; do not send by ordinary email.
+- The employer's request goes over the secure GKV data-exchange channel of its payroll/DEÜV system (certified payroll software or sv.net), not over KIM / TI (which carry only the doctor's transmission to the Krankenkasse); do not send by ordinary email.
 
 ---
 
@@ -91,7 +91,7 @@ Response from Krankenkasse:
    Erstbescheinigung, no accident indicator
 ```
 
-Sent as the eAU Arbeitgeberabruf over KIM/TI to the Krankenkasse; returned dates feed Entgeltfortzahlung and payroll absence tracking.
+Sent as the eAU Arbeitgeberabruf from the payroll/DEÜV system to the Krankenkasse; returned dates feed Entgeltfortzahlung and payroll absence tracking.
 
 ---
 
@@ -103,11 +103,11 @@ Sent as the eAU Arbeitgeberabruf over KIM/TI to the Krankenkasse; returned dates
 - [ ] Response handling for **vorhanden / liegt noch nicht vor / keine AU** with retry
 - [ ] Returned AU start/end and **follow-up indicator** reconciled with payroll absence
 - [ ] Dates feed **Entgeltfortzahlung** (6-week) calculation
-- [ ] Transmitted over **KIM / TI** secure channel per GKV rules
+- [ ] Transmitted over the secure payroll/DEÜV data-exchange channel (certified payroll software or sv.net) per GKV rules, not ordinary email and not KIM / TI
 
 ---
 
-*Last updated: 2026-06-04 — confirm the current schema/version, identifiers, rounding, and deadline against current authority (gkv-datenaustausch.de / gematik.de) guidance before use.*
+*Last updated: 2026-09-27 — confirm the current schema/version, identifiers, rounding, and deadline against current authority (gkv-datenaustausch.de / gematik.de) guidance before use.*
 
 > **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
 
@@ -132,7 +132,7 @@ Wandeln Sie eine Verordnung in ein HL7-FHIR-Bundle nach den gematik/KBV-eRezept-
 **Does:** Takes a medical prescription and assembles a **HL7 FHIR Bundle** conforming to the **gematik eRezept** profiles (KBV/gematik), signed and transmitted over the Telematikinfrastruktur (TI) to the E-Rezept-Fachdienst, from which the patient or pharmacy redeems it.
 **Spec:** gematik / KBV — eRezept FHIR profiles (Prescription/Workflow, current version)
 
-> The eRezept replaces the paper "Muster 16" for prescription-only drugs in statutory care. The prescriber's system builds a FHIR Bundle (Composition, MedicationRequest, Medication, Patient, Practitioner, Organization, Coverage), the doctor **qualified-electronic-signs** it, and it is stored on the E-Rezept-Fachdienst; the patient redeems via the eRezept app, eGK, or token. Issued **per prescription**. Element names below follow the gematik profiles, not a verbatim StructureDefinition.
+> The eRezept replaces the paper "Muster 16" for prescription-only drugs in statutory care. The prescriber's system builds a FHIR Bundle (Composition, MedicationRequest, Medication, Patient, Practitioner, Organization, Coverage), the doctor signs it with a **qualified electronic signature (QES)**, and it is stored on the E-Rezept-Fachdienst; the patient redeems via the eRezept app, eGK, or token. Issued **per prescription**. Element names below follow the gematik profiles, not a verbatim StructureDefinition.
 
 ---
 
@@ -163,7 +163,7 @@ signature                 doctor's qualified electronic signature (QES) over the
 ## Data rules
 
 - Resources must use the **gematik/KBV profile identifiers** (meta.profile) and the prescribed value sets; the **Composition.type** marks it as an eRezept prescription document.
-- Patient is keyed by **KVNR (10-digit Versichertennummer)**; prescriber by **LANR**; practice by **BSNR**; payer by the Krankenkasse **IK** in Coverage.
+- Patient is keyed by **KVNR (10-character Versichertennummer: one letter + 9 digits)**; prescriber by **LANR**; practice by **BSNR**; payer by the Krankenkasse **IK** in Coverage.
 - The medication is identified by **PZN (Pharmazentralnummer)** with form/strength; set the **aut-idem / substitution** flag correctly (it controls pharmacist substitution).
 - The Bundle must carry a valid **qualified electronic signature (QES)** by the prescriber before it is accepted by the Fachdienst; an unsigned Bundle is invalid.
 - Transmission and redemption occur over the **TI** to the E-Rezept-Fachdienst; the pharmacy returns a **MedicationDispense**; do not store/send outside TI.
@@ -190,7 +190,7 @@ Signed FHIR Bundle posted to the E-Rezept-Fachdienst over TI; the pharmacy redee
 ## Validation checklist
 
 - [ ] Bundle is a **document** with Composition linking all required resources, correct gematik/KBV **meta.profile**
-- [ ] Patient **KVNR (10 digits)**, prescriber **LANR**, practice **BSNR**, payer **IK** present
+- [ ] Patient **KVNR (10 characters: letter + 9 digits)**, prescriber **LANR**, practice **BSNR**, payer **IK** present
 - [ ] Medication **PZN** with form/strength; **aut-idem/substitution** flag correct
 - [ ] Dosage, quantity, and validity set on MedicationRequest
 - [ ] **Qualified electronic signature (QES)** applied by the prescriber
@@ -199,7 +199,7 @@ Signed FHIR Bundle posted to the E-Rezept-Fachdienst over TI; the pharmacy redee
 
 ---
 
-*Last updated: 2026-06-04 — confirm the current schema/version, identifiers, rounding, and deadline against current authority (gematik.de) guidance before use.*
+*Last updated: 2026-09-27 — confirm the current schema/version, identifiers, rounding, and deadline against current authority (gematik.de) guidance before use.*
 
 > **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
 

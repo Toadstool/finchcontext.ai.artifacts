@@ -682,7 +682,7 @@ exec-summary v1 (one page, in order)
 **Region:** universal  
 **Skill ID:** `084a5ecc-402d-44e8-b8a9-852aad5707c0`
 
-Convert an agenda and its source documents into a board pre-read — one agenda-keyed brief per item marked decision vs information, each with a BLUF summary, the ask, and source anchors
+Convert an agenda and its source documents into a board pre-read — one agenda-keyed brief per item marked decision, information or noting, each with a BLUF summary, the ask, and source anchors
 
 **Full skill instructions — Build a Board Briefing Pack Pre-Read:**
 
@@ -786,7 +786,7 @@ SEC-1 (6 pp.): p.1 Phishing-resistant MFA now covers 94% of staff (was 61%
 ## Decision register (what this meeting is asked to approve)
 | # | Item | Ask | Sponsor |
 |---|------|-----|---------|
-| 1 | FY27 capital budget | Approve $8.2M capex; delegate ≤ $500k items to CEO | CFO |
+| 1 | FY27 capital budget | Approve the FY27 capital budget of $8.2M and delegate individual approvals up to $500k to the CEO | CFO |
 
 ---
 
@@ -808,9 +808,12 @@ approvals up to $500k to the CEO. *(FIN-1 p.11)*
 **BLUF:** MFA coverage rose 61% → 94% since March; two medium incidents in H1,
 both contained with no data loss. No decision sought.
 
+**Context.** CISO's update on cybersecurity posture, measured against March.
+
 **Key points**
 1. Phishing-resistant MFA covers 94% of staff (March: 61%). *(SEC-1 p.1)*
 2. Two medium-severity H1 incidents, contained, no data loss. *(SEC-1 p.4)*
+
 **Watch.** Ransomware tabletop planned Q4. *(SEC-1 p.6)*
 
 ---
@@ -1006,7 +1009,7 @@ Draft (excerpt):
 # Contextual Review — CA Breach-Notice Draft
 **Audience:** affected CA consumers · **Purpose:** § 1798.82 individual notice
 **Lens:** legal (rule set: Cal. Civ. Code § 1798.82(d), user-supplied)
-**Recommendation: HOLD** — blockers F1–F4 (statutory content missing). Flag to counsel.
+**Recommendation: HOLD** — blockers F1–F3 (statutory content missing). Flag to counsel.
 
 | # | Sev | Where | Issue → why it matters → recommended edit |
 |---|-----|-------|---|
@@ -1079,7 +1082,7 @@ context-review v1
 - **Rules in, rules out** — every finding cites the criterion it breaches; a concern with no criterion behind it is a `minor` suggestion at most, clearly labelled as such.
 - **Why-it-matters is audience-specific** — written in terms of the profiled reader and purpose, not generic quality ("the reader cannot judge their exposure", not "this is unclear").
 - **Every finding gets a concrete edit** — quoted replacement text or a one-line instruction; never just "improve this".
-- **Verdict is mechanical** — any `blocker` ⇒ `hold`; only `major`/`minor` ⇒ `send-after-edits`; none ⇒ `send`.
+- **Verdict is mechanical** — any `blocker` ⇒ `hold`; otherwise any `major` ⇒ `send-after-edits`; only `minor` findings or none ⇒ `send`.
 - Under `financial`, recompute every figure against supplied source data; under `legal`, review only against confirmed, user-supplied rule text and route conclusions to counsel.
 
 ---

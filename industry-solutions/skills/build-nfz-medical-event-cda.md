@@ -43,7 +43,7 @@ Medical-event report (zdarzenie medyczne) to P1:
 
 ## Worked example (outline)
 ```
-Outpatient cardiology visit 2025-09-12, provider RPWDL XXXX, practitioner PWZ 1234567:
+Outpatient cardiology visit 2025-09-12, provider RPWDL XXXX, practitioner PWZ 2999999:
   recordTarget: PESEL 75030312342
   documentationOf: dx ICD-10 I10 (hypertension); no ICD-9 procedure
   EDM: porada ambulatoryjna CDA document, id urn:…:doc:987

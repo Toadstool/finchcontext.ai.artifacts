@@ -46,7 +46,7 @@ eZLA
 ## Worked example (outline)
 ```
 eZLA — insured PESEL 88070712344, payer NIP 1234563218
-Issuer: physician PWZ 7654321
+Issuer: physician PWZ 2999999
 Incapacity 2025-10-03..2025-10-12 (10 days), initial
 Reason: ICD-10 J06.9, statutory code (none of A–E)
 Regime: "chory powinien leżeć"

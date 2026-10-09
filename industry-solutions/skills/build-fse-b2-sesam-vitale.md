@@ -21,7 +21,7 @@
 ## Structure (B2 → records)
 
 ```
-Lot/Header  emetteur (PS) identifiers, organisme destinataire, dates, numéro de lot
+Lot/Header  émetteur (PS) identifiers, organisme destinataire, dates, numéro de lot
 FSE (per care sheet):
    Assuré/Bénéficiaire   NIR (numéro de sécurité sociale) + rang, date de naissance
                          caisse de rattachement (grand régime + caisse + centre)
@@ -40,7 +40,7 @@ FSE (per care sheet):
 - **Patient identification** — the **NIR + rang de naissance** and caisse de rattachement must come from the Carte Vitale; mismatches cause NOEMIE rejections.
 - **Act coding** — use **CCAM** for technical/procedural acts and **NGAP** for clinical acts; apply the official **base de remboursement** and any coefficient.
 - **Reimbursement split** — compute **part AMO** at the applicable **taux** (e.g. exonération for **ALD**, maternité, AT/MP), the **ticket modérateur**, **participation forfaitaire** and **franchises**, and the **part AMC** where a complémentaire is managed.
-- **Securisation** — the FSE is signed with the **CPS** and the Carte Vitale; an unsecured (dégradé) mode requires the SCOR scanned supporting pieces.
+- **Sécurisation** — the FSE is signed with the **CPS** and the Carte Vitale; an unsecured (dégradé) mode requires the SCOR scanned supporting pieces.
 - **SCOR** — attach scanned **pièces justificatives** (prescription, accord préalable) referenced from the FSE.
 
 ---

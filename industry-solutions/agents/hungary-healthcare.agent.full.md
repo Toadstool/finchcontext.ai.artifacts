@@ -29,7 +29,7 @@ Collect the source data for the Hungary Healthcare Data Exchange cycle (PDFs, CS
 **Region:** hungary  
 **Skill ID:** `077744f3-f180-43c0-a38b-18105eff8989`
 
-Alakítsa át az orvosi gyógyszerrendelést EESZT (Elektronikus Egészségügyi Szolgáltatási Tér) eRecept / eVény felírási eseménnyé — a felíró orvos (pecsétszám) és intézmény, a beteg TAJ szerinti azonosítása, a rendelt készítmény (pl. TTT-kód), adagolás és támogatási jogcím, valamint a kiváltáskor használt EESZT eseményazonosító, a módosítás/visszavonás kezelésével és az érzékeny egészségügyi adatok védelmi szabályaival, kidolgozott példával
+Alakítsa át az orvosi gyógyszerrendelést EESZT (Elektronikus Egészségügyi Szolgáltatási Tér) eRecept / eVény felírási eseménnyé — a felíró orvos (pecsétszám) és intézmény, a beteg TAJ szerinti azonosítása, a rendelt készítmény (pl. TTT-kód), adagolás és támogatási jogcím, valamint a kiváltáskor használt EESZT eseményazonosító, a módosítás/visszavonás kezelésével és az érzékeny egészségügyi adatok védelmi szabályaival, vázlatos példával
 
 **Full skill instructions — EESZT eRecept (eVény) felírási esemény létrehozása:**
 
@@ -104,7 +104,7 @@ The event is recorded in EESZT; the pharmacy retrieves it by the event id, dispe
 **Region:** hungary  
 **Skill ID:** `b070506e-9435-4d8e-8acd-26efd5b4888a`
 
-Alakítsa át a klinikai ellátási eseményt (vizsgálat, ellátás, felvétel, elbocsátás, dokumentum) EESZT-be jelentendő egészségügyi eseménnyé — a szolgáltató és szolgáltatási pont, a beteg TAJ szerinti azonosítása, az esemény típusa és időpontja, a BNO diagnózis- és beavatkozáskódok, a kezelőorvos (pecsétszám) és a csatolt egészségügyi dokumentumok (pl. zárójelentés), az önrendelkezési / hozzáférési és adatvédelmi szabályok betartásával, kidolgozott példával
+Alakítsa át a klinikai ellátási eseményt (vizsgálat, ellátás, felvétel, elbocsátás, dokumentum) EESZT-be jelentendő egészségügyi eseménnyé — a szolgáltató és szolgáltatási pont, a beteg TAJ szerinti azonosítása, az esemény típusa és időpontja, a BNO diagnózis- és beavatkozáskódok, a kezelőorvos (pecsétszám) és a csatolt egészségügyi dokumentumok (pl. zárójelentés), az önrendelkezési / hozzáférési és adatvédelmi szabályok betartásával, vázlatos példával
 
 **Full skill instructions — EESZT egészségügyi esemény (EHR) rekord létrehozása:**
 
@@ -142,7 +142,7 @@ result        EESZT event identifier
 - **Patient identified by TAJ** (or substitute); provider/department and attending physician (pecsétszám) identified per the institution register.
 - **Diagnosis coded with BNO** (the Hungarian ICD coding) and procedures with the relevant intervention codes; the timestamp records when care occurred.
 - **Event type** governs the record; corrections/revocations reference the original EESZT event identifier.
-- **Documents** (e.g. discharge summary) are linked to the event; consent and access-control (self-rendelkezés) rules apply to who may read the record.
+- **Documents** (e.g. discharge summary) are linked to the event; consent and access-control (önrendelkezés) rules apply to who may read the record.
 - This is a clinical record with sensitive health data — handle strictly per EESZT data-protection and access rules; no monetary settlement is computed here.
 
 ---
@@ -164,7 +164,7 @@ The event and its document are recorded in EESZT and become part of the patient'
 - [ ] Diagnosis coded with **BNO**; procedure/intervention codes present
 - [ ] Documents linked to the event with correct type/identifier
 - [ ] Corrections/revocations reference the original EESZT event id
-- [ ] Consent / access-control (self-rendelkezés) and sensitive-data handling respected
+- [ ] Consent / access-control (önrendelkezés) and sensitive-data handling respected
 
 ---
 *Last updated: 2026-09-27 — confirm the current schema/version, identifiers, rounding, and deadline against current authority (eeszt / e-egeszsegugy.gov.hu) guidance before use.*
@@ -225,7 +225,7 @@ summary       Σ gross, Σ co-payment, Σ claimed subsidy for the period
 header:  NEAK pharmacy code=<ID>, period=2026-05, type=eredeti, version=<current>
 item:    TTT=<kód>, qty 1, eRecept ref=<EESZT id>, jogcím=<kód>
          gross 3,000 HUF − co-payment 900 HUF = claimed subsidy 2,100 HUF
-summary: Σ claimed subsidy = 2,100 HUF (period total)
+summary: Σ gross = 3,000 HUF, Σ co-payment = 900 HUF, Σ claimed subsidy = 2,100 HUF (period total)
 ```
 Submitted to NEAK for the settlement period; reconciled against EESZT dispensing events and the subsidy register before payment.
 

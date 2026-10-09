@@ -29,7 +29,7 @@ Collect the source data for the Universal Healthcare Data Exchange cycle (PDFs, 
 **Region:** universal  
 **Skill ID:** `084a5ecc-402d-44e8-b8a9-852aad5707c0`
 
-Convert an agenda and its source documents into a board pre-read — one agenda-keyed brief per item marked decision vs information, each with a BLUF summary, the ask, and source anchors
+Convert an agenda and its source documents into a board pre-read — one agenda-keyed brief per item marked decision, information or noting, each with a BLUF summary, the ask, and source anchors
 
 **Full skill instructions — Build a Board Briefing Pack Pre-Read:**
 
@@ -133,7 +133,7 @@ SEC-1 (6 pp.): p.1 Phishing-resistant MFA now covers 94% of staff (was 61%
 ## Decision register (what this meeting is asked to approve)
 | # | Item | Ask | Sponsor |
 |---|------|-----|---------|
-| 1 | FY27 capital budget | Approve $8.2M capex; delegate ≤ $500k items to CEO | CFO |
+| 1 | FY27 capital budget | Approve the FY27 capital budget of $8.2M and delegate individual approvals up to $500k to the CEO | CFO |
 
 ---
 
@@ -155,9 +155,12 @@ approvals up to $500k to the CEO. *(FIN-1 p.11)*
 **BLUF:** MFA coverage rose 61% → 94% since March; two medium incidents in H1,
 both contained with no data loss. No decision sought.
 
+**Context.** CISO's update on cybersecurity posture, measured against March.
+
 **Key points**
 1. Phishing-resistant MFA covers 94% of staff (March: 61%). *(SEC-1 p.1)*
 2. Two medium-severity H1 incidents, contained, no data loss. *(SEC-1 p.4)*
+
 **Watch.** Ransomware tabletop planned Q4. *(SEC-1 p.6)*
 
 ---
@@ -353,7 +356,7 @@ Draft (excerpt):
 # Contextual Review — CA Breach-Notice Draft
 **Audience:** affected CA consumers · **Purpose:** § 1798.82 individual notice
 **Lens:** legal (rule set: Cal. Civ. Code § 1798.82(d), user-supplied)
-**Recommendation: HOLD** — blockers F1–F4 (statutory content missing). Flag to counsel.
+**Recommendation: HOLD** — blockers F1–F3 (statutory content missing). Flag to counsel.
 
 | # | Sev | Where | Issue → why it matters → recommended edit |
 |---|-----|-------|---|
@@ -426,7 +429,7 @@ context-review v1
 - **Rules in, rules out** — every finding cites the criterion it breaches; a concern with no criterion behind it is a `minor` suggestion at most, clearly labelled as such.
 - **Why-it-matters is audience-specific** — written in terms of the profiled reader and purpose, not generic quality ("the reader cannot judge their exposure", not "this is unclear").
 - **Every finding gets a concrete edit** — quoted replacement text or a one-line instruction; never just "improve this".
-- **Verdict is mechanical** — any `blocker` ⇒ `hold`; only `major`/`minor` ⇒ `send-after-edits`; none ⇒ `send`.
+- **Verdict is mechanical** — any `blocker` ⇒ `hold`; otherwise any `major` ⇒ `send-after-edits`; only `minor` findings or none ⇒ `send`.
 - Under `financial`, recompute every figure against supplied source data; under `legal`, review only against confirmed, user-supplied rule text and route conclusions to counsel.
 
 ---
@@ -687,7 +690,7 @@ Convert a raw document-corpus listing — up to millions of files — into a map
 4. **Choose tiers** — assign each document class a processing tier: `T1 full-digest` (substantive documents), `T2 light-digest` (routine/templated documents — same schema, shorter budgets), `T3 convert-first` (OCR/transcribe, then re-enter as T1/T2). Tiers change *depth*, never *coverage*: every non-excluded document is digested.
 5. **Cut the shards and batches** — pick a batch size the run environment can hold (documents per run or tokens per run). Compute `batches = ceil(docs ÷ batchSize)` per tier, group batches into named shards (`shard-0001` …), and define the deterministic assignment rule (e.g. sort by path, fill sequentially) so any worker can reproduce the layout.
 6. **Fix the digest contract** — state the digest schema version (`corpus-digest v1`), the topic taxonomy (supplied or drafted), and the per-record budgets the map runs must obey, so every batch's output merges cleanly.
-7. **Build the coverage ledger** — the invariant of the whole job: `inventory = to-digest + duplicates + excluded + convert-first`, with each bucket's count recomputed from the rules above. Include the QA sample plan (e.g. re-digest a random 0.5 % of batches and compare).
+7. **Build the coverage ledger** — the invariant of the whole job: `inventory = to-digest + duplicates + excluded + convert-first`, with each bucket's count recomputed from the rules above. Include the QA sample plan (e.g. re-digest a random 0.5% of batches and compare).
 8. **Model the workload** — runs required, runs per worker per day, elapsed days at the stated parallelism; show the arithmetic. **Emit the output** per the schema below and **validate** against the checklist.
 
 ---
@@ -700,10 +703,11 @@ Convert a raw document-corpus listing — up to millions of files — into a map
 | Checksums / name-size-date | `dedupe.method`, `dedupe.estimatedDuplicates` |
 | Exclusion rules applied | `exclusions[]` → `{ rule, count }` |
 | Tier assignment rules | `tiers[]` → `{ tier, appliesTo, depth, docCount }` |
-| Batch capacity constraint | `batching.batchSize`, `batching.batches`, `batching.shards[]` |
-| Goal & question types | `digestContract.schema`, `digestContract.taxonomy[]`, `digestContract.qaFields[]` |
+| Batch capacity constraint | `batching.batchSize`, `batching.batches`, `batching.shards[]`, `batching.assignment` |
+| Goal & question types | `digestContract.schema`, `digestContract.taxonomy[]`, `digestContract.qaFields[]`, `digestContract.budgets` |
 | Ledger arithmetic | `coverageLedger` (all buckets + `checksum` row) |
-| Workers & deadline | `workload.runs`, `workload.parallelism`, `workload.elapsedDays` |
+| Workers & deadline | `workload.runs`, `workload.parallelism`, `workload.runsPerDay`, `workload.elapsedDays` |
+| QA sample policy | `qaPlan` (sample %, method, divergence threshold) |
 
 ---
 
@@ -722,7 +726,7 @@ Extension counts (from export): pdf 1,910,000 · msg/eml 2,300,000 · docx 410,0
 xlsx 210,000 · tif/jpg (no text layer) 140,000 · other/system 30,000
 Exact-duplicate sha256 matches: 620,000 rows (12.4%)
 Goal: corpus summary by topic & counterparty; Q&A over obligations, dates, amounts.
-Capacity: 200 documents per digest run; 40 parallel runs/day sustained.
+Capacity: 200 documents per digest run; 40 parallel workers, each sustaining 25 runs/day.
 ```
 
 ### After profiling + rules (intermediate)
@@ -745,7 +749,7 @@ Capacity: 200 documents per digest run; 40 parallel runs/day sustained.
                       "checksum": "620000 + 30000 + 140000 + 4210000 = 5000000 ✓" },
   "batching": { "batchSize": 200, "batches": 21050, "assignment": "sort by path, fill sequentially",
                 "shards": "211 shards of ≤100 batches (shard-0001 … shard-0211)" },
-  "workload": { "runs": 21050, "parallelism": 40, "runsPerDay": 40,
+  "workload": { "runs": 21050, "parallelism": 40, "runsPerDay": 25,
                 "elapsedDays": "ceil(21050 ÷ (40 × 25 runs/worker/day)) = 22" }
 }
 ```
@@ -756,8 +760,8 @@ Capacity: 200 documents per digest run; 40 parallel runs/day sustained.
 # Corpus Plan — Archive Summarization & Q&A · corpus-plan v1 · 2026-07-21
 
 **Inventory:** 5,000,000 docs · 3.42 TB · emails 46% · pdf 38% · office 12% · images 3% · system <1%
-**Coverage ledger:** 620,000 duplicates + 30,000 excluded + 140,000 convert-first
-+ 4,210,000 to digest = **5,000,000 ✓** (recomputed)
+**Coverage ledger:** 620,000 duplicates + 30,000 excluded + 140,000 convert-first +
+4,210,000 to digest = **5,000,000 ✓** (recomputed)
 
 **Tiers:** T1 full digest — 1,650,000 · T2 light digest — 2,560,000 · T3 OCR-then-digest — 140,000
 **Batching:** 200 docs/run → **21,050 batches** in 211 shards; assignment = path-sorted, sequential.
@@ -900,9 +904,9 @@ Convert a question plus retrieved corpus evidence into a grounded answer brief �
 | Retrieval report | `retrieval.method`, `retrieval.terms[]`, `retrieval.scope`, `retrieval.hits` |
 | Evidence bearing on the question | `evidence[]` → `{ claim, docId, ref, verification }` |
 | Excluded near-matches | `nearMisses[]` → `{ docId, why }` |
-| Conflicting facts | `conflicts[]` → `{ subject, positionA, positionB, refs[] }` |
+| Conflicting facts | `conflicts[]` → `{ subject, positionA, positionB, refs[], note }` |
 | The synthesis | `answer.direct`, `answer.detail`, `answer.arithmetic` (aggregates) |
-| Search limits + plan ledger | `coverage.statement`, `coverage.searchedDocs`, `coverage.corpusDocs` |
+| Search limits + plan ledger | `coverage.statement`, `coverage.searchedDocs`, `coverage.corpusDocs`, `coverage.gaps` |
 | Overall assessment | `confidence.code`, `confidence.reason` |
 
 ---
@@ -969,7 +973,7 @@ amendment's precedence is a legal judgement, not a corpus fact.
 | Amended: 90 days' notice, any time | D0490115 §2 | full text ✓ |
 
 **Coverage:** searched the full digest layer — 4,210,000 digested documents of
-5,000,000 inventoried (790,000 are duplicates/excluded/unreadable per the corpus
+5,000,000 inventoried (790,000 are duplicates/excluded/convert-first per the corpus
 ledger). 41 Nordica hits; 3 bearing on the question; 1 near-miss listed.
 **Confidence: HIGH** — all load-bearing claims verified against full text; known
 conflict disclosed. Not covered: the 302 unreadable scans pending OCR could

@@ -137,11 +137,11 @@ fact s2md_met:mi363 (eligible OF to meet SCR) = 18400000  unit EUR  decimals -3
   <xbrli:context id="c-tier1u">
     <xbrli:entity>
       <xbrli:identifier scheme="http://standards.iso.org/iso/17442">529900T8BM49AURSDO55</xbrli:identifier>
-      <xbrli:segment>
-        <xbrldi:explicitMember dimension="s2c_dim:TB">s2c_TB:x1</xbrldi:explicitMember>
-      </xbrli:segment>
     </xbrli:entity>
     <xbrli:period><xbrli:instant>2025-12-31</xbrli:instant></xbrli:period>
+    <xbrli:scenario>
+      <xbrldi:explicitMember dimension="s2c_dim:TB">s2c_TB:x1</xbrldi:explicitMember>
+    </xbrli:scenario>
   </xbrli:context>
   <xbrli:unit id="EUR"><xbrli:measure>iso4217:EUR</xbrli:measure></xbrli:unit>
   <s2md_met:mi363 contextRef="c-tier1u" unitRef="EUR" decimals="-3">18400000</s2md_met:mi363>
@@ -164,4 +164,4 @@ Normalisation shown: LEI used verbatim as the `iso/17442` identifier; amount in 
 
 ---
 
-*Last updated: 2026-06-20 — the EIOPA Solvency II taxonomy/DPM and template set change with each release (and with the 2025 Solvency II review); confirm the current taxonomy version, entry points, template scope and validation rules against the EIOPA reporting framework and your NCA before use.*
+*Last updated: 2026-09-27 — the EIOPA Solvency II taxonomy/DPM and template set change with each release (and with the 2025 Solvency II review); confirm the current taxonomy version, entry points, template scope and validation rules against the EIOPA reporting framework and your NCA before use.*

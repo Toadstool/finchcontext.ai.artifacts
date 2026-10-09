@@ -30,6 +30,7 @@ IY  医薬品          drug code (YJ/レセ電コード), amount, 点数, count
 TO  特定器材        device/material code, quantity, 点数
 CO  コメント        comment code + free text (justification, conditions)
 SY  傷病名          diagnosis (傷病名コード / ICD-aligned), 開始日, 転帰, 主病フラグ
+GO  診療報酬請求書  file trailer (last record): 総件数 (receipt count), 総合計点数 (total points)
 ```
 
 ---
@@ -47,12 +48,13 @@ SY  傷病名          diagnosis (傷病名コード / ICD-aligned), 開始日, 
 ## Worked example (outline)
 
 ```
-IR  点数表=1(医科), 医療機関コード=…, 請求年月=2026-01, 提出先=社会保険診療報酬支払基金
+IR  点数表=1(医科), 医療機関コード=…, 請求年月=2026-02(2026-01診療分), 提出先=社会保険診療報酬支払基金
 RE  患者 外来, 給付割合=70/30
 HO  保険者番号=06123456, 記号・番号=…, 一部負担金=… 
 SY  傷病名=急性上気道炎, 開始日=2026-01-08, 主病
 SI  初診料 …点 ×1 (2026-01-08)
 IY  内服薬 … 点 ×処方
+GO  総件数=1, 総合計点数=…
 → レセプト合計点数 × ¥10 → 保険者負担 + 患者一部負担金
 ```
 
@@ -72,4 +74,4 @@ Emitted as `RECEIPTC.UKE` and submitted via online請求 to 支払基金 / 国�
 
 ---
 
-*Last updated: 2026-06-02 — the MHLW 記録条件仕様, point tariffs (診療報酬改定), and master code tables change on a fixed revision cycle; confirm the current UKE record spec, masters, and submission rules against current 支払基金 (ssk.or.jp) / 国保中央会 guidance before use.*
+*Last updated: 2026-09-27 — the MHLW 記録条件仕様, point tariffs (診療報酬改定), and master code tables change on a fixed revision cycle; confirm the current UKE record spec, masters, and submission rules against current 支払基金 (ssk.or.jp) / 国保中央会 guidance before use.*

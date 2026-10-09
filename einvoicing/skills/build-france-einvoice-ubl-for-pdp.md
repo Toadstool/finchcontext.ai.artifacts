@@ -46,6 +46,7 @@ TaxSubtotal 20%: base 1,000.00, TVA 200.00
 LegalMonetaryTotal: HT 1,000.00, TVA 200.00, TTC 1,200.00
 ```
 Validated against EN 16931 + French CTC rules and transmitted to the buyer through the certified PDP; lifecycle statuses and VAT data are reported to the DGFiP.
+
 ---
 ## Validation checklist
 - [ ] Format is a socle format (UBL 2.1 / CII / Factur-X) aligned to EN 16931
