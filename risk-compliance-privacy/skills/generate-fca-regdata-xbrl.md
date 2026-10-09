@@ -11,7 +11,7 @@
 
 ---
 ## When this applies
-- A **PRA/FCA-authorised firm** (bank, investment firm, building society) reporting periodic prudential returns. Insurers file Solvency II returns against the EIOPA taxonomy, which this skill does not cover.
+- A **PRA/FCA-authorised firm** (bank, investment firm, building society) reporting periodic prudential returns. Insurers file Solvency UK QRTs against the Bank of England insurance taxonomy, which this skill does not cover.
 - Returns such as **COREP** (own funds, large exposures, leverage), **FINREP** (financial reporting), and PRA-specific templates.
 - Frequency varies by return: monthly, quarterly, semi-annual or annual per the reporting calendar and remittance dates.
 

@@ -50,6 +50,8 @@
 
 ### Input — cash transactions (CSV)
 
+Filing institution: First Example Bank NA (bank), EIN 98-7654321. John A Doe made both deposits for himself.
+
 ```
 person,tin,date,type,amount,account
 John A Doe,123-45-6789,2026-03-04,cash_in,8000,1001
@@ -100,7 +102,7 @@ John A Doe,123-45-6789,2026-03-04,cash_in,5000,1001
 </EFilingBatchXML>
 ```
 
-*Normalisation notes:* the two same-day cash-ins for the same person aggregate to **13,000**, which exceeds $10,000 → reportable; TIN is 9 digits without hyphens; the person is both conductor and the person on whose behalf the transaction was made.
+*Normalisation notes:* the two same-day cash-ins for the same person aggregate to **13,000**, which exceeds $10,000 → reportable; TIN and EIN are 9 digits without hyphens; the person is both conductor and the person on whose behalf the transaction was made.
 
 ---
 

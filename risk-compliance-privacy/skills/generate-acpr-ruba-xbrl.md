@@ -54,4 +54,4 @@ Validated against the RUBA/EBA taxonomy and uploaded to OneGate for transmission
 - [ ] Reporting frequency per table respected
 - [ ] Transmitted via OneGate to the ACPR / Banque de France
 ---
-*Last updated: 2026-09-27 — confirm the current RUBA taxonomy version, EBA COREP/FINREP/AnaCredit taxonomies, validation rules, and OneGate submission requirements against current ACPR / Banque de France (acpr.banque-france.fr) guidance before use.*
+*Last updated: 2026-09-27 — confirm the current RUBA taxonomy version, EBA COREP/FINREP taxonomies, ECB AnaCredit requirements, validation rules, and OneGate submission requirements against current ACPR / Banque de France (acpr.banque-france.fr) guidance before use.*

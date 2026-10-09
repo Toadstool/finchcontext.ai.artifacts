@@ -17,7 +17,7 @@
 
 - A **Foreign Financial Institution (FFI)**, a Model 2 IGA FFI, or a withholding agent reports U.S. accounts (or pooled/aggregate reporting) directly to the IRS via IDES.
 - Model 1 IGA filers usually send to their **host tax authority** in the same schema; the wrapper/transmission differs but the `FATCA_OECD` payload is the same.
-- Use for new reports (`FATCA1` / `DocTypeIndic` `FATCA11`), nil reports (`NilReport`), and corrections/voids/amendments (`DocTypeIndic` `FATCA12`/`FATCA13`/`FATCA14`).
+- Use for new reports (`DocTypeIndic` `FATCA1`), nil reports (`NilReport`), and corrections/voids/amendments (`DocTypeIndic` `FATCA2`/`FATCA3`/`FATCA4`). `FATCA11`–`FATCA14` are the test-data equivalents, for the IDES test environment only.
 
 ---
 
@@ -91,10 +91,10 @@ FATCA_OECD (version 2.0)
 | `FATCA2` | Corrected data |
 | `FATCA3` | Void data |
 | `FATCA4` | Amended data |
-| `FATCA11` (DocTypeIndic) | New data |
-| `FATCA12` | Corrected data |
-| `FATCA13` | Void data |
-| `FATCA14` | Amended data |
+| `FATCA11` (DocTypeIndic) | New test data (IDES test environment only) |
+| `FATCA12` | Corrected test data |
+| `FATCA13` | Void test data |
+| `FATCA14` | Amended test data |
 
 ### `Payment/Type` (selected)
 
@@ -171,14 +171,14 @@ US TIN 123456789 ; ReportingPeriod 2025-12-31
         <sfa:AddressFree>Hauptstrasse 1, 60311 Frankfurt</sfa:AddressFree>
       </sfa:Address>
       <ftc:DocSpec>
-        <sfa:DocTypeIndic>FATCA11</sfa:DocTypeIndic>
+        <sfa:DocTypeIndic>FATCA1</sfa:DocTypeIndic>
         <sfa:DocRefId>S519K4.99999.SL.276-2025-FI</sfa:DocRefId>
       </ftc:DocSpec>
     </ftc:ReportingFI>
     <ftc:ReportingGroup>
       <ftc:AccountReport>
         <ftc:DocSpec>
-          <sfa:DocTypeIndic>FATCA11</sfa:DocTypeIndic>
+          <sfa:DocTypeIndic>FATCA1</sfa:DocTypeIndic>
           <sfa:DocRefId>S519K4.99999.SL.276-2025-A001</sfa:DocRefId>
         </ftc:DocSpec>
         <ftc:AccountNumber>CH9300762011623852957</ftc:AccountNumber>
