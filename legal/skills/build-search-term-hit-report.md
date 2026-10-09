@@ -25,7 +25,7 @@
 | Matter | matter name/id, ESI protocol reference, negotiation round |
 | Corpus | searchable population (docs after de-dup/NIST/date culling) |
 | Per term | term string (with connectors), documents with hits, unique hits (documents hit by this term only), documents with hits **including families** |
-| Aggregate | total documents hitting ≥1 term (with families) — the review population |
+| Aggregate | total documents hitting ≥1 term, and the same total including families (the review population) |
 | Thresholds | over-broad flag threshold (e.g. term hits > 15% of corpus), agreed by counsel |
 
 If unique-hit or family-inclusive counts were not exported, **ask** — they change the negotiation.
@@ -48,6 +48,7 @@ If unique-hit or family-inclusive counts were not exported, **ask** — they cha
 
 | From the source | → Report field |
 |---|---|
+| Matter name, negotiation round, ESI protocol reference | `matter.name`, `matter.round`, `matter.esiProtocolRef` |
 | Searchable population | `corpus.searchableDocs` |
 | Term string | `terms[].term` |
 | Docs with hits | `terms[].hits` |
@@ -55,6 +56,9 @@ If unique-hit or family-inclusive counts were not exported, **ask** — they cha
 | Hits incl. families | `terms[].hitsWithFamilies` |
 | Combined ≥1-term count | `aggregate.docsWithAnyHit`, `aggregate.withFamilies` |
 | Threshold | `thresholds.overBroadPct` → `terms[].flag` |
+| *(computed)* Hit rate | `terms[].hitRatePct` |
+| *(drafted)* Negotiation note per term | `terms[].note` |
+| *(taken from the family-inclusive combined count)* Review population | `reviewPopulation` |
 
 ---
 
@@ -75,7 +79,7 @@ If unique-hit or family-inclusive counts were not exported, **ask** — they cha
 ### Input — platform search-term report
 
 ```
-Matter "Project Atlas" — round 2, corpus 133,000 docs (post de-dup/NIST/date)
+Matter "Project Atlas" — round 2, ESI Protocol §7 (search methodology), corpus 133,000 docs (post de-dup/NIST/date)
   "pricing w/5 (fix* OR align*)"   hits 4,120 | unique 1,890 | w/fam 6,300
   "rebate*"                        hits 22,600 | unique 9,400 | w/fam 30,150
   "atlas AND launch"               hits 2,480 | unique 610  | w/fam 3,890

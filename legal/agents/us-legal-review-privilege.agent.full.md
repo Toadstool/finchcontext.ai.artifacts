@@ -60,7 +60,7 @@ Convert a review platform's per-term search results into a negotiation-ready Sea
 | Matter | matter name/id, ESI protocol reference, negotiation round |
 | Corpus | searchable population (docs after de-dup/NIST/date culling) |
 | Per term | term string (with connectors), documents with hits, unique hits (documents hit by this term only), documents with hits **including families** |
-| Aggregate | total documents hitting ≥1 term (with families) — the review population |
+| Aggregate | total documents hitting ≥1 term, and the same total including families (the review population) |
 | Thresholds | over-broad flag threshold (e.g. term hits > 15% of corpus), agreed by counsel |
 
 If unique-hit or family-inclusive counts were not exported, **ask** — they change the negotiation.
@@ -83,6 +83,7 @@ If unique-hit or family-inclusive counts were not exported, **ask** — they cha
 
 | From the source | → Report field |
 |---|---|
+| Matter name, negotiation round, ESI protocol reference | `matter.name`, `matter.round`, `matter.esiProtocolRef` |
 | Searchable population | `corpus.searchableDocs` |
 | Term string | `terms[].term` |
 | Docs with hits | `terms[].hits` |
@@ -90,6 +91,9 @@ If unique-hit or family-inclusive counts were not exported, **ask** — they cha
 | Hits incl. families | `terms[].hitsWithFamilies` |
 | Combined ≥1-term count | `aggregate.docsWithAnyHit`, `aggregate.withFamilies` |
 | Threshold | `thresholds.overBroadPct` → `terms[].flag` |
+| *(computed)* Hit rate | `terms[].hitRatePct` |
+| *(drafted)* Negotiation note per term | `terms[].note` |
+| *(taken from the family-inclusive combined count)* Review population | `reviewPopulation` |
 
 ---
 
@@ -110,7 +114,7 @@ If unique-hit or family-inclusive counts were not exported, **ask** — they cha
 ### Input — platform search-term report
 
 ```
-Matter "Project Atlas" — round 2, corpus 133,000 docs (post de-dup/NIST/date)
+Matter "Project Atlas" — round 2, ESI Protocol §7 (search methodology), corpus 133,000 docs (post de-dup/NIST/date)
   "pricing w/5 (fix* OR align*)"   hits 4,120 | unique 1,890 | w/fam 6,300
   "rebate*"                        hits 22,600 | unique 9,400 | w/fam 30,150
   "atlas AND launch"               hits 2,480 | unique 610  | w/fam 3,890
@@ -235,7 +239,7 @@ Convert case facts and requests for production into a structured review coding p
 - **Responsiveness must be a testable decision tree**, tied to the RFPs and the date range — not "use your judgment." Ambiguous documents route to a defined escalation, not to inconsistent coding.
 - **Make tag sets mutually exclusive where they should be** (Responsive / Not Responsive / Unreviewable) and additive where layered (issue codes, designations) — and forbid contradictory combinations (e.g. Not Responsive + Hot).
 - **Privilege escalation is explicit:** any document touching counsel names/domains or legal-advice content goes to a **privilege-QC** queue with the AC/WP basis captured — feeds the privilege log directly.
-- **Confidentiality tiers** map to the protective order (Confidential, Highly Confidential–AEO) and **PII/PHI** tags route to redaction.
+- **Confidentiality tiers** map to the protective order (Confidential, Highly Confidential - AEO) and **PII/PHI** tags route to redaction.
 - **Bake in QC:** define the sampling method (stratified random), sample rate, and an acceptable **overturn/error rate**; record reviewer-disagreement handling. For **TAR**, state the training/validation approach so it ties to a TAR validation report.
 - **Version and date** the protocol; note changes across rolling productions so the process is defensible.
 
@@ -249,7 +253,7 @@ RESPONSIVE if: within 2023-01-01..present AND discusses Beta supply agreement, p
 ISSUE CODES:   ISS-Pricing, ISS-Delivery, ISS-Breach, ISS-Damages (apply all that fit).
 PRIVILEGE:     Any doc to/from m.lee@acme.com or "@law-firm.com", or reflecting legal advice
                → tag Potentially Privileged-Escalate → privilege QC sets AC / WP-opinion.
-DESIGNATIONS:  Pricing/cost docs → Highly Confidential-AEO; HR/medical → Contains PII/PHI → redaction.
+DESIGNATIONS:  Pricing/cost docs → Highly Confidential - AEO; HR/medical → Contains PII/PHI → redaction.
 HOT:           Admission of late delivery or knowing breach → Hot + notify lead within 24h.
 QC:            10% stratified sample of each reviewer's Responsive/Not-Responsive calls;
                re-train if overturn rate > 5%.
@@ -329,7 +333,7 @@ Detect these **plus** NIST SP 800-122 PII (e.g. SSN, passport, financial account
 {
   "document_id": "DOC000123",
   "bates": "ABC000451",
-  "page": 3,
+  "page": 1,
   "span": { "start": 1204, "end": 1215 },
   "entity_type": "US_SSN",
   "entity_value_hash": "sha256:9f86d0...",
@@ -359,7 +363,7 @@ Detect these **plus** NIST SP 800-122 PII (e.g. SSN, passport, financial account
 ```
 DOC000123 (Bates ABC000451–453) — 4 entities detected:
   p1  US_SSN            "***-**-6789"   conf 0.98  [FRCP_5.2, HIPAA, CCPA]  → high
-  p1  DOB               "**/**/1984"    conf 0.95  [HIPAA, CCPA]            → medium
+  p1  DOB               "**/**/1984"    conf 0.95  [FRCP_5.2, HIPAA, CCPA]  → medium
   p2  FINANCIAL_ACCOUNT "****1234" (Luhn ok) conf 0.92 [FRCP_5.2, CCPA]    → high
   p3  EMAIL             "j***@acme.com" conf 0.99  [HIPAA, CCPA]           → low
 → feeds build-redaction-instruction-set: redact the SSN (last 4 ok), full account, DOB→year
@@ -380,7 +384,7 @@ DOC000123 (Bates ABC000451–453) — 4 entities detected:
 
 ---
 
-*Last updated: 2026-05-31 — detection is decision-support requiring attorney review; confirm the identifier set and handling against current NIST SP 800-122, HIPAA §164.514(b)(2), CCPA §1798.140(v), FRCP 5.2, and any case-specific protective order before production.*
+*Last updated: 2026-09-27 — detection is decision-support requiring attorney review; confirm the identifier set and handling against current NIST SP 800-122, HIPAA §164.514(b)(2), CCPA §1798.140(v), FRCP 5.2, and any case-specific protective order before production.*
 
 > **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
 
@@ -405,7 +409,7 @@ Convert document-review results and production specs into a cross-border privacy
 **Does:** Takes document-review results and production specifications and assembles a **cross-border privacy review log** (CSV or JSON) that records, per document, the personal-data categories present, the data-subject jurisdiction, the legal basis for production, the minimization applied, and the transfer mechanism — flagging documents that need **minimization** or a **transfer-mechanism justification** before production to a foreign party.
 **Spec:** GDPR Art. 5(1)(c) (data minimisation) · CCPA §1798.100 · HIPAA minimum-necessary §164.502(b)
 
-> Cross-border discovery sits at the collision of U.S. broad-disclosure rules and foreign data-protection law. Producing EU/EEA personal data to a U.S. party is a **restricted transfer** requiring a lawful basis (e.g., SCCs, adequacy, or a narrow litigation derogation) and **data minimisation** under GDPR Art. 5(1)(c); CCPA and HIPAA impose their own minimum-necessary and notice constraints. This log is a **privacy-review and tracking artifact**, not legal advice — counsel and the DPO own the legal-basis and transfer-mechanism determinations. **Medium confidence.** Field names below follow the log's columns, not a regulatory schema. The duty is to minimise, document, and justify before production.
+> Cross-border discovery sits at the collision of U.S. broad-disclosure rules and foreign data-protection law. Producing EU/EEA personal data to a U.S. party is a **restricted transfer** requiring a lawful basis and a transfer mechanism (e.g., SCCs, adequacy, or a narrow litigation derogation) and **data minimisation** under GDPR Art. 5(1)(c); CCPA and HIPAA impose their own minimum-necessary and notice constraints. This log is a **privacy-review and tracking artifact**, not legal advice — counsel and the DPO own the legal-basis and transfer-mechanism determinations. **Medium confidence.** Field names below follow the log's columns, not a regulatory schema. The duty is to minimise, document, and justify before production.
 
 ---
 ## When this applies
@@ -448,7 +452,7 @@ document_id: ACME000123
   contains_special_category: Y   (health — Art. 9)
   legal_basis_for_production: litigation necessity (US matter)
   transfer_mechanism: SCCs (controller-to-processor) + supplementary measures
-  minimization_applied: redact health note, pseudonymise non-party names
+  minimization_applied: pseudonymise non-party names (health-note redaction pending)
   minimization_needed_flag: Y -> action: apply redaction before production
   transfer_justification_flag: N (SCCs in place)
   reviewer: A.Reviewer  DPO_sign_off: pending  date: 2026-06-04
@@ -467,7 +471,7 @@ Document is held from production until the health-note redaction is applied and 
 - [ ] Reviewer and **DPO/counsel sign-off** captured with date for the audit trail
 
 ---
-*Last updated: 2026-06-04 — this is a privacy-review and tracking artifact, not legal advice; cross-border transfer mechanisms and litigation derogations are counsel/DPO determinations. Confirm against current GDPR (Art. 5(1)(c), 9, 49), the applicable SCCs/adequacy status, CCPA §1798.100, HIPAA §164.502(b), and relevant authority guidance before any production.*
+*Last updated: 2026-09-27 — this is a privacy-review and tracking artifact, not legal advice; cross-border transfer mechanisms and litigation derogations are counsel/DPO determinations. Confirm against current GDPR (Art. 5(1)(c), 9, 49), the applicable SCCs/adequacy status, CCPA §1798.100, HIPAA §164.502(b), and relevant authority guidance before any production.*
 
 > **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
 
@@ -511,7 +515,7 @@ Convert PII/PHI detection results plus court redaction rules into a per-document
 | Financial-account number | last **4** digits only |
 | Date of birth | **year** only |
 | Name of a minor | **initials** only |
-| (Home address, in criminal cases) | city and state only |
+| (Home address — Fed. R. Crim. P. 49.1, criminal cases only) | city and state only |
 
 Protective orders and local rules may add categories (medical, trade secret, source code) and stricter forms.
 
@@ -558,7 +562,7 @@ Protective orders and local rules may add categories (medical, trade secret, sou
 DOC000123 / ABC000451:
   R1  page 1  text_pattern SSN \d{3}-\d{2}-(\d{4})  → partial, keep last 4
               basis "FRCP 5.2 - SSN"  code PII-SSN   burn_in+scrub
-  R2  page 2  region_coordinates {x:120,y:300,w:240,h:18} (scanned acct no.)
+  R2  page 2  region_coordinates {x:120,y:300,width:240,height:18} (scanned acct no.)
               → full, basis "FRCP 5.2 - financial account"  code PII-ACCT  burn_in+scrub
 Apply identically to DOC000123's 2 near-duplicates (DOC000130, DOC000401).
 ```
@@ -580,7 +584,7 @@ Exported as a Relativity Redact / Nuix / Everlaw import set; tool applies, then 
 
 ---
 
-*Last updated: 2026-05-31 — instructions are applied by a redaction tool and require human QC; confirm permitted redaction forms and metadata handling against current FRCP 5.2, the case protective order, and the target platform's redaction-import schema before production.*
+*Last updated: 2026-09-27 — instructions are applied by a redaction tool and require human QC; confirm permitted redaction forms and metadata handling against current FRCP 5.2, the case protective order, and the target platform's redaction-import schema before production.*
 
 > **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
 
@@ -660,12 +664,12 @@ disposition_notes
 ## Worked example (two entries)
 
 ```
-log_id  date        from           to                 subject/description                                   basis  w/r
-P-0001  2025-02-10  J. Doe (VP)    M. Lee, Esq (GC)   Email seeking legal advice re: Beta breach claim       AC     Withheld
-P-0002  2025-02-12  M. Lee, Esq    J. Doe; R. Roe     Memo analyzing litigation risk & strategy (Beta)       WP-opinion  Withheld
+log_id  date        from           to                 subject/description                                   basis  wp_type  w/r
+P-0001  2025-02-10  J. Doe (VP)    M. Lee, Esq (GC)   Email seeking legal advice re: Beta breach claim       AC     -        fully withheld
+P-0002  2025-02-12  M. Lee, Esq    J. Doe; R. Roe     Memo analyzing litigation risk & strategy (Beta)       WP     opinion  fully withheld
 ```
 
-(Both name the attorney (M. Lee, GC); P-0001 is an AC request for advice; P-0002 is opinion work product prepared in anticipation of the Beta dispute.)
+(Both name the attorney (M. Lee, GC); P-0001 is an AC request for advice; P-0002 is opinion work product prepared in anticipation of the Beta dispute. Column labels are abbreviated: `to` = `recipients_to`, `basis` = `privilege_basis`, `wp_type` = `work_product_type`, `w/r` = `withheld_or_redacted`.)
 
 ---
 

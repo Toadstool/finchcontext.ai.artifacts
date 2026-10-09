@@ -62,12 +62,12 @@ disposition_notes
 ## Worked example (two entries)
 
 ```
-log_id  date        from           to                 subject/description                                   basis  w/r
-P-0001  2025-02-10  J. Doe (VP)    M. Lee, Esq (GC)   Email seeking legal advice re: Beta breach claim       AC     Withheld
-P-0002  2025-02-12  M. Lee, Esq    J. Doe; R. Roe     Memo analyzing litigation risk & strategy (Beta)       WP-opinion  Withheld
+log_id  date        from           to                 subject/description                                   basis  wp_type  w/r
+P-0001  2025-02-10  J. Doe (VP)    M. Lee, Esq (GC)   Email seeking legal advice re: Beta breach claim       AC     -        fully withheld
+P-0002  2025-02-12  M. Lee, Esq    J. Doe; R. Roe     Memo analyzing litigation risk & strategy (Beta)       WP     opinion  fully withheld
 ```
 
-(Both name the attorney (M. Lee, GC); P-0001 is an AC request for advice; P-0002 is opinion work product prepared in anticipation of the Beta dispute.)
+(Both name the attorney (M. Lee, GC); P-0001 is an AC request for advice; P-0002 is opinion work product prepared in anticipation of the Beta dispute. Column labels are abbreviated: `to` = `recipients_to`, `basis` = `privilege_basis`, `wp_type` = `work_product_type`, `w/r` = `withheld_or_redacted`.)
 
 ---
 

@@ -30,7 +30,8 @@
         "redaction_completeness",
         "native_integrity",
         "privilege_crossref",
-        "confidentiality"
+        "confidentiality",
+        "format_conformity"
       ],
       "properties": {
         "bates_continuity": { "$ref": "#/$defs/check" },
@@ -39,7 +40,8 @@
         "redaction_completeness": { "$ref": "#/$defs/check" },
         "native_integrity": { "$ref": "#/$defs/check" },
         "privilege_crossref": { "$ref": "#/$defs/check" },
-        "confidentiality": { "$ref": "#/$defs/check" }
+        "confidentiality": { "$ref": "#/$defs/check" },
+        "format_conformity": { "$ref": "#/$defs/check" }
       }
     }
   }

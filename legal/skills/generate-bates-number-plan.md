@@ -58,11 +58,11 @@ page_count, volume, confidentiality, redacted (Y/N), native_produced (Y/N)
 
 ```
 prefix=ACME  width=7  start=1  volume=VOL001
-doc_id     beg_bates    end_bates    beg_attach   end_attach   pages  conf                 redacted
-DOC000001  ACME0000001  ACME0000001  ACME0000001  ACME0000003  1      CONFIDENTIAL         N
-DOC000002  ACME0000002  ACME0000003  ACME0000001  ACME0000003  2      CONFIDENTIAL         N
-DOC000003  ACME0000004  ACME0000004  ACME0000004  ACME0000004  1      HIGHLY CONF - AEO    Y
-DOC000050  ACME0000451  ACME0000451  ACME0000451  ACME0000451  1(native slip) CONFIDENTIAL  N  → native: budget.xlsx
+doc_id     beg_bates    end_bates    beg_attach   end_attach   page_count  volume  confidentiality            redacted  native_produced
+DOC000001  ACME0000001  ACME0000001  ACME0000001  ACME0000003  1           VOL001  CONFIDENTIAL               N         N
+DOC000002  ACME0000002  ACME0000003  ACME0000001  ACME0000003  2           VOL001  CONFIDENTIAL               N         N
+DOC000003  ACME0000004  ACME0000004  ACME0000004  ACME0000004  1           VOL001  HIGHLY CONFIDENTIAL – AEO  Y         N
+DOC000050  ACME0000451  ACME0000451  ACME0000451  ACME0000451  1           VOL001  CONFIDENTIAL               N         Y  → native slip-sheet: budget.xlsx
 ```
 
 (Email `DOC000001` + its 2-page attachment `DOC000002` form a family `ACME0000001–0000003`; `DOC000003` is AEO and redacted; `DOC000050` is a native spreadsheet on a slip-sheet.)

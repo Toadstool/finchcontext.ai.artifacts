@@ -93,11 +93,11 @@ page_count, volume, confidentiality, redacted (Y/N), native_produced (Y/N)
 
 ```
 prefix=ACME  width=7  start=1  volume=VOL001
-doc_id     beg_bates    end_bates    beg_attach   end_attach   pages  conf                 redacted
-DOC000001  ACME0000001  ACME0000001  ACME0000001  ACME0000003  1      CONFIDENTIAL         N
-DOC000002  ACME0000002  ACME0000003  ACME0000001  ACME0000003  2      CONFIDENTIAL         N
-DOC000003  ACME0000004  ACME0000004  ACME0000004  ACME0000004  1      HIGHLY CONF - AEO    Y
-DOC000050  ACME0000451  ACME0000451  ACME0000451  ACME0000451  1(native slip) CONFIDENTIAL  N  → native: budget.xlsx
+doc_id     beg_bates    end_bates    beg_attach   end_attach   page_count  volume  confidentiality            redacted  native_produced
+DOC000001  ACME0000001  ACME0000001  ACME0000001  ACME0000003  1           VOL001  CONFIDENTIAL               N         N
+DOC000002  ACME0000002  ACME0000003  ACME0000001  ACME0000003  2           VOL001  CONFIDENTIAL               N         N
+DOC000003  ACME0000004  ACME0000004  ACME0000004  ACME0000004  1           VOL001  HIGHLY CONFIDENTIAL – AEO  Y         N
+DOC000050  ACME0000451  ACME0000451  ACME0000451  ACME0000451  1           VOL001  CONFIDENTIAL               N         Y  → native slip-sheet: budget.xlsx
 ```
 
 (Email `DOC000001` + its 2-page attachment `DOC000002` form a family `ACME0000001–0000003`; `DOC000003` is AEO and redacted; `DOC000050` is a native spreadsheet on a slip-sheet.)
@@ -140,7 +140,7 @@ Convert Technology-Assisted Review (predictive-coding) metrics into a defensibil
 **Region:** United States
 **Category:** Legal / eDiscovery
 **Does:** Takes the outputs and metrics of a Technology-Assisted Review (TAR / predictive coding) effort and assembles a **validation report** — seed/training detail, recall and precision estimates, elusion testing, and a defensibility statement — for disclosure to opposing counsel or the court and to satisfy ESI-protocol obligations.
-**Authority:** EDRM Technology-Assisted Review · The Sedona Conference *TAR Case Law Primer* / TAR perspectives · *Da Silva Moore v. Publicis Groupe* (SDNY 2012) · *Rio Tinto plc v. Vale S.A.* (SDNY 2016)
+**Authority:** EDRM Technology-Assisted Review · The Sedona Conference *TAR Case Law Primer* / TAR perspectives · *Da Silva Moore v. Publicis Groupe* (SDNY 2012) · *Rio Tinto plc v. Vale S.A.* (SDNY 2015)
 
 > Courts accept TAR where the **process is reasonable and validated**, not where a particular tool is used — *Rio Tinto* framed the question as the **reasonableness and transparency** of the process. This report documents that the review met a defensible **recall** target via statistically sound sampling. Metric targets and disclosure scope are **case- and protocol-specific** (this is a Medium-confidence skill) — confirm against the ESI protocol and current case law before relying on it.
 
@@ -227,7 +227,7 @@ Conclusion: recall target (≥80%) met; low elusion rate supports completeness. 
 
 ---
 
-*Last updated: 2026-05-31 — TAR validation metrics, recall targets, and disclosure obligations are case- and protocol-specific; confirm the statistical approach and what must be disclosed against the case ESI protocol, current FRCP, and TAR case law (Da Silva Moore, Rio Tinto) and Sedona Conference guidance before relying on the report.*
+*Last updated: 2026-09-27 — TAR validation metrics, recall targets, and disclosure obligations are case- and protocol-specific; confirm the statistical approach and what must be disclosed against the case ESI protocol, current FRCP, and TAR case law (Da Silva Moore, Rio Tinto) and Sedona Conference guidance before relying on the report.*
 
 > **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
 
@@ -288,10 +288,11 @@ Convert a production volume + load files into a pre-delivery QC report — Bates
     "bates_continuity":      { "status": "pass", "gaps": [], "overlaps": [] },
     "count_reconciliation":  { "status": "fail", "volume": 1040, "loadfile_rows": 1039, "delta": 1 },
     "loadfile_validation":   { "status": "pass", "field_count": 28, "missing_required": [] },
-    "redaction_completeness":{ "status": "warn", "docs_flagged": 14, "verified": 13, "exceptions": ["BETA0009055"] },
+    "redaction_completeness":{ "status": "fail", "docs_flagged": 14, "verified": 13, "exceptions": ["BETA0009055"] },
     "native_integrity":      { "status": "pass", "natives": 22, "hash_mismatches": [] },
     "privilege_crossref":    { "status": "pass", "withheld_present": [], "redacted_logged": true },
-    "confidentiality":       { "status": "pass", "undesignated": [] }
+    "confidentiality":       { "status": "pass", "undesignated": [] },
+    "format_conformity":     { "status": "pass", "deviations": [] }
   },
   "overall": "HOLD - resolve count delta and BETA0009055 redaction before release"
 }
@@ -316,7 +317,7 @@ Convert a production volume + load files into a pre-delivery QC report — Bates
 VOL003 (BETA0008001–0011200) QC:
   ✔ Bates continuous, families intact
   ✘ Count reconciliation: volume 1040 vs load file 1039 → 1 missing (attachment BETA0009101 not in DAT)
-  ⚠ Redaction: 13/14 verified; BETA0009055 image redacted but text layer still contains the SSN
+  ✘ Redaction: 13/14 verified; BETA0009055 image redacted but text layer still contains the SSN
   ✔ Native integrity (22 natives, hashes match)
   ✔ No privileged docs in volume; redacted-for-privilege docs match the privilege log
 → OVERALL: HOLD — add BETA0009101 to load file; re-scrub BETA0009055 text layer; re-QC, then RELEASE
@@ -333,6 +334,7 @@ VOL003 (BETA0008001–0011200) QC:
 - [ ] **Native** slip-sheets resolve; **hashes** match source; files open
 - [ ] **Privilege** cross-check: no withheld/privileged doc produced in the clear; redacted-priv docs logged
 - [ ] **Confidentiality** designations complete on images and in the load file
+- [ ] **Format** conforms to the ESI protocol (native vs image, metadata field list, text/OCR present)
 - [ ] Redaction/privilege failures treated as **blocking**; overall HOLD/RELEASE set; exceptions documented
 
 ---
@@ -763,7 +765,7 @@ If a request's position or an agreed narrowing is not stated, **ask** — do not
 2. **Extract per-request rows** — RFP number, a faithful one-line summary of the request, the response position, and each objection exactly as taken.
 3. **Map productions** — attach to each request every production volume and Bates range produced in answer to it (a volume may answer many requests; a request may span volumes).
 4. **Normalize** — Bates ranges as `PREFIX-######## – PREFIX-########` with fixed-width padding preserved; dates ISO `YYYY-MM-DD`; positions and statuses from the code tables.
-5. **Compute** — per-request produced-document counts from the Bates ranges (end − start + 1 per range, summed); flag any request whose position is `produce` or `produce-as-limited` but has no Bates range; flag Bates ranges cited to a request but absent from the production record.
+5. **Compute** — per-request produced-document counts from the Bates ranges (end − start + 1 per range, summed, when each document carries one Bates number; see the calculation rules for page-numbered images); flag any request whose position is `produce` or `produce-as-limited` but has no Bates range; flag Bates ranges cited to a request but absent from the production record.
 6. **Emit the log** using the worked example as the template.
 7. **Validate** against the checklist below.
 
@@ -773,6 +775,7 @@ If a request's position or an agreed narrowing is not stated, **ask** — do not
 
 | From the source | → Log field |
 |---|---|
+| Matter, RFP set, responding party, service / response dates | `matter{}` |
 | RFP number | `requests[].rfp` |
 | Request text | `requests[].summary` |
 | Response position | `requests[].position` |
@@ -781,6 +784,8 @@ If a request's position or an agreed narrowing is not stated, **ask** — do not
 | Volume / date / Bates | `productions[]`, `requests[].produced[]` |
 | Confidentiality | `productions[].confidentiality` |
 | Completion status | `requests[].status` |
+| Computed counts (from the ranges) | `requests[].produced[].docs`, `requests[].producedDocs` |
+| Computed totals and gap flags | `totals{}`, `flags[]` |
 
 ---
 
@@ -808,7 +813,7 @@ If a request's position or an agreed narrowing is not stated, **ask** — do not
 
 ## Calculation rules
 
-- **Docs per Bates range** = last number − first number + 1 (same prefix and padding); **per-request produced count** = Σ over its ranges.
+- **Docs per Bates range** = last number − first number + 1 (same prefix and padding), valid when each document carries one Bates number; if images are numbered per page, that figure is pages, so take the document count from the production record and flag the difference; **per-request produced count** = Σ over its ranges.
 - **Coverage flag**: `position` ∈ {`produce`, `produce-as-limited`} and `produced` empty ⇒ flag `no-production-yet` (blocking for a `complete` status).
 - **Cross-check**: every Bates range cited under a request must fall inside a volume in `productions[]`; every volume must be cited by ≥1 request or flagged `unmapped-volume`.
 - Recompute every count from the ranges; never copy a printed total.
@@ -827,7 +832,8 @@ Matter "Project Atlas" — Plaintiff's RFP Set 1 to Atlas Corp (served 2026-04-0
   RFP 3: All personnel files of the sales team. Position: withhold on objection (proportionality, privacy).
 Productions: VOL001 2026-06-01 ATLAS-00000001–ATLAS-00004500 (Confidential; RFPs 1, 2)
              VOL002 2026-07-01 ATLAS-00004501–ATLAS-00006200 (Confidential; RFP 1)
-  Board minutes span ATLAS-00000001–ATLAS-00000180 within VOL001. RFP 1: rolling; RFP 2: complete.
+  Within VOL001: RFP 2 (board minutes) = ATLAS-00000001–ATLAS-00000180; RFP 1 = ATLAS-00000181–ATLAS-00004500.
+  RFP 1: rolling; RFP 2: complete.
 ```
 
 ### Output — RFP response & production log (JSON)
@@ -876,7 +882,7 @@ Checks shown: VOL001 range count 4,500 − 1 + 1 = 4,500 split as 180 (RFP 2) + 
 - [ ] Every RFP in the set appears exactly once with a faithful summary
 - [ ] Response positions and objections copied from the served responses — never inferred
 - [ ] Bates ranges normalised with padding preserved; dates ISO-normalised
-- [ ] Per-range and per-request document counts recomputed from the range arithmetic
+- [ ] Per-range and per-request document counts recomputed from the range arithmetic (or taken from the production record and flagged where images are numbered per page)
 - [ ] Every produce-position request has ranges or a `no-production-yet` flag; no `complete` status with a gap
 - [ ] Every cited range falls inside a logged volume; unmapped volumes flagged
 - [ ] Withheld requests carry the FRCP 34(b)(2)(C) withholding statement
@@ -884,7 +890,7 @@ Checks shown: VOL001 range count 4,500 − 1 + 1 = 4,500 split as 180 (RFP 2) + 
 
 ---
 
-*Last updated: 2026-07-11 — response conventions and range-splitting practice vary by matter; confirm agreed narrowings and rolling-production commitments with counsel, and reconcile this log against the production QC report and transmittal letters before certifying completeness.*
+*Last updated: 2026-09-27 — response conventions and range-splitting practice vary by matter; confirm agreed narrowings and rolling-production commitments with counsel, and reconcile this log against the production QC report and transmittal letters before certifying completeness.*
 
 > **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
 

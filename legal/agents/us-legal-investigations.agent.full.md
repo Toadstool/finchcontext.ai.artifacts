@@ -520,12 +520,15 @@ If a spec, custodian set, or deadline is missing, **ask** — do not assume the 
 
 | From the source | → Field |
 |---|---|
+| Transaction, agency, issue date, substantial-compliance target | `matter.transaction`, `.agency`, `.issued`, `.substantialComplianceTarget` |
 | Spec number/text | `specifications[].id` / `.text` |
 | Spec type | `.type` |
 | Custodians per spec | `.custodians[]` |
 | Data sources per spec | `.sources[]` |
 | Search terms / TAR | `.searchApproach` |
 | Status | `.status` |
+| Privilege workflow; whether the log is served | `privilege.workflow`, `privilege.logServed` |
+| Production volumes, dates, status | `productions[].volume` / `.date` / `.status` |
 | Certification items | `certificationChecklist[]` |
 
 ---
@@ -533,7 +536,7 @@ If a spec, custodian set, or deadline is missing, **ask** — do not assume the 
 ## Calculation rules
 
 - **Every numbered specification** appears in the tracker with a coverage plan; unmapped specs are flagged.
-- The **substantial-compliance certification** is gated on all specifications being addressed, productions complete, and the privilege log served.
+- The **substantial-compliance certification** is gated on all specifications being addressed, productions complete, the privilege log served, and custodian certifications obtained.
 - Deadlines are tracked against the statutory clock; rolling production dates roll up to the certification target.
 
 ---
@@ -544,8 +547,10 @@ If a spec, custodian set, or deadline is missing, **ask** — do not assume the 
 
 ```
 Transaction: Atlas/Beacon. Agency: FTC. Issued 2026-02-02. Target substantial compliance: 2026-06-01.
-Spec 4 (documents): pricing & discount strategy docs, custodians Chen/Patel/Diaz, source email+CLM, terms {discount, side letter, pricing}
-Spec 11 (data): transaction-level sales data 2023-2025, source ERP
+Spec 4 (documents): pricing & discount strategy docs, custodians A.Chen/R.Patel/M.Diaz, source email+CLM, terms {discount, side letter, pricing}, TAR for ranking; status in progress
+Spec 11 (data): transaction-level sales data 2023-2025, source ERP, structured extract by date range; status not started
+Privilege: two-pass review + privilege log (not yet served)
+Rolling productions planned: rolling-1 on 2026-04-15, rolling-2 on 2026-05-15
 ```
 
 ### Output — compliance tracker (JSON)
@@ -587,7 +592,7 @@ Spec 11 (data): transaction-level sales data 2023-2025, source ERP
 }
 ```
 
-Checks shown: each numbered specification (4, 11) is mapped to custodians/sources/search; the certification checklist gates substantial compliance on all specs addressed, productions complete and the privilege log served; rolling productions schedule toward the 2026-06-01 target.
+Checks shown: each numbered specification (4, 11) is mapped to custodians/sources/search; the certification checklist gates substantial compliance on all specs addressed, productions complete, the privilege log served and custodian certifications obtained; rolling productions schedule toward the 2026-06-01 target.
 
 ---
 
@@ -668,7 +673,7 @@ If a category's objection or search scope is unclear, **ask** — do not assert 
 |---|---|
 | Category number | `CATEGORY` |
 | Category text | `REQUEST` |
-| Response posture | `RESPONSE` |
+| Response posture (will-produce / object / partial) | `RESPONSE` = `produce` / `object` / `partial` |
 | Objection basis | `OBJECTION` |
 | Sources searched | `SEARCH` |
 | Bates range | `PRODUCTION_REF` |
@@ -691,8 +696,8 @@ If a category's objection or search scope is unclear, **ask** — do not assert 
 ```
 Case Beacon v. Atlas. Requesting party: Beacon. Response due 2026-05-20.
 1) Communications re: the supply agreement, 2024-2025 — will produce; searched email of 3 custodians; ACME010001-010220; 4 withheld (privilege)
-2) Internal financial projections — object: trade secret / not relevant
-3) Board minutes referencing Beacon — partial; object to non-referencing portions; ACME010221-010230
+2) Internal financial projections — object: trade secret / not relevant; 0 withheld (privilege)
+3) Board minutes referencing Beacon — partial; object to non-referencing portions; searched board minute book; ACME010221-010230; 0 withheld (privilege)
 ```
 
 ### Output — response index (CSV)
@@ -700,7 +705,7 @@ Case Beacon v. Atlas. Requesting party: Beacon. Response due 2026-05-20.
 ```csv
 CATEGORY,REQUEST,RESPONSE,OBJECTION,SEARCH,PRODUCTION_REF,WITHHELD_PRIV
 1,"Communications re: the supply agreement, 2024-2025",produce,,"Email, 3 custodians",ACME010001-ACME010220,4
-2,Internal financial projections,object,"Trade secret; not relevant or proportional",,,0
+2,Internal financial projections,object,"Trade secret; not relevant",,,0
 3,Board minutes referencing Beacon,partial,"Object to non-referencing portions","Board minute book",ACME010221-ACME010230,0
 ```
 

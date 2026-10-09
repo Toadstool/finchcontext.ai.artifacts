@@ -7,7 +7,7 @@
 **Does:** Takes document-review results and production specifications and assembles a **cross-border privacy review log** (CSV or JSON) that records, per document, the personal-data categories present, the data-subject jurisdiction, the legal basis for production, the minimization applied, and the transfer mechanism — flagging documents that need **minimization** or a **transfer-mechanism justification** before production to a foreign party.
 **Spec:** GDPR Art. 5(1)(c) (data minimisation) · CCPA §1798.100 · HIPAA minimum-necessary §164.502(b)
 
-> Cross-border discovery sits at the collision of U.S. broad-disclosure rules and foreign data-protection law. Producing EU/EEA personal data to a U.S. party is a **restricted transfer** requiring a lawful basis (e.g., SCCs, adequacy, or a narrow litigation derogation) and **data minimisation** under GDPR Art. 5(1)(c); CCPA and HIPAA impose their own minimum-necessary and notice constraints. This log is a **privacy-review and tracking artifact**, not legal advice — counsel and the DPO own the legal-basis and transfer-mechanism determinations. **Medium confidence.** Field names below follow the log's columns, not a regulatory schema. The duty is to minimise, document, and justify before production.
+> Cross-border discovery sits at the collision of U.S. broad-disclosure rules and foreign data-protection law. Producing EU/EEA personal data to a U.S. party is a **restricted transfer** requiring a lawful basis and a transfer mechanism (e.g., SCCs, adequacy, or a narrow litigation derogation) and **data minimisation** under GDPR Art. 5(1)(c); CCPA and HIPAA impose their own minimum-necessary and notice constraints. This log is a **privacy-review and tracking artifact**, not legal advice — counsel and the DPO own the legal-basis and transfer-mechanism determinations. **Medium confidence.** Field names below follow the log's columns, not a regulatory schema. The duty is to minimise, document, and justify before production.
 
 ---
 ## When this applies
@@ -50,7 +50,7 @@ document_id: ACME000123
   contains_special_category: Y   (health — Art. 9)
   legal_basis_for_production: litigation necessity (US matter)
   transfer_mechanism: SCCs (controller-to-processor) + supplementary measures
-  minimization_applied: redact health note, pseudonymise non-party names
+  minimization_applied: pseudonymise non-party names (health-note redaction pending)
   minimization_needed_flag: Y -> action: apply redaction before production
   transfer_justification_flag: N (SCCs in place)
   reviewer: A.Reviewer  DPO_sign_off: pending  date: 2026-06-04
@@ -69,4 +69,4 @@ Document is held from production until the health-note redaction is applied and 
 - [ ] Reviewer and **DPO/counsel sign-off** captured with date for the audit trail
 
 ---
-*Last updated: 2026-06-04 — this is a privacy-review and tracking artifact, not legal advice; cross-border transfer mechanisms and litigation derogations are counsel/DPO determinations. Confirm against current GDPR (Art. 5(1)(c), 9, 49), the applicable SCCs/adequacy status, CCPA §1798.100, HIPAA §164.502(b), and relevant authority guidance before any production.*
+*Last updated: 2026-09-27 — this is a privacy-review and tracking artifact, not legal advice; cross-border transfer mechanisms and litigation derogations are counsel/DPO determinations. Confirm against current GDPR (Art. 5(1)(c), 9, 49), the applicable SCCs/adequacy status, CCPA §1798.100, HIPAA §164.502(b), and relevant authority guidance before any production.*
