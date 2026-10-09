@@ -36,8 +36,9 @@
 | From the source | → CTR element |
 |---|---|
 | Filing institution name + EIN | `FilingInstitution/Name`, `EIN` |
-| Person name | `Party[role=Person]/Name` |
-| Person TIN / ID | `Party/TIN`, `IdentificationDocument` |
+| Person name | `CurrencyTransaction/Person/Name` |
+| Person role | `CurrencyTransaction/Person/Role` |
+| Person TIN / ID | `CurrencyTransaction/Person/TIN`, `CurrencyTransaction/Person/IdentificationDocument` |
 | Cash-in amount | `CurrencyTransaction/CashInAmount` |
 | Cash-out amount | `CurrencyTransaction/CashOutAmount` |
 | Account number | `Account/AccountNumber` |

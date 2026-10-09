@@ -39,7 +39,7 @@
 | Payer ID document (type, number, issuer) | Part I item 14 (`IdentificationDocument`) |
 | Person on whose behalf conducted | Part II (`OnBehalfOf/...`) |
 | Date cash received / total cash | Part III items 28–29 (`TransactionDate`, `TotalCashAmount`) |
-| Installment / related-transaction flag | Part III item 31 (`MultiplePayments`) |
+| Installment / related-transaction flag | Part III item 30 (`MultiplePayments`) |
 | Payment breakdown | Part III item 32 (`CashBreakdown/...`) |
 | Transaction type | Part III item 33–34 (`TransactionTypeCode`) |
 | Suspicious indicator | Item 1b (`SuspiciousTransaction`) |
@@ -191,4 +191,4 @@ EFilingBatchXML
 - [ ] 15-day filing deadline and January 31 payer-statement deadline computed and reported
 - [ ] XML well-formed and validated against the current BSA 8300 schema before BSA E-Filing submission
 
-*Last updated: 2026-07-04 — verify the Form 8300 BSA E-Filing schema, the e-file mandate scope and the designated-reporting-transaction definitions against bsaefiling.fincen.gov and the current IRS Form 8300 instructions before submitting.*
+*Last updated: 2026-09-27 — verify the Form 8300 BSA E-Filing schema, the e-file mandate scope and the designated-reporting-transaction definitions against bsaefiling.fincen.gov and the current IRS Form 8300 instructions before submitting.*

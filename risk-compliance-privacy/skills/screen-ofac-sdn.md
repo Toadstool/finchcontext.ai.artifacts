@@ -37,8 +37,8 @@ Each record carries: unique ID, name, **type** (Individual / Entity / Vessel / A
 - **Match names against primary + ALL aliases (AKA/FKA)** — many true hits match only an alias.
 - **Use fuzzy matching** (e.g. Jaro-Winkler / token-set / edit distance) with a tuned **threshold**; emit a **match score**. Exact-only screening misses misspellings and transliterations.
 - **Disambiguate with secondary identifiers** when present (DOB, nationality, passport/national ID, address, vessel IMO) to raise/lower confidence and cut false positives.
-- **Apply the 50% Rule:** screen ownership data so entities majority-owned by SDNs are treated as blocked even if not separately listed.
-- **Decision:** above-threshold hits become **potential matches** for analyst review → **block** (SDN: block property & reject), **reject** (some programs), or **clear** (false positive) with a documented rationale.
+- **Apply the 50% Rule:** screen ownership data so entities owned **50% or more**, directly or indirectly and in the aggregate, by one or more blocked persons are treated as blocked even if not separately listed.
+- **Decision:** above-threshold hits become **potential matches** for analyst review → **block** (SDN match: block the property and report it to OFAC), **reject** (some programs), or **clear** (false positive) with a documented rationale.
 
 ---
 
@@ -78,7 +78,7 @@ Normalize → "ivan ivanov"
 Candidates: SDN UID 12345 "IVANOV, Ivan" (AKA) program UKRAINE-EO13662, type Individual, DOB 1970-xx-xx
 Name score (token-set Jaro-Winkler) = 0.93 ≥ threshold 0.85
 Secondary: DOB year matches (1970) → confidence raised
-→ POTENTIAL MATCH → route to analyst → if confirmed: BLOCK, reject the payment, file an OFAC blocking report within 10 business days
+→ POTENTIAL MATCH → route to analyst → if confirmed: BLOCK the funds and file an OFAC blocking report within 10 business days
 ```
 
 ---
@@ -96,4 +96,4 @@ Secondary: DOB year matches (1970) → confidence raised
 
 ---
 
-*Last updated: 2026-05-31 — OFAC lists change frequently and sanctions are strict-liability; confirm the current SDN/Consolidated/SDN-Advanced file formats, the 50% Rule guidance, and blocking/reporting obligations against current Treasury OFAC guidance, and have a qualified analyst review matches, before acting.*
+*Last updated: 2026-09-27 — OFAC lists change frequently and sanctions are strict-liability; confirm the current SDN/Consolidated/SDN-Advanced file formats, the 50% Rule guidance, and blocking/reporting obligations against current Treasury OFAC guidance, and have a qualified analyst review matches, before acting.*

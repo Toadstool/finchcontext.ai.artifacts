@@ -7,7 +7,7 @@
 **Does:** Takes reportable-account data and produces the **FATCA Report (Form 8966) XML** in the IRS FATCA XML v2.0 schema for transmission through the International Data Exchange Service (IDES).
 **Schema version:** IRS FATCA XML v2.0 — `urn:oecd:ties:fatca:v2`
 
-> The AI builds the report payload only. IDES requires the file to be **signed, compressed, and AES/RSA-encrypted** with the IRS public key and packaged per the IDES User Guide — those steps happen in your transmission tooling, not here. Validate against the FATCA XML v2.0 XSD before packaging. Reporting is annual; a Reporting Period of `YYYY-12-31`.
+> The AI builds the report payload only. IDES requires the file to be **signed, compressed, and AES/RSA-encrypted** with the IRS public key and packaged per the IDES User Guide — those steps happen in your transmission tooling, not here. Validate against the FATCA XML v2.0 XSD before packaging. Reporting is annual; the Reporting Period is `YYYY-12-31`.
 
 > This skill assists with **authorized, legitimate tax-reporting compliance** only.
 
@@ -17,7 +17,7 @@
 
 - A **Foreign Financial Institution (FFI)**, a Model 2 IGA FFI, or a withholding agent reports U.S. accounts (or pooled/aggregate reporting) directly to the IRS via IDES.
 - Model 1 IGA filers usually send to their **host tax authority** in the same schema; the wrapper/transmission differs but the `FATCA_OECD` payload is the same.
-- Use for new reports (`FATCA1`), nil reports (`FATCA3`), and corrections/amendments/voids (`FATCA2`/`FATCA4`) via `DocTypeIndic`.
+- Use for new reports (`FATCA1` / `DocTypeIndic` `FATCA11`), nil reports (`NilReport`), and corrections/voids/amendments (`DocTypeIndic` `FATCA12`/`FATCA13`/`FATCA14`).
 
 ---
 
@@ -130,9 +130,9 @@ FATCA_OECD (version 2.0)
 ### Input — one reportable individual account
 
 ```
-Reporting FI: Example Bank Ltd, Germany, GIIN S519K4.99999.SL.276
+Reporting FI: Example Bank Ltd, Hauptstrasse 1, 60311 Frankfurt, Germany, GIIN S519K4.99999.SL.276
 Reporting period: 2025
-Account: CH9300762011623852957, holder Maria Schmidt, US TIN 123-45-6789
+Account: CH9300762011623852957, holder Maria Schmidt, Hauptstrasse 1, 60311 Frankfurt, Germany, US TIN 123-45-6789
 Balance: 250000 USD ; Dividends paid: 1200 USD
 ```
 
@@ -216,11 +216,11 @@ Normalisations shown: U.S. TIN `123-45-6789` → `123456789`; reporting year `20
 - [ ] `MessageRefId` unique; every `DocRefId` globally unique and GIIN-prefixed
 - [ ] `MessageTypeIndic` correct (FATCA1 new vs FATCA2/3/4) and `DocTypeIndic` consistent
 - [ ] Corrections set `CorrDocRefId` to the prior `DocRefId`
-- [ ] `ReportingPeriod` = `YYYY-12-31`; country codes ISO-3166-2; currency ISO-4217
+- [ ] `ReportingPeriod` = `YYYY-12-31`; country codes ISO-3166-1 alpha-2; currency ISO-4217
 - [ ] U.S. TIN present (9 digits, no hyphens) or the documented missing-TIN handling applied
 - [ ] Payment types/amounts reconcile to source; balances at period end
 - [ ] XML validates against FATCA XML v2.0 XSD before IDES packaging (sign/compress/encrypt)
 
 ---
 
-*Last updated: 2026-06-13 — verify the active FATCA XML schema version, DocTypeIndic/MessageTypeIndic code lists, and IDES packaging requirements before use.*
+*Last updated: 2026-09-27 — verify the active FATCA XML schema version, DocTypeIndic/MessageTypeIndic code lists, and IDES packaging requirements before use.*
