@@ -611,7 +611,7 @@
     {
       "uuid": "3a992a5a-d22c-4686-b248-01c73b5750ce",
       "name": "Générer le reporting prudentiel ACPR (RUBA — XBRL)",
-      "description": "Transformez les données prudentielles et comptables d'un établissement de crédit en reporting RUBA (Reporting Unifié des Banques et Assimilés), au format XBRL, transmis à l'ACPR / Banque de France via le portail OneGate — taxonomie RUBA 1.2.x et taxonomies EBA (COREP fonds propres/solvabilité, FINREP, AnaCredit), contexte par CIB/LEI et date d'arrêté, faits monétaires en euros et ratios (LCR/NSFR), contrôles de validation taxonomiques et cohérence inter-états",
+      "description": "Transformez les données prudentielles et comptables d'un établissement de crédit en reporting RUBA (Reporting Unifié des Banques et Assimilés), au format XBRL, transmis à l'ACPR / Banque de France via le portail OneGate — taxonomie RUBA 1.2.x et taxonomies EBA (COREP fonds propres/solvabilité, FINREP) et jeu de données AnaCredit de la BCE, contexte par CIB/LEI et date d'arrêté, faits monétaires en euros et ratios (LCR/NSFR), contrôles de validation taxonomiques et cohérence inter-états",
       "tags": [
         "ruba",
         "acpr",
