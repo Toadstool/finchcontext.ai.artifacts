@@ -95,7 +95,7 @@
     {
       "uuid": "19049030-cb37-45c1-898f-64abf793b1a3",
       "name": "Build the Digital Annual Report (Bolagsverket iXBRL)",
-      "description": "Convert adopted Swedish annual accounts into the Bolagsverket digital arsredovisning — K2/K3 taxonomy iXBRL tagging, recomputed balance equality and the fastställelseintyg",
+      "description": "Convert adopted Swedish annual accounts into the Bolagsverket digital årsredovisning — K2/K3 taxonomy iXBRL tagging, recomputed balance equality and the fastställelseintyg",
       "tags": [
         "arsredovisning",
         "ixbrl",
