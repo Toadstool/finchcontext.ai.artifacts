@@ -84,4 +84,4 @@ Emitted as the goAML STR XML and uploaded to the FIU goAML portal.
 
 ---
 
-*Last updated: 2026-05-31 — the goAML schema version and FIU code lists change; confirm the current goAML schema, report types/codes, and submission rules against current UAE FIU / CBUAE goAML guidance before use. (The same goAML pattern applies to other FIUs, e.g. Germany.)*
+*Last updated: 2026-09-27 — the goAML schema version and FIU code lists change; confirm the current goAML schema, report types/codes, and submission rules against current UAE FIU / CBUAE goAML guidance before use. (The same goAML pattern applies to other FIUs, e.g. Germany.)*

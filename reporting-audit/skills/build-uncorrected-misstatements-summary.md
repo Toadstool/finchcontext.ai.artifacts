@@ -7,7 +7,7 @@
 **Does:** Takes the misstatements accumulated during the audit (factual, judgemental, projected), the corrections management has made, and the engagement's materiality levels, and produces a structured **Summary of Uncorrected Misstatements** (JSON) — per-item effects on profit, assets, liabilities and equity, current-period vs. prior-period turnaround under both the iron-curtain and rollover methods, aggregation against materiality, and the conclusion inputs for the engagement team and those charged with governance.
 **Schema version:** Generic SUM/SAD schema (ISA 450 aligned); deterministic given the same inputs.
 
-> The AI aggregates, classifies and computes; it does **not** conclude whether the financial statements are materially misstated — that judgement, and the qualitative evaluation (ISA 450.11(b), A21), belong to the engagement team. Misstatement amounts must come from the audit workpapers; the clearly-trivial threshold and materiality levels come from the ISA 320 memo. If an amount, a classification, or a threshold is missing, ask — never estimate a misstatement.
+> The AI aggregates, classifies and computes; it does **not** conclude whether the financial statements are materially misstated — that judgement, and the qualitative evaluation (ISA 450.11(a), A21), belong to the engagement team. Misstatement amounts must come from the audit workpapers; the clearly-trivial threshold and materiality levels come from the ISA 320 memo. If an amount, a classification, or a threshold is missing, ask — never estimate a misstatement.
 
 ---
 

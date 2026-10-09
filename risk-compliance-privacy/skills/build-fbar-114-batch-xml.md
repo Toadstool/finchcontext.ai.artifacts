@@ -45,8 +45,9 @@ FinCEN Batch (EFilingBatchXML)
       role: Filer (Part I — identity, TIN, address, filer type)
       role: Principal Joint Owner (Part III, if applicable)
       role: Owner/Authority subject (Part IV, signature authority)
-    Account                        (repeating — Part II financial-interest /
-                                     Part III signature-authority accounts)
+    Account                        (repeating — Part II separately owned /
+                                     Part III jointly owned /
+                                     Part IV signature-authority accounts)
       AccountNumberText, AccountMaximumValueAmountText
       Party role = Account institution (foreign bank name + address + country)
 ```
@@ -56,7 +57,7 @@ FinCEN Batch (EFilingBatchXML)
 ## Data rules
 
 - **Maximum account value** is the largest value the account reached during the year, **converted to U.S. dollars** using the Treasury year-end exchange rate (or another verifiable rate); report whole dollars, rounded up. Mark the **"value unknown"** indicator only when the maximum genuinely cannot be determined.
-- **Financial interest (Part II)** vs **signature authority only (Part III/IV)** are reported in distinct account/party groupings — keep them separate.
+- **Financial interest (Part II separately owned / Part III jointly owned)** vs **signature authority only (Part IV)** are reported in distinct account/party groupings — keep them separate.
 - **Consolidated / 25+ accounts:** if a filer has **financial interest in 25+ accounts** (or signature authority over 25+), set the count indicator and the per-account detail may be summarized per the instructions — but records must be retained.
 - **Amended filings** must carry the prior **BSA Identifier** and the amended flag; **late filings** include a reason-for-late code.
 - The batch must conform to the FinCEN XML schema (element order, country/state code lists, date formats `YYYYMMDD`); the transmitter receives a **BSA Identifier** acknowledgment per accepted filing.
@@ -91,7 +92,7 @@ Aggregate $55,000 > $10,000 → FBAR required; both accounts reported under fina
 - [ ] **Aggregate** max value of all foreign accounts **> $10,000** at any point in the year (filing actually required)
 - [ ] Current **FinCEN FBAR batch XML schema** used; `FormTypeCode = FBARX`; transmitter party present
 - [ ] Filer identity complete (TIN + type, name, DOB for individuals, address, filer type)
-- [ ] **Financial interest (Part II)** vs **signature authority (Part III/IV)** accounts in the correct groupings
+- [ ] **Financial interest (Part II/III)** vs **signature authority (Part IV)** accounts in the correct groupings
 - [ ] Each account: number, **max value in USD** (whole dollars, rounded up), and foreign **institution + country**
 - [ ] 25+ accounts / consolidated indicators set where applicable; records retained
 - [ ] Amended filings carry the prior **BSA Identifier** + amended flag; late filings include a reason code
@@ -99,4 +100,4 @@ Aggregate $55,000 > $10,000 → FBAR required; both accounts reported under fina
 
 ---
 
-*Last updated: 2026-05-31 — the FBAR is filed with FinCEN (not the IRS); confirm element names, the current FinCEN XML batch schema version, code lists, exchange-rate guidance, and deadlines against the current FinCEN BSA E-Filing FBAR batch user guide before use.*
+*Last updated: 2026-09-27 — the FBAR is filed with FinCEN (not the IRS); confirm element names, the current FinCEN XML batch schema version, code lists, exchange-rate guidance, and deadlines against the current FinCEN BSA E-Filing FBAR batch user guide before use.*

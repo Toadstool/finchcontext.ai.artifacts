@@ -82,7 +82,7 @@ Springfield, IL 62704
 
 RE: Unclaimed property notice — uncashed check, $410.00
 
-Our records show check no. 10218 issued to you on 2023-04-15 for $410.00
+Our records show a check issued to you on 2023-04-15 for $410.00
 remains uncashed. Under the Illinois Revised Uniform Unclaimed Property Act,
 we must transfer this property to the Illinois State Treasurer as unclaimed
 property unless you contact us by 2026-10-02.

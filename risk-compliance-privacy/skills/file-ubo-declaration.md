@@ -42,12 +42,12 @@ Register of Nominee Directors / Managers (where applicable):
 - **Each individual fully identified:** name as per ID, nationality, **Emirates ID or passport number**, date/place of birth, address, and the **basis and date** of becoming a beneficial owner.
 - **The three registers must reconcile:** the Partners/Shareholders register and the ownership chain must support the Real Beneficiaries determination; nominee arrangements disclosed.
 - **Keep current:** notify the Registrar of changes within the prescribed period; non-filing/inaccurate filing attracts administrative penalties.
-- Filed/maintained with the entity's **licensing authority** (DED for mainland, or the specific free-zone authority); DIFC/ADGM maintain their own beneficial-ownership regimes.
+- Filed/maintained with the entity's **licensing authority** (the emirate's economic department for the mainland, e.g. Dubai DET, formerly DED, or the specific free-zone authority); DIFC/ADGM maintain their own beneficial-ownership regimes.
 
 ---
 ## Worked example (outline)
 ```
-Entity: ABC Trading LLC, licence 56789, Dubai DED, LLC
+Entity: ABC Trading LLC, licence 56789, Dubai DET, LLC
 Partners: Holdings X FZ-LLC 60%, Ms. A 40%
 Chain: Holdings X FZ-LLC is owned 100% by Mr. B (natural person)
 Real Beneficiaries register:
@@ -68,4 +68,4 @@ Filed with the licensing authority and kept current as ownership changes.
 - [ ] Changes notified within the prescribed period (typically 15 days)
 
 ---
-*Last updated: 2026-06-04 — confirm the current schema/version, registers, exemptions, thresholds, identifiers, and deadlines against current authority (relevant Registrar / free-zone authority, Cabinet Resolution No. 109 of 2023) guidance before use; DIFC/ADGM maintain separate regimes.*
+*Last updated: 2026-09-27 — confirm the current schema/version, registers, exemptions, thresholds, identifiers, and deadlines against current authority (relevant Registrar / free-zone authority, Cabinet Resolution No. 109 of 2023) guidance before use; DIFC/ADGM maintain separate regimes.*
