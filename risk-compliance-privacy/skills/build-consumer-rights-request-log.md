@@ -60,6 +60,7 @@ If the consumer's state or request type is unclear, **ask** — the deadline and
 ## Calculation rules
 
 - **Due date** = received date + the governing statute's window (commonly **45 days**; extensions recorded separately).
+- **Exception — CCPA/CPRA opt-out of sale/sharing:** comply as soon as feasibly possible and **no later than 15 business days** from receipt (11 CCR § 7026(f)), not 45 days. Count Monday–Friday and exclude public holidays; confirm the business-day convention with counsel.
 - Substantive fulfilment proceeds only when **identity is verified** (opt-outs generally need no verification).
 - Fields containing commas are quoted; one row per request.
 
@@ -81,10 +82,10 @@ If the consumer's state or request type is unclear, **ask** — the deadline and
 REQUESTER,STATE,TYPE,STATUTE,RECEIVED,DUE_DATE,VERIFIED,EXEMPTION,OUTCOME
 CA-REQ-1001,CA,delete,CCPA/CPRA,2026-02-10,2026-03-27,yes,,Fulfilled
 VA-REQ-1002,VA,access,VCDPA,2026-02-12,2026-03-29,no,,Pending verification
-CA-REQ-1003,CA,opt-out,CCPA/CPRA,2026-02-13,2026-03-30,n/a,,"Opt-out applied to sale/sharing, targeted advertising"
+CA-REQ-1003,CA,opt-out,CCPA/CPRA,2026-02-13,2026-03-09,n/a,,"Opt-out of sale/sharing actioned, no verification needed"
 ```
 
-Checks shown: due dates are received + 45 days (e.g. `2026-02-10` → `2026-03-27`); the access request is `Pending verification` (substantive fulfilment gated on identity); the opt-out needs no verification (`n/a`); the comma-bearing outcome is quoted; every row has the same 9 columns.
+Checks shown: the delete and access due dates are received + 45 days (e.g. `2026-02-10` → `2026-03-27`); the CCPA/CPRA opt-out is due in 15 business days (`2026-02-13` → `2026-03-09`, skipping weekends and the `2026-02-16` public holiday); the access request is `Pending verification` (substantive fulfilment gated on identity); the opt-out needs no verification (`n/a`); the comma-bearing outcome is quoted; every row has the same 9 columns.
 
 ---
 
@@ -92,11 +93,11 @@ Checks shown: due dates are received + 45 days (e.g. `2026-02-10` → `2026-03-2
 
 - [ ] **One row per request**; every row matches the header column count
 - [ ] Governing **statute** set by the consumer's state; request type captured
-- [ ] **Due date** = received + the statutory window; extensions recorded separately
+- [ ] **Due date** = received + the statutory window (CCPA/CPRA opt-out of sale/sharing: 15 business days); extensions recorded separately
 - [ ] Substantive fulfilment gated on **identity verification** (opt-outs excepted)
 - [ ] Exemptions/outcomes recorded; comma-bearing fields quoted; valid CSV
 - [ ] Exemption calls confirmed with counsel
 
 ---
 
-*Last updated: 2026-06-20 — US state privacy laws, their deadlines, verification rules and exemptions differ by state and are expanding; confirm the governing statute, response window and exemptions for each consumer's state with counsel before responding.*
+*Last updated: 2026-09-27 — US state privacy laws, their deadlines, verification rules and exemptions differ by state and are expanding; confirm the governing statute, response window and exemptions for each consumer's state with counsel before responding.*

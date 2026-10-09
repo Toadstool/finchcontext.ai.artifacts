@@ -51,7 +51,7 @@ If a required MDRM line or the report form is unclear, **ask** — do not defaul
 | Total assets | `RCFD2170` (031) / `RCON2170` (041/051) |
 | Total deposits | `RCON2200` |
 | Total loans and leases, net | `RCFD2122` |
-| Total equity capital | `RCFD3210` |
+| Total bank equity capital (RC item 27.a) | `RCFD3210` |
 | Net income | `RIAD4340` |
 | Common equity tier 1 capital | `RCFAP859` (RC-R) |
 
@@ -151,7 +151,7 @@ Checks shown: total assets `RCON2170` 1,000,000,000 = total liabilities `RCON294
 
 - [ ] Correct **report form** (031/041/051) and **current quarter taxonomy/edits**
 - [ ] RSSD ID, FDIC cert and report date present; entity identifier correct
-- [ ] Balance sheet **RC line 12 = RC line 28** (assets = liabilities + equity)
+- [ ] Balance sheet **RC line 12 = RC line 29** (total assets = total liabilities and equity capital)
 - [ ] RI foots to net income (RIAD4340) on a year-to-date duration context
 - [ ] RC-R capital and ratios reconcile (capital ÷ RWA; leverage)
 - [ ] Instance well-formed and passes CDR **validity and quality edits**
@@ -159,4 +159,4 @@ Checks shown: total assets `RCON2170` 1,000,000,000 = total liabilities `RCON294
 
 ---
 
-*Last updated: 2026-06-20 — FFIEC Call Report forms, the CDR XBRL taxonomy and the validity/quality edits change every quarter; confirm the current report form, MDRM items, taxonomy and edits against FFIEC/CDR instructions before use.*
+*Last updated: 2026-09-27 — FFIEC Call Report forms, the CDR XBRL taxonomy and the validity/quality edits change every quarter; confirm the current report form, MDRM items, taxonomy and edits against FFIEC/CDR instructions before use.*

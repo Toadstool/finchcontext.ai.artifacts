@@ -58,6 +58,7 @@ Customer John A Doe (SSN 123-45-6789, checking 1001, customer since 2019, occupa
 made cash deposits of $9,500 on 2026-03-02, $9,700 on 2026-03-03 and $9,400 on 2026-03-04,
 each just under $10,000. Teller noted customer asked about reporting thresholds.
 Detected by AML monitoring 2026-03-05. Indicators: structuring.
+Account remains open and is under enhanced monitoring.
 ```
 
 ### After extraction + normalization (intermediate)
@@ -81,7 +82,7 @@ Detected by AML monitoring 2026-03-05. Indicators: structuring.
     "fromDate": "2026-03-02",
     "toDate": "2026-03-04",
     "totalAmount": 28600.00,
-    "classifications": [{ "type": "structuring", "subtype": "alters_transaction_below_ctr_threshold" }]
+    "classifications": [{ "type": "structuring", "subtype": "transactions_below_ctr_threshold" }]
   },
   "narrative": "First Example Bank NA is filing this SAR to report cash deposits structured to evade the CTR threshold. Between 03/02/2026 and 03/04/2026, John A Doe made three cash deposits ($9,500; $9,700; $9,400) totaling $28,600 to checking account 1001, each just below $10,000. The customer asked a teller about reporting thresholds. The activity was detected by automated monitoring on 03/05/2026. The account remains open and under enhanced monitoring."
 }
@@ -112,7 +113,7 @@ Detected by AML monitoring 2026-03-05. Indicators: structuring.
         <TotalAmount>28600</TotalAmount>
         <Classification>
           <TypeCode>Structuring</TypeCode>
-          <SubtypeCode>AltersTransactionBelowCTRThreshold</SubtypeCode>
+          <SubtypeCode>TransactionsBelowCTRThreshold</SubtypeCode>
         </Classification>
       </SuspiciousActivity>
       <Narrative>First Example Bank NA is filing this SAR to report cash deposits structured to evade the CTR threshold. Between 03/02/2026 and 03/04/2026, John A Doe made three cash deposits ($9,500; $9,700; $9,400) totaling $28,600 to checking account 1001, each just below $10,000. The customer asked a teller about reporting thresholds. The activity was detected by automated monitoring on 03/05/2026. The account remains open and under enhanced monitoring.</Narrative>
@@ -160,7 +161,7 @@ EFilingBatchXML
 
 | Type | Examples of subtypes |
 |---|---|
-| `Structuring` | Alters/cancels transaction to avoid CTR or BSA recordkeeping threshold |
+| `Structuring` | Alters/cancels transaction to avoid CTR or BSA recordkeeping requirement; transaction(s) below the CTR or BSA recordkeeping threshold; suspicious customer inquiry about BSA requirements |
 | `MoneyLaundering` | Funnel account, trade-based, suspicious EFT/wire, shell-company activity |
 | `Fraud` | ACH, check, credit/debit card, wire, mail, healthcare, securities |
 | `IdentityTheft` | Account takeover, synthetic identity |
@@ -172,7 +173,7 @@ EFilingBatchXML
 
 ## Calculation rules
 
-- **Deadline** = date of initial detection + **30 calendar days** (+ **60** only if no subject is identified).
+- **Deadline** = date of initial detection + **30 calendar days** (**60** days in total, only if no subject is identified).
 - **TotalAmount** = sum of every transaction in the activity date range; recompute from the transaction list, never copy a case-file total.
 - One SAR covers **one continuing pattern**: for continuing activity, file follow-up SARs every **120 days** covering the new period, and say so in the narrative.
 - Threshold check by filer type: bank $5,000 (suspect known) / $25,000 (unknown); MSB $2,000; insider abuse any amount. If below threshold, tell the user filing is voluntary.
@@ -189,4 +190,4 @@ EFilingBatchXML
 - [ ] Filing deadline computed from the detection date (30/60 days) and reported to the user
 - [ ] XML well-formed and validated against the current FinCEN SAR schema before BSA E-Filing submission
 
-*Last updated: 2026-07-04 — verify the FinCEN SAR (Form 111) BSA E-Filing XML schema version, activity type/subtype code list and filer thresholds against bsaefiling.fincen.gov before submitting.*
+*Last updated: 2026-09-27 — verify the FinCEN SAR (Form 111) BSA E-Filing XML schema version, activity type/subtype code list and filer thresholds against bsaefiling.fincen.gov before submitting.*

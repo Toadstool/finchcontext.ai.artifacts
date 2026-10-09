@@ -96,6 +96,7 @@ IDRResponse
 ```
 Form 4564 — IDR No. LBI-2026-014, issued 2026-02-02, response due 2026-03-04
 Examiner: RA J. Okafor | Taxpayer: Meridian Manufacturing Inc | Tax period: 2023
+Production (Bates) prefix: MERID
 Requests:
   1. Trial balance and general ledger for FY2023.
   2. All intercompany service agreements in effect during FY2023.
@@ -104,7 +105,7 @@ Documents:
   D-100 FY2023 Trial Balance (PDF, 4 pages)
   D-101 FY2023 General Ledger (PDF, 220 pages)
   D-110 Intercompany Services Agreement - ParentCo (PDF, 12 pages)
-  D-120 TP study memo - draft (PDF, 30 pages) [counsel: privileged]
+  D-120 TP study memo - draft (PDF, 30 pages) [counsel: privileged, attorney work product]
 ```
 
 ### After extraction + normalization (intermediate)
