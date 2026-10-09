@@ -51,13 +51,14 @@ If a required field (invoice number, client ID, line total) is missing, **ask** 
 | Invoice number | `INVOICE_NUMBER` |
 | Client ID | `CLIENT_ID` |
 | Matter ID | `LAW_FIRM_MATTER_ID` |
+| Invoice description (or a billing-period summary) | `INVOICE_DESCRIPTION` |
 | Line total | `LINE_ITEM_TOTAL` |
 | UTBMS task code | `LINE_ITEM_TASK_CODE` |
 | UTBMS activity/expense code | `LINE_ITEM_ACTIVITY_CODE` / `LINE_ITEM_EXPENSE_CODE` |
 | Hours / units | `LINE_ITEM_NUMBER_OF_UNITS` |
 | Rate | `LINE_ITEM_UNIT_COST` |
 | Timekeeper | `TIMEKEEPER_ID` / `TIMEKEEPER_NAME` / `TIMEKEEPER_CLASSIFICATION` |
-| GST rate / amount | `LINE_ITEM_TAX_RATE` / `LINE_ITEM_TAX_TOTAL` |
+| GST rate / amount | Forward charge: a separate tax line (`EXP/FEE/INV_ADJ_TYPE` = `E`, e.g. code `E124`); reverse charge: not added to the invoice total, as in the worked example. `LINE_ITEM_TAX_RATE` / `LINE_ITEM_TAX_TOTAL` only if the client's spec adds them (they are not among the 24 LEDES 1998B fields) |
 
 ---
 
@@ -71,7 +72,7 @@ LEDES1998B[]
 ...
 ```
 
-Every data row has the same field count as the header and ends with `[]`.
+Every data row has the same field count as the header (24 in LEDES 1998B) and ends with `[]`.
 
 ---
 
@@ -84,9 +85,11 @@ Every data row has the same field count as the header and ends with `[]`.
 | `L120` | Analysis / strategy |
 | `L210` | Pleadings |
 | `A102` | Research |
+| `A103` | Draft/revise |
 | `A104` | Review/analyze |
 | `E101` | Copying |
 | `E106` | Online research |
+| `E124` | Other (e.g. a separate tax line, where GST is charged on the invoice) |
 
 ### Indian GST on legal services (illustrative)
 
@@ -114,7 +117,7 @@ Every data row has the same field count as the header and ends with `[]`.
 ```
 Invoice INV-2026-118, date 2026-02-28, client ZENCORP, matter ZC-77, firm 30012 (INR, intra-state MH, GST 18% RCM)
   2026-02-05 TK R.Iyer (Partner, ID 7001) L120/A104 advisory note 4.0h @ 12,000.00
-  2026-02-11 TK S.Khan (Associate, ID 7012) L210/A102 draft petition 6.0h @ 6,000.00
+  2026-02-11 TK S.Khan (Associate, ID 7012) L210/A103 draft petition 6.0h @ 6,000.00
   Disbursement 2026-02-14 E106 online research 1 unit @ 2,500.00
 ```
 
@@ -122,13 +125,13 @@ Invoice INV-2026-118, date 2026-02-28, client ZENCORP, matter ZC-77, firm 30012 
 
 ```
 LEDES1998B[]
-INVOICE_DATE|INVOICE_NUMBER|CLIENT_ID|LAW_FIRM_MATTER_ID|INVOICE_TOTAL|BILLING_START_DATE|BILLING_END_DATE|LINE_ITEM_NUMBER|EXP/FEE/INV_ADJ_TYPE|LINE_ITEM_NUMBER_OF_UNITS|LINE_ITEM_ADJUSTMENT_AMOUNT|LINE_ITEM_TOTAL|LINE_ITEM_DATE|LINE_ITEM_TASK_CODE|LINE_ITEM_EXPENSE_CODE|LINE_ITEM_ACTIVITY_CODE|TIMEKEEPER_ID|LINE_ITEM_DESCRIPTION|LAW_FIRM_ID|LINE_ITEM_UNIT_COST|TIMEKEEPER_NAME|TIMEKEEPER_CLASSIFICATION|CLIENT_MATTER_ID[]
-20260228|INV-2026-118|ZENCORP|ZC-77|86500.00|20260201|20260228|1|F|4.00|0.00|48000.00|20260205|L120||A104|7001|Advisory note|30012|12000.00|R.Iyer|Partner|ZC-77[]
-20260228|INV-2026-118|ZENCORP|ZC-77|86500.00|20260201|20260228|2|F|6.00|0.00|36000.00|20260211|L210||A102|7012|Draft petition|30012|6000.00|S.Khan|Associate|ZC-77[]
-20260228|INV-2026-118|ZENCORP|ZC-77|86500.00|20260201|20260228|3|E|1.00|0.00|2500.00|20260214||E106||7012|Online research|30012|2500.00|S.Khan|Associate|ZC-77[]
+INVOICE_DATE|INVOICE_NUMBER|CLIENT_ID|LAW_FIRM_MATTER_ID|INVOICE_TOTAL|BILLING_START_DATE|BILLING_END_DATE|INVOICE_DESCRIPTION|LINE_ITEM_NUMBER|EXP/FEE/INV_ADJ_TYPE|LINE_ITEM_NUMBER_OF_UNITS|LINE_ITEM_ADJUSTMENT_AMOUNT|LINE_ITEM_TOTAL|LINE_ITEM_DATE|LINE_ITEM_TASK_CODE|LINE_ITEM_EXPENSE_CODE|LINE_ITEM_ACTIVITY_CODE|TIMEKEEPER_ID|LINE_ITEM_DESCRIPTION|LAW_FIRM_ID|LINE_ITEM_UNIT_COST|TIMEKEEPER_NAME|TIMEKEEPER_CLASSIFICATION|CLIENT_MATTER_ID[]
+20260228|INV-2026-118|ZENCORP|ZC-77|86500.00|20260201|20260228|February 2026 fees and disbursements|1|F|4.00|0.00|48000.00|20260205|L120||A104|7001|Advisory note|30012|12000.00|R.Iyer|Partner|ZC-77[]
+20260228|INV-2026-118|ZENCORP|ZC-77|86500.00|20260201|20260228|February 2026 fees and disbursements|2|F|6.00|0.00|36000.00|20260211|L210||A103|7012|Draft petition|30012|6000.00|S.Khan|Associate|ZC-77[]
+20260228|INV-2026-118|ZENCORP|ZC-77|86500.00|20260201|20260228|February 2026 fees and disbursements|3|E|1.00|0.00|2500.00|20260214||E106||7012|Online research|30012|2500.00|S.Khan|Associate|ZC-77[]
 ```
 
-Checks shown: fee line 1 = 4.0 × 12,000 = 48,000; fee line 2 = 6.0 × 6,000 = 36,000; expense = 1 × 2,500 = 2,500; invoice total 86,500.00 = Σ line totals (GST 18% under reverse charge is remitted by the client and carried per the client's convention, not added to the firm's collectible total); every row matches the header field count and ends with `[]`.
+Checks shown: fee line 1 = 4.0 × 12,000 = 48,000; fee line 2 = 6.0 × 6,000 = 36,000; expense = 1 × 2,500 = 2,500; invoice total 86,500.00 = Σ line totals (GST 18% under reverse charge is remitted by the client and carried per the client's convention, not added to the firm's collectible total); every row has the header's 24 fields and ends with `[]`.
 
 ---
 
@@ -143,4 +146,4 @@ Checks shown: fee line 1 = 4.0 × 12,000 = 48,000; fee line 2 = 6.0 × 6,000 = 3
 
 ---
 
-*Last updated: 2026-06-20 — UTBMS code sets, client LEDES field requirements and Indian GST treatment of legal services (including reverse charge) change; confirm the client's LEDES 1998B field map, the UTBMS version and the correct GST treatment before submitting.*
+*Last updated: 2026-09-27 — UTBMS code sets, client LEDES field requirements and Indian GST treatment of legal services (including reverse charge) change; confirm the client's LEDES 1998B field map, the UTBMS version and the correct GST treatment before submitting.*

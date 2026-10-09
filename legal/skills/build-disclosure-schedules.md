@@ -66,9 +66,9 @@ If a rep calls for a schedule but no exceptions are supplied, **ask** or mark "N
 
 ```
 SPA reps calling for schedules:
- §3.7 Material Contracts — exceptions: MSA Atlas/Beacon (change-of-control termination) [DR-3.4a]
+ §3.7 Material Contracts — exceptions: MSA Atlas Corp / Beacon LLC dated 2026-03-01 (customer may terminate on a change of control) [DR-3.4a]
  §3.9 Litigation — exceptions: none
- §3.12 Intellectual Property — exceptions: 2 founder IP assignments outstanding [DR-5.1]
+ §3.12 Intellectual Property — exceptions: IP assignments outstanding for 2 founders (J. Okafor; M. Diaz), executed assignments to be delivered at or before Closing [DR-5.1]
 ```
 
 ### Output — disclosure schedules (Markdown)

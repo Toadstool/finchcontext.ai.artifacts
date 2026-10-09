@@ -70,9 +70,9 @@ If a document's workstream or an issue's severity is unclear, **ask** — do not
 ```
 Target: Beacon LLC. Buy-side diligence.
  DR-1.2 Cap table (corporate) — clean
- DR-3.4 Top-10 customer contracts (commercial) — DR-3.4a has change-of-control termination → red flag (high; affects deal certainty)
- DR-5.1 IP assignment agreements (IP) — 2 founders' assignments missing → follow-up
- DR-7.3 Data processing agreements (data/privacy) — no SCCs for US transfer → red flag (medium)
+ DR-3.4 Top-10 customer contracts (commercial) — DR-3.4a has change-of-control termination → red flag (high; affects deal certainty / value)
+ DR-5.1 IP assignment agreements (IP) — 2 founders' assignments missing → red flag (medium; IP ownership) + follow-up
+ DR-7.3 Data processing agreements (data/privacy) — no SCCs for US transfer → red flag (medium; compliance risk / condition)
 ```
 
 ### Output — due-diligence index (CSV)
@@ -80,7 +80,7 @@ Target: Beacon LLC. Buy-side diligence.
 ```csv
 DOC_REF,TITLE,WORKSTREAM,ISSUE,SEVERITY,IMPACT,FOLLOW_UP
 DR-1.2,Cap table,Corporate,,,,
-DR-3.4,"Top-10 customer contracts",Commercial,"Change-of-control termination in a top customer contract",high,"Deal certainty / value",
+DR-3.4,"Top-10 customer contracts",Commercial,"Change-of-control termination in a top customer contract (DR-3.4a)",high,"Deal certainty / value",
 DR-5.1,IP assignment agreements,IP,"Two founders' IP assignments missing",medium,"IP ownership","Request executed founder assignments"
 DR-7.3,Data processing agreements,Data/Privacy,"No SCCs for US transfer",medium,"Compliance risk / condition",
 ```

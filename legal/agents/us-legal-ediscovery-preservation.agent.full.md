@@ -294,7 +294,7 @@ Summary:
 
 ```
 Matter 2025-014 (hold issued 2025-03-01, ACTIVE) — 12 custodians, grace 5 business days
-Summary: 10/12 acknowledged (83%); 2 overdue; 1 in escalation; 1 departed-at-risk
+Summary: 9/12 acknowledged (75%); 2 overdue; 1 in escalation; 1 departed-at-risk
 Exceptions:
   R. Roe      overdue 9 days, 2 reminders → ESCALATE (system hold applied, so data preserved)
   T. Smith    not acknowledged, DEPARTED 2025-04-15 → DEPARTED-AT-RISK: confirm mailbox was
@@ -317,7 +317,7 @@ Exceptions:
 
 ---
 
-*Last updated: 2026-05-31 — confirm grace-period and escalation thresholds with counsel; the report supports a reasonable-steps showing under FRCP 37(e) but does not itself satisfy the preservation duty. Verify hold-system export fields against your platform (Exterro/Relativity/ZL/Purview).*
+*Last updated: 2026-09-27 — confirm grace-period and escalation thresholds with counsel; the report supports a reasonable-steps showing under FRCP 37(e) but does not itself satisfy the preservation duty. Verify hold-system export fields against your platform (Exterro/Relativity/ZL/Purview).*
 
 > **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
 
@@ -596,20 +596,23 @@ If a required count or rate is missing, **ask** — do not assume a de-dup rate 
 
 | From the source | → Report field |
 |---|---|
+| Matter name, scope, date range | `matter{}` (`name`, `scope`, `dateRange`) |
+| Collected totals | `collected{}` (`totalDocs`, `totalGB`) |
 | Per-custodian counts | `custodians[]` |
 | Source volumes | `sources[]` |
 | File-type counts | `fileTypes{}` |
-| Cull rates | `culling{}` |
+| Cull rates | `cullFunnel[]` (one entry per stage: `stage`, `rate`, `docs`) |
 | Remaining after cull | `reviewPopulation` |
-| Rate / unit cost | `costModel{}` → `estimatedCost` |
+| Rate / unit cost | `costModel{}` (`reviewHours`, `reviewCost`, `hostingMonthly`, plus the rates used) |
 
 ---
 
 ## Calculation rules
 
-- **Cull funnel** is sequential: `afterDedup = total × (1 − dedupPct)`, then NIST, then date range, then keyword.
+- **Cull funnel** is sequential: `afterDedup = total × (1 − dedupPct)`, then NIST and date range the same way (`× (1 − pct)`), then keyword, which keeps only the hits (`afterKeyword = afterDateRange × keywordHitPct`). Each `cullFunnel[].rate` is the fraction removed at that stage (keyword stage: `1 − keywordHitPct`).
 - **Review population** = documents surviving all applied cull stages.
 - **Review hours** = review population ÷ docs-per-hour; **review cost** = hours × hourly rate (or population × per-doc rate).
+- **Hosting per month** = hosted GB × $/GB/month (the worked example hosts the full 180 GB collected).
 - Recompute every figure from the inputs; flag any total that does not reconcile.
 
 ---
@@ -667,7 +670,7 @@ Checks shown: dedup 250,000 × 0.70 = 175,000; NIST × 0.95 = 166,250; date-rang
 
 ---
 
-*Last updated: 2026-06-20 — EDA culling assumptions and unit costs are matter-specific; confirm de-dup/NIST/date/keyword rates and review/hosting rates with the team, and align the funnel to the EDRM and the Legal Data Intelligence model before relying on the projection.*
+*Last updated: 2026-09-27 — EDA culling assumptions and unit costs are matter-specific; confirm de-dup/NIST/date/keyword rates and review/hosting rates with the team, and align the funnel to the EDRM and the Legal Data Intelligence model before relying on the projection.*
 
 > **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
 
@@ -732,16 +735,18 @@ If a hash, count, or transfer record is missing or ambiguous, **ask** — do not
 
 | From the source | → Manifest / log field |
 |---|---|
+| Matter name, collecting party, collection window | `matter.name`, `matter.collectedBy`, `matter.window` |
+| Item reference (`COL-001`, `COL-002`, … one per manifest row) | `items[].id` (repeated in `custodyLog[].item`) |
 | Custodian name | `items[].custodian` |
 | Data source + type | `items[].source`, `items[].sourceType` |
 | Tool / method | `items[].method` |
 | Collector | `items[].collectedBy` |
 | Collection date | `items[].collectedOn` |
-| Item & doc counts | `items[].itemCount`, `items[].docCount` |
+| Item & doc counts | `items[].itemCount`; `items[].docCount` only when the tool reports documents separately from items (omitted in the worked example) |
 | Volume | `items[].sizeGB` |
 | Acquisition hash | `items[].hash.value`, `items[].hash.algorithm` |
-| Transfer events | `custodyLog[]` (from, to, at, medium, verifiedHash, match) |
-| Exceptions | `exceptions[]` (item, type, disposition) |
+| Transfer events | `custodyLog[]` (item, from, to, at, medium, verifiedHash, match) |
+| Exceptions | `exceptions[]` (custodian, source, type, disposition) |
 
 ---
 
@@ -772,7 +777,8 @@ If a hash, count, or transfer record is missing or ambiguous, **ask** — do not
 ## Calculation rules
 
 - **Hash match** = acquisition hash equals every later verification hash for the same item (same algorithm). Any mismatch is a blocking flag.
-- **Totals**: `totalItems = Σ items[].itemCount`, `totalDocs = Σ items[].docCount`, `totalGB = Σ items[].sizeGB` (2 decimals). Recompute; never copy a printed grand total.
+- **Totals**: `totals.items = Σ items[].itemCount`, `totals.docs = Σ items[].docCount` (only when `docCount` is reported), `totals.sizeGB = Σ items[].sizeGB` (2 decimals). Recompute; never copy a printed grand total.
+- **Flags**: `totals.hashMismatches` = number of `custodyLog[]` events with `match: false`; `totals.openExceptions` = number of `exceptions[]` not yet resolved.
 - **Chain completeness**: every item must have an unbroken, chronologically ordered custody chain from acquisition to current holder — a gap (receiving party of one event ≠ releasing party of the next) is a flag.
 
 ---
@@ -839,7 +845,7 @@ Checks shown: totals 48,210 + 12,050 + 30,400 = 90,660 items; 22.40 + 9.10 + 3.7
 
 ---
 
-*Last updated: 2026-07-11 — collection tooling and hash conventions vary by vendor; confirm the tool's export fields and the receiving party's verification procedure, and align the manifest with the matter's FRCP 26(f) ESI protocol before certifying.*
+*Last updated: 2026-09-27 — collection tooling and hash conventions vary by vendor; confirm the tool's export fields and the receiving party's verification procedure, and align the manifest with the matter's FRCP 26(f) ESI protocol before certifying.*
 
 > **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
 

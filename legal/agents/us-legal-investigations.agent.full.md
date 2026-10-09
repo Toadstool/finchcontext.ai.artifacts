@@ -85,7 +85,7 @@ If the privilege posture or who directs the work is unclear, **ask** — privile
 | From the source | → Memo section |
 |---|---|
 | Allegation summary | Background / Trigger |
-| Questions to answer | Issues & Scope |
+| Questions to answer | Issues |
 | Units/period/geos | Scope |
 | Custodians/systems | Preservation & Collection |
 | Interviewees | Interview Plan (with Upjohn) |
@@ -203,6 +203,7 @@ Convert reviewed facts and documents into a sourced investigation chronology —
 
 | Group | Fields |
 |---|---|
+| Matter | matter name or number |
 | Event | date (and time if known), description |
 | Actors | people/entities involved |
 | Source | document id / Bates / interview reference |
@@ -227,6 +228,7 @@ If a fact has no source, **ask** or mark it `source: unverified` — never prese
 
 | From the source | → Entry field |
 |---|---|
+| Matter name/number | `matter` (top level, once per chronology) |
 | Event date | `date` |
 | Description | `event` |
 | People involved | `actors[]` |
@@ -249,8 +251,9 @@ If a fact has no source, **ask** or mark it `source: unverified` — never prese
 ### Input — reviewed facts
 
 ```
+Matter: Project Atlas
 2025-03-14  email ACME000412: A.Chen to R.Patel proposing an off-policy discount  (issue: approval)  HOT
-2025-03-15  CRM note OPP-8891: discount applied to Q1 deal  (issue: revenue)
+2025-03-15  CRM note OPP-8891: discount applied to Q1 deal by R.Patel  (issue: revenue)
 2025-03-18  interview INT-03: Patel says he "did not approve" the discount  (issue: approval)  CONFLICT
 ```
 
@@ -394,10 +397,12 @@ If the Upjohn warning status is unknown, **ask** — its presence is material to
 ### Input — interview notes
 
 ```
-Witness: R. Patel, Deal Desk Analyst. Date 2026-02-26. Interviewers: J. Okafor (counsel), L. Sims.
-Upjohn given and acknowledged. Topics: discount approvals, the Q1 deal, communications with A. Chen.
-Notes: Patel says he applied the discount after Chen's email; believed it was approved; "I never
-sign off on pricing myself." Will provide the approval thread. Calm, cooperative.
+Witness: R. Patel, Deal Desk Analyst. Date 2026-02-26, remote (video). Interviewers: J. Okafor
+(counsel), L. Sims (investigator). Upjohn given and acknowledged. Topics: discount approvals, the
+Q1 deal, communications with A. Chen.
+Notes: Patel says he applied the discount after Chen's email proposing it; believed Chen had approved
+it; "I never sign off on pricing myself." Will provide the approval email thread. Calm, cooperative.
+Open: reconcile with CRM note OPP-8891; possible re-interview after document review.
 ```
 
 ### Output — interview memo (Markdown)

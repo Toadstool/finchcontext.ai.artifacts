@@ -324,7 +324,7 @@ Filed with the licensing authority and kept current as ownership changes.
 ## Structure (documents → index)
 ```
 Per document (rendered as PDF/A) and one CSV row (following IBA Art. 3 fields):
-  DocID                exhibit / bates reference (unique, sequential)
+  DocID                exhibit / Bates reference (unique, sequential)
   Filename             the PDF/A file name
   Date                 document date (ISO YYYY-MM-DD)
   Author / From        author or sender
@@ -384,7 +384,7 @@ The PDF/A set plus the metadata CSV is exchanged per the production order / Redf
 **Region:** uae  
 **Skill ID:** `547b8f73-010d-4eb9-bc79-7fb2f2887c16`
 
-حوّل ساعات العمل والمصروفات القانونية في الإمارات إلى فاتورة LEDES 1998B — ملف نصي مفصول بالشرطة العمودية بترتيب حقول ثابت ولجنة LEDES، مع أكواد UTBMS للمهام والأنشطة والمصروفات، وأسطر الأتعاب والمصروفات وحسابها، وإجمالي الفاتورة، وثبات العملة (دولار أمريكي أو درهم)، وبيانات القائم بالعمل ومعرّفات العميل والقضية، لاستخدام الإدارات القانونية للشركات ومكاتب المحاماة، مع مثال
+حوّل ساعات العمل والمصروفات القانونية في الإمارات إلى فاتورة LEDES 1998B — ملف نصي مفصول بالشرطة العمودية بترتيب حقول ثابت وفق مواصفة لجنة LEDES، مع أكواد UTBMS للمهام والأنشطة والمصروفات، وأسطر الأتعاب والمصروفات وحسابها، وإجمالي الفاتورة، وثبات العملة (دولار أمريكي أو درهم)، وبيانات القائم بالعمل ومعرّفات العميل والقضية، لاستخدام الإدارات القانونية للشركات ومكاتب المحاماة، مع مثال
 
 **Full skill instructions — إنشاء فاتورة قانونية بصيغة LEDES 1998B (UTBMS، بالدولار/الدرهم):**
 
@@ -394,10 +394,10 @@ The PDF/A set plus the metadata CSV is exchanged per the production order / Redf
 
 **Region:** United Arab Emirates
 **Category:** Legal / Arbitration
-**Does:** Takes a law firm's (or in-house team's) recorded time and expenses for a UAE matter and assembles the **LEDES 1998B** electronic invoice — the pipe-delimited fixed-layout file, coded with **UTMBS** task/activity/expense codes, that corporate clients ingest into e-billing systems.
+**Does:** Takes a law firm's (or in-house team's) recorded time and expenses for a UAE matter and assembles the **LEDES 1998B** electronic invoice — the pipe-delimited fixed-layout file, coded with **UTBMS** task/activity/expense codes, that corporate clients ingest into e-billing systems.
 **Spec:** LEDES Oversight Committee — **LEDES 1998B** (pipe-delimited) using **UTBMS** code sets, in **USD or AED** (current version)
 
-> **LEDES 1998B** is the long-standing pipe-delimited legal e-billing format published by the LEDES Oversight Committee. Each line item carries a **UTBMS** task code (e.g. L-series litigation / B-series business) and an activity or expense code. UAE corporate legal departments and outside counsel use it for matter billing; amounts are commonly in **USD** for international clients or **AED** for local billing. Field names below follow the LEDES 1998B record layout, not a verbatim schema.
+> **LEDES 1998B** is the long-standing pipe-delimited legal e-billing format published by the LEDES Oversight Committee. Each line item carries a **UTBMS** task code (e.g. L-series litigation / B-series bankruptcy) and an activity or expense code. UAE corporate legal departments and outside counsel use it for matter billing; amounts are commonly in **USD** for international clients or **AED** for local billing. Field names below follow the LEDES 1998B record layout, not a verbatim schema.
 
 ---
 ## When this applies
@@ -411,55 +411,60 @@ The PDF/A set plus the metadata CSV is exchanged per the production order / Redf
 File header (following the form):
   LEDES1998B[]  field-name header line, then one [] -terminated line per item
 
-Per line item (key fields):
+Per line item (24 fields, in this order):
   INVOICE_DATE, INVOICE_NUMBER
   CLIENT_ID, LAW_FIRM_MATTER_ID, INVOICE_TOTAL
-  BILLING_START_DATE, BILLING_END_DATE
+  BILLING_START_DATE, BILLING_END_DATE, INVOICE_DESCRIPTION
   LINE_ITEM_NUMBER
   EXP/FEE/INV_ADJ_TYPE          F = fee, E = expense
   LINE_ITEM_NUMBER_OF_UNITS     hours (fees) / quantity (expenses)
-  LINE_ITEM_ADJUSTMENT_AMOUNT
-  LINE_ITEM_TOTAL               units x rate (- adjustments)
+  LINE_ITEM_ADJUSTMENT_AMOUNT   negative for a write-down, 0.00 if none
+  LINE_ITEM_TOTAL               units x unit cost (+ adjustment)
   LINE_ITEM_DATE
-  LINE_ITEM_TASK_CODE           UTBMS task (e.g. L210, B110)
-  LINE_ITEM_ACTIVITY_CODE       UTBMS activity (A101...) / expense (E101...)
-  TIMEKEEPER_ID, TIMEKEEPER_NAME, TIMEKEEPER_CLASSIFICATION
+  LINE_ITEM_TASK_CODE           UTBMS task (e.g. L210, B110), fee lines
+  LINE_ITEM_EXPENSE_CODE        UTBMS expense (E101...), expense lines
+  LINE_ITEM_ACTIVITY_CODE       UTBMS activity (A101...), fee lines
+  TIMEKEEPER_ID
   LINE_ITEM_DESCRIPTION
-  LAW_FIRM_ID, CLIENT_MATTER_ID, RATE
+  LAW_FIRM_ID
+  LINE_ITEM_UNIT_COST           hourly rate (fees) / unit price (expenses)
+  TIMEKEEPER_NAME, TIMEKEEPER_CLASSIFICATION
+  CLIENT_MATTER_ID
 ```
 
 ---
 ## Data rules
 - **Pipe-delimited, fixed field order:** the file begins with `LEDES1998B[]`, then the field-name header, then each record terminated by `[]`; field order must match the header exactly or the e-billing system rejects it.
-- **UTBMS coding required:** every fee line carries a **task code** (litigation L-series, e.g. L210; business B-series, e.g. B110) and an **activity code** (A-series); expense lines carry an **expense code** (E-series).
-- **Math must foot:** `LINE_ITEM_TOTAL = units × RATE − adjustments`; **INVOICE_TOTAL = Σ line-item totals**; fees vs. expenses flagged correctly (F/E).
+- **UTBMS coding required:** every fee line carries a **task code** (litigation L-series, e.g. L210; bankruptcy B-series, e.g. B110) and an **activity code** (A-series); expense lines carry an **expense code** (E-series).
+- **Math must foot:** `LINE_ITEM_TOTAL = units × LINE_ITEM_UNIT_COST + LINE_ITEM_ADJUSTMENT_AMOUNT` (adjustments negative for write-downs); **INVOICE_TOTAL = Σ line-item totals**; fees vs. expenses flagged correctly (F/E).
 - **Currency consistency:** all amounts in a single currency per invoice — **USD** for international clients or **AED** for local — matching the engagement terms; do not mix.
-- **Timekeeper integrity:** each fee line ties to a valid **TIMEKEEPER_ID**, name and classification (partner/associate/paralegal) with the agreed **RATE**.
+- **Timekeeper integrity:** each fee line ties to a valid **TIMEKEEPER_ID**, name and classification (partner/associate/paralegal) with the agreed hourly rate in **LINE_ITEM_UNIT_COST**.
 - **Identifiers:** CLIENT_ID, LAW_FIRM_MATTER_ID / CLIENT_MATTER_ID and INVOICE_NUMBER must match the client's records; VAT, where applicable, is handled per the client's e-billing configuration.
 
 ---
 ## Worked example (outline)
 ```
 LEDES1998B[]
-INVOICE_DATE|INVOICE_NUMBER|CLIENT_ID|LAW_FIRM_MATTER_ID|INVOICE_TOTAL|...[]
-20260531|INV-7781|ACME-UAE|M-2026-014|3550.00|20260501|20260531|1|F|6.00|0.00|3000.00|20260512|L210|A103|TK-101|A. Counsel|Partner|"Draft Statement of Defence"|FIRMX|M-2026-014|500.00[]
-20260531|INV-7781|ACME-UAE|M-2026-014|3550.00|...|2|E|1.00|0.00|550.00|20260520|...|E118|...|"Arbitration filing fee"|...[]
-Invoice total = 3,550.00 (USD) = 3,000.00 fees + 550.00 expense
+INVOICE_DATE|INVOICE_NUMBER|CLIENT_ID|LAW_FIRM_MATTER_ID|INVOICE_TOTAL|BILLING_START_DATE|BILLING_END_DATE|INVOICE_DESCRIPTION|LINE_ITEM_NUMBER|EXP/FEE/INV_ADJ_TYPE|LINE_ITEM_NUMBER_OF_UNITS|LINE_ITEM_ADJUSTMENT_AMOUNT|LINE_ITEM_TOTAL|LINE_ITEM_DATE|LINE_ITEM_TASK_CODE|LINE_ITEM_EXPENSE_CODE|LINE_ITEM_ACTIVITY_CODE|TIMEKEEPER_ID|LINE_ITEM_DESCRIPTION|LAW_FIRM_ID|LINE_ITEM_UNIT_COST|TIMEKEEPER_NAME|TIMEKEEPER_CLASSIFICATION|CLIENT_MATTER_ID[]
+20260531|INV-7781|ACME-UAE|M-2026-014|3550.00|20260501|20260531|May 2026 fees and expenses|1|F|6.00|0.00|3000.00|20260512|L210||A103|TK-101|Draft Statement of Defence|FIRMX|500.00|A. Counsel|Partner|M-2026-014[]
+20260531|INV-7781|ACME-UAE|M-2026-014|3550.00|20260501|20260531|May 2026 fees and expenses|2|E|1.00|0.00|550.00|20260520||E124|||Arbitration filing fee|FIRMX|550.00|||M-2026-014[]
 ```
+Invoice total = 3,550.00 (USD) = 3,000.00 fees (6.00 h × 500.00) + 550.00 expense; every row has the header's 24 fields and ends with `[]`.
+
 The file is uploaded to the client's e-billing system for review and payment.
 
 ---
 ## Validation checklist
 - [ ] File opens with `LEDES1998B[]` + field-name header; each record terminated by `[]`, field order matching the header
 - [ ] Every fee line has a **UTBMS task + activity code**; expense lines an **E-series** code; F/E flag correct
-- [ ] `LINE_ITEM_TOTAL = units × RATE − adjustments`; **INVOICE_TOTAL = Σ line totals**
+- [ ] `LINE_ITEM_TOTAL = units × LINE_ITEM_UNIT_COST + LINE_ITEM_ADJUSTMENT_AMOUNT`; **INVOICE_TOTAL = Σ line totals**
 - [ ] Single **currency** per invoice (**USD or AED**) matching engagement terms
-- [ ] Valid **TIMEKEEPER_ID** / name / classification and agreed **RATE** per fee line
+- [ ] Valid **TIMEKEEPER_ID** / name / classification and agreed **LINE_ITEM_UNIT_COST** per fee line
 - [ ] CLIENT_ID, matter IDs and INVOICE_NUMBER match the client's records
 - [ ] Passes the client's e-billing import validation
 
 ---
-*Last updated: 2026-06-04 — confirm the current LEDES 1998B layout and UTBMS code sets against the LEDES Oversight Committee specification, and the client's e-billing requirements (currency, VAT handling), before use.*
+*Last updated: 2026-09-27 — confirm the current LEDES 1998B layout and UTBMS code sets against the LEDES Oversight Committee specification, and the client's e-billing requirements (currency, VAT handling), before use.*
 
 > **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
 

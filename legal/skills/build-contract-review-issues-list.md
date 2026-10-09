@@ -57,7 +57,7 @@ If the playbook lacks a position for a clause present in the contract, **ask** o
 
 ## Calculation rules
 
-- Each reviewed clause yields a `status` of `meets-standard`, `within-fallback`, `deviation`, or `dealbreaker`.
+- Each reviewed clause yields a `status` of `meets-standard`, `within-fallback`, `deviation`, `dealbreaker`, or `no-playbook-position` (the playbook has no position for that clause).
 - **Risk** is taken from the playbook/risk scale; `dealbreaker` items are always escalated.
 - Every `deviation`/`dealbreaker` carries a **redline-ready note** with the preferred position.
 
@@ -70,7 +70,7 @@ If the playbook lacks a position for a clause present in the contract, **ask** o
 ```
 Playbook: Liability cap standard = 12 months' fees (fallback: 24 months; dealbreaker: uncapped).
           Governing law standard = New York (fallback: Delaware; dealbreaker: non-US).
-Contract: Liability uncapped (§11). Governing law: England & Wales (§18). Payment net 60 (no playbook position).
+Contract: Liability uncapped (§11). Governing law: England & Wales (§18). Payment net 60 (§5; no playbook position).
 ```
 
 ### Output — issues list (JSON)
@@ -85,7 +85,7 @@ Contract: Liability uncapped (§11). Governing law: England & Wales (§18). Paym
       "fallback": "Cap = 24 months' fees",
       "status": "dealbreaker",
       "risk": "high",
-      "note": "Reject uncapped liability. Insert cap at 12 months' fees (fallback 24); exclude consequential damages. (§11)"
+      "note": "Reject uncapped liability. Insert cap at 12 months' fees (fallback 24). (§11)"
     },
     {
       "topic": "Governing law",
@@ -103,7 +103,7 @@ Contract: Liability uncapped (§11). Governing law: England & Wales (§18). Paym
       "fallback": null,
       "status": "no-playbook-position",
       "risk": "low",
-      "note": "No playbook position; net 60 is commercially acceptable — confirm with finance. (§5)"
+      "note": "No playbook position for payment terms; refer net 60 to finance and the reviewing lawyer for a position. (§5)"
     }
   ]
 }
@@ -124,4 +124,4 @@ Checks shown: the uncapped liability and non-US governing law are flagged `dealb
 
 ---
 
-*Last updated: 2026-06-20 — review output depends on the organisation's playbook and is not legal advice; confirm risk ratings, fallback acceptability and final positions with the reviewing lawyer, and keep the playbook current.*
+*Last updated: 2026-09-27 — review output depends on the organisation's playbook and is not legal advice; confirm risk ratings, fallback acceptability and final positions with the reviewing lawyer, and keep the playbook current.*

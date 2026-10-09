@@ -253,7 +253,7 @@ If a required field (invoice number, client ID, line total) is missing, **ask** 
 ## Conversion procedure
 
 1. **Read the source** — time/disbursement export (CSV/JSON/pasted).
-2. **Map UTBMS codes** — task (`L`/`A`…), activity (`A1xx`), and expense (`E1xx`) codes per line.
+2. **Map UTBMS codes** — task (`Lxxx`…), activity (`A1xx`), and expense (`E1xx`) codes per line.
 3. **Compute line totals** — fees = hours × rate; expenses = units × rate.
 4. **Apply sales tax** — GST/HST (+ PST/QST where applicable) per province, represented as the client's LEDES spec requires (line tax fields or tax lines).
 5. **Emit the 1998B file** — format id, header row, one `[]`-terminated row per line.
@@ -269,13 +269,14 @@ If a required field (invoice number, client ID, line total) is missing, **ask** 
 | Invoice number | `INVOICE_NUMBER` |
 | Client ID | `CLIENT_ID` |
 | Matter / law-firm matter ID | `LAW_FIRM_MATTER_ID` |
+| Invoice description (or a billing-period summary) | `INVOICE_DESCRIPTION` |
 | Line total | `LINE_ITEM_TOTAL` |
 | UTBMS task code | `LINE_ITEM_TASK_CODE` |
 | UTBMS activity/expense code | `LINE_ITEM_ACTIVITY_CODE` / `LINE_ITEM_EXPENSE_CODE` |
 | Hours / units | `LINE_ITEM_NUMBER_OF_UNITS` |
 | Rate | `LINE_ITEM_UNIT_COST` |
 | Timekeeper | `TIMEKEEPER_ID` / `TIMEKEEPER_NAME` / `TIMEKEEPER_CLASSIFICATION` |
-| Tax rate / amount | `LINE_ITEM_TAX_RATE` / `LINE_ITEM_TAX_TOTAL` |
+| Tax rate / amount | A separate tax line (`EXP/FEE/INV_ADJ_TYPE` = `E`, e.g. code `E124`), as in the worked example; `LINE_ITEM_TAX_RATE` / `LINE_ITEM_TAX_TOTAL` only if the client's spec adds them (they are not among the 24 LEDES 1998B fields) |
 
 ---
 
@@ -289,7 +290,7 @@ LEDES1998B[]
 ...
 ```
 
-Every data row has the same number of `|`-separated fields as the header and ends with `[]`.
+Every data row has the same number of `|`-separated fields as the header (24 in LEDES 1998B) and ends with `[]`.
 
 ---
 
@@ -305,6 +306,7 @@ Every data row has the same number of `|`-separated fields as the header and end
 | `A104` | Review/analyze |
 | `E101` | Copying |
 | `E118` | Litigation support vendors |
+| `E124` | Other (e.g. a separate tax line, where the client's convention uses one) |
 
 ### Canadian sales tax (illustrative)
 
@@ -341,13 +343,14 @@ Invoice 2026-0455, date 2026-02-28, client BELLWOOD, matter BW-1180, firm 12345 
 
 ```
 LEDES1998B[]
-INVOICE_DATE|INVOICE_NUMBER|CLIENT_ID|LAW_FIRM_MATTER_ID|INVOICE_TOTAL|BILLING_START_DATE|BILLING_END_DATE|LINE_ITEM_NUMBER|EXP/FEE/INV_ADJ_TYPE|LINE_ITEM_NUMBER_OF_UNITS|LINE_ITEM_ADJUSTMENT_AMOUNT|LINE_ITEM_TOTAL|LINE_ITEM_DATE|LINE_ITEM_TASK_CODE|LINE_ITEM_EXPENSE_CODE|LINE_ITEM_ACTIVITY_CODE|TIMEKEEPER_ID|LINE_ITEM_DESCRIPTION|LAW_FIRM_ID|LINE_ITEM_UNIT_COST|TIMEKEEPER_NAME|TIMEKEEPER_CLASSIFICATION|CLIENT_MATTER_ID[]
-20260228|2026-0455|BELLWOOD|BW-1180|2350.50|20260201|20260228|1|F|2.00|0.00|900.00|20260203|L120||A104|8801|Review pleadings|12345|450.00|A.Roy|Partner|BW-1180[]
-20260228|2026-0455|BELLWOOD|BW-1180|2350.50|20260201|20260228|2|F|3.50|0.00|1050.00|20260210|L110||A101|8809|Fact investigation|12345|300.00|M.Diallo|Associate|BW-1180[]
-20260228|2026-0455|BELLWOOD|BW-1180|2350.50|20260201|20260228|3|E|400.00|0.00|60.00|20260212||E101||8809|Photocopying|12345|0.15|M.Diallo|Associate|BW-1180[]
+INVOICE_DATE|INVOICE_NUMBER|CLIENT_ID|LAW_FIRM_MATTER_ID|INVOICE_TOTAL|BILLING_START_DATE|BILLING_END_DATE|INVOICE_DESCRIPTION|LINE_ITEM_NUMBER|EXP/FEE/INV_ADJ_TYPE|LINE_ITEM_NUMBER_OF_UNITS|LINE_ITEM_ADJUSTMENT_AMOUNT|LINE_ITEM_TOTAL|LINE_ITEM_DATE|LINE_ITEM_TASK_CODE|LINE_ITEM_EXPENSE_CODE|LINE_ITEM_ACTIVITY_CODE|TIMEKEEPER_ID|LINE_ITEM_DESCRIPTION|LAW_FIRM_ID|LINE_ITEM_UNIT_COST|TIMEKEEPER_NAME|TIMEKEEPER_CLASSIFICATION|CLIENT_MATTER_ID[]
+20260228|2026-0455|BELLWOOD|BW-1180|2271.30|20260201|20260228|February 2026 fees and disbursements|1|F|2.00|0.00|900.00|20260203|L120||A104|8801|Review pleadings|12345|450.00|A.Roy|Partner|BW-1180[]
+20260228|2026-0455|BELLWOOD|BW-1180|2271.30|20260201|20260228|February 2026 fees and disbursements|2|F|3.50|0.00|1050.00|20260210|L110||A101|8809|Fact investigation|12345|300.00|M.Diallo|Associate|BW-1180[]
+20260228|2026-0455|BELLWOOD|BW-1180|2271.30|20260201|20260228|February 2026 fees and disbursements|3|E|400.00|0.00|60.00|20260212||E101||8809|Photocopying|12345|0.15|M.Diallo|Associate|BW-1180[]
+20260228|2026-0455|BELLWOOD|BW-1180|2271.30|20260201|20260228|February 2026 fees and disbursements|4|E|1.00|0.00|261.30|20260228||E124|||HST 13% on fees and disbursements|12345|261.30|||BW-1180[]
 ```
 
-Checks shown: fee line 1 = 2.0 × 450.00 = 900.00; fee line 2 = 3.5 × 300.00 = 1050.00; expense = 400 × 0.15 = 60.00; net fees+disbursements = 2010.00, HST 13% = 261.30 (carried per the client's tax convention) → invoice total 2350.50 reconciles; dates `YYYYMMDD`; every row matches the header field count and ends with `[]`.
+Checks shown: fee line 1 = 2.0 × 450.00 = 900.00; fee line 2 = 3.5 × 300.00 = 1050.00; expense = 400 × 0.15 = 60.00; net fees+disbursements = 2010.00, HST 13% = 261.30, carried as tax line 4 (the "tax lines" option — the 24-field 1998B layout has no tax fields) → Σ line totals = invoice total = 2271.30 reconciles; dates `YYYYMMDD`; every row has the header's 24 fields and ends with `[]`.
 
 ---
 
@@ -362,7 +365,7 @@ Checks shown: fee line 1 = 2.0 × 450.00 = 900.00; fee line 2 = 3.5 × 300.00 = 
 
 ---
 
-*Last updated: 2026-06-20 — UTBMS code sets, client-specific LEDES field requirements and Canadian provincial sales-tax rates change; confirm the client's LEDES 1998B field map, the UTBMS version and the correct provincial tax treatment before submitting.*
+*Last updated: 2026-09-27 — UTBMS code sets, client-specific LEDES field requirements and Canadian provincial sales-tax rates change; confirm the client's LEDES 1998B field map, the UTBMS version and the correct provincial tax treatment before submitting.*
 
 > **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
 
@@ -478,8 +481,8 @@ Affidavit of Documents
 
 ```
 DOC-0001  2025-11-02  Email   relevant, not privileged  "Purchase order, revised"  → produce, Bates BELL000123
-DOC-0014  2025-11-09  Memo    relevant, privileged      solicitor-client legal advice re: claim
-DOC-0027  2025-08-01  Contract  was held, lost in office move 2026-01, no copy retained
+DOC-0014  2025-11-09  Memo    relevant, privileged      "Internal memo re: claim assessment" — solicitor-client legal advice re: claim
+DOC-0027  2025-08-01  Contract  "Executed supply contract" — was held, lost in office move 2026-01, no copy retained
 ```
 
 ### Output — Affidavit of Documents schedule (CSV)

@@ -35,7 +35,7 @@ If the period or scope is unclear, **ask** — totals must tie to a defined peri
 
 1. **Read the source** — e-billing data (CSV/JSON/pasted).
 2. **Aggregate** — total spend; by matter, firm, practice, timekeeper level.
-3. **Compute rates** — blended rate = fees ÷ hours per dimension.
+3. **Compute rates** — blended rate = hourly fees ÷ hours per dimension (AFA fees are excluded from the rate base).
 4. **Mix** — hourly vs AFA share.
 5. **Variance** — actual vs budget where budgets supplied.
 6. **Emit the summary** and **validate** that breakdowns reconcile to the total.
@@ -57,7 +57,7 @@ If the period or scope is unclear, **ask** — totals must tie to a defined peri
 
 ## Calculation rules
 
-- **Blended rate** = fees ÷ hours (per dimension).
+- **Blended rate** = hourly fees ÷ hours (per dimension); AFA fees are excluded from the rate base — state this methodology.
 - Each breakdown's amounts **sum to the total spend** (within rounding).
 - **AFA share** = AFA fees ÷ total fees; **budget variance** = actual − budget.
 - Recompute every figure; flag any breakdown that does not reconcile.
@@ -83,7 +83,7 @@ Period 2026-Q1, USD.
   "currency": "USD",
   "totalSpend": 500000,
   "byFirm": [
-    { "firm": "Firm A", "spend": 350000, "hours": 560, "blendedRate": 625.00 },
+    { "firm": "Firm A", "spend": 350000, "hours": 560, "blendedRate": 464.29 },
     { "firm": "Firm B", "spend": 150000, "hours": 300, "blendedRate": 500.00 }
   ],
   "byPractice": [
@@ -106,11 +106,11 @@ Checks shown: total spend $500,000 = byFirm (350k + 150k) = byPractice (350k + 1
 
 - [ ] Totals tie to a **defined period and population**; nothing fabricated
 - [ ] Each breakdown (firm, practice, level) **sums to total spend** within rounding
-- [ ] Blended rates = fees ÷ hours; AFA share computed
+- [ ] Blended rates = hourly fees ÷ hours; AFA share computed
 - [ ] Budget variance = actual − budget where budgets supplied
 - [ ] Output is valid JSON; methodology (e.g. AFA exclusion from rate base) stated
 - [ ] Discrepancies flagged rather than smoothed
 
 ---
 
-*Last updated: 2026-06-20 — spend metrics depend on the completeness of the e-billing data and the chosen methodology (rate base, AFA treatment); confirm the period, scope and definitions with legal operations before relying on the analytics.*
+*Last updated: 2026-09-27 — spend metrics depend on the completeness of the e-billing data and the chosen methodology (rate base, AFA treatment); confirm the period, scope and definitions with legal operations before relying on the analytics.*
