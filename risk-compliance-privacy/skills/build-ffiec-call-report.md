@@ -143,7 +143,7 @@ RSSD 1234567, FDIC cert 56789, Sample National Bank, FFIEC 041, report date 2026
 </xbrli:xbrl>
 ```
 
-Checks shown: total assets `RCON2170` 1,000,000,000 = total liabilities `RCON2948` 900,000,000 + total equity `RCON3210` 100,000,000; net income `RIAD4340` reported on a year-to-date **duration** context while balance-sheet items use an **instant** context.
+Checks shown: total assets `RCON2170` 1,000,000,000 = total liabilities `RCON2948` 900,000,000 + total bank equity capital `RCON3210` 100,000,000 (equal to total equity capital, as the example has no noncontrolling interests); net income `RIAD4340` reported on a year-to-date **duration** context while balance-sheet items use an **instant** context.
 
 ---
 
