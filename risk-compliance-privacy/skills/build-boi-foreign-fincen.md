@@ -55,10 +55,10 @@ Reporting company:
   U.S. registration = Delaware
   TIN = foreign tax ID (issuing country GB) / EIN if assigned
   U.S. address = 100 Market St, Wilmington DE 19801
-Company applicant: (registered after 2024-01-01) Jane Roe, DOB, address,
+Company applicant: (registered on/after 2024-01-01) Jane Roe, DOB, address,
   UK passport #, image
 Beneficial owner: John Smith — 40% ownership + CEO (substantial control)
-  DOB, residential address, US passport #, image
+  DOB, residential address, UK passport #, image
 ```
 Submitted through the FinCEN BOI E-Filing System as a BOIR — **only if** the foreign-company obligation applies and no exemption is available.
 
@@ -74,4 +74,4 @@ Submitted through the FinCEN BOI E-Filing System as a BOIR — **only if** the f
 - [ ] Update/correction filed within **30 days**; submitted via FinCEN BOI E-Filing System
 
 ---
-*Last updated: 2026-06-04 — LOW confidence: the March 2025 interim final rule exempts U.S.-formed entities and the foreign-company obligation remains subject to litigation and possible rulemaking. Confirm whether any filing obligation exists, plus element names, the current BOIR schema, exemptions, and deadlines, against current FinCEN BOI E-Filing guidance (fincen.gov) and counsel before use.*
+*Last updated: 2026-09-27 — LOW confidence: the March 2025 interim final rule exempts U.S.-formed entities and the foreign-company obligation remains subject to litigation and possible rulemaking. Confirm whether any filing obligation exists, plus element names, the current BOIR schema, exemptions, and deadlines, against current FinCEN BOI E-Filing guidance (fincen.gov) and counsel before use.*

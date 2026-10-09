@@ -72,8 +72,8 @@ If identity is unverified or scope is ambiguous, **ask** — the clock starts on
 ```
 Requester: J. Adeyemi (employee). Received 2026-02-03, identity verified 2026-02-04.
 Searched: HR system, email, case notes; terms {Adeyemi, employee id 4471}.
-Docs: D-01 appraisal (discloses); D-02 email mentioning a colleague (redact third-party);
-      D-03 legal advice on a grievance (withhold — legal privilege).
+Docs: D-01 appraisal, from HR (discloses); D-02 email mentioning a colleague, from email (redact third-party);
+      D-03 legal advice on a grievance, from case notes (withhold — legal privilege).
 ```
 
 ### Output — DSAR response & disclosure log (JSON)

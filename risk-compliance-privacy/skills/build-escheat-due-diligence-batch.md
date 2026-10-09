@@ -82,7 +82,7 @@ Springfield, IL 62704
 
 RE: Unclaimed property notice — uncashed check, $410.00
 
-Our records show check no. 10218 issued to you on 2023-04-15 for $410.00
+Our records show a check issued to you on 2023-04-15 for $410.00
 remains uncashed. Under the Illinois Revised Uniform Unclaimed Property Act,
 we must transfer this property to the Illinois State Treasurer as unclaimed
 property unless you contact us by 2026-10-02.
@@ -117,9 +117,9 @@ Due-diligence batch
 
 | Code | Property | Typical dormancy |
 |---|---|---|
-| `CK` (CK01…) | Uncashed vendor/payroll checks | 3–5 years (payroll often 1) |
+| `CK` (CK01…) | Uncashed vendor checks (payroll checks are `MS01`) | 3–5 years |
 | `AC` (AC01…) | Bank deposit accounts | 3–5 years |
-| `MS` (MS01…) | Misc. outstanding credits, AR credit balances | 3 years |
+| `MS` (MS01…) | Wages/payroll (`MS01`), misc. outstanding credits, AR credit balances | 3 years (payroll often 1) |
 | `SC` (SC01…) | Securities / dividends | 3 years |
 | `IN` (IN01…) | Insurance proceeds | 3 years (5 in some states) |
 
@@ -153,4 +153,4 @@ Due-diligence batch
 - [ ] Response statuses update the routing; responded lines removed from the report
 - [ ] Reconciliation ties: population, letter and skip counts/amounts sum; expected report total matches the NAUPA II skill's SUMINFO
 
-*Last updated: 2026-07-04 — dormancy periods, thresholds and letter windows are state law and change; verify each state's current unclaimed-property statute (and the NAUPA property-code list) before mailing.*
+*Last updated: 2026-09-27 — dormancy periods, thresholds and letter windows are state law and change; verify each state's current unclaimed-property statute (and the NAUPA property-code list) before mailing.*

@@ -24,11 +24,13 @@
 report
   rentity_id, rentity_branch          reporting entity ID + branch (FIU-assigned)
   submission_code (E = electronic), report_code (STR / SAR)
-  entity_reference, FIU_ref_number
+  entity_reference, fiu_ref_number
+  submission_date, currency_code_local (AED)
+  reporting_person                    the compliance officer submitting
   reason                              the suspicion narrative / grounds
-  action / reporting person          the compliance officer submitting
+  action                              the action taken by the reporting entity
   transaction (for STR) — repeating:
-     transactionnumber, date, amount_local (AED), transmode
+     transactionnumber, date_transaction, amount_local (AED), transmode_code
      t_from / t_from_my_client        originator (account/person/entity)
      t_to   / t_to_my_client          beneficiary (account/person/entity)
   activity (for SAR)                  involved parties + accounts without a completed transaction
@@ -37,6 +39,7 @@ report
      account: institution, account number, currency
      entity: name, registration, address
   goods_services / addresses          as applicable
+  report_indicators                   suspicion indicator code(s) from the FIU list
 ```
 
 ---
@@ -46,7 +49,7 @@ report
 - **STR vs SAR:** an **STR** is built around one or more **transactions** (with from/to parties and amounts); a **SAR** reports suspicious **activity/parties** where a transaction may not have completed — choose the right `report_code` and populate the matching block.
 - **Identify all involved parties fully:** persons (name, DOB, nationality, **ID documents**), accounts (institution, number, currency), and entities (registration) — weak party identification is the main quality failure.
 - **The `reason`/narrative is central:** clearly state the grounds for suspicion (the indicators, the unusual pattern, why it's inconsistent with the customer profile) — factual and specific.
-- **Amounts in AED** (with original currency where relevant); transaction dates and modes (transmode) coded per the schema.
+- **Amounts in AED** (with original currency where relevant); transaction dates (`date_transaction`) and modes (`transmode_code`) coded per the schema.
 - **No tipping-off:** the report is confidential to the FIU; do not disclose to the subject.
 - **Validate against the FIU's goAML schema version** and the portal's accepted code lists before upload; the FIU returns an acknowledgment/reference.
 
@@ -55,11 +58,11 @@ report
 ## Worked example (STR — outline)
 
 ```
-report: rentity_id=98765, report_code=STR, submission_code=E, FIU_ref=...
+report: rentity_id=98765, report_code=STR, submission_code=E, fiu_ref_number=...
 reason: "Multiple structured cash deposits just under the reporting threshold over 5 days,
          inconsistent with the customer's declared business; rapid transfer out to a high-risk
          jurisdiction." (grounds for suspicion)
-transaction 1: date 2025-05-10, amount_local 45,000 AED, transmode = cash deposit
+transaction 1: date_transaction 2025-05-10, amount_local 45,000 AED, transmode_code = cash deposit
    t_from_my_client: person — Ali Hassan, DOB 1988, nationality ..., Emirates ID ...
    t_to_my_client:   account — Bank X, AE.. IBAN
 reporting person: MLRO (compliance officer)
@@ -75,10 +78,10 @@ Emitted as the goAML STR XML and uploaded to the FIU goAML portal.
 - [ ] **Transaction block** (STR) with from/to parties and amounts, **or** activity/party block (SAR), populated correctly
 - [ ] All involved **persons/accounts/entities fully identified** (IDs, DOB, nationality, account details)
 - [ ] **Reason/narrative** states specific, factual grounds for suspicion
-- [ ] Amounts in **AED** (+ original currency where relevant); dates and transmode coded per the schema
+- [ ] Amounts in **AED** (+ original currency where relevant); dates and `transmode_code` coded per the schema
 - [ ] Confidentiality preserved — **no tipping-off** of the subject
 - [ ] Schema-validated against the FIU's accepted version/code lists; submitted via the goAML portal; acknowledgment retained
 
 ---
 
-*Last updated: 2026-05-31 — the goAML schema version and FIU code lists change; confirm the current goAML schema, report types/codes, and submission rules against current UAE FIU / CBUAE goAML guidance before use. (The same goAML pattern applies to other FIUs, e.g. Germany.)*
+*Last updated: 2026-09-27 — the goAML schema version and FIU code lists change; confirm the current goAML schema, report types/codes, and submission rules against current UAE FIU / CBUAE goAML guidance before use. (The same goAML pattern applies to other FIUs, e.g. Germany.)*
