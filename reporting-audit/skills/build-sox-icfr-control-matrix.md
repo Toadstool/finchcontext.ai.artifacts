@@ -54,19 +54,20 @@
 RiskControlMatrix
 ├── meta (entity, process, framework: "COSO 2013", period)
 ├── risks[]  (R-NN, statement, assertions[])
-└── controls[]  (1..n)
-    ├── controlId          (C-NN)
-    ├── subProcess / description
-    ├── riskIds[]          (the risks mitigated; ["GAP"] = unmitigated risk row)
-    ├── assertions[]       (EO, C, AV, RO, PD, CO)
-    ├── keyControl         (true | false)
-    ├── nature             (Preventive | Detective)
-    ├── type               (Manual | Automated | ITDC)
-    ├── frequency          (see code tables)
-    ├── coso               (COSO component)
-    ├── owner
-    ├── testOfDesign
-    └── sampleSize         (operating-effectiveness sample, by frequency)
+├── controls[]  (1..n)
+│   ├── controlId          (C-NN)
+│   ├── subProcess / description
+│   ├── riskIds[]          (the risks mitigated; ["GAP"] = unmitigated risk row)
+│   ├── assertions[]       (EO, C, AV, RO, PD, CO)
+│   ├── keyControl         (true | false)
+│   ├── nature             (Preventive | Detective)
+│   ├── type               (Manual | Automated | ITDC)
+│   ├── frequency          (see code tables)
+│   ├── coso               (COSO component)
+│   ├── owner
+│   ├── testOfDesign
+│   └── sampleSize         (operating-effectiveness sample, by frequency)
+└── summary (riskCount, controlCount, keyControlCount, automatedCount, gaps)
 ```
 
 ---
@@ -157,7 +158,7 @@ Controls:
   ],
   "controls": [
     { "controlId": "C-01", "subProcess": "Invoicing",
-      "description": "System three-way matches invoice to shipping document before posting; no match blocks the post",
+      "description": "System matches invoice to shipping document before posting; no match blocks the post",
       "riskIds": ["R-01"], "assertions": ["EO","CO"], "keyControl": true, "nature": "Preventive",
       "type": "Automated", "frequency": "Multiple/day", "coso": "CA", "owner": "Controller",
       "testOfDesign": "Inspect configuration and attempt to post an unmatched invoice", "sampleSize": 25 },

@@ -24,7 +24,7 @@
 1. **Read the source.** Accept current-year TB and prior-year TB (CSV/JSON: account, description, balance), plus an optional grouping map and planning/performance materiality. Parse all accounts.
 2. **Group accounts.** Map every account to an FS caption via the grouping map; if no map is given, infer from account description and ask the reviewer to confirm. **Never silently drop an account.**
 3. **Normalize.** Amounts → dot decimal, 2 decimals, debit positive / credit negative (state the sign convention). Account IDs as strings.
-4. **Compute.** Per caption: current total, prior total, movement = current − prior, movement % = movement ÷ |prior| (blank if prior = 0). Flag `> performance materiality` or `|movement %| ≥ 25%` for focus.
+4. **Compute.** Per caption: current total, prior total, movement = current − prior, movement % = movement ÷ |prior| (blank if prior = 0). Flag `|current| > performance materiality` or `|movement %| ≥ 25%` for focus.
 5. **Reconcile.** Sum of all caption totals must equal the TB net (zero for a balanced TB); surface any out-of-balance.
 6. **Emit & validate.** Produce CSV + JSON per *Document structure*; run the *Validation checklist*.
 
@@ -123,7 +123,7 @@ Account, Description,            CY,        PY
         { "account": "1210", "description": "Trade debtors - retail", "current": 60250.00, "prior": 55000.00 }
       ] },
     { "caption": "Other receivables", "current": 41000.00, "prior": 39000.00,
-      "movement": 2000.00, "movementPct": 5.1, "flag": "",
+      "movement": 2000.00, "movementPct": 5.1, "flag": "Focus",
       "lines": [
         { "account": "1250", "description": "Prepayments", "current": 41000.00, "prior": 39000.00 }
       ] }
@@ -132,7 +132,7 @@ Account, Description,            CY,        PY
 }
 ```
 
-Normalisations shown: amounts to 2 decimals; `1200`+`1210` grouped to "Trade receivables" (current `880250.00`); movement `880250 − 665000 = 215250.00`, movement % `215250 ÷ 665000 = 32.4%` → `Focus` (> 25% and > performance materiality `37,500`); "Other receivables" `5.1%` → no flag. (`inBalance:false` here because only the receivables extract is shown, not a full TB.)
+Normalisations shown: amounts to 2 decimals; `1200`+`1210` grouped to "Trade receivables" (current `880250.00`); movement `880250 − 665000 = 215250.00`, movement % `215250 ÷ 665000 = 32.4%` → `Focus` (> 25% and > performance materiality `37,500`); "Other receivables" `5.1%` (< 25%) but `41,000` > performance materiality `37,500` → `Focus`. (`inBalance:false` here because only the receivables extract is shown, not a full TB.)
 
 ---
 
@@ -148,4 +148,4 @@ Normalisations shown: amounts to 2 decimals; `1200`+`1210` grouped to "Trade rec
 
 ---
 
-*Last updated: 2026-06-23 — verify the engagement grouping map, sign convention and materiality thresholds before use.*
+*Last updated: 2026-09-27 — verify the engagement grouping map, sign convention and materiality thresholds before use.*

@@ -72,10 +72,12 @@ If the lawful basis or a key risk is missing, **ask** — necessity and risk are
 ### Input — processing description
 
 ```
-New: AI-based monitoring of customer-service calls (speech-to-text + sentiment) to score agent quality.
-Large scale; voice data (special category? — biometric only if voiceprint used: no voiceprint here).
+New: AI-based monitoring of customer-service calls (speech-to-text + sentiment) to score agent quality, for QA and training.
+Large scale, all recorded calls; flow: call recording → transcription → sentiment model → QA dashboard.
+Data subjects: agents, customers. Voice data (special category? — biometric only if voiceprint used: no voiceprint here).
 Basis: legitimate interests. Risks: intrusive monitoring of staff; inaccurate scoring; secondary use.
-Mitigations: notice, opt-out for QA sampling, no automated decisions, retention 90 days, access controls.
+Mitigations: notice, opt-out for QA sampling, QA sampling rather than 100% scoring, no automated decisions,
+human review of scores, model accuracy monitoring, purpose limitation, retention 90 days, access controls.
 ```
 
 ### Output — DPIA (JSON)

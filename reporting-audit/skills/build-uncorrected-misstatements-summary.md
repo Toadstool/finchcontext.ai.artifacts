@@ -7,7 +7,7 @@
 **Does:** Takes the misstatements accumulated during the audit (factual, judgemental, projected), the corrections management has made, and the engagement's materiality levels, and produces a structured **Summary of Uncorrected Misstatements** (JSON) — per-item effects on profit, assets, liabilities and equity, current-period vs. prior-period turnaround under both the iron-curtain and rollover methods, aggregation against materiality, and the conclusion inputs for the engagement team and those charged with governance.
 **Schema version:** Generic SUM/SAD schema (ISA 450 aligned); deterministic given the same inputs.
 
-> The AI aggregates, classifies and computes; it does **not** conclude whether the financial statements are materially misstated — that judgement, and the qualitative evaluation (ISA 450.11(b), A21), belong to the engagement team. Misstatement amounts must come from the audit workpapers; the clearly-trivial threshold and materiality levels come from the ISA 320 memo. If an amount, a classification, or a threshold is missing, ask — never estimate a misstatement.
+> The AI aggregates, classifies and computes; it does **not** conclude whether the financial statements are materially misstated — that judgement, and the qualitative evaluation (ISA 450.11(a), A21), belong to the engagement team. Misstatement amounts must come from the audit workpapers; the clearly-trivial threshold and materiality levels come from the ISA 320 memo. If an amount, a classification, or a threshold is missing, ask — never estimate a misstatement.
 
 ---
 
@@ -81,7 +81,7 @@ Items below the clearly-trivial threshold are excluded from accumulation (per IS
 
 ## Calculation rules
 
-- **Per item**: profit effect + balance-sheet effects as recorded in the workpapers; sign convention: overstatement of profit is positive.
+- **Per item**: profit effect + balance-sheet effects as recorded in the workpapers; sign convention: an overstatement of an element (profit, assets, liabilities, equity) is positive and an understatement negative, so each item satisfies assets = liabilities + equity (an unrecorded liability is a negative liabilities effect).
 - **Rollover aggregate (profit)** = Σ current-period profit effects + Σ prior-period turnaround effects.
 - **Iron-curtain aggregate (profit)** = Σ cumulative uncorrected effects at period end (turnaround excluded).
 - **Both methods are computed and shown** — a misstatement material under either method must be flagged (the "dual method" discipline).
@@ -97,8 +97,8 @@ Items below the clearly-trivial threshold are excluded from accumulation (per IS
 ```
 Entity "Northgate Manufacturing Ltd", FY 2026-12-31, EUR
   Materiality (from ISA 320 memo): overall 190,000; performance 133,000; clearly trivial 9,000
-  M-01 factual (WP F-12): unrecorded supplier credit — profit +42,000, liabilities -42,000
-  M-02 projected (WP D-07): receivables MUS projection — profit +61,000, assets -61,000
+  M-01 factual (WP F-12): unrecorded supplier invoice — profit +42,000, liabilities -42,000
+  M-02 projected (WP D-07): receivables MUS projection — profit +61,000, assets +61,000
   M-03 judgemental (WP G-03): warranty-provision estimate difference — profit +35,000, liabilities -35,000
   M-04 factual (WP F-15): cut-off sale — 7,500 (below clearly trivial)
   PY-01 prior-year uncorrected accrual 28,000 reversed this period — profit turnaround -28,000
@@ -117,11 +117,11 @@ Entity "Northgate Manufacturing Ltd", FY 2026-12-31, EUR
   ],
   "items": [
     { "id": "M-01", "type": "factual", "source": "WP F-12",
-      "description": "Unrecorded supplier credit note",
+      "description": "Unrecorded supplier invoice",
       "effects": { "profit": 42000, "assets": 0, "liabilities": -42000, "equity": 42000 }, "flags": [] },
     { "id": "M-02", "type": "projected", "source": "WP D-07",
       "description": "Projected receivables overstatement (MUS)",
-      "effects": { "profit": 61000, "assets": -61000, "liabilities": 0, "equity": 61000 }, "flags": [] },
+      "effects": { "profit": 61000, "assets": 61000, "liabilities": 0, "equity": 61000 }, "flags": [] },
     { "id": "M-03", "type": "judgemental", "source": "WP G-03",
       "description": "Warranty provision estimate difference",
       "effects": { "profit": 35000, "assets": 0, "liabilities": -35000, "equity": 35000 }, "flags": [] },
@@ -131,8 +131,8 @@ Entity "Northgate Manufacturing Ltd", FY 2026-12-31, EUR
       "effects": { "profit": -28000, "assets": 0, "liabilities": 0, "equity": 0 }, "flags": [] }
   ],
   "evaluation": {
-    "rollover":    { "profit": 110000, "assets": -61000, "liabilities": -77000, "equity": 138000 },
-    "ironCurtain": { "profit": 138000, "assets": -61000, "liabilities": -77000, "equity": 138000 },
+    "rollover":    { "profit": 110000, "assets": 61000, "liabilities": -77000, "equity": 138000 },
+    "ironCurtain": { "profit": 138000, "assets": 61000, "liabilities": -77000, "equity": 138000 },
     "flags": [
       { "level": "proximity", "method": "iron-curtain", "measure": "profit",
         "detail": "138,000 is 104% of performance materiality (133,000) and 73% of overall (190,000)" },
@@ -163,4 +163,4 @@ Checks shown: rollover profit 42,000 + 61,000 + 35,000 − 28,000 = 110,000; iro
 
 ---
 
-*Last updated: 2026-07-12 — dual-method (iron-curtain/rollover) practice and the 80% proximity convention are firm-methodology-specific; confirm the engagement methodology, tie the levels to the current ISA 320 memo revision, and align the communication schedule with ISA 260 requirements before issuing.*
+*Last updated: 2026-09-27 — dual-method (iron-curtain/rollover) practice and the 80% proximity convention are firm-methodology-specific; confirm the engagement methodology, tie the levels to the current ISA 320 memo revision, and align the communication schedule with ISA 260 requirements before issuing.*

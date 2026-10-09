@@ -434,7 +434,7 @@ Assemble a company's statutory accounts into iXBRL for online filing to Companie
 **Does:** Takes a company's statutory accounts and assembles the **iXBRL accounts** for online filing to **Companies House**, tagging the financial statements against the FRC taxonomy (the same iXBRL accounts used in the CT600 package).
 **Spec:** **Companies House** online filing — **iXBRL** accounts against the **FRC taxonomy suite** (FRS 101/102/105, full/micro/small)
 
-> Files the annual accounts that must be delivered to the registrar. The iXBRL accounts here are the same component embedded in the HMRC CT600 package (see corporation-tax/generate-ct600-and-ixbrl-accounts). Tag/element names follow the FRC taxonomy, not a verbatim schema.
+> Files the annual accounts that must be delivered to the registrar. The iXBRL accounts here are the same component embedded in the HMRC CT600 package (see income-corporate-tax/generate-ct600-and-ixbrl-accounts). Tag/element names follow the FRC taxonomy, not a verbatim schema.
 
 ---
 ## When this applies
@@ -649,7 +649,7 @@ SIC codes: 62012 (business and domestic software development) — confirmed
 Statement of capital: 100 ordinary shares £1 each, fully paid — confirmed
 Shareholders: J. Doe 60, R. Roe 40 — confirmed (no transfers)
 Shares traded on a market: No
-PSC: J. Doe — ownership of 60% of shares → confirmed
+PSC: J. Doe — ownership of 60% of shares; R. Roe — ownership of 40% of shares → confirmed
 Registered email address provided; lawful-purpose statement confirmed
 Declaration: director
 ```
@@ -670,7 +670,7 @@ Submitted to Companies House as the CS01.
 
 ---
 
-*Last updated: 2026-05-31 — Companies House requirements are changing under the Economic Crime and Corporate Transparency Act (registered email, identity verification, lawful-purpose statements); confirm the current CS01 fields, ECCTA obligations, and the filing window against current Companies House (gov.uk) guidance before use.*
+*Last updated: 2026-09-27 — Companies House requirements are changing under the Economic Crime and Corporate Transparency Act (registered email, identity verification, lawful-purpose statements); confirm the current CS01 fields, ECCTA obligations, and the filing window against current Companies House (gov.uk) guidance before use.*
 
 > **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
 

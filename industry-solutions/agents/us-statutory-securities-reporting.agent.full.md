@@ -736,7 +736,7 @@ Convert quarter-end institutional holdings into the EDGAR 13F information table 
 
 ## When this applies
 
-- Quarterly 13F-HR for a manager over the $100M threshold (and the two following quarters even if the value falls).
+- Quarterly 13F-HR for a manager whose 13(f) securities reached the $100M threshold on the last trading day of any month of a calendar year: the year-end report and the reports for the first three quarters of the next year are due even if the value falls.
 - Building the information table + cover summary from custodian data; combining sub-account records into issuer-level entries.
 - Not for Schedule 13D/13G ownership disclosure or Section 16 forms (separate skill).
 
@@ -776,8 +776,8 @@ Convert quarter-end institutional holdings into the EDGAR 13F information table 
 
 ```csv
 issuer,class,cusip,shares,price,discretion,voting_sole,voting_shared,voting_none
-Example Tech Inc,COM,30303M102,120000,42.10,SOLE,120000,0,0
-Example Tech Inc,COM,30303M102,30000,42.10,SOLE,30000,0,0
+Example Tech Inc,COM,99999E104,120000,42.10,SOLE,120000,0,0
+Example Tech Inc,COM,99999E104,30000,42.10,SOLE,30000,0,0
 Widget Industries,COM,98765R109,50000,18.00,SOLE,0,50000,0
 ```
 
@@ -789,7 +789,7 @@ Widget Industries,COM,98765R109,50000,18.00,SOLE,0,50000,0
   <infoTable>
     <nameOfIssuer>Example Tech Inc</nameOfIssuer>
     <titleOfClass>COM</titleOfClass>
-    <cusip>30303M102</cusip>
+    <cusip>99999E104</cusip>
     <value>6315000</value>
     <shrsOrPrnAmt>
       <sshPrnamt>150000</sshPrnamt>
@@ -869,7 +869,7 @@ Widget Industries,COM,98765R109,50000,18.00,SOLE,0,50000,0
 - **Aggregation key** = issuer + class + CUSIP + discretion + otherManager + putCall; never leave duplicate keys as separate entries.
 - **Voting**: Sole + Shared + None = share amount per entry.
 - **Summary**: entry count and value total recomputed from the table; a mismatch with the portfolio system is reported, not silently accepted.
-- Report even if the value fell below $100M in the two quarters after last exceeding it.
+- Report for the year-end and the first three quarters of the next year even if the value fell below $100M after a month-end that exceeded it.
 
 ---
 
@@ -882,7 +882,7 @@ Widget Industries,COM,98765R109,50000,18.00,SOLE,0,50000,0
 - [ ] Voting authority splits sum to the share amounts
 - [ ] Deadline (quarter end + 45 days) stated; XML validates against the EDGAR 13F schema
 
-*Last updated: 2026-07-04 — verify the current EDGAR 13F XML schema, the whole-dollar value convention and the quarterly official 13(f) list at sec.gov before submitting.*
+*Last updated: 2026-09-27 — verify the current EDGAR 13F XML schema, the whole-dollar value convention and the quarterly official 13(f) list at sec.gov before submitting.*
 
 > **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
 
@@ -968,7 +968,7 @@ CEO Alex Rivera and director Sam Okafor are the related persons.
 
 ```json
 {
-  "filing": { "type": "new", "deadline": "2026-07-05" },
+  "filing": { "type": "new", "deadline": "2026-07-06" },
   "issuer": { "name": "Example Robotics Inc", "cik": "0009876543", "entityType": "Corporation", "jurisdiction": "DELAWARE", "yearOfInc": 2023, "revenueRange": "Decline to Disclose" },
   "exemptions": ["06b"],
   "offering": { "securityTypes": ["equity"], "firstSale": "2026-06-20", "moreThanOneYear": false, "minimumInvestment": 50000, "totalOffering": 8000000, "totalSold": 5500000, "totalRemaining": 2500000 },
@@ -986,56 +986,54 @@ CEO Alex Rivera and director Sam Okafor are the related persons.
 ```xml
 <?xml version="1.0" encoding="UTF-8"?>
 <edgarSubmission xmlns="http://www.sec.gov/edgar/formd">
-  <formData>
-    <primaryIssuer>
-      <cik>0009876543</cik>
-      <entityName>Example Robotics Inc</entityName>
-      <issuerAddress>
-        <street1>1 Innovation Dr</street1>
-        <city>Austin</city>
-        <stateOrCountry>TX</stateOrCountry>
-        <zipCode>78701</zipCode>
-      </issuerAddress>
-      <entityType>Corporation</entityType>
-      <jurisdictionOfInc>DELAWARE</jurisdictionOfInc>
-      <yearOfInc><value>2023</value></yearOfInc>
-      <issuerSize><revenueRange>Decline to Disclose</revenueRange></issuerSize>
-    </primaryIssuer>
-    <offeringData>
-      <industryGroup><industryGroupType>Other Technology</industryGroupType></industryGroup>
-      <federalExemptionsExclusions><item>06b</item></federalExemptionsExclusions>
-      <typeOfFiling>
-        <newOrAmendment><isAmendment>false</isAmendment></newOrAmendment>
-        <dateOfFirstSale><value>2026-06-20</value></dateOfFirstSale>
-      </typeOfFiling>
-      <durationOfOffering><moreThanOneYear>false</moreThanOneYear></durationOfOffering>
-      <typesOfSecuritiesOffered><isEquityType>true</isEquityType></typesOfSecuritiesOffered>
-      <minimumInvestmentAccepted>50000</minimumInvestmentAccepted>
-      <offeringSalesAmounts>
-        <totalOfferingAmount>8000000</totalOfferingAmount>
-        <totalAmountSold>5500000</totalAmountSold>
-        <totalRemaining>2500000</totalRemaining>
-      </offeringSalesAmounts>
-      <investors>
-        <hasNonAccreditedInvestors>false</hasNonAccreditedInvestors>
-        <totalNumberAlreadyInvested>12</totalNumberAlreadyInvested>
-      </investors>
-      <relatedPersonsList>
-        <relatedPersonInfo>
-          <relatedPersonName><firstName>Alex</firstName><lastName>Rivera</lastName></relatedPersonName>
-          <relatedPersonRelationshipList><relationship>Executive Officer</relationship></relatedPersonRelationshipList>
-        </relatedPersonInfo>
-        <relatedPersonInfo>
-          <relatedPersonName><firstName>Sam</firstName><lastName>Okafor</lastName></relatedPersonName>
-          <relatedPersonRelationshipList><relationship>Director</relationship></relatedPersonRelationshipList>
-        </relatedPersonInfo>
-      </relatedPersonsList>
-    </offeringData>
-  </formData>
+  <primaryIssuer>
+    <cik>0009876543</cik>
+    <entityName>Example Robotics Inc</entityName>
+    <issuerAddress>
+      <street1>1 Innovation Dr</street1>
+      <city>Austin</city>
+      <stateOrCountry>TX</stateOrCountry>
+      <zipCode>78701</zipCode>
+    </issuerAddress>
+    <entityType>Corporation</entityType>
+    <jurisdictionOfInc>DELAWARE</jurisdictionOfInc>
+    <yearOfInc><value>2023</value></yearOfInc>
+    <issuerSize><revenueRange>Decline to Disclose</revenueRange></issuerSize>
+  </primaryIssuer>
+  <relatedPersonsList>
+    <relatedPersonInfo>
+      <relatedPersonName><firstName>Alex</firstName><lastName>Rivera</lastName></relatedPersonName>
+      <relatedPersonRelationshipList><relationship>Executive Officer</relationship></relatedPersonRelationshipList>
+    </relatedPersonInfo>
+    <relatedPersonInfo>
+      <relatedPersonName><firstName>Sam</firstName><lastName>Okafor</lastName></relatedPersonName>
+      <relatedPersonRelationshipList><relationship>Director</relationship></relatedPersonRelationshipList>
+    </relatedPersonInfo>
+  </relatedPersonsList>
+  <offeringData>
+    <industryGroup><industryGroupType>Other Technology</industryGroupType></industryGroup>
+    <federalExemptionsExclusions><item>06b</item></federalExemptionsExclusions>
+    <typeOfFiling>
+      <newOrAmendment><isAmendment>false</isAmendment></newOrAmendment>
+      <dateOfFirstSale><value>2026-06-20</value></dateOfFirstSale>
+    </typeOfFiling>
+    <durationOfOffering><moreThanOneYear>false</moreThanOneYear></durationOfOffering>
+    <typesOfSecuritiesOffered><isEquityType>true</isEquityType></typesOfSecuritiesOffered>
+    <minimumInvestmentAccepted>50000</minimumInvestmentAccepted>
+    <offeringSalesAmounts>
+      <totalOfferingAmount>8000000</totalOfferingAmount>
+      <totalAmountSold>5500000</totalAmountSold>
+      <totalRemaining>2500000</totalRemaining>
+    </offeringSalesAmounts>
+    <investors>
+      <hasNonAccreditedInvestors>false</hasNonAccreditedInvestors>
+      <totalNumberAlreadyInvested>12</totalNumberAlreadyInvested>
+    </investors>
+  </offeringData>
 </edgarSubmission>
 ```
 
-*Normalisation notes:* remaining = 8,000,000 − 5,500,000 = **2,500,000 (recomputed)**; deadline = first sale 2026-06-20 + 15 days = **2026-07-05**; `06b` carries the counsel-confirmed 506(b) claim; no non-accredited investors → `hasNonAccreditedInvestors` false.
+*Normalisation notes:* remaining = 8,000,000 − 5,500,000 = **2,500,000 (recomputed)**; deadline = first sale 2026-06-20 + 15 calendar days = 2026-07-05, a Sunday, so the due date rolls to the next business day, **2026-07-06**; `06b` carries the counsel-confirmed 506(b) claim; no non-accredited investors → `hasNonAccreditedInvestors` false.
 
 ---
 
@@ -1043,17 +1041,16 @@ CEO Alex Rivera and director Sam Okafor are the related persons.
 
 ```
 edgarSubmission (Form D)
-└── formData
-    ├── primaryIssuer (identity, entity type, jurisdiction, year, size)
-    ├── relatedPersonsList (executives, directors, promoters)
-    └── offeringData
-        ├── industryGroup + federalExemptionsExclusions
-        ├── typeOfFiling (new/amendment + first-sale date)
-        ├── securities types + minimum investment + duration
-        ├── salesCompensationList (or none)
-        ├── offeringSalesAmounts (total = sold + remaining)
-        ├── investors (counts, non-accredited flag)
-        └── useOfProceeds
+├── primaryIssuer (identity, entity type, jurisdiction, year, size)
+├── relatedPersonsList (executives, directors, promoters)
+└── offeringData
+    ├── industryGroup + federalExemptionsExclusions
+    ├── typeOfFiling (new/amendment + first-sale date)
+    ├── securities types + minimum investment + duration
+    ├── salesCompensationList (or none)
+    ├── offeringSalesAmounts (total = sold + remaining)
+    ├── investors (counts, non-accredited flag)
+    └── useOfProceeds
 ```
 
 ---
@@ -1082,7 +1079,7 @@ edgarSubmission (Form D)
 ## Calculation rules
 
 - **totalRemaining** = totalOfferingAmount − totalAmountSold (or `Indefinite` when the offering is uncapped — then don't emit arithmetic).
-- **Deadline** = date of first sale + 15 calendar days; amendments annually while the offering continues, or promptly on material change.
+- **Deadline** = date of first sale + 15 calendar days; if that falls on a Saturday, Sunday or federal holiday, the due date is the next business day (Rule 503). Amendments annually while the offering continues, or promptly on material change.
 - 506(b): non-accredited count ≤ 35 — flag if exceeded; 506(c): non-accredited must be 0.
 - Amendments restate cumulative totals — never period deltas.
 
@@ -1098,7 +1095,7 @@ edgarSubmission (Form D)
 - [ ] Blue-sky state notice filings flagged for each investor state
 - [ ] XML validates against the current EDGAR Form D schema
 
-*Last updated: 2026-07-04 — verify the EDGAR Form D XML schema, exemption item codes and amendment triggers against the current EDGAR Filer Manual before submitting.*
+*Last updated: 2026-09-27 — verify the EDGAR Form D XML schema, exemption item codes and amendment triggers against the current EDGAR Filer Manual before submitting.*
 
 > **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
 

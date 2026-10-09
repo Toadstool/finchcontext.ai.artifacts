@@ -37,10 +37,11 @@
 |---|---|
 | Auditee EIN / UEI / period | Part I General Info |
 | Auditor firm / EIN | Part I (auditor block) |
-| SEFA rows | Part II Federal Awards (`aln`, `programName`, `clusterName`, `directAward`, `passThroughEntity`, `amountExpended`) |
+| SEFA rows | Part II Federal Awards (`aln`, `programName`, `cluster`, `direct`, `passThroughEntity`, `amountExpended`) |
 | Subaward amounts | Part II `passThroughAmount` |
-| Major-program flags + audit type | Part II `majorProgram`, `typeOfAudit` |
-| Findings | Part III (`findingRefNumber`, `complianceRequirement`, `materialWeakness`, `questionedCosts`…) |
+| Major-program flags + Type A/B | Part II `majorProgram`, `typeAB` |
+| Audit type (single / program-specific) | Part I `auditType` |
+| Findings | Part III (`ref`, `awardRows`, `complianceRequirement`, `materialWeakness`, `questionedCosts`…) |
 | Opinions / low-risk status | Part I/III report answers |
 | CAP / summary schedule of prior findings | attachment flags |
 
@@ -130,7 +131,7 @@ SF-SAC
 | `materialWeakness` | ICFR material weakness |
 | `significantDeficiency` | ICFR significant deficiency |
 | `materialNoncompliance` | Material noncompliance with a requirement |
-| `questionedCosts` | Known/likely questioned costs (amount ≥ $25,000 reportable) |
+| `questionedCosts` | Known/likely questioned costs (amount > $25,000 reportable) |
 
 ---
 
@@ -155,4 +156,4 @@ SF-SAC
 - [ ] Report-level answers (opinions, low-risk, going concern) transcribed exactly
 - [ ] Deadline computed; submission certified by both auditee and auditor on fac.gov
 
-*Last updated: 2026-07-04 — verify the current fac.gov workbook/API layout, the Uniform Guidance edition's thresholds (Type A scale, questioned-costs floor) and the Compliance Supplement cluster list before submitting.*
+*Last updated: 2026-09-27 — verify the current fac.gov workbook/API layout, the Uniform Guidance edition's thresholds (Type A scale, questioned-costs floor) and the Compliance Supplement cluster list before submitting.*
