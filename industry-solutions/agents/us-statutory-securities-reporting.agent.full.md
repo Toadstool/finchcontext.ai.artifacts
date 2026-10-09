@@ -776,8 +776,8 @@ Convert quarter-end institutional holdings into the EDGAR 13F information table 
 
 ```csv
 issuer,class,cusip,shares,price,discretion,voting_sole,voting_shared,voting_none
-Example Tech Inc,COM,30303M102,120000,42.10,SOLE,120000,0,0
-Example Tech Inc,COM,30303M102,30000,42.10,SOLE,30000,0,0
+Example Tech Inc,COM,99999E104,120000,42.10,SOLE,120000,0,0
+Example Tech Inc,COM,99999E104,30000,42.10,SOLE,30000,0,0
 Widget Industries,COM,98765R109,50000,18.00,SOLE,0,50000,0
 ```
 
@@ -789,7 +789,7 @@ Widget Industries,COM,98765R109,50000,18.00,SOLE,0,50000,0
   <infoTable>
     <nameOfIssuer>Example Tech Inc</nameOfIssuer>
     <titleOfClass>COM</titleOfClass>
-    <cusip>30303M102</cusip>
+    <cusip>99999E104</cusip>
     <value>6315000</value>
     <shrsOrPrnAmt>
       <sshPrnamt>150000</sshPrnamt>
