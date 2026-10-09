@@ -407,6 +407,8 @@ Convert cash-transaction data into a FinCEN Currency Transaction Report (Form 11
 
 ### Input — cash transactions (CSV)
 
+Filing institution: First Example Bank NA (bank), EIN 98-7654321. John A Doe made both deposits for himself.
+
 ```
 person,tin,date,type,amount,account
 John A Doe,123-45-6789,2026-03-04,cash_in,8000,1001
@@ -457,7 +459,7 @@ John A Doe,123-45-6789,2026-03-04,cash_in,5000,1001
 </EFilingBatchXML>
 ```
 
-*Normalisation notes:* the two same-day cash-ins for the same person aggregate to **13,000**, which exceeds $10,000 → reportable; TIN is 9 digits without hyphens; the person is both conductor and the person on whose behalf the transaction was made.
+*Normalisation notes:* the two same-day cash-ins for the same person aggregate to **13,000**, which exceeds $10,000 → reportable; TIN and EIN are 9 digits without hyphens; the person is both conductor and the person on whose behalf the transaction was made.
 
 ---
 
@@ -961,7 +963,7 @@ Convert account-holder data into the FATCA Report (Form 8966) XML for IDES — M
 
 - A **Foreign Financial Institution (FFI)**, a Model 2 IGA FFI, or a withholding agent reports U.S. accounts (or pooled/aggregate reporting) directly to the IRS via IDES.
 - Model 1 IGA filers usually send to their **host tax authority** in the same schema; the wrapper/transmission differs but the `FATCA_OECD` payload is the same.
-- Use for new reports (`FATCA1` / `DocTypeIndic` `FATCA11`), nil reports (`NilReport`), and corrections/voids/amendments (`DocTypeIndic` `FATCA12`/`FATCA13`/`FATCA14`).
+- Use for new reports (`DocTypeIndic` `FATCA1`), nil reports (`NilReport`), and corrections/voids/amendments (`DocTypeIndic` `FATCA2`/`FATCA3`/`FATCA4`). `FATCA11`–`FATCA14` are the test-data equivalents, for the IDES test environment only.
 
 ---
 
@@ -1035,10 +1037,10 @@ FATCA_OECD (version 2.0)
 | `FATCA2` | Corrected data |
 | `FATCA3` | Void data |
 | `FATCA4` | Amended data |
-| `FATCA11` (DocTypeIndic) | New data |
-| `FATCA12` | Corrected data |
-| `FATCA13` | Void data |
-| `FATCA14` | Amended data |
+| `FATCA11` (DocTypeIndic) | New test data (IDES test environment only) |
+| `FATCA12` | Corrected test data |
+| `FATCA13` | Void test data |
+| `FATCA14` | Amended test data |
 
 ### `Payment/Type` (selected)
 
@@ -1115,14 +1117,14 @@ US TIN 123456789 ; ReportingPeriod 2025-12-31
         <sfa:AddressFree>Hauptstrasse 1, 60311 Frankfurt</sfa:AddressFree>
       </sfa:Address>
       <ftc:DocSpec>
-        <sfa:DocTypeIndic>FATCA11</sfa:DocTypeIndic>
+        <sfa:DocTypeIndic>FATCA1</sfa:DocTypeIndic>
         <sfa:DocRefId>S519K4.99999.SL.276-2025-FI</sfa:DocRefId>
       </ftc:DocSpec>
     </ftc:ReportingFI>
     <ftc:ReportingGroup>
       <ftc:AccountReport>
         <ftc:DocSpec>
-          <sfa:DocTypeIndic>FATCA11</sfa:DocTypeIndic>
+          <sfa:DocTypeIndic>FATCA1</sfa:DocTypeIndic>
           <sfa:DocRefId>S519K4.99999.SL.276-2025-A001</sfa:DocRefId>
         </ftc:DocSpec>
         <ftc:AccountNumber>CH9300762011623852957</ftc:AccountNumber>
@@ -1328,7 +1330,7 @@ RSSD 1234567, FDIC cert 56789, Sample National Bank, FFIEC 041, report date 2026
 </xbrli:xbrl>
 ```
 
-Checks shown: total assets `RCON2170` 1,000,000,000 = total liabilities `RCON2948` 900,000,000 + total equity `RCON3210` 100,000,000; net income `RIAD4340` reported on a year-to-date **duration** context while balance-sheet items use an **instant** context.
+Checks shown: total assets `RCON2170` 1,000,000,000 = total liabilities `RCON2948` 900,000,000 + total bank equity capital `RCON3210` 100,000,000 (equal to total equity capital, as the example has no noncontrolling interests); net income `RIAD4340` reported on a year-to-date **duration** context while balance-sheet items use an **instant** context.
 
 ---
 
@@ -1479,9 +1481,9 @@ Due-diligence batch
 
 | Code | Property | Typical dormancy |
 |---|---|---|
-| `CK` (CK01…) | Uncashed vendor/payroll checks | 3–5 years (payroll often 1) |
+| `CK` (CK01…) | Uncashed vendor checks (payroll checks are `MS01`) | 3–5 years |
 | `AC` (AC01…) | Bank deposit accounts | 3–5 years |
-| `MS` (MS01…) | Misc. outstanding credits, AR credit balances | 3 years |
+| `MS` (MS01…) | Wages/payroll (`MS01`), misc. outstanding credits, AR credit balances | 3 years (payroll often 1) |
 | `SC` (SC01…) | Securities / dividends | 3 years |
 | `IN` (IN01…) | Insurance proceeds | 3 years (5 in some states) |
 
@@ -1515,7 +1517,7 @@ Due-diligence batch
 - [ ] Response statuses update the routing; responded lines removed from the report
 - [ ] Reconciliation ties: population, letter and skip counts/amounts sum; expected report total matches the NAUPA II skill's SUMINFO
 
-*Last updated: 2026-07-04 — dormancy periods, thresholds and letter windows are state law and change; verify each state's current unclaimed-property statute (and the NAUPA property-code list) before mailing.*
+*Last updated: 2026-09-27 — dormancy periods, thresholds and letter windows are state law and change; verify each state's current unclaimed-property statute (and the NAUPA property-code list) before mailing.*
 
 > **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
 
