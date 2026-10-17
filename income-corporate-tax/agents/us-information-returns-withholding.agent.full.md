@@ -548,7 +548,7 @@ Transformations shown: TIN type set per payee (`1`/`2`/`3`); hyphens stripped (`
 **Region:** us  
 **Skill ID:** `f1c0a2d4-5b6e-4a3c-9d8f-2e7b1c0a4d59`
 
-Convert payee payment data into an IRIS-ready information-return file for the 1099 series — the IRIS Taxpayer Portal CSV (≤250/file) or A2A XML, the 10-return e-file threshold, issuer/recipient/amount/state field mapping, deadlines, and a worked 1099-NEC example (FIRE/Publication 1220 retires after TY2026)
+Convert payee payment data into an IRIS-ready information-return file for the 1099 series — the IRIS Taxpayer Portal CSV (≤250/file) or A2A XML, the 10-return e-file threshold, issuer/recipient/amount/state field mapping, deadlines, and the $2,000 1099-NEC/MISC threshold for payments made in 2026, and a worked 1099-NEC example with payee screening (FIRE retired at the end of 2026, so tax year 2026 files through IRIS)
 
 **Full skill instructions — Build IRS 1099 E-File (IRIS CSV / A2A XML):**
 
