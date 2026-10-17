@@ -11,6 +11,18 @@
 
 ---
 
+## Filing route for a small business
+
+The AI builds the return data; it does **not** transmit it. MeF accepts a 94x return only from a transmitter with an IRS EFIN/ETIN, so a business without its own e-file setup has these routes:
+
+1. **An authorized IRS e-file provider** (a payroll service, payroll or tax software, or a preparer) transmits the return. The output of this skill is the line-by-line figures and the XML dataset to enter or hand over.
+2. **A paid preparer or reporting agent** files on the business's behalf, with the authorization the form instructions require.
+3. **Paper Form 940**, completed from the same line figures and mailed to the address in the current Form 940 instructions.
+
+Whichever route is used, the figures are the same, and they are the employer's responsibility: check them against the payroll register before anything is filed. Tax **deposits are separate from the return**: most employers deposit through EFTPS on their deposit schedule rather than paying with the return.
+
+---
+
 ## When e-filing applies
 
 - Form 940 covers the **calendar year**; due **January 31** (rolls to next business day on weekend/holiday). If all FUTA tax was deposited on time, the deadline extends to **February 10**.
@@ -94,4 +106,4 @@ Because Line 12 ($210) ≤ $500, no quarterly Line 16 breakdown is required and 
 
 ---
 
-*Last updated: 2026-05-31 — the FUTA credit-reduction state list and Schedule A change yearly; confirm element names, the current credit-reduction states/rates, deposit threshold, and deadlines against current IRS 94x MeF / Form 940 instructions before use.*
+*Last updated: 2026-10-17 — added the filing routes for businesses without their own e-file setup. The FUTA credit-reduction state list and Schedule A change yearly; confirm element names, the current credit-reduction states/rates, deposit threshold, and deadlines against current IRS 94x MeF / Form 940 instructions before use.*

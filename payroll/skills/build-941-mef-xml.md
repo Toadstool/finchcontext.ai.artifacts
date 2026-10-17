@@ -11,6 +11,18 @@
 
 ---
 
+## Filing route for a small business
+
+The AI builds the return data; it does **not** transmit it. MeF accepts a 94x return only from a transmitter with an IRS EFIN/ETIN, so a business without its own e-file setup has these routes:
+
+1. **An authorized IRS e-file provider** (a payroll service, payroll or tax software, or a preparer) transmits the return. The output of this skill is the line-by-line figures and the XML dataset to enter or hand over.
+2. **A paid preparer or reporting agent** files on the business's behalf, with the authorization the form instructions require.
+3. **Paper Form 941**, completed from the same line figures and mailed to the address in the current Form 941 instructions.
+
+Whichever route is used, the figures are the same, and they are the employer's responsibility: check them against the payroll register before anything is filed. Tax **deposits are separate from the return**: most employers deposit through EFTPS on their deposit schedule rather than paying with the return.
+
+---
+
 ## When e-filing applies
 
 - Form 941 is filed **quarterly** (periods ending Mar 31, Jun 30, Sep 30, Dec 31); due the **last day of the month following** the quarter (e.g. Q1 → April 30), rolling to the next business day on a weekend/holiday.
@@ -103,4 +115,4 @@ The figures are then emitted as the Form 941 element set inside the 94x MeF retu
 
 ---
 
-*Last updated: 2026-05-31 — 94x MeF schemas and the Social Security wage base change yearly; confirm element names, the current-year SS wage base, deposit schedule, signature options, and deadlines against current IRS 94x MeF / Pub. 4164 guidance before use.*
+*Last updated: 2026-10-17 — added the filing routes for businesses without their own e-file setup. 94x MeF schemas and the Social Security wage base change yearly; confirm element names, the current-year SS wage base, deposit schedule, signature options, and deadlines against current IRS 94x MeF / Pub. 4164 guidance before use.*
