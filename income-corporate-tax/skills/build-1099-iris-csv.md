@@ -36,7 +36,7 @@ Screen the payee list with these rules **before** building the CSV, and keep the
 
 | Channel | Format | Notes |
 |---|---|---|
-| IRIS Taxpayer Portal | CSV (or manual entry) | Up to **250 returns per CSV file**; one CSV template per form type |
+| IRIS Taxpayer Portal | CSV (or manual entry) | Up to **250 returns per CSV file**; one CSV template per form type. **Only the IRS's own template is accepted**: download it from the portal's CSV upload tile for the form and tax year, and fill that file. A CSV in any other layout is rejected. Corrections are keyed in the portal, not uploaded |
 | IRIS A2A | XML | System-to-system transmission for high volume; requires a Transmitter Control Code (TCC) and ATS testing |
 
 Both require an IRIS **Transmitter Control Code (TCC)** (apply via the IR Application for TCC).
@@ -113,7 +113,7 @@ Confirm the current year's dates; weekend/holiday dates roll to the next busines
 ## Validation checklist
 
 - [ ] Filer enrolled with an IRIS TCC; channel chosen (portal CSV ≤ 250/file, or A2A XML)
-- [ ] Correct **form-specific, current-year** IRIS CSV template used (not a Publication 1220 file)
+- [ ] Correct **form-specific, current-year** IRIS CSV template, downloaded from the Taxpayer Portal, used as the file (not a home-made layout, and not a Publication 1220 file)
 - [ ] Issuer EIN, name, and address complete
 - [ ] Payees screened against the tax year's threshold ($2,000 for 2026 payments; inflation-indexed after 2026), with per-payee annual totals, corporation exemptions and backup-withholding cases applied
 - [ ] Each recipient has a valid 9-digit TIN with the right TIN type

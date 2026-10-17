@@ -590,7 +590,7 @@ Screen the payee list with these rules **before** building the CSV, and keep the
 
 | Channel | Format | Notes |
 |---|---|---|
-| IRIS Taxpayer Portal | CSV (or manual entry) | Up to **250 returns per CSV file**; one CSV template per form type |
+| IRIS Taxpayer Portal | CSV (or manual entry) | Up to **250 returns per CSV file**; one CSV template per form type. **Only the IRS's own template is accepted**: download it from the portal's CSV upload tile for the form and tax year, and fill that file. A CSV in any other layout is rejected. Corrections are keyed in the portal, not uploaded |
 | IRIS A2A | XML | System-to-system transmission for high volume; requires a Transmitter Control Code (TCC) and ATS testing |
 
 Both require an IRIS **Transmitter Control Code (TCC)** (apply via the IR Application for TCC).
@@ -667,7 +667,7 @@ Confirm the current year's dates; weekend/holiday dates roll to the next busines
 ## Validation checklist
 
 - [ ] Filer enrolled with an IRIS TCC; channel chosen (portal CSV ≤ 250/file, or A2A XML)
-- [ ] Correct **form-specific, current-year** IRIS CSV template used (not a Publication 1220 file)
+- [ ] Correct **form-specific, current-year** IRIS CSV template, downloaded from the Taxpayer Portal, used as the file (not a home-made layout, and not a Publication 1220 file)
 - [ ] Issuer EIN, name, and address complete
 - [ ] Payees screened against the tax year's threshold ($2,000 for 2026 payments; inflation-indexed after 2026), with per-payee annual totals, corporation exemptions and backup-withholding cases applied
 - [ ] Each recipient has a valid 9-digit TIN with the right TIN type
@@ -831,6 +831,8 @@ Convert a previously filed 1099 and its error into an IRIS corrected-return CSV 
 
 > **Corrections for information returns now flow through IRIS, not FIRE** — once FIRE shuts down after TY2026 it cannot accept corrections (current or prior year). You may only correct a return that was **originally filed and accepted**; a rejected return is re-filed as an original. **Corrected returns do not count toward the 10-return e-file threshold.** The one-step/two-step error model below mirrors Publication 1220 Part C — confirm the exact corrected-indicator handling against the current IRIS guidance and CSV template for your form and tax year.
 
+> **How the correction is submitted depends on how the original was filed.** For returns filed through the **IRIS Taxpayer Portal**, IRS guidance says corrections are made **in the portal itself**: the CSV upload is for original returns only, so key the corrected values into the portal's correction screens (Publication 5717, "Make a correction"). For returns filed by **IRIS A2A**, the correction is transmitted as A2A XML. In both cases the output below is the exact set of values to enter or transmit: which return, which fields change, and to what. Check the current Publication 5717 before relying on either route.
+
 ---
 
 ## Classify the error first
@@ -935,11 +937,11 @@ Had this instead been a **wrong TIN** (Type 2), the output would be two rows —
 - [ ] Unchanged fields (issuer, account number) carried forward exactly
 - [ ] Corrected amounts recomputed and 2-decimal formatted; no `$`/commas
 - [ ] Correct current-year IRIS CSV template used; one CSV per form type
-- [ ] Correction filed through IRIS (not FIRE)
+- [ ] Correction filed through IRIS (not FIRE): **keyed in the Taxpayer Portal** if the original went in through the portal, or sent by A2A XML if it went in by A2A
 
 ---
 
-*Last updated: 2026-06-12 — corrections route through IRIS after FIRE's TY2026 shutdown. Confirm the corrected-indicator value, one-step/two-step handling, and template headers against the current IRS IRIS guidance and Publication 1220 Part C for your form and tax year before use.*
+*Last updated: 2026-10-17 — portal-filed returns are corrected in the portal, not by CSV upload; A2A-filed returns by A2A XML. Corrections route through IRIS after FIRE's TY2026 shutdown. Confirm the corrected-indicator value, one-step/two-step handling, and template headers against the current IRS IRIS guidance and Publication 1220 Part C for your form and tax year before use.*
 
 > **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
 
