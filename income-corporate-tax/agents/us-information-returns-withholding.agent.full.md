@@ -580,7 +580,7 @@ Convert payee payment data into an IRIS-ready information-return file for the 10
 - **Categories with their own thresholds keep them** (for example royalties at $10). Some categories, such as gross proceeds paid to an attorney, follow their own rules: check the current Form 1099-MISC / 1099-NEC instructions rather than applying $2,000 to every box.
 - **If you withheld federal income tax under the backup-withholding rules** (for example, a payee who never gave you a valid TIN), the form instructions require a return for that payee **regardless of the amount**. Report the withholding in the form's federal-tax-withheld box.
 - **States may not follow.** A state that requires its own 1099 filing can keep a lower threshold; check each state's rule before dropping a payee from a state file.
-- Payments to most **corporations** remain exempt from 1099-NEC (attorneys' fees and medical and health care payments are the usual exceptions); rely on the payee's Form W-9 tax classification, not on "LLC" or "Inc." in the name.
+- Payments to most **corporations** remain exempt. The usual exceptions are attorneys' fees (1099-NEC) and medical and health care payments (1099-MISC). Rely on the payee's Form W-9 tax classification, not on "LLC" or "Inc." in the name.
 
 Screen the payee list with these rules **before** building the CSV, and keep the screening table with the filing so the decision behind every excluded payee can be shown later.
 
