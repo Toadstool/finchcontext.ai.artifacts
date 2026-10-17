@@ -9,6 +9,8 @@
 
 > **Corrections for information returns now flow through IRIS, not FIRE** — once FIRE shuts down after TY2026 it cannot accept corrections (current or prior year). You may only correct a return that was **originally filed and accepted**; a rejected return is re-filed as an original. **Corrected returns do not count toward the 10-return e-file threshold.** The one-step/two-step error model below mirrors Publication 1220 Part C — confirm the exact corrected-indicator handling against the current IRIS guidance and CSV template for your form and tax year.
 
+> **How the correction is submitted depends on how the original was filed.** For returns filed through the **IRIS Taxpayer Portal**, IRS guidance says corrections are made **in the portal itself**: the CSV upload is for original returns only, so key the corrected values into the portal's correction screens (Publication 5717, "Make a correction"). For returns filed by **IRIS A2A**, the correction is transmitted as A2A XML. In both cases the output below is the exact set of values to enter or transmit: which return, which fields change, and to what. Check the current Publication 5717 before relying on either route.
+
 ---
 
 ## Classify the error first
@@ -113,8 +115,8 @@ Had this instead been a **wrong TIN** (Type 2), the output would be two rows —
 - [ ] Unchanged fields (issuer, account number) carried forward exactly
 - [ ] Corrected amounts recomputed and 2-decimal formatted; no `$`/commas
 - [ ] Correct current-year IRIS CSV template used; one CSV per form type
-- [ ] Correction filed through IRIS (not FIRE)
+- [ ] Correction filed through IRIS (not FIRE): **keyed in the Taxpayer Portal** if the original went in through the portal, or sent by A2A XML if it went in by A2A
 
 ---
 
-*Last updated: 2026-06-12 — corrections route through IRIS after FIRE's TY2026 shutdown. Confirm the corrected-indicator value, one-step/two-step handling, and template headers against the current IRS IRIS guidance and Publication 1220 Part C for your form and tax year before use.*
+*Last updated: 2026-10-17 — portal-filed returns are corrected in the portal, not by CSV upload; A2A-filed returns by A2A XML. Corrections route through IRIS after FIRE's TY2026 shutdown. Confirm the corrected-indicator value, one-step/two-step handling, and template headers against the current IRS IRIS guidance and Publication 1220 Part C for your form and tax year before use.*

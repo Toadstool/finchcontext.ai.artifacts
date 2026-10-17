@@ -548,7 +548,7 @@ Transformations shown: TIN type set per payee (`1`/`2`/`3`); hyphens stripped (`
 **Region:** us  
 **Skill ID:** `f1c0a2d4-5b6e-4a3c-9d8f-2e7b1c0a4d59`
 
-Convert payee payment data into an IRIS-ready information-return file for the 1099 series — the IRIS Taxpayer Portal CSV (≤250/file) or A2A XML, the 10-return e-file threshold, issuer/recipient/amount/state field mapping, deadlines, and a worked 1099-NEC example (FIRE/Publication 1220 retires after TY2026)
+Convert payee payment data into an IRIS-ready information-return file for the 1099 series — the IRIS Taxpayer Portal CSV (≤250/file) or A2A XML, the 10-return e-file threshold, issuer/recipient/amount/state field mapping, deadlines, and the $2,000 1099-NEC/MISC threshold for payments made in 2026, and a worked 1099-NEC example with payee screening (FIRE retired at the end of 2026, so tax year 2026 files through IRIS)
 
 **Full skill instructions — Build IRS 1099 E-File (IRIS CSV / A2A XML):**
 
@@ -572,11 +572,25 @@ Convert payee payment data into an IRIS-ready information-return file for the 10
 
 ---
 
+## Who gets a 1099-NEC or 1099-MISC (payments made in 2026 onward)
+
+- **The reporting threshold is $2,000, up from $600**, for payments made on or after **January 1, 2026** (IRC §6041 as amended by the One Big Beautiful Bill Act, §70433). It applies to 1099-NEC nonemployee compensation and to the 1099-MISC categories that used the $600 line (rents, prizes and awards, other income, medical and health care payments). Filing season 2027 (tax year 2026) is the **first** season it applies to; 2025 payments filed in 2026 still used $600.
+- **The test is the year's total per payee**, not each payment: add every reportable payment to the same payee for the calendar year, then compare the total with the threshold.
+- **The threshold is indexed for inflation for payments after 2026.** Use the figure in the instructions for the tax year being filed; do not carry $2,000 forward blindly.
+- **Categories with their own thresholds keep them** (for example royalties at $10). Some categories, such as gross proceeds paid to an attorney, follow their own rules: check the current Form 1099-MISC / 1099-NEC instructions rather than applying $2,000 to every box.
+- **If you withheld federal income tax under the backup-withholding rules** (for example, a payee who never gave you a valid TIN), the form instructions require a return for that payee **regardless of the amount**. Report the withholding in the form's federal-tax-withheld box.
+- **States may not follow.** A state that requires its own 1099 filing can keep a lower threshold; check each state's rule before dropping a payee from a state file.
+- Payments to most **corporations** remain exempt. The usual exceptions are attorneys' fees (1099-NEC) and medical and health care payments (1099-MISC). Rely on the payee's Form W-9 tax classification, not on "LLC" or "Inc." in the name.
+
+Screen the payee list with these rules **before** building the CSV, and keep the screening table with the filing so the decision behind every excluded payee can be shown later.
+
+---
+
 ## Intake channels
 
 | Channel | Format | Notes |
 |---|---|---|
-| IRIS Taxpayer Portal | CSV (or manual entry) | Up to **250 returns per CSV file**; one CSV template per form type |
+| IRIS Taxpayer Portal | CSV (or manual entry) | Up to **250 returns per CSV file**; one CSV template per form type. **Only the IRS's own template is accepted**: download it from the portal's CSV upload tile for the form and tax year, and fill that file. A CSV in any other layout is rejected. Corrections are keyed in the portal, not uploaded |
 | IRIS A2A | XML | System-to-system transmission for high volume; requires a Transmitter Control Code (TCC) and ATS testing |
 
 Both require an IRIS **Transmitter Control Code (TCC)** (apply via the IR Application for TCC).
@@ -610,6 +624,16 @@ State block:     StateCode, StateIDNumber, StateIncome, StateTaxWithheld
 
 ### Worked example — 1099-NEC CSV (illustrative columns)
 
+Tax year 2026. Acme LLC's payments ledger has three contractors. Screen them first:
+
+| Payee (from Form W-9) | Tax classification | 2026 payments, total | 1099-NEC? |
+|---|---|---|---|
+| Beta Consulting LLC, EIN 98-7654321 | LLC taxed as a partnership | 15,000.00 | **Yes**: over $2,000, not a corporation |
+| Jane Doe, SSN 123-45-6789 | Individual / sole proprietor | 4,200.00 | **Yes**: over $2,000 |
+| Carl Ruiz, SSN on file | Individual / sole proprietor | 1,850.00 | **No**: under the $2,000 threshold for 2026, and no backup withholding applied |
+
+Under the pre-2026 $600 rule Carl Ruiz would have received a 1099-NEC; for tax year 2026 he does not. Only the two qualifying payees go into the file:
+
 ```csv
 IssuerTIN,IssuerName,IssuerCity,IssuerState,IssuerZip,RecipientTINType,RecipientTIN,RecipientName,RecipientAddress,RecipientCity,RecipientState,RecipientZip,AccountNumber,Box1,Box4,StateCode,StateTaxWithheld
 12-3456789,Acme LLC,Austin,TX,78701,EIN,98-7654321,Beta Consulting LLC,7 Market St,Dallas,TX,75201,A1001,15000.00,0.00,TX,0.00
@@ -627,7 +651,7 @@ Amounts are decimal dollars-and-cents. Use the form's own box numbering — `Box
 | 1099-NEC | January 31 | January 31 |
 | Most other 1099s | January 31 (some Feb 15) | March 31 (e-file) |
 
-Confirm the current year's dates; weekend/holiday dates roll to the next business day.
+Confirm the current year's dates; weekend/holiday dates roll to the next business day. For tax year 2026, January 31, 2027 falls on a Sunday, so 1099-NEC is due **Monday, February 1, 2027**.
 
 ---
 
@@ -643,8 +667,9 @@ Confirm the current year's dates; weekend/holiday dates roll to the next busines
 ## Validation checklist
 
 - [ ] Filer enrolled with an IRIS TCC; channel chosen (portal CSV ≤ 250/file, or A2A XML)
-- [ ] Correct **form-specific, current-year** IRIS CSV template used (not a Publication 1220 file)
+- [ ] Correct **form-specific, current-year** IRIS CSV template, downloaded from the Taxpayer Portal, used as the file (not a home-made layout, and not a Publication 1220 file)
 - [ ] Issuer EIN, name, and address complete
+- [ ] Payees screened against the tax year's threshold ($2,000 for 2026 payments; inflation-indexed after 2026), with per-payee annual totals, corporation exemptions and backup-withholding cases applied
 - [ ] Each recipient has a valid 9-digit TIN with the right TIN type
 - [ ] Form box amounts mapped to the correct numbered boxes; 2-decimal money, no symbols
 - [ ] Corrected/void/FATCA indicators set where applicable
@@ -653,7 +678,7 @@ Confirm the current year's dates; weekend/holiday dates roll to the next busines
 
 ---
 
-*Last updated: 2026-05-26 — FIRE retires after TY2026; confirm the IRIS CSV template column headers, supported forms, A2A XML schema, and deadlines for your form and tax year against current IRS IRIS guidance and Publication 1220 before use.*
+*Last updated: 2026-10-17 — FIRE retired at the end of 2026, so tax-year-2026 returns filed in 2027 go through IRIS; the 1099-NEC/MISC reporting threshold is $2,000 for payments made in 2026 (inflation-indexed after 2026). Confirm the IRIS CSV template column headers, supported forms, A2A XML schema, thresholds and deadlines for your form and tax year against the current IRS instructions and IRIS guidance before use.*
 
 > **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
 
@@ -806,6 +831,8 @@ Convert a previously filed 1099 and its error into an IRIS corrected-return CSV 
 
 > **Corrections for information returns now flow through IRIS, not FIRE** — once FIRE shuts down after TY2026 it cannot accept corrections (current or prior year). You may only correct a return that was **originally filed and accepted**; a rejected return is re-filed as an original. **Corrected returns do not count toward the 10-return e-file threshold.** The one-step/two-step error model below mirrors Publication 1220 Part C — confirm the exact corrected-indicator handling against the current IRIS guidance and CSV template for your form and tax year.
 
+> **How the correction is submitted depends on how the original was filed.** For returns filed through the **IRIS Taxpayer Portal**, IRS guidance says corrections are made **in the portal itself**: the CSV upload is for original returns only, so key the corrected values into the portal's correction screens (Publication 5717, "Make a correction"). For returns filed by **IRIS A2A**, the correction is transmitted as A2A XML. In both cases the output below is the exact set of values to enter or transmit: which return, which fields change, and to what. Check the current Publication 5717 before relying on either route.
+
 ---
 
 ## Classify the error first
@@ -910,11 +937,11 @@ Had this instead been a **wrong TIN** (Type 2), the output would be two rows —
 - [ ] Unchanged fields (issuer, account number) carried forward exactly
 - [ ] Corrected amounts recomputed and 2-decimal formatted; no `$`/commas
 - [ ] Correct current-year IRIS CSV template used; one CSV per form type
-- [ ] Correction filed through IRIS (not FIRE)
+- [ ] Correction filed through IRIS (not FIRE): **keyed in the Taxpayer Portal** if the original went in through the portal, or sent by A2A XML if it went in by A2A
 
 ---
 
-*Last updated: 2026-06-12 — corrections route through IRIS after FIRE's TY2026 shutdown. Confirm the corrected-indicator value, one-step/two-step handling, and template headers against the current IRS IRIS guidance and Publication 1220 Part C for your form and tax year before use.*
+*Last updated: 2026-10-17 — portal-filed returns are corrected in the portal, not by CSV upload; A2A-filed returns by A2A XML. Corrections route through IRIS after FIRE's TY2026 shutdown. Confirm the corrected-indicator value, one-step/two-step handling, and template headers against the current IRS IRIS guidance and Publication 1220 Part C for your form and tax year before use.*
 
 > **Confirmation required:** Before proceeding to the next step, confirm with the user that they are ready to continue.
 
